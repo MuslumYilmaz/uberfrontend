@@ -259,6 +259,18 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'Coinbase',
     monogram: 'C',
   },
+  // Visa's mark is a wide wordmark, which is small inside the square logo slot, so Visa keeps its monogram.
+  visa: {
+    slug: 'visa',
+    label: 'Visa',
+    monogram: 'V',
+  },
+  // Simple Icons 16.36.0 has no Deel mark, so Deel keeps a monogram.
+  deel: {
+    slug: 'deel',
+    label: 'Deel',
+    monogram: 'D',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

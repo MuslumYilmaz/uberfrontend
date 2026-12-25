@@ -26,6 +26,8 @@ const CHECKED_NOV_25 = '2026-11-25';
 const CHECKED_DEC_10 = '2026-12-10';
 const CHECKED_DEC_12 = '2026-12-12';
 const CHECKED_DEC_15 = '2026-12-15';
+const CHECKED_DEC_24 = '2026-12-24';
+const CHECKED_DEC_25 = '2026-12-25';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -158,21 +160,21 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       label: 'Frontend Engineering Interview Guide',
       url: 'https://jobs.uber.com/en/uber-interview-guide/frontend-engineering-interview-guide/',
       covers:
-        'A recruiter conversation, a HackerRank assessment, a 60-minute technical phone screen on coding and design, then three 60-minute interviews: algorithms and data structures, depth in specialisation, and collaboration and leadership.',
-      checkedAt: CHECKED,
+        'A recruiter conversation, a HackerRank assessment, a 60-minute technical phone screen on coding and design, then three 60-minute interviews: algorithms and data structures, depth in specialisation, and collaboration and leadership. Its FAQ rules out AI tools unless the recruiter says otherwise.',
+      checkedAt: CHECKED_DEC_24,
     },
     {
       label: 'Landing the job at Uber: Front-End Engineer',
       url: 'https://jobs.uber.com/en/people-stories/interview-prep/landing-the-job-at-uber-front-end-engineer/',
       covers:
         'An Uber engineer\'s account of the loop: a vanilla JavaScript assessment, algorithms, web specialisation, system design and a hiring manager conversation, with advice to cap practice problems at 20 minutes.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_24,
     },
     {
       label: 'Get interview ready',
       url: 'https://jobs.uber.com/en/get-interview-ready/',
       covers: 'The hub that links the Uber interview guides; its Engineering Interview Guide links the frontend, backend, data and iOS guides.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_24,
     },
   ],
   openai: [
@@ -228,7 +230,7 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://careers.airbnb.com/faq/',
       covers:
         'What the interview process can involve (a test, a video or an event), meeting multiple members of the team, response times and the recruiting-scam warning.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_24,
     },
   ],
   datadog: [
@@ -237,13 +239,13 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://careers.datadoghq.com/candidate-experience/',
       covers:
         'The hiring steps: an initial screen with a recruiter and/or the hiring manager, interviews that may run in several rounds or panels with one step expected in person, a take-home project and an executive interview for some roles, then selection.',
-      checkedAt: CHECKED_OCT_20,
+      checkedAt: CHECKED_DEC_24,
     },
     {
       label: 'AI guidelines for interviews',
       url: 'https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/',
       covers: 'AI-assisted coding interviews for certain roles, announced in advance; otherwise no AI tools during live coding interviews.',
-      checkedAt: CHECKED_OCT_20,
+      checkedAt: CHECKED_DEC_24,
     },
   ],
   elevenlabs: [
@@ -705,6 +707,66 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       covers:
         'The ten cultural tenets the recruiter screen and the behavioural rounds refer to, from clear communication to mission first. The careers page still links to it.',
       checkedAt: CHECKED_DEC_12,
+    },
+  ],
+  visa: [
+    {
+      label: 'Visa candidate journey',
+      url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d51000bec274841f190000',
+      covers:
+        'The five steps for all roles: application review, a first talk with a recruiter, an assessment where the role needs one, interviews and an offer. It says nothing about frontend roles.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa: assessments in the application process',
+      url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d510015832681e4f8a0000',
+      covers:
+        'The online coding test for technical roles: HackerRank, proctored, with your camera on throughout and no phones or other devices unless your instructions allow them. The invitation gives the length, the requirements and the resources you may use, and Visa recommends one or two practice tests first.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa: interviews',
+      url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d51001597a1b68735a0000',
+      covers:
+        'Two to four interview rounds, usually of 30 to 60 minutes, mostly online, with the hiring manager and members of the team. Advice on STAR answers and on coding interviews, and the rule that AI tools are prohibited during interviews.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa leadership principles',
+      url: 'https://corporate.visa.com/en/about-visa/leadership-principles.html',
+      covers:
+        'The twelve principles in four groups, for the behavioural round. Visa says they help shape the conversations in its hiring process.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa early careers: virtual interview tips',
+      url: 'https://corporate.visa.com/en/careers/early-careers.html',
+      covers:
+        'For students and new graduates: how to prepare for a video interview, from light and background to being on time.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa Product Design System',
+      url: 'https://design.visa.com/about-VPDS',
+      covers:
+        "Visa's public design system: components, patterns and code for React, Angular, CSS and Flutter. Useful reading before a design-system role.",
+      checkedAt: CHECKED_DEC_24,
+    },
+  ],
+  deel: [
+    {
+      label: 'The Deel hiring experience',
+      url: 'https://www.deel.com/blog/the-deel-hiring-experience/',
+      covers:
+        'How Deel hires and pays its own people in more than 100 countries, its six values, and one sentence on interviews: they look for people who work hard and deliver good work fast. It names no interview stages.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Deel careers',
+      url: 'https://www.deel.com/careers/',
+      covers:
+        'Open roles by department, the six values, and what Deel says about its pace and workload. It gives no stages either.',
+      checkedAt: CHECKED_DEC_25,
     },
   ],
 };

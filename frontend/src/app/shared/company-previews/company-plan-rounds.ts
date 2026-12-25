@@ -186,7 +186,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     variants: [
       {
         id: 'main',
-        title: 'Frontend engineers, mostly 2024 to 2025',
+        title: 'Frontend engineers, mostly 2024 to April 2026',
         // Most accounts list tasks without naming the round, so the table groups the rows by type and gives no order.
         unordered: true,
         rounds: [
@@ -195,13 +195,13 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'technical-screen',
             stage: 'Technical screen',
             kinds: ['coding'],
-            note: 'Content varies by account, from building UI to a LeetCode-hard algorithm problem.',
+            note: 'Usually one small interface, built live; a few accounts had a JavaScript, debugging or algorithm task instead.',
           },
           {
             id: 'coding-ui-or-react',
             stage: 'Coding: UI or React',
             kinds: ['coding'],
-            note: 'UI built live in React or plain DOM code; a card game in a 2025 and a 2022 account.',
+            note: 'UI built live in React or plain DOM code; a card game in 7 accounts from 2022 to 2025.',
           },
           {
             id: 'coding-javascript',
@@ -222,6 +222,8 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
         ],
       },
     ],
+    // One of the card game's seven accounts had it in the screen; the exercise still stands under the UI round only.
+    reportRounds: { 'react-shuffle-and-deal-cards': ['coding-ui-or-react'] },
   },
   airwallex: {
     variants: [
@@ -1379,6 +1381,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             stage: 'Onsite: AI-enabled coding',
             kinds: ['coding'],
             note: 'A small TypeScript codebase that may have failing tests, slow code or messy code, with AI tools encouraged.',
+            picks: ['/react/coding/react-ai-assistant-three-changes'],
           },
           { id: 'code-review', stage: 'Onsite: code review', kinds: ['coding'], note: 'Listed in the 2026 Front End guide; no candidate describes it.' },
           {
@@ -1808,7 +1811,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'online-assessment',
             stage: 'Online assessment',
             kinds: ['coding'],
-            note: 'HackerRank in the official guide; a 35-minute CodeSignal test in a 2022 account.',
+            note: 'HackerRank in the official guide; CodeSignal in accounts from 2022 and 2024.',
           },
           { id: 'phone-screen', stage: 'Phone screen', kinds: ['coding'] },
           { id: 'algorithms-and-data-structures', stage: 'Algorithms and data structures', kinds: ['coding'] },
@@ -2084,19 +2087,24 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'coding-challenge',
             stage: 'Coding challenge',
             kinds: ['coding'],
-            note: 'An assessment at home: a Codility challenge of two to three hours in 2022 and 2024.',
+            note: 'An assessment at home: a Codility challenge of two to three hours in accounts from 2021 to 2024.',
           },
           {
             id: 'hiring-manager',
             stage: 'Hiring manager',
             kinds: ['people'],
-            note: '45 to 60 minutes on the official pages; a Blind commenter describes it as non-technical.',
+            note: '45 to 60 minutes on the official pages; a Blind commenter calls it non-technical, but in 2021 it went into code.',
           },
           // The review discusses the take-home's design and further optimisation, so a design case modelled on it fits here.
           { id: 'final-take-home-review', stage: 'Final: take-home review', kinds: ['coding', 'design'] },
           { id: 'final-javascript-fundamentals', stage: 'Final: JavaScript fundamentals', kinds: ['coding'] },
           { id: 'final-coding', stage: 'Final: coding', kinds: ['coding'] },
-          { id: 'final-system-design', stage: 'Final: system design', kinds: ['design'] },
+          {
+            id: 'final-system-design',
+            stage: 'Final: system design',
+            kinds: ['design'],
+            note: 'One hour: a shopping cart page and widget in 2021, a backend API in 2022, a backend-leaning problem in 2024.',
+          },
           { id: 'final-engineering-manager-or-hr', stage: 'Final: engineering manager or HR', kinds: ['people'] },
         ],
       },
@@ -2137,14 +2145,14 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'frontend-system-design',
             stage: 'Frontend system design',
             kinds: ['design'],
-            note: 'Officially a design compared with other approaches; frontend accounts from 2024 describe image sites.',
+            note: "Officially a design compared with other approaches; image sites in 2024, a component's API in 2021.",
           },
           { id: 'algorithm-round', stage: 'Algorithm round', kinds: ['coding'] },
           {
             id: 'javascript-coding',
             stage: 'JavaScript coding',
             kinds: ['coding'],
-            note: 'Where a loop asks for it, async utilities in plain JavaScript, such as a task runner with a concurrency limit.',
+            note: 'Where a loop asks for it, plain JavaScript: async utilities lately, output snippets, closures and CSS from 2020 to 2022.',
             picks: ['/javascript/coding/js-flatten-depth', '/javascript/coding/js-implement-bind'],
           },
         ],
@@ -2197,7 +2205,150 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             stage: 'AI-assisted working session',
             kinds: ['coding'],
             note: 'Officially 60 minutes in your own IDE with an AI assistant; the one account is from a full-stack loop.',
-            picks: ['/javascript/trivia/sse-vs-websocket-real-time', '/react/coding/react-chat-streaming-ui'],
+            picks: ['/javascript/trivia/sse-vs-websocket-real-time', '/react/coding/react-chat-streaming-ui', '/react/coding/react-ai-assistant-three-changes'],
+          },
+        ],
+      },
+    ],
+  },
+  visa: {
+    variants: [
+      {
+        id: 'experienced',
+        title: 'Experienced frontend engineers, 2021 to 2026',
+        from: 'experienced frontend candidates, from 2021 to 2026',
+        ask: 'Interviewing for an experienced frontend role?',
+        default: true,
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'About 30 minutes on your background, your goals, your right to work and your expected pay.',
+          },
+          {
+            id: 'online-assessment-in-react',
+            stage: 'Online assessment in React',
+            kinds: ['coding'],
+            note: 'One small app in steps: show records, add one through a form, load the list from an API, page through it.',
+          },
+          {
+            id: 'take-home',
+            stage: 'Take-home',
+            kinds: ['coding'],
+            note: 'A small app to build on your own, such as a list of records with add, edit and delete.',
+          },
+          { id: 'team-interview-on-the-take-home', stage: 'Team interview on the take-home', kinds: ['coding'] },
+          {
+            id: 'react-coding-round',
+            stage: 'React coding round',
+            kinds: ['coding'],
+            note: 'Build something small in React: a card, a calculator, or the task from the assessment again.',
+            // Both were asked in this round; without the picks the plan files them under the assessment.
+            picks: ['/react/coding/react-calculator', '/react/coding/react-implement-usememo-context'],
+          },
+          {
+            id: 'concepts-round',
+            stage: 'Concepts round',
+            kinds: ['coding'],
+            note: '50 to 60 minutes on promises, making a site faster, debounce, caching, security and what a snippet prints.',
+          },
+          {
+            id: 'design-round',
+            stage: 'Design round',
+            kinds: ['design'],
+            note: 'An admin dashboard for managing users in one account; rendering, sign-in and TypeScript in the other.',
+          },
+          {
+            id: 'behavioural-round',
+            stage: 'Behavioural round',
+            kinds: ['people'],
+            note: 'A conflict, a complex task, why Visa and how you collect feedback; about 50 minutes in one account.',
+          },
+        ],
+      },
+      {
+        id: 'new-grads',
+        title: 'New graduates, general software loop, 2025',
+        from: 'two new graduates in general software loops',
+        ask: 'Interviewing as a new graduate?',
+        students: true,
+        rounds: [
+          // The account does not say what the test asked, so no task is filed under it; the React builds go where one was asked.
+          {
+            id: 'phone-screen-and-assessment',
+            stage: 'Phone screen and assessment',
+            kinds: ['recruiter', 'other'],
+            note: 'A phone screen, then an online test. The account does not say what the test asked.',
+          },
+          {
+            id: 'technical-rounds-manager-and-team-match',
+            stage: 'Technical rounds, manager and team match',
+            kinds: ['coding', 'people'],
+            picks: ['/react/coding/react-dashboard-with-filters'],
+          },
+        ],
+      },
+    ],
+  },
+  deel: {
+    variants: [
+      {
+        id: 'main',
+        title: 'Frontend and senior frontend engineers, 2022 to 2026',
+        reported: { levels: ['mid', 'senior'], who: 'candidates for frontend and senior frontend roles' },
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'About 30 minutes on your background, your reasons and your pay. Technical questions can come up this early.',
+          },
+          // Neither post says what the assessment asks, so no task is filed under it.
+          {
+            id: 'online-assessment',
+            stage: 'Online assessment',
+            kinds: ['other'],
+            note: 'For some candidates only. Two short posts mention it, and neither says what it asks.',
+          },
+          {
+            id: 'take-home',
+            stage: 'Take-home',
+            kinds: ['coding'],
+            note: 'An autocomplete in React and TypeScript: up to 90 minutes of work, sent back within 48 hours to seven days.',
+          },
+          {
+            id: 'technical-interview',
+            stage: 'Technical interview',
+            kinds: ['coding'],
+            note: 'About an hour, mostly on React and JavaScript. Some candidates also talked about their take-home.',
+            // The guides of this round; without the picks the plan files their tasks under the take-home.
+            picks: [
+              '/react/trivia/react-take-home-autocomplete-review-questions',
+              '/react/coding/react-debug-api-misuse',
+              '/react/coding/react-use-effect-once',
+              '/react/coding/react-implement-usememo-context',
+              '/react/coding/react-virtualized-list-recycling',
+              '/react/coding/react-cursor-list-infinite-scroll',
+            ],
+          },
+          {
+            id: 'engineering-manager-or-director',
+            stage: 'Engineering manager or director',
+            kinds: ['people'],
+            note: 'About 30 minutes on past work, motivation and pace. In four accounts it is the culture talk as well.',
+          },
+          {
+            id: 'culture-talk',
+            stage: 'Culture talk',
+            kinds: ['people'],
+            note: 'How you would act in a situation, the team and the values. For some it is part of the call before.',
+          },
+          {
+            id: 'offer',
+            stage: 'Offer',
+            kinds: ['outcome'],
+            note: 'One 2025 candidate had it two days after the last talk. Pay follows the country you live in.',
           },
         ],
       },

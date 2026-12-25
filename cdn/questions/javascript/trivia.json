@@ -24,7 +24,8 @@
       "walmart",
       "jpmorgan",
       "shopee",
-      "binance"
+      "binance",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -413,7 +414,9 @@
       "functions"
     ],
     "importance": 5,
-    "companies": [],
+    "companies": [
+      "deel"
+    ],
     "outputChallenge": {
       "language": "javascript",
       "runtime": "browser",
@@ -1062,7 +1065,9 @@
       "shopee",
       "crowdstrike",
       "cloudflare",
-      "rippling"
+      "rippling",
+      "visa",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -3066,7 +3071,8 @@
       "meta",
       "apple",
       "spotify",
-      "walmart"
+      "walmart",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -4799,7 +4805,8 @@
       "google",
       "meta",
       "amazon",
-      "walmart"
+      "walmart",
+      "visa"
     ],
     "answer": {
       "blocks": [
@@ -6393,7 +6400,8 @@
     ],
     "importance": 4,
     "companies": [
-      "spotify"
+      "spotify",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -8382,7 +8390,8 @@
       "agoda",
       "shopee",
       "cloudflare",
-      "binance"
+      "binance",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -8547,7 +8556,8 @@
       "apple",
       "zalando",
       "walmart",
-      "binance"
+      "binance",
+      "visa"
     ],
     "answer": {
       "blocks": [
@@ -9283,7 +9293,8 @@
     "companies": [
       "openai",
       "walmart",
-      "binance"
+      "binance",
+      "visa"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -13764,7 +13775,8 @@
     ],
     "importance": 4,
     "companies": [
-      "apple"
+      "apple",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -16885,6 +16897,821 @@
       "readerPromise": "You can explain what Angular, React and Vue each decide for you, how each one updates the screen, where state lives in each, and give a criteria-based answer to Angular or React, with the cost of your pick.",
       "uniqueAngle": "Current to Angular 22, React 19.3 and Vue 3.5: zoneless by default from v21 and OnPush by default from v22, React Compiler 1.0, and Vapor Mode still in a release candidate, plus a scripted answer that names the cost of the pick.",
       "factCheckedAt": "2026-12-12",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "http-status-codes",
+    "title": "HTTP Status Codes for Frontend Developers",
+    "description": "The first digit tells the interface what happened. 2xx: the request worked. 3xx: the answer is at another address, or the browser's saved copy is still good. 4xx: the request is the problem, so sending it again unchanged rarely helps. 5xx: the server failed, and the same request may work later. From that, the interface decides whether to show data, ask for sign-in, mark a form field, wait, or offer another try.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "http",
+      "fetch",
+      "api-calls",
+      "error-handling",
+      "headers",
+      "forms",
+      "rate-limiting",
+      "loading-states",
+      "ux",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "zalando"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Where this comes up</strong>\n\nHTTP status codes come up as a direct question, such as \"401 or 403?\", and in a design round, where you design the API for a screen and pick a code for every outcome. Both test whether you know what each code tells the interface to do next. The examples use one product, a tool for booking meeting rooms."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n- **2xx: it worked.** Show the data or confirm the action.\n- **3xx: look somewhere else.** The browser handles this by itself, so your code normally sees only the final answer.\n- **4xx: the request is the problem.** Something has to change first: the user signs in, corrects a field or opens something else. After a 429, waiting is enough.\n- **5xx: the server failed.** The user did nothing wrong, and the same request may work later.\n\nTreat a code you do not know like the first code of its class: an unknown 4xx like 400, an unknown 5xx like 500."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What each code means for the screen</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Status",
+            "What it means",
+            "What the interface does"
+          ],
+          "rows": [
+            [
+              "`200` OK",
+              "The request worked, and the answer normally has a body",
+              "Show the data. An empty list is a 200 too: show the empty state"
+            ],
+            [
+              "`201` Created",
+              "A new item exists. `Location` can hold its address",
+              "Show the new item or open its page"
+            ],
+            [
+              "`202` Accepted",
+              "The server took the job but has not finished it",
+              "Show that the work is running, and ask a status address for the result"
+            ],
+            [
+              "`204` No Content",
+              "It worked, and there is no body",
+              "Update the screen with what you already have. Do not parse a body"
+            ]
+          ],
+          "caption": "2xx: it worked. Nothing here has to be sent again.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Status",
+            "What it means",
+            "What the interface does"
+          ],
+          "rows": [
+            [
+              "`301`, `308`",
+              "Moved for good",
+              "Change the address in your code"
+            ],
+            [
+              "`302`, `307`",
+              "Moved for now",
+              "Keep using the old address"
+            ],
+            [
+              "`303` See Other",
+              "The result is at another address, to be read with a GET",
+              "Nothing. Typical after a normal form submit"
+            ],
+            [
+              "`304` Not Modified",
+              "The browser's saved copy is still good",
+              "Nothing. `fetch` normally returns the saved copy as a 200"
+            ]
+          ],
+          "caption": "3xx: look somewhere else. The browser follows redirects by itself, so there is nothing to send again.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Status",
+            "What it means",
+            "What the interface does",
+            "Send it again?"
+          ],
+          "rows": [
+            [
+              "`400` Bad Request",
+              "The server cannot or will not process the request as sent",
+              "If the body names fields, mark them. If not, show a general error and log it: it is usually a bug in the page",
+              "Only after a fix"
+            ],
+            [
+              "`401` Unauthorized",
+              "Not signed in, or the session has ended",
+              "Ask for sign-in, then bring the user back",
+              "Yes, after sign-in"
+            ],
+            [
+              "`403` Forbidden",
+              "This user may not do this",
+              "Say that access is missing. Do not open the sign-in page",
+              "No"
+            ],
+            [
+              "`404` Not Found",
+              "Nothing at this address, or the server does not want to say",
+              "Say that it was not found, and offer a way back",
+              "No"
+            ],
+            [
+              "`409` Conflict",
+              "The request does not fit the current state of the data",
+              "Show the conflict and let the user decide",
+              "After the user has decided"
+            ],
+            [
+              "`410` Gone",
+              "It was here and is gone for good",
+              "Say that it was removed, and drop saved links to it",
+              "No"
+            ],
+            [
+              "`412` Precondition Failed",
+              "A condition such as `If-Match` failed: the data changed after the page loaded it",
+              "Load the new version and keep the user's text",
+              "With the new version"
+            ],
+            [
+              "`422` Unprocessable Content",
+              "The server can read the request, but a value breaks a rule",
+              "Show the message next to the field",
+              "After a correction"
+            ],
+            [
+              "`429` Too Many Requests",
+              "Too many requests in a short time",
+              "Wait, and tell the user",
+              "Yes, after the time in `Retry-After`"
+            ]
+          ],
+          "caption": "4xx: the request is the problem.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Status",
+            "What it means",
+            "What the interface does",
+            "Send it again?"
+          ],
+          "rows": [
+            [
+              "`500` Internal Server Error",
+              "The server's own code failed",
+              "Say that the problem is on our side, and offer another try",
+              "GET yes, POST only with a key"
+            ],
+            [
+              "`502` Bad Gateway",
+              "A gateway got no usable answer from the server behind it",
+              "The same message",
+              "GET yes, POST only with a key"
+            ],
+            [
+              "`503` Service Unavailable",
+              "Too much load, or maintenance",
+              "Say when to come back, if `Retry-After` tells you",
+              "After the wait, POST only with a key"
+            ],
+            [
+              "`504` Gateway Timeout",
+              "A gateway got no answer from the server behind it in time",
+              "The same message. The work may already be done",
+              "GET yes, POST only with a key"
+            ]
+          ],
+          "caption": "5xx: the server failed. The key for a POST is explained under Which requests may be sent again.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "On a 304, the server confirms that the browser's saved copy is still good and sends no body. How the two agree on that is in [HTTP caching: Cache-Control, ETag and 304](/javascript/trivia/http-caching-basics)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>The pairs interviewers ask about</strong>\n\n**401 or 403?** After a 401, signing in helps. After a 403, signing in again does not. The names mislead: 401 is called Unauthorized but means not signed in.\n\n- The session ends while someone fills in the booking form: 401. Ask for sign-in and bring them back to the filled form.\n- A guest opens the page for managing rooms: 403. If you send them to the sign-in page, they sign in and get the same 403 again.\n- Some services answer 404 instead, because a 403 can confirm that the item exists. Use a text that fits both: \"This booking does not exist, or you cannot open it.\""
+        },
+        {
+          "type": "text",
+          "text": "**301 or 302, and what do 307 and 308 add?** After a 301 or 302, the browser sends a POST on as a GET without its body. After a 307 or 308, method and body stay. A browser may save a 301 or 308 and skip the old address next time, so test a move with 302 or 307 first."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Moved",
+            "A POST becomes a GET",
+            "The method stays"
+          ],
+          "rows": [
+            [
+              "For good",
+              "`301`",
+              "`308`"
+            ],
+            [
+              "For now",
+              "`302`",
+              "`307`"
+            ]
+          ],
+          "caption": "Moved for good or for now, and what happens to a POST. A 303 always means: read the result with a GET.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Example: the booking endpoint moves from `/book` to `/bookings` with a 301, and the form still posts to `/book`. The server receives `GET /bookings` and answers 200 with a list. The page shows success, and nothing was booked. With a 308, the POST would have arrived."
+        },
+        {
+          "type": "text",
+          "text": "**400 or 422?** 400: the server cannot read the request, for example because the JSON is broken. That is a bug in our code. 422: it can read the request, but a value breaks a rule, such as a booking that ends before it starts. That message belongs next to the end time. Many APIs use 400 for both, so let the body decide: if it names fields, mark them.\n\n**404 or 410?** 404: nothing is here, and the server does not say whether that will change. 410: it was here and will not come back. A typing error in the address is a 404. For a cancelled booking, a 410 lets the page say \"This booking was cancelled\" and remove it from the recent list.\n\n**500, 502, 503 or 504?** They say who failed:\n\n- 500: the server's own code failed.\n- 502: the server behind a gateway gave no usable answer.\n- 504: the server behind a gateway did not answer in time.\n- 503: the server is overloaded or down for maintenance.\n\nThe user can fix none of these. For 500, 502 and 504, say: \"We could not load your bookings. Please try again.\" For a 503 with `Retry-After`, say when to come back. The number belongs in your log, where it tells the team which server to look at. After a 502 or 504, the booking may have been saved anyway, so load the list before you send it again."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>From a status to a screen</strong>\n\nA screen needs only a few states: data, nothing there, sign in, not allowed, conflict, fix the form, wait, and try again later. One function can turn every outcome into one of them."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Turns every outcome of a request into one of the few states a screen can show.\nexport async function requestState(url, options) {\n  let response;\n  let text;\n  try {\n    response = await fetch(url, options); // resolves on 404 and 500 too\n    text = await response.text(); // '' for a 204, where response.json() would throw\n  } catch (error) {\n    if (error.name === 'AbortError') throw error; // cancelled by our own code\n    return { state: 'tryLater' }; // offline, timed out or blocked by CORS: there is no status\n  }\n\n  const { status, headers } = response;\n  const body = parseJson(text);\n\n  if (response.ok && body !== undefined) return { state: 'data', data: body };\n  if (status === 401) return { state: 'signIn' };\n  if (status === 403) return { state: 'notAllowed' };\n  if (status === 404 || status === 410) return { state: 'notFound' };\n  if (status === 409 || status === 412) return { state: 'conflict' };\n  if ((status === 422 || status === 400) && body?.errors) return { state: 'fixForm', errors: body.errors };\n  if (status === 429 || status === 503) return { state: 'wait', ms: waitTime(headers.get('Retry-After')) };\n  return { state: 'tryLater', status }; // 500, 502, 504, an unknown code, or a 200 with an HTML page\n}\n\nfunction parseJson(text) {\n  if (text === '') return null; // no body is fine\n  try {\n    return JSON.parse(text);\n  } catch {\n    return undefined; // not JSON, for example the error page of a gateway\n  }\n}\n\n// Retry-After holds a number of seconds or a date.\nfunction waitTime(value, fallback = 5_000) {\n  if (!value) return fallback; // not sent, or hidden by CORS\n  const ms = /^\\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();\n  return Number.isNaN(ms) ? fallback : Math.max(0, ms);\n}"
+        },
+        {
+          "type": "text",
+          "text": "The traps it handles:\n\n- **`fetch` resolves on 404 and 500.** It rejects only when there is no answer your code may read. See [fetch and Axios compared](/javascript/trivia/js-axios-vs-ajax-fetch-xhr).\n- **`response.json()` throws when the body is not JSON.** A 204 has no body, and a gateway can send an HTML page with its 502. So read the text first.\n- **Some failures have no status.** A refused connection and a CORS failure both arrive as a `TypeError`. [Why CORS hides the answer](/javascript/trivia/js-secure-cors-handling).\n- **A redirect to a sign-in page looks like success.** If the server answers an ended session with a 302 to an HTML page, your code sees a 200 with HTML. An API should answer 401.\n- **`Retry-After` has two forms:** a number of seconds, such as `120`, or a date. On another origin, your code can read it only if the server lists it in `Access-Control-Expose-Headers`.\n\nThe form has two jobs around this function. While the request runs, it turns the button off, so a double click sends one booking. After an error, it keeps what the user typed."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>Picking codes when you design the API</strong>\n\nList what can happen on the screen, including the bad outcomes, and give each one a code. Then the page can decide what to show without reading the text of a message."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What happens",
+            "Answer",
+            "Why"
+          ],
+          "rows": [
+            [
+              "A booking is created",
+              "`201` with `Location` and the booking",
+              "The page can show it without another request"
+            ],
+            [
+              "A booking is cancelled",
+              "`204`",
+              "There is nothing to send back"
+            ],
+            [
+              "No room is free at that time",
+              "`200` with an empty list",
+              "The search worked. A 404 would say that the address is wrong"
+            ],
+            [
+              "A report over a whole year is exported",
+              "`202` with the address of the job",
+              "The page asks that address until the file is ready"
+            ],
+            [
+              "The end is before the start",
+              "`422` that names the field",
+              "The form marks the field"
+            ],
+            [
+              "Someone else took the room a moment ago",
+              "`409`",
+              "The server found the conflict itself. The user picks another time"
+            ],
+            [
+              "Two people edit the same booking",
+              "`412`",
+              "The page sent a condition: the `ETag` it had loaded, as `If-Match`. The second save carries an old one"
+            ],
+            [
+              "Too many searches in a row",
+              "`429` with `Retry-After`",
+              "The page knows how long to wait"
+            ]
+          ],
+          "caption": "One screen for booking rooms, and the code for each outcome.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Error bodies have a standard format, problem details (RFC 9457). It defines members such as `type`, `title`, `status` and `detail`, and you may add your own. Here, `errors` names the field:"
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "HTTP/1.1 422 Unprocessable Content\nContent-Type: application/problem+json\n\n{\n  \"type\": \"https://rooms.example/problems/invalid-booking\",\n  \"title\": \"The booking is not valid\",\n  \"status\": 422,\n  \"errors\": [\n    { \"pointer\": \"#/endsAt\", \"detail\": \"The end must be after the start.\" }\n  ]\n}"
+        },
+        {
+          "type": "text",
+          "text": "**Why not 200 with `{ \"error\": ... }`?** Everything that reads the status then takes the failure for a success: `response.ok` is `true`, a cache may store the answer, and monitoring counts no error. GraphQL is the known exception: its servers often answer 200 and list problems under `errors`, because one answer can hold data and errors together."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-repeat'></i> <strong>Which requests may be sent again</strong>\n\n- **GET, HEAD and OPTIONS are safe.** They only read, so you may repeat them.\n- **PUT and DELETE are idempotent.** Two identical requests leave the server in the same state as one. A second DELETE may answer 404, and the booking is still gone.\n- **POST and PATCH are neither by default.** After a lost connection, a 502 or a 504, you do not know whether the work was done. A second POST can book the room twice.\n\nBefore you repeat a POST, give it a key: create one per user action with `crypto.randomUUID()`, send it with every try, and let the server answer a known key with the first result. The usual header, `Idempotency-Key`, is still a draft, so client and server have to agree on it.\n\nYour code may repeat a request by itself after a failed connection, 429, 502, 503 or 504. Wait longer each time, respect `Retry-After`, and stop after a few tries. After a 500, leave the next try to the user: the same request often fails the same way again.\n\nPractice with [a list with loading, error and empty states](/react/coding/react-fetch-list-states) and [a retry with a delay](/javascript/coding/js-retry-with-delay)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- Handling errors only in `catch`. A 404 never gets there; check `response.ok`.\n- Sending every 403 to the sign-in page.\n- Answering 404 for a search without results.\n- Showing one red message for everything. A 401, a 422 and a 503 need different next steps."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"The server log says 502, but the page gets only `TypeError: Failed to fetch`. Why?\"** The 502 came from a gateway that did not add the CORS headers, so the browser hides the status from your code. The developer tools still show it in the details of the request. The fix belongs on the gateway.\n\n**\"Several requests get a 401 at the same moment. What do you do?\"** Renew the session once while the others wait, then send each request again, once. If that fails, ask for sign-in. Without the limit, the page can loop."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nThe first digit says who has to act, the exact code picks the state of the screen, and the method decides whether the request may be sent again."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-24",
+    "publishedAt": "2026-12-24",
+    "seo": {
+      "title": "HTTP Status Codes: Interview Questions for Frontend",
+      "description": "What HTTP status codes mean for the interface: 401 vs 403, 301 vs 302, 400 vs 422 and 502 vs 504, what fetch does on each, and when to send again."
+    },
+    "incidentCard": {
+      "title": "Booking Saved, but Not There",
+      "scenario": "The team moved the booking endpoint from /api/book to /api/bookings and left a 301 on the old address. The form still posts to the old one. It now shows \"Booking saved\", but no booking exists, and the server log shows GET /api/bookings with status 200. What went wrong?",
+      "options": [
+        {
+          "id": "fetch-stops-at-post-redirects",
+          "label": "fetch does not follow a redirect for a POST, so the form took the 301 itself for success. It has to read Location and send the POST again."
+        },
+        {
+          "id": "post-became-get",
+          "label": "After a 301, the browser sends the POST on as a GET without its body. The old address needs a 308, and the form needs the new address."
+        },
+        {
+          "id": "answer-was-not-201",
+          "label": "The new endpoint answered 200 instead of 201, so the new booking was treated as a read and dropped. It has to answer 201 with Location."
+        }
+      ],
+      "correctOptionId": "post-became-get",
+      "rereadPrompt": "Not quite. fetch follows redirects by itself, and the status in the answer does not decide what the server stores. The log shows a GET: after a 301, a POST is sent on as a GET without its body. Reread The pairs interviewers ask about."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can turn a status code into the right next step for the user, and pick the right code for each outcome when you design an API.",
+      "tests": [
+        "What the first digit tells, and how to separate 401 from 403, 301 from 302, 400 from 422, 404 from 410, and 500 from 502, 503 and 504",
+        "What fetch does with each: it resolves on error statuses, follows redirects, and has no status after a CORS failure",
+        "Which code fits each outcome of a screen, and which requests may be sent again"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/http-status-codes.md",
+      "competitorReview": "content-reviews/trivia/javascript/http-status-codes.json",
+      "primaryKeyword": "http status codes",
+      "searchIntent": "A frontend candidate wants to know what the common HTTP status codes mean, how the often confused pairs differ, and which code to pick in an API design round.",
+      "readerPromise": "You can say what each common status code tells the interface to do, separate the pairs interviewers ask about, turn a fetch response into the states of a screen, and pick codes when you design an API.",
+      "uniqueAngle": "Every code is tied to what the screen does next and to whether the request may be sent again, and what fetch does on each status and redirect was run against a local server in Node and Chromium.",
+      "factCheckedAt": "2026-12-24",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-prevent-form-submission",
+    "title": "How Do You Stop a Form From Submitting?",
+    "description": "Two ways. Cancel it: listen for the submit event on the form and call event.preventDefault(). Or never start it: a button with type=\"button\" does not submit, and the browser does not send a form with an invalid field. The first way also catches the Enter key. Only form.submit() gets past it.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "easy",
+    "tags": [
+      "forms",
+      "events",
+      "event-handling",
+      "dom",
+      "validation",
+      "html",
+      "fetch",
+      "async-await",
+      "browser",
+      "fundamentals"
+    ],
+    "importance": 3,
+    "companies": [
+      "booking-com"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Where this comes up</strong>\n\nThe question comes as \"How do you stop a form from submitting?\" or \"How do you prevent form submission in JavaScript?\", sometimes with \"Name two ways.\" The follow-ups ask what each way lets through."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n1. **Cancel it.** Add a `submit` listener to the form and call `event.preventDefault()`. The browser then does not send the form.\n2. **Never start it.** A button with `type=\"button\"` does not submit. And while a field is invalid, such as an empty `required` one, the browser stops by itself and shows a message at the field.\n\nThe first way catches clicks, Enter and scripts that call `form.requestSubmit()`. Only `form.submit()` gets past it, because it fires no `submit` event."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>What starts a submission</strong>\n\nBefore the request goes out, there are up to three steps: a `click` on the submit button, the browser's validation, and the `submit` event. Some starts skip steps."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Start",
+            "Steps before the request"
+          ],
+          "rows": [
+            [
+              "Click on a submit button",
+              "`click`, validation, `submit` event"
+            ],
+            [
+              "Enter in a text field, with a submit button in the form",
+              "`click` (the browser clicks the first submit button), validation, `submit` event"
+            ],
+            [
+              "Enter in the only text field, without a submit button",
+              "Validation, `submit` event"
+            ],
+            [
+              "A script calls `form.requestSubmit()`",
+              "Validation, `submit` event"
+            ],
+            [
+              "A script calls `form.submit()`",
+              "None, the request goes out at once"
+            ]
+          ],
+          "caption": "Five ways a submission starts, and what happens before the request.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **A `<button>` without a `type`** is a submit button.\n- **Without a submit button,** Enter still sends a form that has only one text field. With two or more, it does nothing. Email, password and number fields count too.\n- **If the first submit button is disabled,** Enter does nothing, even when an enabled one follows.\n- **In a `<textarea>`,** Enter adds a line and never submits.\n\nHow the data is sent: [the default method of a form](/html/trivia/html-form-default-method)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What each way stops, and what gets through</strong>\n\nEach way works at one step: `type=\"button\"` and a disabled button at the `click`, an invalid field at the validation, `preventDefault()` at the `submit` event. A start that skips this step gets through."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Way",
+            "What it stops",
+            "What still gets through"
+          ],
+          "rows": [
+            [
+              "`event.preventDefault()` in the form's `submit` listener, or `return false` in `onsubmit`",
+              "Clicks, Enter and `requestSubmit()`",
+              "`form.submit()`"
+            ],
+            [
+              "`type=\"button\"`",
+              "Clicks on this button",
+              "Enter in a form with one text field, a click on another submit button, `requestSubmit()` and `form.submit()`"
+            ],
+            [
+              "An invalid field: `required`, `type=\"email\"` or `setCustomValidity()`",
+              "Clicks, Enter and `requestSubmit()`",
+              "`form.submit()`. With `novalidate` on the form, every start"
+            ],
+            [
+              "A disabled submit button",
+              "Clicks on it, and Enter if it is the first submit button",
+              "A click on another submit button, `requestSubmit()` and `form.submit()`"
+            ]
+          ],
+          "caption": "Four ways, what they stop, and which starts get past them.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **`form.submit()` skips the event and the validation.** `form.requestSubmit()` runs both.\n- **`setCustomValidity('Taken')` blocks the form until you clear it** with an empty string, for example on `input`.\n- **A disabled button does not say what is missing,** and the Tab key skips it. Leave it enabled, so a click shows the message at the field.\n\nA form with `method=\"dialog\"` closes the `<dialog>` it is in and sends nothing.\n\nNone of this replaces the check on the server, because a request can reach it without your page."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-question'></i> <strong>Where return false works</strong>\n\n- **In the HTML attribute, yes:** `onsubmit=\"return check()\"`. Without the word `return`, the form is sent.\n- **As a property, yes:** `form.onsubmit = () => false`. An `async` function returns a promise, so the form is sent.\n- **In `addEventListener`, no.** The browser ignores what a listener returns.\n- **In jQuery's `.on('submit', ...)`, yes.** jQuery then calls `preventDefault()` and `stopPropagation()`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: check with the server, then send</strong>\n\nThe listener stops the browser, asks the server for a free seat, and then sends the form itself."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<form id=\"signup\" action=\"/api/signups\" method=\"post\">\n  <label>Email <input name=\"email\" type=\"email\" required></label>\n  <label>Workshop\n    <select name=\"workshop\">\n      <option value=\"clay\">Clay</option>\n      <option value=\"wood\">Wood</option>\n    </select>\n  </label>\n  <button>Sign up</button> <!-- no type, so it submits -->\n  <p role=\"status\"></p>\n</form>"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const form = document.querySelector('#signup');\nconst message = form.querySelector('[role=\"status\"]');\nlet sending = false;\n\nform.addEventListener('submit', async (event) => {\n  event.preventDefault(); // first, before any await\n  if (sending) return; // a second click, Enter or requestSubmit()\n  sending = true;\n  message.textContent = 'Signing you up...';\n  try {\n    message.textContent = await signUp(new FormData(form));\n  } catch {\n    message.textContent = 'That did not work. Please try again.';\n  } finally {\n    sending = false;\n  }\n});\n\nasync function signUp(data) {\n  const check = await fetch(`/api/workshops/${data.get('workshop')}`);\n  if (!check.ok) throw new Error(`Check failed: ${check.status}`);\n  const { freeSeats } = await check.json();\n  if (freeSeats === 0) return 'This workshop is full. Please pick another one.';\n\n  const response = await fetch('/api/signups', { method: 'POST', body: data });\n  if (response.status === 409) return 'The last seat has just been taken.'; // since our check\n  if (!response.ok) throw new Error(`Sign-up failed: ${response.status}`);\n  return 'You are signed up.';\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **`preventDefault()` comes before the first `await`.** Later is too late: while the code waits for the answer, the browser sends the form and leaves the page.\n- **The fields are already checked.** The listener does not run while the email is empty or not an address.\n- **`fetch` does not fail on a 409 or a 500,** so the code reads [the status](/javascript/trivia/http-status-codes)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hand-pointer'></i> <strong>Listen on the form, not on the button</strong>\n\nA `click` listener on the submit button seems to work, because Enter fires a `click` there too. It misses:\n\n- `requestSubmit()`, which clicks nothing.\n- A second submit button, such as \"Join the waiting list\".\n- Enter in a form with one text field, if your button has `type=\"button\"`.\n- The validation, which runs after the `click`. If the listener calls `preventDefault()`, the fields are never checked.\n\nA `submit` listener on the form catches the first three, and it runs after the validation. `event.submitter` is the button that was used, or `null`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-repeat'></i> <strong>Double submits</strong>\n\nWhile the first request runs, a second click sends a second one. A normal form does the same until the next page arrives.\n\n- **A flag,** like `sending` in the example, stops clicks, Enter and `requestSubmit()`. Reset it in `finally`, or an error blocks the next try.\n- **Disabling the button** shows that a request is running. Do it in the `submit` listener. In the button's `click` handler it stops the first submission too, because the browser submits only after that handler.\n- **A key for each sign-up,** checked by the server, also covers a second try after a lost connection. See [which requests may be sent again](/javascript/trivia/http-status-codes)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>In React, Angular and Vue</strong>\n\n- **React:** call `event.preventDefault()` in `onSubmit`. `return false` does nothing there. Since React 19, a form also takes a function: `<form action={save}>`. React then stops the browser, passes the `FormData` to `save`, and resets [uncontrolled fields](/react/trivia/react-controlled-vs-uncontrolled) when it is done.\n- **Angular:** in a [template-driven or reactive form](/angular/trivia/angular-template-driven-vs-reactive-forms-which-scales), `(ngSubmit)` already stops the browser. The browser's validation is off there, so check `form.invalid` yourself.\n- **Vue:** `@submit.prevent=\"save\"` calls `preventDefault()` for you, after the browser's validation. See [v-on and its modifiers](/vue/trivia/vue-v-bind-v-on-fundamental-template-syntax).\n\nPractice with [a sign-up form with required fields](/html/coding/html-forms-validation-required) and [an editor that checks before it saves](/react/coding/react-article-translations-editor)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- A \"Show password\" button without a `type`. It is a submit button, so a click sends the form.\n- Code that can fail above `preventDefault()`. If it throws, the form is sent.\n- A button with the name `submit`. It hides the method, and `form.submit()` throws a `TypeError`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"The server says yes. How do you let the browser send the form now?\"** Call `form.submit()`. It fires no `submit` event, so your listener does not run again. The name and value of the clicked button are not sent. `requestSubmit()` would start your listener again."
+        },
+        {
+          "type": "text",
+          "text": "**\"A click does nothing, and no message appears. Where do you look?\"** In the console. A `required` field hidden with CSS blocks the form, and the browser cannot show its message there. Chromium logs that the field is not focusable. An error below `preventDefault()` shows nothing on the page either. If the console is empty, check for a disabled button."
+        },
+        {
+          "type": "text",
+          "text": "**\"Does `stopPropagation()` stop the form?\"** No. It only keeps the event from elements further up. `preventDefault()` stops the form, and the event still goes up. See [bubbling and event delegation](/javascript/trivia/js-event-delegation)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nCancel the `submit` event on the form, give every button that should not send `type=\"button\"`, and know which starts each way misses."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-24",
+    "publishedAt": "2026-12-24",
+    "seo": {
+      "title": "Prevent Form Submission: JavaScript Interview Answer",
+      "description": "Two ways to stop a form from submitting: cancel the submit event with preventDefault(), or never start it. What each way stops and what gets through."
+    },
+    "incidentCard": {
+      "title": "The Sign-Up That Reloads the Page",
+      "scenario": "A sign-up form has one email field and a button with type=\"button\". A click on the button sends the email with fetch, and the page stays. For some users the page reloads instead, and their sign-up is missing. The server log shows GET /workshops?email=... for them, and no POST. What went wrong?",
+      "options": [
+        {
+          "id": "enter-submits-without-the-button",
+          "label": "They pressed Enter. With one text field, the browser submits the form without any button. The code belongs in a submit listener that calls preventDefault()."
+        },
+        {
+          "id": "click-handler-lacks-prevent-default",
+          "label": "The click handler does not call preventDefault(), so on a slow connection the browser submits the form before fetch is done. It has to come first in the handler."
+        },
+        {
+          "id": "clicked-before-the-script",
+          "label": "They clicked before the script had loaded, so the browser submitted the form by itself. The button has to stay disabled until the listener is attached."
+        }
+      ],
+      "correctOptionId": "enter-submits-without-the-button",
+      "rereadPrompt": "Not quite. A button with type=\"button\" never submits the form, whether the script has loaded or not, so no click can cause this GET. Enter can: a form with one text field and no submit button is sent when the user presses Enter. Reread What starts a submission."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know how a form submission starts and at which step it can be stopped, not only that preventDefault() exists.",
+      "tests": [
+        "Two different ways to stop a form: cancel the submit event, or never start a submission",
+        "What each way lets through: Enter without a submit button, requestSubmit() and form.submit()",
+        "The right order in an async handler: preventDefault() before the first await, a guard against a second submit, then the check and the request"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-prevent-form-submission.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-prevent-form-submission.json",
+      "primaryKeyword": "prevent form submission",
+      "searchIntent": "A frontend candidate wants a short answer with two different ways to stop a form from submitting, and wants to know what each way still lets through.",
+      "readerPromise": "You can name two ways to stop a form, say what each one stops and what still gets through, and write a submit listener that checks with the server before it sends.",
+      "uniqueAngle": "Every way is tied to the step it works at (click, validation or submit event), so the reader can work out what gets through, and every row was tried in Chromium with real clicks and key presses.",
+      "factCheckedAt": "2026-12-24",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-typescript-interface-vs-type",
+    "title": "What does TypeScript add to JavaScript, and when do you use an interface or a type?",
+    "description": "TypeScript adds types that a compiler checks before the code runs. Then the types are removed, and plain JavaScript is left. For an object, an interface and a type both work. Use a type for a union or a type made from another one, and an interface to extend an object or to let the users of a library add fields.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "typescript",
+      "types",
+      "type-checking",
+      "type-system",
+      "runtime-validation",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "visa",
+      "deel"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nTypeScript is JavaScript plus types. You write down which data a function takes and gives back, and a compiler checks every use of it before the code runs. Then the types are removed, and the browser runs ordinary JavaScript. So TypeScript finds mistakes in your own code early, but it does not check the data that arrives while the page runs.\n\n**Interface or type?** For an object, such as the props of a component, both work, so follow the codebase. Use a `type` for a union, or for a type made from another one. Use an `interface` when one object extends another, or when the users of your library should be able to add fields."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>What the compiler finds</strong>\n\nOne example, a payment, with two ordinary slips:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type Payment = {\n  id: string;\n  amountInCents: number;\n  status: 'pending' | 'settled' | 'refunded';\n};\n\nfunction label(payment: Payment): string {\n  if (payment.status === 'paid') return 'Done';\n  // error: This comparison appears to be unintentional because the types\n  // '\"pending\" | \"settled\" | \"refunded\"' and '\"paid\"' have no overlap.\n\n  return `${payment.amount / 100} EUR`;\n  // error: Property 'amount' does not exist on type 'Payment'.\n}"
+        },
+        {
+          "type": "text",
+          "text": "JavaScript runs both lines without a word. The comparison is false each time, and the label says `NaN EUR`. With TypeScript, the editor marks both while you type. The types help in quieter ways too: the editor completes the names of fields, and after you rename one, it lists the places that still use the old name.\n\nYou do not get faster code, and you do not get proof that the logic is right. A function that adds where it should subtract has correct types."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "rows": [
+            [
+              "When do you notice a wrong field name?",
+              "When that line runs, or when a user reports it",
+              "While you type, and again in the build"
+            ],
+            [
+              "What does this function expect?",
+              "Read its body, its comments or its tests",
+              "Read its first line"
+            ],
+            [
+              "May a variable change from a number to a string?",
+              "Yes",
+              "No, unless its type allows both"
+            ],
+            [
+              "What does the browser run?",
+              "Your code",
+              "Your code without the types"
+            ],
+            [
+              "What does it cost?",
+              "Nothing to set up",
+              "A build or check step, types to write and errors to read"
+            ]
+          ],
+          "caption": "The same project with and without types.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "How JavaScript itself treats types while it runs is a question of its own: [static or dynamic typing](/javascript/trivia/js-static-vs-dynamic-typing)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-ghost'></i> <strong>The types are gone when the code runs</strong>\n\n`response.json()` gives you the type `any`, so `const payment: Payment = await response.json()` compiles, whatever the server sends. That line is a promise from you, not a check. Where data enters the app, take it as `unknown` and test it:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function isPayment(value: unknown): value is Payment {\n  if (typeof value !== 'object' || value === null) return false;\n  const p = value as Record<string, unknown>;\n  return (\n    typeof p.id === 'string' &&\n    typeof p.amountInCents === 'number' &&\n    (p.status === 'pending' || p.status === 'settled' || p.status === 'refunded')\n  );\n}\n\nasync function loadPayment(id: string): Promise<Payment> {\n  const response = await fetch(`/api/payments/${encodeURIComponent(id)}`);\n  if (!response.ok) throw new Error(`Payment ${id}: status ${response.status}`);\n\n  const data: unknown = await response.json();\n  if (!isPayment(data)) throw new Error(`Payment ${id} has an unexpected shape`);\n  return data; // checked, so the type is true\n}"
+        },
+        {
+          "type": "text",
+          "text": "The compiler believes a guard such as `isPayment`, so give it a test of its own. In a larger app, a schema library does this work: you describe the shape once and get both the check and the type.\n\nA few features do produce JavaScript, for example an `enum` or a constructor parameter written as `private client: Client`. The option `erasableSyntaxOnly` forbids them. That suits tools that only strip the types and check nothing, which is how Node.js runs a `.ts` file."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Interface or type: what each can do</strong>\n\nFor a plain object the two are very close. These are the differences that matter:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What you want",
+            "`interface`",
+            "`type`"
+          ],
+          "rows": [
+            [
+              "Describe an object",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Build on another object",
+              "`extends`. If two fields clash, you get an error on that line",
+              "`&`. If two fields clash, the field can become `never`, and the error comes later, where you use it"
+            ],
+            [
+              "Let a class implement it",
+              "Yes",
+              "Yes, unless it is a union"
+            ],
+            [
+              "Name a union, a tuple or a primitive",
+              "No",
+              "Yes, for example `type Status = 'pending' | 'settled'`"
+            ],
+            [
+              "Make a new type from another",
+              "Only by extending the result",
+              "Yes, for example `Partial<Payment>`"
+            ],
+            [
+              "Declare it twice",
+              "Yes, the fields are merged",
+              "No, that is an error"
+            ]
+          ],
+          "caption": "Interface and type side by side.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "interface ButtonProps {\n  label: string;\n  onPress: () => void;\n}\n\ninterface IconButtonProps extends ButtonProps {\n  icon: string;\n}\n\ntype LoadState =\n  | { status: 'loading' }\n  | { status: 'failed'; message: string }\n  | { status: 'ready'; payment: Payment };\n\ntype PaymentPatch = Partial<Pick<Payment, 'status'>>;\n\nfunction text(state: LoadState): string {\n  switch (state.status) {\n    case 'loading':\n      return 'Loading';\n    case 'failed':\n      return state.message; // exists only in this case\n    case 'ready':\n      return state.payment.status;\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-branch'></i> <strong>Which one to pick</strong>\n\n- **Props of a component:** either. You need a `type` once the props are a union, for example a button that has either a link or an action.\n- **A state with several shapes:** a `type`, like `LoadState`. The field `message` can be read only after you have checked the status.\n- **Options of a library:** an `interface`, because its users can declare it again and add fields.\n- **A type made from another:** a `type`, like `PaymentPatch`.\n\nIf the project has no rule, the TypeScript handbook offers one: take an `interface` until you need something that only a `type` can do. Some teams do it the other way round, because two interfaces with the same name merge without a warning. In an interview, say which rule you follow and why."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- Writing `as Payment` on data from an API. It silences the compiler and checks nothing.\n- Using `any` to get past an error. It switches the checks off for everything that value touches.\n- Writing types the compiler can work out. `const count = 0` needs none; the parameters of a function do.\n- Making every field optional. Two clear shapes in a union say more than one shape full of question marks."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"What is the difference between `any` and `unknown`?\"** Both accept every value. With `any` you may then do anything with it. With `unknown` you have to check what it is before you use it.\n\n**\"Can an interface extend a type?\"** Yes, if the type describes an object. It cannot extend a union.\n\n**\"What does `strict` change?\"** It switches on a group of checks. The one you notice first is `strictNullChecks`: if a value may be `null` or `undefined`, you have to check it before you use it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nTypeScript checks your code before it runs and is gone afterwards. Let it guard what your own functions agree on, test what comes from outside, and choose by need: an `interface` to extend or merge, a `type` for unions and types made from others."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-25",
+    "publishedAt": "2026-12-25",
+    "seo": {
+      "title": "TypeScript Interface vs Type, and TypeScript vs JavaScript",
+      "description": "What TypeScript adds to JavaScript, what it cannot check while a page runs, and how to choose between an interface and a type in an interview."
+    },
+    "incidentCard": {
+      "title": "Typed, but Still Broken",
+      "scenario": "A payments page is written in TypeScript with strict on, and each payment has amountInCents: number. One day the page shows a total of 12503.00 for two payments of 12.50 and 3.00. The build has no errors, and neither has the console. The API has started to send the amounts as text. What is the right fix?",
+      "options": [
+        {
+          "id": "turn-on-more-checks",
+          "label": "A stricter compiler setting is missing. With it, the browser refuses the text, because the field is declared as a number."
+        },
+        {
+          "id": "use-an-interface",
+          "label": "The payment was described with a type. An interface stays in the code, so it keeps the field a number while the page runs."
+        },
+        {
+          "id": "test-data-where-it-enters",
+          "label": "The type was a promise, not a check. Take the reply as unknown, test its fields where it enters the app, and show an error if they do not fit."
+        }
+      ],
+      "correctOptionId": "test-data-where-it-enters",
+      "rereadPrompt": "Not quite. Nothing checks types in the browser, whatever the settings, and neither a type nor an interface is left there. The amounts were text, so 0 + \"1250\" + \"300\" joined them instead of adding. Reread The types are gone when the code runs."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what TypeScript does and does not do for you, and whether you choose between an interface and a type for a reason.",
+      "tests": [
+        "What the compiler finds before the code runs, and what it cannot see",
+        "Why data from an API still needs a check, and how to write one",
+        "What an interface and a type have in common, and the few cases that decide between them"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-typescript-interface-vs-type.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-typescript-interface-vs-type.json",
+      "primaryKeyword": "typescript interface vs type",
+      "searchIntent": "A frontend candidate wants to say what TypeScript gives over JavaScript and when an interface or a type is the better choice.",
+      "readerPromise": "You can say what TypeScript checks and when, show how to test data from an API, and choose between an interface and a type for props, a state, a library and a derived type.",
+      "uniqueAngle": "One payment goes through all of it: two slips the compiler finds, one reply it cannot check, and the shapes that ask for an interface or a type.",
+      "factCheckedAt": "2026-12-25",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

@@ -17,9 +17,22 @@ export const assetSourcePath = (asset) => `cdn/${String(asset).replace(/^\/?asse
 
 const CATALOG_PATH_RE = /^cdn\/questions\/[^/]+\/(?:coding|debug)\.json$/;
 
-/** Whether a changed path can change an item's hash: a catalog, a sandbox asset or a pressure mode. */
+/** Whether a changed path can change an item's hash: a catalog, a sandbox asset, a pressure mode or a review mode. */
 export function isReviewRelevantPath(filePath) {
-  return CATALOG_PATH_RE.test(filePath) || filePath.startsWith('cdn/sb/') || filePath.startsWith('cdn/questions/pressure-modes/');
+  return CATALOG_PATH_RE.test(filePath) || filePath.startsWith('cdn/sb/') || filePath.startsWith('cdn/questions/pressure-modes/')
+    || filePath.startsWith('cdn/questions/review-modes/');
+}
+
+// The review formats that are judged entry by entry: an AI assistant's changes, and pull requests.
+const JUDGED_FORMATS = new Set(['changes', 'pulls']);
+
+/**
+ * The scenario of a task that opens on an AI assistant's changes or on pull requests, or null. What the reader judges is
+ * the task itself there. The other review formats read code the page already shows, so their hashes leave the scenario
+ * out.
+ */
+export function judgedScenario(item, readText) {
+  return JUDGED_FORMATS.has(item?.reviewModeFormat) ? parseAsset(readText(assetSourcePath(item.reviewModeAsset))) : null;
 }
 
 function canonical(value) {
@@ -44,12 +57,14 @@ function parseAsset(text) {
 
 /** The asset files an item's hash reads, as repo paths. */
 export function assetSourcePaths(item) {
-  return [item?.sdk?.asset, item?.solutionAsset, item?.pressureModeAsset].filter(Boolean).map(assetSourcePath);
+  const scenario = JUDGED_FORMATS.has(item?.reviewModeFormat) ? item.reviewModeAsset : null;
+  return [item?.sdk?.asset, item?.solutionAsset, item?.pressureModeAsset, scenario].filter(Boolean).map(assetSourcePath);
 }
 
 /** What a solver sees (`page`) and what a solution is judged by (`checks`). Everything else is left out. */
 export function hashParts(item, readText) {
   const asset = (ref) => (ref ? { ref, content: parseAsset(readText(assetSourcePath(ref))) } : null);
+  const scenario = judgedScenario(item, readText);
   const page = {
     title: item.title ?? null,
     description: item.description ?? null,
@@ -58,6 +73,8 @@ export function hashParts(item, readText) {
     starterAsset: asset(item.sdk?.asset),
     starterHtml: item.web?.starterHtml ?? null,
     starterCss: item.web?.starterCss ?? null,
+    // Only a task with entries to judge has the key, so every other item keeps the hash its record holds.
+    ...(scenario ? { request: scenario.mergeRequest, changes: scenario.changes?.map(({ sample, ...shown }) => shown) } : {}),
   };
   const checks = {
     tests: item.tests ?? null,
@@ -73,6 +90,7 @@ export function hashParts(item, readText) {
     solutionHtml: item.webSolutionHtml ?? null,
     solutionCss: item.webSolutionCss ?? null,
     pressureMode: asset(item.pressureModeAsset),
+    ...(scenario ? { verdicts: scenario.changes?.map((change) => change.sample?.verdict) } : {}),
   };
   return { page, checks };
 }
@@ -154,14 +172,20 @@ export function formatRecord(record) {
   return `${JSON.stringify(record, null, 2)}\n`;
 }
 
+/** The hint rules of one item as they stand in failure-explain-rules.ts, so that a reviewer can check them for C4. */
+export function hintRulesFor(id, source) {
+  const rules = String(source ?? '').match(/^ {2}\{\n {4}ruleId: '[\s\S]*?\n {2}\},$/gm) ?? [];
+  return rules.filter((rule) => rule.includes(`\n    questionId: '${id}',\n`));
+}
+
 /**
- * The files in a model's answer: each `File: <path>` line followed by a fenced block, and each fenced block whose first
- * line is `File: <path>` (some models put the line inside the block). Without either, the first fenced block counts as
- * `defaultPath`.
+ * The files in a model's answer: each `File: <path>` line followed by a fenced block, with or without empty lines between
+ * them, and each fenced block whose first line is `File: <path>` (some models put the line inside the block). Without
+ * either, the first fenced block counts as `defaultPath`.
  */
 export function parseAnswerFiles(text, defaultPath) {
   const files = {};
-  const before = /^[ \t]*(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n(`{3,})[^\n]*\n([\s\S]*?)\n\2[ \t]*(?:\n|$)/gm;
+  const before = /^[ \t]*(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n(?:[ \t]*\n)*(`{3,})[^\n]*\n([\s\S]*?)\n\2[ \t]*(?:\n|$)/gm;
   for (const match of text.matchAll(before)) files[match[1].replace(/^\/+/, '')] = match[3];
   const inside = /^[ \t]*(`{3,})[^\n]*\n[ \t]*(?:\/\/[ \t]*)?(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n([\s\S]*?)\n\1[ \t]*(?:\n|$)/gm;
   for (const match of text.matchAll(inside)) {

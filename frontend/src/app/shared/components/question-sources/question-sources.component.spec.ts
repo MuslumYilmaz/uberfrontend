@@ -23,9 +23,9 @@ describe('QuestionSourcesComponent', () => {
       note: 'One self-reported senior loop. It establishes the round list, not the wording.',
     },
     {
-      label: 'Glassdoor: Waymo frontend intern interview',
-      url: 'https://www.glassdoor.com/Interview/Waymo-Interview-Questions-E1234.htm',
-      publisher: 'Glassdoor',
+      label: 'LeetCode: Waymo frontend intern interview',
+      url: 'https://leetcode.com/discuss/post/1234567/waymo-frontend-intern/',
+      publisher: 'LeetCode',
       date: '2025-08-12',
     },
   ];
@@ -55,7 +55,7 @@ describe('QuestionSourcesComponent', () => {
       expect(link.getAttribute('rel')).toBe('noopener noreferrer nofollow');
     }
     expect(block.textContent).toContain('Taro, May 2026');
-    expect(block.textContent).toContain('Glassdoor, August 12, 2025');
+    expect(block.textContent).toContain('LeetCode, August 12, 2025');
     expect(block.textContent).toContain('It establishes the round list, not the wording.');
     expect(host.querySelector('[data-testid="question-sources-compact"]')).toBeNull();
   });
@@ -65,7 +65,7 @@ describe('QuestionSourcesComponent', () => {
     const line = host.querySelector('[data-testid="question-sources-compact"]') as HTMLElement;
     expect(line).not.toBeNull();
     expect(line.textContent?.replace(/\s+/g, ' ').trim()).toBe(
-      'Public interview reports: Taro (May 2026), Glassdoor (August 12, 2025)',
+      'Public interview reports: Taro (May 2026), LeetCode (August 12, 2025)',
     );
     expect(line.querySelectorAll('a').length).toBe(2);
     expect(line.querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer nofollow');
@@ -125,7 +125,7 @@ describe('QuestionSourcesComponent', () => {
     const compact = render([prep, sources[1]], 'compact').querySelector('[data-testid="question-sources-compact"]') as HTMLElement;
     expect(compact.querySelectorAll('a').length).toBe(1);
     expect(compact.textContent?.replace(/\s+/g, ' ').trim()).toBe(
-      'Public interview reports: Candidate (August 2025), Glassdoor (August 12, 2025)',
+      'Public interview reports: Candidate (August 2025), LeetCode (August 12, 2025)',
     );
   });
 

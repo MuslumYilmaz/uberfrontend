@@ -1,0 +1,56 @@
+{
+  "id": "react-ai-assistant-three-changes",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "9f5ffac1e2ada41075b1d11443fef886f7d04f493c4cdcccd9fc17856708cffa",
+  "pageHash": "e7ad228878edfcdb2f9479a12639b0a2cbab11f686c76000ef65a8032cc680ca",
+  "checksHash": "3203cc90fecf8dd0045dff3e706403f5ce3533cea327552cd63fc0cf79a7c7a7",
+  "reviewedAt": "2026-12-23",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three contrived cases are left: rows moved with CSS alone, a retry that clears the other rows' reasons, and reasons that vanish after a few seconds. The likelier mistakes fail: 15 wrong solutions are in the browser tests.",
+    "C4": "The check reads the order of the rows in the page. They could look different only through CSS written for it, and the starter has none. The hints were checked outside the review."
+  }
+}

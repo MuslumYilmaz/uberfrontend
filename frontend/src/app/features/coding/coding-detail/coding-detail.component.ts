@@ -522,12 +522,16 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
   findLocked = computed(() => this.findCaseOpen() && this.reviewPhase() === 'review');
   /** While the case is read, its tests would name the bugs, so the workspace waits behind a note; the code is in the case. */
   findConcealedNote = computed(() => (this.findLocked() ? 'Read the code in the case. The workspace and its tests open after you compare with the sample answer.' : null));
-  /** A merge request is reviewed in writing first: the workspace and its checks open with "Done: implement the top fixes". */
+  /** A merge request or an assistant's changes are judged in writing first: the workspace and its checks open after it. */
   reviewWritingLocked = computed(() => this.reviewOpen() && !this.findCaseOpen() && this.reviewPhase() === 'review');
   /** The workspace is read-only for a step of a mode, with the reason its pill shows. */
   workspaceLockLabel = computed(() => {
     if (this.findLocked()) return 'Find the bug first: the code runs after the comparison';
-    if (this.reviewWritingLocked()) return 'Write the review first: fixes and checks open after it';
+    if (this.reviewWritingLocked()) {
+      return this.reviewScenario()?.format === 'changes'
+        ? 'Judge the changes first'
+        : 'Write the review first: fixes and checks open after it';
+    }
     return this.rehearsalLockedLabel();
   });
   private reviewLoadSeq = 0;
@@ -648,6 +652,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
       starterCodeTs: (q as Question & { starterCodeTs?: string }).starterCodeTs,
       pressureModeAsset: q.pressureModeAsset,
       reviewModeAsset: q.reviewModeAsset,
+      reviewModeFormat: q.reviewModeFormat,
       previewSample: q.previewSample,
       // The unlock line promises only the checks the task has; the preview gets the coverage, never the checks.
       checkCoverage: this.isFrameworkTech() ? frameworkCheckCoverage(q) : undefined,
@@ -792,6 +797,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
 
   @ViewChild('splitContainer', { read: ElementRef }) splitContainer?: ElementRef<HTMLDivElement>;
   @ViewChild('codingLayout', { read: ElementRef }) codingLayout?: ElementRef<HTMLDivElement>;
+  @ViewChild('descriptionScroll', { read: ElementRef }) descriptionScroll?: ElementRef<HTMLDivElement>;
   @ViewChild('previewFrame', { read: ElementRef }) previewFrame?: ElementRef<HTMLIFrameElement>;
   @ViewChild('previewSplit', { read: ElementRef }) previewSplit?: ElementRef<HTMLDivElement>;
   @ViewChild('jsPanel') jsPanel?: CodingJsPanelComponent;
@@ -2932,6 +2938,17 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     this.reviewPreviousAsideRatio = null;
   }
 
+  /** Each step of a review reads from its top, wherever the reader had scrolled to in the one before it. */
+  onReviewPhase(phase: ReviewModePhase): void {
+    this.reviewPhase.set(phase);
+    this.scrollDescriptionToTop();
+  }
+
+  private scrollDescriptionToTop(): void {
+    const content = this.descriptionScroll?.nativeElement;
+    if (content) content.scrollTop = 0;
+  }
+
   private async openReviewMode(q: Question): Promise<void> {
     const loadSeq = ++this.reviewLoadSeq;
     const scenario = await firstValueFrom(this.reviewModes.load(String(q.reviewModeAsset || '')));
@@ -2944,6 +2961,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     // The panel opens on the step its draft left, and reports each move after that.
     this.reviewPhase.set(readReviewDraft(q.id)?.phase ?? 'review');
     this.reviewOpen.set(true);
+    this.scrollDescriptionToTop();
     // The diff needs room to read; the workspace keeps the rest.
     if (this.reviewPreviousAsideRatio === null) this.reviewPreviousAsideRatio = this.horizontalRatio();
     this.descCollapsed.set(false);

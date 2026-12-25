@@ -55,7 +55,7 @@ BACKEND_CHANGE_RE='^backend/'
 # and the generated MCQ bank even when no backend file changes.
 INTERVIEW_CONTENT_CHANGE_RE='^(backend/content/interview/|content-drafts/interview-mcq/generated/|cdn/questions/(system-design/|[^/]+/coding\.json$|pressure-modes/)|cdn/sb/)'
 # Paths that can change a coding or debug item's review hash (docs/ai-context/coding-item-checks.md).
-CODING_REVIEW_CHANGE_RE='^cdn/(questions/([^/]+/(coding|debug)\.json$|pressure-modes/)|sb/)'
+CODING_REVIEW_CHANGE_RE='^cdn/(questions/([^/]+/(coding|debug)\.json$|(pressure|review)-modes/)|sb/)'
 
 # Collect file paths included in refs being pushed.
 while read -r local_ref local_sha remote_ref remote_sha; do

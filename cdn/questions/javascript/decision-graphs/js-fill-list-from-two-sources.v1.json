@@ -1,0 +1,139 @@
+{
+  "questionId": "js-fill-list-from-two-sources",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "class NotEnoughStationsError extends Error {\n  constructor(wanted, found) {\n    super(`Not enough stations: ${found} of ${wanted}`);\n    this.name = 'NotEnoughStationsError';\n    this.wanted = wanted;\n    this.found = found;\n  }\n}\n\nasync function fillRow(userId, count, api) {\n  const row = new Map();\n  const add = (stations) => {\n    for (const station of stations) {\n      if (row.size === count) {\n        return;\n      }\n      if (!row.has(station.id)) {\n        row.set(station.id, station);\n      }\n    }\n  };\n\n  add(await api.getFollowedStations(userId));\n  if (row.size < count) {\n    const { region } = await api.getUser(userId);\n    add(await api.getPopularStations(region));\n  }\n  if (row.size < count) {\n    throw new NotEnoughStationsError(count, row.size);\n  }\n  return [...row.values()];\n}\n\nconst stationRow = { fillRow, NotEnoughStationsError };\nexport default stationRow;\n",
+      "nodes": [
+        {
+          "id": "d1-an-error-class",
+          "title": "Give too few stations an error class",
+          "anchor": {
+            "lineStart": 1,
+            "lineEnd": 1,
+            "snippet": "class NotEnoughStationsError extends Error {"
+          },
+          "why": "The start page hides this row but offers a second try after a failed request. With a class it can tell the two cases apart with instanceof, and it reads the numbers from two fields.",
+          "alternative": "Throw a plain Error with a good message.",
+          "tradeoff": "The start page would have to compare the text, which breaks when somebody changes a word."
+        },
+        {
+          "id": "d2-the-row-is-a-map",
+          "title": "Keep the row in a Map",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "const row = new Map();"
+          },
+          "why": "One value answers three questions: whether an id is in the row, how many places are taken, and which order the stations have.",
+          "alternative": "An array for the row and a Set for its ids.",
+          "tradeoff": "It works as well, but every station has to be added in two places."
+        },
+        {
+          "id": "d3-stop-when-full",
+          "title": "Stop when the row is full",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "if (row.size === count) {"
+          },
+          "why": "The row never gets longer than count, so nothing has to be cut off at the end.",
+          "alternative": "Add everything and return the first count stations.",
+          "tradeoff": "The result is the same. A long list would be read to its end for nothing."
+        },
+        {
+          "id": "d4-the-first-entry-stays",
+          "title": "Let the first entry stay",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "if (!row.has(station.id)) {"
+          },
+          "why": "The id decides, not the object and not the name. The check looks at the whole row, so it does not matter which list the first entry came from. A later entry is only skipped and stays as it was.",
+          "alternative": "Call row.set for every station.",
+          "tradeoff": "The order would be right, but a later entry would replace the earlier one."
+        },
+        {
+          "id": "d5-ask-only-when-places-are-left",
+          "title": "Ask again only when places are left",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "if (row.size < count) {"
+          },
+          "why": "At this point the double entries are gone, so the size is the number of places that are taken. Users who follow enough stations cause one request instead of three.",
+          "alternative": "Start all requests at once with Promise.all.",
+          "tradeoff": "A user who follows few stations would see the row earlier. All others would cause two requests for nothing, and a failed one would cost them a full row."
+        },
+        {
+          "id": "d6-one-number-for-both",
+          "title": "Use the same number in the error",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "throw new NotEnoughStationsError(count, row.size);"
+          },
+          "why": "The code gets here only when both lists were read to the end. The size is then the number of different stations in the two lists together.",
+          "alternative": "Add the lengths of the two lists.",
+          "tradeoff": "A station that is there twice would count twice, and the error could report as many stations as were wanted."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "class NotEnoughStationsError extends Error {\n  constructor(wanted, found) {\n    super(`Not enough stations: ${found} of ${wanted}`);\n    this.name = 'NotEnoughStationsError';\n    this.wanted = wanted;\n    this.found = found;\n  }\n}\n\n// Hands out one station after the other.\nasync function* stationsFor(userId, api) {\n  yield* await api.getFollowedStations(userId);\n  // The code from here on runs only when somebody asks for one more station.\n  const { region } = await api.getUser(userId);\n  yield* await api.getPopularStations(region);\n}\n\nasync function fillRow(userId, count, api) {\n  const row = new Map();\n  for await (const station of stationsFor(userId, api)) {\n    if (!row.has(station.id)) {\n      row.set(station.id, station);\n    }\n    if (row.size === count) {\n      return [...row.values()];\n    }\n  }\n  throw new NotEnoughStationsError(count, row.size);\n}\n\nconst stationRow = { fillRow, NotEnoughStationsError };\nexport default stationRow;\n",
+      "nodes": [
+        {
+          "id": "d1-a-source-that-waits",
+          "title": "Let a generator hand out the stations",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "async function* stationsFor(userId, api) {"
+          },
+          "why": "It knows where stations come from and in which order. Everything about the row stays in fillRow.",
+          "alternative": "Ask for both lists in fillRow, as approach 1 does.",
+          "tradeoff": "Less to know about generators, but every further list needs another condition."
+        },
+        {
+          "id": "d2-the-next-request-needs-a-reason",
+          "title": "Send the next request on demand",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "const { region } = await api.getUser(userId);"
+          },
+          "why": "This line runs only when the loop asks for a station after the last followed one. No condition is needed for it.",
+          "alternative": "Pass count to the generator and compare there.",
+          "tradeoff": "The generator would have to know about double entries to count correctly."
+        },
+        {
+          "id": "d3-leaving-the-loop",
+          "title": "Leave the loop when the row is full",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "return [...row.values()];"
+          },
+          "why": "A return inside for await also ends the generator, so nothing after the current station runs.",
+          "alternative": "Read everything first and cut the row afterwards.",
+          "tradeoff": "The generator would then always send all requests."
+        },
+        {
+          "id": "d4-the-end-means-too-few",
+          "title": "Read the end of the loop as too few",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "throw new NotEnoughStationsError(count, row.size);"
+          },
+          "why": "A full row leaves the function inside the loop. The code after the loop runs only when both lists are used up.",
+          "alternative": "Check the size once more before the throw.",
+          "tradeoff": "It does no harm, but this check could never be false."
+        }
+      ]
+    }
+  }
+}

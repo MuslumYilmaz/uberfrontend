@@ -1,0 +1,57 @@
+{
+  "id": "react-shuffle-and-deal-cards",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "96a1bbc0a5bc7d96d592a43f9d2482a26eb0595fe2b8c4c8730379813d859605",
+  "pageHash": "6b86a304e3e0f264cb53b6e5071498307bda103a5a11569a2a842f538002ecf4",
+  "checksHash": "0dadc5d7e65e40dbe147bca1d14a7e6b442056a5bd42ba7a422bf3dd29fbe50b",
+  "reviewedAt": "2026-12-24",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Twenty wrong solutions are kept as fixtures, and each of them fails. The two that pass are unusual: one shares the place in the deck between tables that get the same deck, and one ignores the order of the ranks that it gets.",
+    "A5": "An exception. The suits come in two different orders, and the sizes of the deck and of the hand vary. Only the ranks come in the usual order in both decks, so a wrong solution passes only when it ignores the list that it gets.",
+    "B4": "The order of the given lists is checked with the suits, and the independence of the tables with shuffles at two tables and deals at two. What is left out are the two rare cases named under A4."
+  }
+}

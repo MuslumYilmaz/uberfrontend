@@ -147,7 +147,8 @@ export type FrameworkTestStepType =
   | 'removeClass'
   | 'expectLabelled'
   | 'expectDescription'
-  | 'expectCorner';
+  | 'expectCorner'
+  | 'setText';
 
 /**
  * Finds elements the way a user or a screen reader does instead of by CSS selector: by role and accessible name
@@ -187,8 +188,12 @@ export type FrameworkTestStep = {
   /**
    * key: when the page does not cancel the key, do what a browser does: a Tab moves focus to the next element in tab
    * order, and an Enter on a button or a link clicks it. A key step without a selector is pressed where focus is.
+   * drag with `through`: the press moves focus as a browser's does, to the nearest focusable element around the target
+   * or away from the one that had it.
    */
   defaultAction?: boolean;
+  /** drag with `through`: the press begins this many CSS pixels beside the centre of the target. */
+  offset?: { x?: number; y?: number };
   count?: number;
   attribute?: string;
   className?: string;
@@ -225,14 +230,16 @@ export type FrameworkTestStep = {
   rows?: number;
   /**
    * expectIndented: the element the target must start further right than. expectCentered: the element the target must
-   * be centred in; the frame when left out.
+   * be centred in, inside its borders and scroll bars; the frame, inside its scroll bars, when left out.
    */
   than?: { selector?: string; by?: FrameworkTestLocator };
+  /** expectCentered: only across (x) or only down (y); both when left out. */
+  axis?: 'x' | 'y';
   /**
-   * drag: the element the press is released over. dragDrop: the element the dragged target is dropped on. fileDrag:
-   * the element the pointer moves to (relatedTarget).
+   * drag: the element the press is released over, with `through` also a point `offset` CSS pixels beside its centre.
+   * dragDrop: the element the dragged target is dropped on. fileDrag: the element the pointer moves to (relatedTarget).
    */
-  to?: { selector?: string; by?: FrameworkTestLocator };
+  to?: { selector?: string; by?: FrameworkTestLocator; offset?: { x?: number; y?: number } };
   /**
    * drag: the elements the pointer passes over, in order, between the press and the release over `to`. With it (empty
    * too) the pointer travels with the button down and each element gets the out, leave, over, enter and move events a
@@ -240,7 +247,7 @@ export type FrameworkTestStep = {
    * drag is a press and a release only. dragDrop: the elements the dragged target passes over before `to`, each getting
    * dragenter and dragover, then dragleave as it moves on.
    */
-  through?: { selector?: string; by?: FrameworkTestLocator }[];
+  through?: { selector?: string; by?: FrameworkTestLocator; offset?: { x?: number; y?: number } }[];
   /**
    * fileDrag and chooseFiles: the files, made of zero bytes at the given sizes. fileDrag also drags `text` as
    * text/plain, and like a browser shows the files only on drop; before it, only `types` lists them.
@@ -363,6 +370,8 @@ export interface Question {
   pressureModeAsset?: string;
   /** A merge request to review before the fixes, as in GitLab's technical interview (see review-mode.model.ts). */
   reviewModeAsset?: string;
+  /** Set when that review reads an AI assistant's changes or pull requests, so the page can name it before the asset loads. */
+  reviewModeFormat?: 'changes' | 'pulls';
   /** One short quote from a Premium task, shown on its lock page so a visitor can judge the format before paying. */
   previewSample?: QuestionPreviewSample;
   incidentCard?: TriviaIncidentCard;

@@ -919,6 +919,22 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     return delay(25).then(() => laidOutRects(elements, attempt + 1));
   };
 
+  // The part of a box in which its content stands: inside its borders and its scroll bars, which take room on some
+  // systems and none on others. An inline element has no such part, and the root element gives the size of the window
+  // for it, so their whole box counts.
+  const insideOf = (node: Element, rect: DOMRect): { left: number; top: number; width: number; height: number } => {
+    const box = node as HTMLElement;
+    if (box === document.documentElement || !box.clientWidth || !box.clientHeight || !box.offsetWidth || !box.offsetHeight) return rect;
+    const across = rect.width / box.offsetWidth;
+    const down = rect.height / box.offsetHeight;
+    return {
+      left: rect.left + box.clientLeft * across,
+      top: rect.top + box.clientTop * down,
+      width: box.clientWidth * across,
+      height: box.clientHeight * down,
+    };
+  };
+
   const queryElement = (step: FrameworkTestStep) => {
     const rawIndex = Number(step?.index);
     const index = Math.max(0, Number.isFinite(rawIndex) ? rawIndex : 0);
@@ -1201,9 +1217,15 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     };
     return poll();
   };
+  /** The centre of an element, or a point `offset` CSS pixels beside it. */
+  const pointOn = (at: Element, offset?: { x?: number; y?: number }) => {
+    const box = at.getBoundingClientRect();
+    return { x: box.left + box.width / 2 + Number(offset?.x ?? 0), y: box.top + box.height / 2 + Number(offset?.y ?? 0) };
+  };
   // The init of one pointer or mouse event, built fresh each time: no object spread in this code, which runs inside
   // the check frame, where the production build's spread helper does not exist. The pointer is the mouse, id 1: a page
-  // that captures it on pointerdown throws for id 0, a pointer no browser has. The position is the centre of `at`.
+  // that captures it on pointerdown throws for id 0, a pointer no browser has. The position is the centre of `at`, or
+  // `point` when it is given.
   const pointerInit = (
     at: Element,
     button: number,
@@ -1211,8 +1233,8 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     keys: FrameworkTestStep,
     related: Element | null,
     bubbles: boolean,
+    point: { x: number; y: number } = pointOn(at),
   ): PointerEventInit => {
-    const box = at.getBoundingClientRect();
     return {
       bubbles,
       cancelable: bubbles,
@@ -1223,8 +1245,8 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       isPrimary: true,
       button,
       buttons,
-      clientX: box.left + box.width / 2,
-      clientY: box.top + box.height / 2,
+      clientX: point.x,
+      clientY: point.y,
       shiftKey: keys.shift === true,
       ctrlKey: keys.ctrl === true,
       metaKey: keys.meta === true,
@@ -1242,8 +1264,13 @@ function opaqueChildBootstrap(config: ChildConfig): void {
   // released over the last, a frame apart so the page renders between events as it does under a hand. Synthetic events
   // cannot be captured, so setPointerCapture is stood in for while the drag runs: once the page captures the pointer,
   // every later pointer and mouse event goes to the captured element, with got- and lostpointercapture around it, and
-  // the click goes there too, as browsers send it.
-  const dragAlong = (start: Element, stops: Element[], keys: FrameworkTestStep): Promise<void> => {
+  // the click goes there too, as browsers send it. The pointer stays at the point of its last move until the release,
+  // also when the page has moved the element under it by then.
+  const dragAlong = (
+    start: Element,
+    stops: { at: Element; offset?: { x?: number; y?: number } }[],
+    keys: FrameworkTestStep,
+  ): Promise<void> => {
     const PointerCtor = window.PointerEvent || MouseEvent;
     const proto = Element.prototype;
     const setCapture = proto.setPointerCapture;
@@ -1251,6 +1278,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     const hasCapture = proto.hasPointerCapture;
     let captured: Element | null = null;
     let announced: Element | null = null;
+    let point = { x: 0, y: 0 };
     proto.setPointerCapture = function (this: Element) { captured = this; };
     proto.releasePointerCapture = function (this: Element) { if (captured === this) captured = null; };
     proto.hasPointerCapture = function (this: Element) { return captured === this; };
@@ -1261,14 +1289,14 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     };
     const announce = (at: Element) => {
       if (announced === captured) return;
-      if (announced) announced.dispatchEvent(new PointerCtor('lostpointercapture', pointerInit(at, 0, 0, keys, null, true)));
-      if (captured) captured.dispatchEvent(new PointerCtor('gotpointercapture', pointerInit(at, 0, 0, keys, null, true)));
+      if (announced) announced.dispatchEvent(new PointerCtor('lostpointercapture', pointerInit(at, 0, 0, keys, null, true, point)));
+      if (captured) captured.dispatchEvent(new PointerCtor('gotpointercapture', pointerInit(at, 0, 0, keys, null, true, point)));
       announced = captured;
     };
     const send = (target: Element, at: Element, name: string, button: number, buttons: number, related: Element | null) => {
       const bubbles = !/(enter|leave)$/.test(name);
-      const init = pointerInit(at, button, buttons, keys, related, bubbles);
-      target.dispatchEvent(name.indexOf('pointer') === 0 ? new PointerCtor(name, init) : new MouseEvent(name, init));
+      const init = pointerInit(at, button, buttons, keys, related, bubbles, point);
+      return target.dispatchEvent(name.indexOf('pointer') === 0 ? new PointerCtor(name, init) : new MouseEvent(name, init));
     };
     const arrive = (element: Element, from: Element | null, buttons: number) => {
       if (from) {
@@ -1291,16 +1319,25 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     let current = start;
     const moves: (() => void)[] = [
       () => {
+        point = pointOn(start, keys.offset);
         arrive(start, null, 0);
         move(start, 0);
       },
       () => {
+        point = pointOn(start, keys.offset);
         send(start, start, 'pointerdown', 0, 1, null);
-        send(start, start, 'mousedown', 0, 1, null);
+        const allowed = send(start, start, 'mousedown', 0, 1, null);
+        // With defaultAction, the focus goes where a browser's press takes it: to the nearest element around the press
+        // that can have it, or away from the one that had it.
+        if (!allowed || keys.defaultAction !== true) return;
+        let holder: Element | null = start;
+        while (holder && !canHoldFocus(holder)) holder = holder.parentElement;
+        if (holder) moveFocus(holder as HTMLElement); else leaveFocus();
       },
     ];
-    for (const stop of stops) {
+    for (const { at: stop, offset } of stops) {
       moves.push(() => {
+        point = pointOn(stop, offset);
         // A captured pointer moves without leaving or entering anything: the captured element keeps it.
         if (!captured && stop !== current) arrive(stop, current, 1);
         move(stop, 1);
@@ -1717,6 +1754,12 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       element.classList.toggle(className, type === 'addClass');
       return Promise.resolve();
     }
+    if (type === 'setText') {
+      // Another text in the target, as content that changes brings it: styles made for one text show here. For a static
+      // page; in a framework task the framework owns its texts.
+      element.textContent = String(step.text ?? '');
+      return Promise.resolve();
+    }
     if (type === 'click') {
       const clickable = element as HTMLElement;
       if (typeof clickable.click !== 'function') throw new Error(`${target} is not clickable`);
@@ -1830,25 +1873,28 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       const other = queryElement(destination);
       if (!other) throw new Error(`${describeTarget(destination)} was not found`);
       if (Array.isArray(step.through)) {
-        const stops: Element[] = [];
+        const stops: { at: Element; offset?: { x?: number; y?: number } }[] = [];
         for (const stop of step.through) {
           const waypoint = { selector: stop?.selector, by: stop?.by } as FrameworkTestStep;
           const found = queryElement(waypoint);
           if (!found) throw new Error(`${describeTarget(waypoint)} was not found`);
-          stops.push(found);
+          stops.push({ at: found, offset: stop?.offset });
         }
-        stops.push(other);
-        return dragAlong(element, stops, step).then(() => delay(50));
+        stops.push({ at: other, offset: step.to?.offset });
+        // Where the pointer goes is read from the boxes, so the page has to be laid out first, here and below.
+        return laidOutRects([element, other]).then(() => dragAlong(element, stops, step)).then(() => delay(50));
       }
-      const PointerCtor = window.PointerEvent || MouseEvent;
-      // The press and the release happen at the centres of the two elements, so a page that hit-tests the pointer
-      // position finds them; pointerInit makes the pointer the mouse, id 1.
-      element.dispatchEvent(new PointerCtor('pointerdown', pointerInit(element, 0, 1, step, null, true)));
-      element.dispatchEvent(new MouseEvent('mousedown', pointerInit(element, 0, 1, step, null, true)));
-      other.dispatchEvent(new PointerCtor('pointerup', pointerInit(other, 0, 0, step, null, true)));
-      other.dispatchEvent(new MouseEvent('mouseup', pointerInit(other, 0, 0, step, null, true)));
-      commonAncestor(element, other).dispatchEvent(new MouseEvent('click', pointerInit(other, 0, 0, step, null, true)));
-      return delay(50);
+      return laidOutRects([element, other]).then(() => {
+        const PointerCtor = window.PointerEvent || MouseEvent;
+        // The press and the release happen at the centres of the two elements, so a page that hit-tests the pointer
+        // position finds them; pointerInit makes the pointer the mouse, id 1.
+        element.dispatchEvent(new PointerCtor('pointerdown', pointerInit(element, 0, 1, step, null, true)));
+        element.dispatchEvent(new MouseEvent('mousedown', pointerInit(element, 0, 1, step, null, true)));
+        other.dispatchEvent(new PointerCtor('pointerup', pointerInit(other, 0, 0, step, null, true)));
+        other.dispatchEvent(new MouseEvent('mouseup', pointerInit(other, 0, 0, step, null, true)));
+        commonAncestor(element, other).dispatchEvent(new MouseEvent('click', pointerInit(other, 0, 0, step, null, true)));
+        return delay(50);
+      });
     }
     if (type === 'dragDrop') {
       // An HTML drag and drop of the target onto `to`, passing over `through` on the way, as a browser runs one:
@@ -2021,20 +2067,23 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     }
     if (type === 'expectCentered') {
       // The target's box centred in `than`, or in the frame when it is left out, within a pixel across and down: a
-      // dialog in the viewport, an icon in its button. Any way of centring passes, since only the boxes are read.
+      // dialog in the viewport, an icon in its button. Any way of centring passes, since only the boxes are read. With
+      // `axis`, only across (x) or only down (y).
       const reference = step.than ? { selector: step.than.selector, by: step.than.by } as FrameworkTestStep : null;
       const other = reference ? queryElement(reference) : null;
       if (reference && !other) throw new Error(`${describeTarget(reference)} was not found`);
       finishAnimations([element]);
       return laidOutRects(other ? [element, other] : [element]).then(([own, theirs]) => {
-        const outer = theirs || { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+        // The frame counts inside its scroll bars as well: a box fixed to the window is centred in what they leave.
+        const frame = document.scrollingElement || document.documentElement;
+        const outer = other && theirs ? insideOf(other, theirs) : { left: 0, top: 0, width: frame.clientWidth, height: frame.clientHeight };
         const across = own.left + own.width / 2 - (outer.left + outer.width / 2);
         const down = own.top + own.height / 2 - (outer.top + outer.height / 2);
         const within = reference ? describeTarget(reference) : 'the frame';
-        if (Math.abs(across) > 1) {
+        if (step.axis !== 'y' && Math.abs(across) > 1) {
           throw new Error(`${target} sits ${Math.round(Math.abs(across))}px ${across > 0 ? 'right' : 'left'} of the centre of ${within}`);
         }
-        if (Math.abs(down) > 1) {
+        if (step.axis !== 'x' && Math.abs(down) > 1) {
           throw new Error(`${target} sits ${Math.round(Math.abs(down))}px ${down > 0 ? 'below' : 'above'} the centre of ${within}`);
         }
       });

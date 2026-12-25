@@ -11821,6 +11821,1858 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-ai-assistant-three-changes-two-orders',
+    questionId: 'react-ai-assistant-three-changes',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['the way the server answered', 'each with its own reason']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-ai-assistant-three-changes-two-orders',
+      title: 'Follow two orders at once',
+      why: buildProgressAwareWhy(snapshot, 'These checks mark an order while an earlier one still waits for the server, which refuses 1044 and 1046. The second check also marks 1044 again, after its refusal.'),
+      actions: [
+        'In the preview, mark 1044 and then 1045 within a second, and watch both rows until both answers are in.',
+        'Find the lines that run when an answer arrives, and list every row that each of them can change.',
+        'Write a test that marks two orders and has the server refuse the first one.'
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-ai-assistant-three-changes-page',
+    questionId: 'react-ai-assistant-three-changes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['stays where the server put it']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-ai-assistant-three-changes-page',
+      title: 'Compare the page with the request',
+      why: buildProgressAwareWhy(snapshot, 'This check reads which order is in which row when the page opens, marks orders 1043 and 1044, and reads the rows again after the server accepts one and refuses the other.'),
+      actions: [
+        'Read the comments in src/api.ts: they say what the order of the list means.',
+        'Open the three diffs again and name the part of the request each one answers.'
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-ai-assistant-three-changes-default',
+    questionId: 'react-ai-assistant-three-changes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-ai-assistant-three-changes-default',
+      title: 'Start from your three verdicts',
+      why: buildProgressAwareWhy(snapshot, 'The checks start from the page as the assistant left it, so they fail until your verdicts are in the code.'),
+      actions: [
+        'Open your notes on the three changes and make the code match them, one change at a time.',
+        'Try each change in the preview with two orders, not one.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-by-value',
+    questionId: 'react-feature-flag-component',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ["until a flag's own answer is in"]),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-by-value',
+      title: 'Give each state its own output',
+      why: buildProgressAwareWhy(snapshot, 'This check reads Passengers and Payment while they wait, and again after their answers, which come at different times.'),
+      actions: [
+        'Name every state a Flag can be in, from the first render on, and what the page should show in each.',
+        'seat-picker answers after 0.4 seconds and split-payment after 1.6. When the seat buttons appear, Payment should still show its placeholder.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-one-request',
+    questionId: 'react-feature-flag-component',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one request per flag']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-one-request',
+      title: 'Find out who asks, and when',
+      why: buildProgressAwareWhy(snapshot, 'This check counts the lines of the request list while the page loads, while the summary opens during a request, and after it opens again.'),
+      actions: [
+        'Run the preview and read the request list: each flag should be there once.',
+        'Three passengers appear in the same moment. What can the second one know about the request of the first?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-failed-request',
+    questionId: 'react-feature-flag-component',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['after a failed request']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-failed-request',
+      title: 'Follow bike-spaces from the failure to the second answer',
+      why: buildProgressAwareWhy(snapshot, 'This check waits for the failed request, opens the trip summary, closes it before the second answer comes, and then reads Bikes.'),
+      actions: [
+        'After the failure, open the summary and watch the request list: it should grow by one line, not by none and not by several.',
+        'Close the summary while that line says waiting, and see whether Bikes still gets the answer.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-override-everywhere',
+    questionId: 'react-feature-flag-component',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['in every place of its own flag']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-override-everywhere',
+      title: 'Follow one override across the page',
+      why: buildProgressAwareWhy(snapshot, 'This check overrides two flags while the summary is open, opens the summary again, and then goes back to Server value.'),
+      actions: [
+        'With the summary open, set seat-picker to Off. Four places should change in the same moment, and Payment should not.',
+        'Go back to Server value and compare the request list before and after.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-override-early',
+    questionId: 'react-feature-flag-component',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['before the answer or after a failure']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-override-early',
+      title: 'Set an override while the page is still loading',
+      why: buildProgressAwareWhy(snapshot, 'This check sets split-payment to On before its answer is in, waits for that answer, and goes back to Server value. It also overrides bike-spaces after its request failed.'),
+      actions: [
+        'Set split-payment to On right after the preview starts, and watch Payment when the request list says off.',
+        'List every line in your code that can change what a Flag shows, and what each one does while an override is set.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-default',
+    questionId: 'react-feature-flag-component',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-default',
+      title: 'Start with one flag in one place',
+      why: buildProgressAwareWhy(snapshot, 'The checks begin by waiting for a flag to show its answer, so they all fail until a Flag follows the server.'),
+      actions: [
+        'Make Payment follow split-payment: the placeholder first, then the right version.',
+        'Then look at seat-picker, which three passengers use at the same time, and read the request list.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-attempts',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['starts the first attempt', 'counts any error', 'doubles the wait', 'stops after maxAttempts']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-attempts',
+      title: 'Compare the moments at which attempts start',
+      why: buildProgressAwareWhy(snapshot, 'These checks note when each attempt starts and when the promise settles, on a clock that only the test moves.'),
+      actions: [
+        'Take an operation that always fails, baseDelay 100 and maxDelay 1000. Write down the start times you expect and compare them with the list in the failed check.',
+        'Go through a call with maxAttempts 1 and count the attempts and the waits.',
+        'Try an operation that throws before it returns a promise, one that returns 0, and one that fails with an AbortError although nobody aborted.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-decisions',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['shouldRetry returns false', 'gives the operation the number']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-decisions',
+      title: 'Check what the two functions of the caller receive',
+      why: buildProgressAwareWhy(snapshot, 'The caller passes in two functions, operation and shouldRetry. These checks read their arguments and what happens after shouldRetry returns false.'),
+      actions: [
+        'Log what operation and shouldRetry receive during three failed attempts, once with an operation that rejects and once with one that throws. Compare it with the task.',
+        'Look at which error the promise rejects with after shouldRetry returned false, and at what time.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-cancel',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['already aborted', 'abort during a wait', 'abort during an attempt', 'error of its own', 'ask shouldRetry any more']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-cancel',
+      title: 'Follow one abort through your code',
+      why: buildProgressAwareWhy(snapshot, 'These checks abort before the call, in a wait and while an attempt runs. They read when the promise rejects, with what, and which functions of the caller are still called.'),
+      actions: [
+        'Find out which line of your code runs at the moment of the abort, and how long it takes until the promise rejects.',
+        'Let an attempt go on after the abort, once with a late result and once with a late error, and see what your code does with each.',
+        'Check what the promise rejects with when the attempt fails because of the abort.',
+        'If the message of a failed check is only the reason of the abort, such as "page closed", a promise was rejected and nothing handled it. Look for a promise or an async function that nobody waits for.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-leftovers',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['leaves no timer', 'leaves no listener']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-leftovers',
+      title: 'Look for what is left when the call is over',
+      why: buildProgressAwareWhy(snapshot, 'These checks end calls in different ways. Then they count the timers that still run out and the listeners that are still on the signal.'),
+      actions: [
+        'List every way in which your promise can settle. For each one, note what happens to the timer and to the listeners you added.',
+        'Read the message of the failed check: it names each ending, and the number says how many timers or listeners were left after it.',
+        'Let the running attempt fail after the abort and see whether your code starts a timer then.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-apart',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['at the same time apart']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-apart',
+      title: 'Look for something that two calls share',
+      why: buildProgressAwareWhy(snapshot, 'This check runs three calls at once. Two of them use one signal and are cancelled. The third has to go on as if it were alone.'),
+      actions: [
+        'Note where each value of a call is kept or changed, and which of these places a second call would use too.',
+        'Start two calls with the same signal, one a little after the other, and check that both reject at the moment of the abort.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-default',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-default',
+      title: 'Begin without the signal',
+      why: buildProgressAwareWhy(snapshot, 'The attempts and the waits can be written and tested before anything is cancelled.'),
+      actions: [
+        'Get a call without a signal to work first: the first attempt, the waits, and the two reasons to give up.',
+        'Then go through the call step by step and ask at each step what has to happen if the signal aborts right there.',
+        'At the end, note what each step has started or added, and when it has to go away again.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-four-pull-requests-review-orders',
+    questionId: 'react-four-pull-requests-review',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['each show the right order']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-four-pull-requests-review-orders',
+      title: 'Read the list again after every step',
+      why: buildProgressAwareWhy(snapshot, 'This check changes the order several times and borrows two tools on the way. After each step it reads the rows again.'),
+      actions: [
+        'Do the same in the preview, and compare every row with the expected behavior on the page.',
+        'Name the place where the list is kept, and find every line that can change it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-four-pull-requests-review-labels',
+    questionId: 'react-four-pull-requests-review',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['on the shelf and no others', 'ticking the box']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-four-pull-requests-review-labels',
+      title: 'Look at one row of each label',
+      why: buildProgressAwareWhy(snapshot, 'These checks count the buttons that work, borrow tools and click in other rows. They also read the list with the box ticked and without it.'),
+      actions: [
+        'In the preview, find one row of each of the four labels. Look at the whole row, first without the box and then with it.',
+        'Search the code for status, and list every place that decides something from it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-four-pull-requests-review-default',
+    questionId: 'react-four-pull-requests-review',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-four-pull-requests-review-default',
+      title: 'Start from your four verdicts',
+      why: buildProgressAwareWhy(snapshot, 'The checks read the page with all four pull requests merged, so they fail until the code matches the expected behavior on the page.'),
+      actions: [
+        'Take one pull request that you blocked, and write down the case that goes wrong before you change a line.',
+        'Try that case in the preview, repair it, and run the checks again.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-wide',
+    questionId: 'react-feed-card-grid',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['three columns, two rows']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-wide',
+      title: 'Measure the cards on a wide page',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 1280 px wide with texts that are longer than the given ones. It counts the columns and rows, and compares where the cards in a row start and end.'),
+      actions: [
+        'Make the preview as wide as you can, and count the columns and the rows.',
+        'Make one text in the given data five times as long. See whether the cards beside it follow, and whether the text stays in its card.',
+        'Inspect the element with the class card: is it as high as its row, or is only something around it?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-phone',
+    questionId: 'react-feed-card-grid',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a phone']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-phone',
+      title: 'Look at the page as a phone shows it',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 375 px wide, counts the columns, and looks for anything that is wider than the page.'),
+      actions: [
+        'Make the preview as narrow as you can, and count the columns.',
+        'If the page scrolls sideways, find the first element that sticks out, and which of your widths it follows.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-waiting',
+    questionId: 'react-feed-card-grid',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one request at the start']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-waiting',
+      title: 'Follow the first request',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the page before the first answer, right after the failure, and again a second later. It looks for the messages and for cards, counts the requests, and checks that a screen reader announces the failure.'),
+      actions: [
+        'Run the preview again and write down what the page shows from the start until the failure.',
+        'Look at the line that counts the requests, right after the failure and some seconds later.',
+        'Inspect the elements around the message after the failure: what tells a screen reader that its text is new?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-cards',
+    questionId: 'react-feed-card-grid',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['each with its whole text, its id and its time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-cards',
+      title: 'Read one card after the other',
+      why: buildProgressAwareWhy(snapshot, 'This check reads six cards in order: the text, the id, the shown time and the dateTime of the time element. The server sends other sightings here, two of them with very long texts.'),
+      actions: [
+        'Bring the cards on the screen and compare the first one with the example under Expected behavior.',
+        'Find two sightings from the same day. Does the later one come first?',
+        'Inspect a time element in the browser, and compare its text and its dateTime with createdAt.',
+        'Make one text in the given data five times as long. Can you read all of it without scrolling inside the card?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-try-again',
+    questionId: 'react-feed-card-grid',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['sends one more request']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-try-again',
+      title: 'Follow one click on Try again',
+      why: buildProgressAwareWhy(snapshot, 'This check lets two requests fail. It clicks Try again after each failure, reads the page while the next request runs, and reads it again when the cards are there.'),
+      actions: [
+        'Click Try again and look at the page before the answer comes: which messages are there, which are not, and what tells a screen reader about the new one?',
+        'Set failures to 2 in src/api.ts and click Try again after each failure. Does the second one look like the first one?',
+        'Compare the messages and the number of requests before a click, right after it and when the cards are there.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-default',
+    questionId: 'react-feed-card-grid',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-default',
+      title: 'Start with the local cards',
+      why: buildProgressAwareWhy(snapshot, 'The checks look for elements with the classes card and card-text. The two layout checks can already pass with the local sightings; the other three need the server.'),
+      actions: [
+        'Finish step 1 first: six cards in the preview, then the layout.',
+        'Then go on to step 2, and run the preview again to see the first request fail.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-level-1',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['level 1: ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-level-1',
+      title: 'Start with level 1: the later levels are built on it',
+      why: buildProgressAwareWhy(snapshot, 'A test of level 1 fails. These tests open wristbands, move money, make calls that must be refused, and look at the balance after each step.'),
+      actions: [
+        'Ask for the balance before and after a refused call, and use the same id again afterwards.',
+        'Compare the exact value each call returns with the page: true, false, null or a number.',
+        'Try an amount equal to the balance, one above it, the id constructor, and two ledgers next to each other.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-level-2',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 95,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['level 2: ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-level-2',
+      title: 'Level 2: compare the ranking with one you work out by hand',
+      why: buildProgressAwareWhy(snapshot, 'A test of level 2 fails. Three things can be wrong: the numbers, the order, or which wristbands are in the list.'),
+      actions: [
+        'Write down the activity of each wristband after every call, refused calls included, and compare it with the numbers you return.',
+        'Rank activities with a different number of digits, such as 90 and 105.',
+        'Open three wristbands in an order that is not alphabetical, give them equal activity, and ask for two.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-level-3',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['level 3: ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-level-3',
+      title: 'Level 3: follow one gift from the offer to its end',
+      why: buildProgressAwareWhy(snapshot, 'A test of level 3 fails. Take one gift and write down the balance and the activity of both wristbands before the offer, after it, after accept, and 60,000 ms after the offer.'),
+      actions: [
+        'Leave a gift alone and ask for the balance of the sender 59,999 ms and 60,000 ms after the offer. Make spend or offer the first call at that time as well.',
+        'Accept the same gift twice, and let a third wristband try it.',
+        'Look at mostActive while the gift waits, after it was accepted, and after another gift is over.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-level-4',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['level 4: ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-level-4',
+      title: 'Level 4: look at waiting gifts and at the past',
+      why: buildProgressAwareWhy(snapshot, 'A test of level 4 fails. These tests combine wristbands while gifts wait, use the closed id again, and ask for balances at earlier times.'),
+      actions: [
+        'Combine two wristbands while one gift from the closed one and one gift to it are waiting. Then accept one of them, let the other one end, and check every balance.',
+        'Ask balanceAt for the millisecond before and the exact time of each event: open, offer, accept, the end of a gift, combine.',
+        'Call balance at several times, write the answers down, and ask balanceAt for the same times later. The two lists must be equal.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-default',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-default',
+      title: 'Go level by level and make level 1 pass first',
+      why: buildProgressAwareWhy(snapshot, 'Every test name starts with its level, and the tests of a level call no method of a later one.'),
+      actions: [
+        'Read all four levels first, then decide what level 1 stores for each wristband.',
+        'Write open, add, spend and balance, run the tests, and look only at the names that start with Level 1.',
+        'Go on to the next level when all tests of the level before it pass.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-kind',
+    questionId: 'js-promisify',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['true or left out', 'arguments alone', 'follows the promise']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-kind',
+      title: 'Check which kind of function your code sees',
+      why: buildProgressAwareWhy(snapshot, 'These checks pass the option in every allowed way. For a plain function they read what it receives and what becomes of its result.'),
+      actions: [
+        'Call promisify without options, with an empty object and with takesCallback true. Log which kind your code sees each time.',
+        'Promisify a plain function that logs everything it receives, and compare this with the arguments of the call.',
+        'Try a plain function that returns 0, one that returns nothing, and an async function that throws.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-callback',
+    questionId: 'js-promisify',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['to its callback', 'every argument', 'first one is falsy', 'gets as its error']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-callback',
+      title: 'Compare what goes in with what comes out',
+      why: buildProgressAwareWhy(snapshot, 'These checks record what fn receives. Then they call the callback with different values and read how the promise settles.'),
+      actions: [
+        'Log what fn receives for a call without arguments, with one argument, and with six arguments that include undefined.',
+        'Call the callback without arguments, with null and 0, and with a string as the error. Write down what should happen in each case and compare it with what your promise does.',
+        'Let fn return a number before it calls the callback, and see which of the two values the promise resolves with.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-outcome',
+    questionId: 'js-promisify',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['an error that fn throws', 'first outcome']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-outcome',
+      title: 'Follow a throw from fn to the caller',
+      why: buildProgressAwareWhy(snapshot, 'In these checks fn throws before it has called the callback or after it, or it calls the callback twice.'),
+      actions: [
+        'Let fn throw in its first line, once for each kind of function. Find out whether your call throws, the promise rejects, or the promise stays pending.',
+        'Let fn call the callback and throw in the next line. Find the line of your code that decides how the promise settles, and check whether a later line can change it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-calls',
+    questionId: 'js-promisify',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['its own result', 'once per call']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-calls',
+      title: 'Look at when fn runs and what calls share',
+      why: buildProgressAwareWhy(snapshot, 'One check counts the runs of fn before a call, when the call returns and after a second call. The other starts three calls and finishes them in another order.'),
+      actions: [
+        'Log a line inside fn and one right after the call, and check which comes first.',
+        'Note where your code keeps the promise and the functions that settle it, and which of these places a second call would use too.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-this',
+    questionId: 'js-promisify',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['the this of the call']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-this',
+      title: 'Compare this in both functions',
+      why: buildProgressAwareWhy(snapshot, 'This check stores one promisified function on two objects and calls it on each of them.'),
+      actions: [
+        'Store your new function on an object, call it there, and log this inside the new function and inside fn.',
+        'Where the two differ, look at what stands between them. Do this for both kinds of function.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-input',
+    questionId: 'js-promisify',
+    priority: 75,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['is not a function']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-input',
+      title: 'Look at the moment of the exception',
+      why: buildProgressAwareWhy(snapshot, 'This check passes values that are not functions to promisify and never calls what it returns.'),
+      actions: [
+        'Write a line that contains only the call of promisify with a string, and see what this line does.',
+        'Try undefined, a number and an empty object too, and look at the type of the error.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-default',
+    questionId: 'js-promisify',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-default',
+      title: 'Begin with one argument and a callback',
+      why: buildProgressAwareWhy(snapshot, 'The callback half works on its own, so you can write and test it before the plain functions.'),
+      actions: [
+        'Get a function with one argument and a callback to work first, with one result and one error.',
+        'Go on with other numbers of arguments, then with plain functions.',
+        'At the end, go through the task line by line and ask what your code does when fn throws.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-wide',
+    questionId: 'react-landing-page-design-spec',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['as the design says on a wide page']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-wide',
+      title: 'Measure the wide layout',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 1680 px wide with other texts, and the text of one card is very long. It measures where the hero, the strip, the cards and the numbers start, how wide they are, how high the three cards are, and where they end.'),
+      actions: [
+        'Make the preview at least 1440 px wide; the dark bar says how wide it is. Then compare the edges of your content with those of the header.',
+        'Look at the hero. Do the picture and the text stand beside each other, or does one of them start below the other?',
+        'Inspect the hero, a card and a number in the browser, and compare their widths and the spaces between them with the design.',
+        'Make one card text in `src/content.ts` twenty times as long, so that it is longer than your screen is high. Look at the cards beside it and at the end of the long text.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-1440',
+    questionId: 'react-landing-page-design-spec',
+    priority: 128,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A page exactly 1440 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-1440',
+      title: 'Look at the page at exactly 1440 px',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out exactly 1440 px wide, the first width with the wide layout. It measures where the hero, the cards and the numbers start and how wide they are.'),
+      actions: [
+        'Make the preview exactly 1440 px wide; the dark bar says how wide it is. Is the picture on the left and the text beside it, and are there three columns?',
+        'Make the preview slowly wider and narrower. At which width does your layout change?',
+        'Compare the left edges of the picture and the text with the two numbers that the page gives for 1440 px.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-phone',
+    questionId: 'react-landing-page-design-spec',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a phone']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-phone',
+      title: 'Look at the page as a phone shows it',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 375 px wide, with a very long text in one card. It reads the order of the parts and the spaces that the design names for a phone, and it looks for anything that is wider than the page.'),
+      actions: [
+        'Make the preview 375 px wide, and read the page from top to bottom. Is the order the one of the design?',
+        'Measure the space in the hero and the space between two cards. The design has other numbers for a phone than for a wide page.',
+        'If the page scrolls sideways, find the first element that sticks out on the right.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-320',
+    questionId: 'react-landing-page-design-spec',
+    priority: 118,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a page 320 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-320',
+      title: 'Make the phone narrower',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide. It looks for anything that is wider than the page, and then it measures the hero, a card and a number.'),
+      actions: [
+        'Make the preview 320 px wide. If the page scrolls sideways, find the first element that sticks out on the right.',
+        'Measure the space on the left and on the right of a card at 375 px and at 320 px. The design has one number for both.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-1000',
+    questionId: 'react-landing-page-design-spec',
+    priority: 116,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Between the two layouts']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-1000',
+      title: 'Look at a page between a phone and a wide screen',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 1000 px wide. The columns are your choice there, so it looks only at the two sides: no part of the hero, no card and no number may come closer than 20 px to the edge of the page.'),
+      actions: [
+        'Make the preview 1000 px wide and compare the content with the header. Do both start and end at the same place?',
+        'Make the preview slowly narrower, from 1200 px down to 376 px. At which width does the space on the sides change?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-strip',
+    questionId: 'react-landing-page-design-spec',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The partner strip']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-strip',
+      title: 'Look at the strip second by second',
+      why: buildProgressAwareWhy(snapshot, 'This check uses three partners on a page 2000 px wide. It stops the strip, measures the names at 0 seconds and shortly before the first and the second round end, and looks whether the strip still moves after many rounds. Then it goes back to second 5, starts the strip and stops it again.'),
+      actions: [
+        'Take three partners out of `src/content.ts`, pause the strip, and show it at second 0, 14.5 and 15 with the field in the dark bar. Second 0 and second 15 should look the same, and at 14.5 the strip should be full up to its right edge.',
+        'Watch the strip for two rounds, which take 30 seconds with three partners. Do the names always move to the left, and is there no scroll bar below them?',
+        'Read the word after `Strip` in the dark bar before and after a click on the button. It should change between `moving` and `paused`, and the names should stay where they are.',
+        'Inspect the names in the browser. How many times would a screen reader read each one?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-strip-seven',
+    questionId: 'react-landing-page-design-spec',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With seven partners']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-strip-seven',
+      title: 'Add one partner',
+      why: buildProgressAwareWhy(snapshot, 'This check uses seven partners on a page 1000 px wide. It stops the strip, and measures the names at 0 seconds and shortly before the first round ends.'),
+      actions: [
+        'Add one partner in `src/content.ts`, pause the strip, and show it at second 0, 34.5 and 35 with the field in the dark bar. Second 35 should look like second 0, and at 34.5 the strip should be full up to its right edge.',
+        'Do the same with three partners and with six. After how many seconds does each strip look as it did at the start?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-numbers',
+    questionId: 'react-landing-page-design-spec',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The numbers wait']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-numbers',
+      title: 'Scroll away in the middle of the count',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the numbers before they are on the screen, about one second after they come on it, when the count has to be over, and after scrolling away and back. At the end it starts the page again while the numbers are on the screen. It uses other values than your page.'),
+      actions: [
+        'Tick `Less motion` in the dark bar and remove the tick, which starts the page again. Wait three seconds at the top, and then scroll down to the numbers. Do they start at `0`?',
+        'Scroll away while they count, wait three seconds and come back. Are they complete, and do they stand still?',
+        'Watch the commas, the unit and the decimals while the numbers change, and not only at the end.',
+        'Scroll down to the numbers, tick `Less motion` there and remove the tick. The page starts again with the numbers on the screen. Do they count?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-less-motion',
+    questionId: 'react-landing-page-design-spec',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With less motion the strip']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-less-motion',
+      title: 'Read the page with less motion',
+      why: buildProgressAwareWhy(snapshot, 'This check starts the page with less motion and with other numbers. It reads the numbers before they are on the screen, looks at the strip, clicks `Play partners`, and reads the numbers again after a scroll down to them.'),
+      actions: [
+        'Tick `Less motion` in the dark bar, and look for the numbers in the inspector before you scroll to them. What do they say?',
+        'Scroll down to them. Do they stand still, or do they start to count?',
+        'Read the word after `Strip` in the dark bar, and see whether the button still starts the strip.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-film',
+    questionId: 'react-landing-page-design-spec',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The film opens']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-film',
+      title: 'Open the film twice',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the film, clicks the sound button several times, and closes the film with the sound on, first with `Close` and then with Escape. After each of them it opens the film again and reads what the player was told.'),
+      actions: [
+        'Open the film. Does it move, and does the line under it say that the sound is off?',
+        'Compare the text of the button with that line after every click.',
+        'Turn the sound on, close the film and open it again, once with `Close` and once with Escape. What does the line say now?',
+        'Inspect the dialog while the film is open. How does a screen reader learn that it must not read the page behind it?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-film-close',
+    questionId: 'react-landing-page-design-spec',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Escape and Close']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-film-close',
+      title: 'Use the film with the keyboard only',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the film and presses Escape at once. Then it opens the film again and clicks `Close`. After each of them it looks for a player on the page and reads where the focus is.'),
+      actions: [
+        'Reach `Watch the film` with the Tab key, open it with Enter and press Escape at once. Press Enter once more: does the film open again?',
+        'Do the same with `Close` instead of Escape. Each of the two ways can fail on its own.',
+        'Search the page in the browser for `film-player` before you open the film and after you close it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-default',
+    questionId: 'react-landing-page-design-spec',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-default',
+      title: 'Start with what does not move',
+      why: buildProgressAwareWhy(snapshot, 'The checks find the parts of the page by their class names, such as `hero-text` and `card`. The layout checks need no motion and no film.'),
+      actions: [
+        'Put every text from `src/content.ts` on the page first, with the class names of the design.',
+        'Then do the phone layout and the wide layout, and run the checks for the first time.',
+        'Add the strip, the counting and the film one after another.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-cells',
+    questionId: 'react-floor-plan-editor',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Draws every open cell of both plans']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-cells',
+      title: 'Compare the plan on the page with src/plans.ts',
+      why: buildProgressAwareWhy(snapshot, 'This check shows the March plan on a wide page. It counts the buttons, reads the names of seven open cells from the first to the last, looks for a button in the place of a wall, and compares the places of some cells, first without devices and then with a row full of them. After that it shows the June plan and compares places again.'),
+      actions: [
+        'Inspect the first and the last cell of the third row in the browser. Compare their names with the row and the column you see.',
+        'Count the buttons in the fourth row, and compare it with the same row in src/plans.ts.',
+        'Make the preview as wide as you can. Does the first open cell of the first row stand above the third cell of the third row, also when you fill the third row with devices?',
+        'Compare one name character by character with the example on the page.',
+        'Click `Show the June plan`. Count the buttons in the fourth row, and look whether the cells still stand under each other.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-place',
+    questionId: 'react-floor-plan-editor',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Places the chosen device']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-place',
+      title: 'Follow one cell through several clicks',
+      why: buildProgressAwareWhy(snapshot, 'This check places devices of every type and direction, and removes some of them while another device is chosen. It reads the lists, the names and the marks in between.'),
+      actions: [
+        'Place a lamp, then choose another type and another direction. Do the lists show your choice, and do the mark and the name of the lamp still say the same?',
+        'Click the mark of a device while another type is chosen. What does the cell show after the first click, and what after the second one?',
+        'Place devices in the first and the last column of several rows. Does each click change one cell and no other?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-counts',
+    questionId: 'react-floor-plan-editor',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Counts the devices in total']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-counts',
+      title: 'Read the summary after each click',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the summary before the first click, and again after devices are placed, chosen and removed.'),
+      actions: [
+        'Place two speakers and remove one. After each click, compare the numbers with what you see on the plan.',
+        'Compare the words, the commas and the order with the form on the page.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-save-load',
+    questionId: 'react-floor-plan-editor',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Loads the saved layout in place']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-save-load',
+      title: 'Compare the plan at the save with the plan after the load',
+      why: buildProgressAwareWhy(snapshot, 'This check loads before the first save. Then it saves three layouts one after another, the last one empty, changes the devices after each save, and loads. After the first load of a saved layout it places a device without a new choice, and before the second one it reopens the editor.'),
+      actions: [
+        'Run the preview again, place one device and click Load layout before you save anything. Then save a plan without devices, place one, and load.',
+        'Save devices of every type and every direction, and read the stored text under the editor. Does it say everything that you see on the plan, and can each part of it mean only one thing?',
+        'After a save, place and remove a few devices, click Reopen the editor and then Load layout. Compare every cell with the plan at the time of the save.',
+        'Choose a device and a direction, load a layout, and click an empty cell. Is the new device the one you chose?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-other-plan',
+    questionId: 'react-floor-plan-editor',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Leaves out the devices whose cells']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-other-plan',
+      title: 'Follow one device through a change of the plan',
+      why: buildProgressAwareWhy(snapshot, 'This check places devices on cells that are walls in June, goes to the June plan and back, saves in June and loads in March. At the end it removes a device on the June plan while two others are left out. After each step it reads the walls, the devices and the summary.'),
+      actions: [
+        'Place a device in row 2, column 8. Go to the June plan and back, and compare the plan and the summary at each step.',
+        'Follow this device through your code: where is it while the June plan has a wall in its place?',
+        'On the June plan, place a device in row 4, column 5 and save. Go to the March plan, change something, and load. Which walls, which devices and which numbers do you expect?',
+        'Remove a device on the June plan while others are left out. Is it the device you clicked, and are the others back on the March plan?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-phone',
+    questionId: 'react-floor-plan-editor',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a page 320 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-phone',
+      title: 'Look at the plan as a phone shows it',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide, first without devices, then with one, and then with a whole row of them. It measures every column and every row, and at the end some cells of the June plan.'),
+      actions: [
+        'Make the preview as narrow as you can, and fill the third row with devices. Does the page scroll sideways, or a part of it?',
+        'Look at the first open cell of the first row. Does it stand above the third column of the third row?',
+        'Inspect a cell in the last column, and read its width and its height.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-default',
+    questionId: 'react-floor-plan-editor',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-default',
+      title: 'Start with the empty plan',
+      why: buildProgressAwareWhy(snapshot, 'Every check looks for the open cells first. It finds a cell by the start of its aria-label, such as Row 1, column 3.'),
+      actions: [
+        'Draw the March plan first, with a name for every open cell and with the walls in their places.',
+        'Then follow the requirements from top to bottom, and run the checks after each of them.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-deal',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Builds each deck suit by suit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-deal',
+      title: 'Compare the first hands with the given lists',
+      why: buildProgressAwareWhy(snapshot, 'This check deals three hands at table 1 and two at table 3, without a shuffle. After each deal it reads the names under the hand, the text of every card and the next card.'),
+      actions: [
+        'Run the preview again and deal twice at table 1. Which card does the second hand start with, and does each card on the table stand in the same place in the line of names?',
+        'Deal at table 3. src/App.tsx says which suits and ranks its deck has. Which card has to come first, and how many cards does the deck have?',
+        'Look at an ace, a 10 and a king. Does each of them show its whole rank and the symbol of its suit?',
+        'Compare the line with the next card with the examples on the page, before the first deal and after it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-look',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a page 320 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-look',
+      title: 'Look at the cards on a narrow page',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide and deals three hands at table 1 and one at table 2. Then it measures every card, reads its text colour, and looks whether something scrolls sideways.'),
+      actions: [
+        'Make the preview as narrow as you can and deal at table 2. Can you scroll the page or the hand sideways?',
+        'Inspect the first and the last card of a hand. How wide and how high is each of them with its border?',
+        'Deal three times at table 1. The last two of the five cards are hearts. Which cards are red on your page?',
+        'Read the computed color of the card element itself, and not of the rank or the symbol inside it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-shuffle',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Shuffle clears the hand']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-shuffle',
+      title: 'Follow the cards through several shuffles',
+      why: buildProgressAwareWhy(snapshot, 'This check shuffles table 1 three times. After the first shuffle it deals seven hands and looks for cards that still follow each other as in a new deck. At table 2 it deals the whole deck as one hand after each of eleven shuffles, looks for every card, and reads the counts under the hand.'),
+      actions: [
+        'Deal once at table 1 and shuffle. What do the hand, the names and the next card say now?',
+        'After a shuffle, deal on at table 1 until the deck ends. Is there a part of the deck where the cards still follow each other as in a new one?',
+        'Shuffle and deal at table 2 about ten times. Is each of the eight cards there once every time? Do the counts of different hands, first cards and last cards go up?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-hand-size',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A new hand size counts']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-hand-size',
+      title: 'Change the hand size between two deals',
+      why: buildProgressAwareWhy(snapshot, 'This check deals two cards at table 3, then four, then one. It reads the hand and the next card after every new size and after every deal.'),
+      actions: [
+        'Choose 2 cards per hand, deal, and choose 4. Has anything on the table changed before you deal again?',
+        'Now deal. The line said which card comes next. Does the hand start with it?',
+        'Deal hands of 2, 4 and 1 cards. After each deal, compare the next card on the page with the number of cards dealt so far.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-tables',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['What happens at one table']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-tables',
+      title: 'Watch the tables that you do not touch',
+      why: buildProgressAwareWhy(snapshot, 'This check shuffles table 2 and deals at table 3, which was never shuffled. Then it shuffles tables 1 and 2 and deals on. At the end it changes the hand size of table 3 and looks at the hand of table 1.'),
+      actions: [
+        'Run the preview again, shuffle table 2 and deal at table 3. Which three cards do you expect there?',
+        'Shuffle table 1, deal there, and change the hand size of table 3 a few times. Does the hand of table 1 stay the same?',
+        'Look at what src/App.tsx gives to tables 2 and 3, and follow it through your code.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-end',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When the deck runs out']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-end',
+      title: 'Deal past the last card',
+      why: buildProgressAwareWhy(snapshot, 'This check deals twelve hands at table 1. It shuffles table 2 and deals its whole deck twice. Then it shuffles table 3 and deals there until its eight cards have come round several times.'),
+      actions: [
+        'Deal eleven times at table 1 and compare the hand with the example on the page. Deal once more: which card has to come first?',
+        'Shuffle table 2 and deal twice. Every hand there ends with the last card of the deck. Is the second hand the same as the first one, and what is the next card after each deal?',
+        'Shuffle table 3 and deal twelve times. Does the number of different hands stop at 8?',
+        'Shuffle table 3, deal once, choose 8 cards per hand and deal again. Is each of the eight cards there once?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-default',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-default',
+      title: 'Start with one hand at table 1',
+      why: buildProgressAwareWhy(snapshot, 'Every check deals or shuffles first. Then it finds the cards by the class card and reads the names in the line under the hand.'),
+      actions: [
+        'Build the deck and deal one hand at table 1 first, so that five cards and their names are on the page.',
+        'Then follow the requirements from top to bottom, and run the checks after each of them.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-fill-list-from-two-sources-order',
+    questionId: 'js-fill-list-from-two-sources',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['followed stations first', 'exactly count']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fill-list-from-two-sources-order',
+      title: 'Compare the row with the two lists',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare the ids in the row, one after the other, with the ids that should be there.'),
+      actions: [
+        'Take the numbers of the failing line and write the expected row on paper. Then log your row and find the first place where the two differ.',
+        'Log the row once after the followed stations and once at the end.',
+        'Try a user who follows no station, one who follows exactly enough, and one who follows too many.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fill-list-from-two-sources-double-entries',
+    questionId: 'js-fill-list-from-two-sources',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['both lists', 'one list holds it twice', 'first entry of an id']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fill-list-from-two-sources-double-entries',
+      title: 'Follow a double entry through your code',
+      why: buildProgressAwareWhy(snapshot, 'In these checks a station appears twice: once in each list, or twice in the same list, with one name or with two.'),
+      actions: [
+        'Find the line that decides whether a station goes into the row. Log what it compares, for the first entry and for the second one.',
+        'Try a station that only the popular list holds twice, then one that only the followed list holds twice.',
+        'Give the two entries different names and see which name ends up in the row.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fill-list-from-two-sources-requests',
+    questionId: 'js-fill-list-from-two-sources',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['each request once', 'without another request', 'leaves a place free']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fill-list-from-two-sources-requests',
+      title: 'Write down which requests your code sends',
+      why: buildProgressAwareWhy(snapshot, 'These checks note every request and its argument, or they read a row whose followed list holds a station twice.'),
+      actions: [
+        'Log the name and the argument of every request. Do this for a row that the followed stations fill and for one that they do not fill.',
+        'Go to the line that decides about the next request, and log the numbers that it compares.',
+        'Do the same with a followed list that holds one station twice.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fill-list-from-two-sources-too-few',
+    questionId: 'js-fill-list-from-two-sources',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['too few different', 'wanted and found']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fill-list-from-two-sources-too-few',
+      title: 'Look at the error as the start page sees it',
+      why: buildProgressAwareWhy(snapshot, 'These checks ask for more stations than there are. They read how the promise settles, the class of the error, its name and its two numbers.'),
+      actions: [
+        'Ask for five stations when there are two. Log whether the promise resolves or rejects, and with what.',
+        'Log the name of the error, and test it with instanceof, once with Error and once with your class.',
+        'Count the different stations of a failing case by hand, and compare this number with the two numbers in your error.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fill-list-from-two-sources-failed-request',
+    questionId: 'js-fill-list-from-two-sources',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['failed request']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fill-list-from-two-sources-failed-request',
+      title: 'Let one request fail at a time',
+      why: buildProgressAwareWhy(snapshot, 'In this check one of the three requests rejects. The check counts how often that request was sent and looks at the value that reaches the caller.'),
+      actions: [
+        'Make each of the three requests reject in turn, and log what the caller gets.',
+        'Go through your code and look for every place where a rejection is caught, replaced or lost.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fill-list-from-two-sources-arrays',
+    questionId: 'js-fill-list-from-two-sources',
+    priority: 75,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['changes neither']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fill-list-from-two-sources-arrays',
+      title: 'Compare the lists before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'This check fills a row. Then it compares the two lists that the api returned, and every station in them, with what they were before.'),
+      actions: [
+        'Log both lists before the call and after it, and note what is different.',
+        'Look up each array method that your code calls on one of these lists, and check whether it returns something new or changes the array itself.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fill-list-from-two-sources-default',
+    questionId: 'js-fill-list-from-two-sources',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fill-list-from-two-sources-default',
+      title: 'Begin with a row that both lists fill',
+      why: buildProgressAwareWhy(snapshot, 'The order of the row does not need the other rules, so you can write and test it first.'),
+      actions: [
+        'Get a row right for a user who follows two stations and needs two more.',
+        'Go on with long lists and with double entries. Then write the error class.',
+        'At the end, read the task line by line and ask for each line which request your code sends and when.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'css-center-div-unknown-size-tall',
+    questionId: 'css-center-div-unknown-size',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['taller than its board']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-center-div-unknown-size-tall',
+      title: 'Look at both ends of the message that does not fit',
+      why: buildProgressAwareWhy(snapshot, 'These checks read board 3 in a narrow window and in a wide one, before and after scrolling. The message has to start at the top edge of the board and stand in the middle across, and its last line has to be reachable. In the narrow window, board 2 is made as low as board 3. It has to scroll too, and its message has to start at the top edge.'),
+      actions: [
+        'Compare the top of the message with the top edge of board 3. When the message starts above the board, nobody can scroll to its first line.',
+        'Ask what your rules do when the message leaves no free space: does half of the missing space go above the board?',
+        'Scroll to the end. The board has to scroll, not the message, and the last line has to be inside the board.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'css-center-div-unknown-size-size',
+    questionId: 'css-center-div-unknown-size',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['as large as its text needs']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-center-div-unknown-size-size',
+      title: 'Let the text decide how large the message is',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the size of the messages in a window 1024 pixels wide and in one 375 pixels wide: the short one stays small, and the long ones stop at 80% of their board. In the wide window, message 1 also gets a shorter and a longer text.'),
+      actions: [
+        'Look at the dark box of message 1. It has to end shortly after its text, on every side. Then change this text in the inspector of the browser. Does the box change with it?',
+        'A limit is not a size. The 80% counts for a long text only, and a short text never gets there.',
+        'Check what your 80% is taken from. Board 3 is narrower than the others, so its message is narrower too.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'css-center-div-unknown-size-middle',
+    questionId: 'css-center-div-unknown-size',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['in the middle']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-center-div-unknown-size-middle',
+      title: 'Find the rule that knows one text or one window',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare the space on all four sides of messages 1 and 2, in a wide window, in a narrow one and on a low board. In the wide window, message 1 also gets a shorter and a longer text.'),
+      actions: [
+        'Find out which direction is wrong, across or down, and which of your rules is responsible for it.',
+        'When only one window, one board or one text is right, look for a number that you measured, or for a rule that names one board.',
+        'Change the text of message 1 in the inspector of the browser. Is the box still in the middle when it is smaller or larger?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'css-center-div-unknown-size-default',
+    questionId: 'css-center-div-unknown-size',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'css-center-div-unknown-size-default',
+      title: 'Start with the short message on board 1',
+      why: buildProgressAwareWhy(snapshot, 'Without your rules, every message is as wide as its board and stands at the top. A box that fills its board leaves no space to share on its sides.'),
+      actions: [
+        'Get message 1 as small as its text first, and then into the middle, across and down.',
+        'Use no number for the size of a message or of a board, and no rule that names one board.',
+        'Then make the window narrow for message 2, and scroll board 3 from its first line to its last one.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-chat-rooms-join',
+    questionId: 'react-chat-rooms',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Joins with a name']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-chat-rooms-join',
+      title: 'Compare two rooms with what the server knows',
+      why: buildProgressAwareWhy(snapshot, 'This check tries a name of spaces, and then joins with spaces around a name. It reads the buttons, the heading, the people and the messages of the first room, and after a click those of Tool shed.'),
+      actions: [
+        'Join as Cleo, with a space before and after the name. Compare the line with the people with the example on the page, character by character.',
+        'Open Tool shed. Compare its people and its messages with src/garden.ts: who is in the room, in which order, and who has written?',
+        'Inspect the buttons in the browser. What does aria-current say on each of them, before and after a click?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-chat-rooms-change',
+    questionId: 'react-chat-rooms',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Shows the room that was opened last']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-chat-rooms-change',
+      title: 'Open a room and leave it before it has loaded',
+      why: buildProgressAwareWhy(snapshot, 'This check opens Compost while the first room is loading, and Watering while Compost is loading. Then it clicks Watering once more, sends a message there, opens Tool shed for a moment, and goes back to Compost. After each step it reads the heading, the people and the messages, also while a room is still loading.'),
+      actions: [
+        'Click Compost, and Watering right after it. Watch the heading, the people and the messages until the line under the chat says 0.',
+        'Do the same the other way round: first Watering, then Compost. What does the page show when the people are in and the messages are not?',
+        'Take the last answer that comes in. Which room is it about, and which room is open at that moment?',
+        'Click the button of the open room. What does the page show when all answers are in?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-chat-rooms-send',
+    questionId: 'react-chat-rooms',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Sends with Enter and with Send']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-chat-rooms-send',
+      title: 'Send two messages in a row in the slow room',
+      why: buildProgressAwareWhy(snapshot, 'This check sends with the button and with Enter, tries a text of spaces with both, and sends a second message before the answer to the first one. It reads the field after each step and counts the messages. At the end it opens Watering again and reads it while it is loading and after that.'),
+      actions: [
+        'In Compost, send two messages right after each other and type a third text. What does the field hold after each answer?',
+        'Count the messages when the line under the chat says 0. Is each of the two there once, and in the right order?',
+        'Open another room and come back. Does the page say that the room is loading until its people and its messages are both in? Are the messages the same as before?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-chat-rooms-on-its-way',
+    questionId: 'react-chat-rooms',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Keeps a message in the room']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-chat-rooms-on-its-way',
+      title: 'Follow one message while you change the room',
+      why: buildProgressAwareWhy(snapshot, 'This check joins as Nora. It sends a message in Watering, opens another room and comes back before the answer. Then it sends one in Compost, scrolls up in another room before the answer, reads that room again after it, and goes back. At the end it opens Compost once more and sends at once, if the page allows it.'),
+      actions: [
+        'Send a message in Compost, click Watering right after it, and scroll up there. Does anything change in Watering until the line under the chat says 0? Then open Compost.',
+        'Send a message in Watering, and click Tool shed and Watering as fast as you can. How often does the message stand there?',
+        'Open Compost and send a message before its list is there, if your page allows it. How often does this message stand in the list when all answers are in?',
+        'Look at your state at the moment of the answer. Which room do the messages in it belong to, and have they come in yet?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-chat-rooms-newest',
+    questionId: 'react-chat-rooms',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Shows the newest message after']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-chat-rooms-newest',
+      title: 'Watch the list while you open, scroll, type and send',
+      why: buildProgressAwareWhy(snapshot, 'This check opens two rooms with twelve messages each in a window of 900 by 480 pixels. It scrolls to the first message, opens the second room, scrolls up again, types and sends. After each step it looks which message is in view.'),
+      actions: [
+        'Make the preview so low that the messages of a room do not fit. Does the list scroll, or the page? Can you reach the first message?',
+        'Scroll to the top and type a letter. Then send the text. When does the list move, and can you read the whole new message?',
+        'Scroll to the top and open another room. Where does its list start?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-chat-rooms-phone',
+    questionId: 'react-chat-rooms',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a phone 320 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-chat-rooms-phone',
+      title: 'Look at the chat as a phone shows it',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 pixels wide and 560 pixels high. It measures the buttons of the rooms and tries to scroll them sideways, opens Watering and Seed swap, measures the line with the people and the message with a file name in both, and scrolls the list to its end.'),
+      actions: [
+        'Make the preview as narrow as you can. Does the page scroll sideways, or the list, or the buttons of the rooms?',
+        'Open Watering. It has the most people and a message with a file name. Can you read both from the first letter to the last one?',
+        'Scroll the list to its end. Can you see the four rooms, the heading, the last message and the field at the same time?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-chat-rooms-default',
+    questionId: 'react-chat-rooms',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-chat-rooms-default',
+      title: 'Start with the name and the list of the rooms',
+      why: buildProgressAwareWhy(snapshot, 'Every check joins first and then looks for the buttons of the rooms. It finds the fields and buttons by their labels, and the messages by the class message.'),
+      actions: [
+        'Read src/chatApi.ts. Then make the form work, and show the four rooms in its place.',
+        'After that, follow the requirements from top to bottom, and run the checks after each of them.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-bottom-sheet-opens',
+    questionId: 'react-bottom-sheet',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Each button opens its own sheet']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-bottom-sheet-opens',
+      title: 'Open both sheets, one after the other',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the trail sheet in a window 840 px high and looks at its upper edge, its width, its name, the backdrop and the focus. Then it changes the height, switches to the weather sheet and back without closing one, and measures again.'),
+      actions: [
+        'Open `Weather`, which has little content. Is its upper edge on the line `1,500 m`, and does the sheet reach the bottom of the window?',
+        'Open `Trail` and change its height. Go back to the button `Weather` with Shift and Tab and press Enter, then do the same with `Trail`. At which height does it come back?',
+        'Inspect the sheet in the accessibility panel of the browser. Which role and which name does it have?',
+        'Look at `document.activeElement` in the console right after a sheet has opened.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-bottom-sheet-follows',
+    questionId: 'react-bottom-sheet',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['the upper edge keeps its distance']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-bottom-sheet-follows',
+      title: 'Compare the orange bar with the path of the pointer',
+      why: buildProgressAwareWhy(snapshot, 'This check moves the pointer from half to the top of the window, down to `1,100 m` and up again. Then it drags from full, once down and back, and once by a few pixels, held below the middle of the handle. After each of them it reads the orange bar.'),
+      actions: [
+        'Press the handle, move the mouse fast to the top of the window and hold it there. Where is the upper edge of the sheet?',
+        'Go on to `1,100 m` without letting go. Is the handle under the pointer again?',
+        'Move the pointer by a few pixels right after the press. Does the sheet move by the same few pixels, or does it jump?',
+        'Do the same from full, and hold the handle near its lower edge.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-bottom-sheet-click',
+    questionId: 'react-bottom-sheet',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A click or Enter on the handle']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-bottom-sheet-click',
+      title: 'Write down every event that the handle gets',
+      why: buildProgressAwareWhy(snapshot, 'This check changes the height with clicks, with a press that moves by two pixels, and with Enter. Then it drags the sheet to full twice, lets go once over the handle and once above the sheet, and uses the handle again after each drag. At the end it brings the weather sheet to full. It also measures the width of the trail sheet, at half and at full.'),
+      actions: [
+        'Log every pointer event and every click on the handle, with its position. Compare a press that moves by one or two pixels with a drag.',
+        'Drag the sheet to full and let go over the handle. Does it stay at full?',
+        'Drag again, let go above the sheet, and then press Enter. Does the first press count?',
+        'Read the name of the handle after each step, and compare the height of `Weather` at full with that of `Trail`.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-bottom-sheet-closes',
+    questionId: 'react-bottom-sheet',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Close, Escape and a press outside']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-bottom-sheet-closes',
+      title: 'Watch the number behind Sheets closed',
+      why: buildProgressAwareWhy(snapshot, 'This check closes the sheets with `Close`, with Escape and with a press outside, and reads `Sheets closed` and the focus after each. It also presses Escape while no sheet is open, and makes presses that begin in the sheet.'),
+      actions: [
+        'Press Escape before the first sheet is open and again after one was closed. Does the number stay the same?',
+        'Click a line of the content, then press Escape. Does the sheet still close?',
+        'Press on a line of the content, move the mouse to the map above the sheet and let go there. Do the same with the handle.',
+        'After each closing, press Tab. Does the focus go on from the button that opened the sheet?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-bottom-sheet-release',
+    questionId: 'react-bottom-sheet',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When the pointer lets go']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-bottom-sheet-release',
+      title: 'Let go over different lines of the map',
+      why: buildProgressAwareWhy(snapshot, 'This check starts drags at half and at full, one of them up and back down, and lets go over the lines `1,800 m`, `1,600 m`, `1,300 m`, `1,200 m` and `1,100 m`, and a little above and below `1,700 m`. It measures the upper edge after each one, and reads `Sheets closed` and the focus when the sheet has closed.'),
+      actions: [
+        'Let go over each of these lines, once from half and once from full. Write down which of the three positions is nearest, and compare it with the sheet.',
+        'Drag from full straight down to `1,100 m`. Is the sheet gone, and did `Sheets closed` go up by one?',
+        'Does the sheet reach the right position for a moment and then leave it? Look at the events that come after the release.',
+        'After a drag that closes the sheet, press Tab. Does the focus go on from the button that opened it?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-bottom-sheet-content',
+    questionId: 'react-bottom-sheet',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The content scrolls to its last line']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-bottom-sheet-content',
+      title: 'Use the trail sheet at both heights',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks `Show in feet`, scrolls the trail to `Shore of Heron Lake` at half and at full, and presses on the content and on the title and moves the pointer up and down.'),
+      actions: [
+        'Scroll to the last line at half. Can you read `Shore of Heron Lake`, and are the handle and `Close` still there?',
+        'Go to `Show in feet` with the Tab key and press Enter. Which element has the focus afterwards?',
+        'Drag the sheet once by its handle. Then press on the content and move the mouse, and do the same with the title. Does the orange bar get longer?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-bottom-sheet-default',
+    questionId: 'react-bottom-sheet',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-bottom-sheet-default',
+      title: 'Start with a sheet that stands still',
+      why: buildProgressAwareWhy(snapshot, 'Every check opens a sheet first and looks for the element with the class `sheet`, so all of them fail until it is there.'),
+      actions: [
+        'Draw the backdrop, the sheet with its handle, the title, `Close` and the content, and place them with the styles at the end of src/App.css.',
+        'Make it stand at half, and let `Close` and the handle work with a click. Add the drag after that.',
+        'Open both sheets at two heights of the preview, and compare the upper edge with the lines on the map.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-seat-picker-plan',
+    questionId: 'react-seat-picker',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Draws every seat as a button']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-seat-picker-plan',
+      title: 'Compare the plan with src/hall.ts on a narrow page',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide, with one booking in the storage. It counts the buttons with the class seat, reads the name of every seat in the order of the HTML, which is also the order of the Tab key, and measures every row and the seats at both of its ends, also after it has tried to scroll the plan sideways.'),
+      actions: [
+        'Count the seats of the first, the third and the last row, and compare them with src/hall.ts.',
+        'Inspect the first and the last seat of row C. Compare their names character by character with the example on the page.',
+        'Make the preview as narrow as you can. Does a row break into two lines? Does the page or the plan scroll sideways?',
+        'Inspect a seat in row C on this narrow page, and read its width and its height.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-seat-picker-choose',
+    questionId: 'react-seat-picker',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Chooses a free seat']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-seat-picker-choose',
+      title: 'Follow one seat through several clicks',
+      why: buildProgressAwareWhy(snapshot, 'This check enters a name first. Then it chooses seats and gives them back, first with the number 1 and then with the number 3, and clicks one more seat each time the number is reached. It never clicks Book, so at the end nothing may be booked.'),
+      actions: [
+        'Enter a name, leave the number at 1, click a seat, and then click another one. Which seats are chosen, what does the line under the plan say, and what stands in the list of bookings?',
+        'Choose three seats for the number 3, and give back the one that you clicked second. Do the other two stay chosen?',
+        'Inspect a free seat, once before the first click and once when the number is reached. Compare its aria-pressed and its disabled with the requirements.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-seat-picker-number',
+    questionId: 'react-seat-picker',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Keeps the choice when the number grows']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-seat-picker-number',
+      title: 'Write down your clicks, then change the number',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses seats in an order that is not the order of the hall. It makes the number larger, smaller and larger again, and reads the chosen seats after each change.'),
+      actions: [
+        'Choose four seats for the number 4, the last row first, and write down the order. Then choose the number 2. Which two seats should be left, and which two are?',
+        'Now choose the number 5. Is a seat chosen that you have not clicked since?',
+        'Give back the seat that you clicked first, choose it again, and make the number too small by one. Which seat should be given back now?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-seat-picker-book',
+    questionId: 'react-seat-picker',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Books only with a name']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-seat-picker-book',
+      title: 'Try the bookings that must be refused, then two good ones',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks Book with an empty form, with a name and no seat, with too few seats, and with a name of spaces, once while seats are missing and once when all of them are chosen. It also makes two bookings, and reads the list, the taken seats, the form and the message after each of them. An old message that is only hidden with a style still counts as a message.'),
+      actions: [
+        'Try each of these forms. Compare the message with the requirements, and look whether the click has changed the form or the list.',
+        'Click seat 10 and seat 9 of row C and then a seat of row A, and book them. Compare the new line in the list with the order of the hall.',
+        'After a booking, compare the name, the number, the seats, the line under the plan and the message with a page that was opened a moment ago.',
+        'Click a taken seat. Does anything on the page change?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-seat-picker-save',
+    questionId: 'react-seat-picker',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Starts with the stored bookings']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-seat-picker-save',
+      title: 'Read the stored text under the picker',
+      why: buildProgressAwareWhy(snapshot, 'This check starts with two stored bookings. It chooses two seats, looks for them in the stored text, and opens the page again without booking them. Then it makes two bookings and opens the page once more. One of them has a name that is already in the list.'),
+      actions: [
+        'Make a booking and read the stored text. Does it have the form that the page shows, and is the booking of this moment in it?',
+        'Click Open the page again. Compare the list and the taken seats with those before the click.',
+        'Choose a seat, do not book it, and open the page again. Is anything left of the choice?',
+        'Make two bookings for the same name. How many lines does the list have, before and after you open the page again?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-seat-picker-unusable-text',
+    questionId: 'react-seat-picker',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Starts without bookings']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-seat-picker-unusable-text',
+      title: 'Open the page with a text that the picker did not write',
+      why: buildProgressAwareWhy(snapshot, 'These checks open the page with {"B3":"Tomas","B4":"Tomas"} in the storage, with half of a stored text, and with "closed" in its quotes. Each time they make a booking after that. They also compare the stored text with the example on the page.'),
+      actions: [
+        'Make a booking, click Cut the stored text in half, and then Open the page again. What does the page show, and what does the console say?',
+        'Then make another booking. Does the stored text have the form that the page shows? Open the page again: is the booking there?',
+        'Follow the texts {"B3":"Tomas","B4":"Tomas"} and "closed" through your code, from the storage to the list and the plan. What does each step make of them?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-seat-picker-default',
+    questionId: 'react-seat-picker',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-seat-picker-default',
+      title: 'Start with the seats',
+      why: buildProgressAwareWhy(snapshot, 'Every check looks for the seats, and it finds them by their names, such as Row B, seat 3.'),
+      actions: [
+        'Draw the rows of src/hall.ts first, with a button and a name for every seat.',
+        'Then follow the requirements from top to bottom, and run the checks after each of them.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-hover-menu-open',
+    questionId: 'react-vanilla-hover-menu',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A panel opens after the pointer has rested']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-hover-menu-open',
+      title: 'Read the line under the page while the pointer moves',
+      why: buildProgressAwareWhy(snapshot, 'This check first moves the pointer four times over all three entries, with a short time on each, and reads the line under the page. Then it rests on Visit until the panel opens, and goes on to Learn.'),
+      actions: [
+        'Move the pointer quickly over the entries and out of the bar, and wait for a second. Do the numbers under the page change?',
+        'Then move to and fro over the entries for two or three seconds. Write down what your script starts when the pointer comes to an entry, and what becomes of it when the pointer goes on.',
+        'Rest on Visit until its panel is open, and go to Learn. Does the panel of Learn wait for 300 ms too, and is the panel of Visit gone when it opens?',
+        'Inspect aria-expanded on all three entries after each step.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-hover-menu-stay',
+    questionId: 'react-vanilla-hover-menu',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['An open panel stays while the pointer goes to its links']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-hover-menu-stay',
+      title: 'Go with the pointer from the entry to a link and back',
+      why: buildProgressAwareWhy(snapshot, 'This check opens a panel, moves onto it and over its links, waits, and comes back to the entry. Then it leaves twice: from the entry, quickly over the next entry, to the empty part of the bar, and from the panel to the page.'),
+      actions: [
+        'Move slowly from Visit down to its links and stay there for a second. The panel has to be open, and the line under the page has to say Visit 1.',
+        'Write down which of your listeners run on this way, in their order, and what each of them starts or ends.',
+        'Look at the HTML in src/menu.ts. Which elements contain the panel, and on which element is the pointer when it is between the bar and the panel?',
+        'Open Visit, move quickly over On show to the empty part of the green bar, and stay there. The panel has to stay for 300 ms and then close. Do the same from a panel to the page.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-hover-menu-click',
+    questionId: 'react-vanilla-hover-menu',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A click or a tap opens and closes a panel at once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-hover-menu-click',
+      title: 'Try the pointer and the click in every order',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on the arrow, the text and the button, and once beside the links of an open panel. It clicks right after the pointer has come from another open panel, after the pointer has opened the panel, twice in a row, and as a finger does: right after the pointer has left.'),
+      actions: [
+        'Let the pointer open a panel, go to the next entry and click at once, on its arrow or its text. Is the new panel still open a second later?',
+        'Move to an entry, click twice at once and leave the pointer there. Is the panel still closed a second later?',
+        'Open a panel with a click, go down to its links and back, and click on the entry again. Then let the pointer open a panel and click twice. Before each click, say who has opened the panel, and compare that with what your script knows.',
+        'Open a panel with a click, and click on the white space beside its links. What does your script hear about the focus, and does the panel stay? Then move away. When does it close?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-hover-menu-keys',
+    questionId: 'react-vanilla-hover-menu',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Enter opens a panel, Tab goes through its links']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-hover-menu-keys',
+      title: 'Leave the mouse alone and use Tab, Enter and Escape',
+      why: buildProgressAwareWhy(snapshot, 'This check puts the focus on Visit, waits and presses Escape while nothing is open. With Enter, Tab and Escape it opens and closes the panel, also by leaving its last link. Then the focus leaves the entry On show, and at the end Escape closes a panel that the pointer has opened.'),
+      actions: [
+        'Press Tab until Visit has the focus, wait for a second and press Escape. No panel may open, and no error may appear.',
+        'Press Enter once and Tab four times, then Enter and Shift+Tab. After each key, look at which panel is open and where the focus is.',
+        'Put the focus on Stop the menu, rest the pointer on Learn and press Escape. Which of your listeners hears the key?',
+        'After Escape, press Enter without anything in between. The same panel has to open again.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-hover-menu-place',
+    questionId: 'react-vanilla-hover-menu',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A panel stands 8 px below the bar', 'a panel is as wide as the bar too']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-hover-menu-place',
+      title: 'Compare the panel with the bar, and the page before with the page after',
+      why: buildProgressAwareWhy(snapshot, 'These two checks lay the page out 800 px and 440 px wide and open the panels. They measure the place and the width of a panel, the places of the entries and of the cards, and look at which element is on top in the middle of the panel.'),
+      actions: [
+        'Inspect the panel of Learn. Does it start at the left edge of the bar, and is it as wide as the bar when you change the width of the preview?',
+        'Watch the cards while a panel opens. Do they move, or does a part of them cover the panel?',
+        'Inspect a panel that is closed. Does it have a size?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-hover-menu-stop',
+    questionId: 'react-vanilla-hover-menu',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After the returned function has run']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-hover-menu-stop',
+      title: 'Press Stop the menu and try everything again',
+      why: buildProgressAwareWhy(snapshot, 'This check opens Visit with a click, moves to Learn and stops the menu before the 300 ms are over. Then it presses Escape, moves the focus to Visit and away again, rests on On show and clicks on two entries. It reads the line under the page, and looks whether a panel that was open has closed.'),
+      actions: [
+        'Put the focus on Stop the menu, move the pointer to Learn and press Enter at once. Do the numbers under the page change a second later?',
+        'After stopping, rest on every entry, click on every entry, go through them with Tab, and press Escape. No panel may open or close, and Escape may not move the focus.',
+        'Go through your script and count the places where it starts to listen. Then find what the returned function does about each of them.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-hover-menu-default',
+    questionId: 'react-vanilla-hover-menu',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-hover-menu-default',
+      title: 'Start with one panel that opens',
+      why: buildProgressAwareWhy(snapshot, 'Every check needs a panel that opens, by the pointer, by a click or by Enter.'),
+      actions: [
+        'Let a click open and close a panel first, with aria-expanded on the entries and hidden on the panels.',
+        'Then add the pointer, the keyboard, the place of the panels and the returned function, and run the checks after each of them.',
+        'Read the line under the page after each step. It counts every panel that opens.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

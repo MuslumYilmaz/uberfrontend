@@ -1,0 +1,58 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface AddRequest {\n  requestId: string;\n  sku: string;\n  quantity: number;\n  shownPriceMinor: number;\n}\n\ninterface SetQuantityRequest {\n  quantity: number;\n  cartRef: string;\n  baseVersion: number;\n  acceptedPriceMinor: number | null;\n}\n\ntype CartReply =\n  | { outcome: 'saved'; cart: Cart }\n  | { outcome: 'refused'; refusal: Refusal; cart: Cart };\n\ntype CheckoutReply =\n  | { outcome: 'ready'; checkoutUrl: string }\n  | { outcome: 'review'; cart: Cart };\n\ninterface CartApi {\n  summary(signal: AbortSignal): Promise<CartSummary>;\n  read(signal: AbortSignal): Promise<Cart>;\n  add(request: AddRequest): Promise<CartReply>;\n  setQuantity(sku: string, request: SetQuantityRequest): Promise<CartReply>;\n  checkout(seen: Pick<Cart, 'cartRef' | 'version' | 'totalMinor'>): Promise<CheckoutReply>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "shopping-cart-page-and-widget-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Cart requests and their replies",
+      "columns": [
+        "Request",
+        "Sends",
+        "Reply"
+      ],
+      "rows": [
+        [
+          "GET /api/cart/summary",
+          "Cookies",
+          "200 with cartRef, version and itemCount"
+        ],
+        [
+          "GET /api/cart",
+          "Cookies",
+          "200 with lines, issues and total"
+        ],
+        [
+          "POST /api/cart/lines",
+          "requestId, sku, quantity and the price the page showed",
+          "200 with the cart, 409 with a refusal"
+        ],
+        [
+          "PUT /api/cart/lines/{sku}",
+          "quantity (0 removes), cartRef, baseVersion, accepted price",
+          "200 or 409, both with the current cart"
+        ],
+        [
+          "POST /api/cart/checkout",
+          "cartRef, version and total, once nothing is pending",
+          "200 with checkoutUrl, 409 with the cart"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "The cart button, its panel and the phone",
+      "text": "On a wide screen CSS shows a button instead of the link, named \"Cart, 3 items\". It opens a popover that is not modal: Tab goes into the panel next, Escape closes it and returns the focus. After \"Add to cart\" the focus stays, and a polite status says \"Linen napkins added, 3 items in your cart\". The status also speaks once per saved or refused quantity, not once per press. Numbers that arrive from other tabs stay silent. A phone keeps the plain link: a panel would fill the screen like a second cart page, but without an address, and Back closes it only on some phones."
+    }
+  ]
+}

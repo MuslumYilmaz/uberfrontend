@@ -1,0 +1,187 @@
+{
+  "questionId": "js-retry-exponential-backoff",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Settles as work does, or rejects with signal.reason as soon as the signal aborts.\nasync function orAbort(work, signal) {\n  signal?.throwIfAborted();\n  let onAbort;\n  try {\n    return await new Promise((resolve, reject) => {\n      onAbort = () => reject(signal.reason);\n      signal?.addEventListener('abort', onAbort);\n      // resolve(work()) would tie this promise to the work, and a later reject would do nothing.\n      Promise.resolve(work()).then(resolve, reject);\n    });\n  } finally {\n    signal?.removeEventListener('abort', onAbort);\n  }\n}\n\nasync function wait(ms, signal) {\n  let timer;\n  try {\n    await orAbort(() => new Promise((resolve) => {\n      timer = setTimeout(resolve, ms);\n    }), signal);\n  } finally {\n    clearTimeout(timer);\n  }\n}\n\nexport default async function retryWithBackoff(operation, options) {\n  const { maxAttempts, baseDelay, maxDelay, shouldRetry = () => true, signal } = options;\n\n  for (let attempt = 1; ; attempt += 1) {\n    try {\n      return await orAbort(() => operation({ attempt, signal }), signal);\n    } catch (error) {\n      signal?.throwIfAborted();\n      if (attempt >= maxAttempts || !shouldRetry(error, attempt)) {\n        throw error;\n      }\n    }\n    await wait(Math.min(baseDelay * 2 ** (attempt - 1), maxDelay), signal);\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-one-helper-for-both-steps",
+          "title": "One helper for a wait and for an attempt",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "async function orAbort(work, signal) {"
+          },
+          "why": "The signal can abort during a wait or during an attempt, and the rule is the same for both: reject at once, with the reason. One helper holds that rule, so the loop does not repeat it.",
+          "alternative": "Give the wait and the attempt their own listener code.",
+          "tradeoff": "Each step is complete on its own, but the abort rule and the cleanup stand in the file twice."
+        },
+        {
+          "id": "d2-await-inside-try",
+          "title": "Await inside try, clean up in finally",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "return await new Promise((resolve, reject) => {"
+          },
+          "why": "With await, the function stays inside try until the promise settles. Then finally removes the listener, after a result, an error and an abort alike.",
+          "alternative": "Return the promise without await.",
+          "tradeoff": "finally would run at once and remove the listener before any abort could arrive."
+        },
+        {
+          "id": "d3-reject-inside-the-listener",
+          "title": "Reject inside the listener",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "onAbort = () => reject(signal.reason);"
+          },
+          "why": "The listener runs at the moment of the abort, so the promise rejects right then, however long the wait or the attempt still takes. signal.reason is the value that the caller passed to abort().",
+          "alternative": "Read signal.aborted between the steps.",
+          "tradeoff": "Less code, but the caller hears of the abort only when the current step is over."
+        },
+        {
+          "id": "d4-follow-the-work-with-then",
+          "title": "Follow the work without tying the promise to it",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "Promise.resolve(work()).then(resolve, reject);"
+          },
+          "why": "resolve and reject run only when the work has settled, so an abort can still come first. A late error of the work is handled as well: it reaches a reject that no longer has an effect, and no unhandled rejection appears.",
+          "alternative": "Call resolve(work()).",
+          "tradeoff": "Shorter, but the promise then follows the work and ignores every later reject, so an abort has to wait for the work."
+        },
+        {
+          "id": "d5-clear-the-timer",
+          "title": "Clear the timer when the wait ends early",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "clearTimeout(timer);"
+          },
+          "why": "After an abort nobody needs the timer. Clearing a timer that has already run out does nothing, so one line covers both endings.",
+          "alternative": "Let the timer run out.",
+          "tradeoff": "The promise still rejects in time, but every cancelled call keeps a timer and its memory for the rest of the wait."
+        },
+        {
+          "id": "d6-an-abort-is-not-a-failure",
+          "title": "Read the signal before judging the error",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "signal?.throwIfAborted();"
+          },
+          "why": "When the signal aborts during an attempt, orAbort rejects with the reason, and the reason lands in this catch. That is no failed attempt. The function ends here, and shouldRetry is not asked.",
+          "alternative": "Treat the reason like the error of an attempt.",
+          "tradeoff": "One line less, but shouldRetry would be asked about a call that was cancelled."
+        },
+        {
+          "id": "d7-give-up-before-the-wait",
+          "title": "Decide before the wait",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "if (attempt >= maxAttempts || !shouldRetry(error, attempt)) {"
+          },
+          "why": "Both reasons to give up are known as soon as the attempt has failed. Checking them here means the last error reaches the caller without a wait. attempt starts at 1, so >= makes exactly maxAttempts attempts.",
+          "alternative": "Check the number of attempts at the top of the loop.",
+          "tradeoff": "The caller would wait once more, only to learn that nothing else is tried."
+        },
+        {
+          "id": "d8-limit-the-doubled-delay",
+          "title": "Double first, then apply the limit",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "await wait(Math.min(baseDelay * 2 ** (attempt - 1), maxDelay), signal);"
+          },
+          "why": "The delay is computed from the number of the attempt, so there is no second variable to update. Math.min is the last operation, so no wait is ever longer than maxDelay.",
+          "alternative": "Keep a delay variable and double it after each wait.",
+          "tradeoff": "Works as well, if the limit is applied after the doubling."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default function retryWithBackoff(operation, options) {\n  const { maxAttempts, baseDelay, maxDelay, shouldRetry = () => true, signal } = options;\n\n  return new Promise((resolve, reject) => {\n    let timer;\n\n    // Every way out goes through here.\n    const finish = (settle, value) => {\n      clearTimeout(timer);\n      signal?.removeEventListener('abort', onAbort);\n      settle(value);\n    };\n    const onAbort = () => finish(reject, signal.reason);\n\n    const start = (attempt) => {\n      new Promise((done) => done(operation({ attempt, signal })))\n        .then(\n          (value) => finish(resolve, value),\n          (error) => {\n            if (signal?.aborted) {\n              return; // onAbort settles the promise.\n            }\n            if (attempt >= maxAttempts || !shouldRetry(error, attempt)) {\n              throw error;\n            }\n            // shouldRetry is the caller's code: it may have aborted the signal.\n            if (!signal?.aborted) {\n              const delay = Math.min(baseDelay * 2 ** (attempt - 1), maxDelay);\n              timer = setTimeout(start, delay, attempt + 1);\n            }\n          },\n        )\n        .catch((error) => finish(reject, error));\n    };\n\n    if (signal?.aborted) {\n      onAbort();\n      return;\n    }\n    signal?.addEventListener('abort', onAbort);\n    start(1);\n  });\n}\n",
+      "nodes": [
+        {
+          "id": "d1-one-way-out",
+          "title": "One function ends the call",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "const finish = (settle, value) => {"
+          },
+          "why": "A result, the last error, a false from shouldRetry and an abort all end here. The cleanup is written once, so no path can forget it.",
+          "alternative": "Call resolve and reject where they are needed.",
+          "tradeoff": "Fewer names, but each place has to repeat the cleanup, and a forgotten one leaves a listener on the signal."
+        },
+        {
+          "id": "d2-turn-a-throw-into-a-rejection",
+          "title": "Start the attempt inside a promise",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "new Promise((done) => done(operation({ attempt, signal })))"
+          },
+          "why": "If operation throws, the promise rejects. If it returns a plain value, the promise resolves with it. So every kind of outcome arrives in the two callbacks of then.",
+          "alternative": "Promise.resolve(operation({ attempt, signal })).",
+          "tradeoff": "Handles a plain value, but a throw leaves start and is never retried."
+        },
+        {
+          "id": "d3-ignore-a-late-failure",
+          "title": "Ignore a failure that comes after the abort",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "return; // onAbort settles the promise."
+          },
+          "why": "An attempt that ignores the signal can still fail later. The abort has already decided the outcome, so this error is not shown to shouldRetry and starts no wait.",
+          "alternative": "Check the signal only when the next attempt starts.",
+          "tradeoff": "No further attempt is made, but shouldRetry is asked and a timer runs after the abort."
+        },
+        {
+          "id": "d4-look-again-after-foreign-code",
+          "title": "Read the signal again after shouldRetry",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "if (!signal?.aborted) {"
+          },
+          "why": "shouldRetry is the caller's function and can do anything, also abort the signal. In that case onAbort has already run, and a timer set now would never be cleared.",
+          "alternative": "Read the signal only once, before shouldRetry.",
+          "tradeoff": "One line less, but an abort from inside shouldRetry would be followed by another attempt."
+        },
+        {
+          "id": "d5-one-catch-for-giving-up",
+          "title": "One catch for giving up",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": ".catch((error) => finish(reject, error));"
+          },
+          "why": "The failure callback throws when the call has to end, and this line turns every such error into the rejection of the promise.",
+          "alternative": "Call finish(reject, error) inside the failure callback.",
+          "tradeoff": "More direct, but an unexpected error in that callback would be an unhandled rejection, and the promise would never settle."
+        },
+        {
+          "id": "d6-one-listener-for-the-call",
+          "title": "One listener for the whole call",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "signal?.addEventListener('abort', onAbort);"
+          },
+          "why": "It is added before the first attempt and removed by finish, so there is no moment at which an abort could be missed.",
+          "alternative": "Add a listener for each step, as approach 1 does.",
+          "tradeoff": "Each step cleans up after itself, but adds and removes a listener every time."
+        }
+      ]
+    }
+  }
+}

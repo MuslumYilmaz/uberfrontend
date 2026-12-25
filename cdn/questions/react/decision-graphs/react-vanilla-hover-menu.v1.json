@@ -1,0 +1,109 @@
+{
+  "questionId": "react-vanilla-hover-menu",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import { DELAY } from './menu';\n\n/** Makes the menu work. The function it returns removes every listener and timer again. */\nexport function setUpMenu(nav: HTMLElement): () => void {\n  const items = Array.from(nav.querySelectorAll<HTMLElement>('.item'));\n  const listeners = new AbortController();\n  const { signal } = listeners;\n  let open: HTMLElement | null = null; // the item whose panel is open\n  let openedByPointer = false;\n  let timer: number | undefined;\n\n  /** Opens the panel of this item, or none, at once. What the pointer was waiting for no longer counts. */\n  function show(item: HTMLElement | null, byPointer = false) {\n    window.clearTimeout(timer);\n    open = item;\n    openedByPointer = byPointer;\n    for (const each of items) {\n      each.querySelector('.entry')!.setAttribute('aria-expanded', String(each === open));\n      each.querySelector<HTMLElement>('.panel')!.hidden = each !== open;\n    }\n  }\n\n  /** The pointer has come to this item, or to a place outside all of them. The menu follows if it stays there. */\n  function pointerIsOn(item: HTMLElement | null) {\n    window.clearTimeout(timer);\n    if (item !== open) timer = window.setTimeout(() => show(item, true), DELAY);\n  }\n\n  /** The first click after the pointer has opened the panel leaves it open. */\n  function toggle(item: HTMLElement) {\n    show(item === open && !openedByPointer ? null : item);\n  }\n\n  /** The focus moves from the entry or a link of this item to another element. */\n  function focusMoves(item: HTMLElement, to: EventTarget | null) {\n    if (item === open && to instanceof Node && !item.contains(to)) show(null);\n  }\n\n  function pressKey(event: KeyboardEvent) {\n    if (event.key !== 'Escape' || !open) return;\n    const entry = open.querySelector<HTMLElement>('.entry')!;\n    show(null);\n    entry.focus();\n  }\n\n  for (const item of items) {\n    // The panel is inside its item, so a pointer on the panel is still on the item.\n    item.addEventListener('mouseenter', () => pointerIsOn(item), { signal });\n    item.addEventListener('mouseleave', () => pointerIsOn(null), { signal });\n    item.querySelector('.entry')!.addEventListener('click', () => toggle(item), { signal });\n    item.addEventListener('focusout', (event) => focusMoves(item, event.relatedTarget), { signal });\n  }\n  document.addEventListener('keydown', pressKey, { signal });\n\n  return () => {\n    window.clearTimeout(timer);\n    listeners.abort();\n  };\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-state",
+          "title": "One value says which panel is open",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "let open: HTMLElement | null = null; // the item whose panel is open"
+          },
+          "why": "One variable can hold one item or none, so two open panels are not possible. Every part of the menu asks this variable and not the page.",
+          "alternative": "Ask the page: look for the entry whose `aria-expanded` is `true`.",
+          "tradeoff": "Then there is no second place that could differ from the page. But every question becomes a search, and who has opened the panel still needs a place of its own."
+        },
+        {
+          "id": "n2-show",
+          "title": "One function changes the page",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 19,
+            "snippet": "each.querySelector('.entry')!.setAttribute('aria-expanded', String(each === open));\n      each.querySelector<HTMLElement>('.panel')!.hidden = each !== open;"
+          },
+          "why": "The loop writes both attributes of all three entries from the same value. So they agree after every change, whoever asked for it, and the old panel closes in the same call that opens the new one.",
+          "alternative": "Write an `openPanel` and a `closePanel`, and call both where a panel changes.",
+          "tradeoff": "Each change then touches two entries at most, which counts when there are hundreds. But every way to close a panel has to call the right function, and one that forgets `aria-expanded` leaves an entry that looks open, for the eye and for a screen reader."
+        },
+        {
+          "id": "n3-one-timer",
+          "title": "One timer for opening and closing",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (item !== open) timer = window.setTimeout(() => show(item, true), DELAY);"
+          },
+          "why": "The line before it ends the old timer. The pointer is in one place at a time, so only its last move counts. `null` stands for a place outside, and the same timer then closes the panel.",
+          "alternative": "Use two timers, one for opening and one for closing.",
+          "tradeoff": "You can give them different delays and end them one by one. In return, every handler has to know which of the two it has to end, and a forgotten one shows later as a panel that opens or closes on its own."
+        },
+        {
+          "id": "n4-first-click",
+          "title": "The first click after the pointer keeps the panel",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "show(item === open && !openedByPointer ? null : item);"
+          },
+          "why": "A person who moves to an entry and clicks wants to see the panel, whether it opened a moment before the click or not. `show` sets `openedByPointer` back to `false`, so the next click closes the panel.",
+          "alternative": "Let every click toggle the panel.",
+          "tradeoff": "That needs no second variable. But then a click a little before the 300 ms are over opens the panel, and a click a little later closes it. A person cannot tell which of the two will happen."
+        },
+        {
+          "id": "n5-focus",
+          "title": "Where the focus goes decides",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "if (item === open && to instanceof Node && !item.contains(to)) show(null);"
+          },
+          "why": "`focusout` fires each time, also from the entry to its first link. `contains` separates a step inside the item from one that leaves it. After a press beside the links, no element gets the focus and `to` is `null`, so the panel stays.",
+          "alternative": "Listen to `focusin` on `document`, and close the panel when the new element is outside the open item.",
+          "tradeoff": "It is as short, and you do not need `relatedTarget`. But it also closes a panel that the pointer holds open when the focus moves somewhere else on the page."
+        },
+        {
+          "id": "n6-escape",
+          "title": "Escape works from everywhere",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "if (event.key !== 'Escape' || !open) return;"
+          },
+          "why": "The listener is on `document`, so it also hears the key when the pointer has opened the panel and the focus is elsewhere. Without an open panel it does nothing, and the focus stays where it is.",
+          "alternative": "Listen on the bar.",
+          "tradeoff": "The listener then goes away with the bar. But it hears the key only while the focus is inside the menu, so Escape does nothing when only the pointer has opened the panel."
+        },
+        {
+          "id": "n7-item",
+          "title": "Listen where the entry and the panel are both inside",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "item.addEventListener('mouseleave', () => pointerIsOn(null), { signal });"
+          },
+          "why": "The panel is drawn below the bar, but in the HTML it is inside the item, and events follow the HTML. On the panel the pointer is still on the item. This listener runs when it leaves both, also for the strip between them.",
+          "alternative": "Listen on the button and on the panel, each for itself.",
+          "tradeoff": "It also works when the panel is somewhere else in the HTML, for example at the end of the page. It takes four listeners per entry instead of two."
+        },
+        {
+          "id": "n8-end",
+          "title": "One call removes all listeners",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "listeners.abort();"
+          },
+          "why": "Every listener got the same `signal`, also the one on `document`. Nothing has to be listed a second time, so none can be forgotten. After that, a click on an entry does nothing.",
+          "alternative": "Call `removeEventListener` for each of them.",
+          "tradeoff": "It works in older browsers too. But it needs the same function object that was added, so every handler needs a name, and the two lists have to stay the same."
+        }
+      ]
+    }
+  }
+}

@@ -2,12 +2,15 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Airwallex frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of its locked rows. The guide names
- * no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the method note says how
- * the questions were collected. The take-home known from candidates' published solutions and a 2021 candidate's notes
- * from mainland China are described in decoders, in our own words, with no brief, brand or repository. Open sections
- * (decoders, FAQ, free practice, plan days) name a locked row by its topic only and never link its free practice task.
- * Nothing here is a leaked or confirmed Airwallex question.
+ * (company-interview-processes.ts), and the prompts here are the answer guides of seven of its locked rows; the receipt
+ * page and base components, added on 2026-12-23, and micro-frontends, added on 2026-12-24, link their exercise and
+ * have no guide. The guide names no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts
+ * give, and the method note says how the questions were collected. The take-home known from candidates' published
+ * solutions and a 2021 candidate's notes from mainland China are described in decoders, in our own words, with no
+ * brief, brand or repository. Open sections (decoders, FAQ, free practice, plan days) name a locked row by its topic
+ * only and never link its free practice task. One exception: the free practice list has linked the module federation
+ * page since before the micro-frontends row, and the browser tests expect it there. Nothing here is a leaked or
+ * confirmed Airwallex question.
  */
 export const AIRWALLEX_PREVIEW_TITLE = 'Airwallex Frontend Interview Questions: {#questions} Reported + Prep Guide';
 export const AIRWALLEX_PREVIEW_H1 = 'Airwallex Frontend Interview Questions';
@@ -15,7 +18,7 @@ export const AIRWALLEX_PREVIEW_DESCRIPTION =
   'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and {#questions} reported questions.';
 export const AIRWALLEX_PREVIEW_CANONICAL_PATH = '/companies/airwallex/preview';
 export const AIRWALLEX_PREVIEW_TRUST_NOTE =
-  "Each row comes from a candidate's own account of an Airwallex interview or from Airwallex's published hiring posts, told in our words. Two rows rest on a single curated account and say so. Airwallex has confirmed none of the candidate accounts, none of it comes from a leaked question, and the answer guides are our own work; treat each row as a single interview, not a pattern.";
+  "Each row comes from a candidate's own account of an Airwallex interview or from Airwallex's published hiring posts, told in our words, apart from one known only from a public code sandbox. That row says so, and so do the two that rest on a single curated account. Airwallex has confirmed none of the candidate accounts, none of it comes from a leaked question, and the answer guides are our own work; treat each row as a single interview, not a pattern.";
 
 export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'airwallex',
@@ -28,7 +31,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public Airwallex prep guide',
     subtitle:
-      "Airwallex's 2022 hiring post sets a 60-minute tech screen, a take-home or live coding, a design and problem-solving interview and a final with a senior leader, and a 2026 post says its interviews now test working with AI. Frontend accounts from Singapore and Australia add live React tasks, a take-home review panel and project deep dives. {questions} reported questions sit below the table: a data task, a tree traversal and ambiguous real-world problems are open, and the React questions, the take-home with its review and the 2026 online assessments are locked.",
+      "Airwallex's 2022 hiring post sets a 60-minute tech screen, a take-home or live coding, a design and problem-solving interview and a final with a senior leader, and a 2026 post says its interviews now test working with AI. Frontend accounts from Singapore and Australia add live React tasks, a take-home review panel and project deep dives. {questions} reported questions sit below the table: a data task, a tree traversal, React 17, class and function components and webpack are open, and the React tasks, the take-home with its review and the 2026 online assessments are locked.",
     caveat:
       'No frontend account describes an AI round yet, no frontend account from the United States goes past an HR call, and the newest frontend loop, a curated 2026 account, stops after two online assessments, where the candidate withdrew. We found no published solution of the long-running take-home after April 2025.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2019–2026', 'Full practice set requires Premium'],
@@ -46,7 +49,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: "Frontend accounts from three cities, and Airwallex's own posts: what each covers",
     paragraphs: [
-      'The list draws on {reports} public reports. Interview-experience pages give frontend loops from 2019 to 2025 in Singapore, Melbourne and Sydney, and general software engineering loops from 2024 to 2026; a curated account adds a 2026 frontend loop of two online assessments; a discussion thread and a 2023 forum post add general context. Two rows rest on that one curated account, and no frontend account from the United States goes past an HR call.',
+      'The list draws on {reports} public reports. Interview-experience pages give frontend loops from 2019 to 2025 in Singapore, Melbourne and Sydney, and general software engineering loops from 2024 to 2026; a curated account adds a 2026 frontend loop of two online assessments, and one candidate\'s notes a 2021 loop, apparently in mainland China; a discussion thread and a 2023 forum post add general context. Two rows rest on that one curated account, one is known only from a public code sandbox of November 2026 and may be a rehearsal, and no frontend account from the United States goes past an HR call.',
       "Airwallex's own pages are its 2022 post on getting hired, a 2026 post on its AI-first culture that says how its interviews now treat AI, a 2026 post on engineering in London and its early-careers page; these {official} pages are Airwallex's word, and none is specific to frontend. Three questions for your recruiter: take-home or live coding, which rounds allow AI tools, and who runs the final.",
     ],
   },
@@ -132,11 +135,11 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'Round one',
           value:
-            'What React 17 changed; whether class and function components differ in memory and performance; how webpack works, whether you have written a loader or a plugin, and how you would optimise performance; and micro-frontends, where the candidate guessed the interviewer wanted to hear how several apps share common libraries.',
+            'What React 17 changed; class components against function components; webpack; and micro-frontends. Each has a row in the list.',
         },
         {
           label: 'Round two',
-          value: 'Your projects; how you think about designing base components; micro-frontends again, with single-spa; questions related to security; and, asked in English, a mistake you made and how you fixed it.',
+          value: 'Your projects; how you think about designing base components; micro-frontends again; questions related to security; and, asked in English, a mistake you made and how you fixed it.',
         },
         {
           label: 'Language',
@@ -147,7 +150,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
           value: "One candidate's notes, with the place inferred and no interview date given. Airwallex's 2026 frontend postings still name micro-frontends and single-spa, but this loop may be historical.",
         },
       ],
-      practiceLink: { label: 'Free: code splitting and module federation in React', path: '/react/trivia/react-code-splitting-module-federation' },
+      practiceLink: { label: 'Free: webpack 4 to 5, and Vite', path: '/javascript/trivia/js-webpack-5-vs-4-and-vite' },
     },
   ],
   roleLenses: {
@@ -179,7 +182,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the locked Airwallex questions',
     intro:
-      'Each locked row has an answer guide by FrontendAtlas; none comes from Airwallex. Guides that link a coding task send you to checks that run against your code and a reference solution.',
+      'Seven of the locked rows have an answer guide by FrontendAtlas; none comes from Airwallex. The receipt page and the questions on base components and micro-frontends lead straight to their exercise. Guides that link a coding task send you to checks that run against your code and a reference solution.',
     itemListName: 'Airwallex frontend interview answer guides',
     items: [
       {
@@ -416,7 +419,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these real Airwallex interview questions?',
         answer:
-          "Each comes from a candidate's account of an Airwallex interview or from Airwallex's own posts, in our words. Airwallex has not confirmed the candidate accounts, and none of it comes from a leaked question. Two rows rest on one curated account and say so; read every row as one candidate's interview.",
+          "Each comes from a candidate's account of an Airwallex interview or from Airwallex's own posts, in our words, apart from one page task known only from a public code sandbox, which may be a rehearsal. Airwallex has not confirmed the candidate accounts, and none of it comes from a leaked question. Two rows rest on one curated account and say so; read every row as one candidate's interview.",
       },
       {
         question: 'Does Airwallex ask LeetCode questions?',
@@ -487,7 +490,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Method',
     title: 'How we collected these questions',
     paragraphs: [
-      "We read first-person interview reports that candidates published on interview-review sites and community forums, interview notes candidates shared publicly, and Airwallex's careers posts and job postings, up to 25 November 2026. A question is listed once with the years it was reported. Frontend questions stay, with the general ones frontend candidates also meet, such as algorithms, behavioural questions and take-home reviews; backend-only topics such as database design are left out.",
+      "We read first-person interview reports that candidates published on interview-review sites and community forums, interview notes candidates shared publicly, and Airwallex's careers posts and job postings, up to 25 November 2026; three rows joined on 23 December and two on 24 December. A question is listed once with the years it was reported. Frontend questions stay, with the general ones frontend candidates also meet, such as algorithms, behavioural questions and take-home reviews; backend-only topics such as database design are left out.",
       'A take-home whose brief is known only from the solutions candidates published is described in our own words, without the brief\'s wording or brand, and a single curated account backs two rows, which say so. Rounds vary by office, team and year, so practise each row as one candidate\'s report.',
     ],
   },

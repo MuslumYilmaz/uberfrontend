@@ -30,7 +30,7 @@ Load this before adding a coding or debug item, before changing an item's starte
 - **G.** `npm run review:coding-item -- <tech>/<id>` checks A–C and writes the review record that the pre-push gate requires; see "Review record and push gate".
 
 ## When to load
-- The task touches `cdn/questions/<tech>/coding.json` or `debug.json`, `cdn/sb/**`, `cdn/questions/pressure-modes/**`, coding negative fixtures or framework wrong-solution fixtures.
+- The task touches `cdn/questions/<tech>/coding.json` or `debug.json`, `cdn/sb/**`, `cdn/questions/pressure-modes/**`, `cdn/questions/review-modes/**`, coding negative fixtures or framework wrong-solution fixtures.
 - The prompt asks for a new coding question, a review of one, or whether its checks are fair.
 
 ## When not to load
@@ -98,6 +98,9 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - Given code that resets state in a mount effect wipes what the first step typed. Use the set-state-during-render pattern instead.
 - **No `requestAnimationFrame`** guarantee in the frame. Ask for timers.
 - **Scrolling.** A scroll box needs a CSS `min-width`, or it has no scrollable overflow in a 1 px frame. The `scroll` step sets `top`/`left` and dispatches `scroll` itself.
+- **Scroll bars** take 15 to 17 px on Windows, on Linux and on a Mac with a mouse, and none in our headless runs, which hide them. A React or Vue preview always scrolls a little (`body` is 100% high and has 16 px of margin), so everything as wide as the page is narrower there.
+  - Do not give such a width in pixels: compare with another element (`expectBox` with `left: 0`, then `expectCentered` with `axis: 'x'`), or let a `max-width` decide in a wider `viewport`. A check that wanted 408 px in a 440 px window failed every solution on Windows, ours too (12-25).
+  - To try it, start Playwright's Chromium with `ignoreDefaultArgs: ['--hide-scrollbars']` and put `::-webkit-scrollbar { width: 17px; height: 17px }` into the page.
 - **Focus.** The frame has no system focus, so `element.focus()` fires no focus events.
   - Use the `focus` step. Put a `focus` before the `click` on a trigger, so "restore the previously focused element" solutions are not failed.
   - A `key` step without a selector presses on `document.activeElement`.
@@ -112,7 +115,9 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - `expectBox` measures the target from the top-left corner of `than`: `left` and `top` offsets, `width` and `height`, each within 1 px. Only the given ones count. Set a `viewport` so percentage sizes resolve.
   - `expectOnTop` hit-tests a point of the target's own box (`left` and `top` from its top-left corner, its centre when left out): `document.elementFromPoint` must return the target or a descendant, and its opacity times its ancestors' must be 1. It catches a box painted over (z-index), hidden or faded. The point must lie inside the frame, so set a `viewport`. The target takes pointer events during the test, so `pointer-events: none` does not fail a correct solution.
   - `dragDrop` runs an HTML drag and drop of the target onto `to`, through `through` on the way: `dragstart` on the target, `dragenter` and `dragover` on each element and `dragleave` as it moves on, `drop` only where the last `dragover` was cancelled, then `dragend`. The target must be draggable. `getData` reads empty outside the drop, as in a browser, and `dragend` reports `dropEffect` as `move` after a drop and `none` without one. Without `cancelled` the destination must accept the drop; `cancelled: false` asserts it refuses. The pointer sits a quarter of the way down each element it passes, so a drop on a card lands before that card under either common rule.
-  - `expectCentered` reads whether the target's box is centred, within 1 px across and down, in `than` or in the frame when it is left out. Only the boxes are read, so grid, flex, transforms and auto margins all pass. Set a `viewport` for a frame-centred check.
+  - `expectCentered` reads whether the target's box is centred, within 1 px across and down, in `than` or in the frame when it is left out. Only the boxes are read, so grid, flex, transforms and auto margins all pass. Both count inside their scroll bars, and `than` inside its borders too. `axis: 'x'` or `'y'` reads one direction. Set a `viewport` for a frame-centred check.
+  - `setText` puts another text into the target, for a static page whose styles have to hold for any text. Put a layout step such as `expectBox` before the first `expectStyle` on a width: until the frame has been laid out, the computed width is the word from the CSS.
+  - `drag` with `through` presses the target, moves the pointer over each stop with the button down and lets go over `to`. An empty `through` with the target itself as `to` is a full press; a `click` step sends no pointer events. `offset: { x, y }` on the step, on a stop or on `to` puts the pointer beside the centre. It stays at its last point until the release, also when the page moves the element under it. `defaultAction: true` moves the focus as a browser's press does.
   - `mockRandom` replaces `Math.random` before the app's scripts run and returns its `values` in turn, repeating from the start. The vendored React DOM 18 calls `Math.random` twice while it loads (its internal instance and listener keys), so a React check's list starts with two padding values before the app's first draw. A React upgrade that changes that count shifts every mocked board, and the reference solution then fails its own checks, so the A1 run catches it.
   - An `[attr=""]` selector in `expectCount` matched in the Karma harness but not in the built app's check frame (11-30). Read one element with `expectAttribute ... expected: false` instead.
 - **Given-code traps.**
@@ -120,6 +125,12 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - Effects run children first. An App effect that clears what a child's effect set uses a stale closure; name the symptom on the page if a check covers it.
   - `<input type="number" max>` blocks submitting out-of-range values, so a clamping task must not set `max`.
 - **Pressure mode** opens only with at most 6 rounds and at most 6 checks in total (`pressure-mode.service.ts`). The catalog list has no cap, so merge the last rounds. `PressureFlowContract.checkCounts` is cumulative per round.
+- **Review mode** (`reviewModeAsset`, a file under `cdn/questions/review-modes/`) opens a task on something to judge in writing before the workspace unlocks. `framework-content-regressions.test.mjs` holds each format to its rules.
+  - `review` is a merge request, `find` is plain JavaScript read without running it, `changes` is what an AI assistant did for one request, each change accepted, fixed or rejected, and `pulls` is a set of open pull requests, each with an AI reviewer's comment, approved or blocked.
+  - A `changes` or `pulls` task also sets `reviewModeFormat` to its format, and its starter holds every entry's code. Its hash covers the request, the notes, the AI reviewer's comments, the diffs and the sample verdicts, because the review command shows them to the solvers and the reviewer.
+  - Each change starts from the code the one before it left. Pull requests all start from the same main branch, so no two of them may touch one file.
+  - Prove what the entries say about their tests: run each entry's test file against its own code in Jest, and the solution's tests against the starter.
+  - Its wrong solutions start with the ones that keep an entry the sample review does not accept.
 - **Editor.** It runs TypeScript 5.4.5 (`monaco-editor` 0.52.2), not the repo's 5.9.3. React files see only the stub in `src/app/monaco-editor.component.ts`, so a starter can compile in the repo and still show markers in the editor.
 - **Runner edits.** Runner code runs inside the frame as text, and syntax the production build turns into a module helper (object spread) breaks there while Karma passes. Prove runner edits with a prod build and Playwright.
 
@@ -158,7 +169,7 @@ Built 2026-11-25. The pieces:
   It then:
   - runs every reference approach (JS: each `codeJs` and `codeTs`) and the starter through the real checks (A1, A2);
   - asks the blind solvers for code and runs it (B1);
-  - asks one reviewer, giving it this file's "Rules at a glance" (plus "Runner limits" for framework and web items), the page, the starter, the solution, the checks and every result so far;
+  - asks one reviewer, giving it this file's "Rules at a glance" (plus "Runner limits" for framework and web items), the page, the starter, the solution, the checks, the item's hint rules and every result so far;
   - runs the reviewer's A3 and A4 variants through the checks;
   - writes the record, and keeps solver code, variants, raw model output and `report.md` under `reports/coding-reviews/<tech>/<id>/`. `reports/` is excluded from git.
 - **How each call stays blind.** Every call is `claude -p` from a fresh temp folder, with no tools, project settings only, no MCP and no session, and only `HOME`, `USER`, `LOGNAME`, `SHELL`, `PATH`, `TMPDIR`, `LANG` and `TERM` in its environment. `CODING_REVIEW_MODEL_CMD` swaps the executable for a stub, so tests cost no model usage.

@@ -97,6 +97,7 @@ const criticalRouteContracts = [
       'guided study plans',
     ],
     bodyTerms: [
+      'What is a machine coding round?',
       'frontend UI coding rounds',
       'Start UI coding practice',
       'Start 30-day plan',

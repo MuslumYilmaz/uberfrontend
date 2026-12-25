@@ -209,6 +209,29 @@ describe('CompanyStripComponent', () => {
     expect(text(waymoRow.querySelector('.company-strip__report'))).toBe('Candidate, May 2026');
   });
 
+  it('names six reports of a long list, the ones with a link among them, and counts the rest', () => {
+    const candidate = (month: number) => report('Candidate', `2025-${String(month).padStart(2, '0')}`, `https://prachub.com/meta-${month}`);
+    const reports = [
+      ...[12, 11, 10, 9, 8, 7, 6, 5].map(candidate),
+      report('Taro', '2024-03', 'https://www.jointaro.com/meta', 'One 2024 account names it as one of two problems.'),
+      report('Candidate', '2023-12', 'https://prachub.com/meta-old', 'An older note.'),
+    ];
+    const evidence: TaskEvidence = { companies: [{ slug: 'meta', reports, round: 'Phone screen' }], reportCount: 10, range: { from: '2023-12', to: '2025-12' } };
+    const { host } = render(evidence, { expanded: true });
+    const section = strip(host)!;
+    expect(text(section.querySelector('[data-testid="company-strip-lead"]'))).toBe('Reported in interviews at Meta');
+    const row = section.querySelector('[data-testid="company-strip-row-meta"]')!;
+    expect(text(row.querySelector('.company-strip__row-head'))).toBe('Meta · Phone screen · Dec 2025 · Candidate');
+    // The newest report has no note, so the row takes it from the newest one that has, and names that report.
+    expect(text(row.querySelector('.company-strip__text'))).toBe('Taro, Mar 2024: One 2024 account names it as one of two problems.');
+    expect(Array.from(row.querySelectorAll('.company-strip__links > *')).map(text)).toEqual([
+      'Candidate, Dec 2025', 'Candidate, Nov 2025', 'Candidate, Oct 2025', 'Candidate, Sep 2025', 'Candidate, Aug 2025', 'Taro, Mar 2024 ↗', '4 more accounts',
+    ]);
+
+    const six = render({ ...evidence, companies: [{ slug: 'meta', reports: reports.slice(0, 6) }] }, { expanded: true });
+    expect(strip(six.host)!.querySelector('[data-testid="company-strip-more"]')).toBeNull();
+  });
+
   it('a logo renders as an image and a company without one as its monogram', () => {
     const { host } = render(debounce, { mode: 'member', expanded: true });
     const googleMark = host.querySelector('[data-testid="company-strip-row-google"] .company-strip__mark')!;

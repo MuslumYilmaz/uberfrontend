@@ -87,6 +87,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'One full round is React live coding.',
   },
+  deel: {
+    framework: 'react',
+    aliases: ['Deel Inc'],
+    evidence: 'Every account that names a framework names React, and the take-home brief asks for React with TypeScript.',
+  },
   disney: {
     framework: 'react',
     mixed: true,
@@ -181,6 +186,12 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
   verkada: {
     framework: 'react',
     evidence: 'Frontend accounts build in React, and six of the seven web postings name it; two accounts could use a framework of their choice.',
+  },
+  visa: {
+    framework: 'react',
+    mixed: true,
+    aliases: ['Visa Inc'],
+    evidence: 'Every interview account from 2023 on that names a framework names React; one 2024 take-home is in Angular and a 2022 candidate got Angular questions.',
   },
   walmart: {
     framework: 'react',

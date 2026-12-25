@@ -1,0 +1,99 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type LineIssue =\n  | { kind: 'price-up' | 'price-down'; fromMinor: number }\n  | { kind: 'less-stock'; available: number }\n  | { kind: 'not-sold' };\n\ninterface CartLine {\n  sku: string;\n  name: string;\n  quantity: number;\n  unitPriceMinor: number;\n  issues: LineIssue[];\n}\n\ninterface CartSummary {\n  cartRef: string;\n  version: number;\n  itemCount: number;\n}\n\ninterface Cart extends CartSummary {\n  currency: string;\n  lines: CartLine[];\n  discountMinor: number;\n  totalMinor: number;\n  broughtByAccount: string[];\n}\n\ntype Refusal =\n  | { reason: 'changed-elsewhere' | 'not-sold' | 'price-moved' }\n  | { reason: 'not-enough-stock'; available: number };\n\ninterface PendingQuantity {\n  wanted: number;\n  sent: number | null;\n  baseVersion: number;\n}\n\ninterface CartState {\n  summary: CartSummary | null;\n  cart: Cart | null;\n  pending: Map<string, PendingQuantity>;\n  refusals: Map<string, Refusal>;\n}\n\nfunction shownQuantity(state: CartState, line: CartLine): number {\n  return state.pending.get(line.sku)?.wanted ?? line.quantity;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "shopping-cart-page-and-widget-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "What one reply does to the cart store",
+      "columns": [
+        "Reply",
+        "What the store does"
+      ],
+      "rows": [
+        [
+          "Saved",
+          "Takes the cart and clears the saving mark"
+        ],
+        [
+          "Saved, while a newer number waits",
+          "Takes the cart and sends the newer number on the new version"
+        ],
+        [
+          "Refused",
+          "Takes the cart, forgets the wanted number and says why, for example another tab"
+        ],
+        [
+          "None",
+          "Repeats the request; a number that is already there counts as saved"
+        ],
+        [
+          "A cart older than the stored one",
+          "Counts for its own line; the newer cart stays"
+        ],
+        [
+          "A cart with another cartRef",
+          "Reads the cart again, as after a sign-in: versions of two carts cannot be compared"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "text": "One line has one request on its way at a time. Its baseVersion is the version shown at the first click, so a change from another tab is never overwritten without notice. Two lines may save at the same time: a newer version is a conflict only if that same line changed."
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/shopping-cart-page-and-widget/cart-quantity-change.svg",
+      "alt": "Three clicks show 5 at once, one request sets 5 on version 32, and the reply confirms 5 or puts 2 back with a reason.",
+      "caption": "The line answers at once; only the server's reply makes a number final.",
+      "width": 960,
+      "height": 640,
+      "fallbackText": "Text fallback: 200 confirms 5 as version 33; 409 puts 2 back, because only 4 are left."
+    },
+    {
+      "type": "table",
+      "title": "When the shop changes a line",
+      "columns": [
+        "Change",
+        "What the line says",
+        "Before checkout"
+      ],
+      "rows": [
+        [
+          "Higher price than the one shown",
+          "\"Was €9.00, now €11.00\"",
+          "Accept it or remove the line"
+        ],
+        [
+          "Less stock",
+          "The chosen 4 and \"Only 2 left\"",
+          "Set 2 or remove the line"
+        ],
+        [
+          "No longer sold",
+          "Stays visible, outside the total",
+          "Remove the line"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Changing a line silently would move the surprise to the payment step. Asking costs one more click, so a lower price only gets a note. An add sends the price the page showed, so an old cached page leads to the same question."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "The larger number wins at sign-in",
+      "text": "The server merges and retires the guest cart in one step, inside the sign-in request. For the same sku the larger number stays: 2 and 1 give 2. A guest cannot see the account's cart and may add the same bowl again, so a sum would count it twice; a question would delay checkout. The cost: a number lowered earlier can come back, so the page names each line the account brought, also after a sign-in at the checkout button."
+    }
+  ]
+}

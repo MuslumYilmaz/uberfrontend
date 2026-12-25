@@ -1,0 +1,63 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type SaveResult =\n  | { kind: 'saved'; user: UserRow }\n  | { kind: 'email-taken'; existingUserId: string }\n  | { kind: 'invalid'; fields: Record<string, string> }\n  | { kind: 'changed-meanwhile'; current: UserRow }\n  | { kind: 'forbidden'; missing: Permission };\n\ninterface UserApi {\n  list(query: UserQuery, signal: AbortSignal): Promise<UserPage>;\n  findByEmail(email: string, signal: AbortSignal): Promise<UserRow | null>;\n  create(user: NewUser): Promise<SaveResult>;\n  setStatus(userId: string, version: number, status: UserStatus): Promise<SaveResult>;\n  showEmail(userId: string): Promise<string>;\n  history(userId: string, signal: AbortSignal): Promise<AuditEntry[]>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "admin-user-management-console-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Requests the console sends and what it does with each reply",
+      "columns": [
+        "Request",
+        "Reply",
+        "What the console does"
+      ],
+      "rows": [
+        [
+          "GET /users with text, filters, sort and page",
+          "200 with the rows and a total",
+          "Show them if their query matches the URL"
+        ],
+        [
+          "POST /users/lookup with a full email in the body",
+          "200 with one user, or 404",
+          "Open that user, or offer the form with the email filled in"
+        ],
+        [
+          "POST /users with a request id",
+          "201; 409 when the email is taken; 422 when a field is wrong",
+          "Open the new user, link to the existing one, or mark the fields"
+        ],
+        [
+          "PATCH /users/{id} with the version in If-Match",
+          "200 with the new version; 412 when someone was faster",
+          "Update the row, or show both values and ask"
+        ],
+        [
+          "POST /users/{id}/email-view",
+          "200 with the full email; 403 without user.reveal",
+          "Show it for this visit, or name the missing permission"
+        ],
+        [
+          "Any request",
+          "401 when the session has ended",
+          "Ask for sign-in in a dialog, so a half-filled form survives"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "A table that works without a mouse",
+      "text": "The list is a real table. The sorted header carries aria-sort and holds a button, and each name links to its user. After a search, a status line says how many users were found; a screen reader reads it while focus stays in the field. After a page change, focus moves to the heading of the table. A status is a word, not only a color."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "questionId": "js-promisify",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function promisify(fn, { takesCallback = true } = {}) {\n  if (typeof fn !== 'function') {\n    throw new TypeError('promisify expects a function');\n  }\n\n  return function promisified(...args) {\n    return new Promise((resolve, reject) => {\n      if (!takesCallback) {\n        resolve(fn.apply(this, args));\n        return;\n      }\n      fn.call(this, ...args, (error, result) => {\n        if (error) {\n          reject(error);\n        } else {\n          resolve(result);\n        }\n      });\n    });\n  };\n}\n",
+      "nodes": [
+        {
+          "id": "d1-check-before-anything-else",
+          "title": "Check the function before anything else",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "if (typeof fn !== 'function') {"
+          },
+          "why": "A value that is not a function is a mistake in the program and not the outcome of a call. Thrown here, the error points to the line that called promisify.",
+          "alternative": "Return a function that rejects.",
+          "tradeoff": "The caller would learn of the mistake only at the first call, which can be far away from the line that caused it."
+        },
+        {
+          "id": "d2-two-defaults",
+          "title": "One default for the option, one for the object",
+          "anchor": {
+            "lineStart": 1,
+            "lineEnd": 1,
+            "snippet": "{ takesCallback = true } = {}"
+          },
+          "why": "The first default covers an options object without takesCallback. The second one covers a call without options.",
+          "alternative": "options = { takesCallback: true }",
+          "tradeoff": "For promisify(fn, {}) the option would be undefined, which counts as false."
+        },
+        {
+          "id": "d3-a-normal-function",
+          "title": "Return a normal function",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "return function promisified(...args) {"
+          },
+          "why": "A normal function gets its this from the call, and fn needs this object. The rest parameter collects any number of arguments.",
+          "alternative": "Return an arrow function.",
+          "tradeoff": "It is shorter, but its this is the one of promisify, so a promisified method cannot reach its object."
+        },
+        {
+          "id": "d4-run-fn-inside-the-executor",
+          "title": "Run fn inside the executor",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "return new Promise((resolve, reject) => {"
+          },
+          "why": "The executor runs at once, so fn runs during the call. A throw in the executor rejects the promise. Each call has its own resolve and reject, so calls that overlap stay apart.",
+          "alternative": "Run fn first and pass its result to Promise.resolve.",
+          "tradeoff": "It works for returned values, but a throw leaves the call as an exception."
+        },
+        {
+          "id": "d5-resolve-takes-both",
+          "title": "Give resolve a value or a promise",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "resolve(fn.apply(this, args));"
+          },
+          "why": "With a plain value, the promise resolves with it. With a promise, the new promise settles as that one does, so one line covers both.",
+          "alternative": "Look for a then method on the result.",
+          "tradeoff": "More code for something that resolve already does."
+        },
+        {
+          "id": "d6-callback-after-the-arguments",
+          "title": "Put the callback after the spread arguments",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "fn.call(this, ...args, (error, result) => {"
+          },
+          "why": "The spread keeps the number and the order of the arguments, also when some are undefined. The callback always comes after the last one.",
+          "alternative": "Put the callback at the position fn.length - 1.",
+          "tradeoff": "fn.length does not count every parameter, so the callback could replace an argument or never arrive."
+        },
+        {
+          "id": "d7-the-error-decides",
+          "title": "Let the error decide",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "if (error) {"
+          },
+          "why": "Only the first argument says whether the work failed. The result is never tested, so 0, an empty string and undefined are results like any other.",
+          "alternative": "Resolve when there is a result, and reject when there is none.",
+          "tradeoff": "A result of 0 would then be treated as a failure."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default function promisify(fn, { takesCallback = true } = {}) {\n  if (typeof fn !== 'function') {\n    throw new TypeError('promisify expects a function');\n  }\n\n  if (!takesCallback) {\n    return async function promisified(...args) {\n      return fn.apply(this, args);\n    };\n  }\n\n  return function promisified(...args) {\n    return new Promise((resolve, reject) => {\n      fn.call(this, ...args, (error, result) => {\n        if (error) {\n          reject(error);\n        } else {\n          resolve(result);\n        }\n      });\n    });\n  };\n}\n",
+      "nodes": [
+        {
+          "id": "d1-look-at-the-kind-once",
+          "title": "Look at the kind once",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (!takesCallback) {"
+          },
+          "why": "The kind of fn does not change between calls. One look in promisify is enough, and each wrapper handles one kind only.",
+          "alternative": "Look at the option in every call, as approach 1 does.",
+          "tradeoff": "One wrapper instead of two, with a branch inside it."
+        },
+        {
+          "id": "d2-async-does-it-all",
+          "title": "Let async handle a plain function",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "return async function promisified(...args) {"
+          },
+          "why": "The body runs at once, because no await stands before fn. A returned value resolves the promise, a returned promise is followed, and a throw rejects it.",
+          "alternative": "Write new Promise here as well.",
+          "tradeoff": "The outcome is the same, with more code for what async already does."
+        },
+        {
+          "id": "d3-a-callback-needs-a-promise",
+          "title": "Keep new Promise for the callback",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "return new Promise((resolve, reject) => {"
+          },
+          "why": "async handles only what a function returns or throws. A result that arrives in a callback needs resolve and reject.",
+          "alternative": "Make this wrapper async too and await a promise inside it.",
+          "tradeoff": "It works, but new Promise is still needed inside, and every call creates one promise more."
+        }
+      ]
+    }
+  }
+}

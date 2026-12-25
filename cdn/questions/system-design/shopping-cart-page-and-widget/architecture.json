@@ -1,0 +1,70 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Three ways to get the number into the header",
+      "columns": [
+        "Source",
+        "Gain",
+        "Cost"
+      ],
+      "rows": [
+        [
+          "Rejected: only a request after load",
+          "The current number",
+          "Late on every page, and sent even without a cart"
+        ],
+        [
+          "Rejected: last number in localStorage",
+          "Nothing on the network",
+          "Only a script can correct it, not a redirect after sign-in"
+        ],
+        [
+          "Chosen: server cookie, then one check",
+          "There with the first paint",
+          "An inline script; an old number stays until the check answers"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "One server cart, one store per tab",
+      "editorialRole": "canonical-model",
+      "text": "CartService owns lines, prices, stock, discounts, the total and a version that rises with every saved change; each write returns the whole cart. CartStore, one per tab, holds the confirmed cart and the pending quantities; HeaderCount, CartPanel and CartPage show what it holds and never call the API. Cart replies set two cookies: an HttpOnly one with the guest's cart id and a readable one with the number. Shop pages set none: the shared cache could store Set-Cookie and give one shopper's cart to everybody. The cart page is private and rendered per request."
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/shopping-cart-page-and-widget/cart-who-knows.svg",
+      "alt": "A cookie carries the number from the cart service to the header; one store per tab feeds the header, the panel and the cart page.",
+      "caption": "What each part of the shop knows about one cart.",
+      "width": 960,
+      "height": 600,
+      "fallbackText": "Text fallback: The service owns the cart; cookie, store and other tabs hold copies."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: from a guest's two bowls to one cart",
+      "steps": [
+        {
+          "title": "Nora adds as a guest",
+          "text": "Without signing in, Nora adds two blue bowls at €14.00, one by one, and linen napkins at €9.00. The first add creates her cart and both cookies. The header shows 3 at version 3."
+        },
+        {
+          "title": "She signs in",
+          "text": "Her account still holds one blue bowl and an oak board at €32.00, version 31. The server keeps two bowls, adds the napkins and retires the guest cart. Version 32 has 4 items, and the page says that the oak board came from her account."
+        },
+        {
+          "title": "Three quick clicks",
+          "text": "She presses plus three times on the bowls. The line shows 5 and \"saving\"; 400 ms after the last click one request sets 5 on version 32. Only 4 are left, so the server refuses: the line returns to 2 with \"Only 4 left\" and a button that sets 4. She presses it: version 33, 6 items."
+        },
+        {
+          "title": "A second tab, then a new price",
+          "text": "A product page in another tab gets a message and shows 6. The next day the napkins cost €11.00. Their line says \"Was €9.00, now €11.00\", and checkout waits until she accepts: version 34, total €99.00."
+        }
+      ]
+    }
+  ]
+}

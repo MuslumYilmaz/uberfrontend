@@ -1,0 +1,162 @@
+{
+  "contentId": "js-typescript-interface-vs-type",
+  "tech": "javascript",
+  "query": "typescript interface vs type",
+  "reviewedAt": "2026-12-25",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "TypeScript Handbook: Everyday Types",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "category": "canonical_docs",
+      "selectionReason": "The official page that holds the section on the differences between type aliases and interfaces. The parts on any, type assertions, null and undefined, and enums were read as well.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The handbook shows the compiler's error next to almost every rule, which our page does for two slips only, so actionableExamples stays a tie. Its examples are points, names and animals. Our page follows a payment through a wrong field name, a reply from an API and a state with three shapes, and it answers three questions the section leaves open: an interface cannot hold a union, clashing fields behave differently with extends and with an intersection, and data from an API still needs a check.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "JavaScript runs both lines without a word.",
+          "because its users can declare it again and add fields.",
+          "One day the page shows a total of 12503.00 for two payments of 12.50 and 3.00."
+        ],
+        "followUpConfusion": [
+          "If two fields clash, the field can become `never`, and the error comes later, where you use it",
+          "Yes, if the type describes an object. It cannot extend a union.",
+          "It silences the compiler and checks nothing."
+        ]
+      },
+      "theirStrengths": [
+        "Puts extending and adding fields side by side for both forms, and gives a short rule of thumb that most teams can follow.",
+        "Names two points our page leaves out: extends can be cheaper for the compiler than an intersection, and older versions showed the shape instead of the alias name in error messages."
+      ],
+      "theirGaps": [
+        "The section never says that an interface cannot hold a union; the reader has to work it out from the chapter on unions.",
+        "Nothing on data from an API, on unknown against any, or on what strict switches on as a whole."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Works with a point, a person's name and an animal that becomes a bear; a request with a URL and a method is the nearest it comes to product code."
+        ],
+        "actionableExamples": [
+          "About thirty short snippets, a good third of them with the error the compiler prints, among them the duplicate identifier after a type is declared twice."
+        ],
+        "followUpConfusion": [
+          "Explains any, assertions and strictNullChecks, but not unknown, strict as a group, or what happens when two field types clash in an intersection."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add two short snippets for the row on clashing fields, one with extends and one with an intersection, each with the error it gives and the line it gives it on, since the handbook shows the error next to a rule and our table only describes it."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: TypeScript Interview Questions for Freshers (2026 Guide)",
+      "url": "https://www.greatfrontend.com/blog/typescript-interview-questions-for-freshers-guide",
+      "category": "interview_prep",
+      "selectionReason": "It answers both halves of our question, what TypeScript gives over JavaScript and interface against type, for people who prepare for an interview. The site has no quiz page on either.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The guide describes what an interviewer listens for and says that types are not a check at run time, and it goes on to inference, tuples and enums, so followUpConfusion stays a tie. It has no code block, asks the reader to go and practise elsewhere, and leaves the comparison of interface and type at two sentences. Our page shows the two slips with the compiler's words, the guard for a reply from an API, and four situations that decide between the two forms.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "You need a `type` once the props are a union, for example a button that has either a link or an action.",
+          "The API has started to send the amounts as text."
+        ],
+        "actionableExamples": [
+          "Where data enters the app, take it as `unknown` and test it:",
+          "so give it a test of its own.",
+          "The field `message` can be read only after you have checked the status."
+        ]
+      },
+      "theirStrengths": [
+        "Says for each topic how deep the answer has to go at entry level, and what may be left for a later round.",
+        "Covers inference against annotation, arrays against tuples and enums, which our page only touches."
+      ],
+      "theirGaps": [
+        "No code block on the page, although it says that these rounds include writing code.",
+        "Interface against type ends at objects and unions; merging, extends against an intersection and clashing fields are named as out of scope."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Mentions a mistyped property name, a migration from JavaScript and unvalidated external data in one clause each, without a situation that carries through."
+        ],
+        "actionableExamples": [
+          "Only fragments inside sentences, such as an inferred constant and a two-part tuple; the reader is told to type small functions as practice."
+        ],
+        "followUpConfusion": [
+          "Good on any against unknown, on inference, on tuples against objects and on the mistake of treating a type as a check at run time."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one follow-up on arrays against tuples with a two-line example, since their guide answers it and our page only names a tuple in the second table."
+        ]
+      }
+    },
+    {
+      "label": "Total TypeScript: Type vs Interface, Which Should You Use?",
+      "url": "https://www.totaltypescript.com/type-vs-interface-which-should-you-use",
+      "category": "tutorial_reference",
+      "selectionReason": "A well-known article on exactly this choice, and it argues the other way round from the handbook.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its snippets are short, correct and shown with the error they give, and one of them covers index signatures, which our page leaves out, so actionableExamples stays a tie. It deals with the choice only: nothing on what TypeScript adds to JavaScript, on types that are gone at run time, on any and unknown, or on strict. Its examples are a user with an id and a record of attributes. Our page ties each form to a place in an app: props, a state, the options of a library and a type made from another.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "for example a button that has either a link or an action.",
+          "because its users can declare it again and add fields."
+        ],
+        "followUpConfusion": [
+          "Then the types are removed, and the browser runs ordinary JavaScript.",
+          "Nothing checks types in the browser, whatever the settings",
+          "With `any` you may then do anything with it."
+        ]
+      },
+      "theirStrengths": [
+        "Takes a clear position, type by default, and gives its reasons, while naming the official advice it departs from.",
+        "Explains why an interface cannot be passed where a record of strings is expected and a type can, with the message and two ways out."
+      ],
+      "theirGaps": [
+        "Assumes that the reader already knows what the compiler does and when.",
+        "Unions, mapped and conditional types are named as things an interface cannot do, without an example of a state or of props that need one."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Uses a user with an id and a name and a few made-up attributes; no component, state or reply from a server."
+        ],
+        "actionableExamples": [
+          "About eight snippets, six of them with the exact message: an excess property, a missing one, a duplicate identifier and the index signature case."
+        ],
+        "followUpConfusion": [
+          "Strong on merging by accident and on index signatures; silent on run time, unknown, strict and on what an intersection does with two field types that clash."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a row on index signatures with a two-line example: a value typed with an interface is refused where Record<string, string> is expected, while the same shape as a type is accepted, since the article shows this case and our table does not."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "react-feed-card-grid",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "e78f9929fe93ea5c99ee68f1b108ae82c0ad421623965ae2ff2ecbcd85fc6a09",
+  "pageHash": "bf186416919d06962c7a20c661e4575cb080074a70443080e6eaa06eb18e08f1",
+  "checksHash": "06b248eaaa07c56137bcac5bcb3122569f1507004cbedf4163e928f66c3e8755",
+  "reviewedAt": "2026-12-24",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 1,
+    "passedAllChecks": 1,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known limits, accepted by the owner: rare wrong solutions pass. One lets long texts scroll inside the card, or cuts them, on a wide screen only; the whole text is measured at phone width, because the wide check also has to pass with the short local texts after step 1. One sends a request by itself some seconds after a failure, and the check waits one second. One mounts the live region together with its message, which no step can tell apart fairly (variants a4-4, a4-5 and a4-6). Long texts are not tested for sideways scrolling on a phone.",
+    "B4": "Known limits, accepted by the owner: rare wrong solutions pass. One lets long texts scroll inside the card, or cuts them, on a wide screen only; the whole text is measured at phone width, because the wide check also has to pass with the short local texts after step 1. One sends a request by itself some seconds after a failure, and the check waits one second. One mounts the live region together with its message, which no step can tell apart fairly (variants a4-4, a4-5 and a4-6). Long texts are not tested for sideways scrolling on a phone.",
+    "A5": "Owner override: every set of sightings in the checks has six entries, as the page says, so a solution that shows at most six passes.",
+    "C4": "The wide check measures at some cards only: the height at the first card of row one and at the cards of row two, and 'inside its card' at the longest text, which has to end above the line below the grid. Cards of one row share their styles, so the name stays. The hint rules match the check names."
+  }
+}

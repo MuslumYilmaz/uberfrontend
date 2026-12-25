@@ -181,10 +181,10 @@ export class CompanyInterviewProcessComponent {
     return `#${first && this.slug ? `${this.slug}-question-${first.id}` : this.questionsAnchor}`;
   }
 
-  /** A stage holds a locked question: any of its questions but the list's first, which is open to everyone. */
+  /** A stage holds a locked question: any of its questions but the list's first and those marked open, which everyone reads. */
   questionsLockedIn(stage: InterviewProcessStage): boolean {
     const questions = this.process?.questions ?? [];
-    return this.questionsLocked && questions.some((question, index) => index > 0 && question.round === stage.stage);
+    return this.questionsLocked && questions.some((question, index) => index > 0 && !question.open && question.round === stage.stage);
   }
 
   /** Reports carry their month in the link text so several links from one site stay distinguishable. */

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T12:06:15.676Z",
+  "generatedAt": "2026-12-25T14:00:47.546Z",
   "entries": [
     {
       "tech": "angular",
@@ -450,6 +450,12 @@
       "tech": "css",
       "kind": "coding",
       "id": "css-box-model-margin-padding-border",
+      "file": "css/coding.json"
+    },
+    {
+      "tech": "css",
+      "kind": "coding",
+      "id": "css-center-div-unknown-size",
       "file": "css/coding.json"
     },
     {
@@ -1199,6 +1205,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-festival-ledger-four-levels",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-fetch-json-timeout",
       "file": "javascript/coding.json"
     },
@@ -1212,6 +1224,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-file-records-api-sync",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-fill-list-from-two-sources",
       "file": "javascript/coding.json"
     },
     {
@@ -1559,6 +1577,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-promisify",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-querystring-parse-1",
       "file": "javascript/coding.json"
     },
@@ -1602,6 +1626,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-resolve-package-exports",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-retry-exponential-backoff",
       "file": "javascript/coding.json"
     },
     {
@@ -1974,6 +2004,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "http-caching-basics",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "http-status-codes",
       "file": "javascript/trivia.json"
     },
     {
@@ -2357,6 +2393,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-prevent-form-submission",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-promise-combinators-all-allsettled-race-any",
       "file": "javascript/trivia.json"
     },
@@ -2483,6 +2525,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-typescript-interface-vs-type",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-undefined-vs-not-defined",
       "file": "javascript/trivia.json"
     },
@@ -2585,6 +2633,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-ai-assistant-three-changes",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-article-translations-editor",
       "file": "react/coding.json"
     },
@@ -2603,7 +2657,19 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-bottom-sheet",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-calculator",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-chat-rooms",
       "file": "react/coding.json"
     },
     {
@@ -2741,6 +2807,18 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-feature-flag-component",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-feed-card-grid",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-fetch-list-states",
       "file": "react/coding.json"
     },
@@ -2771,7 +2849,19 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-floor-plan-editor",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-form-and-table",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-four-pull-requests-review",
       "file": "react/coding.json"
     },
     {
@@ -2820,6 +2910,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-json-tree-viewer",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-landing-page-design-spec",
       "file": "react/coding.json"
     },
     {
@@ -2945,6 +3041,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-seat-picker",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-select-compound-api",
       "file": "react/coding.json"
     },
@@ -2952,6 +3054,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-shopping-cart",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-shuffle-and-deal-cards",
       "file": "react/coding.json"
     },
     {
@@ -3023,6 +3131,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-vanilla-hover-menu",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-virtualized-list-recycling",
       "file": "react/coding.json"
     },
@@ -3049,6 +3163,12 @@
       "kind": "coding",
       "id": "react-weekly-calendar",
       "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-17-whats-new",
+      "file": "react/trivia.json"
     },
     {
       "tech": "react",
@@ -3264,6 +3384,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-strictmode-double-invoke-effects",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-take-home-autocomplete-review-questions",
       "file": "react/trivia.json"
     },
     {

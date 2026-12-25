@@ -3,7 +3,7 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 /**
  * Intuit frontend interview guide. The reported questions live with the process table
  * (company-interview-processes.ts); the prompts here are the answer guides of several of them. The sources are
- * candidates' own posts on LeetCode Discuss, Taro and Blind from 2021 to 2026, a few of them full-stack or general
+ * candidates' posts on LeetCode Discuss, Taro, Blind and a forum from 2021 to 2026, a few full-stack or general
  * software engineer loops kept for their frontend tasks, and Intuit's hiring-process page. Nothing here is a leaked,
  * confirmed or official Intuit question, and the accounts cannot establish a fixed loop.
  */
@@ -30,7 +30,7 @@ export const INTUIT_PREVIEW_DESCRIPTION =
   'Intuit frontend interview: the Craft Demo explained (the brief, the length, what the panel grades), the AI round, and {#questions} reported questions from public reports.';
 export const INTUIT_PREVIEW_CANONICAL_PATH = '/companies/intuit/preview';
 export const INTUIT_PREVIEW_TRUST_NOTE =
-  'These are tasks candidates described in their own posts on LeetCode Discuss, Taro and Blind, put in our words. None is an official or leaked Intuit question; we wrote the answer guides ourselves. Loops between 2021 and 2026 differ, as {reports} public reports show, so ask your recruiter how yours will run.';
+  'These are tasks candidates described in posts on LeetCode Discuss, Taro, Blind and a forum, put in our words. None is an official or leaked Intuit question; we wrote the answer guides ourselves. Loops between 2021 and 2026 differ, as {reports} public reports show, so ask your recruiter how yours will run.';
 
 export const INTUIT_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'intuit',
@@ -45,7 +45,7 @@ export const INTUIT_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     subtitle:
       'Frontend accounts from 2021 to 2026 describe a technical phone interview, then an interview day built around the craft demo: you build a small app against a brief, demo it to a panel and answer for its code, before technical rounds, a 30-minute AI round in recent loops and the hiring manager. The {questions} reported questions follow the round table, and the first is open to everyone.',
     caveat:
-      'Most accounts come from India and the United States and range from level-2 to staff engineers; a few are full-stack or general software engineer loops, kept for their frontend tasks. The AI round comes from two plans, posted in 2024 and 2026, and three completed 2025 loops: one staff frontend loop and two general software engineer loops.',
+      'Accounts that name a country come from India and the United States and range from intern to staff; a few are full-stack or general engineering loops, kept for their frontend tasks. The AI round comes from two plans, posted in 2024 and 2026, and three completed 2025 loops: one staff frontend loop and two general software engineer loops.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2021–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
@@ -60,7 +60,7 @@ export const INTUIT_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'Where these accounts come from, and what to settle with the recruiter',
     paragraphs: [
-      'The accounts are candidates\' own posts from 2021 to 2026: frontend loops on LeetCode Discuss and Taro, a few full-stack and general software engineer loops kept for their frontend tasks, and Blind threads, some written before the interview from the recruiter\'s plan. Intuit\'s hiring-process page gives the official outline of the interview day. Each account is one loop: together they show which rounds ran and roughly what they covered, not this year\'s wording or how your team will run its day.',
+      'The accounts are candidates\' own posts from 2021 to 2026: frontend loops on LeetCode Discuss, Taro and a forum, a few full-stack and general loops kept for their frontend tasks, and Blind threads, some written before the interview from the recruiter\'s plan. Intuit\'s hiring-process page gives the official outline of the interview day. Each account is one loop: together they show which rounds ran and roughly what they covered, not this year\'s wording or how your team will run its day.',
       'Settle three things with the recruiter: whether the craft brief comes before the day or at its start, whether you build in your own environment (a 2024 candidate had to paste a 90-minute build into a shared editor with a minute left), and what the AI round expects. The {reports} public reports are listed under Sources.',
     ],
   },
@@ -263,7 +263,7 @@ export const INTUIT_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     title: 'Common Intuit frontend interview preparation questions',
     items: [
       { question: 'What is the Intuit Craft Demo for frontend candidates?', answer: 'The hands-on centre of the interview day: you build a small app against a brief, demo it to a panel of four or five, walk through the code and change it on request. The brief came ahead of the day in some loops and at its start in others; the official page gives the demonstration 60 minutes, and recent plans give the build 90. Panels asked about tests and about what the app does when a request fails.' },
-      { question: 'Are these the real Intuit questions?', answer: 'No. Each is a task a candidate described on LeetCode Discuss, Taro or Blind, retold in our words, and none is leaked or confirmed by Intuit. FrontendAtlas wrote the answer guides and chose the practice tasks.' },
+      { question: 'Are these the real Intuit questions?', answer: 'No. Each is a task a candidate described on LeetCode Discuss, Taro, Blind or a forum, in our words; none is leaked or confirmed by Intuit. FrontendAtlas wrote the answer guides and chose the practice tasks.' },
       { question: 'How much of a frontend loop is about AI?', answer: 'Recruiter plans from 2024 and 2026 include a 30-minute round with an AI assessor, and a 2025 staff account went through one. A 2025 phone interview turned to generative AI, retrieval-augmented generation and fine-tuning although the job description did not mention AI, and the 2024 plan put one AI-focused story into the craft coding round. Two 2025 general software engineer loops describe the AI round asking about retrieval-augmented generation, system prompts and temperature.' },
       { question: 'Do I really need unit tests in the craft demo?', answer: 'Two 2022 accounts say Intuit looks for unit-testing experience from level 2, one candidate learning it only after the final round, and a 2023 panel questioned what the candidate\'s tests actually checked. Write a few tests that check behaviour and be ready to explain each one.' },
       { question: 'Does the craft prompt arrive in advance?', answer: 'It depends on the loop: a design document the day before in 2021, a small project or a piece of work finished at home in 2022 and 2023, a repository a day ahead in 2025, and a prompt handed over at the start of the day in 2022, 2023 and 2024 accounts. Ask the recruiter which applies to yours.' },

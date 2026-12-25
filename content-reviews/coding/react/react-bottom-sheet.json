@@ -1,0 +1,58 @@
+{
+  "id": "react-bottom-sheet",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "4e6b56fbfb3fbcb8fa4140b0aca250034688d680385936216c59a72d35b3b6b9",
+  "pageHash": "3059dcf5fa6f3ceab588ad3f9144536021f64bc8247ced20460768a543f0af8f",
+  "checksHash": "93a6b0227da15a04d9c3a552042f81fc9fb57c9c32a0777fd4053aaac534e1e4",
+  "reviewedAt": "2026-12-25",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 7,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 9,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "An exception. The reviewer had a suspicion and no case: a height that changes with a transition might be measured too early. The reviewer's own trial with a transition of 0.3 s passes all six checks. So do the six other right trials, two of them with a transition of 0.4 s.",
+    "A4": "Four mistakes pass. The sheet goes to the position that is nearest to the pointer, not to its upper edge: the two are less than the height of the handle apart, so it shows only close to a limit. A drag that ends where it began counts as a click. The handle has no `touch-action`: the page says that the checks drag with a mouse, and the solution explains the property. The focus goes back to the wrong button after a change from one open sheet to the other, which only the keyboard can do. The 25 wrong solutions that are kept as fixtures fail.",
+    "B4": "Space: the check for the click asserts that the handle is a `button`, and a button turns Space into a click by itself. Enter is pressed. The other cases are the ones under A4.",
+    "C4": "The check for the click also measures the width of the sheet, at half and at full. The name does not say so, the hint of the check does."
+  }
+}

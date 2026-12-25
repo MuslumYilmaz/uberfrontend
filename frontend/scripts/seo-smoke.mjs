@@ -114,7 +114,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/elevenlabs/preview',
     title: 'ElevenLabs Frontend Interview Questions and Coding Assessment Guide',
     description:
-      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 12 reported questions.',
+      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 14 reported questions.',
     h1: 'ElevenLabs Frontend Interview Questions',
     kicker: 'Public ElevenLabs prep guide',
     headings: [
@@ -145,12 +145,13 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Datadog',
     route: '/companies/datadog/preview',
-    title: 'Datadog Frontend Interview Questions: 21 Reported + Prep Guide',
+    title: 'Datadog Frontend Interview Questions: 25 Reported + Prep Guide',
     description:
-      'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and 21 reported questions.',
+      'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and 25 reported questions.',
     h1: 'Datadog Frontend Interview Questions',
     kicker: 'Public Datadog prep guide',
     headings: [
+      'Datadog asks about its own product: monitors and alerts in three kinds of round',
       'What Datadog frontend loops reward: tables of moving data, and algorithms done cleanly',
       'Who wrote these Datadog accounts, and what they leave out',
       'questions candidates reported',
@@ -160,7 +161,7 @@ const AUTHORED_GUIDE_SMOKE = [
       'Free practice for the Datadog rounds',
       'Sources (',
     ],
-    trustFragment: 'most from senior frontend loops in France, Spain and Portugal',
+    trustFragment: 'most of them anonymous reviews re-posted on Taro',
     resources: [
       '/react/coding/react-fetch-list-states',
       '/react/trivia/react-keys-in-lists',
@@ -236,7 +237,7 @@ const AUTHORED_GUIDE_SMOKE = [
     kicker: 'Public Amazon prep guide',
     headings: [
       'What Amazon front end loops reward: a working widget early, and a story for every principle',
-      'What Amazon\'s page fixes, what candidates add, and the gap after 2024',
+      'What Amazon\'s page fixes, what candidates add, and what stays unknown',
       'Amazon Leadership Principles questions for front end engineers: what was asked',
       'questions candidates reported',
       'Scope a coding-round component before writing the first line',
@@ -245,7 +246,7 @@ const AUTHORED_GUIDE_SMOKE = [
       'Free practice for the skills Amazon\'s rounds draw on',
       'Sources (',
     ],
-    trustFragment: 'own posts on LeetCode Discuss, Blind and Medium between 2019 and 2025',
+    trustFragment: 'own posts on LeetCode Discuss, Blind, Medium and a forum between 2019 and 2026',
     resources: [
       '/react/coding/react-autocomplete-search-starter',
       '/system-design/infinite-scroll-list',
@@ -272,7 +273,7 @@ const AUTHORED_GUIDE_SMOKE = [
       'Common Meta frontend interview preparation questions',
       'Sources (',
     ],
-    trustFragment: 'posted by a Meta front end candidate',
+    trustFragment: 'posted by a Meta candidate',
     resources: [
       '/javascript/coding/js-array-foreach',
       '/javascript/coding/js-debounce',
@@ -340,7 +341,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/xai/preview',
     title: 'xAI (now SpaceXSI) Frontend Interview Questions and Process Guide',
     description:
-      'Prepare for an xAI (SpaceXSI) frontend interview with 7 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
+      'Prepare for an xAI (SpaceXSI) frontend interview with 8 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
     h1: 'xAI (now SpaceXSI) Frontend Interview Questions',
     kicker: 'Public xAI prep guide',
     headings: [
@@ -453,9 +454,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Anduril',
     route: '/companies/anduril/preview',
-    title: 'Anduril Frontend Interview Questions: 11 Reported + Prep Guide',
+    title: 'Anduril Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Prepare for an Anduril frontend interview with 11 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
+      'Prepare for an Anduril frontend interview with 13 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
     h1: 'Anduril Frontend Interview Questions',
     kicker: 'Public Anduril prep guide',
     headings: [
@@ -653,9 +654,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Verkada',
     route: '/companies/verkada/preview',
-    title: 'Verkada Frontend Interview Questions: 10 Reported + Prep Guide',
+    title: 'Verkada Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 10 reported questions.',
+      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 13 reported questions.',
     h1: 'Verkada Frontend Interview Questions',
     kicker: 'Public Verkada prep guide',
     headings: [
@@ -709,14 +710,14 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Rippling',
     route: '/companies/rippling/preview',
-    title: 'Rippling Frontend Interview Questions: 10 Reported + Prep Guide',
+    title: 'Rippling Frontend Interview Questions: 31 Reported + Prep Guide',
     description:
-      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 10 reported questions.',
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 31 reported questions.',
     h1: 'Rippling Frontend Interview Questions',
     kicker: 'Public Rippling prep guide',
     headings: [
       'Rehearse both technical screens, then a React form that comes from data',
-      'Few frontend loops, many full-stack ones: how far the Rippling evidence goes',
+      'Few recent frontend loops, many full-stack ones: how far the Rippling evidence goes',
       'questions candidates reported',
       'A 7-day Rippling frontend interview preparation plan',
       'Common Rippling frontend interview preparation questions',
@@ -737,9 +738,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'DoorDash',
     route: '/companies/doordash/preview',
-    title: 'DoorDash Frontend Interview Questions: 9 Reported + Prep Guide',
+    title: 'DoorDash Frontend Interview Questions: 14 Reported + Prep Guide',
     description:
-      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 9 reported questions.',
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 14 reported questions.',
     h1: 'DoorDash Frontend Interview Questions',
     kicker: 'Public DoorDash prep guide',
     headings: [
@@ -791,11 +792,67 @@ const AUTHORED_GUIDE_SMOKE = [
       'https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250',
   },
   {
+    label: 'Visa',
+    route: '/companies/visa/preview',
+    title: 'Visa Frontend Interview Questions: 14 Reported + Prep Guide',
+    description:
+      'Visa frontend interview: a React assessment built in steps or a take-home, coding and design rounds, and 14 reported questions.',
+    h1: 'Visa Frontend Interview Questions',
+    kicker: 'Visa frontend prep guide',
+    headings: [
+      'First the app in steps, then small React builds, then one admin screen',
+      'What the accounts leave open, and what only your recruiter can say',
+      'questions candidates reported',
+      'A 7-day Visa frontend interview preparation plan',
+      'Common Visa frontend interview preparation questions',
+      'Free practice for the Visa rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'Visa has confirmed none of them',
+    resources: [
+      '/react/coding/react-fetch-list-states',
+      '/react/coding/react-todo-list',
+      '/javascript/coding/js-debounce',
+      '/javascript/trivia/http-caching-basics',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291',
+  },
+  {
+    label: 'Deel',
+    route: '/companies/deel/preview',
+    title: 'Deel Frontend Interview Questions: 16 Reported + Prep Guide',
+    description:
+      'Deel frontend interview: the React and TypeScript autocomplete take-home, the technical interview after it, and 16 reported questions from 2022 to 2026.',
+    h1: 'Deel Frontend Interview Questions',
+    kicker: 'Deel frontend prep guide',
+    headings: [
+      'What to do with one evening, three evenings or a week',
+      'Who stands behind these questions, and what nobody has reported',
+      'questions candidates reported',
+      'A 7-day Deel frontend interview preparation plan',
+      'Common Deel frontend interview preparation questions',
+      'Free practice around the autocomplete and the hour after it',
+      'How this guide was made',
+    ],
+    trustFragment: 'Deel has confirmed nothing on this page',
+    resources: [
+      '/react/coding/react-autocomplete-search-starter',
+      '/react/trivia/react-diffing-algorithm',
+      '/javascript/trivia/js-event-loop',
+      '/javascript/trivia/http-caching-basics',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
-    title: 'Notion Frontend Interview Questions: 12 Reported + Prep Guide',
+    title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Notion frontend interview: a React screen on CodeSignal, an AI-enabled coding round, the intern take-home and 12 reported questions.',
+      'Notion frontend interview: a React screen on CodeSignal, an AI-enabled coding round, the intern take-home and 13 reported questions.',
     h1: 'Notion Frontend Interview Questions',
     kicker: 'Public Notion prep guide',
     headings: [
@@ -821,9 +878,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Airwallex',
     route: '/companies/airwallex/preview',
-    title: 'Airwallex Frontend Interview Questions: 9 Reported + Prep Guide',
+    title: 'Airwallex Frontend Interview Questions: 15 Reported + Prep Guide',
     description:
-      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 9 reported questions.',
+      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 15 reported questions.',
     h1: 'Airwallex Frontend Interview Questions',
     kicker: 'Public Airwallex prep guide',
     headings: [
@@ -962,10 +1019,10 @@ const EDITORIAL_NOTE_SMOKE = [
   {
     label: 'Airbnb',
     route: '/companies/airbnb/preview',
-    title: 'Airbnb Frontend Interview Practice and Official FAQ',
-    h1: 'Airbnb Frontend Interview Practice',
+    title: 'Airbnb Frontend Interview Questions and Process',
+    h1: 'Airbnb Frontend Interview Questions and Process',
     headings: [
-      'A screen that changes, then coding, design and one project in depth',
+      'What changes from one loop to the next',
       'The Airbnb UI coding round: what candidates built and how it went',
       'Common questions about Airbnb frontend interviews',
     ],

@@ -1,0 +1,58 @@
+{
+  "id": "react-vanilla-hover-menu",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "c01148e53bf6a4ae5ef6a2d0cdd43f07e1cc90f04746379154cdfb88f2075e9a",
+  "pageHash": "65b785683d1c06767c187dbf9b0b015b8ef9a4f9f581adcbc81268970a4b3f5a",
+  "checksHash": "03191b278651df3db649e3b291f724307aca7dcdbf3aec9cdc761fe6ffb3e413",
+  "reviewedAt": "2026-12-25",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 8
+    },
+    "A4": {
+      "count": 9,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "An exception. The solution that is turned down is wrong: with a real mouse, its panel does not open when the pointer comes from another open panel. The eight other right trials pass.",
+    "A4": "Three wrong solutions pass. In two of them the first click closes a panel that the pointer has opened: in one after the pointer has been on the links, in the other one when more than a second has gone by. The third one forgets its closing timer when the menu stops, so a panel that is open at that moment can still close. The 24 wrong solutions that are kept as fixtures fail.",
+    "B4": "Space: the entries are given as buttons, and a button turns Space into a click by itself. Enter is pressed. Pressing Enter on one entry while the pointer waits on another one takes both hands at the same time. The other cases are the ones under A4.",
+    "C2": "An exception. The open panel is read about 50 ms after the pointer has left, and again after more than 400 ms. A closing delay of 100 ms and an opening delay of 150 ms fail; 150 ms and 200 ms pass. A reading closer to the 300 ms would turn down right solutions on a slow computer."
+  }
+}

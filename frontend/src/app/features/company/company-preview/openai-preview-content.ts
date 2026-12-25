@@ -34,7 +34,7 @@ export const OPENAI_PREVIEW_DESCRIPTION =
   'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and {#questions} reported questions.';
 export const OPENAI_PREVIEW_CANONICAL_PATH = '/companies/openai/preview';
 export const OPENAI_TRUST_NOTE =
-  'The questions come from a senior frontend account on Taro, posts on Blind and a candidate forum, a full-stack account on a prep site and software engineer and full-stack accounts that another prep site says it curated and edited, all written in our words; OpenAI has confirmed none of them. Its interview guide says formats vary by team, so prepare for the screen your recruiter describes.';
+  'The questions come from a senior frontend account on Taro, posts on Blind and a candidate forum, a full-stack account on a prep site, software engineer and full-stack accounts that another prep site says it curated and edited, and one full-stack account retold in a candidate\'s prep notes, all written in our words; OpenAI has confirmed none of them. Its interview guide says formats vary by team, so prepare for the screen your recruiter describes.';
 
 /** The page's prose outside the lists, in the order it renders. */
 export const OPENAI_COPY = {
@@ -44,7 +44,7 @@ export const OPENAI_COPY = {
   studyKicker: 'What to study first',
   studyTitle: 'What OpenAI\'s screens test: a chat product to design, and an hour of general coding',
   studyParagraphs: [
-    'The systems design half of the 2024 senior frontend screen was ChatGPT, but in a text area, set by an interviewer who was not a frontend engineer. Design it from the user\'s side first: the text area, the reply streaming in, stop and retry, and what survives a reload. Two general loops asked for OpenAI products too: the Playground for developers, from its screens down, in a 2025 full-stack screen, and ChatGPT again in a 2026 onsite, with follow-ups on SSE against WebSocket and on long conversations.',
+    'The systems design half of the 2024 senior frontend screen was ChatGPT, but in a text area, set by an interviewer who was not a frontend engineer. Design it from the user\'s side first: the text area, the reply streaming in, stop and retry, and what survives a reload. Three general loops asked for OpenAI products too: the Playground for developers, from its screens down, in a 2025 full-stack screen, a playground feature in a 2026 one, and ChatGPT again in a 2026 onsite, with follow-ups on SSE against WebSocket and on long conversations.',
     'The coding half is mostly general rather than frontend. The 2024 senior candidate refactored existing code in a language the interviewer asked them to choose, a 2024 frontend candidate remembers a piece of JavaScript to fix and stresses edge cases, and the 2025 full-stack screen set a data-structure task, a credit pool with expirations; a 2026 full-stack screen did ask for a frontend build, a toast system from a video mock-up. The prep guide a 2026 recruiter sent for the JavaScript option covers arrays, queues, maps, trees, sorting, searching, dynamic programming and backtracking; the agentic option runs in a Python codebase with AI tools.',
   ],
   walkthroughTitle: 'Scope ChatGPT in a text area before you draw components',

@@ -1,0 +1,164 @@
+{
+  "contentId": "react-17-whats-new",
+  "tech": "react",
+  "query": "what's new in react 17",
+  "reviewedAt": "2026-12-24",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "GreatFrontEnd has no page and no question on what is new in React 17. Its list of more than 100 React questions has a question of its own only for React 19; the end of event pooling and the listener on the root appear there in a sentence or two inside other answers, and its playbook chapter on events names the root in one sentence."
+  },
+  "competitors": [
+    {
+      "label": "React: React v17.0 Release Candidate: No New Features",
+      "url": "https://legacy.reactjs.org/blog/2020/08/10/react-v17-rc.html",
+      "category": "canonical_docs",
+      "selectionReason": "The announcement by the React team and the primary source for every change of the version. The page is an archive and points to the current documentation.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The post is exact and complete, gives the reason for every change, and its main case, a click listener on document that no longer hears a click, is also the main case of our page, so realWorldUseCases stays a tie. The handlers in its snippets hold only comments, while our page has complete components that were run in a browser, and the result of one click in React 16 and since 17, with and without the fix. It was written before 18 and 19: it cannot say what came later, and it does not tell the reader that concurrent rendering is not part of 17.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Capture phase: runs before any React handler can stop the click",
+          "The menu is open, and the user clicks a star.",
+          "The menu stays open"
+        ],
+        "followUpConfusion": [
+          "Naming hooks, concurrent rendering or automatic batching as new in 17.",
+          "stays close to 17: no automatic batching and no concurrent rendering.",
+          "The second is an app that renders the whole page"
+        ]
+      },
+      "theirStrengths": [
+        "The primary source: every change comes with its reason and a note on migration, among them two that our page leaves out, the order of cleanups across components and the missing warning for a state update after the removal.",
+        "Says how much code the event change touched in the large code base of the React team: about ten modules, and fewer than 20 of more than 100,000 components."
+      ],
+      "theirGaps": [
+        "No short answer that a candidate can say aloud.",
+        "Nothing on what 18 and 19 changed later, such as undefined as a return value.",
+        "The new JSX transform is only a line in its change log, without the older versions that have it too."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The main example is a click listener on document that no longer hears a click after a React handler has called stopPropagation(), with numbers from a very large code base. A second one shows a ref that is read in the cleanup of an effect."
+        ],
+        "actionableExamples": [
+          "Shows the capture option for the listener on document and the copy of a ref in the body of the effect. The handlers hold only comments, and the forwardRef and memo examples leave out the return on purpose to show the new error."
+        ],
+        "followUpConfusion": [
+          "Clear on stopPropagation() with a listener on document and on persist(). Silent on 18 and 19, on what is not part of 17, and on the older versions with the new JSX transform."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add how many places a real app had to change in this upgrade, since the post backs its case with numbers from a very large code base and our page has none."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "LogRocket: What's new in React v17, and the road to v18",
+      "url": "https://blog.logrocket.com/whats-new-in-react-v17-and-the-road-to-v18",
+      "category": "tutorial_reference",
+      "selectionReason": "A five-minute summary of the announcement for the same query, written in September 2020, before the final release.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its snippets for the listener on document and for the event that is read later are short and right, so actionableExamples stays a tie. Its cases stay close to the announcement and show no app, while our page follows one click through a page with a menu and a product card, a list whose rows are watched, and an old dialog inside a newer app. It ends with 17; ours says what 18 and 19 changed and which features are often named for 17 by mistake.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "On the same page, a click on a product card opens the product.",
+          "When a row is removed, the cleanup of its effect stops watching it.",
+          "an old dialog, loaded only when it opens, still runs on 17."
+        ],
+        "followUpConfusion": [
+          "Hooks came with 16.8, the other two with 18.",
+          "React still delegates; only the place moved."
+        ]
+      },
+      "theirStrengths": [
+        "Gives the whole announcement in about five minutes of reading.",
+        "Lists the removed private exports, which our page leaves out."
+      ],
+      "theirGaps": [
+        "Nothing on component stacks, the new JSX transform, 18 or 19.",
+        "Says that the Context API is deprecated; the announcement says this only about the legacy context API.",
+        "Its remarks about time are from before the final release."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Two cases, both close to the announcement: a listener on document, and an event that is read after a timeout. There is no app or screen around them."
+        ],
+        "actionableExamples": [
+          "The same snippets as in the announcement, short and right."
+        ],
+        "followUpConfusion": [
+          "Explains stopPropagation() with a listener on document and persist(). Nothing on later versions or on what is not part of 17."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a snippet of a few lines with an event that is read after a timeout, since LogRocket shows the end of pooling in code and our page only describes it."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Telerik: What React 17 Means for Developers",
+      "url": "https://www.telerik.com/blogs/what-react-17-means-for-developers",
+      "category": "tutorial_reference",
+      "selectionReason": "An opinion piece for the same query from August 2020, updated in February 2023, on three points: upgrades in steps, event delegation and stack traces.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It explains well why a large app wants to upgrade in steps and what a readable component stack is worth when an error arrives from production, better than our table row on stacks, so realWorldUseCases stays a tie. Its only snippet is an error boundary, and it calls the event change unlikely to affect the reader without the case in which it does. Our page shows that case, the fix and the result in both versions.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Capture phase: runs before any React handler can stop the click",
+          "In the cleanup, rowRef.current can be null, so use the copy"
+        ],
+        "followUpConfusion": [
+          "Because it can break code that works.",
+          "Saying that nothing changed.",
+          "The first is a listener for the capture phase."
+        ]
+      },
+      "theirStrengths": [
+        "Explains from the view of a team why a large app wants to upgrade in steps.",
+        "Explains what a readable component stack is worth when an error arrives from production."
+      ],
+      "theirGaps": [
+        "Nothing on what to change in a listener on document.",
+        "Nothing on stopPropagation(), persist(), batching, 18 or 19."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Two good cases: a large app that moves to a new version in steps, and an error from production whose component stack can be read."
+        ],
+        "actionableExamples": [
+          "One snippet with an error boundary; the rest is prose."
+        ],
+        "followUpConfusion": [
+          "Says that the event change is unlikely to affect the reader, without the case in which it does."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a component stack from a production build, before and after 17, since Telerik explains with it why the change helps when an error arrives from production."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

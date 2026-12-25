@@ -74,14 +74,17 @@ test('a visitor\'s first filter leaves the filters where they are on a wide scre
   await page.goto('/coding');
   await expect(page.getByTestId('coding-list-loading')).toBeHidden();
   await expect(page.getByTestId('coding-start-paths')).toBeVisible();
-  // The prerendered page already shows both, and a click before hydration is lost (no event replay). The header's
-  // account button renders only after the app's first browser render.
+  // The header's account button renders only after the app's first browser render.
   await expect(page.getByTestId('header-profile-button')).toBeVisible();
   const hard = page.getByTestId('filter-difficulty-hard');
   const before = (await hard.boundingBox())!.y;
 
-  await hard.click();
-  await expect(page).toHaveURL(/diff=hard/);
+  // The prerendered page already shows the filters, and a click before hydration is lost (no event replay). On a slow
+  // runner the list is ready later than the header, so click again until the filter answers.
+  await expect(async () => {
+    if (!page.url().includes('diff=hard')) await hard.click();
+    await expect(page).toHaveURL(/diff=hard/, { timeout: 3_000 });
+  }).toPass({ timeout: 30_000 });
   await expect(page.getByTestId('coding-start-paths')).toBeHidden();
   await expect(page.getByTestId('coding-list-primary-action')).toBeVisible();
   expect((await hard.boundingBox())!.y).toBe(before);

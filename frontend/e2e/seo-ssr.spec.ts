@@ -23,6 +23,8 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   rippling: 'Reported once, in 2026',
   doordash: 'Reported once, in 2025',
   coinbase: 'Reported once, in 2025',
+  visa: 'Reported by 2 candidates, in 2024 and 2026',
+  deel: 'Reported by 12 candidates, in 2022, 2023, 2024 and 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -832,7 +834,6 @@ const EDITORIAL_NOTE_CASES = [
       'Common questions about Uber frontend interviews',
     ],
     markers: [
-      'data-testid="company-editorial-intro"',
       'data-testid="company-reports-describe"',
       'data-testid="company-interview-process"',
       'data-testid="company-prep-steps"',
@@ -864,15 +865,15 @@ const EDITORIAL_NOTE_CASES = [
   {
     label: 'Airbnb',
     path: '/companies/airbnb/preview',
-    title: 'Airbnb Frontend Interview Practice and Official FAQ',
-    h1: 'Airbnb Frontend Interview Practice',
+    title: 'Airbnb Frontend Interview Questions and Process',
+    h1: 'Airbnb Frontend Interview Questions and Process',
     headings: [
-      'A screen that changes, then coding, design and one project in depth',
+      'What changes from one loop to the next',
       'The Airbnb UI coding round: what candidates built and how it went',
       'Common questions about Airbnb frontend interviews',
     ],
     markers: [
-      'data-testid="company-editorial-intro"',
+      'data-testid="company-reports-describe"',
       'data-testid="company-interview-process"',
       'data-testid="company-prep-steps"',
       'data-testid="company-editorial-faqs"',
@@ -916,7 +917,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/elevenlabs/preview',
     title: 'ElevenLabs Frontend Interview Questions and Coding Assessment Guide',
     description:
-      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 12 reported questions.',
+      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 14 reported questions.',
     h1: 'ElevenLabs Frontend Interview Questions',
     kicker: 'Public ElevenLabs prep guide',
     headings: [
@@ -945,12 +946,13 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Datadog',
     path: '/companies/datadog/preview',
-    title: 'Datadog Frontend Interview Questions: 21 Reported + Prep Guide',
+    title: 'Datadog Frontend Interview Questions: 25 Reported + Prep Guide',
     description:
-      'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and 21 reported questions.',
+      'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and 25 reported questions.',
     h1: 'Datadog Frontend Interview Questions',
     kicker: 'Public Datadog prep guide',
     headings: [
+      'Datadog asks about its own product: monitors and alerts in three kinds of round',
       'What Datadog frontend loops reward: tables of moving data, and algorithms done cleanly',
       'Who wrote these Datadog accounts, and what they leave out',
       'questions candidates reported',
@@ -960,7 +962,7 @@ const AUTHORED_GUIDE_CASES = [
       'Free practice for the Datadog rounds',
       'Sources (',
     ],
-    trustFragment: 'most from senior frontend loops in France, Spain and Portugal',
+    trustFragment: 'most of them anonymous reviews re-posted on Taro',
     resources: [
       '/react/coding/react-fetch-list-states',
       '/react/trivia/react-keys-in-lists',
@@ -1036,7 +1038,7 @@ const AUTHORED_GUIDE_CASES = [
     kicker: 'Public Amazon prep guide',
     headings: [
       'What Amazon front end loops reward: a working widget early, and a story for every principle',
-      'What Amazon\'s page fixes, what candidates add, and the gap after 2024',
+      'What Amazon\'s page fixes, what candidates add, and what stays unknown',
       'Amazon Leadership Principles questions for front end engineers: what was asked',
       'questions candidates reported',
       'Scope a coding-round component before writing the first line',
@@ -1045,7 +1047,7 @@ const AUTHORED_GUIDE_CASES = [
       'Free practice for the skills Amazon\'s rounds draw on',
       'Sources (',
     ],
-    trustFragment: 'own posts on LeetCode Discuss, Blind and Medium between 2019 and 2025',
+    trustFragment: 'own posts on LeetCode Discuss, Blind, Medium and a forum between 2019 and 2026',
     resources: [
       '/react/coding/react-autocomplete-search-starter',
       '/system-design/infinite-scroll-list',
@@ -1072,7 +1074,7 @@ const AUTHORED_GUIDE_CASES = [
       'Common Meta frontend interview preparation questions',
       'Sources (',
     ],
-    trustFragment: 'posted by a Meta front end candidate',
+    trustFragment: 'posted by a Meta candidate',
     resources: [
       '/javascript/coding/js-array-foreach',
       '/javascript/coding/js-debounce',
@@ -1140,7 +1142,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/xai/preview',
     title: 'xAI (now SpaceXSI) Frontend Interview Questions and Process Guide',
     description:
-      'Prepare for an xAI (SpaceXSI) frontend interview with 7 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
+      'Prepare for an xAI (SpaceXSI) frontend interview with 8 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
     h1: 'xAI (now SpaceXSI) Frontend Interview Questions',
     kicker: 'Public xAI prep guide',
     headings: [
@@ -1253,9 +1255,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Anduril',
     path: '/companies/anduril/preview',
-    title: 'Anduril Frontend Interview Questions: 11 Reported + Prep Guide',
+    title: 'Anduril Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Prepare for an Anduril frontend interview with 11 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
+      'Prepare for an Anduril frontend interview with 13 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
     h1: 'Anduril Frontend Interview Questions',
     kicker: 'Public Anduril prep guide',
     headings: [
@@ -1453,9 +1455,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Verkada',
     path: '/companies/verkada/preview',
-    title: 'Verkada Frontend Interview Questions: 10 Reported + Prep Guide',
+    title: 'Verkada Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 10 reported questions.',
+      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 13 reported questions.',
     h1: 'Verkada Frontend Interview Questions',
     kicker: 'Public Verkada prep guide',
     headings: [
@@ -1509,14 +1511,14 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Rippling',
     path: '/companies/rippling/preview',
-    title: 'Rippling Frontend Interview Questions: 10 Reported + Prep Guide',
+    title: 'Rippling Frontend Interview Questions: 31 Reported + Prep Guide',
     description:
-      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 10 reported questions.',
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 31 reported questions.',
     h1: 'Rippling Frontend Interview Questions',
     kicker: 'Public Rippling prep guide',
     headings: [
       'Rehearse both technical screens, then a React form that comes from data',
-      'Few frontend loops, many full-stack ones: how far the Rippling evidence goes',
+      'Few recent frontend loops, many full-stack ones: how far the Rippling evidence goes',
       'questions candidates reported',
       'A 7-day Rippling frontend interview preparation plan',
       'Common Rippling frontend interview preparation questions',
@@ -1537,9 +1539,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'DoorDash',
     path: '/companies/doordash/preview',
-    title: 'DoorDash Frontend Interview Questions: 9 Reported + Prep Guide',
+    title: 'DoorDash Frontend Interview Questions: 14 Reported + Prep Guide',
     description:
-      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 9 reported questions.',
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 14 reported questions.',
     h1: 'DoorDash Frontend Interview Questions',
     kicker: 'Public DoorDash prep guide',
     headings: [
@@ -1591,11 +1593,67 @@ const AUTHORED_GUIDE_CASES = [
       'https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250',
   },
   {
+    label: 'Visa',
+    path: '/companies/visa/preview',
+    title: 'Visa Frontend Interview Questions: 14 Reported + Prep Guide',
+    description:
+      'Visa frontend interview: a React assessment built in steps or a take-home, coding and design rounds, and 14 reported questions.',
+    h1: 'Visa Frontend Interview Questions',
+    kicker: 'Visa frontend prep guide',
+    headings: [
+      'First the app in steps, then small React builds, then one admin screen',
+      'What the accounts leave open, and what only your recruiter can say',
+      'questions candidates reported',
+      'A 7-day Visa frontend interview preparation plan',
+      'Common Visa frontend interview preparation questions',
+      'Free practice for the Visa rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'Visa has confirmed none of them',
+    resources: [
+      '/react/coding/react-fetch-list-states',
+      '/react/coding/react-todo-list',
+      '/javascript/coding/js-debounce',
+      '/javascript/trivia/http-caching-basics',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291',
+  },
+  {
+    label: 'Deel',
+    path: '/companies/deel/preview',
+    title: 'Deel Frontend Interview Questions: 16 Reported + Prep Guide',
+    description:
+      'Deel frontend interview: the React and TypeScript autocomplete take-home, the technical interview after it, and 16 reported questions from 2022 to 2026.',
+    h1: 'Deel Frontend Interview Questions',
+    kicker: 'Deel frontend prep guide',
+    headings: [
+      'What to do with one evening, three evenings or a week',
+      'Who stands behind these questions, and what nobody has reported',
+      'questions candidates reported',
+      'A 7-day Deel frontend interview preparation plan',
+      'Common Deel frontend interview preparation questions',
+      'Free practice around the autocomplete and the hour after it',
+      'How this guide was made',
+    ],
+    trustFragment: 'Deel has confirmed nothing on this page',
+    resources: [
+      '/react/coding/react-autocomplete-search-starter',
+      '/react/trivia/react-diffing-algorithm',
+      '/javascript/trivia/js-event-loop',
+      '/javascript/trivia/http-caching-basics',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
+  },
+  {
     label: 'Notion',
     path: '/companies/notion/preview',
-    title: 'Notion Frontend Interview Questions: 12 Reported + Prep Guide',
+    title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Notion frontend interview: a React screen on CodeSignal, an AI-enabled coding round, the intern take-home and 12 reported questions.',
+      'Notion frontend interview: a React screen on CodeSignal, an AI-enabled coding round, the intern take-home and 13 reported questions.',
     h1: 'Notion Frontend Interview Questions',
     kicker: 'Public Notion prep guide',
     headings: [
@@ -1620,9 +1678,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Airwallex',
     path: '/companies/airwallex/preview',
-    title: 'Airwallex Frontend Interview Questions: 9 Reported + Prep Guide',
+    title: 'Airwallex Frontend Interview Questions: 15 Reported + Prep Guide',
     description:
-      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 9 reported questions.',
+      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 15 reported questions.',
     h1: 'Airwallex Frontend Interview Questions',
     kicker: 'Public Airwallex prep guide',
     headings: [
@@ -2336,10 +2394,15 @@ test.describe('seo-ssr', () => {
     await expect(page.getByTestId('header-profile-button')).toBeVisible();
     await page.waitForLoadState('networkidle');
 
-    // Use the visible top technology control, which remains available at every viewport.
-    await page.getByRole('navigation', { name: 'Tech and category filters', exact: true })
-      .getByRole('button', { name: 'JS JavaScript', exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === '/coding' && url.searchParams.get('tech') === 'javascript');
+    // Use the visible top technology control, which remains available at every viewport. On a slow runner the list is
+    // ready later than the header, and a click before that is lost, so click again until the filter answers.
+    const javascriptFilter = page.getByRole('navigation', { name: 'Tech and category filters', exact: true })
+      .getByRole('button', { name: 'JS JavaScript', exact: true });
+    const isFiltered = (url: URL) => url.pathname === '/coding' && url.searchParams.get('tech') === 'javascript';
+    await expect(async () => {
+      if (!isFiltered(new URL(page.url()))) await javascriptFilter.click();
+      await expect(page).toHaveURL(isFiltered, { timeout: 3_000 });
+    }).toPass({ timeout: 30_000 });
     await expect(hubLinks).toHaveCount(1);
     await expect(hubLinks).toHaveAttribute('href', '/javascript/interview-questions');
     const filteredUrl = page.url();
@@ -2576,6 +2639,38 @@ test.describe('seo-ssr', () => {
       expect(url.search).toBe('');
       expect(url.hash).toBe('');
     });
+  });
+
+  test('raw machine coding hub defines the round before its lists and serves the closed groups too', async ({ request }) => {
+    const html = await readRawHtml(request, '/machine-coding');
+    const definition = rawTestIdMarkup(html, 'machine-definition');
+    const rounds = rawTestIdMarkup(html, 'machine-rounds');
+    const questions = rawTestIdMarkup(html, 'machine-featured-questions');
+
+    expect(extractRawCanonical(html)).toBe(expectedCanonical('/machine-coding'));
+    expect(rawVisibleTextPreserveCase(definition)).toContain('A machine coding round is a timed interview where you build something that runs');
+    expect(definition, 'the definition is open').not.toMatch(/<details\b/i);
+    expectTextOrder(html, [
+      'data-testid="machine-definition"',
+      'data-testid="machine-rounds"',
+      'data-testid="machine-featured-questions"',
+      'data-testid="machine-rubric-section"',
+    ], '/machine-coding');
+
+    // The first and the last company, and the last card: the lists are whole without a click or JavaScript.
+    expect(rounds.match(/data-testid="machine-round"/g)).toHaveLength(19);
+    expectTextOrder(rawVisibleTextPreserveCase(rounds), ['Flipkart', '13 more companies', 'Eightfold', 'Companies with a full guide here'], 'the company list');
+    expect(questions.match(/data-testid="machine-question-\d+"/g)).toHaveLength(20);
+    expectCleanRawLink(questions, '/react/coding/react-transfer-list', '/machine-coding');
+
+    // Clicked before hydration, a bare "#id" would open the home page because of <base href="/">.
+    const jumps = Array.from(rawTestIdMarkup(html, 'machine-toc').matchAll(/href="([^"]*)"/g), (match) => match[1]);
+    expect(jumps.length).toBeGreaterThan(0);
+    for (const jump of jumps) {
+      const [path, id] = jump.split('#');
+      expect(path).toBe('/machine-coding');
+      expect(html, `${jump} has a target`).toContain(`id="${id}"`);
+    }
   });
 
   test('raw prerendered HTML carries premium index intent without paid-content exposure', async ({ request }) => {
@@ -4405,10 +4500,30 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-star-catalogue-four-levels',
     },
     {
+      path: '/companies/visa/preview',
+      heading: 'Visa frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="visa-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291',
+      practicePath: '/react/coding/react-fetch-list-states',
+    },
+    {
+      path: '/companies/deel/preview',
+      heading: 'Deel frontend interview process',
+      tables: 1,
+      after: '<h1',
+      before: 'id="deel-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
+      practicePath: '/react/coding/react-autocomplete-search-starter',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
-      after: 'data-testid="company-editorial-intro"',
+      after: 'data-testid="company-reports-describe"',
       before: 'data-testid="company-prep-steps"',
       reportUrl: 'https://www.teamblind.com/post/just-bombed-my-airbnb-coding-interviews-a3idwxsm',
       practicePath: '/react/coding/react-autocomplete-search-starter',
@@ -4417,9 +4532,9 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit',
     'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
-    'verkada', 'walmart', 'waymo', 'xai', 'zalando',
+    'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando',
   ];
 
   test('raw company previews render a sourced process table for every company', async ({ request }) => {
@@ -4443,7 +4558,8 @@ test.describe('seo-ssr', () => {
       } else {
         expect(reportAnchors.length, `${slug} nofollow report links`).toBeGreaterThan(0);
       }
-      expect(section, `${slug} banned sources`).not.toMatch(/glassdoor|github\.com|prepfully|dataford/i);
+      // A table may cite a Glassdoor review or a take-home repo, but never shows its link or the site's name.
+      expect(section, `${slug} GitHub, Glassdoor or banned sources shown`).not.toMatch(/glassdoor|github\.com|prepfully|dataford/i);
     }
   });
 
@@ -4483,18 +4599,19 @@ test.describe('seo-ssr', () => {
     }
   });
 
-  test('interview process tables switch to cards in narrow containers and keep readable cells', async ({ page }) => {
-    const runtimeIssues = collectClientRuntimeIssues(page);
-    const viewports = [
-      { width: 360, height: 800 },
-      { width: 390, height: 844 },
-      { width: 834, height: 1112 },
-      // The sidebar narrows the content column here; a viewport breakpoint left 136px cells.
-      { width: 1024, height: 768 },
-      { width: 1366, height: 900 },
-    ];
+  // One test per guide: a single test for all of them outgrew its 60 seconds on a slow runner at 24 guides.
+  for (const item of INTERVIEW_PROCESS_CASES) {
+    test(`interview process tables switch to cards in narrow containers and keep readable cells: ${item.path}`, async ({ page }) => {
+      const runtimeIssues = collectClientRuntimeIssues(page);
+      const viewports = [
+        { width: 360, height: 800 },
+        { width: 390, height: 844 },
+        { width: 834, height: 1112 },
+        // The sidebar narrows the content column here; a viewport breakpoint left 136px cells.
+        { width: 1024, height: 768 },
+        { width: 1366, height: 900 },
+      ];
 
-    for (const item of INTERVIEW_PROCESS_CASES) {
       await page.setViewportSize(viewports[0]);
       await page.goto(item.path, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('[data-testid="company-interview-process"] h2')).toHaveText(item.heading);
@@ -4520,8 +4637,8 @@ test.describe('seo-ssr', () => {
 
       await page.waitForTimeout(300);
       expectNoHydrationOrChunkIssues(runtimeIssues, item.path);
-    }
-  });
+    });
+  }
 
   for (const guide of AUTHORED_GUIDE_CASES) {
     test(`raw ${guide.label} company preview exposes the authored guide, its question list, schema and crawlable links`, async ({ request }) => {

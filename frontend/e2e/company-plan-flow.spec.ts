@@ -422,16 +422,17 @@ test.describe('company plan from a company guide', () => {
     expect(await overflow(page)).toBe(0);
   });
 
-  test('Selin, with a free account and one task solved, sees on the ElevenLabs guide how many of its practice tasks are solved', async ({ page }) => {
+  test('Selin, with a free account and one task solved, sees on the ElevenLabs guide how many of its practice pages are done', async ({ page }) => {
     // The plan's task ids: a question by its id, a guide by its route.
     const taskId = (path: string) => (path.startsWith('/guides/') ? path : path.slice(path.lastIndexOf('/') + 1));
     const questions = COMPANY_INTERVIEW_PROCESSES['elevenlabs'].questions ?? [];
-    const tasks = [...new Set(questions.flatMap((question) => (question.practice ? [taskId(question.practice.path)] : [])))];
+    // The line counts the list's own questions; the groups of other loops stay out of it.
+    const tasks = [...new Set(questions.flatMap((question) => (question.practice && !question.audience ? [taskId(question.practice.path)] : [])))];
     const rowsWithTask = questions.filter((question) => question.practice && taskId(question.practice.path) === tasks[0]).length;
     await signIn(page, newAccount({ solved: [tasks[0]] }));
     await page.goto('/companies/elevenlabs/preview');
     const list = page.getByTestId('company-question-list');
-    await expect(list.getByTestId('company-question-progress')).toHaveText(`Your ElevenLabs prep: 1 of the ${tasks.length} practice tasks in this list solved`);
+    await expect(list.getByTestId('company-question-progress')).toHaveText(`Your ElevenLabs prep: 1 of ${tasks.length} practice pages done`);
     await expect(list.getByTestId('company-question-solved')).toHaveCount(rowsWithTask);
     expect(await overflow(page)).toBe(0);
   });

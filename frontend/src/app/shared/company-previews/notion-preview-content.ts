@@ -2,12 +2,13 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Notion frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of its locked rows. The guide names
- * no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the method note says how
- * the questions were collected. Notion's own interview guides are public, so their facts appear in open sections; the
- * 2026/27 take-home is described only in its locked row, in our own words. Open sections (decoders, FAQ, free
- * practice, plan days) name a locked row by its topic only and never link its practice task. Nothing here is a leaked
- * or confirmed Notion question.
+ * (company-interview-processes.ts), and the prompts here are the answer guides of its locked rows; the university
+ * search page, added 2026-12-24, has none and leads to its exercises. The guide names no source (`sourceDisplay:
+ * 'year'`): rows and rounds show the years their accounts give, and the method note says how the questions were
+ * collected. Notion's own interview guides are public, so their facts appear in open sections; the 2026/27 take-home
+ * is described only in its locked row, in our own words. Open sections (decoders, FAQ, free practice, plan days) name
+ * a locked row by its topic only and never link its practice task. Nothing here is a leaked or confirmed Notion
+ * question.
  */
 export const NOTION_PREVIEW_TITLE = 'Notion Frontend Interview Questions: {#questions} Reported + Prep Guide';
 export const NOTION_PREVIEW_H1 = 'Notion Frontend Interview Questions';
@@ -15,7 +16,7 @@ export const NOTION_PREVIEW_DESCRIPTION =
   'Notion frontend interview: a React screen on CodeSignal, an AI-enabled coding round, the intern take-home and {#questions} reported questions.';
 export const NOTION_PREVIEW_CANONICAL_PATH = '/companies/notion/preview';
 export const NOTION_PREVIEW_TRUST_NOTE =
-  "The rows come from candidates' own accounts of Notion loops and from Notion's published interview guides, retold in our words. Notion has not confirmed any candidate's account, none of it is a leak, and the answer guides come from FrontendAtlas. Most accounts are Software Engineer loops that do not name their track, so weigh each row as a single candidate's report.";
+  "The rows come from candidates' own accounts of Notion loops, from published solutions to one take-home and from Notion's published interview guides, retold in our words. Notion has not confirmed any candidate's account, none of it is a leak, and the answer guides come from FrontendAtlas. Most accounts are Software Engineer loops that do not name their track, so weigh each row as a single candidate's report.";
 
 export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'notion',
@@ -31,7 +32,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       "Notion's own guides lay out the 2026 Front End loop: a 60-minute screen in React on CodeSignal by default, then a 4-hour virtual onsite with an AI-enabled coding round, code review, software design and career history. Most accounts from 2022 to 2026 describe practical, product-shaped coding rather than LeetCode-style problems, though some onsites before 2026 also had an algorithm round. {questions} reported questions follow the table; the React trivia and the homepage assignment are open, and the product builds are locked.",
     caveat:
       "Most accounts are Software Engineer loops that do not name their track, and only a few name the frontend one. No candidate describes the 2026 code review round, and the AI-enabled round is known mainly from Notion's own guide.",
-    chips: ['{#questions} reported questions', '{#reports} public reports, 2022–2026', 'Full practice set requires Premium'],
+    chips: ['{#questions} reported questions', '{#reports} public reports, 2021–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
     kicker: 'Study priorities',
@@ -46,7 +47,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: "Notion's guides against Software Engineer accounts: what each can tell you",
     paragraphs: [
-      'The rows and the process table rest on {reports} public reports and on Notion\'s own guides. Interview-experience pages from 2023 to 2026 give most rows; forum posts from 2026 add two phone screens; a 2025 newsletter write-up covers a whole general loop; an entry-level account from 2026 adds a recruiter question; and discussion threads from 2022 to 2026 add the onsite, the final interview and the calls after it. Most of these are Software Engineer loops whose track is not stated, and only a few name the frontend track.',
+      'The rows and the process table rest on {reports} public reports and on Notion\'s own guides. Interview-experience pages from 2023 to 2026 give most rows; forum posts from 2026 add two phone screens; a 2025 newsletter write-up covers a whole general loop; an entry-level account from 2026 adds a recruiter question; discussion threads from 2022 to 2026 add the onsite, the final interview and the calls after it; and solutions published in 2021 and 2023 add one take-home without saying which roles got it. Most of these are Software Engineer loops whose track is not stated, and only a few name the frontend track.',
       "Notion publishes interview guides for its Front End, Intern and New Grad tracks and a general one for software engineers. With its page on interviewing and its post on how it hires, these {official} pages are Notion's own word. The Front End guide lists a code review round, and neither the guide as we read it nor any candidate says what it covers. Before your loop, ask the recruiter for the prep material, since one account says its screen question was very similar to it, and ask which onsite rounds your team runs and which AI tool you may bring to the AI-enabled round.",
     ],
   },
@@ -94,7 +95,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       facts: [
         {
           label: 'The take-home',
-          value: 'Three hours, on a feature like one Notion has, according to a 2026 account. The locked take-home row describes the 2026/27 task in our words.',
+          value: 'Three hours, on a feature like one Notion has, according to a 2026 account. The locked early-career take-home row describes the 2026/27 task in our words.',
         },
         {
           label: 'Debugging',
@@ -196,7 +197,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the locked Notion questions',
     intro:
-      'Each locked row comes with an answer guide that FrontendAtlas wrote; Notion wrote none of them. Where a guide links a practice task, the task runs checks against your code and comes with a reference solution.',
+      'Each locked row but one comes with an answer guide that FrontendAtlas wrote; Notion wrote none of them. The university search page leads straight to its exercises. Where a guide links a practice task, the task runs checks against your code and comes with a reference solution.',
     itemListName: 'Notion frontend interview answer guides',
     items: [
       {
@@ -477,7 +478,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         focus:
           'The AI-enabled round: set up your tool, then fix failing tests, a slow path and messy code in a small codebase, checking every change by running the tests, in an hour.',
         artifact: 'A short checklist for working with the assistant, and a list of suggestions you rejected and why.',
-        practice: [{ label: 'Debug, speed up and tidy a small notes app', path: '/javascript/debug/js-debug-notes-app-repo' }],
+        practice: [{ label: 'Debug, speed up and tidy a small notes app', path: '/javascript/debug/js-debug-notes-app-repo' }, { label: "Judge an AI assistant's three changes", path: '/react/coding/react-ai-assistant-three-changes' }],
       },
       {
         day: 'Day 5',
@@ -512,7 +513,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these real Notion interview questions?',
         answer:
-          "Candidates reported them from their own Notion interviews, and some facts come from Notion's published guides; the wording is ours. None of them is a leak, and Notion has confirmed none of the candidates' accounts. Most accounts are Software Engineer loops, so read each row as a single report.",
+          "Candidates reported them from their own Notion interviews, apart from one take-home known only from solutions that candidates published, and some facts come from Notion's published guides; the wording is ours. None of them is a leak, and Notion has confirmed none of the candidates' accounts. Most accounts are Software Engineer loops, so read each row as a single report.",
       },
       {
         question: 'Does Notion ask LeetCode questions?',
@@ -527,7 +528,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'What is the Notion intern take-home?',
         answer:
-          'A 3-hour take-home before a 2-hour virtual onsite, for interns and new grads. A 2026 account describes building a feature like one Notion has, and the onsite\'s debugging slot includes a 10-minute review of it. The locked take-home row describes the 2026/27 task in our words.',
+          'A 3-hour take-home before a 2-hour virtual onsite, for interns and new grads. A 2026 account describes building a feature like one Notion has, and the onsite\'s debugging slot includes a 10-minute review of it. The locked early-career take-home row describes the 2026/27 task in our words.',
       },
       {
         question: 'Is the Notion frontend interview in React?',
@@ -593,14 +594,14 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Method',
     title: 'How we collected these questions',
     paragraphs: [
-      "We read candidates' own accounts of Notion interviews on interview-experience pages, forums, a newsletter and discussion threads, Notion's published interview guides and job postings, and code that candidates published while preparing. A row is listed when a first-hand account or Notion's own guide describes the question; question lists on prep sites served only as a cross-check and are not the basis of any row.",
+      "We read candidates' own accounts of Notion interviews on interview-experience pages, forums, a newsletter and discussion threads, Notion's published interview guides and job postings, and code that candidates published. A row is listed when a first-hand account or Notion's own guide describes the question, or, for one take-home, when candidates published their solutions; question lists on prep sites served only as a cross-check and are not the basis of any row.",
       'Each question shows the year it was reported, not who reported it. Tasks are retold in our words: we do not reproduce take-home briefs, starter code or anything Notion asks candidates to keep private, and every practice task uses our own specification, data and tests. Interviews change between teams and years, so read every row as a single report.',
     ],
   },
   cta: {
     kicker: 'Full company practice',
     title: 'Continue with the full Notion practice set',
-    copy: 'Premium unlocks every locked Notion row and its answer guide, plus practice tasks with checks and reference solutions, among them the JSON viewer, the nested outliner, undo and redo, the command palette and a notes app to debug.',
+    copy: 'Premium unlocks every locked Notion row and the answer guides, plus practice tasks with checks and reference solutions, among them the JSON viewer, the nested outliner, undo and redo, the command palette and a notes app to debug.',
     buttonLabel: 'Unlock the full Notion practice set',
     src: 'company_preview_notion',
   },

@@ -126,6 +126,7 @@ topic_rules:
       - cdn/questions/*/coding.json
       - cdn/questions/*/debug.json
       - cdn/questions/pressure-modes/**
+      - cdn/questions/review-modes/**
       - cdn/sb/**
       - frontend/scripts/coding-negative-fixtures/**
       - frontend/e2e/framework-wrong-solutions/**

@@ -78,12 +78,15 @@ test.describe('PrimeNG upgrade interaction contracts', () => {
     await page.setViewportSize({ width: 834, height: 900 });
     await page.goto('/coding');
     await page.waitForLoadState('networkidle');
-    // A server-rendered input drops what was typed into it before hydration, which can come after "networkidle".
-    await page.waitForFunction(() => document.querySelector('app-coding-list')?.hasAttribute('ngh') === false);
-    // Exercise the hydrated filter before hovering prerendered rows.
-    await page.getByTestId('coding-list-search').fill('no-such-upgrade-question');
-    await expect(page.getByTestId('coding-empty-state')).toBeVisible();
-    await page.getByTestId('coding-list-search').fill('');
+    // Exercise the hydrated filter before hovering prerendered rows. The server-rendered input drops what is typed into
+    // it before its form control is ready, and on a slow runner both "networkidle" and the dropped `ngh` attribute come
+    // before that, so type again until the filter answers.
+    const search = page.getByTestId('coding-list-search');
+    await expect(async () => {
+      await search.fill('no-such-upgrade-question');
+      await expect(page.getByTestId('coding-empty-state')).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+    await search.fill('');
     const description = page.locator('.fa-question-row__description').first();
     await description.hover();
     const tooltip = page.getByRole('tooltip');

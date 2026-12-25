@@ -60,7 +60,7 @@
         </button>
       </div>
 
-      <div class="coding-description-content flex-1 overflow-auto p-6 font-sm">
+      <div #descriptionScroll class="coding-description-content flex-1 overflow-auto p-6 font-sm">
         <p *ngIf="showMobileDesktopGuard()" class="mobile-workspace-notice" data-testid="coding-mobile-notice">
           Read the question and solution on your phone. Use a desktop or tablet to write code and run checks.
           <span *ngIf="rehearsalPhoneNote() as note" data-testid="rehearsal-phone-note">{{ note }}</span>
@@ -71,7 +71,7 @@
           <ng-template #reviewOrDescription>
             <app-review-mode-panel *ngIf="reviewOpen() && reviewScenario() as scenario; else normalDescriptionContent"
               [scenario]="scenario" [questionId]="question()!.id" (exit)="exitReviewMode()"
-              (phaseChange)="reviewPhase.set($event)"></app-review-mode-panel>
+              (phaseChange)="onReviewPhase($event)"></app-review-mode-panel>
           </ng-template>
           <ng-container *ngIf="pressureActive(); else reviewOrDescription">
             <div *ngIf="pressureScenario() as scenario" class="pressure-mode" data-testid="pressure-mode-panel">
@@ -285,8 +285,9 @@
             <!-- Prompt specs -->
             <ng-container *ngIf="descSpecs() as specs">
 
-              <!-- Secondary on purpose, as in the HTML and CSS workspace: it swaps the preview for the reference result. -->
-              <div *ngIf="isFrameworkTech() && workspaceAvailable()" class="mt-6">
+              <!-- Secondary on purpose, as in the HTML and CSS workspace: it swaps the preview for the reference result.
+                   Where changes or pull requests are judged, that result would give the verdicts away. -->
+              <div *ngIf="isFrameworkTech() && workspaceAvailable() && !question()?.reviewModeFormat" class="mt-6">
                 <button faButton size="sm" type="button" (click)="openFrameworkSolutionPreview()">
                   <app-fa-glyph class="fa-btn__icon" icon="pi pi-eye"></app-fa-glyph>
                   <span>Preview what you need to build</span>
@@ -1140,7 +1141,23 @@
       class="pressure-entry"
       data-testid="review-mode-entry"
     >
-      <div>
+      <div *ngIf="question()?.reviewModeFormat === 'changes'">
+        <p class="pressure-entry__eyebrow">An AI assistant's changes</p>
+        <h2>Judge the changes, then repair the code</h2>
+        <p>
+          Accept, fix or reject each change in writing and send one message back to the assistant. Then repair the
+          code in the workspace and compare with a sample review.
+        </p>
+      </div>
+      <div *ngIf="question()?.reviewModeFormat === 'pulls'">
+        <p class="pressure-entry__eyebrow">Pull request review</p>
+        <h2>Review the pull requests, then repair the code</h2>
+        <p>
+          Decide in writing whether each pull request can merge, and what its AI reviewer's comment is worth. Then
+          repair the code in the workspace and compare with a sample review.
+        </p>
+      </div>
+      <div *ngIf="!question()?.reviewModeFormat">
         <p class="pressure-entry__eyebrow">Merge request review</p>
         <h2>Review the change, then fix it</h2>
         <p>

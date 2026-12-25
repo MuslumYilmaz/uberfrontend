@@ -1,0 +1,58 @@
+{
+  "id": "css-center-div-unknown-size",
+  "tech": "css",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "ca80dae0f4023eb0ea1b1771b48c1480f581a0ca7a29209b907aa21df20ad25a",
+  "pageHash": "645960ab8b71da31814a88ceb9e31e0e9b1949cec2e84d4fb92bee18b56ddf92",
+  "checksHash": "a44830c6d1bea2a0b3d9782c7b77dfaf35600e6b75ef91316a81eee6e77da4a1",
+  "reviewedAt": "2026-12-25",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 9,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three wrong stylesheets pass, and each of them has a rule for single boards: boards 2 and 3 always 80% wide, board 1 centred with a translate, or only boards 2 and 3 scroll. With the three messages of the page all of them look right. The page and the TODO in the starter say that the same rules have to work on every board. The ten wrong stylesheets that are kept as fixtures fail.",
+    "A5": "An exception. Message 1 is measured with three texts, and the sizes are measured on three messages, on boards of two heights and in two windows. A number that fits one text passes only in a rule that names one board, see A4.",
+    "B4": "Left out are a short text on boards 2 and 3 and a tall one on board 1. With one set of rules for every board, as the page asks for, they would not test anything new. The page names the two widths at which the checks measure.",
+    "C4": "The check for the tall message in the narrow window also looks at board 2 when it is low. The name does not say so. The hint of the check does, and the failing step names `.board-2`."
+  }
+}

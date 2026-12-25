@@ -69,8 +69,9 @@ describe('company editorial notes', () => {
         if (round.processLink) expect(rowIds.has(round.processLink.fragment)).withContext(`${slug} ${round.id} process ${round.processLink.fragment}`).toBeTrue();
       }
       if (notes.faqs) {
+        // The answers are closed accordions, so a question more adds one line to the page.
         expect(notes.faqs.items.length).withContext(`${slug} faqs`).toBeGreaterThanOrEqual(2);
-        expect(notes.faqs.items.length).withContext(`${slug} faqs`).toBeLessThanOrEqual(3);
+        expect(notes.faqs.items.length).withContext(`${slug} faqs`).toBeLessThanOrEqual(6);
       }
     });
   }

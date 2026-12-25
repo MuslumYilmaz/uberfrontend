@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="scw-map-title scw-map-desc">
+  <title id="scw-map-title">Who knows the cart</title>
+  <desc id="scw-map-desc">The shared cache sends one shop page to everybody, with an empty slot in the header. CartService holds the guest or account cart: lines, prices, stock, discounts, total and one version. Each of its replies refreshes a readable cookie, which fills the slot of HeaderCount at the first paint. CartStore, one per tab, holds the confirmed cart and the pending quantities, sends changes to CartService, gets the whole cart back and feeds HeaderCount, CartPanel and CartPage. TabChannel tells the other tabs only the version and the number.</desc>
+  <rect width="960" height="600" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#172033">Who knows the cart</text>
+    <text x="160" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">Server</text>
+    <text x="492" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">Browser</text>
+    <text x="812" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">On screen</text>
+    <rect x="40" y="112" width="240" height="92" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="56" y="142" font-size="19" font-weight="700" fill="#172033">Shared cache</text>
+    <text x="56" y="167" font-size="16" fill="#46536b">one shop page for all,</text>
+    <text x="56" y="190" font-size="16" fill="#46536b">without any cart</text>
+    <rect x="40" y="296" width="240" height="156" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="56" y="326" font-size="19" font-weight="700" fill="#172033">CartService</text>
+    <text x="56" y="351" font-size="16" fill="#46536b">guest or account cart</text>
+    <text x="56" y="374" font-size="16" fill="#46536b">lines, prices, stock</text>
+    <text x="56" y="397" font-size="16" fill="#46536b">discounts and the total</text>
+    <text x="56" y="420" font-size="16" fill="#46536b">one version per cart</text>
+    <rect x="372" y="222" width="240" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="388" y="252" font-size="19" font-weight="700" fill="#172033">Readable cookie</text>
+    <text x="388" y="277" font-size="16" fill="#46536b">number of items</text>
+    <rect x="372" y="330" width="240" height="122" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="388" y="360" font-size="19" font-weight="700" fill="#172033">CartStore, one per tab</text>
+    <text x="388" y="385" font-size="16" fill="#46536b">confirmed cart</text>
+    <text x="388" y="408" font-size="16" fill="#46536b">+ pending quantities</text>
+    <text x="388" y="431" font-size="16" fill="#46536b">= what the views show</text>
+    <rect x="372" y="506" width="240" height="68" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="388" y="536" font-size="19" font-weight="700" fill="#172033">TabChannel</text>
+    <text x="388" y="561" font-size="16" fill="#46536b">version and number</text>
+    <rect x="704" y="112" width="216" height="92" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="720" y="142" font-size="19" font-weight="700" fill="#172033">HeaderCount</text>
+    <text x="720" y="167" font-size="16" fill="#46536b">empty slot first,</text>
+    <text x="720" y="190" font-size="16" fill="#46536b">then the number</text>
+    <rect x="704" y="296" width="216" height="68" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="720" y="326" font-size="19" font-weight="700" fill="#172033">CartPanel</text>
+    <text x="720" y="351" font-size="16" fill="#46536b">lines, when it opens</text>
+    <rect x="704" y="384" width="216" height="68" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="720" y="414" font-size="19" font-weight="700" fill="#172033">CartPage</text>
+    <text x="720" y="439" font-size="16" fill="#46536b">every line and the total</text>
+    <rect x="704" y="506" width="216" height="68" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="720" y="536" font-size="19" font-weight="700" fill="#172033">Other tabs</text>
+    <text x="720" y="561" font-size="16" fill="#46536b">take it or read again</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280 138H702" stroke="#315ee8"/>
+    <path d="M702 138m-12 -8 12 8-12 8" stroke="#315ee8"/>
+    <path d="M160 296V257H370" stroke="#1f7a4a"/>
+    <path d="M370 257m-12 -8 12 8-12 8" stroke="#1f7a4a"/>
+    <path d="M492 222V182H702" stroke="#1f7a4a"/>
+    <path d="M702 182m-12 -8 12 8-12 8" stroke="#1f7a4a"/>
+    <path d="M372 368H282" stroke="#6b41b0"/>
+    <path d="M282 368m12 -8-12 8 12 8" stroke="#6b41b0"/>
+    <path d="M280 424H370" stroke="#6b41b0"/>
+    <path d="M370 424m-12 -8 12 8-12 8" stroke="#6b41b0"/>
+    <path d="M612 418H702" stroke="#6b41b0"/>
+    <path d="M702 418m-12 -8 12 8-12 8" stroke="#6b41b0"/>
+    <path d="M658 418V330H702" stroke="#6b41b0"/>
+    <path d="M702 330m-12 -8 12 8-12 8" stroke="#6b41b0"/>
+    <path d="M658 330V250H812V206" stroke="#6b41b0"/>
+    <path d="M812 206m-8 12 8-12 8 12" stroke="#6b41b0"/>
+    <path d="M492 452V504" stroke="#b93a0a"/>
+    <path d="M492 504m-8 -12 8 12 8-12" stroke="#b93a0a"/>
+    <path d="M612 540H702" stroke="#b93a0a"/>
+    <path d="M702 540m-12 -8 12 8-12 8" stroke="#b93a0a"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="492" y="128" font-size="16" font-weight="700" fill="#315ee8" text-anchor="middle">HTML with an empty slot</text>
+    <text x="264" y="247" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">every reply</text>
+    <text x="604" y="172" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">first paint</text>
+    <text x="326" y="358" font-size="16" font-weight="700" fill="#6b41b0" text-anchor="middle">change</text>
+    <text x="326" y="414" font-size="16" font-weight="700" fill="#6b41b0" text-anchor="middle">cart</text>
+  </g>
+</svg>

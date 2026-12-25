@@ -1,0 +1,57 @@
+{
+  "id": "js-retry-exponential-backoff",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "b0e34815f34f36777d0a1269e2805f871c6cb21c7cfe0ad7cb63b0b4aea6f20c",
+  "pageHash": "eea76cf1ff9cabe4294a6cbcf5a3e49db7e797b2cee55aa19ad80fb0ff42ba7e",
+  "checksHash": "5e968282ae1f5ca7ba8851b0c37f441ba5fd2a0f0f62dc183e4f41ad994496c7",
+  "reviewedAt": "2026-12-24",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known limits, accepted by the owner: no test aborts from inside shouldRetry or synchronously from inside the operation, and no attempt fails with a value that is not an Error object. A wrong solution for one of these three rare cases passes (variants a4-4, a4-5 and a4-6). The review found no other gap.",
+    "B4": "Known limits, accepted by the owner: no test aborts from inside shouldRetry or synchronously from inside the operation, and no attempt fails with a value that is not an Error object. A wrong solution for one of these three rare cases passes (variants a4-4, a4-5 and a4-6). The review found no other gap.",
+    "C4": "Same limit as A4: the check that counts any error as a failed attempt measures Error and DOMException objects only. The hint rules exist, and each of the 14 check names is matched by one of them."
+  }
+}

@@ -42,11 +42,11 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 68,
+      "react": 79,
       "angular": 23,
       "vue": 23,
-      "javascript": 93,
-      "systemDesign": 28
+      "javascript": 97,
+      "systemDesign": 30
     },
     "familyMembers": {
       "accordion": {
@@ -207,6 +207,16 @@
       "access": "free",
       "minutes": 15
     },
+    "/companies/deel/preview#deel-round-manager-and-culture": {
+      "id": "/companies/deel/preview#deel-round-manager-and-culture",
+      "title": "Behavioural drill with the six reported questions",
+      "route": "/companies/deel/preview",
+      "fragment": "deel-round-manager-and-culture",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
     "/companies/disney/preview#disney-round-behavioural": {
       "id": "/companies/disney/preview#disney-round-behavioural",
       "title": "Behavioural questions and story drill",
@@ -296,6 +306,16 @@
       "access": "free",
       "minutes": 15
     },
+    "/companies/visa/preview#visa-round-behavioural-round": {
+      "id": "/companies/visa/preview#visa-round-behavioural-round",
+      "title": "Behavioural drill with the eight reported questions",
+      "route": "/companies/visa/preview",
+      "fragment": "visa-round-behavioural-round",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
     "/guides/behavioral": {
       "id": "/guides/behavioral",
       "title": "Behavioral interview guide",
@@ -359,6 +379,14 @@
       "kind": "guide",
       "access": "free",
       "minutes": 15
+    },
+    "admin-user-management-console": {
+      "id": "admin-user-management-console",
+      "title": "Design an Admin Console for Managing 20,000 Users",
+      "route": "/system-design/admin-user-management-console",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
     },
     "ai-chat-textarea-design": {
       "id": "ai-chat-textarea-design",
@@ -772,17 +800,17 @@
         "js"
       ]
     },
-    "css-cascade-order": {
-      "id": "css-cascade-order",
-      "title": "Why doesn't my CSS override apply? Cascade, specificity, and !important",
-      "route": "/css/trivia/css-cascade-order",
-      "kind": "trivia",
+    "css-center-div-unknown-size": {
+      "id": "css-center-div-unknown-size",
+      "title": "Center a Div When Its Size Is Unknown",
+      "route": "/css/coding/css-center-div-unknown-size",
+      "kind": "coding",
       "tech": "css",
       "access": "free",
-      "minutes": 10,
+      "minutes": 15,
       "focus": [
-        "concepts",
-        "js"
+        "css",
+        "ui"
       ]
     },
     "css-flexbox-navbar": {
@@ -908,19 +936,6 @@
       "access": "premium",
       "minutes": 45
     },
-    "html-aria-roles": {
-      "id": "html-aria-roles",
-      "title": "What are ARIA roles, and when should you use them?",
-      "route": "/html/trivia/html-aria-roles",
-      "kind": "trivia",
-      "tech": "html",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
     "html-dialog-confirm-a11y": {
       "id": "html-dialog-confirm-a11y",
       "title": "Modal: Native <dialog> Confirm (Accessible Naming)",
@@ -990,19 +1005,6 @@
       "id": "html-parsing-rendering",
       "title": "How does the browser handle HTML parsing and rendering order?",
       "route": "/html/trivia/html-parsing-rendering",
-      "kind": "trivia",
-      "tech": "html",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
-    "html-semantic-elements": {
-      "id": "html-semantic-elements",
-      "title": "What are semantic HTML elements?",
-      "route": "/html/trivia/html-semantic-elements",
       "kind": "trivia",
       "tech": "html",
       "access": "free",
@@ -1938,6 +1940,19 @@
         "js"
       ]
     },
+    "js-fill-list-from-two-sources": {
+      "id": "js-fill-list-from-two-sources",
+      "title": "Fill a List from Two Async Sources",
+      "route": "/javascript/coding/js-fill-list-from-two-sources",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 25,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-filter-tree-render-indented": {
       "id": "js-filter-tree-render-indented",
       "title": "Filter a Tree by Substring and Render It Indented",
@@ -2117,6 +2132,19 @@
       "minutes": 30,
       "focus": [
         "algo",
+        "js"
+      ]
+    },
+    "js-hoisting": {
+      "id": "js-hoisting",
+      "title": "What is hoisting in JavaScript?",
+      "route": "/javascript/trivia/js-hoisting",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
         "js"
       ]
     },
@@ -2666,6 +2694,19 @@
         "js"
       ]
     },
+    "js-promisify": {
+      "id": "js-promisify",
+      "title": "Promisify Callback and Plain Functions",
+      "route": "/javascript/coding/js-promisify",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 25,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-prototypal-inheritance": {
       "id": "js-prototypal-inheritance",
       "title": "How does prototypal inheritance work in JavaScript?",
@@ -3134,6 +3175,32 @@
         "algo"
       ]
     },
+    "js-type-coercion": {
+      "id": "js-type-coercion",
+      "title": "What is type coercion in JavaScript?",
+      "route": "/javascript/trivia/js-type-coercion",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
+    "js-typescript-interface-vs-type": {
+      "id": "js-typescript-interface-vs-type",
+      "title": "What does TypeScript add to JavaScript, and when do you use an interface or a type?",
+      "route": "/javascript/trivia/js-typescript-interface-vs-type",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-unique-array": {
       "id": "js-unique-array",
       "title": "Remove Duplicates",
@@ -3404,6 +3471,19 @@
         "js"
       ]
     },
+    "react-17-whats-new": {
+      "id": "react-17-whats-new",
+      "title": "What's New in React 17?",
+      "route": "/react/trivia/react-17-whats-new",
+      "kind": "trivia",
+      "tech": "react",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "react-accordion-faq": {
       "id": "react-accordion-faq",
       "title": "React Accordion / FAQ Component",
@@ -3417,6 +3497,19 @@
         "ui"
       ],
       "family": "accordion"
+    },
+    "react-ai-assistant-three-changes": {
+      "id": "react-ai-assistant-three-changes",
+      "title": "An AI Assistant's Three Changes: Accept, Fix or Reject",
+      "route": "/react/coding/react-ai-assistant-three-changes",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "debug",
+        "ui"
+      ]
     },
     "react-article-translations-editor": {
       "id": "react-article-translations-editor",
@@ -3456,6 +3549,18 @@
         "ui"
       ]
     },
+    "react-bottom-sheet": {
+      "id": "react-bottom-sheet",
+      "title": "Bottom Sheet With Drag and Three Positions",
+      "route": "/react/coding/react-bottom-sheet",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-calculator": {
       "id": "react-calculator",
       "title": "Calculator Widget: Chained Operations and a Nine-Digit Display",
@@ -3464,6 +3569,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-chat-rooms": {
+      "id": "react-chat-rooms",
+      "title": "Chat App With Rooms Over a Small API",
+      "route": "/react/coding/react-chat-rooms",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
       "focus": [
         "ui"
       ]
@@ -3737,6 +3854,18 @@
         "ui"
       ]
     },
+    "react-feed-card-grid": {
+      "id": "react-feed-card-grid",
+      "title": "Feed Card Grid: Local Data First, Then an API",
+      "route": "/react/coding/react-feed-card-grid",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 20,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-fetch-list-states": {
       "id": "react-fetch-list-states",
       "title": "React Fetch and Render a List with Loading, Error and Empty States",
@@ -3797,6 +3926,18 @@
       "access": "premium",
       "minutes": 30,
       "pressure": true,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-floor-plan-editor": {
+      "id": "react-floor-plan-editor",
+      "title": "Floor Plan Editor With a Saved Layout",
+      "route": "/react/coding/react-floor-plan-editor",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "ui"
       ]
@@ -3936,6 +4077,18 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "react-landing-page-design-spec": {
+      "id": "react-landing-page-design-spec",
+      "title": "Build a Landing Page From a Design Spec",
+      "route": "/react/coding/react-landing-page-design-spec",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
+      "focus": [
+        "ui"
       ]
     },
     "react-like-button": {
@@ -4164,6 +4317,18 @@
         "ui"
       ]
     },
+    "react-seat-picker": {
+      "id": "react-seat-picker",
+      "title": "Seat Picker With Saved Bookings",
+      "route": "/react/coding/react-seat-picker",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-select-compound-api": {
       "id": "react-select-compound-api",
       "title": "Select With Compound Components (Single + Multi)",
@@ -4189,6 +4354,18 @@
         "ui"
       ],
       "family": "shopping-cart"
+    },
+    "react-shuffle-and-deal-cards": {
+      "id": "react-shuffle-and-deal-cards",
+      "title": "Deck of Cards: Shuffle and Deal Five",
+      "route": "/react/coding/react-shuffle-and-deal-cards",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 35,
+      "focus": [
+        "ui"
+      ]
     },
     "react-snake-game": {
       "id": "react-snake-game",
@@ -4267,6 +4444,19 @@
         "ui"
       ],
       "family": "tabs-switcher"
+    },
+    "react-take-home-autocomplete-review-questions": {
+      "id": "react-take-home-autocomplete-review-questions",
+      "title": "How do you defend and extend an autocomplete take-home?",
+      "route": "/react/trivia/react-take-home-autocomplete-review-questions",
+      "kind": "trivia",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
     },
     "react-take-home-table-review-questions": {
       "id": "react-take-home-table-review-questions",
@@ -4408,6 +4598,18 @@
       "tech": "react",
       "access": "free",
       "minutes": 30,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-vanilla-hover-menu": {
+      "id": "react-vanilla-hover-menu",
+      "title": "Hover Menu in Plain JavaScript and CSS",
+      "route": "/react/coding/react-vanilla-hover-menu",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
       "focus": [
         "ui"
       ]
@@ -4591,6 +4793,14 @@
       "id": "shared-calendar-frontend",
       "title": "Design a Shared Calendar App with Week and Month Views",
       "route": "/system-design/shared-calendar-frontend",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
+    "shopping-cart-page-and-widget": {
+      "id": "shopping-cart-page-and-widget",
+      "title": "Design a Shopping Cart Page and Cart Widget",
+      "route": "/system-design/shopping-cart-page-and-widget",
       "kind": "system-design",
       "access": "premium",
       "minutes": 45
@@ -5466,17 +5676,17 @@
       "name": "Airbnb",
       "signature": "UI coding round",
       "framework": "react",
-      "checkedAt": "2026-11-13",
-      "sourceCount": 27,
+      "checkedAt": "2026-12-24",
+      "sourceCount": 41,
       "promptCount": 0,
-      "questionCount": 18,
+      "questionCount": 20,
       "variants": [
         {
           "id": "main",
-          "title": "Frontend engineers, mostly 2024 to 2025",
+          "title": "Frontend engineers, mostly 2024 to April 2026",
           "unordered": true,
-          "sourceCount": 17,
-          "newestReport": "2025-09",
+          "sourceCount": 36,
+          "newestReport": "2026-04",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -5511,8 +5721,9 @@
               "kinds": [
                 "coding"
               ],
-              "note": "Content varies by account, from building UI to a LeetCode-hard algorithm problem.",
+              "note": "Usually one small interface, built live; a few accounts had a JavaScript, debugging or algorithm task instead.",
               "focus": [
+                "debug",
                 "algo",
                 "css",
                 "ui",
@@ -5521,19 +5732,19 @@
               ],
               "sources": [
                 {
-                  "label": "Candidate (curated)",
-                  "date": "2025-08"
+                  "label": "Candidate",
+                  "date": "2026-04"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-08"
+                  "label": "Candidate",
+                  "date": "2026-01"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2025-05"
+                  "label": "Candidate",
+                  "date": "2025-12"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 15
             },
             {
               "id": "coding-ui-or-react",
@@ -5541,7 +5752,7 @@
               "kinds": [
                 "coding"
               ],
-              "note": "UI built live in React or plain DOM code; a card game in a 2025 and a 2022 account.",
+              "note": "UI built live in React or plain DOM code; a card game in 7 accounts from 2022 to 2025.",
               "focus": [
                 "css",
                 "ui",
@@ -5549,19 +5760,19 @@
               ],
               "sources": [
                 {
-                  "label": "Taro",
-                  "date": "2025-02"
+                  "label": "Candidate",
+                  "date": "2025-10"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2024-12"
+                  "label": "Candidate",
+                  "date": "2025-07"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2024-10"
+                  "label": "Candidate",
+                  "date": "2025-03"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 10
             },
             {
               "id": "coding-javascript",
@@ -5577,19 +5788,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-07"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2024-12"
                 },
                 {
                   "label": "Blind",
                   "date": "2024-10"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-07"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 2
             },
             {
               "id": "frontend-system-design",
@@ -5607,15 +5818,15 @@
                   "date": "2025-09"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2025-02"
+                  "label": "Candidate",
+                  "date": "2025-07"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2024-12"
+                  "label": "Candidate",
+                  "date": "2025-07"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 6
             },
             {
               "id": "experience-deep-dive",
@@ -5624,7 +5835,14 @@
                 "people"
               ],
               "note": "One past project discussed in depth, in one account a project the candidate led.",
+              "focus": [
+                "concepts"
+              ],
               "sources": [
+                {
+                  "label": "Candidate",
+                  "date": "2025-07"
+                },
                 {
                   "label": "Taro",
                   "date": "2025-02"
@@ -5632,13 +5850,9 @@
                 {
                   "label": "Blind",
                   "date": "2024-10"
-                },
-                {
-                  "label": "Blind comment",
-                  "date": "2024-03"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 4
             },
             {
               "id": "core-values-or-behavioural",
@@ -5646,24 +5860,25 @@
               "kinds": [
                 "people"
               ],
-              "note": "A core values interview besides the onsite, in a 2024 account from Mexico.",
+              "note": "Questions on how you work and whether you fit the culture.",
               "focus": [
                 "concepts"
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-08"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2025-06"
+                },
+                {
                   "label": "Taro",
                   "date": "2024-12"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-12"
-                },
-                {
-                  "label": "Blind comment",
-                  "date": "2022-04"
                 }
-              ]
+              ],
+              "moreSources": 3
             },
             {
               "id": "algorithms",
@@ -5689,7 +5904,7 @@
                   "date": "2024-12"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 4
             },
             {
               "id": "team-matching",
@@ -5708,17 +5923,21 @@
           ],
           "tasks": [
             {
+              "id": "react-shuffle-and-deal-cards",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2025-10"
+              },
+              "rounds": [
+                "coding-ui-or-react"
+              ],
+              "lead": true
+            },
+            {
               "id": "react-autocomplete-search-starter",
               "lead": true,
               "rounds": [
                 "technical-screen"
-              ]
-            },
-            {
-              "id": "react-tictactoe",
-              "lead": true,
-              "rounds": [
-                "coding-ui-or-react"
               ]
             },
             {
@@ -5794,9 +6013,9 @@
       "signature": "Live React task",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 20,
+      "sourceCount": 22,
       "promptCount": 7,
-      "questionCount": 9,
+      "questionCount": 15,
       "variants": [
         {
           "id": "singapore",
@@ -5916,6 +6135,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         },
@@ -6056,6 +6278,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         },
@@ -6182,6 +6407,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         },
@@ -6287,6 +6515,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         },
@@ -6375,6 +6606,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         }
@@ -6389,7 +6623,7 @@
         "AWS"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 66,
+      "sourceCount": 73,
       "promptCount": 7,
       "questionCount": 84,
       "variants": [
@@ -6959,9 +7193,9 @@
       "signature": "Onsite",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 17,
+      "sourceCount": 18,
       "promptCount": 5,
-      "questionCount": 11,
+      "questionCount": 13,
       "variants": [
         {
           "id": "us",
@@ -6969,7 +7203,7 @@
           "from": "frontend engineers in the United States",
           "ask": "Interviewing for a full-time role?",
           "default": true,
-          "sourceCount": 8,
+          "sourceCount": 9,
           "newestReport": "2026-06",
           "rounds": [
             {
@@ -7025,7 +7259,7 @@
                   "date": "2024-12"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 3
             },
             {
               "id": "onsite",
@@ -7279,7 +7513,7 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 40,
+      "sourceCount": 42,
       "promptCount": 0,
       "questionCount": 84,
       "variants": [
@@ -8760,14 +8994,14 @@
       "signature": "Fit interview",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 20,
+      "sourceCount": 42,
       "promptCount": 0,
-      "questionCount": 9,
+      "questionCount": 30,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, 2021 to 2023",
-          "sourceCount": 17,
+          "sourceCount": 18,
           "newestReport": "2025-09",
           "rounds": [
             {
@@ -8797,7 +9031,7 @@
                   "date": "2022-03"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 5
             },
             {
               "id": "recruiter-call",
@@ -8970,6 +9204,9 @@
               "id": "react-form-and-table"
             },
             {
+              "id": "react-vanilla-hover-menu"
+            },
+            {
               "id": "rehearsal-booking-com-hackerrank-assessment",
               "rounds": [
                 "hackerrank-assessment"
@@ -8987,7 +9224,7 @@
         "TikTok"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 54,
+      "sourceCount": 56,
       "promptCount": 0,
       "questionCount": 91,
       "variants": [
@@ -11686,16 +11923,16 @@
       "name": "Datadog",
       "signature": "React live coding",
       "framework": "react",
-      "checkedAt": "2026-11-13",
-      "sourceCount": 16,
+      "checkedAt": "2026-12-24",
+      "sourceCount": 21,
       "promptCount": 5,
-      "questionCount": 21,
+      "questionCount": 25,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, mostly in Europe",
-          "sourceCount": 14,
-          "newestReport": "2025-11",
+          "sourceCount": 19,
+          "newestReport": "2026-11",
           "rounds": [
             {
               "id": "recruiter-screen",
@@ -11710,15 +11947,15 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2025-11"
+                  "label": "Candidate",
+                  "date": "2026-11"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2025-09"
+                  "label": "Taro",
+                  "date": "2025-11"
                 }
               ],
-              "moreSources": 7
+              "moreSources": 8
             },
             {
               "id": "technical-screen",
@@ -11726,26 +11963,26 @@
               "kinds": [
                 "coding"
               ],
-              "note": "40–60 minutes on CoderPad: two easy or medium algorithm problems in JavaScript or TypeScript.",
+              "note": "40–60 minutes on CoderPad: usually two easy or medium algorithm problems in JavaScript or TypeScript.",
               "focus": [
                 "algo",
                 "js"
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2026-11"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2026-03"
+                },
+                {
                   "label": "Taro",
                   "date": "2025-11"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-10"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-10"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 9
             },
             {
               "id": "react-live-coding",
@@ -11759,19 +11996,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2025-09"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2025-07"
-                },
-                {
-                  "label": "LeetCode",
-                  "date": "2025-05"
+                  "label": "Candidate",
+                  "date": "2025-08"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 7
             },
             {
               "id": "take-home-project",
@@ -11811,19 +12048,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2025-07"
                 },
                 {
                   "label": "Taro (approx.)",
                   "date": "2024-10"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-10"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 5
             },
             {
               "id": "frontend-system-design",
@@ -11837,19 +12074,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2025-09"
                 },
                 {
                   "label": "Taro (approx.)",
                   "date": "2025-07"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-10"
                 }
               ],
-              "moreSources": 7
+              "moreSources": 8
             },
             {
               "id": "experience-and-values",
@@ -11863,19 +12100,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2025-09"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2025-07"
-                },
-                {
-                  "label": "LeetCode",
-                  "date": "2025-05"
+                  "label": "Candidate",
+                  "date": "2025-08"
                 }
               ],
-              "moreSources": 6
+              "moreSources": 8
             },
             {
               "id": "team-match",
@@ -12050,6 +12287,238 @@
                 "second-coding-round"
               ],
               "prompt": true
+            },
+            {
+              "id": "js-word-abbreviation"
+            }
+          ]
+        }
+      ]
+    },
+    "deel": {
+      "name": "Deel",
+      "signature": "Autocomplete take-home",
+      "framework": "react",
+      "aliases": [
+        "Deel Inc"
+      ],
+      "checkedAt": "2026-12-25",
+      "sourceCount": 38,
+      "promptCount": 7,
+      "questionCount": 16,
+      "variants": [
+        {
+          "id": "main",
+          "title": "Frontend and senior frontend engineers, 2022 to 2026",
+          "reported": {
+            "levels": [
+              "mid",
+              "senior"
+            ],
+            "who": "candidates for frontend and senior frontend roles"
+          },
+          "sourceCount": 37,
+          "newestReport": "2026-09",
+          "rounds": [
+            {
+              "id": "recruiter-call",
+              "name": "Recruiter call",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "About 30 minutes on your background, your reasons and your pay. Technical questions can come up this early.",
+              "focus": [
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2023",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "online-assessment",
+              "name": "Online assessment",
+              "kinds": [
+                "other"
+              ],
+              "note": "For some candidates only. Two short posts mention it, and neither says what it asks.",
+              "sources": [],
+              "years": [
+                "2024",
+                "2026"
+              ]
+            },
+            {
+              "id": "take-home",
+              "name": "Take-home",
+              "kinds": [
+                "coding"
+              ],
+              "note": "An autocomplete in React and TypeScript: up to 90 minutes of work, sent back within 48 hours to seven days.",
+              "focus": [
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2023",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "technical-interview",
+              "name": "Technical interview",
+              "kinds": [
+                "coding"
+              ],
+              "note": "About an hour, mostly on React and JavaScript. Some candidates also talked about their take-home.",
+              "focus": [
+                "debug",
+                "algo",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2023",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "engineering-manager-or-director",
+              "name": "Engineering manager or director",
+              "kinds": [
+                "people"
+              ],
+              "note": "About 30 minutes on past work, motivation and pace. In four accounts it is the culture talk as well.",
+              "sources": [],
+              "years": [
+                "2022",
+                "2023",
+                "2024",
+                "2026"
+              ]
+            },
+            {
+              "id": "culture-talk",
+              "name": "Culture talk",
+              "kinds": [
+                "people"
+              ],
+              "note": "How you would act in a situation, the team and the values. For some it is part of the call before.",
+              "sources": [],
+              "years": [
+                "2023",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "offer",
+              "name": "Offer",
+              "kinds": [
+                "outcome"
+              ],
+              "note": "One 2025 candidate had it two days after the last talk. Pay follows the country you live in.",
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-autocomplete-search-starter",
+              "lead": true,
+              "rounds": [
+                "take-home"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-phone-screen-search-bar-rehearsal",
+              "lead": true,
+              "rounds": [
+                "technical-interview"
+              ]
+            },
+            {
+              "id": "/companies/deel/preview#deel-round-manager-and-culture",
+              "lead": true,
+              "rounds": [
+                "engineering-manager-or-director",
+                "culture-talk"
+              ]
+            },
+            {
+              "id": "react-take-home-autocomplete-review-questions",
+              "rounds": [
+                "technical-interview"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-debug-api-misuse",
+              "rounds": [
+                "technical-interview"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-use-effect-once",
+              "rounds": [
+                "technical-interview"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-implement-usememo-context",
+              "rounds": [
+                "technical-interview"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-virtualized-list-recycling",
+              "rounds": [
+                "technical-interview"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-cursor-list-infinite-scroll",
+              "rounds": [
+                "technical-interview"
+              ]
+            },
+            {
+              "id": "react-rerender-decision-and-render",
+              "prompt": true,
+              "rounds": [
+                "take-home"
+              ]
+            },
+            {
+              "id": "js-event-loop"
+            },
+            {
+              "id": "js-hoisting"
             }
           ]
         }
@@ -12582,9 +13051,9 @@
         "Door Dash"
       ],
       "checkedAt": "2026-12-15",
-      "sourceCount": 31,
+      "sourceCount": 37,
       "promptCount": 11,
-      "questionCount": 9,
+      "questionCount": 14,
       "variants": [
         {
           "id": "main",
@@ -12820,6 +13289,12 @@
               "prompt": true
             },
             {
+              "id": "react-ai-assistant-three-changes",
+              "rounds": [
+                "ai-assisted-working-session"
+              ]
+            },
+            {
               "id": "news-feed-timeline",
               "prompt": true,
               "rounds": [
@@ -12827,7 +13302,13 @@
               ]
             },
             {
+              "id": "react-bottom-sheet"
+            },
+            {
               "id": "react-live-task-list"
+            },
+            {
+              "id": "react-chat-rooms"
             },
             {
               "id": "js-valid-anagram"
@@ -12844,9 +13325,9 @@
       "signature": "Timed coding assessment",
       "framework": "react",
       "checkedAt": "2026-11-21",
-      "sourceCount": 24,
+      "sourceCount": 26,
       "promptCount": 10,
-      "questionCount": 12,
+      "questionCount": 14,
       "variants": [
         {
           "id": "main",
@@ -12858,7 +13339,7 @@
             ],
             "who": "senior, full-stack and frontend-leaning candidates"
           },
-          "sourceCount": 20,
+          "sourceCount": 22,
           "newestReport": "2026-11",
           "rounds": [
             {
@@ -12906,14 +13387,14 @@
                 },
                 {
                   "label": "Candidate",
-                  "date": "2026-07"
+                  "date": "2026-08"
                 },
                 {
-                  "label": "Taro",
+                  "label": "Candidate",
                   "date": "2026-07"
                 }
               ],
-              "moreSources": 7
+              "moreSources": 8
             },
             {
               "id": "live-technical-round",
@@ -12939,7 +13420,7 @@
                   "date": "2026-11"
                 }
               ],
-              "moreSources": 10
+              "moreSources": 11
             },
             {
               "id": "product-or-design-round",
@@ -13176,6 +13657,9 @@
               "rounds": [
                 "coding-assessment"
               ]
+            },
+            {
+              "id": "react-landing-page-design-spec"
             }
           ]
         }
@@ -13618,7 +14102,7 @@
       "signature": "Hiring committee",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 54,
+      "sourceCount": 57,
       "promptCount": 5,
       "questionCount": 65,
       "variants": [
@@ -13929,7 +14413,7 @@
       "signature": "Craft demonstration",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 31,
+      "sourceCount": 35,
       "promptCount": 5,
       "questionCount": 46,
       "variants": [
@@ -14583,7 +15067,7 @@
         "Instagram"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 73,
+      "sourceCount": 92,
       "promptCount": 7,
       "questionCount": 72,
       "variants": [
@@ -15559,7 +16043,7 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 25,
+      "sourceCount": 27,
       "promptCount": 5,
       "questionCount": 24,
       "variants": [
@@ -15906,9 +16390,9 @@
       "signature": "AI-enabled coding",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 51,
+      "sourceCount": 53,
       "promptCount": 10,
-      "questionCount": 12,
+      "questionCount": 13,
       "variants": [
         {
           "id": "frontend",
@@ -16090,6 +16574,12 @@
               ]
             },
             {
+              "id": "react-ai-assistant-three-changes",
+              "rounds": [
+                "ai-enabled-coding"
+              ]
+            },
+            {
               "id": "react-json-tree-viewer",
               "prompt": true,
               "rounds": [
@@ -16140,9 +16630,6 @@
             },
             {
               "id": "react-rerender-decision-and-render"
-            },
-            {
-              "id": "react-useeffect-purpose"
             }
           ]
         },
@@ -16474,7 +16961,7 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 22,
+      "sourceCount": 23,
       "promptCount": 0,
       "questionCount": 15,
       "variants": [
@@ -16935,9 +17422,9 @@
       "signature": "Web fundamentals round",
       "framework": "react",
       "checkedAt": "2026-12-15",
-      "sourceCount": 19,
+      "sourceCount": 28,
       "promptCount": 10,
-      "questionCount": 10,
+      "questionCount": 31,
       "variants": [
         {
           "id": "main",
@@ -16949,7 +17436,7 @@
             ],
             "who": "mid-level and senior engineers"
           },
-          "sourceCount": 9,
+          "sourceCount": 16,
           "newestReport": "2025-10",
           "rounds": [
             {
@@ -16994,6 +17481,8 @@
               ],
               "sources": [],
               "years": [
+                "2020",
+                "2021",
                 "2024",
                 "2025"
               ]
@@ -17021,9 +17510,13 @@
               "kinds": [
                 "design"
               ],
-              "note": "Officially a design compared with other approaches; frontend accounts from 2024 describe image sites.",
+              "note": "Officially a design compared with other approaches; image sites in 2024, a component's API in 2021.",
+              "focus": [
+                "ui"
+              ],
               "sources": [],
               "years": [
+                "2021",
                 "2024"
               ]
             },
@@ -17048,12 +17541,17 @@
               "kinds": [
                 "coding"
               ],
-              "note": "Where a loop asks for it, async utilities in plain JavaScript, such as a task runner with a concurrency limit.",
+              "note": "Where a loop asks for it, plain JavaScript: async utilities lately, output snippets, closures and CSS from 2020 to 2022.",
               "focus": [
-                "js"
+                "css",
+                "js",
+                "concepts"
               ],
               "sources": [],
               "years": [
+                "2020",
+                "2021",
+                "2022",
                 "2025"
               ]
             }
@@ -17159,6 +17657,9 @@
               ]
             },
             {
+              "id": "css-center-div-unknown-size"
+            },
+            {
               "id": "js-text-editor-undo-redo"
             },
             {
@@ -17169,6 +17670,9 @@
             },
             {
               "id": "react-form-and-table"
+            },
+            {
+              "id": "react-seat-picker"
             },
             {
               "id": "component-design-system-architecture"
@@ -18543,7 +19047,7 @@
       "signature": "Bug squash",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 33,
+      "sourceCount": 40,
       "promptCount": 0,
       "questionCount": 22,
       "variants": [
@@ -19362,8 +19866,8 @@
       "signature": "Frontend specialization",
       "framework": "javascript",
       "mixed": true,
-      "checkedAt": "2026-11-13",
-      "sourceCount": 38,
+      "checkedAt": "2026-12-24",
+      "sourceCount": 47,
       "promptCount": 0,
       "questionCount": 55,
       "variants": [
@@ -19377,8 +19881,8 @@
             ],
             "who": "L4 to L5A candidates"
           },
-          "sourceCount": 12,
-          "newestReport": "2026-01",
+          "sourceCount": 24,
+          "newestReport": "2026-05",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -19412,7 +19916,7 @@
               "kinds": [
                 "coding"
               ],
-              "note": "HackerRank in the official guide; a 35-minute CodeSignal test in a 2022 account.",
+              "note": "HackerRank in the official guide; CodeSignal in accounts from 2022 and 2024.",
               "focus": [
                 "algo",
                 "css",
@@ -19429,10 +19933,11 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Medium",
-                  "date": "2022-11"
+                  "label": "Candidate",
+                  "date": "2026-05"
                 }
-              ]
+              ],
+              "moreSources": 3
             },
             {
               "id": "phone-screen",
@@ -19453,15 +19958,15 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-11"
+                  "label": "Candidate",
+                  "date": "2026-04"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-10"
+                  "label": "Medium",
+                  "date": "2026-03"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 7
             },
             {
               "id": "algorithms-and-data-structures",
@@ -19484,11 +19989,11 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-11"
+                  "label": "Medium",
+                  "date": "2026-03"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 8
             },
             {
               "id": "frontend-specialization",
@@ -19512,11 +20017,11 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-11"
+                  "label": "Candidate",
+                  "date": "2026-05"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 6
             },
             {
               "id": "system-design",
@@ -19524,7 +20029,7 @@
               "kinds": [
                 "design"
               ],
-              "note": "A separate design round in every account that describes the onsite; the official guide has none after the screen.",
+              "note": "A separate design round in 13 accounts from 2022 to January 2026; the official guide has none after the screen.",
               "focus": [
                 "ui"
               ],
@@ -19534,15 +20039,15 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-11"
+                  "label": "Medium",
+                  "date": "2026-01"
                 },
                 {
                   "label": "LeetCode",
-                  "date": "2025-09"
+                  "date": "2025-11"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 11
             },
             {
               "id": "collaboration-and-leadership",
@@ -19565,7 +20070,7 @@
                   "date": "2025-11"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 7
             }
           ],
           "tasks": [
@@ -19738,9 +20243,9 @@
       "signature": "Video player from still frames",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 29,
+      "sourceCount": 34,
       "promptCount": 6,
-      "questionCount": 10,
+      "questionCount": 13,
       "variants": [
         {
           "id": "frontend",
@@ -19755,7 +20260,7 @@
             ],
             "who": "mid-level and senior frontend engineers"
           },
-          "sourceCount": 16,
+          "sourceCount": 17,
           "newestReport": "2026-03",
           "rounds": [
             {
@@ -19906,10 +20411,10 @@
               "id": "react-dashboard-with-filters"
             },
             {
-              "id": "js-closures"
+              "id": "react-floor-plan-editor"
             },
             {
-              "id": "react-stale-state-closures"
+              "id": "js-closures"
             }
           ]
         },
@@ -20028,6 +20533,9 @@
               "id": "react-dashboard-with-filters"
             },
             {
+              "id": "react-floor-plan-editor"
+            },
+            {
               "id": "js-closures"
             },
             {
@@ -20120,6 +20628,9 @@
               "id": "react-dashboard-with-filters"
             },
             {
+              "id": "react-floor-plan-editor"
+            },
+            {
               "id": "js-closures"
             },
             {
@@ -20127,6 +20638,363 @@
             },
             {
               "id": "react-useeffect-purpose"
+            }
+          ]
+        }
+      ]
+    },
+    "visa": {
+      "name": "Visa",
+      "signature": "React online assessment",
+      "framework": "react",
+      "mixed": true,
+      "aliases": [
+        "Visa Inc"
+      ],
+      "checkedAt": "2026-12-24",
+      "sourceCount": 25,
+      "promptCount": 8,
+      "questionCount": 14,
+      "variants": [
+        {
+          "id": "experienced",
+          "title": "Experienced frontend engineers, 2021 to 2026",
+          "from": "experienced frontend candidates, from 2021 to 2026",
+          "ask": "Interviewing for an experienced frontend role?",
+          "default": true,
+          "sourceCount": 19,
+          "newestReport": "2026-03",
+          "rounds": [
+            {
+              "id": "recruiter-call",
+              "name": "Recruiter call",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "About 30 minutes on your background, your goals, your right to work and your expected pay.",
+              "sources": [],
+              "years": [
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "online-assessment-in-react",
+              "name": "Online assessment in React",
+              "kinds": [
+                "coding"
+              ],
+              "note": "One small app in steps: show records, add one through a form, load the list from an API, page through it.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024",
+                "2026"
+              ]
+            },
+            {
+              "id": "take-home",
+              "name": "Take-home",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A small app to build on your own, such as a list of records with add, edit and delete.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2021",
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "team-interview-on-the-take-home",
+              "name": "Team interview on the take-home",
+              "kinds": [
+                "coding"
+              ],
+              "note": "The team goes through your project with you.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "react-coding-round",
+              "name": "React coding round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Build something small in React: a card, a calculator, or the task from the assessment again.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2026"
+              ]
+            },
+            {
+              "id": "concepts-round",
+              "name": "Concepts round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "50 to 60 minutes on promises, making a site faster, debounce, caching, security and what a snippet prints.",
+              "focus": [
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "design-round",
+              "name": "Design round",
+              "kinds": [
+                "design"
+              ],
+              "note": "An admin dashboard for managing users in one account; rendering, sign-in and TypeScript in the other.",
+              "focus": [
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024"
+              ]
+            },
+            {
+              "id": "behavioural-round",
+              "name": "Behavioural round",
+              "kinds": [
+                "people"
+              ],
+              "note": "A conflict, a complex task, why Visa and how you collect feedback; about 50 minutes in one account.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2023"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-inventory-table-four-levels",
+              "lead": true,
+              "rounds": [
+                "online-assessment-in-react"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-form-and-table",
+              "lead": true,
+              "rounds": [
+                "take-home"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-take-home-table-review-questions",
+              "lead": true,
+              "rounds": [
+                "team-interview-on-the-take-home"
+              ]
+            },
+            {
+              "id": "react-fetch-list-states",
+              "lead": true,
+              "rounds": [
+                "react-coding-round"
+              ]
+            },
+            {
+              "id": "js-promises-async-await",
+              "lead": true,
+              "rounds": [
+                "concepts-round"
+              ]
+            },
+            {
+              "id": "admin-user-management-console",
+              "lead": true,
+              "rounds": [
+                "design-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "/companies/visa/preview#visa-round-behavioural-round",
+              "lead": true,
+              "rounds": [
+                "behavioural-round"
+              ]
+            },
+            {
+              "id": "react-calculator",
+              "rounds": [
+                "react-coding-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-implement-usememo-context",
+              "rounds": [
+                "react-coding-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-drag-drop-board",
+              "prompt": true,
+              "rounds": [
+                "online-assessment-in-react"
+              ]
+            },
+            {
+              "id": "authenticated-app-component-architecture",
+              "prompt": true,
+              "rounds": [
+                "design-round"
+              ]
+            },
+            {
+              "id": "component-design-system-architecture",
+              "prompt": true,
+              "rounds": [
+                "design-round"
+              ]
+            },
+            {
+              "id": "react-feed-card-grid"
+            },
+            {
+              "id": "react-dashboard-with-filters"
+            }
+          ]
+        },
+        {
+          "id": "new-grads",
+          "title": "New graduates, general software loop, 2025",
+          "from": "two new graduates in general software loops",
+          "ask": "Interviewing as a new graduate?",
+          "students": true,
+          "sourceCount": 2,
+          "newestReport": "2025-10",
+          "rounds": [
+            {
+              "id": "phone-screen-and-assessment",
+              "name": "Phone screen and assessment",
+              "kinds": [
+                "recruiter",
+                "other"
+              ],
+              "note": "A phone screen, then an online test. The account does not say what the test asked.",
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            },
+            {
+              "id": "technical-rounds-manager-and-team-match",
+              "name": "Technical rounds, manager and team match",
+              "kinds": [
+                "coding",
+                "people"
+              ],
+              "note": "A hiring manager, two technical rounds with a small React build and an algorithm, and a team match at the end.",
+              "focus": [
+                "algo",
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-todo-list",
+              "lead": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-dashboard-with-filters",
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-inventory-table-four-levels",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-drag-drop-board",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-calculator",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-implement-usememo-context",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-form-and-table",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-feed-card-grid"
+            },
+            {
+              "id": "js-promises-async-await"
+            },
+            {
+              "id": "js-type-coercion"
+            },
+            {
+              "id": "web-performance-optimize-load-time"
+            },
+            {
+              "id": "js-typescript-interface-vs-type"
             }
           ]
         }
@@ -21176,9 +22044,9 @@
         "x.ai"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 20,
+      "sourceCount": 21,
       "promptCount": 1,
-      "questionCount": 7,
+      "questionCount": 8,
       "variants": [
         {
           "id": "main",
@@ -21488,14 +22356,14 @@
       "signature": "Take-home review",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 6,
+      "sourceCount": 12,
       "promptCount": 0,
-      "questionCount": 14,
+      "questionCount": 38,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, Berlin",
-          "sourceCount": 6,
+          "sourceCount": 12,
           "newestReport": "2024-07",
           "rounds": [
             {
@@ -21522,10 +22390,11 @@
               "kinds": [
                 "coding"
               ],
-              "note": "An assessment at home: a Codility challenge of two to three hours in 2022 and 2024.",
+              "note": "An assessment at home: a Codility challenge of two to three hours in accounts from 2021 to 2024.",
               "focus": [
                 "algo",
-                "ui"
+                "ui",
+                "js"
               ],
               "sources": [
                 {
@@ -21537,11 +22406,11 @@
                   "date": "2024-07"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2022-02"
+                  "label": "Candidate",
+                  "date": "2024-04"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 6
             },
             {
               "id": "hiring-manager",
@@ -21549,7 +22418,10 @@
               "kinds": [
                 "people"
               ],
-              "note": "45 to 60 minutes on the official pages; a Blind commenter describes it as non-technical.",
+              "note": "45 to 60 minutes on the official pages; a Blind commenter calls it non-technical, but in 2021 it went into code.",
+              "focus": [
+                "js"
+              ],
               "sources": [
                 {
                   "label": "Zalando: How we hire",
@@ -21564,7 +22436,7 @@
                   "date": "2022-02"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 4
             },
             {
               "id": "final-take-home-review",
@@ -21609,11 +22481,11 @@
                   "date": "2024-07"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2021-07"
+                  "label": "Candidate",
+                  "date": "2022-02"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 3
             },
             {
               "id": "final-coding",
@@ -21623,6 +22495,9 @@
               ],
               "note": "One hour of live coding; Zalando's blog says interviewers expect clarifying questions and a discussion of complexity.",
               "focus": [
+                "debug",
+                "ui",
+                "js",
                 "concepts"
               ],
               "sources": [
@@ -21631,10 +22506,15 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2020-12"
+                  "label": "Candidate",
+                  "date": "2022-02"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2021-02"
                 }
-              ]
+              ],
+              "moreSources": 2
             },
             {
               "id": "final-system-design",
@@ -21642,9 +22522,10 @@
               "kinds": [
                 "design"
               ],
-              "note": "One hour; in 2024 a senior principal engineer set a backend-leaning problem.",
+              "note": "One hour: a shopping cart page and widget in 2021, a backend API in 2022, a backend-leaning problem in 2024.",
               "focus": [
-                "algo"
+                "algo",
+                "ui"
               ],
               "sources": [
                 {
@@ -21656,11 +22537,11 @@
                   "date": "2024-07"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2021-07"
+                  "label": "Candidate",
+                  "date": "2022-02"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 3
             },
             {
               "id": "final-engineering-manager-or-hr",
@@ -21746,19 +22627,22 @@
               ]
             },
             {
+              "id": "js-fill-list-from-two-sources"
+            },
+            {
               "id": "js-memoize-function"
+            },
+            {
+              "id": "js-promisify"
             },
             {
               "id": "react-shopping-cart"
             },
             {
-              "id": "css-cascade-order"
+              "id": "react-vanilla-hover-menu"
             },
             {
-              "id": "html-aria-roles"
-            },
-            {
-              "id": "html-semantic-elements"
+              "id": "shopping-cart-page-and-widget"
             }
           ]
         }

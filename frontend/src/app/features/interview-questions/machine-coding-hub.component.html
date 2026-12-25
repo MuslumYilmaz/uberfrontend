@@ -19,13 +19,81 @@
       </a>
     </div>
 
-    <div class="machine-stats" aria-label="Frontend machine coding hub trust signals">
-      <div class="machine-stat" *ngFor="let stat of stats">
-        <strong>{{ stat.value }}</strong>
-        <span>{{ stat.label }}</span>
-      </div>
-    </div>
+    <p class="machine-hero__count">{{ totalQuestions }} practice questions · live editor and checks</p>
   </header>
+
+  <!-- The full path, not a bare "#id": <base href="/"> would send a click before hydration to the home page. -->
+  <nav class="machine-toc" aria-label="On this page" data-testid="machine-toc">
+    @for (link of sectionLinks; track link.id) {
+      <a [attr.href]="'/machine-coding#' + link.id" (click)="jumpTo($event, link.id)">{{ link.label }}</a>
+    }
+  </nav>
+
+  <section class="machine-section" aria-labelledby="machine-definition-title" data-testid="machine-definition">
+    <div class="machine-section__head">
+      <p class="machine-kicker">The round in short</p>
+      <h2 id="machine-definition-title">What is a machine coding round?</h2>
+      <p class="machine-definition">
+        A machine coding round is a timed interview where you build something that runs, then explain
+        your code. In a frontend round that means a small UI, such as a to-do list, a search box with
+        suggestions or a file explorer. Candidates most often report 60 or 90 minutes; some rounds run
+        for two hours.
+      </p>
+      <p>
+        Backend roles use the same name for a different task, designing classes for a parking lot or an
+        expense splitter, usually with no screen; this page covers only the frontend round.
+      </p>
+    </div>
+
+    <dl class="machine-facts">
+      @for (fact of roundFacts; track fact.label) {
+        <div>
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="machine-section" aria-labelledby="machine-rounds-title" data-testid="machine-rounds">
+    <div class="machine-section__head">
+      <p class="machine-kicker">Reported rounds</p>
+      <h2 id="machine-rounds-title">Frontend machine coding rounds at companies hiring in India</h2>
+      <p>What candidates had to build, and the exercises here that match it.</p>
+    </div>
+
+    <ul class="machine-rounds">
+      @for (round of leadRounds; track round.company) {
+        <ng-container *ngTemplateOutlet="roundRow; context: { $implicit: round }"></ng-container>
+      }
+    </ul>
+
+    <!-- Closed so that the page stays short; the rows are in the page for search and open on request. -->
+    <details class="machine-more" data-testid="machine-rounds-more">
+      <summary class="machine-more__summary">
+        <span class="machine-more__title">{{ moreRounds.length }} more companies</span>
+        <span class="machine-more__hint">{{ moreRoundsHint }}</span>
+      </summary>
+      <ul class="machine-rounds">
+        @for (round of moreRounds; track round.company) {
+          <ng-container *ngTemplateOutlet="roundRow; context: { $implicit: round }"></ng-container>
+        }
+      </ul>
+    </details>
+
+    <div class="machine-rounds__notes">
+      <p>
+        {{ roundsNote }} Where a time or a tool is missing, the reports do not state it. Companies change
+        their rounds, so ask your recruiter.
+      </p>
+      <p>
+        Companies with a full guide here:
+        @for (guide of companyGuides; track guide.slug; let last = $last) {
+          <a [routerLink]="['/companies', guide.slug, 'preview']">{{ guide.label }}</a>{{ last ? '.' : ', ' }}
+        }
+      </p>
+    </div>
+  </section>
 
   <section
     class="machine-section"
@@ -36,33 +104,28 @@
       <p class="machine-kicker">Most asked prompts</p>
       <h2 id="machine-featured-title">Most asked frontend machine coding questions</h2>
       <p>
-        Start with these frontend machine coding interview questions with requirements
-        signals for async state, forms, tables, keyboard behavior, accessibility, and
-        tradeoff explanation.
+        These frontend machine coding round questions are ordered by how often the task appears in the
+        {{ reportCount }} candidate reports we read. Each one opens in a live editor with checks.
       </p>
     </div>
 
     <div class="machine-question-grid">
-      <a
-        *ngFor="let question of featuredQuestions"
-        class="machine-question-card"
-        [routerLink]="question.route"
-        [attr.data-testid]="'machine-question-' + question.rank"
-      >
-        <div class="machine-question-card__topline">
-          <span>#{{ question.rank }}</span>
-          <span>{{ question.tier }}</span>
-          <span>{{ question.difficulty }}</span>
-          <span *ngIf="isPremium(question)" class="machine-question-card__premium" data-testid="machine-question-premium">Premium</span>
-        </div>
-        <h3>{{ question.title }}</h3>
-        <p>{{ question.signal }}</p>
-        <p class="machine-question-card__requirement">{{ question.requirement }}</p>
-        <div class="machine-tag-row" aria-label="Prompt focus areas">
-          <span *ngFor="let tag of question.tags">{{ tag }}</span>
-        </div>
-      </a>
+      @for (question of leadQuestions; track question.path) {
+        <ng-container *ngTemplateOutlet="questionCard; context: { $implicit: question }"></ng-container>
+      }
     </div>
+
+    <details class="machine-more" data-testid="machine-questions-more">
+      <summary class="machine-more__summary">
+        <span class="machine-more__title">{{ moreQuestions.length }} more questions</span>
+        <span class="machine-more__hint">Filterable list, tabs, accordion, dropdown, long list and others</span>
+      </summary>
+      <div class="machine-question-grid">
+        @for (question of moreQuestions; track question.path) {
+          <ng-container *ngTemplateOutlet="questionCard; context: { $implicit: question }"></ng-container>
+        }
+      </div>
+    </details>
   </section>
 
   <section
@@ -189,11 +252,88 @@
       </p>
     </div>
 
-    <div class="machine-faq-grid">
-      <article class="machine-faq-card" *ngFor="let item of faqItems">
-        <h3>{{ item.question }}</h3>
-        <p>{{ item.answer }}</p>
-      </article>
+    <div class="machine-faq-list">
+      <!-- Each answer opens on its question; the text is in the page for search. -->
+      @for (item of faqItems; track item.question) {
+        <details class="machine-faq-item">
+          <summary class="machine-faq-item__summary"><h3>{{ item.question }}</h3></summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
     </div>
   </section>
+
+  <!-- One company: who asked, what was built and under which terms, and the exercises to practice it with. -->
+  <ng-template #roundRow let-round>
+    <li class="machine-round" data-testid="machine-round">
+      <div class="machine-round__who">
+        <h3>{{ round.company }}</h3>
+        @if (round.time) {
+          <span class="machine-round__time">{{ round.time }}</span>
+        }
+        <p>
+          {{ round.role }}, {{ round.years.join(' to ') }}@if (round.reports > 1) {,
+            <span class="machine-round__reports">{{ round.reports }} reports</span>
+          }
+        </p>
+      </div>
+      <div class="machine-round__task">
+        <p>{{ round.task }}</p>
+        @if (round.tools) {
+          <p class="machine-round__tools">{{ round.tools }}</p>
+        }
+      </div>
+      <div class="machine-round__exercises">
+        @if (round.practice) {
+          <ng-container *ngTemplateOutlet="exercises; context: { label: 'Practice', links: round.practice }"></ng-container>
+        }
+        @if (round.similar) {
+          <ng-container *ngTemplateOutlet="exercises; context: { label: 'Similar', links: round.similar }"></ng-container>
+        }
+      </div>
+    </li>
+  </ng-template>
+
+  <ng-template #exercises let-label="label" let-links="links">
+    <p>
+      <span class="machine-round__label">{{ label }}:</span>
+      @for (link of links; track link.path) {
+        <span class="machine-round__exercise">
+          <a [routerLink]="link.path">{{ link.label }}</a>
+          <ng-container *ngTemplateOutlet="access; context: { $implicit: link.path }"></ng-container>
+        </span>
+      }
+    </p>
+  </ng-template>
+
+  <ng-template #questionCard let-question>
+    <a
+      class="machine-question-card"
+      [routerLink]="question.route"
+      [attr.data-testid]="'machine-question-' + question.rank"
+    >
+      <div class="machine-question-card__topline">
+        <span>{{ question.reports }} {{ question.reports === 1 ? 'report' : 'reports' }}{{ question.reportScope ? ', ' + question.reportScope : '' }}</span>
+        <span>{{ question.difficulty }}</span>
+        <ng-container *ngTemplateOutlet="access; context: { $implicit: question.path }"></ng-container>
+      </div>
+      <h3>{{ question.title }}</h3>
+      <p>{{ question.signal }}</p>
+      <p class="machine-question-card__requirement">{{ question.requirement }}</p>
+      <div class="machine-tag-row" aria-label="Prompt focus areas">
+        @for (tag of question.tags; track tag) {
+          <span>{{ tag }}</span>
+        }
+      </div>
+    </a>
+  </ng-template>
+
+  <!-- Says before the click whether an exercise is free. -->
+  <ng-template #access let-path>
+    @if (isPremium(path)) {
+      <span class="machine-access machine-access--premium" data-testid="machine-premium">Premium</span>
+    } @else {
+      <span class="machine-access" data-testid="machine-free">Free</span>
+    }
+  </ng-template>
 </main>

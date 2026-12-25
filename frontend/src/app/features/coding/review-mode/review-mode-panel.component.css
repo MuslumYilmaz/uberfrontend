@@ -265,6 +265,7 @@
 .review-mode__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--fa-space-2);
 }
 
@@ -278,6 +279,100 @@
 
 .review-mode__own-text {
   white-space: pre-wrap;
+}
+
+.review-mode__own-label {
+  color: var(--fa-text-muted);
+  font-size: 13px;
+}
+
+/* An assistant's changes or pull requests: one box each, open for the one being read, with the reader's verdict on its
+   first line. */
+.review-mode__changes {
+  display: grid;
+  gap: var(--fa-space-3);
+  min-width: 0;
+}
+
+.review-mode__change {
+  min-width: 0;
+  border: 1px solid var(--fa-border-subtle);
+  border-radius: var(--uf-radius-12);
+  background: var(--fa-surface);
+}
+
+.review-mode__change-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 44px;
+  padding: 8px var(--fa-space-3);
+  border-radius: var(--uf-radius-12);
+  cursor: pointer;
+}
+
+.review-mode__change-head::-webkit-details-marker {
+  display: none;
+}
+
+/* The turning arrow of the site's other collapsed sections. */
+.review-mode__change-head::before {
+  content: '▸';
+  color: var(--fa-accent);
+  transition: transform 160ms ease;
+}
+
+.review-mode__change[open] > .review-mode__change-head::before {
+  transform: rotate(90deg);
+}
+
+.review-mode__change-head:focus-visible {
+  outline: none;
+  box-shadow: var(--uf-focus-ring);
+}
+
+.review-mode__change-head h2,
+.review-mode__change-head h3 {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+}
+
+.review-mode__change-body {
+  display: grid;
+  gap: var(--fa-space-3);
+  min-width: 0;
+  padding: 0 var(--fa-space-3) var(--fa-space-3);
+}
+
+.review-mode__choices {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.review-mode__choices legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.review-mode__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.review-mode__choice input {
+  flex: none;
+  margin: 4px 0 0;
+  accent-color: var(--fa-accent);
 }
 
 .review-mode__muted {
@@ -337,6 +432,31 @@
   border-color: var(--uf-status-info-border);
   background: var(--uf-status-info-bg);
   color: var(--uf-status-info-text);
+}
+
+/* The verdicts on an assistant's changes and on pull requests. */
+.review-mode__severity--accept,
+.review-mode__severity--approve {
+  border-color: var(--uf-status-success-border);
+  background: var(--uf-status-success-bg);
+  color: var(--uf-status-success-text);
+}
+
+.review-mode__severity--fix {
+  border-color: var(--uf-status-warn-border);
+  background: var(--uf-status-warn-bg);
+  color: var(--uf-status-warn-text);
+}
+
+.review-mode__severity--reject,
+.review-mode__severity--block {
+  border-color: var(--uf-status-danger-border);
+  background: var(--uf-status-danger-bg);
+  color: var(--uf-status-danger-text);
+}
+
+.review-mode__severity--none {
+  color: var(--fa-text-muted);
 }
 
 .review-mode__checked {

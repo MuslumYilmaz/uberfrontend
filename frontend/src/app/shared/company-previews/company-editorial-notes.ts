@@ -225,7 +225,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         },
         {
           question: 'Where do the reported questions come from?',
-          answer: 'From candidates’ posts on Blind, LeetCode and Taro and one blog post on a prep site, dated 2020 to 2025, written here in our words. Many come from new-graduate, intern and Singapore loops, and none is confirmed by ByteDance or TikTok.',
+          answer: 'From candidates’ posts on Blind, LeetCode, Taro, Juejin, a forum and a prep site, dated 2020 to 2026, written here in our words. Many come from new-graduate, intern and Singapore loops, and none is confirmed by ByteDance or TikTok.',
         },
       ],
     },
@@ -463,9 +463,9 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     description: 'How public reports from 2021 to 2023 describe Booking.com frontend interviews: a HackerRank test, coding rounds with two engineers and the fit interview.',
     hero: {
       kicker: 'Public preview and process notes',
-      subtitle: 'Booking.com publishes a four-step hiring journey. Frontend accounts from 2021 to 2023 fill in the rounds: a HackerRank test of 90 to 100 minutes, one or two live coding rounds of about an hour with two engineers, in plain JavaScript or React, and a fit interview, with engineering managers in one account. Each round follows in turn, then the questions candidates reported, with the first one open.',
+      subtitle: 'Booking.com publishes a four-step hiring journey. Frontend accounts from 2021 to 2023 fill in the rounds: a HackerRank test of 90 to 100 minutes, one or two live coding rounds of about an hour with two engineers, in plain JavaScript or React, and a fit interview, with engineering managers in one account. Each round follows in turn, then the questions candidates reported, with the first one and several short theory questions open.',
     },
-    intro: ['The official page, linked below, describes Application, Interview, Business and Feedback steps over three to six weeks, with technical tests and coding interviews for some technical roles. The frontend detail comes from candidate accounts from 2021 to mid-2023, most of them for Amsterdam roles. Three 2025 accounts say less: a frontend developer describes a recruiter call and a live-coding round with two engineers, and two software engineer loops add a take-home, an easy React exercise and system design.'],
+    intro: ['The official page, linked below, describes Application, Interview, Business and Feedback steps over three to six weeks, with technical tests and coding interviews for some technical roles. The frontend detail comes from candidate accounts from 2021 to mid-2023, most of them for Amsterdam roles. Three 2025 accounts say less: a frontend developer describes a recruiter call and a live-coding round with two engineers, and two software engineer loops add a take-home, an easy React exercise and system design. Older accounts, from 2013 to 2020, supply most of the question list, from a form validator that more candidates report than any other task to the JavaScript, HTML and CSS theory at its end.'],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'HackerRank test, recruiter call, coding rounds, fit interview',
@@ -513,13 +513,13 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     prepSteps: {
       kicker: 'How to prepare with this grouping',
       title: 'Rehearse the autocomplete round first',
-      intro: 'The autocomplete leads because it is the task these accounts repeat; warm-ups for the HackerRank test and the premium search items follow.',
+      intro: 'The autocomplete leads because it is the task the accounts from 2021 to 2023 repeat. Form validation, second in the question list, has more accounts behind it, all from loops up to 2020. Warm-ups for the HackerRank test and the premium search items follow.',
       steps: [
         {
           label: 'React autocomplete search',
           path: '/react/coding/react-autocomplete-search-starter',
           access: 'free',
-          why: 'The open question, a search box with suggestions, here in React; one 2023 account asked for plain JavaScript.',
+          why: 'The first question of the list, a search box with suggestions, here in React; one 2023 account asked for plain JavaScript.',
         },
         {
           label: 'Debounce',
@@ -531,13 +531,13 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Flatten one level',
           path: '/javascript/coding/js-flatten-once',
           access: 'free',
-          why: 'A warm-up for the easy algorithm problems of the HackerRank test; flattening is our pick, not a reported problem.',
+          why: 'A warm-up for the easy algorithm problems of the HackerRank test. Flattening an array also came up in two 2017 interviews.',
         },
         {
           label: 'The CSS box model',
           path: '/css/trivia/css-box-model',
           access: 'free',
-          why: 'For the HTML and CSS multiple-choice questions of the HackerRank test, whose topics the accounts do not give.',
+          why: 'For the HTML and CSS questions of the HackerRank test: in 2017 one of them was what box-sizing: border-box does.',
         },
         {
           label: 'Vue autocomplete search',
@@ -581,11 +581,11 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         },
         {
           question: 'Is the HackerRank test monitored?',
-          answer: 'One 2023 account describes a monitored 40-minute session with three engineers, which was a live round. The timed test in the other accounts ran 90 to 100 minutes on its own.',
+          answer: 'One 2023 account describes a monitored 40-minute session with three engineers, which was a live round. The timed test in most other accounts ran 90 to 100 minutes on its own.',
         },
         {
           question: 'How recent are these reports?',
-          answer: 'The detailed frontend accounts run from 2021 to mid-2023. The three 2025 accounts are short: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design.',
+          answer: 'The detailed frontend accounts run from 2021 to mid-2023. The three 2025 accounts are short: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design. The question list reaches further back: its form validator was asked from 2013 to 2020, and everything in its second half dates from 2013 to 2017. Each question shows the month of its newest account.',
         },
       ],
     },
@@ -598,13 +598,13 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     description: 'What Zalando publishes about its hiring loop and what public reports add for frontend roles: a Codility take-home, JS fundamentals and system design rounds.',
     hero: {
       kicker: 'Public preview and process notes',
-      subtitle: 'Zalando publishes two process pages; frontend accounts posted from 2020 to 2024, two of them from Berlin, add the loop they went through: a Codility take-home of two to three hours, a hiring manager call, then a final day that reviews the take-home and covers JavaScript fundamentals, system design and a manager conversation. The 2024 take-home, a search box with suggestions, heads the reported questions and is open to all.',
+      subtitle: 'Zalando publishes two process pages; frontend accounts posted from 2020 to 2024, four of them from Berlin, add the loop they went through: a Codility take-home of two to three hours, a hiring manager call, then final interviews, which in 2024 took one day and covered a review of the take-home, JavaScript fundamentals, system design and a manager conversation. The 2024 take-home, a search box with suggestions, heads the reported questions and is open to all.',
     },
-    intro: ['The two official pages, linked below, describe a 30-minute talent acquisition call, a case study or coding exercise, a hiring manager interview and three to five final interviews of 45 to 60 minutes; the 2023 blog post adds that the coding, system design and general tech interviews last an hour each. Three public accounts describe a whole frontend loop: a 2019 interview posted in 2021, and 2020 and 2024 loops in Berlin; a 2022 Blind post adds the Codility test. Only the 2024 account, a senior frontend engineer’s, is from after 2022, and it supplies nearly every reported question on this page.'],
+    intro: ['The two official pages, linked below, describe a 30-minute talent acquisition call, a case study or coding exercise, a hiring manager interview and three to five final interviews of 45 to 60 minutes; the 2023 blog post adds that the coding, system design and general tech interviews last an hour each. Public accounts describe these frontend loops: one from 2015, a 2019 interview posted in 2021, Berlin loops from 2020, 2021 (two of them) and 2024, and one from 2022; a 2022 Blind post and a candidate’s solution to a 2018 test add the Codility step, and another candidate’s answers show an online assessment of 2023. Of the loops, only the 2024 one, a senior frontend engineer’s, is from after 2022. It supplies more of the questions on this page than any other account; senior loops of 2021 and 2022 supply most of the others, and a few date from 2015, 2018 and 2023.'],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'A take-home, a hiring manager call and a final day',
-      paragraphs: ['The take-home is a Codility challenge of two to three hours in 2022 and 2024, a React and Node app or easy algorithm problems; the 2020 assessment named no platform and gave three working days for a React question plus an API design question. The hiring manager interview is sometimes non-technical. The final day of the 2024 account had a 45-minute take-home review, an hour of JavaScript fundamentals with two senior frontend engineers, an hour of system design and 45 minutes with the engineering manager, and the candidate then waited about two weeks for the offer.'],
+      paragraphs: ['The take-home is a Codility challenge of two to three hours in accounts from 2021 to 2024, a React and Node app or easy algorithm problems; the 2020 assessment named no platform and gave three working days for a React question plus an API design question. The hiring manager interview is sometimes non-technical; in 2021 it went into code and how a browser works. The finals of 2021 and 2022 had a coding interview as well, and in 2021 they ran over several days. The final day of the 2024 account had a 45-minute take-home review, an hour of JavaScript fundamentals with two senior frontend engineers, an hour of system design and 45 minutes with the engineering manager, and the candidate then waited about two weeks for the offer.'],
       bullets: [
         {
           text: 'The 2024 take-home, a React and Node search box with suggestions, opens the question list below; on the final day a senior software engineer spent 45 minutes going back over the submitted code.',
@@ -624,13 +624,13 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     prepSteps: {
       kicker: 'How to prepare with this grouping',
       title: 'Rehearse the take-home, then the fundamentals hour',
-      intro: 'The search box comes first: it is the open question and the code the 2024 review went back over. The fundamentals hour and the manager round follow.',
+      intro: 'The search box comes first: it opens the question list and is the code the 2024 review went back over. The fundamentals hour and the manager round follow.',
       steps: [
         {
           label: 'React autocomplete search',
           path: '/react/coding/react-autocomplete-search-starter',
           access: 'free',
-          why: 'The open question, the search box with suggestions from the 2024 Codility take-home, as a React exercise without the Node part.',
+          why: 'The first question of the list, the search box with suggestions from the 2024 Codility take-home, as a React exercise without the Node part.',
         },
         {
           label: 'Frontend fundamentals quiz',
@@ -656,11 +656,11 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         },
         {
           question: 'How long does the loop take?',
-          answer: 'The 2023 blog gives two to three weeks. The 2020 account had three working days for the take-home alone, and the 2024 candidate waited about two weeks for the offer.',
+          answer: 'The 2023 blog gives two to three weeks. A 2022 loop took six weeks, the 2020 account had three working days for the take-home alone, and the 2024 candidate waited about two weeks for the offer.',
         },
         {
           question: 'Where do the reported questions come from?',
-          answer: 'All but one come from a senior frontend engineer’s 2024 Berlin account on LeetCode: the take-home, the review that followed it and the fundamentals hour. The other, from a 2022 Blind post, comes from the Codility test. They are in our words and are not confirmed by Zalando.',
+          answer: 'A senior frontend engineer’s 2024 Berlin account on LeetCode supplies more of them than any other: the take-home, the review that followed it and the fundamentals hour. Most of the others come from three senior candidates’ reviews of loops in 2021 and 2022, and one, from a 2022 Blind post, from the Codility test. One comes from the answers a candidate published to an online assessment of 2023, and the oldest go back to a review of a 2015 loop and another candidate’s solution to a 2018 Codility test. All of them are in our words, and none is confirmed by Zalando.',
         },
       ],
     },
@@ -781,31 +781,21 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
-        'Uber publishes its frontend interview loop on its careers site. This page sets those steps beside what candidates reported between 2018 and 2026, round by round, then lists the questions they were asked; the poll widget reported in 2025 and 2026 is open to every reader.',
+        'Uber publishes its frontend loop: a recruiter call, a HackerRank assessment, a 60-minute phone screen, then three 60-minute interviews on algorithms, your frontend specialization, and collaboration and leadership. Candidates met two differences: a test on CodeSignal, and usually a separate design round. The theme that keeps coming back is asynchronous JavaScript without a library, in 22 of the 45 accounts on this page, from 2018 to May 2026.',
     },
-    intro: [
-      'Uber’s frontend engineering interview guide, linked below, covers levels L3 to L6+ and says the steps may vary by role, location and business needs; a senior engineer based in Chile describes his own loop on the same careers site. The rest comes from candidates: LeetCode posts from 2021 to 2026, a 2022 Medium account of a frontend loop that brought an offer, Taro accounts from Bengaluru (2018 and 2022) and Brazil (2025), and two full-stack loops, on Medium in 2024 and LeetCode in 2026, used only for their frontend, algorithm and behavioural questions. Four accounts place the candidate in India and one in Brazil; the others do not say where.',
-    ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'The official loop and what candidates met',
       paragraphs: [
-        'The guide describes a 30-minute call with a recruiter or sourcer, a HackerRank coding assessment, a 60-minute online phone screen on coding plus design and architecture, then three 60-minute interviews: algorithms and data structures, depth in specialization, and collaboration and leadership. The senior engineer’s story and the accounts that describe the onsite also have a separate design round.',
+        'Uber’s guide covers levels L3 to L6+ and says the steps can change with the role, the place and the business. Of the accounts that name a place, four are from India and one is from Brazil.',
       ],
       bullets: [
         {
-          text: 'Accounts from 2021 and 2022 name CodeSignal rather than HackerRank: a 2021 phone screen in its sandbox, a 2022 senior screen, and a 35-minute test in 2022 of two algorithm questions and eight multiple-choice questions, mostly on what JavaScript and CSS code outputs.',
-          link: { label: 'See the assessment stage', fragment: 'uber-interview-process-1-stage-online-assessment' },
+          text: 'The phone screen was a small UI build, a JavaScript task or an algorithm, so prepare all three. By Uber’s guide it also sets your first level, and the panel decides the final one after the loop.',
+          link: { label: 'See the phone screen', fragment: 'uber-interview-process-1-stage-phone-screen' },
         },
         {
-          text: 'The phone screen was a UI build (in any framework, in React or on CodeSignal), a JavaScript utility, or algorithm and JavaScript questions. A 2022 interviewer did not expect a working solution, and a 2025 India screen decided within ten minutes whether the other four rounds ran the same day.',
-          link: { label: 'See the phone screen stage', fragment: 'uber-interview-process-1-stage-phone-screen' },
-        },
-        {
-          text: 'The specialization round was a UI build or a JavaScript problem: vanilla JavaScript in a 2022 loop and, at the interviewer’s request, in a 2025 India loop; React with MDN open in a 2025 L5A loop. The 2022 Medium account, whose loop brought an offer, says Uber scored the two coding rounds together before the design and hiring manager rounds, and the 2025 L5A account says both had to be passed.',
-        },
-        {
-          text: 'Recruiter labels can differ from what a round holds: a 2025 candidate whom HR told to expect an algorithms round got something else, and a 2026 candidate, after recruiters and Uber’s documents pointed to algorithms, got the poll widget. In a 2025 India loop the recruiter said a strong hire from the hiring manager was needed to move forward.',
+          text: 'The pace differs. A 2025 loop in India held all its rounds on one day, once the first had gone well. A 2023 loop took less than three weeks from the online test to the answer.',
         },
       ],
     },
@@ -815,16 +805,16 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         kicker: 'Round decoder',
         title: 'The Uber depth in specialization round: a UI build or a JavaScript problem',
         lede: [
-          'Uber’s frontend guide lists it as Interview 2, Software Engineering: Depth in Specialization (Coding 2), a 60-minute interview that follows the algorithms interview; the senior engineer’s story on Uber’s site calls it Specialization (Web). Candidates describe one UI build or one JavaScript problem in the hour, and two loops asked for vanilla JavaScript.',
-          'A 2025 candidate called it the riskiest interview of the loop because it can be either kind, and got a JavaScript problem after preparing a UI build. A 2022 candidate who received an offer and a 2025 L5A candidate say the two coding rounds decide whether the design and hiring manager rounds go ahead.',
+          'Uber’s guide calls it Interview 2, Depth in Specialization (Coding 2), and gives it 60 minutes. Candidates met a UI build, a JavaScript problem or, in a 2024 senior loop, both. A 2025 candidate called it the riskiest interview of the loop for that reason: they had prepared a UI build and got a JavaScript problem.',
+          'Prepare asynchronous JavaScript first. In at least 9 of the 22 accounts with such a task it came after the phone screen, from 2022 to May 2026, twice in the round for algorithms.',
         ],
         facts: [
-          { label: 'Position in the loop', value: 'Interview 2 of the three after the phone screen in the official guide. A 2022 Medium loop and a 2025 L5A loop had it as the second of two coding rounds that decided whether the design and hiring manager rounds went ahead; a 2022 Bengaluru loop and a 2025 loop held it after the design round.' },
-          { label: 'What you build', value: 'A UI component or small app, or a JavaScript problem. A 2022 round tested DOM manipulation and asynchronous code in vanilla JavaScript; a 2025 L5A round was a React build.' },
-          { label: 'Framework', value: 'Vanilla JavaScript in a 2022 loop and, at the interviewer’s request, in a 2025 India loop; any framework or vanilla JavaScript in a 2022 Bengaluru loop; React in the 2025 L5A loop in Bangalore.' },
-          { label: 'What you may look up', value: 'MDN documentation in the 2025 L5A loop; in another 2025 loop the interviewer let the candidate search the web during a JavaScript problem.' },
-          { label: 'What the interviewer looks for', value: 'Modular, functional JavaScript, DOM manipulation, ES6 and problem solving, in the 2022 Medium loop that brought an offer.' },
-          { label: 'Sources', value: 'Uber’s frontend guide and the engineer’s story, a 2022 Medium account, a 2022 Taro account from Bengaluru and LeetCode posts from 2025; the page’s closing sources list links each of them.' },
+          { label: 'Position in the loop', value: 'The second of the three interviews after the phone screen in Uber’s guide. In a 2022 loop and a 2025 L5A loop, the two coding rounds decided whether the design and hiring manager rounds went ahead.' },
+          { label: 'What you build', value: 'A component or a small app, or a JavaScript problem with DOM code, timers, promises or callbacks.' },
+          { label: 'Framework', value: 'React in a 2025 L5A loop and a March 2026 L4 loop. Vanilla JavaScript in a 2022 loop and, at the interviewer’s request, in a 2025 India loop. Any framework in a 2022 Bengaluru loop.' },
+          { label: 'What you may look up', value: 'MDN in the 2025 L5A loop, and the web during a JavaScript problem in another 2025 loop.' },
+          { label: 'What the interviewer looks for', value: 'Modular, functional JavaScript, DOM work, ES6 and problem solving in a 2022 loop that brought an offer. In March 2026 the interviewer asked which components re-render.' },
+          { label: 'Where candidates fell short', value: 'Plain JavaScript. A 2025 candidate’s feedback named their code without React as the weak point, a March 2026 candidate was told to get faster at it, and a May 2026 candidate failed a timer task they did not know.' },
         ],
         practiceLink: { label: 'Build a dropdown in vanilla JavaScript, then port it to React', path: '/react/coding/react-vanilla-dropdown-port' },
         processLink: { label: 'See the specialization row in the reported process', fragment: 'uber-interview-process-1-stage-frontend-specialization' },
@@ -852,7 +842,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Retry a promise-returning function with delay',
           path: '/javascript/coding/js-retry-with-delay',
           access: 'free',
-          why: 'Promises and timers without a UI, for the JavaScript problems candidates reported from 2018 to 2025.',
+          why: 'Promises and timers without a UI: the asynchronous JavaScript that 22 of the 45 accounts describe.',
         },
         {
           label: 'Valid Parentheses',
@@ -864,7 +854,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Design a real-time messaging inbox',
           path: '/system-design/messaging-inbox-frontend',
           access: 'premium',
-          why: 'For the hour-long design round: requirements, components, API and data flow, data models, client storage and performance, the areas the 2022 and 2025 accounts were questioned on, on a product none of them reports.',
+          why: 'For the hour-long design round: requirements, components, API and data flow, data models, client storage and performance, the areas the 2022 and 2025 accounts were questioned on.',
         },
       ],
     },
@@ -873,12 +863,24 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       title: 'Common questions about Uber frontend interviews',
       items: [
         {
+          question: 'Is the online assessment on HackerRank or CodeSignal?',
+          answer: 'Uber’s guide says HackerRank. The five accounts that name a platform, from 2021 to January 2026, all say CodeSignal: two for the online test and three for a live coding round. The test had two coding questions, usually algorithms, in the four accounts that describe it, from 2022 to May 2026. In 2022 and 2023 it took 35 minutes and added five to eight multiple-choice questions.',
+        },
+        {
+          question: 'Can I use AI in the interview?',
+          answer: 'Not unless your recruiter says so. Uber’s frontend guide, read in December 2026, rules out AI tools, from chat assistants to code completion, and expects you to explain your reasoning without them. It adds that some technical interviews have an AI agent inside the coding environment, and that the recruiter tells you beforehand if yours does.',
+        },
+        {
+          question: 'Which round is the bar raiser?',
+          answer: 'It is not a fixed one, and Uber’s guide does not use the word. Four accounts do: for a talk about projects and behaviour in 2023 and in March 2024, and for a coding round in a 2022 Bengaluru loop and in a June 2024 account. Ask your recruiter whether your loop has one.',
+        },
+        {
           question: 'Is design a separate round?',
-          answer: 'The guide folds design and architecture into the phone screen and lists no design interview after it. The senior engineer’s story on Uber’s site and the accounts that describe the onsite have a separate design round, an hour long where the 2022 and 2025 accounts give its length.',
+          answer: 'Usually. The guide folds design and architecture into the phone screen and lists no design interview after it. But 13 accounts from 2022 to January 2026, and the senior engineer’s story on Uber’s site, have a separate design round, an hour long where they give its length.',
         },
         {
           question: 'Do recruiter labels match the rounds?',
-          answer: 'Not reliably. A 2025 candidate whom HR told to expect an algorithms round got something else, a 2026 candidate got the poll widget after recruiters and Uber’s documents pointed to algorithms, and a 2025 candidate who prepared a UI build for the specialization round got a JavaScript problem. The 2026 candidate’s advice is to be ready for JavaScript and asynchronous code, React, and a medium algorithm with a hard follow-up in any round.',
+          answer: 'Not reliably. Three candidates, from 2024 to 2026, were told to expect algorithms and got something else, such as a JavaScript task in 2024 and the poll widget in 2026. A 2025 candidate who had prepared a UI build for the specialization round got a JavaScript problem. The 2026 candidate’s advice is to be ready for JavaScript and asynchronous code, React, and a medium algorithm with a hard follow-up in any round.',
         },
         {
           question: 'Which language should I use?',
@@ -1036,7 +1038,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         },
         {
           question: 'Where do the reported questions come from?',
-          answer: 'From candidates’ posts on Taro, Blind, Medium and LeetCode dated 2019 to 2026, written here in our words; two full-stack loops and two 2026 interviews that came through outside channels add their frontend and algorithm questions. None is confirmed by Apple.',
+          answer: 'From candidates’ posts on Taro, Blind, Medium, LeetCode and a forum dated 2019 to 2026, in our words; two full-stack loops and two 2026 interviews that came through outside channels add their frontend and algorithm questions. None is confirmed by Apple.',
         },
       ],
     },
@@ -1044,35 +1046,31 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
   },
   airbnb: {
     slug: 'airbnb',
-    title: 'Airbnb Frontend Interview Practice and Official FAQ',
-    h1: 'Airbnb Frontend Interview Practice',
+    title: 'Airbnb Frontend Interview Questions and Process',
+    h1: 'Airbnb Frontend Interview Questions and Process',
     description:
-      'How public Airbnb frontend accounts and the official careers FAQ describe the loop: a technical screen, UI and JavaScript coding, and frontend system design.',
+      'Airbnb’s phone screen is usually one small interface, built live. Then come coding, design and values interviews, from accounts up to April 2026.',
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
-        'Airbnb’s careers FAQ gives only the general shape of its process, so the loop here comes from people who interviewed for frontend, front-end-heavy and full-stack roles between 2019 and 2025: a recruiter call, a technical screen that changes from one account to the next, then UI and JavaScript coding, a frontend design round and a deep dive into a past project. The questions they reported follow the rounds, and the first, a card game to build and style, is open to every reader.',
+        'Airbnb’s phone screen is usually one small interface, built live in React, plain JavaScript or a framework of your choice. That was the task in 10 of the 14 accounts that say what a frontend or full-stack screen asked, from December 2023 to April 2026. The onsite adds more coding, a frontend design discussion, and interviews on past projects and core values. The most reported task is a card game, in 7 accounts; it opens the question list below.',
     },
-    intro: [
-      'The careers FAQ, linked below, says the process depends on the position and may involve a test, a video or an event, that meeting several people on the current team is a priority, and that Airbnb aims to answer applications within three to four weeks; it also warns about recruiting scams. The rest comes from candidates: anonymous reviews re-posted on Taro from 2022 to 2025, Blind threads from 2021 to 2024, LeetCode posts from 2019 and 2025, and two prep-site pages about 2025 software engineer loops, edited by the site and published in August 2026. Several accounts carry a software engineer or full-stack title but describe frontend rounds.',
-    ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
-      title: 'A screen that changes, then coding, design and one project in depth',
+      title: 'What changes from one loop to the next',
       paragraphs: [
-        'After the recruiter call, short in a 2025 account, the technical screen is where accounts differ most: a UI build followed by product questions, a LeetCode-hard problem for a candidate whose prep material promised frontend concepts, and, in one poster’s later edit, a common UI component or a design question. The later rounds, a virtual onsite in a 2022 account, are drawn from one or two UI coding rounds in React or plain DOM code, a JavaScript round, a frontend design discussion, a deep dive into a past project and a core values interview or behavioural questions. Most accounts list tasks without naming their round, so the table groups them by type.',
+        'Airbnb’s careers FAQ gives only the general shape of its process, so the rounds on this page come from candidates, and their loops differ.',
       ],
       bullets: [
         {
-          text: 'The card game, styled in the 2025 version, comes from a 2025 staff loop and a 2022 loop and opens the question list; the other builds the accounts name are listed after it.',
-          link: { label: 'See the UI coding stage', fragment: 'airbnb-interview-process-1-stage-coding-ui-or-react' },
+          text: 'The four screens that were not a small interface: two JavaScript tasks, a debugging session and a LeetCode-hard algorithm problem.',
+          link: { label: 'See the technical screen', fragment: 'airbnb-interview-process-1-stage-technical-screen' },
         },
         {
-          text: 'Algorithms divide the accounts: none for a 2024 front-end developer in Mexico, not much for a 2022 commenter joining as a senior front end engineer, and a LeetCode-hard problem for two 2025 candidates.',
-          link: { label: 'See the algorithms stage', fragment: 'airbnb-interview-process-1-stage-algorithms' },
+          text: 'Two onsites: in January 2024, three coding interviews, a talk about earlier work and two half-hour interviews on culture fit; in July 2025, two coding interviews, a design discussion and questions on past projects.',
         },
         {
-          text: 'Slow recruiting comes up in several accounts: almost two weeks to hear back after a 2022 onsite, a final round months after the first in a 2024 senior account, and months of recruiter silence after team matching in another.',
+          text: 'Waits can be long: almost two weeks to hear back after a 2022 onsite, a final round months after the first in a 2024 senior account, and months of silence after team matching in another.',
         },
       ],
     },
@@ -1082,45 +1080,40 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         kicker: 'Round decoder',
         title: 'The Airbnb UI coding round: what candidates built and how it went',
         lede: [
-          'In the UI coding round you build an interface live, in React or with plain DOM code. A 2025 staff frontend candidate and a 2022 front-end engineer were both asked for a card game, and the 2025 prompt asked for styling as well; that question opens the list below and is open to every reader.',
-          'The 2025 staff loop had two coding challenges, which the candidate found unrelated to the job. In 2024 a frontend candidate whose loop had a DOM or React round and a separate JavaScript round finished neither before time ran out, and a software engineer who found the loop not difficult advised studying vanilla JavaScript.',
+          'The same kind of task comes up in the phone screen and again in the onsite.',
         ],
         facts: [
           {
-            label: 'Position in the loop',
-            value: 'One or two rounds after the technical screen. The rest of the loop can hold a JavaScript round, a design round and a project deep dive, in no order the accounts agree on.',
-          },
-          {
             label: 'What you build',
-            value: 'A card game in a 2025 and a 2022 account, styled as well in the 2025 one. The other builds that accounts name are in the question list, under this round or with no round stated.',
+            value: 'One component. The card game leads, with accounts from 2022 to October 2025; the others are in the question list. Some candidates started from HTML and CSS they were given.',
           },
           {
-            label: 'Framework',
-            value: 'React or plain DOM code in the round list of a 2024 frontend loop. A 2021 onsite had an HTML, CSS and JavaScript round, and a 2022 commenter joining as a senior front end engineer found the interviews mostly JavaScript and CSS with some React.',
+            label: 'How it grows',
+            value: 'The first version is short. Follow-ups ask for a reusable version, for several copies on one page that do not affect each other, or for values the interviewer can change, such as the deck and hand size.',
           },
           {
             label: 'Length',
-            value: 'No account gives this round a length. The 2024 candidate who ran out of time did so in both coding rounds.',
+            value: '45 minutes for a first round in January 2026. In December 2023 the first version had 15 to 20 minutes, and in August 2025 a full-stack screen gave the build 40 of its 60 minutes.',
           },
           {
-            label: 'Sources',
-            value: 'Taro reviews from 2022, 2024 and 2025 and Blind posts from 2021, 2022 and 2024, each listed in the sources at the foot of this page.',
+            label: 'What cost candidates',
+            value: 'One started coding before naming the state and the events, and was rejected in October 2025. One ran out of time in both coding rounds of a 2024 loop. One whose March 2024 screen was a debugging task was told it took too long.',
           },
         ],
-        practiceLink: { label: 'Rehearse a turn-based game in React (Premium)', path: '/react/coding/react-tictactoe' },
+        practiceLink: { label: 'Rehearse the card game in React (Premium)', path: '/react/coding/react-shuffle-and-deal-cards' },
         processLink: { label: 'See the UI coding row in the reported process', fragment: 'airbnb-interview-process-1-stage-coding-ui-or-react' },
       },
     ],
     prepSteps: {
       kicker: 'How to prepare with this grouping',
       title: 'One item for each reported round',
-      intro: 'Free items first, for the rounds a free task fits; then two Premium items, a small game for the UI coding round, where the open card game sits, and a design case built from a mock.',
+      intro: 'Free items first, for the rounds a free task fits; then two Premium items, the open card game as an exercise with checks and a design case built from a mock.',
       steps: [
         {
           label: 'React autocomplete search',
           path: '/react/coding/react-autocomplete-search-starter',
           access: 'free',
-          why: 'A common UI component, the kind a 2025 poster says the screen can ask for. A 2024 screen counted only code that passed every test case.',
+          why: 'A small interface with state and events, the size of task most phone screens gave. A 2024 screen counted only code that passed every test case.',
         },
         {
           label: 'Frontend fundamentals quiz',
@@ -1138,7 +1131,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Behavioural stories',
           path: '/guides/behavioral/stories',
           access: 'free',
-          why: 'For the deep dive into one past project, which an Airbnb-badged commenter called the technical experience interview.',
+          why: 'For the deep dive into one past project and the talks on culture: candidates were asked about a mistake, a conflict and a time they changed their mind.',
         },
         {
           label: 'DSA for frontend loops',
@@ -1147,10 +1140,10 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           why: 'Accounts disagree on algorithms, and two 2025 candidates got a LeetCode-hard problem.',
         },
         {
-          label: 'React tic-tac-toe',
-          path: '/react/coding/react-tictactoe',
+          label: 'Deck of cards: shuffle and deal five',
+          path: '/react/coding/react-shuffle-and-deal-cards',
           access: 'premium',
-          why: 'A turn-based game kept in React state, the nearest task in our library to the card game; our pick, not a reported Airbnb task.',
+          why: 'Our version of the open question: a deck, a shuffle, a hand that goes on from the start, and a hand size you can change.',
         },
         {
           label: 'UI component and state design from a mock',
@@ -1167,17 +1160,22 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         {
           question: 'Do Airbnb frontend interviews include algorithm questions?',
           answer:
-            'Accounts disagree. A 2024 front-end developer in Mexico had none and a 2022 commenter joining as a senior front end engineer had not much, while a 2021 onsite had one array problem. In 2025 two candidates got a LeetCode-hard problem, one in a technical screen they had been told would cover frontend concepts and one as a 45-minute onsite puzzle. Ask your recruiter which rounds your loop has.',
+            'Some loops do. Of the 14 accounts since December 2023 that say what the screen asked, one names an algorithm: a LeetCode-hard problem, after prep material on frontend concepts. Onsites in 2021 and January 2024 had one algorithm round, and one in 2025 a 45-minute LeetCode-hard puzzle. A 2024 front-end developer in Mexico had none, and a 2022 commenter joining as a senior front end engineer had not much. Ask your recruiter which rounds your loop has.',
+        },
+        {
+          question: 'What does Airbnb ask in the core values interview?',
+          answer:
+            'Examples from your own work and life. A January 2024 onsite had two half-hour interviews on whether the candidate fits the culture; the hardest question was about an uncomfortable environment they had entered and how they got through it. Two senior frontend candidates had a behavioural interview, in June and August 2025, without saying whether it was the core values one. They were asked why Airbnb, and about a mistake, a conflict, a changed mind, unclear requirements and few resources. The questions themselves are open to every reader, below the question list.',
         },
         {
           question: 'How recent are these accounts?',
           answer:
-            'The newest interviews described took place in 2025, the latest around September. Two prep-site pages about 2025 software engineer loops came out in August 2026, and no account of a 2026 frontend interview was found, so check the current format with your recruiter.',
+            'The newest is a senior frontend technical screen from April 2026, and a January 2026 account describes a 45-minute first round. The newest accounts of an onsite are from July and September 2025. No account of a whole 2026 loop was found, so check the current format with your recruiter.',
         },
         {
           question: 'Where do the reported questions come from?',
           answer:
-            'From anonymous reviews re-posted on Taro, Blind threads, LeetCode posts and two prep-site pages edited by the site, about interviews from 2019 to 2025. Each question is paraphrased, none is confirmed by Airbnb, and several come from software engineer and full-stack loops, kept because their content is frontend, JavaScript or algorithms.',
+            'From people who interviewed and wrote about it: posts on a candidate forum from December 2023 to April 2026, anonymous reviews re-posted on Taro, Blind threads, LeetCode posts and two prep-site pages edited by the site. A review of a 2016 onsite, a candidate’s solution to a 2012 take-home and a second-hand note from January 2026 add a few more. Each question is paraphrased and none is confirmed by Airbnb. Several come from software engineer and full-stack loops, kept because their content is frontend, JavaScript or algorithms.',
         },
       ],
     },

@@ -1790,6 +1790,26 @@
     "assetRef": "questions/css/coding.json#css-box-model-margin-padding-border"
   },
   {
+    "id": "css-center-div-unknown-size",
+    "family": "question",
+    "title": "Center a Div When Its Size Is Unknown",
+    "route": "/css/coding/css-center-div-unknown-size",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "A ferry port shows messages on three boards. With CSS only, put every message in the middle of its board, across and down.",
+    "tags": [
+      "css",
+      "layout",
+      "centering",
+      "responsive"
+    ],
+    "access": "free",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/coding.json#css-center-div-unknown-size"
+  },
+  {
     "id": "css-font-family",
     "family": "question",
     "title": "CSS font stacks: how font-family fallbacks work and fail",
@@ -4829,6 +4849,27 @@
     "assetRef": "questions/javascript/coding.json#js-compact"
   },
   {
+    "id": "js-festival-ledger-four-levels",
+    "family": "question",
+    "title": "Festival Ledger in Four Levels: One Class for Wristband Money",
+    "route": "/javascript/coding/js-festival-ledger-four-levels",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write one JavaScript class for a festival where visitors pay with a wristband: it opens wristbands, adds and spends money, and keeps every movement with its time.",
+    "tags": [
+      "classes",
+      "data-structures",
+      "hash-map",
+      "algorithms",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 90,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-festival-ledger-four-levels"
+  },
+  {
     "id": "js-fetch-json-timeout",
     "family": "question",
     "title": "Fetch JSON with Timeout + Abort",
@@ -4869,6 +4910,27 @@
     "updatedAt": "2026-12-03",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-fewest-coins"
+  },
+  {
+    "id": "js-fill-list-from-two-sources",
+    "family": "question",
+    "title": "Fill a List from Two Async Sources",
+    "route": "/javascript/coding/js-fill-list-from-two-sources",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript function that fills a row of radio stations from two lists on a server. The stations that a user follows come first, popular ones follow, and no station appears twice.",
+    "tags": [
+      "async",
+      "promises",
+      "arrays",
+      "deduplication",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-fill-list-from-two-sources"
   },
   {
     "id": "js-filter-tree-render-indented",
@@ -5453,6 +5515,32 @@
     "assetRef": "questions/javascript/trivia.json#web-performance-optimize-load-time"
   },
   {
+    "id": "js-prevent-form-submission",
+    "family": "question",
+    "title": "How Do You Stop a Form From Submitting?",
+    "route": "/javascript/trivia/js-prevent-form-submission",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Two ways. preventDefault(). Or never start it: a button with type=\"button\" does not submit, and the browser does not send a form with an invalid field. The first way also catches the Enter key. submit() gets past it.",
+    "tags": [
+      "forms",
+      "events",
+      "event-handling",
+      "dom",
+      "validation",
+      "html",
+      "fetch",
+      "async-await",
+      "browser",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-prevent-form-submission"
+  },
+  {
     "id": "js-graphql-client-cache-normalization",
     "family": "question",
     "title": "How does GraphQL cache normalization work, and why do new items miss your lists?",
@@ -5767,6 +5855,32 @@
     "updatedAt": "2026-02-16",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#http-caching-basics"
+  },
+  {
+    "id": "http-status-codes",
+    "family": "question",
+    "title": "HTTP Status Codes for Frontend Developers",
+    "route": "/javascript/trivia/http-status-codes",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "The first digit tells the interface what happened. 2xx: the request worked. 3xx: the answer is at another address, or the browser's saved copy is still good.",
+    "tags": [
+      "http",
+      "fetch",
+      "api-calls",
+      "error-handling",
+      "headers",
+      "forms",
+      "rate-limiting",
+      "loading-states",
+      "ux",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#http-status-codes"
   },
   {
     "id": "js-implement-instanceof",
@@ -7029,6 +7143,27 @@
     "assetRef": "questions/javascript/coding.json#js-promise-any"
   },
   {
+    "id": "js-promisify",
+    "family": "question",
+    "title": "Promisify Callback and Plain Functions",
+    "route": "/javascript/coding/js-promisify",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript helper that turns an old function into one that returns a promise. It handles error-first callbacks and plain functions, with any number of arguments.",
+    "tags": [
+      "promises",
+      "callbacks",
+      "async",
+      "higher-order-functions",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-promisify"
+  },
+  {
     "id": "js-prototype-vs-proto",
     "family": "question",
     "title": "prototype vs __proto__ in JavaScript (Prototype Chain, new, and Object.getPrototypeOf)",
@@ -7282,6 +7417,28 @@
     "updatedAt": "2026-10-15",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-retry-with-delay"
+  },
+  {
+    "id": "js-retry-exponential-backoff",
+    "family": "question",
+    "title": "Retry with Exponential Backoff and Cancellation",
+    "route": "/javascript/coding/js-retry-exponential-backoff",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write a JavaScript function that repeats a failing request. The waits between the attempts grow up to a limit, some errors are not worth another attempt, and the page can cancel the whole call.",
+    "tags": [
+      "async",
+      "promises",
+      "timers",
+      "error-handling",
+      "cancellation",
+      "abort-controller"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-retry-exponential-backoff"
   },
   {
     "id": "js-reverse-string",
@@ -8435,6 +8592,28 @@
     "assetRef": "questions/javascript/trivia.json#js-http2-vs-http1-keep-alive"
   },
   {
+    "id": "js-typescript-interface-vs-type",
+    "family": "question",
+    "title": "What does TypeScript add to JavaScript, and when do you use an interface or a type?",
+    "route": "/javascript/trivia/js-typescript-interface-vs-type",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "TypeScript adds types that a compiler checks before the code runs. Then the types are removed, and plain JavaScript is left. For an object, an interface and a type both work.",
+    "tags": [
+      "typescript",
+      "types",
+      "type-checking",
+      "type-system",
+      "runtime-validation",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-typescript-interface-vs-type"
+  },
+  {
     "id": "js-window-history-api",
     "family": "question",
     "title": "What does window.history do?",
@@ -9379,6 +9558,30 @@
     "assetRef": "questions/javascript/trivia.json#js-axios-vs-ajax-fetch-xhr"
   },
   {
+    "id": "react-ai-assistant-three-changes",
+    "family": "question",
+    "title": "An AI Assistant's Three Changes: Accept, Fix or Reject",
+    "route": "/react/coding/react-ai-assistant-three-changes",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Judge three changes that an AI assistant made to a small React and TypeScript page: accept, fix or reject each one, write one message back, repair the code and compare with a sample review.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "derived-state",
+      "async",
+      "error-handling",
+      "testing",
+      "debugging"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-ai-assistant-three-changes"
+  },
+  {
     "id": "react-article-translations-editor",
     "family": "question",
     "title": "Article Translations Editor: Missing Languages, Progress and Validation",
@@ -9447,6 +9650,32 @@
     "assetRef": "questions/react/coding.json#react-form-and-table"
   },
   {
+    "id": "react-bottom-sheet",
+    "family": "question",
+    "title": "Bottom Sheet With Drag and Three Positions",
+    "route": "/react/coding/react-bottom-sheet",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write the bottom sheet of a hiking map in React and TypeScript. It is closed, half open or fully open, the user drags it by its handle, and it opens and closes without dragging too.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "event-handlers",
+      "drag-drop",
+      "dialog",
+      "focus",
+      "keyboard",
+      "accessibility",
+      "css"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-bottom-sheet"
+  },
+  {
     "id": "react-vanilla-dropdown-port",
     "family": "question",
     "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",
@@ -9473,6 +9702,32 @@
     "updatedAt": "2026-10-23",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-vanilla-dropdown-port"
+  },
+  {
+    "id": "react-landing-page-design-spec",
+    "family": "question",
+    "title": "Build a Landing Page From a Design Spec",
+    "route": "/react/coding/react-landing-page-design-spec",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build the landing page of a tool library from a written design, in React and TypeScript: a responsive layout, a moving strip of partner names, numbers that count up, and a film in a dialog.",
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "css",
+      "layout",
+      "responsive",
+      "timers",
+      "effects",
+      "accessibility",
+      "dialog"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-landing-page-design-spec"
   },
   {
     "id": "react-calculator",
@@ -9539,6 +9794,32 @@
     "updatedAt": "2026-07-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-render-nothing-return-value"
+  },
+  {
+    "id": "react-chat-rooms",
+    "family": "question",
+    "title": "Chat App With Rooms Over a Small API",
+    "route": "/react/coding/react-chat-rooms",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a chat with several rooms in React and TypeScript: join with a name, choose a room from a list, see who is in it, and read and send its messages through a small API.",
+    "tags": [
+      "react",
+      "typescript",
+      "state-management",
+      "async",
+      "api-calls",
+      "effects",
+      "forms",
+      "lists",
+      "layout",
+      "responsive"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-chat-rooms"
   },
   {
     "id": "react-chat-streaming-ui",
@@ -9718,6 +9999,32 @@
     "assetRef": "questions/react/coding.json#react-debug-transcript-sync"
   },
   {
+    "id": "react-shuffle-and-deal-cards",
+    "family": "question",
+    "title": "Deck of Cards: Shuffle and Deal Five",
+    "route": "/react/coding/react-shuffle-and-deal-cards",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a card table in React and TypeScript: build a deck of cards, shuffle it and deal hands from the top. The deck and the hand size are set from outside, and you style the cards yourself.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "props",
+      "components",
+      "event-handlers",
+      "arrays",
+      "algorithms",
+      "css",
+      "responsive"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-shuffle-and-deal-cards"
+  },
+  {
     "id": "react-modal-tooltip-portal",
     "family": "question",
     "title": "Delete Dialog and Tooltips Through Portals",
@@ -9852,6 +10159,57 @@
     "assetRef": "questions/react/coding.json#react-watchlist-change-request"
   },
   {
+    "id": "react-feature-flag-component",
+    "family": "question",
+    "title": "Feature Flag Component: One Request per Flag, Failures and Overrides",
+    "route": "/react/coding/react-feature-flag-component",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a feature flag component for a small React and TypeScript page: show the new or the old version of a part by its flag, share one request between all places, handle a failed request and add overrides for development.",
+    "tags": [
+      "react",
+      "typescript",
+      "hooks",
+      "components",
+      "async",
+      "api-calls",
+      "caching",
+      "loading-states",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-feature-flag-component"
+  },
+  {
+    "id": "react-feed-card-grid",
+    "family": "question",
+    "title": "Feed Card Grid: Local Data First, Then an API",
+    "route": "/react/coding/react-feed-card-grid",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Show a feed as a grid of cards in React and TypeScript, in 20 minutes. Local data comes first, then an API takes its place, with loading and error states.",
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "grid",
+      "responsive",
+      "effects",
+      "async",
+      "api-calls",
+      "loading-states",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-feed-card-grid"
+  },
+  {
     "id": "react-file-explorer",
     "family": "question",
     "title": "File Explorer Tree with Keyboard Navigation",
@@ -9872,6 +10230,54 @@
     "updatedAt": "2026-10-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-file-explorer"
+  },
+  {
+    "id": "react-floor-plan-editor",
+    "family": "question",
+    "title": "Floor Plan Editor With a Saved Layout",
+    "route": "/react/coding/react-floor-plan-editor",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write an editor for a small floor plan in React and TypeScript: place and remove devices on a grid with walls, choose the direction they face, then save the layout and load it again in a format you design.",
+    "tags": [
+      "react",
+      "typescript",
+      "state-management",
+      "grid",
+      "event-handlers",
+      "local-storage",
+      "accessibility",
+      "responsive"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-floor-plan-editor"
+  },
+  {
+    "id": "react-four-pull-requests-review",
+    "family": "question",
+    "title": "Four Pull Requests and an AI Reviewer: Approve or Block",
+    "route": "/react/coding/react-four-pull-requests-review",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Review four open pull requests on a small React and TypeScript page, each with a comment by an AI reviewer. Approve or block each one, repair the code and compare with a sample review.",
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "props",
+      "state",
+      "lists",
+      "testing",
+      "debugging"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 55,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-four-pull-requests-review"
   },
   {
     "id": "react-code-entry",
@@ -10008,6 +10414,33 @@
     "assetRef": "questions/react/trivia.json#react-higher-order-components"
   },
   {
+    "id": "react-vanilla-hover-menu",
+    "family": "question",
+    "title": "Hover Menu in Plain JavaScript and CSS",
+    "route": "/react/coding/react-vanilla-hover-menu",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write the navigation menu of a museum in plain TypeScript and CSS, without a framework: a panel of links opens when the pointer rests on its entry for 300 ms, and it works with a finger and a keyboard too.",
+    "tags": [
+      "react",
+      "typescript",
+      "css",
+      "dom",
+      "event-handlers",
+      "timers",
+      "keyboard",
+      "focus",
+      "accessibility",
+      "aria",
+      "positioning"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-hover-menu"
+  },
+  {
     "id": "react-default-vs-named-exports-runtime-break",
     "family": "question",
     "title": "How can incorrect default vs named exports break a React application at runtime?",
@@ -10135,6 +10568,28 @@
     "updatedAt": "2026-11-05",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-take-home-table-review-questions"
+  },
+  {
+    "id": "react-take-home-autocomplete-review-questions",
+    "family": "question",
+    "title": "How do you defend and extend an autocomplete take-home?",
+    "route": "/react/trivia/react-take-home-autocomplete-review-questions",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A reviewer sets the value from outside, cuts the network and presses the down arrow nine times. This answer has the code that survives it, and what to say while they try.",
+    "tags": [
+      "react",
+      "forms",
+      "state-management",
+      "accessibility",
+      "async",
+      "testing"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-take-home-autocomplete-review-questions"
   },
   {
     "id": "react-phone-screen-search-bar-rehearsal",
@@ -11185,6 +11640,31 @@
     "assetRef": "questions/react/coding.json#react-file-upload-dropzone-progress"
   },
   {
+    "id": "react-seat-picker",
+    "family": "question",
+    "title": "Seat Picker With Saved Bookings",
+    "route": "/react/coding/react-seat-picker",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write the booking page of a planetarium in React and TypeScript: enter a name and a number of seats, choose exactly that many on the plan of the hall, and find the bookings again after a reload.",
+    "tags": [
+      "react",
+      "typescript",
+      "forms",
+      "derived-state",
+      "state-management",
+      "local-storage",
+      "event-handlers",
+      "accessibility",
+      "responsive"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-seat-picker"
+  },
+  {
     "id": "react-select-compound-api",
     "family": "question",
     "title": "Select With Compound Components (Single + Multi)",
@@ -11786,6 +12266,30 @@
     "updatedAt": "2026-11-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-render-vs-commit-phase"
+  },
+  {
+    "id": "react-17-whats-new",
+    "family": "question",
+    "title": "What's New in React 17?",
+    "route": "/react/trivia/react-17-whats-new",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "React 17 has no new features for developers. It prepares later upgrades: a large app can move to a newer React in parts, with two versions on one page.",
+    "tags": [
+      "react",
+      "events",
+      "event-handling",
+      "event-delegation",
+      "effects",
+      "jsx",
+      "dom",
+      "error-handling"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-17-whats-new"
   },
   {
     "id": "react-18-whats-new",
@@ -12507,6 +13011,34 @@
     "assetRef": "questions/system-design/shared-calendar-frontend/meta.json"
   },
   {
+    "id": "shopping-cart-page-and-widget",
+    "family": "question",
+    "title": "Design a Shopping Cart Page and Cart Widget",
+    "route": "/system-design/shopping-cart-page-and-widget",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design the cart page and the header cart widget of an online shop whose pages come from a shared cache, for shoppers who start as guests and keep several tabs open.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "cookies",
+      "ecommerce",
+      "error-handling",
+      "frontend-architecture",
+      "http-cache",
+      "keyboard",
+      "lazy-loading",
+      "state-management"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/shopping-cart-page-and-widget/meta.json"
+  },
+  {
     "id": "notification-toast-system",
     "family": "question",
     "title": "Design a Toast Notification System",
@@ -12559,6 +13091,34 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/web-file-browser/meta.json"
+  },
+  {
+    "id": "admin-user-management-console",
+    "family": "question",
+    "title": "Design an Admin Console for Managing 20,000 Users",
+    "route": "/system-design/admin-user-management-console",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design the frontend of an admin console where support staff find one person among 20,000 users, add new ones and suspend accounts. The page follows one late search reply, one taken email and one account that comes back.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "concurrency",
+      "error-handling",
+      "forms",
+      "frontend-architecture",
+      "pagination",
+      "roles",
+      "routing",
+      "search",
+      "security",
+      "validation"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/admin-user-management-console/meta.json"
   },
   {
     "id": "ai-chat-textarea-design",

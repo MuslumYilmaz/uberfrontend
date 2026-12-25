@@ -786,7 +786,7 @@ describe('CompanyPreviewComponent', () => {
       await createComponent('airbnb', AIRBNB, AUTHORED_COMPANY_PREVIEWS, COMPANY_EDITORIAL_NOTES);
 
       expect(lockedSteps()).toContain(['React autocomplete search', false, false]);
-      expect(lockedSteps()).toContain(['React tic-tac-toe', true, true]);
+      expect(lockedSteps()).toContain(['Deck of cards: shuffle and deal five', true, true]);
       // A blurred step carries no link: the Premium page's address is not in the row.
       expect(host().querySelector('[data-testid="company-prep-steps"] li > div.company-locked a')).toBeNull();
       expect(host().querySelector('[data-testid="company-prep-steps"] li > div:not(.company-locked) a')).not.toBeNull();
@@ -942,14 +942,15 @@ describe('CompanyPreviewComponent', () => {
       expect(host().querySelector('[data-testid="company-preview-counts"]')?.textContent?.trim()).toBe('FrontendAtlas practice set: Concepts 2');
     });
 
-    it('tells a reader with an account how many of the list\'s practice tasks they solved, with the plan\'s done marks', async () => {
-      const tasks = [...new Set(COMPANY_INTERVIEW_PROCESSES['elevenlabs'].questions!.flatMap((q) => (q.practice ? [practiceTaskId(q.practice.path)] : [])))];
+    it('tells a reader with an account how many of the list\'s practice pages they have done, with the plan\'s done marks', async () => {
+      const listed = COMPANY_INTERVIEW_PROCESSES['elevenlabs'].questions!.filter((q) => !q.audience);
+      const tasks = [...new Set(listed.flatMap((q) => (q.practice ? [practiceTaskId(q.practice.path)] : [])))];
       solvedIds.set([tasks[0]]);
       // A task marked done in the plan counts as solved there, so it counts here too.
       user.set({ ...FREE, companyPlan: { companies: [{ slug: 'elevenlabs' }], when: 'week', level: 'mid', passedRounds: [], markedDone: [tasks[1]] } });
       await createComponent('elevenlabs');
       expect(host().querySelector('[data-testid="company-question-progress"]')?.textContent?.trim())
-        .toBe(`Your ElevenLabs prep: 2 of the ${tasks.length} practice tasks in this list solved`);
+        .toBe(`Your ElevenLabs prep: 2 of ${tasks.length} practice pages done`);
       expect(host().querySelectorAll('[data-testid="company-question-solved"]').length).toBeGreaterThanOrEqual(2);
 
       user.set(null);

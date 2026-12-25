@@ -37,7 +37,7 @@ export const GOOGLE_PREVIEW_DESCRIPTION =
   'Google frontend interview: the screens, the loop and the Googleyness round explained, with {#questions} reported questions and the behavioural questions asked.';
 export const GOOGLE_PREVIEW_CANONICAL_PATH = '/companies/google/preview';
 export const GOOGLE_PREVIEW_TRUST_NOTE =
-  'The technical questions come from candidates\' public posts on LeetCode Discuss, Blind and Medium from 2019 to 2022, most of them front end loops, and from a 2020 Blind thread whose poster mixed questions from their own interviews with ones found online; the behavioural questions add software engineer loops from 2024 to 2026. We reworded each one, and Google has confirmed none. FrontendAtlas wrote the answer outlines. Google\'s pages describe one process for every role, so ask your recruiter how many of your rounds are frontend.';
+  'The technical questions come from posts on LeetCode Discuss, Blind, Medium and a forum from 2019 to 2026, most of them by front end candidates, and from a 2020 Blind thread whose poster mixed questions from their own interviews with ones found online; the behavioural questions add software engineer loops from 2024 to 2026. We reworded each one, and Google has confirmed none. FrontendAtlas wrote the answer outlines. Google\'s pages describe one process for every role, so ask your recruiter how many of your rounds are frontend.';
 
 export const GOOGLE_PROCESS_NOTE = {
   title: 'A 2026 interview pilot for some US teams',
@@ -222,7 +222,7 @@ export const GOOGLE_PREVIEW_FAQS: readonly GooglePreviewFaq[] = [
   {
     question: 'Are these the real Google questions?',
     answer:
-      'The technical ones come from public posts on LeetCode Discuss, Blind and Medium from 2019 to 2022, most of them by front end candidates, and from a 2020 Blind thread whose poster mixed their own interview questions with ones found online. The behavioural ones add software engineer loops from 2024 to 2026. We reworded them all, and Google has confirmed none.',
+      'The technical ones come from posts on LeetCode Discuss, Blind, Medium and a forum from 2019 to 2026, most by front end candidates, and from a 2020 Blind thread whose poster mixed their own interview questions with ones found online. The behavioural ones add software engineer loops from 2024 to 2026. We reworded them all, and Google has confirmed none.',
   },
   {
     question: 'How many of the rounds are frontend?',
@@ -355,7 +355,7 @@ export const GOOGLE_GOOGLEYNESS_SPOTLIGHT: AuthoredRoundSpotlight = {
 /** The page's prose outside the lists, in the order it renders. Count tokens are filled from the page's evidence. */
 export const GOOGLE_COPY = {
   subtitle:
-    'Google\'s hiring pages describe one process for every role, so the Google frontend interview has no official guide of its own. Front end candidates\' accounts from 2019 to 2026 add the detail: one or two screens in a plain shared document, then four or five interviews that are mostly algorithm coding with usually one JavaScript or frontend round, a Googleyness interview and, from L5, a design round. Their {questions} reported questions follow the table, with the first one open; none comes from an account newer than July 2022.',
+    'Google\'s hiring pages describe one process for every role, so the Google frontend interview has no official guide of its own. Front end candidates\' accounts from 2019 to 2026 add the detail: one or two screens in a plain shared document, then four or five interviews that are mostly algorithm coding with usually one JavaScript or frontend round, a Googleyness interview and, from L5, a design round. Their {questions} reported questions follow the table, with the first one open.',
   caveat:
     'How many rounds are frontend varies: one in most accounts, three of the four onsite rounds in a 2023 loop that ended in an offer, none in a 2026 account. Google\'s pages say AI tools are not permitted in interviews, while a May 2026 press report describes a pilot for some US teams.',
   chips: ['{#questions} reported questions', '{#reports} public reports, 2019–2026'],

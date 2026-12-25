@@ -1,0 +1,109 @@
+{
+  "questionId": "react-chat-rooms",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';\nimport { fetchMessages, fetchRoom, fetchRooms, sendMessage, type ChatMessage, type RoomSummary } from './chatApi';\n\n/** The open room, as far as the server has answered: its people and its messages are missing at first. */\ninterface OpenRoom extends RoomSummary {\n  people?: string[];\n  messages?: ChatMessage[];\n}\n\nexport function Chat() {\n  const [user, setUser] = useState('');\n  return user ? <Rooms user={user} /> : <JoinForm onJoin={setUser} />;\n}\n\nfunction JoinForm({ onJoin }: { onJoin: (name: string) => void }) {\n  const [name, setName] = useState('');\n\n  function join(event: React.FormEvent) {\n    event.preventDefault();\n    // Without its spaces a blank name is empty, and with an empty name this form stays.\n    onJoin(name.trim());\n  }\n\n  return (\n    <form className=\"join\" onSubmit={join}>\n      <label>\n        Your name <input value={name} onChange={(event) => setName(event.target.value)} />\n      </label>\n      <button type=\"submit\">Join</button>\n    </form>\n  );\n}\n\nfunction Rooms({ user }: { user: string }) {\n  const [rooms, setRooms] = useState<RoomSummary[]>([]);\n  const [open, setOpen] = useState<OpenRoom | null>(null);\n  // Texts that are not sent yet, by the id of the room in which they were typed.\n  const [drafts, setDrafts] = useState<Record<string, string>>({});\n\n  useEffect(() => {\n    fetchRooms().then((list) => {\n      setRooms(list);\n      openRoom(list[0]);\n    });\n  }, []);\n\n  function openRoom({ id, name }: RoomSummary) {\n    setOpen({ id, name });\n    fetchRoom(id).then(({ people }) => changeRoom(id, (room) => ({ ...room, people })));\n    fetchMessages(id).then((messages) => changeRoom(id, (room) => ({ ...room, messages })));\n  }\n\n  /** Puts an answer about the room `id` on the page, but only while this room is the open one. */\n  function changeRoom(id: string, change: (room: OpenRoom) => OpenRoom) {\n    setOpen((room) => (room?.id === id ? change(room) : room));\n  }\n\n  function send(event: React.FormEvent, id: string) {\n    event.preventDefault();\n    const text = (drafts[id] ?? '').trim();\n    if (!text) return;\n    setDrafts({ ...drafts, [id]: '' });\n    sendMessage(id, { author: user, text }).then((message) =>\n      // A room without messages is loading again, and its list will have the new message too.\n      changeRoom(id, (room) => ({ ...room, messages: room.messages && [...room.messages, message] })),\n    );\n  }\n\n  return (\n    <div className=\"chat\">\n      <nav aria-label=\"Rooms\">\n        {rooms.map((room) => (\n          <button key={room.id} type=\"button\" aria-current={room.id === open?.id} onClick={() => openRoom(room)}>\n            {room.name}\n          </button>\n        ))}\n      </nav>\n      {open && (\n        <section className=\"room\">\n          <h2>{open.name}</h2>\n          {open.people && open.messages ? (\n            <>\n              <p className=\"people\">People: {[user, ...open.people.filter((person) => person !== user)].join(', ')}</p>\n              <MessageList messages={open.messages} />\n            </>\n          ) : (\n            <p className=\"loading\">Loading the room</p>\n          )}\n          <form className=\"write\" onSubmit={(event) => send(event, open.id)}>\n            <label>\n              Message <input value={drafts[open.id] ?? ''} onChange={(event) => setDrafts({ ...drafts, [open.id]: event.target.value })} />\n            </label>\n            <button type=\"submit\">Send</button>\n          </form>\n        </section>\n      )}\n    </div>\n  );\n}\n\nfunction MessageList({ messages }: { messages: ChatMessage[] }) {\n  const list = useRef<HTMLOListElement>(null);\n\n  // The new messages are in the list now, and the browser has not painted them yet.\n  useLayoutEffect(() => {\n    if (list.current) list.current.scrollTop = list.current.scrollHeight;\n  }, [messages]);\n\n  return (\n    <ol className=\"messages\" aria-label=\"Messages\" tabIndex={0} ref={list}>\n      {messages.map((message) => (\n        <li key={message.id} className=\"message\">\n          <strong>{message.author}</strong>\n          <p className=\"message-text\">{message.text}</p>\n        </li>\n      ))}\n    </ol>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-missing-parts",
+          "title": "Missing parts say that the room is loading",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 7,
+            "snippet": "people?: string[];\n  messages?: ChatMessage[];"
+          },
+          "why": "The open room is one object, and both parts are missing until the server has answered. The page needs no second value that says whether it is loading, so the two cannot disagree.",
+          "alternative": "Four states: the id, the people, the messages, and a flag for loading.",
+          "tradeoff": "Each of them is simple on its own. But every click has to reset all of them, and a forgotten one shows a part of the old room."
+        },
+        {
+          "id": "n2-blank-name",
+          "title": "One value for the name and for joining",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "onJoin(name.trim());"
+          },
+          "why": "`Chat` shows the form as long as the name is empty. After `trim()` a name of spaces is empty too, so it needs no rule of its own.",
+          "alternative": "A second state that says whether the user has joined.",
+          "tradeoff": "It lets you show a message about a blank name. In return, two values have to fit together."
+        },
+        {
+          "id": "n3-new-object",
+          "title": "Opening a room replaces the old one",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "setOpen({ id, name });"
+          },
+          "why": "The new object has no people and no messages. The old room leaves the page with the click, and nothing of it has to be cleared by hand.",
+          "alternative": "Keep the old room on the page until the new one has loaded.",
+          "tradeoff": "The page does not flicker for a fast room. For a slow one, the user still reads the old messages and does not see that the click has worked."
+        },
+        {
+          "id": "n4-room-of-the-answer",
+          "title": "An answer changes only its own room",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "setOpen((room) => (room?.id === id ? change(room) : room));"
+          },
+          "why": "React calls this function with the current state, so the comparison is about the room that is open now. All three kinds of answers pass through it: the people, the messages, and a sent message.",
+          "alternative": "Load the room in an effect, and let the cleanup of the effect set a flag that makes its answers useless.",
+          "tradeoff": "It is the usual way in an effect and works as well for loading. A sent message does not start in that effect, so it needs a rule of its own."
+        },
+        {
+          "id": "n5-texts-by-room",
+          "title": "A text waits in its room",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "const [drafts, setDrafts] = useState<Record<string, string>>({});"
+          },
+          "why": "The record holds one text for each room id. When the user looks into another room and comes back, the text is still there.",
+          "alternative": "One string for the field.",
+          "tradeoff": "It is shorter, and the task allows it. But the text then goes along into the next room, where the user can send it by mistake."
+        },
+        {
+          "id": "n6-answer-of-a-message",
+          "title": "The message goes to the list of this moment",
+          "anchor": {
+            "lineStart": 65,
+            "lineEnd": 65,
+            "snippet": "messages: room.messages && [...room.messages, message]"
+          },
+          "why": "`room` is the open room when the answer comes in, with all messages that were added since the sending. If it is loading again, `room.messages` is missing and stays missing, because the list on its way has the message.",
+          "alternative": "Show the message at once, and replace it when the answer comes in.",
+          "tradeoff": "It feels faster, above all in the slow room. You need an id of your own to find the message again, and a plan for a request that fails."
+        },
+        {
+          "id": "n7-people",
+          "title": "The user comes first and only once",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "[user, ...open.people.filter((person) => person !== user)].join(', ')"
+          },
+          "why": "The line is worked out at every render. The people in the state stay as the server sent them.",
+          "alternative": "Add the user to the people when the answer comes in.",
+          "tradeoff": "The page then has less to do. But the state no longer says what the server knows, and a reader of the code has to find out who changed it."
+        },
+        {
+          "id": "n8-newest-message",
+          "title": "Scroll when the messages change",
+          "anchor": {
+            "lineStart": 106,
+            "lineEnd": 107,
+            "snippet": "if (list.current) list.current.scrollTop = list.current.scrollHeight;\n  }, [messages]);"
+          },
+          "why": "The effect runs after React has put the new messages into the list and before the browser paints. It runs for a new list and for a sent message, and not while the user types. An answer about another room changes nothing here, so the list stays where the user has scrolled it.",
+          "alternative": "Call `scrollIntoView()` on the last message.",
+          "tradeoff": "It is easy to read and works here. But it moves every element around the message that can scroll, so on a longer page the window would jump too."
+        }
+      ]
+    }
+  }
+}

@@ -21,7 +21,9 @@ import {
   RULE_IDS,
   assetSourcePath,
   formatRecord,
+  hintRulesFor,
   itemHashes,
+  judgedScenario,
   openReviewRules,
   parseAnswerFiles,
   readCatalogItems,
@@ -33,6 +35,7 @@ const scriptPath = fileURLToPath(import.meta.url);
 const frontendRoot = path.resolve(path.dirname(scriptPath), '..');
 const repoRoot = path.resolve(frontendRoot, '..');
 const checklistPath = path.join(repoRoot, 'docs/ai-context/coding-item-checks.md');
+const HINT_RULES_PATH = 'frontend/src/app/core/utils/failure-explain-rules.ts';
 const MODEL_TIMEOUT_MS = 20 * 60_000;
 const JS_CANDIDATE_TIMEOUT_MS = 120_000;
 const REVIEWER_RULES = ['A3', 'A4', 'A5', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'C3', 'C4'];
@@ -259,9 +262,58 @@ function checkTargets(checks) {
   return [...seen];
 }
 
-function describeItem(entry, surface) {
+/** What a reader judges before the workspace opens: an assistant's changes to one request, or open pull requests. */
+async function renderJudgedEntries(scenario) {
+  const { loadTsModule } = await import('./load-ts-module.mjs');
+  const { diffLines, foldUnchanged } = loadTsModule(path.join(frontendRoot, 'src/app/core/utils/line-diff.util.ts'));
+  const sign = { same: ' ', added: '+', removed: '-' };
+  const diff = (file) => foldUnchanged(diffLines(file.before, file.after))
+    .map((row) => (row.kind === 'gap' ? `@@ ${row.lines} unchanged lines @@` : `${sign[row.kind]}${row.text}`)).join('\n');
+  const { mergeRequest: request, changes } = scenario;
+  const words = scenario.format === 'pulls'
+    ? {
+        request: 'What you are reviewing',
+        entries: '## The pull requests\nAll of them are open against the same main branch, and the starter holds main with all of them merged. The reader approves or blocks each one in writing, says what the AI reviewer\'s comment on it is worth, and sums up for the team before the workspace opens.',
+        one: 'Pull request',
+        note: 'The author\'s description',
+      }
+    : {
+        request: 'What the assistant was asked',
+        entries: '## The assistant\'s changes\nThe starter holds all of them. The reader accepts, fixes or rejects each one in writing and sends one message back before the workspace opens.',
+        one: 'Change',
+        note: 'The assistant\'s note',
+      };
+  return [
+    `## ${words.request}\n${request.description}\n\n${request.issue.title}:\n${renderValue(request.issue.requirements)}`,
+    words.entries,
+    ...changes.map((change, index) => [
+      `### ${words.one} ${index + 1}: ${change.title}`,
+      `${words.note}: ${change.note}`,
+      ...change.files.map((file) => `File: ${file.path}\n${fence('diff', diff(file))}`),
+      ...(change.finding ? [`The AI reviewer's comment: ${change.finding}`] : []),
+    ].join('\n\n')),
+  ].join('\n\n');
+}
+
+/** The sample verdicts and message, which the page shows only after the repair; for the reviewer, never for a solver. */
+const renderSampleReview = ({ format, changes, sampleReview }) => [
+  '## Sample review (the page shows it after the repair)',
+  sampleReview.summary,
+  ...changes.map((change, index) => [
+    `${index + 1}. ${change.title}: ${change.sample.verdict}. ${change.sample.reason}`,
+    `How to find it: ${change.sample.check}`,
+    ...(change.sample.finding ? [`The AI reviewer's comment: ${change.sample.finding}`] : []),
+    ...(change.sample.repair ? [`What to do: ${change.sample.repair}`] : []),
+  ].join('\n')),
+  `${format === 'pulls' ? 'Summary for the team' : 'Message back to the assistant'}: ${sampleReview.message}`,
+  'Judge these too: report a wrong verdict, reason or repair as a finding under B3, and page text that gives a verdict away under B2.',
+  'The checks are off while the reader judges the changes, and their names are on the page only after a run. A visitor without Premium reads the first name; the others are blurred.',
+].join('\n\n');
+
+async function describeItem(entry, surface) {
   const { item } = entry;
-  const page = [`# ${item.title}`, renderDescription(item.description)];
+  const scenario = judgedScenario(item, readWorkingTree);
+  const page = [`# ${item.title}`, renderDescription(item.description), ...(scenario ? [await renderJudgedEntries(scenario)] : [])];
   let starter;
   if (surface === 'js') {
     starter = { 'solution.js': item.starterCode };
@@ -275,7 +327,7 @@ function describeItem(entry, surface) {
     const targets = checkTargets(item.frameworkTests).map((target) => `\`${target}\``).join(', ');
     page.push(`## Checks the page lists\n${item.frameworkTests.map((check) => `- ${check.name}`).join('\n')}${targets ? `\n\nElements the checks find: ${targets}` : ''}`);
   }
-  return { pageText: page.join('\n\n'), starter };
+  return { pageText: page.join('\n\n'), starter, sampleReview: scenario ? renderSampleReview(scenario) : null };
 }
 
 function referenceCandidates(entry, surface) {
@@ -382,12 +434,13 @@ function reviewerPrompt({ entry, surface, described, references, starterResult, 
   const checks = surface === 'js'
     ? `## Tests (JavaScript; a TypeScript copy also exists)\n${fence('js', entry.item.tests)}`
     : `## Checks (JSON, as the runner reads them)\n${fence('json', JSON.stringify(entry.item.frameworkTests, null, 2))}`;
+  const hints = hintRulesFor(entry.id, readWorkingTree(HINT_RULES_PATH));
   const ran = [
     ...references.map(({ candidate, result }) => `- Reference ${candidate.label}: ${summarize(result)}`),
     `- Starter: ${summarize(starterResult)}`,
     ...solverResults.map(({ solver, result }) => `- Blind solver ${solver.label} (${solver.model}; saw only the page and the starter): ${summarize(result)}`),
   ];
-  const variantPath = { js: 'solution.js', web: 'index.html and styles.css', framework: 'only the src/ files you change, each whole' }[surface];
+  const variantPath = { js: 'solution.js', web: 'index.html and styles.css', framework: 'only the src/ files you change, each whole. A file you leave out runs as it is in the reference solution, not as in the starter, and that includes its style sheet: when your markup needs other styles, write that file too' }[surface];
   return [
     'Review this frontend coding exercise before it ships. The rules come from the repository checklist; cite their IDs.',
     `## Rules\n${rules.join('\n\n')}`,
@@ -395,7 +448,11 @@ function reviewerPrompt({ entry, surface, described, references, starterResult, 
     `## Catalog metadata (for B5)\nDifficulty: ${entry.item.difficulty ?? 'not set'}. Estimated minutes: ${entry.item.estimatedMinutes ?? 'not set, so the site uses the default for the difficulty (easy 15, intermediate 30, hard 45)'}.`,
     `## Starter\n${renderFiles(described.starter)}`,
     `## Reference solution\n${references.map(({ candidate }) => `### ${candidate.label}\n${renderFiles(candidate.files ?? {})}`).join('\n\n')}`,
+    ...(described.sampleReview ? [described.sampleReview] : []),
     checks,
+    `## Hint rules (for C4)\n${hints.length
+      ? `After a failed run the page shows one of these hints, when the name of a failing check holds one of the quoted needles.\n${fence('ts', hints.join('\n'))}`
+      : 'No hint rule names this exercise.'}`,
     `## What already ran through the real checks\n${ran.join('\n')}`,
     [
       '## Your answer',
@@ -624,7 +681,7 @@ async function main() {
   const statePath = path.join(workDir, 'state.json');
   const previous = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : null;
   const samePage = previous?.pageHash === hashes.pageHash;
-  const described = describeItem(entry, surface);
+  const described = await describeItem(entry, surface);
   const defaultPath = answerPath(entry, surface);
   const run = (candidates, runName) => (surface === 'js'
     ? runJsCandidates(entry, candidates, workDir)

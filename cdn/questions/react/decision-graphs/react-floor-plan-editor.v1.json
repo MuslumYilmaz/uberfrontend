@@ -1,0 +1,97 @@
+{
+  "questionId": "react-floor-plan-editor",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport { DeviceMark, deviceTypes, directions, type DeviceType, type Direction } from './devices';\nimport type { Plan } from './plans';\nimport { loadText, saveText } from './storage';\n\ninterface Device {\n  type: DeviceType;\n  direction: Direction;\n}\n\n/** Every device by its cell. The key is the row and the column as the page counts them, such as `2-3`. */\ntype Layout = Record<string, Device>;\n\nexport function Editor({ plan }: { plan: Plan }) {\n  const [type, setType] = useState<DeviceType>('lamp');\n  const [direction, setDirection] = useState<Direction>('north');\n  const [layout, setLayout] = useState<Layout>({});\n\n  // The current plan with the devices of the layout on it. A wall has no device, whatever the layout says.\n  const cells = plan.flatMap((row, rowIndex) =>\n    row.map((mark, columnIndex) => {\n      const key = `${rowIndex + 1}-${columnIndex + 1}`;\n      const isWall = mark === 1;\n      return { key, name: `Row ${rowIndex + 1}, column ${columnIndex + 1}`, isWall, device: isWall ? undefined : layout[key] };\n    }),\n  );\n  const drawn = cells.flatMap((cell) => cell.device ?? []);\n  const leftOut = Object.keys(layout).length - drawn.length;\n  const count = (wanted: DeviceType) => drawn.filter((device) => device.type === wanted).length;\n\n  function placeOrRemove(key: string) {\n    // `others` is the layout without the device in this cell.\n    const { [key]: standing, ...others } = layout;\n    setLayout(standing ? others : { ...layout, [key]: { type, direction } });\n  }\n\n  function load() {\n    const text = loadText();\n    if (text !== null) setLayout(JSON.parse(text));\n  }\n\n  return (\n    <section aria-label=\"Editor\">\n      <div className=\"toolbar\">\n        <label>\n          Device\n          <select name=\"device\" value={type} onChange={(event) => setType(event.target.value as DeviceType)}>\n            {deviceTypes.map((option) => (\n              <option key={option}>{option}</option>\n            ))}\n          </select>\n        </label>\n        <label>\n          Direction\n          <select name=\"direction\" value={direction} onChange={(event) => setDirection(event.target.value as Direction)}>\n            {directions.map((option) => (\n              <option key={option}>{option}</option>\n            ))}\n          </select>\n        </label>\n        <button type=\"button\" onClick={() => saveText(JSON.stringify(layout))}>\n          Save layout\n        </button>\n        <button type=\"button\" onClick={load}>\n          Load layout\n        </button>\n      </div>\n      <div className=\"plan\" style={{ gridTemplateColumns: `repeat(${plan[0].length}, minmax(0, 1fr))` }}>\n        {cells.map(({ key, name, isWall, device }) =>\n          isWall ? (\n            <span key={key} className=\"wall\" />\n          ) : (\n            <button\n              key={key}\n              type=\"button\"\n              className=\"cell\"\n              aria-label={`${name}: ${device ? `${device.type} facing ${device.direction}` : 'empty'}`}\n              onClick={() => placeOrRemove(key)}\n            >\n              {device && <DeviceMark type={device.type} direction={device.direction} />}\n            </button>\n          ),\n        )}\n      </div>\n      <p className=\"summary\" role=\"status\">\n        {`Devices: ${drawn.length}, lamps: ${count('lamp')}, speakers: ${count('speaker')}, projectors: ${count('projector')}, left out: ${leftOut}`}\n      </p>\n    </section>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-record",
+          "title": "One record holds every device",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "type Layout = Record<string, Device>;"
+          },
+          "why": "The key is the cell, so a cell holds one device at most, and one look is enough to find it. The record holds nothing that the plan or the two lists already know.",
+          "alternative": "A list of devices, each with its row and its column.",
+          "tradeoff": "It is as good for a small plan and close to a table in a database. But every cell has to search the list, and your code has to make sure that no cell is in it twice."
+        },
+        {
+          "id": "n2-current-plan",
+          "title": "The current plan decides what is drawn",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "isWall ? undefined : layout[key]"
+          },
+          "why": "This runs at every render with the plan of that moment. A device whose cell is a wall stays in the layout and is not drawn, after a new plan and after a load.",
+          "alternative": "Go through the devices when the plan changes or a layout is loaded, and delete those that do not fit.",
+          "tradeoff": "The page looks the same at first, but the deleted devices are missing when their cells are open again, and the next save loses them."
+        },
+        {
+          "id": "n3-numbers",
+          "title": "The numbers come from the same render",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "const leftOut = Object.keys(layout).length - drawn.length;"
+          },
+          "why": "The layout has all devices, and `drawn` has those on open cells. The difference is correct after a click, a load and a new plan, and none of them has to update it.",
+          "alternative": "Keep the numbers in a state of their own.",
+          "tradeoff": "That saves counting at every render, which costs nothing with 54 cells. In return, every place that changes the layout or the plan has to change the numbers too."
+        },
+        {
+          "id": "n4-new-record",
+          "title": "A click makes a new record",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 34,
+            "snippet": "const { [key]: standing, ...others } = layout;\n    setLayout(standing ? others : { ...layout, [key]: { type, direction } });"
+          },
+          "why": "React gets another object than before and draws the page again. The new device has a type and a direction of its own, so the next choice does not change it.",
+          "alternative": "Add or delete the key in the old record, and pass the same record to `setLayout`.",
+          "tradeoff": "That is easier to read, but React compares the two, finds the same object and does not draw the page."
+        },
+        {
+          "id": "n5-load",
+          "title": "Only null means that nothing was saved",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "if (text !== null) setLayout(JSON.parse(text));"
+          },
+          "why": "An empty layout is a saved layout too, and loading it has to clear the plan. The new record replaces the old one, so no device of the old layout is left.",
+          "alternative": "Ask with `if (text)`.",
+          "tradeoff": "It works here, because the text of an empty layout is `{}`. In a format with one line per device it would be an empty text, and the load would do nothing."
+        },
+        {
+          "id": "n6-save",
+          "title": "The text is the layout and nothing else",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "saveText(JSON.stringify(layout))"
+          },
+          "why": "The text says for every device where it stands, what it is and where it faces. The walls come from the current plan, so an old text cannot bring old walls back.",
+          "alternative": "Save the whole grid with its walls.",
+          "tradeoff": "The text then shows the hall as it was, which helps to explain an old layout. But you have to take the devices out of it again before you can use it on another plan."
+        },
+        {
+          "id": "n7-columns",
+          "title": "Columns that do not grow with their devices",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "`repeat(${plan[0].length}, minmax(0, 1fr))`"
+          },
+          "why": "The number of columns comes from the plan, and all of them get the same share of the width, whatever stands in them.",
+          "alternative": "Write `1fr` without `minmax`.",
+          "tradeoff": "It is shorter, and with these small marks the page looks the same. But such a column never gets narrower than its content, so a wider mark would push the others aside."
+        }
+      ]
+    }
+  }
+}

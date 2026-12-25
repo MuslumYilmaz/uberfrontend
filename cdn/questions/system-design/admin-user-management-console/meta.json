@@ -1,0 +1,113 @@
+{
+  "id": "admin-user-management-console",
+  "title": "Design an Admin Console for Managing 20,000 Users",
+  "description": "Design the frontend of an admin console for 20,000 users: roles the server checks on each request, a searchable list whose view lives in the URL, a form that meets a taken email, masked personal data, and growth to 200,000.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "concurrency",
+    "error-handling",
+    "forms",
+    "frontend-architecture",
+    "pagination",
+    "roles",
+    "routing",
+    "search",
+    "security",
+    "validation"
+  ],
+  "companies": [],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-25",
+  "seo": {
+    "title": "Admin Console System Design: Manage 20,000 Users",
+    "description": "Design an admin console for 20,000 users: roles checked on the server, search and paging in the URL, a taken email, masked data and growth."
+  },
+  "premiumPreview": {
+    "summary": "Design the frontend of an admin console where support staff find one person among 20,000 users, add new ones and suspend accounts. The page follows one late search reply, one taken email and one account that comes back.",
+    "learningOutcomes": [
+      "Turn a table of roles and actions into permissions that the server checks on each request.",
+      "Let the server search, sort and page while the URL keeps the view.",
+      "Handle a taken email, a double save and two people who change one account.",
+      "Mask personal data, record who saw it, and plan for ten times the users."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of a search, a taken email and a returning account, the typed user and API contracts, the table of requests and replies, and the walk from 20,000 to 200,000 users."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/admin-user-management-console.md",
+    "primaryKeyword": "admin console system design",
+    "searchIntent": "Prepare a frontend system design interview on an admin console with roles and a large, searchable list of users.",
+    "readerPromise": "The reader can settle roles and permissions first, leave the long list on the server, keep the view in the URL, treat a taken email as a normal reply, and say what changes at ten times the users.",
+    "uniqueAngle": "Follow one search with a late reply, one email that is shown and recorded, and one new user who turns out to be a suspended one, then grow the same console from 20,000 to 200,000 users.",
+    "factCheckedAt": "2026-12-25",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": []
+  },
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the frontend of an admin console. Support staff look up one person among 20,000 users, add new users and suspend accounts, and each role sees and does different things. Walk through the roles, the searchable list and the form that adds a user. Then cover an email that is already taken, a slow search that replies late, and personal data on the screen. Close with what changes at 200,000 users.",
+    "constraints": [
+      "The server checks every action.",
+      "The browser never holds all users.",
+      "Personal data is masked by default."
+    ],
+    "expectedDecisions": [
+      "Send the signed-in person's permissions with the session, hide what they cannot do, and have the server check the same permission on each request.",
+      "Keep search, filters, sort and page in the URL, let the server reply with one page of rows and a total, and show a reply only if it still fits the URL.",
+      "Save a new user with a request id, turn a taken email into a link to the existing user, and record who changed what."
+    ],
+    "prerequisites": [
+      "Query strings",
+      "HTTP 403 and 409",
+      "Request cancellation"
+    ],
+    "coreSkills": [
+      "Role-based screens",
+      "Server-side search and paging",
+      "Errors that come from the server",
+      "Privacy and audit records"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "The server searches, sorts and pages; the URL keeps the view.",
+        "Hidden buttons are tidy; the server refuses."
+      ],
+      "strongSignals": [
+        "A late reply never replaces a newer search.",
+        "A taken email leads to the existing user."
+      ],
+      "expertStretch": "A cursor replaces page numbers before 200,000 users.",
+      "redFlag": "Loading all users once and filtering in the browser."
+    }
+  },
+  "contentSchemaVersion": 2
+}

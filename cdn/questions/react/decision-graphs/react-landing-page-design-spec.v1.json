@@ -1,0 +1,109 @@
+{
+  "questionId": "react-landing-page-design-spec",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState } from 'react';\nimport { FilmPlayer } from './FilmPlayer';\nimport { HeroPicture } from './HeroPicture';\nimport { content, numberText } from './content';\nimport { useOnScreen } from './useOnScreen';\n\n/** One name and the space after it, in pixels, as in App.css. */\nconst PARTNER_STEP = 200;\n/** Wider than any page that the strip has to fill, in pixels. */\nconst WIDEST_PAGE = 4000;\nconst COUNT_MS = 2000;\n\nexport function Landing({ lessMotion }: { lessMotion: boolean }) {\n  return (\n    <>\n      <Hero />\n      <Partners names={content.partners} startsMoving={!lessMotion} />\n      <Cards />\n      <Numbers counts={!lessMotion} />\n    </>\n  );\n}\n\nfunction Hero() {\n  const [filmOpen, setFilmOpen] = useState(false);\n\n  return (\n    <section className=\"wrap hero\">\n      <div className=\"hero-text\">\n        <h1>{content.hero.title}</h1>\n        <p>{content.hero.text}</p>\n        <button type=\"button\" className=\"button\" onClick={() => setFilmOpen(true)}>\n          Watch the film\n        </button>\n      </div>\n      <div className=\"hero-picture\">\n        <HeroPicture />\n      </div>\n      {filmOpen && <Film onClose={() => setFilmOpen(false)} />}\n    </section>\n  );\n}\n\nfunction Film({ onClose }: { onClose: () => void }) {\n  const dialog = useRef<HTMLDialogElement>(null);\n  const [sound, setSound] = useState(false);\n\n  useEffect(() => {\n    dialog.current?.showModal();\n  }, []);\n\n  return (\n    <dialog ref={dialog} className=\"film\" aria-labelledby=\"film-title\" onClose={onClose}>\n      <h2 id=\"film-title\">{content.film.title}</h2>\n      <FilmPlayer playing muted={!sound} />\n      <div className=\"film-buttons\">\n        <button type=\"button\" className=\"button\" onClick={() => setSound(!sound)}>\n          {sound ? 'Turn sound off' : 'Turn sound on'}\n        </button>\n        <button type=\"button\" className=\"button\" onClick={() => dialog.current?.close()}>\n          Close\n        </button>\n      </div>\n    </dialog>\n  );\n}\n\nfunction Partners({ names, startsMoving }: { names: string[]; startsMoving: boolean }) {\n  const [moving, setMoving] = useState(startsMoving);\n  const copies = Math.ceil(WIDEST_PAGE / (names.length * PARTNER_STEP)) + 1;\n\n  return (\n    <section className=\"partners\" aria-label=\"Our partners\">\n      <div className=\"partner-strip\">\n        <div className={moving ? 'partner-track' : 'partner-track paused'} style={{ '--names': names.length } as React.CSSProperties}>\n          {Array.from({ length: copies }, (_, copy) => (\n            <ul key={copy} className=\"partner-list\" aria-hidden={copy > 0}>\n              {names.map((name) => (\n                <li key={name} className=\"partner\">\n                  {name}\n                </li>\n              ))}\n            </ul>\n          ))}\n        </div>\n      </div>\n      <button type=\"button\" className=\"button button-quiet\" onClick={() => setMoving(!moving)}>\n        {moving ? 'Pause partners' : 'Play partners'}\n      </button>\n    </section>\n  );\n}\n\nfunction Cards() {\n  return (\n    <section className=\"wrap three-columns\" aria-label=\"How it works\">\n      {content.cards.map((card) => (\n        <article key={card.title} className=\"card\">\n          <h2>{card.title}</h2>\n          <p className=\"card-text\">{card.text}</p>\n        </article>\n      ))}\n    </section>\n  );\n}\n\nfunction Numbers({ counts }: { counts: boolean }) {\n  const section = useRef<HTMLElement>(null);\n  const onScreen = useOnScreen(section);\n  const [started, setStarted] = useState(false);\n  /** How much of every value is shown, from 0 to 1. */\n  const [share, setShare] = useState(counts ? 0 : 1);\n\n  useEffect(() => {\n    if (onScreen) setStarted(true);\n  }, [onScreen]);\n\n  useEffect(() => {\n    if (!started || !counts) return;\n    const start = performance.now();\n    const timer = window.setInterval(() => {\n      const next = Math.min((performance.now() - start) / COUNT_MS, 1);\n      setShare(next);\n      if (next === 1) window.clearInterval(timer);\n    }, 40);\n    return () => window.clearInterval(timer);\n  }, [started, counts]);\n\n  return (\n    <section ref={section} className=\"wrap three-columns numbers\" aria-label=\"The library in numbers\">\n      {content.stats.map(({ value, unit, label }) => (\n        <p key={label} className=\"stat\">\n          <span className=\"stat-number\" aria-hidden=\"true\">\n            {numberText(Math.round(value * share), unit)}\n          </span>\n          <span className=\"only-read\">{numberText(value, unit)} </span>\n          {label}\n        </p>\n      ))}\n    </section>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-film-while-open",
+          "title": "The film is on the page only while it is open",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "{filmOpen && <Film onClose={() => setFilmOpen(false)} />}"
+          },
+          "why": "Closing takes the player off the page, so nothing plays on. Every opening makes a new `Film` with a new state, so the sound is off again.",
+          "alternative": "Keep the dialog on the page all the time, and only show or hide it.",
+          "tradeoff": "The browser builds it once, but you then have to stop the player and turn the sound off yourself."
+        },
+        {
+          "id": "n2-show-modal",
+          "title": "The browser does the work of a modal dialog",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "dialog.current?.showModal();"
+          },
+          "why": "`showModal()` puts the dialog above everything else, blocks the page behind it, and lets Escape close it.",
+          "alternative": "A `<div>` of your own with `role=\"dialog\"` and `aria-modal=\"true\"`.",
+          "tradeoff": "You decide every detail, but you also write the key handler, the way back for the focus and the blocked page."
+        },
+        {
+          "id": "n3-close",
+          "title": "The Close button takes the same way as Escape",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "onClick={() => dialog.current?.close()}"
+          },
+          "why": "`close()` puts the focus back on the button that opened the film. Then the `close` event comes, and React removes the dialog.",
+          "alternative": "Call `onClose` in the button.",
+          "tradeoff": "It is shorter, but the dialog then leaves the page while it is still open, and the focus is lost."
+        },
+        {
+          "id": "n4-copies",
+          "title": "Enough lists for every page",
+          "anchor": {
+            "lineStart": 70,
+            "lineEnd": 70,
+            "snippet": "const copies = Math.ceil(WIDEST_PAGE / (names.length * PARTNER_STEP)) + 1;"
+          },
+          "why": "The lists have to fill the page while one of them moves out. That makes five lists with six names, and eight with three names.",
+          "alternative": "Measure the page, and work out the number of lists from its width.",
+          "tradeoff": "It puts fewer elements on the page, but it needs a listener that measures again when the width changes."
+        },
+        {
+          "id": "n5-names",
+          "title": "The number of names sets the distance and the time",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "style={{ '--names': names.length } as React.CSSProperties}"
+          },
+          "why": "In `App.css` the track moves by 200 px and takes 5 seconds for every name. So the speed is always 40 px a second, and a round always ends with a whole list.",
+          "alternative": "Write the distance and the time for six names into the CSS.",
+          "tradeoff": "It needs no variable, but it is wrong as soon as a partner joins or leaves."
+        },
+        {
+          "id": "n6-started",
+          "title": "The numbers start once",
+          "anchor": {
+            "lineStart": 115,
+            "lineEnd": 115,
+            "snippet": "if (onScreen) setStarted(true);"
+          },
+          "why": "`started` never goes back to false. The effect with the timer depends on `started` and not on `onScreen`, so the count goes on while the reader scrolls.",
+          "alternative": "Start and stop the timer with `onScreen`.",
+          "tradeoff": "Nothing runs while nobody looks, but the count then has to remember where it was."
+        },
+        {
+          "id": "n7-clock",
+          "title": "The count follows the clock",
+          "anchor": {
+            "lineStart": 122,
+            "lineEnd": 122,
+            "snippet": "const next = Math.min((performance.now() - start) / COUNT_MS, 1);"
+          },
+          "why": "The share comes from the time that has passed. When a tick is late, the next step is larger, and the last one is always exactly 1.",
+          "alternative": "Add the same amount at every tick.",
+          "tradeoff": "It needs no clock, but a slow page then counts for longer, and the last step can miss the value."
+        },
+        {
+          "id": "n8-two-texts",
+          "title": "The full value for a screen reader",
+          "anchor": {
+            "lineStart": 136,
+            "lineEnd": 136,
+            "snippet": "<span className=\"only-read\">{numberText(value, unit)} </span>"
+          },
+          "why": "A screen reader can come here in the middle of the count. It reads the full value, because the counting number beside it has `aria-hidden`.",
+          "alternative": "Put the full value into an `aria-label` on the counting number.",
+          "tradeoff": "It needs no second element, but screen readers may ignore an `aria-label` on a plain `<span>`."
+        }
+      ]
+    }
+  }
+}

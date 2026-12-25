@@ -1,0 +1,109 @@
+{
+  "questionId": "react-seat-picker",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState, type FormEvent } from 'react';\nimport { bookingsKey, hall, maxSeats } from './hall';\n\ninterface Booking {\n  name: string;\n  seats: string[];\n}\n\n/** The rows with their seats. The id of a seat is its row and its number, such as `B3`. */\nconst rows = hall.map(({ letter, seats }) => ({\n  letter,\n  seats: Array.from({ length: seats }, (_, index) => ({ id: `${letter}${index + 1}`, number: index + 1 })),\n}));\n\nconst hallOrder = rows.flatMap((row) => row.seats.map((seat) => seat.id));\n\nfunction readBookings(): Booking[] {\n  try {\n    const stored = JSON.parse(localStorage.getItem(bookingsKey) ?? '[]');\n    return Array.isArray(stored) ? stored : [];\n  } catch {\n    return [];\n  }\n}\n\nexport function SeatPicker() {\n  const [bookings, setBookings] = useState<Booking[]>(readBookings);\n  const [name, setName] = useState('');\n  const [number, setNumber] = useState(1);\n  // The ids in the order of the clicks.\n  const [chosen, setChosen] = useState<string[]>([]);\n  const [hasTried, setHasTried] = useState(false);\n\n  const taken = new Set(bookings.flatMap((booking) => booking.seats));\n  let missing = '';\n  if (!name.trim()) missing = 'Enter a name';\n  else if (chosen.length < number) missing = `Seats still missing: ${number - chosen.length}`;\n\n  function chooseOrGiveBack(id: string) {\n    if (chosen.includes(id)) setChosen(chosen.filter((other) => other !== id));\n    else if (chosen.length < number) setChosen([...chosen, id]);\n  }\n\n  function changeNumber(next: number) {\n    setNumber(next);\n    setChosen(chosen.slice(0, next));\n  }\n\n  function book(event: FormEvent) {\n    event.preventDefault();\n    if (missing) {\n      setHasTried(true);\n      return;\n    }\n    const seats = hallOrder.filter((id) => chosen.includes(id));\n    const next = [...bookings, { name: name.trim(), seats }];\n    localStorage.setItem(bookingsKey, JSON.stringify(next));\n    setBookings(next);\n    setName('');\n    setNumber(1);\n    setChosen([]);\n    setHasTried(false);\n  }\n\n  return (\n    <section aria-label=\"Booking\">\n      <form onSubmit={book}>\n        <div className=\"fields\">\n          <label>\n            Name\n            <input name=\"guest\" autoComplete=\"off\" value={name} onChange={(event) => setName(event.target.value)} />\n          </label>\n          <label>\n            Number of seats\n            <select name=\"number\" value={number} onChange={(event) => changeNumber(Number(event.target.value))}>\n              {Array.from({ length: maxSeats }, (_, index) => (\n                <option key={index + 1}>{index + 1}</option>\n              ))}\n            </select>\n          </label>\n        </div>\n        <div className=\"plan\">\n          {rows.map((row) => (\n            <div key={row.letter} className=\"row\">\n              <span className=\"row-letter\">{row.letter}</span>\n              {row.seats.map((seat) => (\n                <button\n                  key={seat.id}\n                  type=\"button\"\n                  className=\"seat\"\n                  aria-label={`Row ${row.letter}, seat ${seat.number}`}\n                  aria-pressed={chosen.includes(seat.id)}\n                  disabled={taken.has(seat.id)}\n                  onClick={() => chooseOrGiveBack(seat.id)}\n                >\n                  {seat.number}\n                </button>\n              ))}\n            </div>\n          ))}\n        </div>\n        <p className=\"count\" role=\"status\">\n          {`${chosen.length} of ${number} seats chosen`}\n        </p>\n        <button type=\"submit\">Book</button>\n        <p className=\"message\" role=\"alert\">\n          {hasTried && missing}\n        </p>\n      </form>\n      <h2>Bookings</h2>\n      <ul className=\"bookings\">\n        {bookings.map((booking, index) => (\n          <li key={index}>{`${booking.name}: ${booking.seats.join(', ')}`}</li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-order-of-clicks",
+          "title": "The choice keeps the order of the clicks",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "const [chosen, setChosen] = useState<string[]>([]);"
+          },
+          "why": "The plan does not need this order, but a smaller number does: the end of the list says which seats came last.",
+          "alternative": "Give every seat a flag that says whether it is chosen.",
+          "tradeoff": "The plan is easier to draw, because the flag stands beside the seat. But the flags do not say which seat was chosen last."
+        },
+        {
+          "id": "n2-taken-seats",
+          "title": "The bookings say which seats are taken",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "const taken = new Set(bookings.flatMap((booking) => booking.seats));"
+          },
+          "why": "A booked seat is taken, and nothing else makes it so. This one line is right at the start of the picker and after every booking.",
+          "alternative": "Keep the taken seats in a state of their own.",
+          "tradeoff": "That saves this line at every render, which costs nothing here. In return, the second list has to be filled at the start and after every booking. When one of the two is forgotten, a booked seat can be booked again."
+        },
+        {
+          "id": "n3-limit",
+          "title": "The limit stands where a seat is added",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "else if (chosen.length < number) setChosen([...chosen, id]);"
+          },
+          "why": "When the number is reached, a click on a free seat meets neither of the two conditions and changes nothing. The seat stays enabled, because `disabled` means taken on this page.",
+          "alternative": "Take the first seat out of the choice and add the new one.",
+          "tradeoff": "That saves a click when somebody wants another seat. But one wrong click gives away a seat that the user wanted to keep, and this page asks for the other rule."
+        },
+        {
+          "id": "n4-smaller-number",
+          "title": "A smaller number takes seats from the end",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "setChosen(chosen.slice(0, next));"
+          },
+          "why": "The list starts with the seat that was clicked first, so its first ids are the ones to keep. A larger number keeps all of them.",
+          "alternative": "Leave the list as it is, and draw only its first ids as chosen.",
+          "tradeoff": "Then the number needs no code of its own, and the page looks the same at first. But the other ids are still in the list, and their seats are chosen again when the number grows."
+        },
+        {
+          "id": "n5-missing",
+          "title": "One value for the decision and the message",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 37,
+            "snippet": "if (!name.trim()) missing = 'Enter a name';\n  else if (chosen.length < number) missing = `Seats still missing: ${number - chosen.length}`;"
+          },
+          "why": "`book` refuses as long as this text is not empty, and the page shows the same text. When the rule changes, one place changes.",
+          "alternative": "Write the message into a state when `Book` is clicked.",
+          "tradeoff": "The message then stands still until the next click, which is calmer for the reader. But you have to remove it after a booking, and it can speak about a problem that is already solved."
+        },
+        {
+          "id": "n6-order-of-the-hall",
+          "title": "The hall gives the order",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "const seats = hallOrder.filter((id) => chosen.includes(id));"
+          },
+          "why": "The filter goes through the hall from the front to the back and keeps the chosen seats, so they come out in the order of the hall.",
+          "alternative": "Sort the chosen ids.",
+          "tradeoff": "`sort()` compares them as text and puts `C10` before `C9`. It needs a function, such as `localeCompare` with the option `numeric`, or one that compares the rows first and then the numbers."
+        },
+        {
+          "id": "n7-save",
+          "title": "The stored list has the new booking in it",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "localStorage.setItem(bookingsKey, JSON.stringify(next));"
+          },
+          "why": "The same `next` goes to the storage and to the state, so both hold the same bookings. When the storage is full, this line throws, and the page does not show a booking that is not stored.",
+          "alternative": "Save in an effect whenever the bookings change.",
+          "tradeoff": "No later change of the bookings can forget to save. But the effect also runs at the start, so the stored bookings must be in the state by then."
+        },
+        {
+          "id": "n8-read",
+          "title": "Every stored text has an answer",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "return Array.isArray(stored) ? stored : [];"
+          },
+          "why": "A text that is not JSON ends in the `catch` below, and JSON that is not a list ends here, also a string, which has a `length` too. In both cases the picker starts with an empty list.",
+          "alternative": "Trust the text, because this page has written it.",
+          "tradeoff": "That is less code. But an older version of the page or a person with the developer tools can leave another text, and then the page fails at every visit."
+        }
+      ]
+    }
+  }
+}

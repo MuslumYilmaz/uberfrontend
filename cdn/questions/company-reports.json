@@ -82,6 +82,22 @@
     ],
     "airbnb": [
       {
+        "id": "react-shuffle-and-deal-cards",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Deck of Cards: Shuffle and Deal Five",
+        "access": "premium",
+        "route": "/react/coding/react-shuffle-and-deal-cards",
+        "sources": [
+          {
+            "label": "Candidate: Airbnb senior frontend screen, October 2025",
+            "url": "https://frontendlead.com/discuss/t/airbnb-sse-frontend-screening/2710",
+            "publisher": "Candidate",
+            "date": "2025-10"
+          }
+        ]
+      },
+      {
         "id": "react-listing-booking-widget",
         "kind": "coding",
         "tech": "react",

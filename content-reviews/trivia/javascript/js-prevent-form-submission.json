@@ -1,0 +1,161 @@
+{
+  "contentId": "js-prevent-form-submission",
+  "tech": "javascript",
+  "query": "prevent form submission",
+  "reviewedAt": "2026-12-24",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: HTMLFormElement submit event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event",
+      "category": "canonical_docs",
+      "selectionReason": "The reference for the event that the first way cancels. The pages for submit() and requestSubmit() in the same section were read as well.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "MDN is as clear as our page on Enter, on the missing event after submit() and on a control named submit, and it goes further on requestSubmit() with a button, so followUpConfusion stays a tie although type=\"button\", return false and double submits are not on the pages read. It is a reference: there is no screen or product situation, and its example cancels the submission without a next step. Our example is a sign-up that asks the server for a free seat, sends the data, answers each failure with a message and ignores a second submit.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A `required` field hidden with CSS blocks the form, and the browser cannot show its message there.",
+          "**A key for each sign-up,** checked by the server, also covers a second try after a lost connection."
+        ],
+        "actionableExamples": [
+          "The listener stops the browser, asks the server for a free seat, and then sends the form itself.",
+          "while the code waits for the answer, the browser sends the form and leaves the page.",
+          "if (response.status === 409) return 'The last seat has just been taken.';"
+        ]
+      },
+      "theirStrengths": [
+        "States the facts about the event exactly, with links to the standard: what fires it, on which element, and what the submitter is.",
+        "Says what requestSubmit() does with a button as its argument, including formaction and the two errors it can throw; our page leaves that out."
+      ],
+      "theirGaps": [
+        "The ways to stop a form are never put side by side, so a second way has to be worked out by the reader.",
+        "Nothing on type=\"button\", return false, double submits or method=\"dialog\" on the pages read."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Describes when the event fires and when it does not, without a screen, a product or a bug as the situation."
+        ],
+        "actionableExamples": [
+          "One pair of HTML and JavaScript whose submit listener calls preventDefault(), and on the page for requestSubmit() a small fallback to submit() for browsers without the newer method."
+        ],
+        "followUpConfusion": [
+          "Says that Enter fires a click on the first submit button, that a disabled one blocks it, that submit() fires no event and skips the validation, that requestSubmit() acts like a click and validates, and that a field named submit hides the method."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one line on requestSubmit(button): it uses the name, value and formaction of that button, and throws a TypeError for a button that does not submit and a NotFoundError for one of another form, since MDN covers this and our page does not."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: How do you prevent the default behavior of an event?",
+      "url": "https://www.greatfrontend.com/questions/quiz/how-do-you-prevent-the-default-behavior-of-an-event",
+      "category": "interview_prep",
+      "selectionReason": "Its short answer and its first example are a form that must not be sent. The site has no page that asks for two ways to stop a form.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It is a page about preventDefault() in general and does that well: it adds links and the context menu, explains cancelable, defaultPrevented and passive listeners, and closes with two exercises, which our page does not have, so actionableExamples stays a tie. For a form it stops at the first way. It has nothing on Enter, a second submit button, type=\"button\", validation, submit() against requestSubmit(), double submits or a check that waits for the server, and those are the follow-ups our page answers.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "asks the server for a free seat, and then sends the form itself.",
+          "A \"Show password\" button without a `type`. It is a submit button, so a click sends the form."
+        ],
+        "followUpConfusion": [
+          "**Without a submit button,** Enter still sends a form that has only one text field.",
+          "A start that skips this step gets through.",
+          "**`form.submit()` skips the event and the validation.** `form.requestSubmit()` runs both."
+        ]
+      },
+      "theirStrengths": [
+        "Covers preventDefault() beyond forms, with a link and the context menu, and explains cancelable, defaultPrevented and passive listeners.",
+        "Ends with two short exercises. One asks which call keeps the browser on the page and still lets an ancestor see the submit event."
+      ],
+      "theirGaps": [
+        "One way only; the second way to stop a form does not come up.",
+        "Nothing on Enter, a second submit button, validation, requestSubmit(), double submits or an async check."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names a form that is handled by script and a link that must not navigate, but not what happens instead, and gives no product situation."
+        ],
+        "actionableExamples": [
+          "Three short, correct listeners that call preventDefault() and hold a comment where the work would be, plus two small exercises at the end."
+        ],
+        "followUpConfusion": [
+          "Good on event.cancelable, defaultPrevented and passive listeners. An exercise offers return false in addEventListener() as a wrong option and separates preventDefault() from stopPropagation(). The starts of a submission are not covered."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add two short exercises after the example, for instance a form and four starts where the reader says which ones reach the server, since GreatFrontEnd lets the reader test the answer and our page does not."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "TutorialsPoint: How to stop form submission using JavaScript?",
+      "url": "https://www.tutorialspoint.com/article/How-to-stop-form-submission-using-JavaScript",
+      "category": "tutorial_reference",
+      "selectionReason": "It asks exactly our question and answers it with three ways, for readers who start with JavaScript.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its three examples are complete pages that run as soon as they are pasted into a file, while our example needs a server behind it, so actionableExamples stays a tie although ours does more. All three cancel the same event, so the second way, no submission at all, is missing. It does not say when to use which way, what gets past them, or why return false has no effect in addEventListener(), and our page answers each of these.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "asks the server for a free seat, and then sends the form itself.",
+          "While the first request runs, a second click sends a second one."
+        ],
+        "followUpConfusion": [
+          "The browser ignores what a listener returns.",
+          "It fires no `submit` event, so your listener does not run again.",
+          "**If the first submit button is disabled,** Enter does nothing, even when an enabled one follows."
+        ]
+      },
+      "theirStrengths": [
+        "Three complete HTML pages that work as written; a reader can paste each one into a file and try it.",
+        "Asks the question in the words a beginner uses and shows return false, preventDefault() in the attribute and preventDefault() in a listener next to each other."
+      ],
+      "theirGaps": [
+        "Uses a type=\"button\" in one page without a word on why, so the second way stays hidden.",
+        "Nothing on Enter, other submit buttons, submit(), requestSubmit() or validation."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "None: it does not say in which situation which of its three ways fits."
+        ],
+        "actionableExamples": [
+          "Three full pages: onsubmit=\"return false;\", preventDefault() in the attribute, and preventDefault() in a listener."
+        ],
+        "followUpConfusion": [
+          "Calls preventDefault() the modern choice without a reason, and does not mention that return false does nothing in addEventListener()."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add one small complete page that runs without a server, for instance a form that writes each step into a list, since every example on TutorialsPoint runs as pasted and ours needs two endpoints."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

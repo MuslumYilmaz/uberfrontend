@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   findChangedItems,
   formatRecord,
+  hintRulesFor,
   itemHashes,
   parseAnswerFiles,
   recordPath,
@@ -89,6 +90,55 @@ test('the hash reads the starter and solution assets, not only the catalog entry
   assert.equal(reordered.hash, base.hash);
 });
 
+test('an assistant\'s changes are part of the task they open on, and no other item\'s hash moves for a review mode', () => {
+  const scenarioPath = 'cdn/questions/review-modes/counter.v1.json';
+  const scenario = {
+    format: 'changes',
+    mergeRequest: { title: 'Two changes', description: 'Count the orders.' },
+    changes: [{ id: 'count', title: 'Count', note: 'Counts.', files: [], sample: { verdict: 'fix', reason: 'Counts twice.' } }],
+    sampleReview: { summary: 'Repair it.', message: 'Count once.' },
+  };
+  const read = (edit = {}) => repo(catalogFiles([], { [scenarioPath]: JSON.stringify({ ...scenario, ...edit }) }));
+  const item = reactItem({ reviewModeAsset: 'assets/questions/review-modes/counter.v1.json', reviewModeFormat: 'changes' });
+  const base = itemHashes(item, read());
+
+  // The note and the diffs are what a solver reads; the sample verdict is what a solution is judged by.
+  const note = itemHashes(item, read({ changes: [{ ...scenario.changes[0], note: 'Counts the open ones.' }] }));
+  assert.notEqual(note.pageHash, base.pageHash);
+  assert.equal(note.checksHash, base.checksHash);
+  const verdict = itemHashes(item, read({ changes: [{ ...scenario.changes[0], sample: { verdict: 'reject', reason: 'Counts twice.' } }] }));
+  assert.equal(verdict.pageHash, base.pageHash);
+  assert.notEqual(verdict.checksHash, base.checksHash);
+  // Sample prose is prose, as a solution's write-up is.
+  const prose = itemHashes(item, read({ changes: [{ ...scenario.changes[0], sample: { verdict: 'fix', reason: 'It counts an order twice.' } }] }));
+  assert.deepEqual(prose, base);
+
+  // Pull requests are the task in the same way, the AI reviewer's comment on each one included.
+  const pulls = (finding, worth) => repo(catalogFiles([], { [scenarioPath]: JSON.stringify({
+    ...scenario,
+    format: 'pulls',
+    changes: [{ ...scenario.changes[0], finding, sample: { verdict: 'block', reason: 'Counts twice.', finding: worth } }],
+  }) }));
+  const pullsItem = { ...item, reviewModeFormat: 'pulls' };
+  const pullsBase = itemHashes(pullsItem, pulls('No problems found.', 'It read the diff alone.'));
+  const finding = itemHashes(pullsItem, pulls('The count is slow.', 'It read the diff alone.'));
+  assert.notEqual(finding.pageHash, pullsBase.pageHash);
+  assert.equal(finding.checksHash, pullsBase.checksHash);
+  assert.deepEqual(itemHashes(pullsItem, pulls('No problems found.', 'It never opened the other file.')), pullsBase);
+
+  // A merge request review shows its code in the starter, so its record stays with the hash it was written for.
+  const review = reactItem({ reviewModeAsset: item.reviewModeAsset });
+  assert.deepEqual(itemHashes(review, read()), itemHashes(reactItem(), read()));
+
+  const files = (edit) => catalogFiles([item], { [scenarioPath]: JSON.stringify({ ...scenario, ...edit }) });
+  const changed = findChangedItems({
+    readBase: repo(files({})),
+    readHead: repo(files({ mergeRequest: { title: 'Two changes', description: 'Count the open orders.' } })),
+    changedPaths: [scenarioPath],
+  });
+  assert.deepEqual(changed.map((entry) => entry.id), ['react-counter']);
+});
+
 test('the push gate lists new items and items whose content changed, and nothing else', () => {
   const other = reactItem({ id: 'react-other', sdk: undefined, solutionAsset: undefined });
   const removed = reactItem({ id: 'react-removed', sdk: undefined, solutionAsset: undefined });
@@ -148,6 +198,22 @@ test('a record covers an item only for the same hash and a passing or skipped re
   assert.equal(recordProblem(entry, formatRecord({ hash: 'abc', mode: 'skip', skipReason: 'typo in the summary' })), null);
 });
 
+test('gives the reviewer the hint rules of one item, and only those', () => {
+  const rule = (ruleId, questionId, needle) => `  {
+    ruleId: '${ruleId}',
+    questionId: '${questionId}',
+    matches: (snapshot) => anyFailingTestNameIncludes(snapshot, ['${needle}']),
+    buildHint: () => ({
+      actions: ['Look at the page.'],
+    }),
+  },`;
+  const mine = [rule('counter-adds', 'react-counter', 'adds one'), rule('counter-resets', 'react-counter', 'resets')];
+  const source = ['const QUESTION_HINT_RULES = [', mine[0], rule('other', 'react-counter-with-steps', 'steps'), mine[1], '];'].join('\n');
+  assert.deepEqual(hintRulesFor('react-counter', source), mine);
+  assert.deepEqual(hintRulesFor('react-unknown', source), []);
+  assert.deepEqual(hintRulesFor('react-counter', null), []);
+});
+
 test('reads answer files whether the File line comes before the block or inside it', () => {
   const fence = '```';
   const before = `File: src/App.tsx\n${fence}tsx\nexport default 1;\n${fence}\n`;
@@ -156,6 +222,14 @@ test('reads answer files whether the File line comes before the block or inside 
   assert.deepEqual(parseAnswerFiles(inside, null), { 'src/App.tsx': 'export default 2;' });
   const both = `File: src/App.css\n${fence}css\n.a {}\n${fence}\n\n${fence}tsx\n// File: src/App.tsx\nexport default 3;\n${fence}`;
   assert.deepEqual(parseAnswerFiles(both, null), { 'src/App.css': '.a {}', 'src/App.tsx': 'export default 3;' });
+});
+
+test('reads every file when empty lines separate a File line from its block', () => {
+  const fence = '```';
+  const spaced = `File: src/Feed.tsx\n\n${fence}tsx\nexport default 5;\n${fence}\n\nFile: src/App.css\n \t\n\n${fence}css\n.b {}\n${fence}\n`;
+  assert.deepEqual(parseAnswerFiles(spaced, 'src/Feed.tsx'), { 'src/Feed.tsx': 'export default 5;', 'src/App.css': '.b {}' });
+  // Text between the two still means that the line belongs to no block.
+  assert.deepEqual(parseAnswerFiles(`File: src/App.css\nas given\n\n${fence}tsx\nexport default 6;\n${fence}`, 'src/Feed.tsx'), { 'src/Feed.tsx': 'export default 6;' });
 });
 
 test('reads a bare block as the default file, and nothing without one', () => {

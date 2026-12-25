@@ -29,7 +29,11 @@ export type CompanyEvidence = {
   readonly sources: readonly AuthoredSource[];
 };
 
-/** Hosts a guide never cites (see company-interview-processes.ts): a catalog task tagged from one of them adds no source. */
+/**
+ * Hosts a catalog task's sources never add to a guide's sources list. A process table never cites Prepfully or Dataford;
+ * it may cite GitHub and Glassdoor unlinked (company-interview-processes.ts), but Tesla's tasks cite take-home repos
+ * that stay linked on their task pages, and the list would link them too.
+ */
 export const UNCITED_SOURCE = /github\.com|glassdoor|prepfully|dataford/i;
 
 export const COUNT_KEYS = ['reports', 'official', 'sources', 'prompts', 'questions'] as const;

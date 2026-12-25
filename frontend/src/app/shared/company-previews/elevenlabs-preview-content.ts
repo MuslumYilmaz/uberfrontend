@@ -3,7 +3,7 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 /**
  * ElevenLabs frontend interview guide. The reported questions live with the process table
  * (company-interview-processes.ts); the prompts here are the answer guides of ten of them. The sources are public,
- * candidate-sourced pages on Taro, Aced and PracHub and a question bank ElevenLabs candidates add to on Aced. Nothing
+ * candidate-sourced pages, mostly on Taro, Aced and PracHub, and the question bank candidates add to on Aced. Nothing
  * here is a leaked, confirmed or official ElevenLabs question, and the accounts cannot establish a fixed loop.
  */
 const ELEVENLABS_BANK_URL = 'https://www.aced.io/guides/elevenlabs-software-engineer-interview/questions';
@@ -50,7 +50,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public ElevenLabs prep guide',
     subtitle:
-      'Accounts from 2024 to 2026 describe a timed coding assessment that often comes before the recruiter call, an hour-long round with an engineer, a product or design round and a final conversation with the CTO or a founder. Below: how each round runs, and the {questions} questions those candidates reported. The first question is open to every reader with its answer guide, as is every question without one; the other answer guides come with Premium.',
+      'Accounts from 2024 to 2026 describe a timed coding assessment that often comes before the recruiter call, an hour-long round with an engineer, a product or design round and a final conversation with the CTO or a founder. Below: how each round runs, and the {questions} questions candidates reported. The first question is open to every reader with its answer guide; most of the others, and their answer guides, come with Premium.',
     caveat:
       'Most accounts come from Taro and a prep site and describe full-stack or general software engineering loops; none is for a purely frontend title, and the assessment\'s shape varies from loop to loop.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2024–2026', 'Full practice set requires Premium'],
@@ -68,7 +68,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'What the accounts settle, what they leave open, and what to ask',
     paragraphs: [
-      'Every account used here is a candidate\'s own report of a loop from 2024 to 2026, published on Taro or on two prep sites (one of them marks its account as curated and edited), and ElevenLabs candidates fill the question bank of a prep site. Most loops were full-stack or general software engineering; no account is for a purely frontend title. Together they show which rounds and questions some loops had, but rarely how a question was worded, which format runs this year or how a particular team interviews.',
+      'Every account used here is a candidate\'s own report of a loop from 2024 to 2026, most of them published on Taro or on two prep sites (one of the two marks its account as curated and edited), and ElevenLabs candidates fill the question bank of a prep site. Most loops were full-stack or general software engineering; no account is for a purely frontend title. One question comes from no account: a candidate published a frontend take-home in August 2026 without its brief, so its row tells what they built, not what was asked. Together the sources show which rounds and questions some loops had, but rarely how a question was worded, which format runs this year or how a particular team interviews.',
       'Ask the recruiter which assessment you will get, what the live round is built on and whether AI tools are allowed; a 2025 Python round banned LLMs. The careers site lists the teams and roles, which helps with product context; its FAQ names only the usual steps (a pre-screen, virtual interviews, a hiring-manager conversation and a final round with a founder or Bar Raiser) and leaves the details to your recruiting partner.',
     ],
   },
@@ -83,7 +83,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       ],
       facts: [
         { label: 'Position in the loop', value: 'The first technical step in most accounts; in several 2026 accounts the assessment arrived before the recruiter call.' },
-        { label: 'Assessment', value: 'About 90 minutes in three accounts from 2025 and 2026: the two from 2026 mixed React or JavaScript tasks with LeetCode-style problems, and the 2025 one set two LeetCode problems on CoderPad. Other loops used an asynchronous task (2024), a take-home (2025) or a Python algorithm round (2025).' },
+        { label: 'Assessment', value: 'About 90 minutes in three accounts from 2025 and 2026: the two from 2026 mixed React or JavaScript tasks with LeetCode-style problems, and the 2025 one set two LeetCode problems on CoderPad. Other loops used an asynchronous task (2024), a take-home (2025) or a Python algorithm round (2025), and a candidate published a frontend take-home in August 2026.' },
         { label: 'Live technical round', value: 'About an hour with an engineer, often in React on a small app or component; in a 2024 loop the constraints changed during the task.' },
         { label: 'What follows', value: 'A product discussion, a product decomposition or a system design interview in most loops, then usually a call with the CTO, a co-founder or the head of the organisation. A 2025 account had no system design round.' },
         { label: 'Stack', value: 'React is the safe default: most full-stack accounts set React tasks in the assessment, the live round or both, and a 2025 account calls its exercises TypeScript and React problem-solving.' },
@@ -400,7 +400,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     title: 'Common ElevenLabs frontend interview preparation questions',
     items: [
       { question: 'Are these the real ElevenLabs questions?', answer: 'Candidates reported each of them on a public page; the wording here is ours. None is an official or confirmed ElevenLabs question, and none came from a leak. FrontendAtlas wrote the answer guides, the practice tasks and their tests.' },
-      { question: 'What is the ElevenLabs coding assessment?', answer: 'A timed test that is usually the first technical step, in several 2026 accounts before the recruiter call: about 90 minutes in three accounts from 2025 and 2026, with React or JavaScript tasks beside LeetCode-style problems in the two from 2026. CoderPad is the only assessment tool the accounts name. Other loops used an asynchronous task, a take-home or a Python algorithm round. The accounts give few of the prompts, so confirm the format with the recruiter.' },
+      { question: 'What is the ElevenLabs coding assessment?', answer: 'A timed test that is usually the first technical step, in several 2026 accounts before the recruiter call: about 90 minutes in three accounts from 2025 and 2026, with React or JavaScript tasks beside LeetCode-style problems in the two from 2026. CoderPad is the only assessment tool the accounts name. Other loops used an asynchronous task, a take-home or a Python algorithm round, and the newest take-home, published by a candidate in August 2026, was a page to build from a design. The accounts give few of the prompts, so confirm the format with the recruiter.' },
       { question: 'Do I need audio engineering knowledge?', answer: 'The reported audio and voice tasks are about interface behaviour, such as keeping a transcript in step with playback, not signal processing. Comfort with media elements, timing and streaming matters more.' },
       { question: 'Is the loop React-specific?', answer: 'Mostly: most full-stack accounts set React tasks in the assessment or the live round, and a 2025 account calls its exercises TypeScript and React problem-solving. One 2025 loop added a Python algorithm round. If React is not your daily framework, practise the reported tasks in React before the loop.' },
     ],

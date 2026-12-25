@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="auc-flow-title auc-flow-desc">
+  <title id="auc-flow-title">Where the rows of the user list come from</title>
+  <desc id="auc-flow-desc">Three columns: on screen, browser and server. The search field and the filters change the URL after a pause in the typing. A click on a sorted header or on a page number changes the URL too. The URL becomes a UserQuery, which the query cache looks up. If the entry is missing, the cache sends a request to the user service, which holds all 20,000 users, checks the permission user.view, searches and sorts, and sends one page: 50 rows and a total. The cache files the page under its own query, and the table shows only the entry that matches the URL.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#172033">Where the rows of the user list come from</text>
+    <text x="150" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">On screen</text>
+    <text x="480" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">Browser</text>
+    <text x="810" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">Server</text>
+    <rect x="40" y="112" width="220" height="92" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="56" y="142" font-size="19" font-weight="700" fill="#172033">Search and filters</text>
+    <text x="56" y="167" font-size="16" fill="#46536b">text, role, status</text>
+    <rect x="370" y="112" width="220" height="92" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="386" y="142" font-size="19" font-weight="700" fill="#172033">URL</text>
+    <text x="386" y="167" font-size="16" fill="#46536b">/users?q=maria&amp;page=1</text>
+    <text x="386" y="190" font-size="16" fill="#46536b">holds the view</text>
+    <rect x="40" y="312" width="220" height="126" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="56" y="342" font-size="19" font-weight="700" fill="#172033">Table</text>
+    <text x="56" y="367" font-size="16" fill="#46536b">shows only the entry</text>
+    <text x="56" y="390" font-size="16" fill="#46536b">that matches the URL</text>
+    <rect x="370" y="312" width="220" height="126" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="386" y="342" font-size="19" font-weight="700" fill="#172033">Query cache</text>
+    <text x="386" y="367" font-size="16" fill="#46536b">one entry per query,</text>
+    <text x="386" y="390" font-size="16" fill="#46536b">such as mar and maria</text>
+    <rect x="700" y="112" width="220" height="326" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="716" y="142" font-size="19" font-weight="700" fill="#172033">User service</text>
+    <text x="716" y="167" font-size="16" fill="#46536b">holds all 20,000 users</text>
+    <text x="716" y="290" font-size="16" fill="#46536b">1. checks user.view</text>
+    <text x="716" y="318" font-size="16" fill="#46536b">2. searches and sorts</text>
+    <text x="716" y="346" font-size="16" fill="#46536b">3. sends one page:</text>
+    <text x="736" y="369" font-size="16" fill="#46536b">50 rows and a total</text>
+    <rect x="40" y="466" width="880" height="46" rx="12" fill="#eaf6ef" stroke="#8cc3a4" stroke-width="1.5"/>
+    <text x="480" y="495" font-size="17" font-weight="700" fill="#1f7a4a" text-anchor="middle">Each page is filed under its own query, so a late one cannot change the table.</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M260 158H368" stroke="#315ee8"/>
+    <path d="M368 158m-12 -8 12 8-12 8" stroke="#315ee8"/>
+    <path d="M150 312V258H430V206" stroke="#315ee8"/>
+    <path d="M430 206m-8 12 8-12 8 12" stroke="#315ee8"/>
+    <path d="M500 204V310" stroke="#6b41b0"/>
+    <path d="M500 310m-8 -12 8 12 8-12" stroke="#6b41b0"/>
+    <path d="M590 350H698" stroke="#6b41b0"/>
+    <path d="M698 350m-12 -8 12 8-12 8" stroke="#6b41b0"/>
+    <path d="M700 412H592" stroke="#1f7a4a"/>
+    <path d="M592 412m12 -8-12 8 12 8" stroke="#1f7a4a"/>
+    <path d="M370 412H262" stroke="#1f7a4a"/>
+    <path d="M262 412m12 -8-12 8 12 8" stroke="#1f7a4a"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="314" y="147" font-size="16" font-weight="700" fill="#315ee8" text-anchor="middle">after a pause</text>
+    <text x="290" y="248" font-size="16" font-weight="700" fill="#315ee8" text-anchor="middle">sort and page</text>
+    <text x="514" y="264" font-size="16" font-weight="700" fill="#6b41b0">UserQuery</text>
+    <text x="644" y="339" font-size="16" font-weight="700" fill="#6b41b0" text-anchor="middle">request</text>
+    <text x="646" y="401" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">UserPage</text>
+    <text x="316" y="401" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">rows</text>
+  </g>
+</svg>

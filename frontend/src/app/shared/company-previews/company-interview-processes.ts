@@ -2,9 +2,10 @@
  * Interview stages that official pages and public interview reports describe, rendered as a table on the
  * company preview. Companies without an entry render nothing.
  *
- * Every stage cites at least one source that was read in full. Never cite Glassdoor, 1point3acres or
- * templated question sites, and never link take-home briefs. Reports describe one candidate's loop, so
- * stage text says what the reports describe instead of what the company always does.
+ * Every stage cites at least one source that was read in full. Never cite templated question sites. A
+ * Glassdoor review or a candidate's take-home repo on GitHub may be cited, but never linked: list it in
+ * unlinked-source-hosts.ts, and scan a repo for secrets before citing it. Reports describe one candidate's
+ * loop, so stage text says what the reports describe instead of what the company always does.
  */
 export type InterviewOutcome = 'accepted offer' | 'declined offer' | 'no offer' | 'in progress';
 
@@ -430,6 +431,36 @@ const AMAZON_FL_FE2_REJECT_APR_2025: InterviewProcessSource = {
 const AMAZON_FL_SDE2_FE_2025: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/amazon-sde-ii-fe-interview/1708', '2025-04'),
   role: 'SDE II (front end)',
+};
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const AMAZON_FL_3482: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/amazon-front-end-engineer-phone/3482', '2026-05'),
+  role: 'Front End Engineer II',
+};
+const AMAZON_FL_2674: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/amazon-technical-round/2674', '2025-09'),
+  role: 'Frontend Engineer',
+};
+const AMAZON_FL_2486: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/amazon-frontend-oa/2486', '2025-08'),
+  role: 'Software Engineer (Frontend)',
+};
+const AMAZON_FL_2114: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/amazon-phone-screen-senior-front-end-engineer/2114', '2025-06'),
+  role: 'Senior Front End Engineer',
+};
+const AMAZON_FL_1652: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/amazon-fee-2-interview/1652', '2025-03'),
+  role: 'Front End Engineer II',
+};
+const AMAZON_FL_1639: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/amazon-frontend-engineer-phone-interview/1639', '2025-03'),
+  role: 'Frontend Engineer (mid level)',
+};
+const AMAZON_FL_1606: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/amazon-phone-screen-interview-question/1606', '2025-03'),
+  role: 'Frontend Engineer (L5)',
 };
 
 // No official Walmart page is cited, so every Walmart stage comes from public accounts. Blind "comment"
@@ -955,6 +986,20 @@ const GOOGLE_FL_ONSITE_2020: InterviewProcessSource = {
   ...report('Candidate (approx.)', 'https://frontendlead.com/discuss/t/google-software-engineer-onsite/3584', '2020-01'),
   role: 'Software engineer',
 };
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const GOOGLE_FL_3464: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/google-frontend-phone/3464', '2026-05'),
+  role: 'Frontend engineer (L5)',
+};
+const GOOGLE_FL_493: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/google-frontend-interview-tech-screen-experience/493', '2024-03'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_545: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/frontend-interview-at-google-one-question/545', '2023-11'),
+  role: 'Frontend engineer',
+};
 
 const META_HIRING = official('Meta: Hiring process', 'https://www.metacareers.com/hiring-process/');
 const META_FEE_INITIAL = official('Meta: FEE initial interview prep', 'https://www.metacareers.com/FEE-prep-initial/');
@@ -1214,6 +1259,88 @@ const META_FL_TORONTO_2021: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-fe-feb-2024/2284', '2021-02'),
   role: 'Front end engineer',
   location: 'Canada',
+  outcome: 'no offer',
+};
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const META_FL_3351: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/facebook-front-end-engineer-phone-screen/3351', '2026-03'),
+  role: 'Front end engineer (level 4)',
+};
+const META_FL_3091: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-initial-frontend-ui-screen/3091', '2026-01'),
+  role: 'Frontend engineer (E4)',
+};
+const META_FL_2918: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-front-end-engineer-phone-screen/2918', '2025-11'),
+  role: 'Senior front end engineer',
+};
+const META_FL_2715: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-phone-screen/2715', '2025-10'),
+  role: 'Frontend engineer (E5)',
+};
+const META_FL_2642: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-interview-questions/2642', '2025-09'),
+  role: 'Frontend engineer',
+};
+const META_FL_2627: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/onsite-interview-meta/2627', '2025-09'),
+  role: 'Frontend engineer (L5)',
+};
+const META_FL_2590: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-engineer/2590', '2025-09'),
+  role: 'Frontend engineer (IC4)',
+};
+// The onsite of the loop whose phone screen is META_FL_E5_PHONE_AUG_2025, by the same candidate; that post names the role.
+const META_FL_2364: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-coding-onsite/2364', '2025-08'),
+  role: 'Frontend engineer (E5)',
+};
+const META_FL_1748: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-phone-screen-interview/1748', '2025-04'),
+  role: 'Senior front end engineer',
+  outcome: 'in progress',
+};
+const META_FL_835: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/frontend-intern-meta-interview/835', '2024-05'),
+  role: 'Front end intern',
+};
+const META_FL_753: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-interview-problems/753', '2024-05'),
+  role: 'Front end developer',
+};
+const META_FL_867: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-meta/867', '2024-04'),
+  role: 'Frontend engineer',
+};
+const META_FL_756: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-virtual-onsite-at-meta-full/756', '2024-03'),
+  role: 'Frontend engineer',
+};
+const META_FL_810: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-interview-tech-screen/810', '2024-02'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
+const META_FL_751: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-virtual-onsite/751', '2024-02'),
+  role: 'Frontend engineer',
+};
+const META_FL_812: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/new-grad-frontend-position-meta/812', '2024-01'),
+  role: 'Frontend engineer, new graduate',
+};
+const META_FL_754: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/frontend-phone-screen-facebook/754', '2024-01'),
+  role: 'Frontend engineer',
+};
+const META_FL_843: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/virtual-onsite-facebook-frontend-role/843', '2023-12'),
+  role: 'Frontend engineer',
+};
+const META_FL_795: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-interview-phone-screen/795', '2023-11'),
+  role: 'Frontend engineer',
   outcome: 'no offer',
 };
 
@@ -1484,6 +1611,17 @@ const APPLE_FL_CAROUSEL_2023: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/senior-frontend-interview-experience-at-apple/452', '2023-12'),
   role: 'Senior frontend engineer',
 };
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const APPLE_FL_3425: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/apple-frontend-interview-experience-technical-round/3425', '2026-04'),
+  role: 'Senior frontend engineer',
+};
+const APPLE_FL_1927: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/apple-frontend-engineer-interview-experience/1927', '2025-05'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
 
 // Uber, Stripe, ByteDance/TikTok and Booking.com.
 const UBER_GUIDE = official('Uber: Frontend engineering interview guide', 'https://jobs.uber.com/en/uber-interview-guide/frontend-engineering-interview-guide/');
@@ -1601,9 +1739,10 @@ const UBER_FE_BENGALURU_2018: InterviewProcessSource = {
 };
 // Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
 // FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
-// translated re-posts keep the month they were posted. The Medium post was re-read through the author's feed on 2026-12-01.
+// translated re-posts keep the month they were posted. The Medium post was re-read through the author's feed on 2026-12-24;
+// it was published in August 2026 and gives January 2026 as the interview month.
 const UBER_MEDIUM_SENIOR_2026: InterviewProcessSource = {
-  ...report('Medium', 'https://medium.com/@anjaliraheja1850/uber-senior-frontend-engineer-interview-experience-2026-ddc9dd742dbd', '2026-08'),
+  ...report('Medium', 'https://medium.com/@anjaliraheja1850/uber-senior-frontend-engineer-interview-experience-2026-ddc9dd742dbd', '2026-01'),
   role: 'Senior frontend engineer',
 };
 const UBER_FL_FE_2026: InterviewProcessSource = {
@@ -1642,6 +1781,43 @@ const UBER_FL_ONSITE_2024: InterviewProcessSource = {
 const UBER_FL_SE2_2023: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-at-uber-full/1091', '2023-11'),
   role: 'Software engineer 2 (frontend)',
+};
+// Added 2026-12-24 for accounts of tasks the page already had: eight forum posts, saved on 2026-11-30 and compared with
+// the live pages on 2026-12-24, and a Medium account of a March 2026 loop, published in June 2026 and read through its
+// author's feed. The three Medium posts from 2022, 2024 and January 2026 were read again the same way that day. The 2024
+// posts read as translated. Post 244 is a shorter copy of 1092, so it is not a second account. Post 1100 reports an offer
+// without saying it was accepted, so it carries no outcome.
+const UBER_MEDIUM_L4_2026: InterviewProcessSource = {
+  ...report('Medium', 'https://medium.com/@maitri1198/my-uber-l4-frontend-interview-97dbdf780f77', '2026-03'),
+  role: 'Frontend engineer (L4)',
+  outcome: 'no offer',
+};
+const UBER_FL_SDE2_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/uber-frontend-interview-experience-2025/3017', '2025-12'),
+  role: 'SDE 2 (frontend)',
+};
+const UBER_FL_SENIOR_SCREEN_DEC_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-experience/3005', '2025-12'),
+  role: 'Senior frontend engineer',
+};
+const UBER_FL_WEB_TEAM_2024 = report('Candidate', 'https://frontendlead.com/discuss/t/interview-uber-web-interview-experience-uber/1102', '2024-08');
+const UBER_FL_FE_AUG_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-uber/1093', '2024-08'),
+  role: 'Frontend engineer',
+  outcome: 'in progress',
+};
+const UBER_FL_FREIGHT_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/js-questions-uber-frontend-rounds/1092', '2024-06'),
+  role: 'Frontend engineer (Uber Freight)',
+};
+const UBER_FL_VIRTUAL_ONSITE_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-virtual-onsite-at-uber/1101', '2024-06'),
+  role: 'Frontend engineer',
+};
+const UBER_FL_LOOP_MAY_2024 = report('Candidate', 'https://frontendlead.com/discuss/t/uber-interview-experience-full/1100', '2024-05');
+const UBER_FL_FE_MARCH_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/uber-frontend-interview-experience/254', '2024-03'),
+  role: 'Frontend engineer',
 };
 
 const STRIPE_CAREERS = official('Stripe: Careers FAQ', 'https://stripe.com/careers');
@@ -1742,6 +1918,36 @@ const STRIPE_PRACHUB_FULLSTACK_2025: InterviewProcessSource = {
 const STRIPE_FL_PHONE_2024: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/stripe-front-end-interview/1312', '2024-09'),
   role: 'Frontend engineer',
+};
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const STRIPE_FL_2981: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-with-stripe/2981', '2025-12'),
+  role: 'Frontend engineer (mid level)',
+};
+const STRIPE_FL_2786: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/stripe-frontend-screen/2786', '2025-10'),
+  role: 'Senior frontend engineer',
+};
+const STRIPE_FL_2618: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/stripe-front-end-interview-first-round/2618', '2025-09'),
+  role: 'Frontend engineer (intermediate)',
+};
+const STRIPE_FL_2570: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/stripe-frontend-interview/2570', '2025-09'),
+  role: 'Senior frontend engineer',
+};
+const STRIPE_FL_2378: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/stripe-senior-frontend-interview/2378', '2025-08'),
+  role: 'Senior frontend engineer',
+};
+const STRIPE_FL_1943: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/frontend-stripe-team-screen/1943', '2025-05'),
+  role: 'Frontend engineer',
+};
+const STRIPE_FL_1849: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/stripe-phone-screen-frontend-engineer-interview/1849', '2025-05'),
+  role: 'Frontend engineer (mid level)',
 };
 
 const BYTEDANCE_CAMPUS = official('ByteDance: Early careers interview tips', 'https://jobs.bytedance.com/en/campus/interview-tips');
@@ -1938,6 +2144,16 @@ const BYTEDANCE_JJ_INTERN_2024: InterviewProcessSource = {
   ...report('Juejin', 'https://juejin.cn/post/7344908667039432719', '2024-03'),
   role: 'Frontend intern',
 };
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const BYTEDANCE_FL_2345: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/tiktok-fe-software-engineer-interview/2345', '2025-08'),
+  role: 'Frontend software engineer (IC3)',
+};
+const BYTEDANCE_FL_1672: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/tiktok-phonescreen/1672', '2025-04'),
+  role: 'Frontend software engineer',
+};
 
 const BOOKINGCOM_JOURNEY = official('Booking.com: Start your journey', 'https://careers.booking.com/start-your-journey/');
 const BOOKINGCOM_TARO = 'https://www.jointaro.com/interviews/companies/bookingcom/experiences';
@@ -2011,9 +2227,127 @@ const BOOKINGCOM_BLOG_FULLSTACK_2018: InterviewProcessSource = {
   location: 'Amsterdam',
   outcome: 'no offer',
 };
+// Ten reviews read in a signed-in browser on 2026-12-23, each cited by its own review page and never linked; dates are
+// interview months, or the month of posting where a review gives none (the three from 2013). Then the repos of four
+// candidates, scanned for secrets the same day and never linked either: two solutions of the car rental take-home (the
+// 2021 one holds the whole brief), the 2016 HackerRank test of a front-end role on the WeChat team in China, and a
+// folder of 2017 assignments. A repo's date is its first commit.
+const BOOKINGCOM_GD_FEB_2013: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW2376916.htm', '2013-02'),
+  role: 'Front-end developer',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_JUN_2013: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW2731673.htm', '2013-06'),
+  role: 'Front-end developer',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_SEP_2013: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW3061952.htm', '2013-09'),
+  role: 'Front-end developer',
+  location: 'Russia',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_OCT_2015: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW13101660.htm', '2015-10'),
+  role: 'Frontend engineer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_NOV_2016: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW13185360.htm', '2016-11'),
+  role: 'Front-end developer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_APR_2017: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW14710366.htm', '2017-04'),
+  role: 'Front-end developer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_GRADUATE_2017: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW15103608.htm', '2017-05'),
+  role: 'Graduate front-end developer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_MAY_2017: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW16862242.htm', '2017-05'),
+  role: 'Front-end developer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_AUG_2017: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW16883738.htm', '2017-08'),
+  role: 'Front-end developer',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_SEP_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW52048589.htm', '2021-09'),
+  role: 'Frontend engineer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GH_CAR_RENTAL_2022 = report('Candidate', 'https://github.com/PeterBroom/booking-dot-com-test', '2022-07');
+const BOOKINGCOM_GH_CAR_RENTAL_2021 = report('Candidate', 'https://github.com/nigeymc/booking-tech-test', '2021-03');
+const BOOKINGCOM_GH_WECHAT_2016: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/wakqasahmed/tech-test-booking-com', '2016-05'),
+  role: 'Front-end developer',
+  location: 'China',
+};
+const BOOKINGCOM_GH_ASSIGNMENTS_2017 = report('Candidate', 'https://github.com/komal29/Booking.com', '2017-11');
+// Added 2026-12-24, for the rows whose exercise is similar rather than the same: seven more reviews and a fifth repo,
+// cited and never linked, like the ones above. Dates are interview months, except February 2015, the month of posting.
+// The repo, scanned for secrets with the others on 2026-12-23, is one of four published solutions of the same hotel
+// page take-home.
+const BOOKINGCOM_GD_MAR_2013: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW6119553.htm', '2013-03'),
+  role: 'Front-end developer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_FEB_2015: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW5875631.htm', '2015-02'),
+  role: 'Front-end developer',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_JAN_2016: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW9144126.htm', '2016-01'),
+  role: 'Front-end developer',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_JUN_2016: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW10988637.htm', '2016-06'),
+  role: 'Front-end developer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_NEW_YORK_2016: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW12851345.htm', '2016-11'),
+  role: 'Front-end developer',
+  location: 'United States',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_DEC_2016: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW13271913.htm', '2016-12'),
+  role: 'Front-end developer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GD_JAN_2020: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW31880686.htm', '2020-01'),
+  role: 'Front-end developer',
+  location: 'Netherlands',
+  outcome: 'no offer',
+};
+const BOOKINGCOM_GH_HOTEL_PAGE_2014: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/shmiko/booking-assignment', '2014-04'),
+  role: 'Front-end developer',
+};
 
-// The Datadog Taro pages and both official pages were read again on 2026-11-13; LeetCode was not (blocked), so DD7 rests
-// on the 2026-10-20 reading in docs/references/company-interview-processes-2026-10.md.
+// The Datadog Taro pages were read again on 2026-11-13, both official pages on 2026-12-24; LeetCode was not (blocked), so
+// DD7 rests on the 2026-10-20 reading in docs/references/company-interview-processes-2026-10.md.
 const DATADOG_CANDIDATE_EXPERIENCE = official('Datadog: Candidate experience', 'https://careers.datadoghq.com/candidate-experience/');
 const DATADOG_TARO = 'https://www.jointaro.com/interviews/companies/datadog/experiences';
 const DATADOG_DD1 = report('Taro (approx.)', `${DATADOG_TARO}/senior-frontend-developer-valbonne-october-1-2024-accepted-offer-positive-47d59048/`, '2024-10');
@@ -2043,6 +2377,31 @@ const DATADOG_BULK_01: InterviewProcessSource = {
   role: 'Senior Frontend Engineer',
 };
 const DATADOG_LISBON_2024 = report('Taro (approx.)', `${DATADOG_TARO}/software-engineer-front-end-lisbon-lisbon-district-june-1-2024-no-offer-negative-945bab75/`, '2024-06');
+// Added 2026-12-24: four forum posts and a review, saved on 2026-11-30 and compared with the live pages on 2026-12-24.
+// None names a place. The author of the March 2026 post described the same interview two days earlier (3347), which is
+// not a second account. The post of March 2025 names no round. The review of August 2025 reports an offer and does not
+// say it was accepted, so it carries no outcome.
+const DATADOG_FL_SCREEN_NOV_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/senior-frontend-engineer-datadog/3691', '2026-11'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+};
+const DATADOG_FL_SCREEN_MARCH_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/datadog-frontend-tech-screen/3353', '2026-03'),
+  role: 'Mid-level frontend engineer',
+};
+const DATADOG_FL_ONSITE_OCT_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/datadog-frontend-interview-onsite/2788', '2025-10'),
+  role: 'Senior frontend engineer',
+};
+const DATADOG_EB_LOOP_AUG_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://enginebogie.com/interview/experience/datadog-senior-frontend-developer/411', '2025-08'),
+  role: 'Senior frontend developer',
+};
+const DATADOG_FL_MARCH_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/datadog-fe-interview/1653', '2025-03'),
+  role: 'Mid-level frontend engineer',
+};
 
 const INTUIT_HIRING = official('Intuit: Hiring process', 'https://www.intuit.com/careers/hiring-process/');
 const INTUIT_TARO = 'https://www.jointaro.com/interviews/companies/intuit/experiences';
@@ -2164,6 +2523,24 @@ const INTUIT_MEDIUM_SENIOR_2023: InterviewProcessSource = {
   ...report('Medium', 'https://medium.com/@shejwal1shivshankar/senior-frontend-engineer-interview-experience-intuit-9d9a4fa36c29', '2023-06'),
   role: 'Senior frontend engineer',
   outcome: 'no offer',
+};
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const INTUIT_FL_2975: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/intuit-software-engineer-frontend-phone-screen/2975', '2025-12'),
+  role: 'Software engineer 2 (frontend)',
+};
+const INTUIT_FL_2241: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/intuit-initial-coding-round/2241', '2025-07'),
+  role: 'Senior frontend engineer',
+};
+const INTUIT_FL_1950: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/intuit-interview/1950', '2025-05'),
+  role: 'Senior software engineer (frontend)',
+};
+const INTUIT_FL_1151: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/intuit-frontend-interview/1151', '2023-12'),
+  role: 'Frontend engineer',
 };
 
 const SERVICENOW_TARO = 'https://www.jointaro.com/interviews/companies/servicenow/experiences';
@@ -2429,6 +2806,37 @@ const ZALANDO_ZA4: InterviewProcessSource = {
   ...report('Blind', 'https://www.teamblind.com/post/zalando-frontend-interviews-asih8pba', '2022-02'),
   role: 'Frontend engineer',
 };
+// Three senior reviews, read in a signed-in browser on 2026-12-23 and cited by their own review page, never linked. The
+// 2021 dates are interview months; the 2022 account gives none, so its date is the month it was posted.
+const ZALANDO_GD_DECLINED_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Zalando-Interview-E613421-RVW44658497.htm', '2021-02'),
+  role: 'Senior frontend engineer',
+  location: 'Germany',
+  outcome: 'declined offer',
+};
+const ZALANDO_GD_TEAM_LEAD_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Zalando-Interview-E613421-RVW54501423.htm', '2021-10'),
+  role: 'Senior frontend engineer',
+  location: 'Germany',
+  outcome: 'no offer',
+};
+const ZALANDO_GD_SIX_WEEKS_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Zalando-Interview-E613421-RVW59852987.htm', '2022-02'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+};
+// Added 2026-12-24, cited and never linked either: a review of a 2015 loop, and a candidate's repo of solutions to an
+// online Codility test of 2018, scanned for secrets on 2026-12-23. Two more candidates published the same 2018 task.
+const ZALANDO_GD_BERLIN_2015: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Zalando-Interview-E613421-RVW8163538.htm', '2015-08'),
+  role: 'Front-end developer',
+  location: 'Germany',
+  outcome: 'no offer',
+};
+const ZALANDO_GH_CODILITY_2018 = report('Candidate', 'https://github.com/ayushtuli1/zalando-Codility', '2018-03');
+// Another candidate's repository, scanned on 2026-12-24. Its name and description say 2023; its only commits are from
+// April 2024, so that is its date here. It gives no role, no platform and no outcome.
+const ZALANDO_GH_ASSESSMENT_2023 = report('Candidate', 'https://github.com/zacbe/zalando-code-assessment-2023', '2024-04');
 const ZALANDO_ROLE = 'Frontend engineers';
 
 // xAI merged into SpaceX (closed 2026-02-02), rebranded as SpaceXAI in July 2026 and SpaceXSI in October 2026; the board slug is still
@@ -2498,6 +2906,13 @@ const XAI_1P3A_ONSITE_2025: InterviewProcessSource = {
   ...report('1point3acres', 'https://www.1point3acres.com/interview/thread/1130884', '2025-05'),
   role: 'Software engineer',
   outcome: 'no offer',
+};
+// Added 2026-12-24: a candidate's published solution, titled as an xAI frontend assessment. Its data came from a public
+// coding-assessment platform, so other companies may set the same task. The repo was scanned for secrets on 2026-12-23
+// and is cited, never linked.
+const XAI_GH_EMPLOYEE_DASHBOARD_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/devcrati/employee-management-frontend-assessment', '2025-02'),
+  role: 'Frontend engineer',
 };
 const XAI_CAREERS: InterviewProcessSource = {
   label: 'xAI careers page',
@@ -2903,7 +3318,7 @@ const SHOPEE_S39_PTT_2021: InterviewProcessSource = {
   outcome: 'accepted offer',
 }; // SH39
 // SH41, a 2020 Shenzhen backend campus timeline hosted on GitHub (a Nowcoder test on 28 March, rounds on 3 and
-// 10 April, HR on 15 April), is not cited because the spec bans github.com as a source host.
+// 10 April, HR on 15 April), is not cited: when it was read, the spec banned github.com as a source host.
 const SHOPEE_FE_ROLE = 'Front-end engineers';
 const SHOPEE_S5_TAIPEI_2021: InterviewProcessSource = {
   ...report('GoodJob', 'https://www.goodjob.life/experiences/5ff7488233dedf001238f46c', '2021-01'),
@@ -3070,6 +3485,12 @@ const OPENAI_FL_RECRUITER_2025: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/openai-frontend-phone-screen/2897', '2025-11'),
   role: 'Senior frontend engineer',
 };
+// Added 2026-12-24. Second-hand: a candidate's prep notes retell an account of a full-stack screen in April 2026. The
+// repo was scanned for secrets on 2026-12-23 and is cited, never linked.
+const OPENAI_GH_PLAYGROUND_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/DrustZ/ai_interview_prep_2026/blob/main/online_resource/question-bank/openai.md', '2026-04'),
+  role: 'Full-stack engineer',
+};
 
 // Netflix publishes a process only for new graduates and interns. Netflix-tagged Blind commenters say teams run
 // their own loops, so every experienced-hire row names the account it comes from.
@@ -3172,6 +3593,16 @@ const NETFLIX_FL_UI_SUMMER_2025: InterviewProcessSource = {
 const NETFLIX_FL_NEW_GRAD_2025: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/netflix-fullstack-engineer-new-grad-onsite/1753', '2025-04'),
   role: 'Full stack engineer, new graduate',
+};
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const NETFLIX_FL_3636: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/netflix-ui-engineer-l4-take-home/3636', '2026-09'),
+  role: 'UI engineer (L4)',
+};
+const NETFLIX_FL_3342: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/netflix-senior-swe-phone-screen/3342', '2026-03'),
+  role: 'Senior software engineer (L5)',
 };
 
 // ElevenLabs accounts cover full-stack, software engineering and a few other titles. The Aced dates are the
@@ -3276,6 +3707,16 @@ const ELEVENLABS_BLOG_TEXT_EDITOR_2026: InterviewProcessSource = {
   ...report('Personal blog', 'https://paolobietolini.com/posts/linked-lists-pointers-and-the-interview-i-failed/', '2026-11'),
   outcome: 'no offer',
 };
+// Added 2026-12-24: a review of a loop in Ireland, cited by its own review page and never linked.
+const ELEVENLABS_GD_NOV_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/ElevenLabs-Interview-E9081894-RVW106181722.htm', '2026-11'),
+  role: 'Software engineer',
+  location: 'Ireland',
+  outcome: 'no offer',
+};
+// Added 2026-12-24, scanned for secrets and never linked: a candidate's repository of a frontend take-home, first
+// commit 2026-08-21. It holds no brief, no role and no outcome, only the finished page and the candidate's notes.
+const ELEVENLABS_GH_LANDING_2026 = report('Candidate', 'https://github.com/andypyle/elevenlabs-frontend-assessment', '2026-08');
 
 // Waymo's hiring page gives the stage structure. The one complete frontend loop is a PracHub account that the
 // site marks as curated and edited, so its label says so. Re-read 2026-11-13 for the question list: the PracHub
@@ -3397,6 +3838,13 @@ const ANDURIL_PH_FULLSTACK_2026: InterviewProcessSource = {
     '2026-08',
   ),
   role: 'Software engineer (advertised as full-stack)',
+  outcome: 'no offer',
+};
+// Added 2026-12-23: a 2021 loop, read in a signed-in browser and cited by its own review page, never linked.
+const ANDURIL_GD_MAY_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Anduril-Interview-E3546800-RVW46787013.htm', '2021-05'),
+  role: 'Front end software engineer',
+  location: 'United States',
   outcome: 'no offer',
 };
 
@@ -3845,6 +4293,78 @@ const AIRBNB_FL_VIDEO_2023: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-experience-at-airbnb/316', '2023-12'),
   role: 'Frontend engineer',
 };
+// Added 2026-12-24: accounts saved on 2026-11-30 that mostly report questions the page already listed, re-read in full and
+// compared with the live posts on 2026-12-24. One person counts once per row: the star rating post of October 2025 and the
+// tabs post of the same month share an author, so each stands on its own row only. The December 2025 comment under the
+// card draw post gives the same details as the second-hand carousel note below and is not counted.
+const AIRBNB_FL_SCREEN_APRIL_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-senior-frontend-engineer-technical-screen/3441', '2026-04'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_FIRST_ROUND_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airnbnb-frontend-interview-screen/3092', '2026-01'),
+  role: 'Senior software engineer (frontend)',
+};
+const AIRBNB_FL_SCREEN_DEC_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-frontend/2965', '2025-12'),
+  role: 'Senior frontend engineer (G9)',
+};
+const AIRBNB_FL_SCREEN_OCT_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-sse-frontend-screening/2710', '2025-10'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+};
+const AIRBNB_FL_PHONE_OCT_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-phone-screen-fe-interview/2729', '2025-10'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_BEHAVIOURAL_AUG_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-fe-behavioral/2395', '2025-08'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_DESIGN_JULY_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-fe-senior-interview/2290', '2025-07'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_BEHAVIOURAL_JUNE_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-behavioral/2089', '2025-06'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_SENIOR_PHONE_MAY_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-phone-screening-senior-frontend/1811', '2025-05'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_SENIOR_MARCH_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/feedback-on-interview-experience-at-airbnb/318', '2024-03'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_DEBUG_PHONE_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-phone-screen-at-airbnb/317', '2024-03'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
+// Added 2026-12-23: a 2016 onsite, read in a signed-in browser and cited by its own review page, never linked. A review
+// posted in November 2023 repeats the wording of both its web tasks, so it is not a second account.
+const AIRBNB_GD_ONSITE_2016: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Airbnb-Interview-E391850-RVW12043170.htm', '2016-09'),
+  role: 'Front end engineer',
+  location: 'United States',
+  outcome: 'no offer',
+};
+// Added 2026-12-24, cited and never linked either: a candidate's repo with the 2012 take-home, scanned for secrets on
+// 2026-12-23, and a public page that passes on a candidate's note of January 2026, second-hand and with no loop around it.
+const AIRBNB_GH_SEARCH_PAGE_2012: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/fguy/airbnb-front-end-assignment', '2012-09'),
+  role: 'Front-end engineer',
+};
+const AIRBNB_GH_CAROUSEL_2026: InterviewProcessSource = {
+  ...report(
+    'Candidate',
+    'https://github.com/yangshun/front-end-interview-handbook/blob/main/website/contents/companies/airbnb-front-end-interview-questions.md',
+    '2026-01',
+  ),
+  role: 'Front-end engineer',
+};
 
 // Disney: research and sources in docs/references/disney-questions-and-process-2026-11.md. The accounts come from many
 // teams and years, and each keeps the unit it names. Taro pages are reviews re-hosted on Taro, re-read on 2026-11-12; a
@@ -4291,8 +4811,8 @@ const BINANCE_MEDIUM_POHSIU_2020: InterviewProcessSource = {
 // Verkada, added 2026-11-26 from docs/references/verkada-questions-and-process-2026-11.md (ids in the trailing comments).
 // The guide names no source (sourceDisplay: 'year'): these constants feed the years, the counts and the checks, and
 // no reporter, site or link reaches the page. Take-homes known only from candidates' published solutions cite
-// nothing here; the guide describes them in its own text. Prep-site cards and curated stories are question banks:
-// they confirm a report and never stand as one.
+// nothing here, apart from the camera thumbnail page since 2026-12-24; the guide describes the others in its own text.
+// Prep-site cards and curated stories are question banks: they confirm a report and never stand as one.
 const VERKADA_CAREERS = official('Verkada careers: Interviewing at Verkada', 'https://www.verkada.com/careers/'); // O1
 const VERKADA_CANDIDATE_PRIVACY = official('Verkada candidate privacy policy', 'https://www.verkada.com/candidate-privacy-policy/'); // O2
 const VERKADA_FL1_2025: InterviewProcessSource = {
@@ -4375,12 +4895,28 @@ const VERKADA_1P3A_NEWGRAD_PHONE_2021: InterviewProcessSource = {
   ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-825446-1-1.html', '2021-12'),
   role: 'Frontend engineer (new graduate)',
 };
+// Added 2026-12-23: a senior loop of June 2025, posted in January 2026, read in a signed-in browser and cited by its own
+// review page, never linked. It is not TA2, whose loop ended in an offer.
+const VERKADA_GD_JUN_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Verkada-Interview-E2153775-RVW102332843.htm', '2025-06'),
+  role: 'Senior frontend engineer',
+  location: 'United States',
+  outcome: 'no offer',
+};
+// Added 2026-12-24, scanned for secrets and never linked: two of the eight solutions candidates published of the camera
+// thumbnail take-home, an early one and the latest. The row gives the years and tools of all eight.
+const VERKADA_GH_THUMBNAILS_2018 = report('Candidate', 'https://github.com/dtonys/verkada-react', '2018-05');
+const VERKADA_GH_THUMBNAILS_2021 = report('Candidate', 'https://github.com/aboekhoff/verkada-takehome', '2021-01');
+// Added 2026-12-24 as well, scanned and never linked: one of the six solutions of the floor plan take-home, all from
+// November 2021, and a candidate's own write-up of a coding interview with the same plan, dated by its first commit.
+const VERKADA_GH_FLOOR_PLAN_2021 = report('Candidate', 'https://github.com/adamwth/verkada-frontend-challenge', '2021-11');
+const VERKADA_GH_FLOOR_PLAN_2024 = report('Candidate', 'https://github.com/xzigraz/storybook/blob/main/app/verkada/page.tsx', '2024-12');
 const VERKADA_FE_ROLE = 'Frontend engineers in the accounts';
 
 // Notion, added 2026-11-26 from docs/references/notion-questions-and-process-2026-11.md (ids in the trailing comments).
 // The guide names no source (sourceDisplay: 'year'): these constants feed the years, the counts and the checks, and
-// no reporter, site or link reaches the page. Notion's own interview guides are official sources. The take-home's
-// starter repository and candidates' solution repositories are not cited, and prep-site cards are left out.
+// no reporter, site or link reaches the page. Notion's own interview guides are official sources. The early-career
+// take-home's starter repository and candidates' solutions to it are not cited, and prep-site cards are left out.
 const NOTION_SWE_INTERVIEWS = official('Notion: Software Engineering Interviews', 'https://notion.notion.site/Software-Engineering-Interviews-63876cbf0aa9455fa0f0ffc854b40f6a'); // O1
 const NOTION_FRONT_END_PREP = official('Notion: Front End Interview Prep', 'https://notion.notion.site/Front-End-Interview-Prep-04fe1776e31f46ad960a6877a6d0ad72'); // O2
 const NOTION_INTERN_PREP = official('Notion: Intern Interview Prep', 'https://notion.notion.site/Intern-Interview-Prep-3c9efdeead05802594d2ef9d5dded673'); // O3
@@ -4484,15 +5020,21 @@ const NOTION_1P3A_NEWGRAD_DEBUGGING_2026: InterviewProcessSource = {
   ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1198832-1-1.html', '2026-11'),
   role: 'Software engineer (new graduate)',
 };
+// Added 2026-12-24: two candidates' published solutions to an older take-home, a university search page. The 2021 brief
+// points to the careers page; neither states a role. The repos were scanned for secrets on 2026-12-23 and are cited,
+// never linked.
+const NOTION_GH_UNIVERSITY_SEARCH_2021 = report('Candidate', 'https://github.com/ACGCET/notion-frontend-challenge', '2021-07');
+const NOTION_GH_UNIVERSITY_SEARCH_2023 = report('Candidate', 'https://github.com/thatdevguy-clee/notion-take-home-test', '2023-07');
 const NOTION_FE_ROLE = 'Frontend and software engineers in the accounts';
 const NOTION_EARLY_CAREER = 'Interns and new grads';
 
 // Airwallex, added 2026-11-26 from docs/references/airwallex-questions-and-process-2026-11.md (ids in the trailing
 // comments). The guide names no source (sourceDisplay: 'year'): these constants feed the years, the counts and the
 // checks, and no reporter, site or link reaches the page. Airwallex's own pages are official sources. The take-home
-// known from candidates' solution repositories and a 2021 frontend candidate's notes hosted in a public repository are
-// not cited; the guide describes them in its own text. A curated first-person story stands as a report when it is a
-// row's only source, so the row reads "Reported once"; curated pages that only confirm a row are question banks.
+// known from candidates' solution repositories is not cited; the guide describes it in its own text, as it does a 2021
+// frontend candidate's notes, which have backed rows as well since 2026-12-23. A curated first-person story stands as a
+// report when it is a row's only source, so the row reads "Reported once"; curated pages that only confirm a row are
+// question banks.
 const AIRWALLEX_GETTING_HIRED = official('Airwallex Engineering: Getting Hired', 'https://medium.com/airwallex-engineering/getting-hired-cb59018b26e9'); // O1, 2022
 const AIRWALLEX_AI_FIRST = official('Airwallex careers blog: AI-first engineering interviews', 'https://careers.airwallex.com/blog/airwallex-ai-first/'); // O2, 2026
 const AIRWALLEX_LONDON = official('Airwallex careers blog: engineering in London', 'https://careers.airwallex.com/blog/why-engineer-returned-to-airwallex-london/'); // O6, 2026
@@ -4539,6 +5081,13 @@ const AIRWALLEX_R3_BANK: InterviewProcessSource = {
   reportForm: 'question-bank',
 }; // R3, curated backend story; confirms a row only
 const AIRWALLEX_S2_2022 = report('Blind', 'https://www.teamblind.com/post/airwallex-review-k4rdcsj6', '2022-04'); // S2
+// Added 2026-12-23, scanned for secrets and never linked: a public sandbox whose only tie to the company is its name, and
+// the 2021 candidate's notes on two rounds. Since 2026-12-24 the notes also back the webpack and micro-frontends rows.
+const AIRWALLEX_GH_SANDBOX_2026 = report('Candidate', 'https://github.com/curiousYi/airwallex-frontend-interview', '2026-11');
+const AIRWALLEX_GH_NOTES_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/p0301y/Front-end-interview/blob/master/ycma.md', '2021-05'),
+  role: 'Frontend engineer',
+};
 const AIRWALLEX_FE_ROLE = 'Frontend engineers in the accounts';
 
 // Bloomberg, added 2026-12-14 from docs/references/bloomberg-questions-and-process-2026-12.md (record ids in the trailing
@@ -4791,6 +5340,54 @@ const RIPPLING_U10_FILE_EXPLORER = ripplingBankItem('https://www.greatfrontend.c
 const RIPPLING_U10_SCHEMA_VALIDATOR = ripplingBankItem('https://www.greatfrontend.com/interviews/study/rippling/questions/javascript/schema-validator-iii');
 const RIPPLING_U10_UNDOABLE_DATABASE = ripplingBankItem('https://www.greatfrontend.com/interviews/study/rippling/questions/javascript/undoable-database');
 const RIPPLING_U10_USERS_DATABASE = ripplingBankItem('https://www.greatfrontend.com/interviews/study/rippling/questions/user-interface/users-database');
+// Added 2026-12-23. Four reviews of loops from 2020 to 2022, read in a signed-in browser, cited by their own review
+// page and never linked; dates are interview months. The candidate of May 2021 also wrote the forum post the record
+// calls S17, so only the review is cited; the one of July 2022 left before an offer, so that review has no outcome.
+const RIPPLING_GD_JUL_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW67172552.htm', '2022-07'),
+  role: 'Senior frontend engineer',
+};
+const RIPPLING_GD_MAY_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW49000854.htm', '2021-05'),
+  role: 'Senior frontend engineer',
+  location: 'India',
+  outcome: 'no offer',
+};
+const RIPPLING_GD_SEP_2020: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW38607360.htm', '2020-09'),
+  role: 'Software engineer, front end',
+  location: 'India',
+  outcome: 'declined offer',
+};
+const RIPPLING_GD_MAY_2020: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW33313440.htm', '2020-05'),
+  role: 'Front end developer',
+  location: 'India',
+  outcome: 'declined offer',
+};
+// Added 2026-12-24, scanned for secrets and never linked: two candidates' repositories of one take-home, dated by their
+// first commits. Neither holds the brief; the second is only a build. A third solution is an archive that the scan
+// cannot read, so it is not cited.
+const RIPPLING_GH_SEATS_APR_2018 = report('Candidate', 'https://github.com/gauravAit/rippling-task', '2018-04');
+const RIPPLING_GH_SEATS_MAY_2018 = report('Candidate', 'https://github.com/reddysridhar53/ripplingUI', '2018-05');
+// Two forum posts on 2022 first rounds that the record held as notes until older loops became rows.
+const RIPPLING_S15_2022: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/5591034/rippling-frontend-engineer-round-1-by-an-g4ts/', '2022-03'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+}; // S15, posted 2024-08
+const RIPPLING_S16_2022: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/2049209/rippling-sde-1-frontend-by-anonymous_use-aiju/', '2022-05'),
+  role: 'SDE 1, frontend, about two years of experience',
+  outcome: 'no offer',
+}; // S16
+// The record's S10: the interview date is unknown, so its date is the month of the earliest copy. Cited through a public
+// repo that also holds the memoize task it points to; scanned for secrets 2026-12-23, never linked.
+const RIPPLING_S10_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/Ashok-kumar140/helper/blob/HEAD/interview_experience/Rippling.md', '2025-01'),
+  role: 'Senior software engineer (frontend questions)',
+  location: 'India',
+}; // S10
 const RIPPLING_FE_ROLE = 'Frontend and frontend-leaning full-stack engineers in the accounts';
 
 // DoorDash, read 2026-12-15 and 2026-12-16 (record: docs/references/company-questions/doordash.md, page package). The
@@ -4923,6 +5520,39 @@ const DOORDASH_TIPS = `${DOORDASH_LIST_PAGE}#insider-tips-from-the-greatfrontend
 const DOORDASH_TIP_2024_03: InterviewProcessSource = { ...report('Candidate', DOORDASH_TIPS, '2024-03'), role: 'Frontend engineer' }; // UT
 const DOORDASH_TIP_2025_10: InterviewProcessSource = { ...report('Candidate', DOORDASH_TIPS, '2025-10'), role: 'Frontend engineer' }; // UT
 const DOORDASH_TIP_2025_11: InterviewProcessSource = { ...report('Candidate', DOORDASH_TIPS, '2025-11'), role: 'Senior frontend engineer, E5' }; // UT
+// Added 2026-12-23: a review of a 2017 loop, read in a signed-in browser and cited by its own review page, never linked.
+const DOORDASH_GD_AUG_2017: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/DoorDash-Interview-E813073-RVW18181737.htm', '2017-08'),
+  role: 'Frontend engineer',
+  location: 'United States',
+  outcome: 'no offer',
+};
+// Added 2026-12-24, cited and never linked: three more reviews (the one of September 2017 dated by its posting month)
+// and a public repo that keeps the brief of the chat-app take-home, scanned for secrets on 2026-12-23.
+const DOORDASH_GD_SEP_2017: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/DoorDash-Interview-E813073-RVW16956816.htm', '2017-09'),
+  role: 'Front end engineer',
+  location: 'United States',
+  outcome: 'declined offer',
+};
+const DOORDASH_GD_MAR_2019: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/DoorDash-Interview-E813073-RVW25152645.htm', '2019-03'),
+  role: 'Front end engineer',
+  location: 'United States',
+  outcome: 'no offer',
+};
+const DOORDASH_GD_MAY_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/DoorDash-Interview-E813073-RVW48026961.htm', '2021-05'),
+  role: 'Frontend developer',
+  location: 'Canada',
+  outcome: 'no offer',
+};
+const DOORDASH_GH_CHAT_TAKE_HOME_2017 = report('Candidate', 'https://github.com/amituuush/proj', '2017-03');
+// A second take-home, scanned the same way: one candidate's bottom sheet, with the task in its notes.
+const DOORDASH_GH_BOTTOM_SHEET_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/arnoldsandoval/interview-doordash', '2021-07'),
+  role: 'Design Technologist',
+};
 
 // Coinbase, added 2026-12-16 from docs/references/coinbase-questions-and-process-2026-12.md (record ids in the trailing
 // comments: forum thread numbers, OF for official pages, BL and NK for the other two sites). The guide names no source
@@ -5027,6 +5657,348 @@ const COINBASE_NK1_2024: InterviewProcessSource = {
   outcome: 'no offer',
 }; // NK1
 const COINBASE_FE_ROLE = 'Frontend engineers in the accounts';
+
+// Visa, added 2026-12-25 from docs/references/company-questions/visa.md (record ids in the trailing comments: OF for
+// official pages, GD, LC, GH and S for candidate accounts). The guide names no source (sourceDisplay: 'year'): these
+// constants feed the years, the counts and the checks, and no reporter, site or link reaches the page. Every candidate
+// account is labelled "Candidate"; reviews and take-home repos are cited, never linked. The four repos were scanned for
+// secrets, older commits included, and none was found. S2 has a copy from 2025-10 under another name, which is not
+// cited. Dates are the interview month where an account gives it, else the month of the post; for a repo, the month it
+// was created. The official pages were read on 2026-12-24.
+const VISA_CANDIDATE_JOURNEY: InterviewProcessSource = {
+  label: 'Visa candidate journey',
+  url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d51000bec274841f190000',
+  kind: 'official',
+  date: '2026-12',
+}; // OF7
+const VISA_INITIAL_SCREENING: InterviewProcessSource = {
+  label: 'Visa: initial screening',
+  url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d5100157fc857f97610000',
+  kind: 'official',
+  date: '2026-12',
+}; // OF8
+const VISA_ASSESSMENTS: InterviewProcessSource = {
+  label: 'Visa: assessments in the application process',
+  url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d510015832681e4f8a0000',
+  kind: 'official',
+  date: '2026-12',
+}; // OF9
+const VISA_INTERVIEWS: InterviewProcessSource = {
+  label: 'Visa: interviews',
+  url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d51001597a1b68735a0000',
+  kind: 'official',
+  date: '2026-12',
+}; // OF10
+const VISA_CANDIDATE_PRIVACY: InterviewProcessSource = {
+  label: 'Visa candidate privacy notice',
+  url: 'https://usa.visa.com/legal/global-privacy-notice/candidate-privacy-notice.html',
+  kind: 'official',
+  date: '2026-12',
+}; // OF13
+const VISA_LEADERSHIP_PRINCIPLES: InterviewProcessSource = {
+  label: 'Visa leadership principles',
+  url: 'https://corporate.visa.com/en/about-visa/leadership-principles.html',
+  kind: 'official',
+  date: '2026-12',
+}; // OF1
+const VISA_STAFF_UI_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291', '2026-03'),
+  role: 'Staff Software Engineer, UI',
+}; // S1
+const VISA_WARSAW_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW102774423.htm', '2026-02'),
+  role: 'Software Engineer, Front End',
+  location: 'Poland',
+  outcome: 'no offer',
+}; // GD-FED-1
+const VISA_NEW_GRAD_OCT_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW100943435.htm', '2025-10'),
+  role: 'Software Engineer, new graduate',
+  outcome: 'declined offer',
+}; // GD-NG-2
+const VISA_GH_DESIGN_SYSTEM_A_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/Evan-Varan/Visa_DesignSystemEngineering_TakeHomeAssignment', '2025-07'),
+  role: 'Design system engineer',
+}; // GH-1
+const VISA_GH_DESIGN_SYSTEM_B_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/AminaHaque27/visa-ui-gen', '2025-07'),
+  role: 'Design system engineer',
+}; // GH-2
+const VISA_AUSTIN_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW99520600.htm', '2025-06'),
+  role: 'Frontend Engineer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // GD-FE-1
+const VISA_GENERAL_APR_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/6676020/', '2025-04'),
+  role: 'Software Engineer',
+}; // LC-4
+const VISA_NEW_GRAD_MAR_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW97903785.htm', '2025-03'),
+  role: 'Software Engineer, new graduate',
+  location: 'United States',
+  outcome: 'accepted offer',
+}; // GD-NG-1
+const VISA_GENERAL_FEB_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/6357478/', '2025-02'),
+  role: 'Software Engineer 1',
+}; // LC-3
+const VISA_SENIOR_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/6563900/', '2025-01'),
+  role: 'Senior frontend engineer',
+}; // LC-1
+const VISA_WARSAW_STAFF_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW95252918.htm', '2024-12'),
+  role: 'Staff Engineer',
+  location: 'Poland',
+  outcome: 'no offer',
+}; // GD-STE-2
+const VISA_SENIOR_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://jaynil-gaglani.hashnode.dev/frontend-interview-experience-at-visa', '2024-09'),
+  role: 'Senior Software Engineer, Frontend',
+}; // S2
+const VISA_GH_BOOKS_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/JWest2323/library-app', '2024-07'),
+  role: 'Front End Engineer',
+}; // GH-3
+const VISA_FRONT_END_DEC_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW82308089.htm', '2023-12'),
+  role: 'Software Engineer, Front End',
+  outcome: 'no offer',
+}; // GD-FED-2
+const VISA_FRONT_END_JUN_2023: InterviewProcessSource = {
+  ...report(
+    'Candidate',
+    'https://www.naukri.com/code360/interview-experiences/visa/visa-interview-experience-frontend-developer-jun-2023-exp-0-2-years',
+    '2023-06',
+  ),
+  role: 'Frontend Developer',
+}; // S3
+const VISA_LOS_ANGELES_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW89762508.htm', '2022-05'),
+  role: 'Front End Engineer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // GD-FEE-1
+const VISA_FRONT_END_JUL_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW50433409.htm', '2021-07'),
+  role: 'Front End Developer',
+  outcome: 'accepted offer',
+}; // GD-FED-3
+const VISA_GH_CONTACTS_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/Harrison-Lara/visa-interview', '2021-07'),
+  role: 'Front End Software Engineer',
+}; // GH-4
+const VISA_JUNIOR_2017: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW18198675.htm', '2017-12'),
+  role: 'Junior Front End Developer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // GD-JR-1
+
+// Deel, added 2026-12-25 from docs/references/company-questions/deel.md (record ids in the trailing comments: GD for
+// interview reviews, GH for take-home repos, D and C for forum posts, X for a republished account). The guide names no
+// source (sourceDisplay: 'year'): these constants feed the years, the counts and the checks, and no reporter, site or link
+// reaches the page. Every candidate account is labelled "Candidate"; reviews and take-home repos are cited, never linked.
+// The four repos were scanned for secrets, every commit and every file version, and none was found. Dates are the
+// interview month where an account gives it, else the month of the post; for a repo, the month it was created. Two posts
+// (D4, C1) only name an online assessment, and three (C2, C5, C6) only the offer.
+const DEEL_SOFTWARE_ENGINEER_2026: InterviewProcessSource = {
+  ...report(
+    'Candidate',
+    'https://prachub.com/interview-experiences/deel-software-engineer-interview-with-javascript-and-a-final-manager-call-27306',
+    '2026-09',
+  ),
+  role: 'Software Engineer',
+  outcome: 'no offer',
+}; // X1
+const DEEL_SENIOR_LAGOS_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW105311406.htm', '2026-08'),
+  role: 'Senior Frontend Engineer',
+  location: 'Nigeria',
+  outcome: 'accepted offer',
+}; // GD-SFE-1
+const DEEL_SENIOR_AUG_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW105296217.htm', '2026-08'),
+  role: 'Senior Frontend Software Engineer',
+  outcome: 'no offer',
+}; // GD-SFE-4
+const DEEL_RIO_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW103865171.htm', '2026-03'),
+  role: 'Frontend Engineer',
+  location: 'Brazil',
+  outcome: 'accepted offer',
+}; // GD-FE-1
+const DEEL_SAO_PAULO_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW103074814.htm', '2026-02'),
+  role: 'Front End Developer',
+  location: 'Brazil',
+  outcome: 'no offer',
+}; // GD-FED-1
+const DEEL_ASSESSMENT_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/7580886/', '2026-02'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+}; // D4
+const DEEL_OFFER_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/deel-offer-eval-5jafo5eh', '2026-02'),
+  role: 'Full Stack Engineer',
+  location: 'India',
+}; // C2
+const DEEL_DEVELOPER_DEC_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW101710373.htm', '2025-12'),
+  role: 'Frontend Developer',
+  outcome: 'no offer',
+}; // GD-FD-1
+const DEEL_SENIOR_SEP_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW99942153.htm', '2025-09'),
+  role: 'Senior Front End Developer',
+  outcome: 'no offer',
+}; // GD-SFD-3
+const DEEL_FORUM_AUG_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522', '2025-08'),
+  role: 'Frontend engineer, middle level',
+}; // D2
+const DEEL_PORTO_ALEGRE_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW100198329.htm', '2025-07'),
+  role: 'Front End Developer',
+  location: 'Brazil',
+  outcome: 'accepted offer',
+}; // GD-FED-2
+const DEEL_GH_JUL_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/kylengn/deel-frontend-test', '2025-07'),
+  role: 'Frontend Engineer',
+}; // GH-2
+const DEEL_GH_JUN_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/RaphaelGuimaraes/deel-take-home', '2025-06'),
+  role: 'Frontend Engineer',
+}; // GH-3
+const DEEL_FRONTEND_MAY_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW98485750.htm', '2025-05'),
+  role: 'Frontend Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-2
+const DEEL_LAGOS_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW94352556.htm', '2025-01'),
+  role: 'Frontend Engineer',
+  location: 'Nigeria',
+  outcome: 'no offer',
+}; // GD-FE-3
+const DEEL_SENIOR_DEC_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW94985335.htm', '2024-12'),
+  role: 'Senior Frontend Engineer',
+  outcome: 'no offer',
+}; // GD-SFE-2
+const DEEL_OFFER_DEC_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/deel-lowballed-offer-onsy0fqq', '2024-12'),
+  location: 'India',
+}; // C6
+const DEEL_FRONT_END_NOV_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW93420236.htm', '2024-11'),
+  role: 'Front End Developer',
+  outcome: 'no offer',
+}; // GD-FED-3
+const DEEL_FRONTEND_OCT_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW92748999.htm', '2024-10'),
+  role: 'Frontend Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-4
+const DEEL_ASSESSMENT_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/deel-interview-c0mdugkh', '2024-10'),
+  location: 'India',
+}; // C1
+const DEEL_BRAZIL_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW100206137.htm', '2024-08'),
+  role: 'Frontend Developer',
+  location: 'Brazil',
+  outcome: 'accepted offer',
+}; // GD-FD-2
+const DEEL_FRONTEND_APR_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW87704235.htm', '2024-04'),
+  role: 'Frontend Engineer',
+  outcome: 'no offer',
+}; // GD-FE-6
+const DEEL_NEW_YORK_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW93173277.htm', '2024-04'),
+  role: 'Senior Frontend Developer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // GD-SFD-1
+const DEEL_GH_APR_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/syntaxPriest/deel_frontend_test', '2024-04'),
+  role: 'Frontend Engineer',
+}; // GH-4
+const DEEL_GH_MAR_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/Hombre2014/autocomplete', '2024-03'),
+  role: 'Frontend Engineer',
+}; // GH-1
+const DEEL_BENGALURU_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW98956605.htm', '2024-02'),
+  role: 'Frontend Developer',
+  location: 'India',
+  outcome: 'no offer',
+}; // GD-FD-3
+const DEEL_FRONT_END_JAN_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW83720330.htm', '2024-01'),
+  role: 'Front End Developer',
+  outcome: 'no offer',
+}; // GD-FED-4
+const DEEL_OFFER_JAN_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/to-deel-or-not-to-deel-w0paytlx', '2024-01'),
+}; // C5
+const DEEL_FRONTEND_DEC_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW83989994.htm', '2023-12'),
+  role: 'Frontend Engineer',
+  outcome: 'no offer',
+}; // GD-FE-13
+const DEEL_FRONTEND_SEP_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW80681466.htm', '2023-09'),
+  role: 'Frontend Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-8
+const DEEL_FRONTEND_JUL_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW89655158.htm', '2023-07'),
+  role: 'Frontend Engineer',
+  outcome: 'no offer',
+}; // GD-FE-5
+const DEEL_FRONTEND_APR_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW76741374.htm', '2023-04'),
+  role: 'Frontend Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-10
+const DEEL_BUENOS_AIRES_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW76030362.htm', '2023-04'),
+  role: 'Frontend Engineer',
+  location: 'Argentina',
+  outcome: 'accepted offer',
+}; // GD-FE-11
+const DEEL_FRONT_END_APR_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW76263995.htm', '2023-04'),
+  role: 'Front End Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-12
+const DEEL_SENIOR_JAN_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW75971313.htm', '2023-01'),
+  role: 'Senior Frontend Developer',
+  outcome: 'no offer',
+}; // GD-SFD-4
+const DEEL_SENIOR_SEP_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW69067905.htm', '2022-09'),
+  role: 'Senior Frontend Developer',
+  outcome: 'accepted offer',
+}; // GD-SFD-2
+const DEEL_DEVELOPER_AUG_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW68592854.htm', '2022-08'),
+  role: 'Frontend Developer',
+  outcome: 'accepted offer',
+}; // GD-FD-5
+const DEEL_SAO_PAULO_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW58006275.htm', '2022-01'),
+  role: 'Frontend Developer',
+  location: 'Brazil',
+  outcome: 'no offer',
+}; // GD-FD-4
 
 export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyInterviewProcess>> = {
   amazon: {
@@ -5145,8 +6117,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Star rating widget',
         question:
-          'Build a small star rating widget from scratch in HTML, CSS and vanilla JavaScript: five grey stars in a row that turn gold when one is hovered or selected, together with every star rated below it. A star could be any element.',
-        sources: [AMAZON_PHONE_2020],
+          'Build a small star rating widget from scratch in vanilla JavaScript or React: five grey stars in a row that turn gold when one is hovered or selected, together with every star rated below it. A star could be any element.',
+        sources: [AMAZON_FL_2674, AMAZON_FL_FE2_REJECT_APR_2025, AMAZON_FL_1652, AMAZON_FL_1639, AMAZON_FL_1606, AMAZON_PHONE_2020],
         practice: { label: 'Star rating widget', path: '/react/coding/react-star-rating' },
         answerGuide: 'five-star-rating-vanilla',
       },
@@ -5156,8 +6128,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Carousel component',
         question:
-          'Implement a carousel component, then answer questions on how its state is managed and on other ways to handle it. The candidate built it in React.',
-        sources: [AMAZON_SEATTLE_2020],
+          'Implement a carousel component, then answer questions on how its state is managed and on other ways to handle it. One candidate built it in React.',
+        sources: [AMAZON_BULK_09, AMAZON_FL_1652, AMAZON_SEATTLE_2020],
         practice: { label: 'Image slider with dots and previous and next', path: '/react/coding/react-image-slider' },
         answerGuide: 'carousel-with-state-follow-ups',
       },
@@ -5446,7 +6418,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Vanilla JS tabs, semantic HTML',
         question:
           'In pure JS, build a tab widget from a dataset of titles and contents, one tab selected at a time with its content below, using semantic HTML.',
-        sources: [AMAZON_BULK_20],
+        sources: [AMAZON_FL_3482, AMAZON_BULK_20],
         practice: { label: 'Tabs switcher', path: '/react/coding/react-tabs-switcher' },
       },
       {
@@ -5464,7 +6436,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'React build',
         topic: 'Tabs control in React',
         question: 'Implement tabs (done in React instead of vanilla JS).',
-        sources: [AMAZON_BULK_22, AMAZON_FL_SDE2_FE_2025],
+        sources: [AMAZON_BULK_22, AMAZON_FL_SDE2_FE_2025, AMAZON_FL_FE2_REJECT_APR_2025],
         practice: { label: 'Tabs switcher', path: '/react/coding/react-tabs-switcher' },
       },
       {
@@ -5647,12 +6619,11 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'accordion',
-        round: 'Loop: coding interviews',
+        round: 'Online assessment',
         kind: 'UI build',
         topic: 'Accordion',
-        question: 'Design an accordion, listed under front end whiteboard questions as an Amazon onsite question.',
-        promptNotShared: true,
-        sources: [AMAZON_LIST_2020],
+        question: 'Build an accordion in plain JavaScript, with a multiselect checkbox that lets several items stay open.',
+        sources: [AMAZON_FL_2486, AMAZON_FL_2114, AMAZON_FL_FEE2_OA_2025, AMAZON_BULK_05, AMAZON_LIST_2020],
         practice: { label: 'Accordion and FAQ component', path: '/react/coding/react-accordion-faq' },
       },
       {
@@ -7364,7 +8335,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Throttle',
         question:
           'Write a throttle wrapper for an expensive function, so that it runs at most once per time interval and calls in between do nothing, then handle parameters, including an unknown number of them.',
-        sources: [GOOGLE_PHONE_2020, GOOGLE_FE_THREAD],
+        sources: [GOOGLE_FL_3464, GOOGLE_BULK_06, GOOGLE_PHONE_2020, GOOGLE_FE_THREAD],
         practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
       },
       {
@@ -7537,7 +8508,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Sequential execution queue',
         question:
           'Design an API that takes objects and runs each one only after the previous object in the queue has finished, and say how you know the previous one finished.',
-        sources: [GOOGLE_ONSITE_2019],
+        sources: [GOOGLE_FL_PHONE_2024, GOOGLE_ONSITE_2019],
         practice: { label: 'Name-keyed task scheduler, one lane per name', path: '/javascript/coding/js-named-task-scheduler' },
       },
       {
@@ -7554,9 +8525,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Interview loop',
         kind: 'JavaScript',
         topic: 'Async JavaScript and closures',
-        question: 'A front-end round on asynchronous JavaScript and closures, beside three algorithm rounds.',
-        promptNotShared: true,
-        sources: [GOOGLE_L3L4_2019],
+        question: 'Explain closures, the event loop and microtasks against macrotasks (2025); a 2019 round covered closures and asynchronous JavaScript.',
+        sources: [GOOGLE_BULK_06, GOOGLE_L3L4_2019],
         practice: { label: 'Closures in JavaScript', path: '/javascript/trivia/js-closures' },
       },
       {
@@ -7574,8 +8544,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Interview loop',
         kind: 'JavaScript',
         topic: 'Retry function and promise methods',
-        question: 'In the one frontend round, implement a retry function, then the promise methods then, catch and finally.',
-        sources: [GOOGLE_GO7],
+        question: 'Implement a retry function; one 2021 round went on to the promise methods then, catch and finally.',
+        sources: [GOOGLE_FL_493, GOOGLE_FL_ONSITE_2024, GOOGLE_GO7],
         practice: { label: 'Retry a promise-returning function with delay', path: '/javascript/coding/js-retry-with-delay' },
       },
       {
@@ -7583,8 +8553,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Interview loop',
         kind: 'Web fundamentals',
         topic: 'Critical rendering path',
-        question: 'Later in the same frontend round, talk about the critical rendering path and ways to optimise it.',
-        sources: [GOOGLE_GO7],
+        question: 'Talk about the critical rendering path and ways to optimise it.',
+        sources: [GOOGLE_BULK_06, GOOGLE_GO7],
         practice: { label: 'Parsing, render blocking and the first paint', path: '/html/trivia/html-parsing-rendering' },
         answerGuide: 'frontend-performance-network-security',
       },
@@ -7867,8 +8837,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         id: 'dom-number-table',
         kind: 'UI build',
         topic: 'Number table in the DOM',
-        question: 'Given N, print a table in the DOM filled with numbers in a set pattern.',
-        sources: [GOOGLE_FE_THREAD],
+        question: 'Print a table of a given size in the DOM, its numbers in a set pattern.',
+        sources: [GOOGLE_FL_545, GOOGLE_FE_THREAD],
         practice: { label: 'Dynamic table from row and column inputs', path: '/react/coding/react-dynamic-table' },
       },
       {
@@ -8039,7 +9009,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   meta: {
     title: 'Meta Front End Engineer interview process',
     summary:
-      'Meta\'s hiring page describes a recruiter conversation, an initial screening and a full loop, and its Front End Engineer guides describe a JavaScript screen with an engineer, then 4 to 6 interviews of JavaScript coding, UI architecture and design, and behavioural questions. Full-time accounts from 2020 to 2025 describe rounds of the same kinds; internship candidates in 2021 and 2022 had a recruiter call and one or two JavaScript interviews.',
+      'Meta\'s hiring page describes a recruiter conversation, an initial screening and a full loop, and its Front End Engineer guides describe a JavaScript screen with an engineer, then 4 to 6 interviews of JavaScript coding, UI architecture and design, and behavioural questions. Full-time accounts from 2020 to 2026 describe rounds of the same kinds; internship candidates in 2021 and 2022 had a recruiter call and one or two JavaScript interviews.',
     caveat:
       'Meta\'s pages and guides differ on details: the screen is 60 minutes on the prep page and 45 in its guide, and the loop is at least three conversations on the page and 4 to 6 interviews in the guide. Meta\'s hiring page says select roles now have an AI assistant in CoderPad that candidates are expected to use, and lists TypeScript but not JavaScript for its AI-native coding interview, while the front end guides ask for JavaScript and rule out AI tools. No account mentions the assistant, so confirm the format with your recruiter.',
     checkedAt: '2026-11-13',
@@ -8137,8 +9107,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Corresponding node in twin DOM trees',
         question:
-          'Traverse up a DOM tree from a given node, then repeat the same traversal on a similar tree. It came in the same internship coding round as the map question.',
-        sources: [META_ME1],
+          'Traverse up a DOM tree from a given node, then repeat the same traversal on a similar tree. An internship coding round paired it with the map question.',
+        sources: [META_FL_E5_ONSITE_2025, META_FL_2590, META_FL_FE_EXPERIENCE_2024, META_FL_835, META_FL_EXPERIENCE_2024, META_FL_843, META_FL_795, META_ME1],
         practice: { label: 'Find the corresponding node in twin DOM trees', path: '/javascript/coding/js-dom-twin-node' },
         answerGuide: 'twin-dom-tree-node',
       },
@@ -8153,20 +9123,20 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'closures',
-        round: 'Internship recruiter call',
+        round: 'Recruiter call',
         kind: 'JavaScript',
         topic: 'Closures',
-        question: 'What is a closure? One of the basic JavaScript questions recruiters asked in internship processes in 2021 and 2022.',
-        sources: [META_ME2, META_ME1],
+        question: 'What is a closure? One of the basic JavaScript questions recruiters asked in calls from 2021 to 2024.',
+        sources: [META_BULK_23, META_BULK_24, META_FL_NEW_GRAD_SCREEN_2024, META_BULK_26, META_FL_HR_2023, META_ME2, META_ME1],
         practice: { label: 'Explain closures', path: '/javascript/trivia/js-closures' },
       },
       {
         id: 'var-let-const',
-        round: 'Internship recruiter call',
+        round: 'Recruiter call',
         kind: 'JavaScript',
         topic: 'Differences between var, let and const',
-        question: 'How do var, let and const differ? Part of a recruiter\'s short JavaScript quiz for a 2022 internship.',
-        sources: [META_ME2],
+        question: 'How do var, let and const differ? One of the basic JavaScript questions recruiters asked in calls from 2022 to 2024.',
+        sources: [META_BULK_25, META_FL_RECRUITER_2024, META_FL_NEW_GRAD_SCREEN_2024, META_BULK_26, META_FL_HR_2023, META_ME2],
         practice: { label: 'Hoisting and the temporal dead zone', path: '/javascript/trivia/js-hoisting' },
       },
       {
@@ -8181,12 +9151,11 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'stacks-and-queues',
-        round: 'Internship recruiter call',
+        round: 'Recruiter call',
         kind: 'Algorithm',
         topic: 'Stacks and queues',
-        question: 'A recruiter\'s screening call for a 2021 London internship covered stacks and queues among basic JavaScript concepts.',
-        promptNotShared: true,
-        sources: [META_ME1],
+        question: 'What are a stack and a queue, and how would you write a stack in JavaScript? A basic question in recruiter calls.',
+        sources: [META_BULK_24, META_BULK_25, META_FL_NEW_GRAD_SCREEN_2024, META_BULK_26, META_ME1],
         practice: { label: 'Stack versus queue in JavaScript', path: '/javascript/trivia/js-queue-vs-stack' },
       },
       {
@@ -8205,7 +9174,21 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Store keyed by DOM elements',
         question:
           'Write a DOMStore class whose set, get and has methods take a DOM element as the key, so a value stored for one element is found again for that element. It was the first of two problems in a 2022 first technical interview.',
-        sources: [META_ME3],
+        sources: [
+          META_FL_3351,
+          META_FL_ONSITE_2026,
+          META_FL_2715,
+          META_FL_E5_PHONE_AUG_2025,
+          META_FL_L5_ONSITE_2025,
+          META_FL_REJECTION_2024,
+          META_FL_FE_EXPERIENCE_2024,
+          META_FL_756,
+          META_FL_810,
+          META_FL_751,
+          META_FL_812,
+          META_BULK_30,
+          META_ME3,
+        ],
         practice: { label: 'Map versus a plain object', path: '/javascript/trivia/js-map-vs-object' },
       },
       {
@@ -8215,7 +9198,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Memoization',
         question:
           'Explain memoization, then write a function that caches the results of earlier calls: the second of two problems in a 2022 first technical interview that the interviewer stopped after 50 minutes.',
-        sources: [META_ME3],
+        sources: [META_FL_2918, META_FL_L5_ONSITE_2025, META_FL_REJECTION_2024, META_FL_835, META_FL_867, META_FL_INTERN_2024, META_BULK_32, META_ME3],
         practice: { label: 'Memoization', path: '/javascript/coding/js-memoize-function' },
         answerGuide: 'memoize-with-cache-keys',
       },
@@ -8236,7 +9219,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Event emitter',
         question:
           'Build an event emitter that keeps the events registered on it and calls them later: one of two problems on the browser and JavaScript, not algorithms, in a 2024 technical video interview.',
-        sources: [META_ME9],
+        sources: [
+          META_FL_ONSITE_2026,
+          META_FL_3091,
+          META_FL_2715,
+          META_FL_2642,
+          META_FL_E5_PHONE_2025,
+          META_FL_2590,
+          META_FL_1748,
+          META_BULK_29,
+          META_FL_753,
+          META_FL_QUESTIONS_2024,
+          META_ME9,
+          META_BULK_28,
+          META_BULK_30,
+          META_FL_NEW_GRAD_2024,
+          META_FL_754,
+          META_FL_INTERN_2024,
+          META_FL_843,
+        ],
         practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
       },
       {
@@ -8284,7 +9285,23 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Filtering items by exclusions',
         question:
           'Given an array of item objects and an array of { k, v } exclusions, return the items that match none of the exclusions. Then make the slow nested-loop version fast, for example by indexing the exclusions in a map of sets, and give its complexity.',
-        sources: [META_FL_ONSITE_2026, META_FL_E5_PHONE_2025, META_FL_L5_ONSITE_2025, META_FL_QUESTIONS_2024, META_FL_NEW_GRAD_2024],
+        sources: [
+          META_FL_ONSITE_2026,
+          META_FL_E5_PHONE_2025,
+          META_FL_L5_ONSITE_2025,
+          META_FL_FE_EXPERIENCE_2024,
+          META_BULK_29,
+          META_FL_835,
+          META_FL_753,
+          META_FL_QUESTIONS_2024,
+          META_FL_810,
+          META_FL_NEW_GRAD_2024,
+          META_FL_EXPERIENCE_2024,
+          META_FL_754,
+          META_BULK_30,
+          META_BULK_32,
+          META_FL_795,
+        ],
         practice: { label: 'Map and Set for fast lookups', path: '/javascript/trivia/js-map-set-get' },
       },
       {
@@ -8505,7 +9522,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Render virtual DOM to real DOM',
         question: 'Render a virtual DOM description into real DOM; follow-up adds function components.',
-        sources: [META_BULK_28],
+        sources: [META_FL_E5_ONSITE_SEPT_2025, META_BULK_28, META_BULK_32],
         practice: { label: 'Build DOM elements from a nested object', path: '/javascript/coding/js-dom-renderer' },
       },
       {
@@ -8545,7 +9562,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Number of islands',
         question:
           'Given a two-dimensional grid of 1s and 0s, count the connected islands: asked in a 2020 New York loop whose four 45-minute interviews included two on basic algorithms.',
-        sources: [META_ME7],
+        sources: [META_BULK_31, META_ME7],
         practice: { label: 'Maze traversal in a grid', path: '/javascript/coding/js-maze-path' },
       },
       {
@@ -8555,7 +9572,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Building a DOM from JSON',
         question:
           'Build a DOM from JSON: one of the JavaScript function tasks, beside flattening nested arrays and recursion, in the two coding rounds of a 2025 Menlo Park loop that ended in an offer.',
-        sources: [META_ME11],
+        sources: [META_FL_2627, META_FL_2364, META_ME11, META_FL_835],
         practice: { label: 'Build a DOM renderer from a nested object', path: '/javascript/coding/js-dom-renderer' },
       },
       {
@@ -8652,7 +9669,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Autocomplete component design',
         question:
           'Design the front end of one specific component, such as an autocomplete or a typeahead, rather than of a whole product. A 2022 L5 candidate who had prepared the front end of systems such as Facebook or Instagram was caught out by it.',
-        sources: [META_ME4, META_ME6],
+        sources: [META_FL_ONSITE_2026, META_FL_2590, META_FL_L5_ONSITE_2025, META_BULK_29, META_FL_EXPERIENCE_2024, META_BULK_32, META_ME4, META_ME6],
         practice: { label: 'Real-time search with debounce and caching', path: '/system-design/realtime-search-debounce-cache' },
         answerGuide: 'autocomplete-component-design',
       },
@@ -8719,7 +9736,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Clearing all pending timeouts',
         question:
           'Write a clearAllTimeout that cancels every timer still pending: listed among the JavaScript questions of a 2021 Facebook screen, and asked in a 2022 internship technical interview whose coding questions, the candidate says, came from a practice site.',
-        sources: [META_ME2, META_ME6],
+        sources: [META_FL_E5_ONSITE_2025, META_FL_2627, META_FL_2364, META_FL_FE_EXPERIENCE_2024, META_FL_751, META_FL_INTERN_2024, META_ME2, META_ME6],
         practice: { label: 'Timer manager', path: '/javascript/coding/js-timer-manager' },
         answerGuide: 'clear-all-timeout',
       },
@@ -8729,7 +9746,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Flattening a nested array',
         question:
           'Flatten a nested array: listed among the JavaScript questions of a 2021 Facebook screen, and among the tasks of the two coding rounds in a 2025 loop.',
-        sources: [META_ME11, META_ME6],
+        sources: [META_FL_E5_ONSITE_2025, META_ME11, META_BULK_29, META_ME6],
         practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
       },
       {
@@ -9280,7 +10297,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Algorithm',
         topic: 'Duplicate nodes in a linked list',
         question: 'Remove duplicate nodes from a linked list.',
-        sources: [MICROSOFT_MS7],
+        sources: [MICROSOFT_MS7, MICROSOFT_BULK_08],
         practice: { label: 'Linked list: build, delete a node, remove duplicates', path: '/javascript/coding/js-linked-list-toolkit' },
       },
       {
@@ -9900,7 +10917,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Tic-tac-toe game',
         question:
           'Build a two-player tic-tac-toe game that takes and validates each move and detects the end of the game, given a two-dimensional array for the positions, in a phone interview.',
-        sources: [APPLE_TICTACTOE_2020],
+        sources: [APPLE_FL_3425, APPLE_TICTACTOE_2020],
         practice: { label: 'React tic-tac-toe', path: '/react/coding/react-tictactoe' },
       },
       {
@@ -10199,9 +11216,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Team loop',
         kind: 'JavaScript',
         topic: 'Utility library method rewrite',
-        question: 'Rewrite a method from a popular utility library; the account names neither the library nor the method.',
+        question: 'Rewrite a method from a popular utility library, Lodash in one account; neither names the method.',
         promptNotShared: true,
-        sources: [APPLE_AP4],
+        sources: [APPLE_FL_1927, APPLE_AP4],
         practice: { label: 'Implement lodash.get', path: '/javascript/coding/js-lodash-get' },
       },
       {
@@ -10210,8 +11227,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Recreate a webpage design',
         question:
-          'Recreate an existing webpage design in about an hour and walk the interviewers through your process; they pressed on why the mobile layout did not come first.',
-        sources: [APPLE_MEDIA_2020],
+          'Recreate a webpage design: in about an hour, then questions on why mobile did not come first (2020), or at home in two hours from a Sketch file (2025).',
+        sources: [APPLE_BULK_04, APPLE_MEDIA_2020],
         practice: { label: 'Responsive card gallery with CSS Grid', path: '/css/coding/css-grid-card-gallery' },
       },
       {
@@ -10392,9 +11409,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         id: 'linked-list-problem',
         kind: 'Algorithm',
         topic: 'Linked list problem',
-        question: 'A linked list problem; the account names only the subject.',
-        promptNotShared: true,
-        sources: [APPLE_UI_2020],
+        question: 'Build a linked list that can add, delete and track its head (2024); a 2020 account names only the subject.',
+        sources: [APPLE_FL_SCREENS_2024, APPLE_UI_2020],
         practice: { label: 'Linked list: build, delete a node, remove duplicates', path: '/javascript/coding/js-linked-list-toolkit' },
       },
       {
@@ -10548,10 +11564,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   uber: {
     summary:
-      'Uber\'s frontend interview guide lists a 30-minute recruiter call, a HackerRank assessment and a 60-minute phone screen on coding plus design and architecture, then three 60-minute interviews: algorithms and data structures, depth in specialization, and collaboration and leadership. Candidate accounts from 2018 to 2026 fill in the rounds, and every one that describes the onsite adds a separate design round.',
+      'The rounds follow Uber\'s frontend interview guide. Each text adds what candidates met, in accounts from 2018 to May 2026. The design round is theirs: the guide does not list one after the phone screen.',
     caveat:
-      'Three accounts from 2021 and 2022 name CodeSignal rather than HackerRank; a 2025 candidate told by HR to expect an algorithms round got something else, and a 2026 candidate says recruiters often point to algorithms when rounds hold other tasks. The guide says steps may vary by role, location and business needs. The question list also keeps the frontend, algorithm and behavioural questions of two full-stack loops, from 2024 and 2026.',
-    checkedAt: '2026-11-13',
+      'No account describes a whole frontend loop from 2026; the longest stops after three rounds. The question list also keeps the frontend, algorithm and behavioural questions of two full-stack loops, from 2024 and 2026.',
+    checkedAt: '2026-12-24',
     variants: [
       {
         title: 'Frontend engineers, L3 to L5A',
@@ -10566,49 +11582,108 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Online assessment',
             format:
-              'A HackerRank coding assessment in the official guide, which gives no length or content. In a 2022 loop it was a 35-minute CodeSignal test of two algorithm questions and eight multiple-choice questions, mostly on what JavaScript and CSS code outputs; a senior engineer\'s story on Uber\'s careers site describes a small challenge in vanilla JavaScript.',
+              'A HackerRank coding assessment in the official guide; two tests, in 2022 and 2024, ran on CodeSignal. In accounts from 2022 to May 2026 it had two coding questions, usually algorithms. In 2022 and 2023 it took 35 minutes and added five to eight multiple-choice questions, in 2022 on what JavaScript and CSS code outputs. A senior engineer\'s story on Uber\'s site has a small challenge in vanilla JavaScript.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_STORY, UBER_UB2],
+            sources: [UBER_GUIDE, UBER_STORY, UBER_FL_FE_2026, UBER_FL_LOOP_MAY_2024, UBER_FL_SE2_2023, UBER_UB2],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
             stage: 'Phone screen',
             format:
-              '60 minutes online in the official guide, on coding plus design and architecture. Candidates from 2021 to 2025 got a UI build (on CodeSignal in 2021, in React in 2022, in any framework in 2025 for the poll widget that opens the question list), a JavaScript utility on CodeSignal in a 2022 senior screen, or algorithm and JavaScript questions in 2025 loops. The 2022 senior interviewer did not expect a working solution, and in a 2025 India loop this round decided within ten minutes whether the other four ran the same day.',
+              '60 minutes online in the official guide, on coding plus design and architecture. Candidates from 2021 to 2026 got a small UI build (in React, or in any framework for the poll widget that opens the question list), a JavaScript task or an algorithm. A January 2026 senior screen on CodeSignal put eight multiple-choice questions on JavaScript before the coding. The interviewer of a 2022 senior screen did not expect a working solution, and in a 2025 India loop this round decided within ten minutes whether the other four ran the same day.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_UB_CODESIGNAL_2021, UBER_UB1, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L4_POLL_2025],
+            sources: [
+              UBER_GUIDE,
+              UBER_FL_SENIOR_PHONE_2026,
+              UBER_MEDIUM_L4_2026,
+              UBER_MEDIUM_SENIOR_2026,
+              UBER_UB5,
+              UBER_L4_POLL_2025,
+              UBER_UB4,
+              UBER_UB1,
+              UBER_UB3,
+              UBER_UB_CODESIGNAL_2021,
+            ],
             practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
           },
           {
             stage: 'Algorithms and data structures',
             format:
-              '60 minutes in the official guide, as Interview 1 (Coding 1). A senior engineer\'s story on Uber\'s site says any language is allowed. Each account from 2022 to 2025 that describes it had one problem for the hour, medium to hard in a 2022 loop that only had to pass a few test cases; a 2022 Bengaluru account calls it the bar raiser round. In a 2025 India loop the round labelled problem solving held a JavaScript question instead, and a 2025 candidate whom HR told to expect a DSA round got something else.',
+              '60 minutes in the official guide, as Interview 1 (Coding 1). A senior engineer\'s story on Uber\'s site says any language is allowed. Most accounts had one problem for the hour, medium to hard in a 2022 loop that only had to pass a few test cases; a 2024 senior loop and a March 2026 L4 loop had two. That L4 loop and a 2025 India loop put asynchronous JavaScript here. Two candidates whom HR told to expect algorithms, in 2024 and 2025, got something else.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_STORY, UBER_UB2, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L5A_BANGALORE_2025, UBER_UB_ROUNDS_2025],
+            sources: [
+              UBER_GUIDE,
+              UBER_STORY,
+              UBER_MEDIUM_L4_2026,
+              UBER_UB5,
+              UBER_L5A_BANGALORE_2025,
+              UBER_UB4,
+              UBER_UB_ROUNDS_2025,
+              UBER_FL_FE_AUG_2024,
+              UBER_BULK_09,
+              UBER_UB2,
+              UBER_UB3,
+            ],
             practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
           },
           {
             stage: 'Frontend specialization',
             format:
-              '60 minutes in the official guide, as Interview 2: depth in specialization (Coding 2). Candidates from 2022 to 2025 got a UI build or a JavaScript problem: machine coding in vanilla JavaScript on DOM manipulation and asynchronous code in 2022, a UI component in any framework or vanilla JavaScript in a 2022 Bengaluru loop, vanilla JavaScript at the interviewer\'s request in a 2025 India loop and a React build with MDN open in a 2025 L5A loop. A 2025 candidate who prepared for a UI build got a JavaScript problem and was allowed to search the web.',
+              '60 minutes in the official guide, as Interview 2: depth in specialization (Coding 2). Candidates from 2022 to 2026 got a UI build or a JavaScript problem. The builds were in React in a 2025 L5A and a March 2026 L4 loop, in vanilla JavaScript at the interviewer\'s request in a 2025 India loop, and in any framework in a 2022 Bengaluru loop. The JavaScript problems were on DOM code and asynchronous code in 2022, on asynchronous code again in 2025 and on timers in May 2026.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_STORY, UBER_UB2, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L5A_BANGALORE_2025],
+            sources: [
+              UBER_GUIDE,
+              UBER_STORY,
+              UBER_FL_FE_2026,
+              UBER_MEDIUM_L4_2026,
+              UBER_UB5,
+              UBER_L5A_BANGALORE_2025,
+              UBER_UB4,
+              UBER_UB2,
+              UBER_UB3,
+            ],
             practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
           },
           {
             stage: 'System design',
             format:
-              'A separate design round in every account that describes the onsite; the official guide has none after the screen. Where the 2022 and 2025 accounts give a length it is an hour on one product: requirements first, then component architecture, API design and data flow, data models, client storage and performance, on a CodeSignal whiteboard in 2022. Its place varies: after both coding rounds had been passed in a 2022 Medium loop and a 2025 L5A loop, first in a 2022 Bengaluru loop, where it opened with a project the candidate was proud of.',
+              'A separate design round in 13 accounts from 2022 to January 2026; the official guide has none after the screen. Where accounts give a length it is an hour on one product: requirements first, then component architecture, API design and data flow, data models, client storage and performance. A January 2026 candidate wrote no code. Its place varies: after both coding rounds had been passed in a 2022 Medium loop and a 2025 L5A loop, first in a 2022 Bengaluru loop, where it opened with a project the candidate was proud of.',
             appliesTo: 'Mid and senior levels',
-            sources: [UBER_STORY, UBER_UB2, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L5A_BANGALORE_2025],
+            sources: [
+              UBER_STORY,
+              UBER_MEDIUM_SENIOR_2026,
+              UBER_UB5,
+              UBER_L5A_BANGALORE_2025,
+              UBER_UB4,
+              UBER_FL_ONSITE_2024,
+              UBER_FL_LOOP_MAY_2024,
+              UBER_BULK_09,
+              UBER_BULK_11,
+              UBER_BULK_12,
+              UBER_FL_SE2_2023,
+              UBER_BULK_10,
+              UBER_UB2,
+              UBER_UB3,
+            ],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
             stage: 'Collaboration and leadership',
             format:
-              '60 minutes in the official guide, as Interview 3: collaboration and leadership. Accounts call it the leadership and collaboration, behavioural or hiring manager round: situations in which you applied Uber\'s values in the 2022 Medium loop, which brought an offer, past projects and work experience in 2022 and 2025 loops, and a walkthrough of previous projects over 1 hour 45 minutes in a 2025 L5A loop. In a 2025 India loop the recruiter said only a strong hire from the hiring manager would have moved the candidate forward.',
+              '60 minutes in the official guide, as Interview 3: collaboration and leadership. Accounts call it the leadership and collaboration, behavioural or hiring manager round, and three loops in 2023 and 2024 had two such talks. Topics were Uber\'s values in a 2022 loop that brought an offer, past projects and work experience in most others, and previous projects over 1 hour 45 minutes in a 2025 L5A loop. In a 2025 India loop the recruiter said only a strong hire from the hiring manager would have moved the candidate forward.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_STORY, UBER_UB2, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L5A_BANGALORE_2025],
+            sources: [
+              UBER_GUIDE,
+              UBER_STORY,
+              UBER_UB5,
+              UBER_L5A_BANGALORE_2025,
+              UBER_UB4,
+              UBER_FL_ONSITE_2024,
+              UBER_BULK_09,
+              UBER_FL_SE2_2023,
+              UBER_UB2,
+              UBER_UB3,
+            ],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
         ],
@@ -10623,7 +11698,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // the 2026 full-stack screen's question from a company-tagged list, and the 2025 round announced as DSA that the
     // account does not describe. Not used: the rounds after the screen in the 2025 L4 post and the round before the first
     // coding round in the 2025 L5A post, whose saved text stops or starts mid-sentence, and the 2021 screen's third part
-    // without setTimeout, which that candidate only read about afterwards.
+    // without setTimeout, which that candidate only read about afterwards. No row yet, for want of an exercise: the next
+    // larger palindrome of the May 2026 account, the company hierarchy check of the March 2026 L4 loop, the compound words
+    // of the 2023 senior phone interview and the spreadsheet design of the May 2024 onsite. The quick questions of that L4
+    // loop on hoisting and on call, apply and bind have free pages (js-hoisting, js-call-apply-bind) and could get rows.
     questions: [
       {
         id: 'real-time-poll-widget',
@@ -10631,8 +11709,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Real-time poll widget',
         question:
-          'In a 2025 L4 screening round, build a voting poll in React or another framework: four options, each a button; a click adds a vote, and every option\'s share of the votes updates at once, drawn as a coloured bar that moves smoothly as votes come in. A 2026 L5A candidate, who calls it the famous poll widget question, was then asked to make the options dynamic, entered through a form input.',
-        sources: [UBER_L4_POLL_2025, UBER_UB6],
+          'Build a voting poll in React or another framework: four options, each a button; a click adds a vote, and every option\'s share of the votes updates at once, drawn as a coloured bar that moves smoothly as votes come in. That was a 2025 L4 screening round; a senior screen in December 2025 had the same four options with their shares. A 2026 L5A candidate, who calls it the famous poll widget question, was then asked to make the options dynamic, entered through a form input.',
+        sources: [UBER_UB6, UBER_FL_SENIOR_SCREEN_DEC_2025, UBER_L4_POLL_2025],
         practice: { label: 'Voting poll with whole percentages', path: '/react/coding/react-poll-percentages' },
       },
       {
@@ -10679,8 +11757,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Concurrency-limited async map',
         question:
-          'Implement mapLimit: run an asynchronous, callback-style function over an array of inputs with at most a given number of calls in flight, then hand every output, in input order, to a final callback. The solution has to work for any such function, not only the getNameById example the prompt supplies.',
-        sources: [UBER_UB1],
+          'Implement mapLimit: run an asynchronous, callback-style function over an array of inputs with at most a given number of calls in flight, then hand every output, in input order, to a final callback. The solution has to work for any such function, not only the getNameById example the prompt supplies. A January 2026 senior screen asked for a version with promises: the limit is optional, and the next task starts as soon as one finishes.',
+        sources: [UBER_MEDIUM_SENIOR_2026, UBER_FL_L4_PHONE_2025, UBER_FL_FE_AUG_2024, UBER_FL_FREIGHT_2024, UBER_BULK_07, UBER_UB1],
         practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
       },
       {
@@ -10689,8 +11767,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Progress bars added on click',
         question:
-          'Make every click of a button add a progress bar that fills smoothly over a few seconds. The follow-up limits how many bars fill at once, so with a limit of three a fourth click waits until the first bar is full.',
-        sources: [UBER_UB_CODESIGNAL_2021],
+          'Make every click of a button add a progress bar that fills smoothly over a few seconds. The follow-up limits how many bars fill at once, so with a limit of three a fourth click waits until the first bar is full. In a 2024 account each bar waited for the one before it, and the last question was how to add pause and resume.',
+        sources: [UBER_FL_FE_MARCH_2024, UBER_UB_CODESIGNAL_2021],
         practice: { label: 'Progress bar with threshold colours', path: '/react/coding/react-progress-bar-thresholds' },
       },
       {
@@ -10698,8 +11776,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Phone screen',
         kind: 'Algorithm',
         topic: 'Kth lowest elements of an array',
-        question: 'Find the kth lowest elements of an array, which the candidate calls simple and solved with a heap kept to a fixed size.',
-        sources: [UBER_UB5],
+        question:
+          'Find the kth lowest elements of an array, which a 2025 candidate calls simple and solved with a heap kept to a fixed size. A 2024 account went from the smallest to the second smallest to the kth, and names quickselect.',
+        sources: [UBER_UB5, UBER_BULK_06],
         practice: { label: 'Quicksort, smaller counts and the k smallest values', path: '/javascript/coding/js-quicksort-ranks-and-k-smallest' },
       },
       {
@@ -10708,8 +11787,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Memoizing async functions',
         question:
-          'Memoize a function that returns a promise, so the results of asynchronous calls are cached, in the JavaScript round that opened a 2024 full-stack loop; it took 25 minutes of a 45-minute interview.',
-        sources: [UBER_FULLSTACK_2024],
+          'Memoize a function that returns a promise, so the results of asynchronous calls are cached, in the JavaScript round that opened a 2024 full-stack loop; it took 25 minutes of a 45-minute interview. In another 2024 onsite the function handed its result to a callback instead of returning a promise.',
+        sources: [UBER_FULLSTACK_2024, UBER_FL_VIRTUAL_ONSITE_2024],
         practice: { label: 'Memoization', path: '/javascript/coding/js-memoize-function' },
       },
       {
@@ -10736,9 +11815,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Phone screen',
         kind: 'React concepts',
         topic: 'React performance',
-        question: 'React questions, mostly about performance, after a React UI component build in the screening round.',
+        question:
+          'React questions, mostly about performance, after a React UI component build in the screening round. In a December 2025 account the task was a basic component, then performance improvements to it.',
         promptNotShared: true,
-        sources: [UBER_UB3],
+        sources: [UBER_FL_SDE2_2025, UBER_UB3],
         practice: { label: 'useMemo versus useCallback', path: '/react/trivia/react-usememo-vs-usecallback' },
       },
       {
@@ -10747,8 +11827,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'File tree with an optimised search',
         question:
-          'Build a file and folder list like an online code editor\'s sidebar, with a search whose lookup is optimised rather than a plain scan of the list.',
-        sources: [UBER_FL_SENIOR_FIRST_2025],
+          'Build a file and folder list like an online code editor\'s sidebar, with a search whose lookup is optimised rather than a plain scan of the list. A March 2026 L4 loop had the same build in its specialization round: folders open and close on their own, and the search highlights matching files and opens the folders that lead to them.',
+        sources: [UBER_MEDIUM_L4_2026, UBER_FL_SENIOR_FIRST_2025],
         practice: { label: 'File explorer tree', path: '/react/coding/react-file-explorer' },
       },
       {
@@ -10842,6 +11922,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Chainable ride queue', path: '/javascript/coding/js-chainable-ride-queue' },
       },
       {
+        id: 'concurrency-scheduler',
+        round: 'Algorithms and data structures',
+        kind: 'JavaScript',
+        topic: 'Task scheduler with a concurrency limit',
+        question:
+          'Write a scheduler in JavaScript that runs tasks with at most a given number running at once. In a March 2026 L4 loop it was a queue of asynchronous tasks, after a graph problem in the same round; a 2024 onsite called it a frontend task scheduler.',
+        sources: [UBER_MEDIUM_L4_2026, UBER_FL_LOOP_MAY_2024, UBER_FE_BENGALURU_2018],
+        practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
+      },
+      {
         id: 'objects-meeting-time',
         round: 'Algorithms and data structures',
         kind: 'Algorithm',
@@ -10856,8 +11946,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Algorithms and data structures',
         kind: 'Algorithm',
         topic: 'Task order from dependencies',
-        question: 'Print an order in which a set of tasks can run, given the tasks each one depends on: a topological sort.',
-        sources: [UBER_UB3],
+        question:
+          'Print an order in which a set of tasks can run, given the tasks each one depends on: a topological sort. Two later accounts made the tasks asynchronous: in 2023 independent tasks had to run at the same time, and in 2024 each task came with a timer, a callback and its dependencies.',
+        sources: [UBER_FL_WEB_TEAM_2024, UBER_BULK_10, UBER_UB3],
         practice: { label: 'Async tasks in dependency order', path: '/javascript/coding/js-dependency-task-runner' },
       },
       {
@@ -10911,8 +12002,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Algorithms and data structures',
         kind: 'Algorithm',
         topic: 'Number of islands',
-        question: 'Number of islands in a grid.',
-        sources: [UBER_BULK_09],
+        question:
+          'Number of islands in a grid. In a March 2026 L4 screen the follow-ups counted land that touches only at a corner, then only the islands that stay clear of the border.',
+        sources: [UBER_MEDIUM_L4_2026, UBER_BULK_09],
         practice: { label: 'Number of islands as land is added', path: '/javascript/coding/js-islands-as-land-is-added' },
       },
       {
@@ -11066,8 +12158,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Frontend system design',
         topic: 'Google Calendar design',
         question:
-          'Design a calendar application like Google Calendar; in one of two 2025 loops the interviewer pressed on GraphQL queries for paginated week and month views and on how caching works with GraphQL.',
-        sources: [UBER_UB4, UBER_UB5],
+          'Design a calendar application like Google Calendar, in two 2025 loops and a 2023 senior onsite; in one of the 2025 loops the interviewer pressed on GraphQL queries for paginated week and month views and on how caching works with GraphQL.',
+        sources: [UBER_UB5, UBER_UB4, UBER_BULK_10],
         practice: { label: 'Shared calendar design', path: '/system-design/shared-calendar-frontend' },
       },
       // A separate row: the 2022 task was a collaborative calendar, a different set of requirements.
@@ -11120,14 +12212,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Design a real-time messaging inbox', path: '/system-design/messaging-inbox-frontend' },
       },
       {
-        id: 'concurrency-scheduler',
-        kind: 'JavaScript',
-        topic: 'Task scheduler with a concurrency limit',
-        question: 'Write a scheduler in JavaScript that runs tasks with at most a given number running at once.',
-        sources: [UBER_FE_BENGALURU_2018],
-        practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
-      },
-      {
         id: 'async-event-emitter',
         kind: 'JavaScript',
         topic: 'Event emitter with async callbacks',
@@ -11169,12 +12253,12 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       {
         id: 'previous-projects-walkthrough',
         question: 'Walk through the projects you have worked on.',
-        sources: [UBER_L5A_BANGALORE_2025, UBER_UB4, UBER_FULLSTACK_2024, UBER_UB3],
+        sources: [UBER_L5A_BANGALORE_2025, UBER_UB4, UBER_FULLSTACK_2024, UBER_BULK_05, UBER_BULK_09, UBER_BULK_10, UBER_UB3],
       },
       {
         id: 'proud-and-not-proud',
         question: 'Talk about a project you are proud of, and about things in your work you are not proud of.',
-        sources: [UBER_UB3],
+        sources: [UBER_FL_SE2_2023, UBER_UB3],
       },
       {
         id: 'interesting-project-or-situation',
@@ -11189,8 +12273,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'conflict-with-team-or-pm',
-        question: 'Tell me about a conflict with a team member or a product manager.',
-        sources: [UBER_FULLSTACK_2026],
+        question: 'Tell me about a conflict with a team member or a product manager. A 2023 onsite asked how you would handle a disagreement with a colleague.',
+        sources: [UBER_FULLSTACK_2026, UBER_BULK_11],
       },
       {
         id: 'collaborative-and-end-to-end-projects',
@@ -11323,8 +12407,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Technical screen',
         kind: 'UI build',
         topic: 'Four-digit code entry form',
-        question: 'Build a form for entering a four-digit code, in the programming language of your choice.',
-        sources: [STRIPE_ST3],
+        question: 'Build a form for entering a four-digit code, in React or the language of your choice.',
+        sources: [STRIPE_FL_2981, STRIPE_ST3],
         practice: { label: 'Four-digit code entry', path: '/react/coding/react-code-entry' },
       },
       {
@@ -11333,8 +12417,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Passport validation form',
         question:
-          'Build a form that validates passport details, set as three steps; the interviewer also looked for thorough test cases and the right accessibility attributes.',
-        sources: [STRIPE_ST14_FE_SWEDEN_2025],
+          'Build a form that validates passport details, set as three steps; one interviewer also looked for thorough test cases and the right accessibility attributes.',
+        sources: [STRIPE_FL_2786, STRIPE_ST14_FE_SWEDEN_2025, STRIPE_FL_2618, STRIPE_FL_2570, STRIPE_FL_2378],
         practice: { label: 'Form validation with required fields', path: '/html/coding/html-forms-validation-required' },
       },
       {
@@ -11374,7 +12458,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Ordered list with conditional styles',
         question:
           'Given a list of items with properties, display them in a set order and style particular items when given conditions hold, in the language of your choice.',
-        sources: [STRIPE_ST13_FE_TORONTO_2024],
+        sources: [STRIPE_FL_1943, STRIPE_FL_1849, STRIPE_ST13_FE_TORONTO_2024],
         practice: { label: 'Filterable and searchable list in React', path: '/react/coding/react-filterable-user-list' },
       },
       {
@@ -11747,8 +12831,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Technical rounds',
         kind: 'React build',
         topic: 'Fetch and render data in React',
-        question: 'Fetch data and render it in a React component, the second task of the HackerRank round that also asked for a throttle function.',
-        sources: [BYTEDANCE_BD5],
+        question: 'Fetch data and render it in a React component; in a 2024 HackerRank round, the second task, after a throttle function.',
+        sources: [BYTEDANCE_FL_1672, BYTEDANCE_BD5],
         practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
       },
       {
@@ -11784,8 +12868,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Hiring manager round',
         kind: 'Frontend system design',
         topic: 'TikTok landing page design',
-        question: 'Design the TikTok landing page, in the software design round the hiring manager ran at the onsite.',
-        sources: [BYTEDANCE_TT4],
+        question: 'Design the TikTok landing page; one 2024 hiring manager ran it as the software design round.',
+        sources: [BYTEDANCE_TT4, BYTEDANCE_BULK_13],
         practice: { label: 'Endless short-video feed (TikTok-style)', path: '/system-design/endless-short-video-feed' },
       },
       {
@@ -11907,7 +12991,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Event loop and task queues',
         question: 'Explain the event loop and the difference between microtasks and macrotasks.',
-        sources: [BYTEDANCE_BD3],
+        sources: [BYTEDANCE_FL_SENIOR_CODING_2025, BYTEDANCE_FL_TRUST_SAFETY_2025, BYTEDANCE_BD3],
         practice: { label: 'Microtasks vs macrotasks', path: '/javascript/trivia/js-microtasks-vs-macrotasks' },
       },
       {
@@ -12211,7 +13295,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Promise.all',
         question: 'Write your own implementation of Promise.all.',
-        sources: [BYTEDANCE_TT6],
+        sources: [BYTEDANCE_TT6, BYTEDANCE_FL_FE_2025, BYTEDANCE_BULK_03, BYTEDANCE_BULK_07],
         practice: { label: 'Implement Promise.all', path: '/javascript/coding/js-promise-all' },
       },
       {
@@ -12314,8 +13398,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Technical rounds (Singapore and Australia)',
         kind: 'Web fundamentals',
         topic: 'From URL to rendered page',
-        question: 'Walk through every step from entering a URL in the address bar to the finished page. It came up in two of the interviews of the same loop.',
-        sources: [BYTEDANCE_BDT1],
+        question: 'Walk through every step from entering a URL in the address bar to the finished page. It came up twice in a 2021 loop in Australia.',
+        sources: [BYTEDANCE_FL_2345, BYTEDANCE_BDT1],
         practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
@@ -12619,7 +13703,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       'Booking.com\'s hiring page describes a call with a sourcer or recruiter, interview rounds with the manager and team that depend on department and seniority, and technical tests and coding interviews for some technical roles. Frontend accounts from 2021 to 2023, mostly for Amsterdam, describe a HackerRank test, a recruiter call, one or two frontend coding rounds and a fit interview.',
     caveat:
-      'Full-stack and senior roles add backend coding and a system design round. Three 2025 accounts are thinner: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design, so recent frontend loops may differ.',
+      'Full-stack and senior roles add backend coding and a system design round. Three 2025 accounts are thinner: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design, so recent frontend loops may differ. More than half of the question list predates 2021: it comes from accounts of 2013 to 2020, when interviews with two developers covered short builds and JavaScript, HTML and CSS theory.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -12629,9 +13713,18 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'HackerRank assessment',
             format:
-              'A timed HackerRank test of 90–100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and a React component. One 2022 account had a single 120-minute project with a React front end and a Node API instead.',
+              'A timed HackerRank test of 90–100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and a React component. One 2022 account had a single 120-minute project with a React front end and a Node API instead, and a 2021 candidate gives the pass mark as above 95%.',
             appliesTo: 'Junior to FE II',
-            sources: [BOOKINGCOM_BK3, BOOKINGCOM_BK5, BOOKINGCOM_BK8, BOOKINGCOM_BK9, BOOKINGCOM_BK10, BOOKINGCOM_BK11, BOOKINGCOM_BK17_DEVTO],
+            sources: [
+              BOOKINGCOM_BK3,
+              BOOKINGCOM_BK5,
+              BOOKINGCOM_BK8,
+              BOOKINGCOM_BK9,
+              BOOKINGCOM_BK10,
+              BOOKINGCOM_BK11,
+              BOOKINGCOM_BK17_DEVTO,
+              BOOKINGCOM_GD_SEP_2021,
+            ],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
             rehearsal: {
               label: 'Booking.com HackerRank assessment, 2 multiple-choice questions and 3 problems in 90 minutes',
@@ -12678,9 +13771,17 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // Left out for want of a subject: the HackerRank items (two easy algorithm problems, two HTML and CSS
     // multiple-choice questions, one React component), "a component in vanilla JS, HTML and CSS in both rounds", the
     // recruiter's technical questions and the 2025 rounds; they stay in the table. Left out by content: the backend and
-    // system design rounds of full-stack and senior loops, and the Node API of the 2022 HackerRank project. Left out for
-    // their source: everything known only from Glassdoor (a form validator, a hover-intent dropdown, event delegation, a
-    // polling stock widget, a lodash function, the A/B-testing and confirmation-page questions, a dynamic React form).
+    // system design rounds of full-stack and senior loops, and the Node API of the 2022 HackerRank project.
+    // Added 2026-12-23 from ten reviews and four candidates' repos, where the catalog has the exercise: the pick-up
+    // location box, the movie page, and the JavaScript and CSS questions of 2013 to 2017 in the second half of the
+    // list. Added 2026-12-24, where the exercise is similar rather than the same: the generic form validator (nine
+    // reviews from 2013 to 2020 and a repo, the most reported question here; it follows the autocomplete, which newer
+    // loops repeat), the stock table that polls, the popup plugin, display values and doctype, the layout, result card
+    // and run-packing tasks of the 2016 test, and two take-homes, the 2014 hotel page and the 2013 sorted list, which
+    // name no round because the table has no take-home stage. A question from the technical interview of 2013 to 2020
+    // (two developers, by phone or video or in the office) counts under the frontend coding stage. Last came two with
+    // exercises of their own: the hover menu and the two ways to stop a form's submission. Left out by content: the A/B
+    // testing, business metrics, prioritisation and confirmation-page questions.
     questions: [
       {
         id: 'autocomplete-search-box',
@@ -12689,7 +13790,37 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Autocomplete search box',
         question:
           'Build an autocomplete search box that suggests matches in a dropdown as the user types, and say which features are must-haves and which can wait; one 2023 account required plain JavaScript, HTML and CSS. Another lists API calls, highlighting the matched text, debounce or throttle, caching, keyboard navigation and error states.',
-        sources: [BOOKINGCOM_BK2, BOOKINGCOM_BK1, BOOKINGCOM_BK11],
+        sources: [BOOKINGCOM_BK2, BOOKINGCOM_BK1, BOOKINGCOM_BK11, BOOKINGCOM_GH_ASSIGNMENTS_2017],
+        practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
+      },
+      {
+        id: 'generic-form-validator',
+        round: 'Frontend coding',
+        kind: 'UI build',
+        topic: 'Reusable form validation',
+        question:
+          'Build a form with a few fields and write one function that validates it, general enough to reuse on any other form. One 2017 candidate had to stay with plain JavaScript; in New York the year before, jQuery was allowed but the code had to work in IE8. IE8 was still required in 2020, in about 40 minutes of coding for a React job, and the interviewers did not like an answer that fell back on the browser\'s own checks, such as the type and pattern attributes.',
+        sources: [
+          BOOKINGCOM_GD_JAN_2020,
+          BOOKINGCOM_GH_ASSIGNMENTS_2017,
+          BOOKINGCOM_GD_GRADUATE_2017,
+          BOOKINGCOM_GD_APR_2017,
+          BOOKINGCOM_GD_DEC_2016,
+          BOOKINGCOM_GD_NEW_YORK_2016,
+          BOOKINGCOM_GD_JUN_2016,
+          BOOKINGCOM_GD_JAN_2016,
+          BOOKINGCOM_GD_FEB_2015,
+          BOOKINGCOM_GD_MAR_2013,
+        ],
+        practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
+      },
+      {
+        id: 'pickup-location-search-box',
+        kind: 'UI build',
+        topic: 'Pick-up location search box',
+        question:
+          'A take-home for the car rental side of Booking.com: rebuild the pick-up location box of the rental homepage in any framework, with its placeholder and focus state. One character lists nothing. From two, matches load from a search endpoint, six at most, and a message says so when nothing is found; back at one character the list closes. Screen-reader text is optional.',
+        sources: [BOOKINGCOM_GH_CAR_RENTAL_2022, BOOKINGCOM_GH_CAR_RENTAL_2021],
         practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
       },
       {
@@ -12697,8 +13828,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Frontend coding',
         kind: 'UI build',
         topic: 'Tooltip component',
-        question: 'Implement a tooltip, in the first of two live coding rounds.',
-        sources: [BOOKINGCOM_BK11],
+        question:
+          'Implement a tooltip, in the first of two live coding rounds. In 2017 it had to attach to any element on the page. A 2016 candidate wrote it on paper for any number of nodes: how a page marks a node, how the tooltip gets its content, and the JavaScript or jQuery behind it.',
+        sources: [BOOKINGCOM_BK11, BOOKINGCOM_GH_ASSIGNMENTS_2017, BOOKINGCOM_GD_GRADUATE_2017, BOOKINGCOM_GD_JUN_2016],
         practice: { label: 'Tooltips and a dialog through portals', path: '/react/coding/react-modal-tooltip-portal' },
       },
       {
@@ -12735,8 +13867,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Web fundamentals',
         topic: 'Event delegation and element position',
         question:
-          'Alongside the tooltip task, explain event delegation, and how offsetHeight and getBoundingClientRect() give the position at which to place the tooltip.',
-        sources: [BOOKINGCOM_BLOG_FULLSTACK_2018],
+          'Alongside the tooltip task, explain event delegation, and how offsetHeight and getBoundingClientRect() give the position at which to place the tooltip. In 2013 delegation had to come with a practical example, and in 2017 the form validation task led on to event bubbling.',
+        sources: [BOOKINGCOM_BLOG_FULLSTACK_2018, BOOKINGCOM_GD_APR_2017, BOOKINGCOM_GD_SEP_2013],
         practice: { label: 'Bubbling, capturing and event delegation', path: '/javascript/trivia/js-event-delegation' },
       },
       {
@@ -12747,6 +13879,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Build the React side of a small app that lists the attractions whose average review score is at or above a score the user enters.',
         sources: [BOOKINGCOM_BK17_DEVTO],
         practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'movie-search-page',
+        round: 'HackerRank assessment',
+        kind: 'React build',
+        topic: 'Movie search page',
+        question:
+          'Build a React page that searches for movies and displays them, the last task of a 2021 test after a couple of easy algorithm questions. The job description had not named React; the candidate knew Angular and Vue, ran out of time and fell short of a pass mark above 95%.',
+        sources: [BOOKINGCOM_GD_SEP_2021],
+        practice: { label: 'React debounced search with a fake API', path: '/react/coding/react-debounced-search' },
       },
       {
         id: 'rxjs-angular-questions',
@@ -12765,14 +13907,202 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [BOOKINGCOM_1P3A_SHANGHAI_OA_2025],
         practice: { label: 'Form and table (React)', path: '/react/coding/react-form-and-table' },
       },
+      {
+        id: 'self-refreshing-stock-table',
+        round: 'Frontend coding',
+        kind: 'UI build',
+        topic: 'Self-refreshing stock table',
+        question:
+          'Show stock prices in a table that keeps itself current: ask an API for the latest values on a timer and update the page. You decide the format of the data, and write the HTML and the JavaScript. Both accounts are from 2016; in one the table refreshes every five minutes.',
+        sources: [BOOKINGCOM_GD_DEC_2016, BOOKINGCOM_GD_JUN_2016],
+        practice: { label: 'Polling with a timeout and abort', path: '/javascript/coding/js-poll-until' },
+        premiumTask: { label: 'Order book: add orders, flash changed rows, move streamed trades', path: '/react/coding/react-order-book-flash-and-stream' },
+      },
+      {
+        id: 'hover-menu',
+        round: 'Frontend coding',
+        kind: 'UI build',
+        topic: 'Menu that opens on hover',
+        question:
+          'Build a navigation menu whose dropdown opens on hover. In one 2016 interview it had to wait until the pointer had rested on the entry for 300 ms; a solution that a candidate published in 2017 has submenus as well.',
+        sources: [BOOKINGCOM_GH_ASSIGNMENTS_2017, BOOKINGCOM_GD_DEC_2016, BOOKINGCOM_GD_JUN_2016],
+        practice: { label: 'Hover menu in plain JavaScript and CSS', path: '/react/coding/react-vanilla-hover-menu' },
+      },
+      {
+        id: 'popup-jquery-plugin',
+        round: 'Frontend coding',
+        kind: 'UI build',
+        topic: 'Popup plugin',
+        question:
+          'Write a jQuery plugin that shows popups. It was one part of a 2015 interview day that ran past four hours, where context and closures came up as well.',
+        sources: [BOOKINGCOM_GD_OCT_2015],
+        practice: { label: 'Tooltips and a dialog through portals', path: '/react/coding/react-modal-tooltip-portal' },
+      },
+      {
+        id: 'hotel-page-take-home',
+        kind: 'UI build',
+        topic: 'Hotel page take-home',
+        question:
+          'A 2014 take-home built around a static hotel page and a list of possible improvements: put the list in order, say why, and build some of it. The list has a captioned photo carousel with previous and next controls, reviews in pages of five that sort by score, a room table that sorts by occupancy or price and adds up what is selected, similar hotels and nearby landmarks from JSON you design, and a better facilities block. Only plain JavaScript or jQuery was allowed, with no plugins or frameworks, and it had to work back to IE8.',
+        sources: [BOOKINGCOM_GH_HOTEL_PAGE_2014],
+        practice: { label: 'Looping image carousel: wrap-around, autoplay that pauses, arrow keys', path: '/react/coding/react-looping-image-carousel' },
+        premiumTask: { label: 'React paginated data table', path: '/react/coding/react-pagination-table' },
+      },
+      {
+        id: 'sorted-list-in-three-columns',
+        kind: 'UI build',
+        topic: 'Sorted list take-home',
+        question:
+          'Sort an array of objects, lay the items out in three columns and, on a click, show an item\'s data in a block of its own. It was a small take-home, sent ahead of the technical interview in 2013, and any library was fine. In the other account, from the same year, a link brings in more of the sorted array.',
+        sources: [BOOKINGCOM_GD_SEP_2013, BOOKINGCOM_GD_JUN_2013],
+        practice: { label: 'Event log from a design spec', path: '/react/coding/react-event-log-design-spec' },
+      },
+      {
+        id: 'flatten-array',
+        round: 'Frontend coding',
+        kind: 'JavaScript',
+        topic: 'Flatten an array',
+        question:
+          'Write a function that flattens an array, in an onsite interview with two senior developers. Another candidate\'s version from 2017 takes any depth of nesting and falls back for old browsers.',
+        sources: [BOOKINGCOM_GH_ASSIGNMENTS_2017, BOOKINGCOM_GD_GRADUATE_2017],
+        practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
+      },
+      {
+        id: 'pack-repeated-values',
+        round: 'HackerRank assessment',
+        kind: 'JavaScript',
+        topic: 'Packing repeated values',
+        question:
+          'Pack an array of numbers: where the same number repeats back to back, one "value:count" string takes the place of the whole run, and a number on its own stays as it is. It was one task of a two-hour HackerRank test in 2016, for a front-end role in Shanghai.',
+        sources: [BOOKINGCOM_GH_WECHAT_2016],
+        practice: { label: 'Run-length string compression', path: '/javascript/coding/js-run-length-compression' },
+      },
+      {
+        id: 'closures-and-scope',
+        round: 'Frontend coding',
+        kind: 'JavaScript',
+        topic: 'Closures and scope',
+        question:
+          'What is a closure, and what is scope? The 2016 HackerRank test asked it through code: explain a snippet in which a function that runs at once returns a getter and a setter, and say why it is written that way.',
+        sources: [
+          BOOKINGCOM_GD_AUG_2017,
+          BOOKINGCOM_GD_GRADUATE_2017,
+          BOOKINGCOM_GH_WECHAT_2016,
+          BOOKINGCOM_GD_OCT_2015,
+          BOOKINGCOM_GD_SEP_2013,
+          BOOKINGCOM_GD_JUN_2013,
+        ],
+        practice: { label: 'Explain closures', path: '/javascript/trivia/js-closures' },
+      },
+      {
+        id: 'this-keyword',
+        round: 'HackerRank assessment',
+        kind: 'JavaScript',
+        topic: 'The this keyword',
+        question:
+          'What does "this" refer to in JavaScript? One 2016 test had candidates list every way to call a global function and give the value of "this" for each.',
+        sources: [BOOKINGCOM_GD_NOV_2016, BOOKINGCOM_GH_WECHAT_2016, BOOKINGCOM_GD_OCT_2015],
+        practice: { label: 'Why this is undefined in a callback', path: '/javascript/trivia/js-this-keyword' },
+      },
+      {
+        id: 'dropped-right-column',
+        round: 'HackerRank assessment',
+        kind: 'UI debugging',
+        topic: 'Dropped right column',
+        question:
+          'A 2016 HackerRank test showed a page whose right column had slipped under the content. Get the column back into place with CSS, leaving every width and padding as it is.',
+        sources: [BOOKINGCOM_GH_WECHAT_2016],
+        practice: { label: 'The box model and box-sizing', path: '/css/trivia/css-box-model' },
+      },
+      {
+        id: 'search-result-card',
+        round: 'HackerRank assessment',
+        kind: 'UI build',
+        topic: 'Search result card',
+        question: 'You get a picture of one search result and recreate it in HTML and CSS. In the 2016 test it did not have to be pixel-perfect, but a fixed width was not allowed.',
+        sources: [BOOKINGCOM_GH_WECHAT_2016],
+        practice: { label: 'Responsive card gallery with CSS Grid', path: '/css/coding/css-grid-card-gallery' },
+      },
+      {
+        id: 'box-sizing',
+        round: 'HackerRank assessment',
+        kind: 'Web fundamentals',
+        topic: 'box-sizing and the box model',
+        question: 'What does box-sizing: border-box do? Say which of content, padding, border and margin it includes.',
+        open: true,
+        sources: [BOOKINGCOM_GD_MAY_2017, BOOKINGCOM_GD_FEB_2013],
+        practice: { label: 'The box model and box-sizing', path: '/css/trivia/css-box-model' },
+      },
+      {
+        id: 'css-position-values',
+        round: 'Frontend coding',
+        kind: 'Web fundamentals',
+        topic: 'CSS position values',
+        question: 'How do position: absolute and position: relative differ? Which other values are there, and which is the default?',
+        open: true,
+        sources: [BOOKINGCOM_GD_SEP_2013],
+        practice: { label: 'Relative, absolute and fixed positioning', path: '/css/trivia/css-position-relative-absolute-fixed' },
+      },
+      {
+        id: 'display-values-and-float',
+        round: 'Frontend coding',
+        kind: 'Web fundamentals',
+        topic: 'Display values and float',
+        question: 'How do block, inline and inline-block elements differ? One interviewer in 2013 asked instead what sets float: left apart from display: inline.',
+        open: true,
+        sources: [BOOKINGCOM_GD_SEP_2013, BOOKINGCOM_GD_JUN_2013, BOOKINGCOM_GD_FEB_2013],
+        practice: { label: 'Block-level and inline elements', path: '/html/trivia/html-block-inline-elements' },
+      },
+      {
+        id: 'doctype',
+        round: 'Frontend coding',
+        kind: 'Web fundamentals',
+        topic: 'The doctype',
+        question: 'What is the doctype for, and what happens when a page has none? It came up in two interviews in 2013.',
+        open: true,
+        sources: [BOOKINGCOM_GD_SEP_2013, BOOKINGCOM_GD_JUN_2013],
+        practice: { label: 'Basic HTML document structure', path: '/html/coding/html-basic-structure' },
+      },
+      {
+        id: 'stop-a-form-submission',
+        round: 'Frontend coding',
+        kind: 'Web fundamentals',
+        topic: 'Stopping a form submission',
+        question:
+          'Name two different ways to keep a form from being submitted. The 2017 interview that asked this also wanted a form with validation in plain JavaScript and an explanation of event bubbling.',
+        open: true,
+        sources: [BOOKINGCOM_GD_APR_2017],
+        practice: { label: 'How to stop a form from submitting', path: '/javascript/trivia/js-prevent-form-submission' },
+      },
+      {
+        id: 'hoisting',
+        round: 'Frontend coding',
+        kind: 'JavaScript',
+        topic: 'Hoisting',
+        question: 'Explain hoisting in JavaScript, in a 40-minute technical interview with two developers.',
+        open: true,
+        sources: [BOOKINGCOM_GD_JUN_2013],
+        practice: { label: 'Hoisting and the temporal dead zone', path: '/javascript/trivia/js-hoisting' },
+      },
+      {
+        id: 'page-load-speed',
+        round: 'Frontend coding',
+        kind: 'Web fundamentals',
+        topic: 'Making a page load faster',
+        question:
+          'What would you do to make a web page load faster? Two candidates met it in 2013, and the letter that turned one of them down still praised their knowledge of optimisation.',
+        open: true,
+        sources: [BOOKINGCOM_GD_SEP_2013, BOOKINGCOM_GD_JUN_2013],
+        practice: { label: 'Optimise page load time', path: '/javascript/trivia/web-performance-optimize-load-time' },
+      },
     ],
   },
   datadog: {
     summary:
-      'Datadog\'s candidate experience page describes an initial screen, face-to-face interviews in rounds or panels with one step expected in person, and a take-home project and an executive interview for some roles. Frontend accounts from 2021 to 2025, most of them senior loops in France, Spain and Portugal, describe a recruiter screen, an algorithm screen on CoderPad, an hour of React live coding or a take-home, a harder coding round, frontend system design on Excalidraw, experience and values, then team matching.',
+      'Datadog\'s candidate experience page describes an initial screen, face-to-face interviews in rounds or panels with one step expected in person, and a take-home project and an executive interview for some roles. Frontend accounts from 2021 to November 2026, most of them from senior candidates, describe a recruiter screen, an algorithm screen on CoderPad, an hour of React live coding or a take-home, a harder coding round, frontend system design on Excalidraw, experience and values, then team matching.',
     caveat:
-      'Round order and count vary between loops, and one 2024 candidate could choose the take-home instead of React live coding. Some loops held a round in person at an office while others stayed fully virtual, no frontend account reports the executive interview, and the only US account is a 2021 New York loop.',
-    checkedAt: '2026-11-13',
+      'Round order and count vary between loops, and no frontend account reports the executive interview. The two accounts from 2026 name no place and stop at the technical screen; the only one placed in the US is a 2021 New York loop.',
+    checkedAt: '2026-12-24',
     variants: [
       {
         title: 'Frontend engineers, mostly in Europe',
@@ -12781,20 +14111,56 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
             stage: 'Recruiter screen',
             format: 'About 30 minutes with a recruiter on your background and a past project, on Zoom in one account.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_CANDIDATE_EXPERIENCE, DATADOG_DD1, DATADOG_DD2, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD6, DATADOG_DD9, DATADOG_DD10, DATADOG_DD11],
+            sources: [
+              DATADOG_CANDIDATE_EXPERIENCE,
+              DATADOG_FL_SCREEN_NOV_2026,
+              DATADOG_DD1,
+              DATADOG_DD2,
+              DATADOG_DD3,
+              DATADOG_DD4,
+              DATADOG_DD5,
+              DATADOG_DD6,
+              DATADOG_DD9,
+              DATADOG_DD10,
+              DATADOG_DD11,
+            ],
           },
           {
             stage: 'Technical screen',
-            format: '40–60 minutes on CoderPad: two easy or medium algorithm problems in JavaScript or TypeScript.',
+            format: '40–60 minutes on CoderPad: usually two easy or medium algorithm problems in JavaScript or TypeScript.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_DD1, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD6, DATADOG_DD9, DATADOG_DD10, DATADOG_DD12],
+            sources: [
+              DATADOG_FL_SCREEN_NOV_2026,
+              DATADOG_FL_SCREEN_MARCH_2026,
+              DATADOG_DD9,
+              DATADOG_EB_LOOP_AUG_2025,
+              DATADOG_BULK_01,
+              DATADOG_DD1,
+              DATADOG_DD3,
+              DATADOG_DD4,
+              DATADOG_DD5,
+              DATADOG_DD6,
+              DATADOG_DD10,
+              DATADOG_DD12,
+            ],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
             stage: 'React live coding',
             format: 'One hour of React on CoderPad with an engineer; in some loops the task grows one requirement at a time.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_DD1, DATADOG_DD2, DATADOG_DD3, DATADOG_DD5, DATADOG_DD6, DATADOG_DD7, DATADOG_DD8, DATADOG_DD10],
+            sources: [
+              DATADOG_FL_ONSITE_OCT_2025,
+              DATADOG_DD2,
+              DATADOG_EB_LOOP_AUG_2025,
+              DATADOG_DD8,
+              DATADOG_DD7,
+              DATADOG_DD1,
+              DATADOG_DD3,
+              DATADOG_DD5,
+              DATADOG_DD6,
+              DATADOG_DD10,
+            ],
             practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
           },
           {
@@ -12807,13 +14173,14 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
             stage: 'Second coding round',
             format: 'One hour on CoderPad: a harder algorithm problem or a product-focused task, with follow-up changes.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_DD1, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD8, DATADOG_DD10, DATADOG_DD12],
+            sources: [DATADOG_FL_ONSITE_OCT_2025, DATADOG_DD8, DATADOG_DD1, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD10, DATADOG_DD12],
           },
           {
             stage: 'Frontend system design',
             format: 'One hour on Excalidraw with an engineer: the UI, API endpoints and performance; at an office in some loops.',
             appliesTo: DATADOG_ROLE,
             sources: [
+              DATADOG_FL_ONSITE_OCT_2025,
               DATADOG_DD1,
               DATADOG_DD2,
               DATADOG_DD3,
@@ -12831,7 +14198,19 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
             stage: 'Experience and values',
             format: 'A project deep dive and behavioural questions, sometimes split into two rounds.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_DD1, DATADOG_DD2, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD6, DATADOG_DD7, DATADOG_DD8, DATADOG_DD12],
+            sources: [
+              DATADOG_FL_ONSITE_OCT_2025,
+              DATADOG_DD2,
+              DATADOG_EB_LOOP_AUG_2025,
+              DATADOG_DD8,
+              DATADOG_DD7,
+              DATADOG_DD1,
+              DATADOG_DD3,
+              DATADOG_DD4,
+              DATADOG_DD5,
+              DATADOG_DD6,
+              DATADOG_DD12,
+            ],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
@@ -12849,6 +14228,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // covered (DD3, DD6), a "simple coding test" (DD5) and a medium/hard problem with system design (DD10). Taro's
     // site-wide "Datadog Interview Questions" panel is tied to no account. Behavioural questions are in
     // behaviouralQuestions, open.
+    // Added 2026-12-24: four rows and the other accounts of DATADOG_FL_* and DATADOG_EB_*. The March 2026 screen walks a
+    // file system and then sums folders, so it stands with the depth-first search row, not with the leaf nodes. The monitor
+    // list of October 2025 names neither live data nor sorting, so it is a row of its own beside the open question.
     questions: [
       {
         id: 'real-time-sortable-table',
@@ -12870,6 +14252,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [DATADOG_DD8, DATADOG_DD2],
         practice: { label: 'React filterable and searchable list', path: '/react/coding/react-filterable-user-list' },
         answerGuide: 'incremental-live-coding-on-tables',
+      },
+      {
+        id: 'monitor-list-react-table',
+        round: 'React live coding',
+        kind: 'React build',
+        topic: 'Monitor list in a React table',
+        question:
+          'Show a list of monitors in React, in a table that is easy to read and use. It came up in a senior onsite in October 2025, whose design round was about the same list.',
+        sources: [DATADOG_FL_ONSITE_OCT_2025],
+        practice: { label: 'Downloadable files table', path: '/react/coding/react-files-table-select-all' },
+      },
+      {
+        id: 'movie-search-page',
+        round: 'React live coding',
+        kind: 'React build',
+        topic: 'Movie search page with pagination',
+        question:
+          'Build a page that searches movies through a paginated API: a search bar for the title, controls to move through the pages of results, and a link from each movie to its IMDb page. Follow-ups were about large data sets, a better user experience and a structure fit for production.',
+        sources: [DATADOG_EB_LOOP_AUG_2025],
+        practice: { label: 'React debounced search with a fake API', path: '/react/coding/react-debounced-search' },
       },
       {
         id: 'parse-data-into-existing-app',
@@ -12908,10 +14310,31 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Technical screen',
         kind: 'Algorithm',
         topic: 'Word repetitions in a paragraph',
-        question: 'Count how many times the words in a paragraph are repeated.',
-        sources: [DATADOG_DD4, DATADOG_DD1],
+        question:
+          'Count how many times the words in a paragraph are repeated. A March 2026 screen asked for the most common word, and a March 2025 account built a map of word counts.',
+        sources: [DATADOG_FL_SCREEN_MARCH_2026, DATADOG_FL_MARCH_2025, DATADOG_DD4, DATADOG_DD1],
         practice: { label: 'Find the maximum occurring character', path: '/javascript/coding/js-max-char' },
         answerGuide: 'ordering-and-filtering-under-time',
+      },
+      {
+        id: 'tree-search-dfs',
+        round: 'Technical screen',
+        kind: 'Algorithm',
+        topic: 'Depth-first search on a file tree',
+        question:
+          'Walk a tree with depth-first search. In a March 2026 screen the tree was a file system: first a plain walk, then the folder whose files add up to the most bytes. A March 2025 account also had a file directory question, and a 2021 account had to find information in a tree.',
+        sources: [DATADOG_FL_SCREEN_MARCH_2026, DATADOG_FL_MARCH_2025, DATADOG_DD12],
+        practice: { label: 'Sum tree with node changes', path: '/javascript/coding/js-sum-tree-values' },
+      },
+      {
+        id: 'largest-path-sum-in-tree',
+        round: 'Technical screen',
+        kind: 'Algorithm',
+        topic: 'Largest path sum in a tree',
+        question:
+          'Find the largest path sum in a binary tree, a LeetCode-style problem. The account does not say whether a path has to start at the root.',
+        sources: [DATADOG_FL_SCREEN_NOV_2026],
+        practice: { label: 'Path between two tree nodes', path: '/javascript/coding/js-tree-path-between-nodes' },
       },
       {
         id: 'sum-of-leaf-nodes',
@@ -12921,6 +14344,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'A depth-first search problem: sum the leaf nodes of a binary tree.',
         sources: [DATADOG_DD4],
         practice: { label: 'Find a node in a tree with DFS', path: '/javascript/coding/js-dom-find-node' },
+      },
+      {
+        id: 'abbreviation-fits-word',
+        round: 'Technical screen',
+        kind: 'Algorithm',
+        topic: 'Matching an abbreviation to a word',
+        question:
+          'Given a word and an abbreviation in which a number stands for that many skipped letters, say whether the abbreviation fits the word: a2le fits apple, a10e does not, and no number may start with a zero. It was the first of four one-hour rounds.',
+        sources: [DATADOG_EB_LOOP_AUG_2025],
+        practice: { label: 'Word abbreviation', path: '/javascript/coding/js-word-abbreviation' },
       },
       {
         id: 'ordering-and-filtering',
@@ -12967,7 +14400,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'String pattern matching',
         question:
           'Write a function that checks whether a string matches a pattern, without regular expressions. In the 2023 loop the interviewer brought new criteria mid-session, and approaches included two pointers, dynamic programming, depth-first search and recursion.',
-        sources: [DATADOG_DD4, DATADOG_DD1, DATADOG_DD12, DATADOG_DD3],
+        sources: [DATADOG_FL_ONSITE_OCT_2025, DATADOG_DD4, DATADOG_DD1, DATADOG_DD12, DATADOG_DD3],
         practice: { label: 'Pattern matching without regular expressions', path: '/javascript/coding/js-pattern-matching' },
       },
       {
@@ -13024,8 +14457,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Frontend system design',
         topic: 'App for handling monitors',
         question:
-          'Design an app that handles monitors. The candidate kept to the frontend design and its key endpoints and treated the backend as a black box.',
-        sources: [DATADOG_DD4],
+          'Design an app that handles monitors. A 2024 candidate kept to the frontend design and its key endpoints and treated the backend as a black box; an October 2025 onsite asked for the interface of the monitor list.',
+        sources: [DATADOG_FL_ONSITE_OCT_2025, DATADOG_DD4],
         practice: { label: 'Monitors and alerts console design', path: '/system-design/monitors-and-alerts-console' },
       },
       {
@@ -13037,15 +14470,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [DATADOG_DD2],
         practice: { label: 'Paginated data table', path: '/react/coding/react-pagination-table' },
-      },
-      {
-        id: 'tree-search-dfs',
-        kind: 'Algorithm',
-        topic: 'Finding information in a tree',
-        question: 'Find information in a tree with depth-first search, in one of the account\'s two live-coding rounds.',
-        promptNotShared: true,
-        sources: [DATADOG_DD12],
-        practice: { label: 'Filter a tree and render it indented', path: '/javascript/coding/js-filter-tree-render-indented' },
       },
       {
         id: 'feature-or-major-bug-approach',
@@ -13089,8 +14513,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'long-difficult-project',
-        question: 'What was the most interesting or difficult project you worked on that took a long time to complete?',
-        sources: [DATADOG_DD12],
+        question: 'What was the biggest, most interesting or most difficult project you worked on, one that took a long time to complete?',
+        sources: [DATADOG_EB_LOOP_AUG_2025, DATADOG_DD12],
       },
     ],
   },
@@ -13349,9 +14773,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Craft demonstration',
         kind: 'UI build',
         topic: 'Transactions app',
-        question: 'Build a small transactions application as the craft task.',
-        promptNotShared: true,
-        sources: [INTUIT_HR_2022],
+        question: 'Build a small transactions application as the craft task; in 2023, two linked tables, transactions and invoices.',
+        sources: [INTUIT_FL_1151, INTUIT_HR_2022],
         practice: { label: 'Shopping cart with a product list', path: '/react/coding/react-shopping-cart' },
       },
       {
@@ -13428,7 +14851,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Algorithm',
         topic: 'Balanced brackets',
         question: 'Check whether the brackets in a string are balanced when the string also holds other characters.',
-        sources: [INTUIT_IN1],
+        sources: [INTUIT_IN1, INTUIT_BULK_02],
         practice: { label: 'Valid parentheses', path: '/javascript/coding/js-valid-parentheses' },
       },
       {
@@ -13446,8 +14869,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Technical phone interview',
         kind: 'Algorithm',
         topic: 'Coin Change',
-        question: 'Solve the coin change problem in the shortlisting round.',
-        sources: [INTUIT_IN11],
+        question: 'Solve coin change: the fewest coins for an amount.',
+        sources: [INTUIT_FL_2975, INTUIT_FL_2241, INTUIT_FL_1950, INTUIT_IN11],
         practice: { label: 'Fewest coins for an amount', path: '/javascript/coding/js-fewest-coins' },
       },
       {
@@ -13494,8 +14917,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Assessor or technical rounds',
         kind: 'JavaScript',
         topic: 'Debouncing API calls',
-        question: 'In a scenario-based round with an architect, write a function that controls repeated API calls the way debounce does.',
-        sources: [INTUIT_IN13],
+        question: 'Write a function that controls repeated API calls the way debounce does, for example behind a search bar.',
+        sources: [INTUIT_FL_SENIOR_ONSITE_2025, INTUIT_IN13],
         practice: { label: 'Debounce function', path: '/javascript/coding/js-debounce' },
       },
       {
@@ -14848,9 +16271,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   zalando: {
     summary:
-      'Zalando\'s hiring page describes a 30-minute talent acquisition call, a case study such as a coding exercise, a hiring manager conversation and three to five final interviews. Frontend accounts posted from 2020 to 2024, two of them from Berlin, describe a take-home, on Codility in 2022 and 2024, then a final day; in 2024 it held a review of the take-home, JavaScript fundamentals, system design and a manager conversation, and the 2020 onsite also had a coding interview.',
+      'Zalando\'s hiring page describes a 30-minute talent acquisition call, a case study such as a coding exercise, a hiring manager conversation and three to five final interviews. Frontend accounts posted from 2020 to 2024, four of them from Berlin, describe a take-home, mostly on Codility, then final interviews: in 2024 a review of the take-home, JavaScript fundamentals, system design and a manager conversation, and in 2021 an hour each of theory, JavaScript coding and system design, spread over a few days. The 2020 onsite and a 2022 loop also had a coding interview, and a 2015 loop had live coding in two of its steps.',
     caveat:
-      'Zalando\'s own pages disagree on whether the hiring manager comes before or after the coding challenge. Only one detailed account is from after 2022, a 2024 senior one from Berlin, and all but one of the reported questions come from it.',
+      'Zalando\'s own pages disagree on whether the hiring manager comes before or after the coding challenge. Only one detailed account is from after 2022, a 2024 senior one from Berlin. It supplies more of the reported questions than any other account; most of the rest come from loops of 2021 and 2022, and a few from 2015, 2018 and 2023.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -14865,17 +16288,35 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Coding challenge',
             format:
-              'An assessment done at home: a Codility challenge of two to three hours in 2022 and 2024. In 2024 it was a React and Node app and in 2022 easy algorithm problems; the 2020 account named no platform and gave three working days for a React question and an API design question.',
+              'An assessment done at home: a Codility challenge of two to three hours in accounts from 2021 to 2024. In 2021 and 2024 it paired a React task with a Node one, and in 2022 it was easy algorithm problems. Two candidates, one in each of 2021 and 2022, give 60% as the score to pass. The 2020 account named no platform and gave three working days for a React question and an API design question; a Codility test of 2018 set a promise function and a browser task with no framework, and an online assessment of 2023 a JavaScript function to extend and an algorithm puzzle.',
             appliesTo: ZALANDO_ROLE,
-            sources: [ZALANDO_HOW_WE_HIRE, ZALANDO_ZA1, ZALANDO_ZA2, ZALANDO_ZA4],
+            sources: [
+              ZALANDO_HOW_WE_HIRE,
+              ZALANDO_ZA1,
+              ZALANDO_ZA2,
+              ZALANDO_ZA4,
+              ZALANDO_GD_DECLINED_2021,
+              ZALANDO_GD_TEAM_LEAD_2021,
+              ZALANDO_GD_SIX_WEEKS_2022,
+              ZALANDO_GH_CODILITY_2018,
+              ZALANDO_GH_ASSESSMENT_2023,
+            ],
             practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
           },
           {
             stage: 'Hiring manager',
             format:
-              '45 to 60 minutes on the official pages, about past work and how you collaborate. A Blind commenter describes it as non-technical, and in 2020 it was half of a two-hour phone stage.',
+              '45 to 60 minutes on the official pages, about past work and how you collaborate. A Blind commenter describes it as non-technical, and in 2020 it was half of a two-hour phone stage. In 2021 it went into code: one candidate had 90 minutes with an engineering manager, a simple coding task included, and another answered a team lead on how the browser works, the event loop and async code.',
             appliesTo: ZALANDO_ROLE,
-            sources: [ZALANDO_HOW_WE_HIRE, ZALANDO_BLOG, ZALANDO_ZA2, ZALANDO_ZA3, ZALANDO_ZA4],
+            sources: [
+              ZALANDO_HOW_WE_HIRE,
+              ZALANDO_BLOG,
+              ZALANDO_ZA2,
+              ZALANDO_ZA3,
+              ZALANDO_ZA4,
+              ZALANDO_GD_DECLINED_2021,
+              ZALANDO_GD_TEAM_LEAD_2021,
+            ],
           },
           {
             stage: 'Final: take-home review',
@@ -14886,23 +16327,24 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Final: JavaScript fundamentals',
             format:
-              'One hour of questions from two senior frontend engineers in 2024, on JavaScript, the browser and web tooling. An account posted in 2021 about a 2019 interview lists basic and advanced JavaScript and framework questions.',
+              'One hour of questions from two senior frontend engineers in 2024, on JavaScript, the browser and web tooling. An account posted in 2021 about a 2019 interview lists basic and advanced JavaScript and framework questions. In 2021 it was an hour of theory, from browser caching to hydration, and a 2022 candidate sat two such interviews: one wanted opinions, the other definitions.',
             appliesTo: ZALANDO_ROLE,
-            sources: [ZALANDO_BLOG, ZALANDO_ZA1, ZALANDO_ZA2, ZALANDO_ZA3],
+            sources: [ZALANDO_BLOG, ZALANDO_ZA1, ZALANDO_ZA2, ZALANDO_ZA3, ZALANDO_GD_DECLINED_2021, ZALANDO_GD_SIX_WEEKS_2022],
             practice: { label: 'The event loop', path: '/javascript/trivia/js-event-loop' },
           },
           {
             stage: 'Final: coding',
-            format: 'One hour of live coding; Zalando\'s blog says interviewers expect clarifying questions and a discussion of complexity.',
+            format:
+              'One hour of live coding; Zalando\'s blog says interviewers expect clarifying questions and a discussion of complexity. A 2021 candidate wrote three short JavaScript functions, a 2022 one a single function before some React refactoring, and in 2015 small tasks were typed live into JSFiddle and Google Docs.',
             appliesTo: 'Some loops',
-            sources: [ZALANDO_BLOG, ZALANDO_ZA2],
+            sources: [ZALANDO_BLOG, ZALANDO_ZA2, ZALANDO_GD_DECLINED_2021, ZALANDO_GD_SIX_WEEKS_2022, ZALANDO_GD_BERLIN_2015],
           },
           {
             stage: 'Final: system design',
             format:
-              'One hour; in 2024 a senior principal engineer set a backend-leaning problem. Zalando\'s blog lists architecture, scalability, technology choices, resilience and security among what the round assesses.',
+              'One hour. In 2021 the problem was a shopping cart page and its widget; in 2022 it was a backend API, though the candidate had expected frontend design, and in 2024 a senior principal engineer set a backend-leaning one. Zalando\'s blog lists architecture, scalability, technology choices, resilience and security among what the round assesses.',
             appliesTo: ZALANDO_ROLE,
-            sources: [ZALANDO_BLOG, ZALANDO_ZA1, ZALANDO_ZA2, ZALANDO_ZA3],
+            sources: [ZALANDO_BLOG, ZALANDO_ZA1, ZALANDO_ZA2, ZALANDO_ZA3, ZALANDO_GD_DECLINED_2021, ZALANDO_GD_SIX_WEEKS_2022],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
@@ -14916,14 +16358,22 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
     ],
-    // All but one row come from the 2024 senior account (ZA1), re-read through its republished copy. Left out for want
-    // of a subject: the 2020 assessment's React question (ZA2) and the 2019 "Basic and Advanced JavaScript + FrameWork
-    // questions" (ZA3); they stay in the table. Left out by content: the 2020 API design question (ZA2), the 2024 system
+    // Of the first 15 rows, 14 are from 2026-11-13: all but the 2022 Codility problems (ZA4) come from the 2024 senior
+    // account (ZA1), re-read through its republished copy. The three senior reviews of 2021 and 2022 gave the rows added
+    // on 2026-12-23, where the catalog has the exercise, and two more on 2026-12-24, where it has a similar one: the 2022
+    // class-to-function refactor and the talk about monitoring, errors and authentication. Also added on 2026-12-24: two
+    // live-coding tasks of the 2015 loop, filed under the coding interview although the account does not say which of its
+    // interviews asked them, and one task of the 2018 Codility test, in our own words because the test's screens forbid
+    // copying. Last came five with exercises of their own: the promisify helper of the 2023 assessment, whose algorithm
+    // puzzle stays out by content, the 2022 HTTP status codes, the 2021 cart page and widget, the 2015 hover menu, and
+    // the brand names of the 2018 test, a summary in our own words for the same reason. The other 2018 to 2019 Codility
+    // tasks on GitHub stay out. Left out for want of a subject: the 2020 assessment's React question (ZA2), the 2019
+    // "Basic and Advanced JavaScript + FrameWork questions" (ZA3) and the 2021 manager's simple coding task; they stay
+    // in the table. Left out by content: the 2015 prime numbers question (a plain algorithm), the 2020 API design
+    // question (ZA2), the 2022 backend API design, the 2021 Node endpoints and microservices question, the 2024 system
     // design with a load balancer and database reads and writes (ZA1), the same round's Docker, CI/CD, automated testing
     // and Git hooks topics (ZA1), and the 2019 advice to expect an e-commerce system design (ZA3), which names neither
-    // the task nor whether it was frontend. Left out for their source: questions known only from Glassdoor (a memoize
-    // function, a class-to-function refactor, a hover menu, the event loop, a shopping-cart design) and the 2018 to 2019
-    // Codility task texts on GitHub.
+    // the task nor whether it was frontend.
     questions: [
       {
         id: 'search-box-take-home',
@@ -14931,8 +16381,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'React build',
         topic: 'Search box with suggestions',
         question:
-          'In a three-hour Codility take-home, build the React side of a React and Node app: a search box that suggests matches as the user types, with thorough unit tests and performance work such as debouncing.',
-        sources: [ZALANDO_ZA1],
+          'In a three-hour Codility take-home, build the React side of a React and Node app: a search box that suggests matches as the user types, with thorough unit tests and performance work such as debouncing. A 2021 candidate had the same three hours for an autocomplete dropdown in React and two Node endpoints.',
+        sources: [ZALANDO_ZA1, ZALANDO_GD_DECLINED_2021],
         practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
       },
       {
@@ -14944,6 +16394,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [ZALANDO_ZA4],
         practice: { label: 'Capitalize words, a string warm-up', path: '/javascript/coding/js-capitalize-words' },
+      },
+      {
+        id: 'promisify-helper',
+        round: 'Coding challenge',
+        kind: 'JavaScript',
+        topic: 'Promisify helper',
+        question:
+          'Extend a given promisify function. A flag tells it which kind of function it gets: one that reports through an error-first callback, or a plain one. Either way it must return a function that gives a promise and takes any number of arguments, and it must return a fixed string when it is given no function at all. A candidate published the task in April 2024, in a repository named for an online assessment of 2023.',
+        sources: [ZALANDO_GH_ASSESSMENT_2023],
+        practice: { label: 'Promisify callback and plain functions', path: '/javascript/coding/js-promisify' },
       },
       {
         id: 'debounce-from-scratch',
@@ -14988,9 +16448,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Final: JavaScript fundamentals',
         kind: 'Web fundamentals',
         topic: 'CSS specificity',
-        question: 'Questions on CSS specificity, in the same hour.',
+        question: 'Questions on CSS specificity: in the same hour in 2024, and in a 2022 interview that wanted the definition.',
         promptNotShared: true,
-        sources: [ZALANDO_ZA1],
+        sources: [ZALANDO_ZA1, ZALANDO_GD_SIX_WEEKS_2022],
         practice: { label: 'Cascade, specificity and !important', path: '/css/trivia/css-cascade-order' },
       },
       {
@@ -15008,9 +16468,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Final: JavaScript fundamentals',
         kind: 'Web fundamentals',
         topic: 'Web accessibility',
-        question: 'Web accessibility: roles, alt text, aria-hidden, screen readers such as VoiceOver, and sprites versus SVG.',
+        question:
+          'Web accessibility: roles, alt text, aria-hidden, screen readers such as VoiceOver, and sprites versus SVG. In 2022 the question was why the roles of HTML elements matter.',
         promptNotShared: true,
-        sources: [ZALANDO_ZA1],
+        sources: [ZALANDO_ZA1, ZALANDO_GD_SIX_WEEKS_2022],
         practice: { label: 'ARIA roles', path: '/html/trivia/html-aria-roles' },
       },
       {
@@ -15063,6 +16524,242 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [ZALANDO_ZA1],
         practice: { label: 'Tree shaking and unused imports', path: '/javascript/trivia/js-tree-shaking' },
       },
+      {
+        id: 'memoize-function',
+        round: 'Final: coding',
+        kind: 'JavaScript',
+        topic: 'Memoize function',
+        question: 'Write a memoize function, the first task of a 2022 coding interview that then turned to React.',
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'Memoization', path: '/javascript/coding/js-memoize-function' },
+      },
+      {
+        id: 'class-to-function-component',
+        round: 'Final: coding',
+        kind: 'React build',
+        topic: 'Refactoring React components',
+        question:
+          'Rewrite a React class component as a function component, then refactor a few other components. For the second part the 2022 candidate reached for higher-order components and render props.',
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'Function versus class components', path: '/react/trivia/react-functional-vs-class-components' },
+      },
+      {
+        id: 'flatten-array',
+        round: 'Final: coding',
+        kind: 'JavaScript',
+        topic: 'Flatten an array',
+        question: 'Flatten an array, one of three short functions in the JavaScript hour of a 2021 final round.',
+        sources: [ZALANDO_GD_DECLINED_2021],
+        practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
+      },
+      {
+        id: 'lodash-group-by',
+        round: 'Final: coding',
+        kind: 'JavaScript',
+        topic: 'groupBy from Lodash',
+        question: 'Rebuild Lodash\'s groupBy, asked beside the flattening task in 2021.',
+        sources: [ZALANDO_GD_DECLINED_2021],
+        practice: { label: 'Group by', path: '/javascript/coding/js-group-by' },
+      },
+      {
+        id: 'cancellable-promise',
+        round: 'Final: coding',
+        kind: 'JavaScript',
+        topic: 'Cancellable promise',
+        question: 'Make a promise that can be cancelled. The account does not say what code already waiting on it should see.',
+        sources: [ZALANDO_GD_DECLINED_2021],
+        practice: { label: 'Cancelling async work with AbortController', path: '/javascript/coding/js-abortable-helpers' },
+      },
+      {
+        id: 'cart-page-and-widget',
+        round: 'Final: system design',
+        kind: 'Frontend system design',
+        topic: 'Cart page and cart widget',
+        question:
+          'Design the cart page of an online shop and the cart widget that goes with it. It was the problem of the one-hour system design interview in a 2021 senior loop, and the account gives no further requirements.',
+        sources: [ZALANDO_GD_DECLINED_2021],
+        practice: { label: 'Design a shopping cart page and cart widget', path: '/system-design/shopping-cart-page-and-widget' },
+      },
+      {
+        id: 'liked-then-popular-brands',
+        round: 'Coding challenge',
+        kind: 'JavaScript',
+        topic: 'Liked brands, then popular ones',
+        question:
+          'Write a function that gives, through a promise, exactly as many brand names as the caller asks for: the ones the user has liked first, popular ones to make up the number, and none twice. If both together are too few, the promise rejects with an error class of your own. Like the comment boxes, it is from an online test of 2018, so it may no longer be in use.',
+        sources: [ZALANDO_GH_CODILITY_2018],
+        practice: { label: 'Fill a list from two async sources', path: '/javascript/coding/js-fill-list-from-two-sources' },
+      },
+      {
+        id: 'comment-boxes-over-http',
+        round: 'Coding challenge',
+        kind: 'UI build',
+        topic: 'Comment boxes filled over HTTP',
+        question:
+          'Fill each comment box on a page with comments requested over HTTP, in plain browser JavaScript: a data attribute on the box says how many, and they must stay in order. The 2018 online test also wanted a loading text while a box waits and an empty box if the request fails.',
+        sources: [ZALANDO_GH_CODILITY_2018],
+        practice: { label: 'React list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'hover-menu',
+        round: 'Final: coding',
+        kind: 'UI build',
+        topic: 'Menu that opens on hover',
+        question:
+          'Make a menu that pops up when the pointer moves over its entry, in HTML and CSS with JavaScript or jQuery. It was one of the live-coding tasks of a 2015 loop.',
+        sources: [ZALANDO_GD_BERLIN_2015],
+        practice: { label: 'Hover menu in plain JavaScript and CSS', path: '/react/coding/react-vanilla-hover-menu' },
+      },
+      {
+        id: 'function-over-class-components',
+        round: 'Final: JavaScript fundamentals',
+        kind: 'React concepts',
+        topic: 'Function over class components',
+        question: 'Why choose function components over class components in React? The interviewer was after an opinion more than a definition.',
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'Function versus class components', path: '/react/trivia/react-functional-vs-class-components' },
+      },
+      {
+        id: 'when-to-use-state-management',
+        round: 'Final: JavaScript fundamentals',
+        kind: 'React concepts',
+        topic: 'When to use state management',
+        question:
+          'In which cases does an app need state management? Asked in 2022, in the same interview as the question about function and class components.',
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'When a React app needs Redux', path: '/react/trivia/react-state-management-redux' },
+      },
+      {
+        id: 'monitoring-errors-authentication',
+        round: 'Final: JavaScript fundamentals',
+        kind: 'Web fundamentals',
+        topic: 'Monitoring, errors and authentication',
+        question:
+          'Site monitoring, error handling and authentication came up in a 2022 interview that was more interested in opinions than in textbook answers.',
+        promptNotShared: true,
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'Error boundaries in React and what they do not catch', path: '/react/trivia/react-error-boundaries-what-they-solve' },
+      },
+      {
+        id: 'react-lifecycle-and-hydration',
+        round: 'Final: JavaScript fundamentals',
+        kind: 'React concepts',
+        topic: 'React lifecycle and hydration',
+        question: 'React\'s component lifecycle: with hydration in the theory hour of a 2021 loop, and its methods by name in 2022.',
+        promptNotShared: true,
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022, ZALANDO_GD_DECLINED_2021],
+        practice: { label: 'SSR and hydration in React', path: '/react/trivia/react-ssr-hydration' },
+      },
+      {
+        id: 'improving-app-performance',
+        round: 'Final: JavaScript fundamentals',
+        kind: 'Web fundamentals',
+        topic: 'Improving app performance',
+        question: 'What is app performance, and how would you improve it? From an interview that moved through many frontend concepts.',
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'Optimise page load time', path: '/javascript/trivia/web-performance-optimize-load-time' },
+      },
+      {
+        id: 'browser-caching-cdn-dns-pwa',
+        round: 'Final: JavaScript fundamentals',
+        kind: 'Web fundamentals',
+        topic: 'Browser caching, CDN, DNS and PWA',
+        question: 'Theory on how a page reaches the user: browser caching, CDNs, DNS and progressive web apps.',
+        promptNotShared: true,
+        open: true,
+        sources: [ZALANDO_GD_DECLINED_2021],
+        practice: { label: 'HTTP caching and 304 responses', path: '/javascript/trivia/http-caching-basics' },
+      },
+      {
+        id: 'http-status-codes',
+        round: 'Final: system design',
+        kind: 'Web fundamentals',
+        topic: 'HTTP status codes',
+        question: 'HTTP status codes in depth, in the 2022 round that asked for the design of a backend API. The account names no single code.',
+        promptNotShared: true,
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'HTTP status codes for frontend developers', path: '/javascript/trivia/http-status-codes' },
+      },
+      {
+        id: 'css-media-queries',
+        round: 'Final: JavaScript fundamentals',
+        kind: 'Web fundamentals',
+        topic: 'CSS media queries',
+        question: 'Media queries, among the CSS topics a 2022 interviewer wanted defined.',
+        promptNotShared: true,
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'Making an element responsive', path: '/css/trivia/css-make-element-responsive' },
+      },
+      {
+        id: 'pseudo-classes-and-elements',
+        round: 'Final: JavaScript fundamentals',
+        kind: 'Web fundamentals',
+        topic: 'Pseudo-classes and pseudo-elements',
+        question: 'What pseudo-classes and pseudo-elements are. It felt to the candidate as if the interviewer were checking the answers against a book.',
+        promptNotShared: true,
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'Pseudo-classes and pseudo-elements', path: '/css/trivia/css-pseudo-classes-elements' },
+      },
+      {
+        id: 'event-loop',
+        round: 'Hiring manager',
+        kind: 'JavaScript',
+        topic: 'How the event loop works',
+        question: 'How does the event loop work? A team lead asked it in the interview after the Codility test.',
+        open: true,
+        sources: [ZALANDO_GD_TEAM_LEAD_2021],
+        practice: { label: 'Event loop visualizer', path: '/javascript/trivia/js-event-loop' },
+      },
+      {
+        id: 'typed-url-to-page',
+        round: 'Hiring manager',
+        kind: 'Web fundamentals',
+        topic: 'From typed URL to page',
+        question: 'What happens when you type a URL into the browser? One of several questions on how a browser works.',
+        open: true,
+        sources: [ZALANDO_GD_TEAM_LEAD_2021],
+        practice: { label: 'What happens after you type a URL', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
+      },
+      {
+        id: 'async-await-errors-test-tools',
+        round: 'Hiring manager',
+        kind: 'JavaScript',
+        topic: 'Async/await, errors and test tools',
+        question: 'Async/await, handling errors and test tools, in a talk that also went over the candidate\'s current project.',
+        promptNotShared: true,
+        open: true,
+        sources: [ZALANDO_GD_TEAM_LEAD_2021],
+        practice: { label: 'Promise chains and async/await', path: '/javascript/trivia/js-promises-async-await' },
+      },
+      {
+        id: 'click-on-last-list-item',
+        round: 'Final: coding',
+        kind: 'JavaScript',
+        topic: 'Click on the last list item',
+        question:
+          'Make the last item of a list, and no other, respond to a click, in HTML with JavaScript or jQuery. A 2015 loop had it among its live-coding tasks.',
+        open: true,
+        sources: [ZALANDO_GD_BERLIN_2015],
+        practice: { label: 'Bubbling, capturing and event delegation', path: '/javascript/trivia/js-event-delegation' },
+      },
+      {
+        id: 'uppercase-three-letter-words',
+        round: 'Final: coding',
+        kind: 'JavaScript',
+        topic: 'Three-letter words in capitals',
+        question: 'Given a sentence, put every three-letter word in capitals. The 2015 candidate typed the answer live into a shared editor.',
+        open: true,
+        sources: [ZALANDO_GD_BERLIN_2015],
+        practice: { label: 'Capitalize each word in a string', path: '/javascript/coding/js-capitalize-words' },
+      },
     ],
     behaviouralQuestions: [
       {
@@ -15102,7 +16799,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     variants: [
       {
         title: 'Frontend engineers, London and Bay Area, from postings 2025-03 to 2026-02 and one London account',
-        note: 'Thin evidence: one public frontend account describes the stages; two short frontend forum posts add questions without describing the loop. Stages marked "postings only" rest on the closed postings alone.',
+        note: 'Thin evidence: one public frontend account describes the stages; two short frontend forum posts and one candidate\'s published solution add questions without describing the loop. Stages marked "postings only" rest on the closed postings alone.',
         stages: [
           {
             stage: 'Application review',
@@ -15178,6 +16875,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // account. Behavioural questions are in behaviouralQuestions, open.
     // Removed on 2026-11-28 as outside frontend: the general and Safety loops' token queue class, key-value store with
     // transactions, stateful list iterator, LRU cache and four-hour demo take-home.
+    // Added 2026-12-24: the employee dashboard in four levels. It has no round: the solution is titled as an assessment,
+    // and nothing places that assessment in the loop.
     questions: [
       {
         id: 'react-chat-interface-live-review',
@@ -15206,6 +16905,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Explain what useRef is for and how you would use it in a component.',
         sources: [XAI_X2_SPECIALIST_2025],
         practice: { label: 'useRef vs useState: why changing a ref does not re-render', path: '/react/trivia/react-useref-vs-usestate' },
+      },
+      {
+        id: 'employee-dashboard-in-four-levels',
+        kind: 'React build',
+        topic: 'Employee dashboard in four levels',
+        question:
+          'Build a React employee dashboard in four levels, each with its own tests. Show employee cards under three departments from local data; add a form with three required fields that puts the new card last in the onboarding group and then empties; load the departments, then each employee, from an API and leave out anyone who comes back as a 404; and let a dropdown on each card move the employee to another department. It is known from a solution a candidate published in February 2025 as an xAI frontend assessment. The data came from a public assessment platform, so other companies may set the same task.',
+        sources: [XAI_GH_EMPLOYEE_DASHBOARD_2025],
+        practice: { label: 'Star catalogue in four levels on a clock', path: '/react/coding/react-star-catalogue-four-levels' },
       },
       {
         id: 'stopwatch-start-pause-reset',
@@ -17877,8 +19585,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Frontend system design',
         topic: 'OpenAI Playground design',
         question:
-          'Design a version of the OpenAI Playground for developers, starting from its UI screens. The interviewer left it to you what to focus on and what to abstract away, including whether serving the model was in scope.',
-        sources: [OPENAI_OA10_FULLSTACK_2025, OPENAI_PLAYGROUND_BANK],
+          'Design a version of the OpenAI Playground for developers, starting from its UI screens. The interviewer left it to you what to focus on and what to abstract away, including whether serving the model was in scope. A candidate\'s prep notes retell a 2026 full-stack screen of two rounds: its design half was an AI playground feature with prompts that people share, and part of the talk was about keeping those prompts private.',
+        sources: [OPENAI_OA10_FULLSTACK_2025, OPENAI_GH_PLAYGROUND_2026, OPENAI_PLAYGROUND_BANK],
         practice: { label: 'Design an AI agent run inspector for developers', path: '/system-design/ai-agent-run-inspector' },
       },
       {
@@ -18033,7 +19741,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   netflix: {
     summary:
-      'Netflix publishes a process only for new graduates and interns: a take-home assessment, then two or about two to three rounds. Accounts of experienced frontend, UI and full-stack loops from 2020 to 2025 describe recruiter and hiring-manager conversations, a live screen or a take-home, and an onsite of four or five interviews split between technical and behavioural; Netflix-tagged commenters say each team runs its own loop.',
+      'Netflix publishes a process only for new graduates and interns: a take-home assessment, then two or about two to three rounds. Accounts of experienced frontend, UI and full-stack loops from 2020 to 2026 describe recruiter and hiring-manager conversations, a live screen or a take-home, and an onsite of four or five interviews split between technical and behavioural; Netflix-tagged commenters say each team runs its own loop.',
     caveat:
       'Thin evidence: two complete 2020 loops, a 2021 account of one manager talk and a 2024 Warsaw account on Taro, three 2024 loops on a prep site, a 2025 screen, a March 2022 post about a loop a few years earlier, one recruiter plan and commenters. The order differs between accounts, some loops use a take-home and others a live screen, and the Warsaw account counts eight stages without naming them.',
     checkedAt: '2026-11-13',
@@ -18154,7 +19862,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Flattening a nested object',
         question: 'Write a function that flattens a nested object into a single level, the first of three tasks in a one-hour screen.',
-        sources: [NETFLIX_NF3_SCREEN_2025],
+        sources: [NETFLIX_FL_3342, NETFLIX_NF3_SCREEN_2025],
         practice: { label: 'Flatten an object to dot keys', path: '/javascript/coding/js-flatten-object-keys' },
       },
       {
@@ -18163,7 +19871,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Assertion matchers like expect and toBe',
         question: 'Write expect and toBe style test matchers, the second task of the same one-hour screen.',
-        sources: [NETFLIX_NF3_SCREEN_2025],
+        sources: [NETFLIX_FL_SENIOR_PHONE_2026, NETFLIX_NF3_SCREEN_2025],
         practice: { label: 'Test matchers from scratch', path: '/javascript/coding/js-expect-matchers' },
       },
       {
@@ -18173,7 +19881,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Partial results from two async calls',
         question:
           'Combine two async calls, one fetching videos and one fetching likes, so that when one of them fails the other\'s result still shows. The last of the three tasks.',
-        sources: [NETFLIX_NF3_SCREEN_2025],
+        sources: [NETFLIX_FL_SENIOR_PHONE_2026, NETFLIX_NF3_SCREEN_2025],
         practice: { label: 'Promise.all vs allSettled', path: '/javascript/trivia/js-promise-combinators-all-allsettled-race-any' },
       },
       {
@@ -18265,9 +19973,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Take-home',
         kind: 'UI build',
         topic: 'Netflix-like UI',
-        question: 'Build a Netflix-like UI as a take-home assignment; the account gives no brief beyond that.',
+        question: 'Build a Netflix-like UI as a take-home assignment; the accounts give no brief beyond that.',
         promptNotShared: true,
-        sources: [NETFLIX_NF9_SENIOR_UI_2020],
+        sources: [NETFLIX_FL_3636, NETFLIX_NF9_SENIOR_UI_2020],
         answerGuide: 'accessible-continue-watching-row',
       },
       {
@@ -18391,7 +20099,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       'ElevenLabs says steps vary by role and most processes include a pre-screen, virtual interviews with a possible skills assessment, a hiring-manager conversation and a final round with a founder or Bar Raiser. Full-stack, frontend-leaning and software engineer accounts from 2024 to 2026 describe a timed coding assessment that often comes before the recruiter call, a live technical round with an engineer, a product or design round and a final conversation.',
     caveat:
-      'No account covers a purely frontend title: these are full-stack and general engineering loops. The assessment changed shape from loop to loop, and one 2025 loop had no system design round while a 2024 loop did.',
+      'No account covers a purely frontend title: these are full-stack and general engineering loops, and the one frontend take-home among the sources was published without its brief. The assessment changed shape from loop to loop, and one 2025 loop had no system design round while a 2024 loop did.',
     checkedAt: '2026-11-21',
     variants: [
       {
@@ -18416,7 +20124,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Coding assessment',
             format:
-              'Usually the first technical step: a timed test, about 90 minutes in three accounts, sometimes on CoderPad, setting React or JavaScript tasks beside LeetCode-style problems. Two 2024 accounts call it asynchronous and give no length; one 2025 loop used a take-home instead and another a Python algorithm round, where the candidate was told not to use LLMs.',
+              'Usually the first technical step: a timed test, about 90 minutes in three accounts, sometimes on CoderPad, setting React or JavaScript tasks beside LeetCode-style problems. Two 2024 accounts call it asynchronous and give no length; one 2025 loop used a take-home instead and another a Python algorithm round, where the candidate was told not to use LLMs. A frontend take-home that a candidate published in August 2026 was a page to build from a design.',
             appliesTo: 'Most loops',
             sources: [
               ELEVENLABS_EL1_SENIOR_2026,
@@ -18429,6 +20137,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               ELEVENLABS_EL8_SENIOR_2026,
               ELEVENLABS_EL10_2024,
               ELEVENLABS_EC3_2025,
+              ELEVENLABS_GH_LANDING_2026,
             ],
             // The free starter modelled on a 2026 assessment account; a locked row's practice task would give its lock away.
             practice: { label: 'React autocomplete starter', path: '/react/coding/react-autocomplete-search-starter' },
@@ -18452,6 +20161,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               ELEVENLABS_EC15_2026,
               ELEVENLABS_1P3A_ONSITE_2026,
               ELEVENLABS_BLOG_TEXT_EDITOR_2026,
+              ELEVENLABS_GD_NOV_2026,
             ],
             practice: { label: 'Fix an async race', path: '/javascript/debug/js-debug-async-race' },
           },
@@ -18494,13 +20204,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // Left out by content: duplicate-file scanning, async database processing, an ML system design, a security
     // scenario and the airline rescheduling case. Left out for want of a subject: "one larger task live", "typical
     // TypeScript and React problem-solving exercises", a changing-constraints problem, a LeetCode variant in a Google
-    // Doc and a product round in a sketching app. Left out for its source: the 2026 landing-page take-home, known only
-    // from a candidate's GitHub repository. Behavioural questions are in behaviouralQuestions, open. A question is locked
-    // only when its unlock gives more than its topic (a constraint or follow-up, an answer guide or a Premium task); the
-    // rest are marked open.
+    // Doc and a product round in a sketching app. Behavioural questions are in behaviouralQuestions, open. A question is
+    // locked only when its unlock gives more than its topic (a constraint or follow-up, an answer guide or a Premium
+    // task); the rest are marked open.
     // Removed on 2026-11-28 as outside frontend: the growth loop's key-account product question and the general loops'
     // folder permissions, spoken prefix, next larger number, merged stones, shirt colours, maps and queues, merged
     // sorted lists, linked list reversal and longest substring rows, with their answer guides.
+    // Added 2026-12-24: the React component with undo and redo, a separate task from the text editor class, which is
+    // plain JavaScript from a skeleton and has no redo; and the 2026 landing page, with an exercise of its own. Its
+    // source holds no brief, so the row lists what the finished page has and does not call it the list of requirements.
     questions: [
       {
         id: 'audio-transcript-highlight',
@@ -18535,6 +20247,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [ELEVENLABS_EL6_2026, ELEVENLABS_EL7_SENIOR_2026, ELEVENLABS_EL1_SENIOR_2026, ELEVENLABS_EL8_SENIOR_2026, ELEVENLABS_EL4_2024],
         // No practice task of its own: the free autocomplete starter its guide suggests is linked in the open sections.
         answerGuide: 'timed-assessment-react-and-algorithms',
+      },
+      {
+        id: 'landing-page-from-a-design',
+        round: 'Coding assessment',
+        kind: 'React build',
+        topic: 'Landing page from a design',
+        question:
+          'Build a responsive landing page from a design. A candidate published this frontend take-home in August 2026 without its brief, so this is what they built, which may go beyond what was asked: feature, statistic and use-case cards, a strip of logos that scrolls, an FAQ accordion, a video that opens in a dialog with a mute button, and numbers that count up. Sections that appear on scroll were their own addition. They put the work at about eight hours.',
+        sources: [ELEVENLABS_GH_LANDING_2026],
+        practice: { label: 'Build a landing page from a design spec, with tests and a reference solution', path: '/react/coding/react-landing-page-design-spec' },
       },
       {
         id: 'dubbing-review-interface',
@@ -18632,6 +20354,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Fill in three methods of a JavaScript TextEditor class from the skeleton you are given: write appends text, delete removes characters from the end and undo reverts the latest change, so the class has to keep a history of its edits. The account recalls the spec only roughly.',
         sources: [ELEVENLABS_BLOG_TEXT_EDITOR_2026],
+        practice: { label: 'Text editor with undo and redo', path: '/javascript/coding/js-text-editor-undo-redo' },
+      },
+      {
+        id: 'react-undo-redo-component',
+        round: 'Live technical round',
+        kind: 'React build',
+        topic: 'React component with undo and redo',
+        question:
+          'Build a React component with undo and redo; the account gives no more of the prompt than that. The recruiter had said to expect a practical task rather than a puzzle, and that talking through your thinking would count for more than the code. The interviewer then wanted no plan, just code from the start.',
+        sources: [ELEVENLABS_GD_NOV_2026],
         practice: { label: 'Text editor with undo and redo', path: '/javascript/coding/js-text-editor-undo-redo' },
       },
     ],
@@ -18885,9 +20617,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   anduril: {
     summary:
-      'Anduril describes a recruiter call, technical and behavioral interviews and role-specific assessments that could include live coding. Frontend accounts from 2022 to 2025 describe one technical screen with an applied frontend problem, then an onsite of two coding rounds, a system design round and a behavioral interview. General software engineer accounts follow the same order with LeetCode-style coding.',
+      'Anduril describes a recruiter call, technical and behavioral interviews and role-specific assessments that could include live coding. Frontend accounts from 2021 to 2025 describe a technical screen, two of them in 2021, with an applied frontend problem, then an onsite of two coding rounds, a system design round and a behavioral interview. General software engineer accounts follow the same order with LeetCode-style coding.',
     caveat:
-      'The frontend accounts run from 2022 to May 2025; one is a senior onsite, and none covers a staff or 2026 frontend loop. Anduril engineers on Blind say the format depends on the team and the interviewer, and recruiters have described the wrong kind of round. The memory-leak question comes from a general software engineer loop that was advertised as full-stack.',
+      'The frontend accounts run from May 2021 to May 2025; one is a senior onsite, and none covers a staff or 2026 frontend loop. Anduril engineers on Blind say the format depends on the team and the interviewer, and recruiters have described the wrong kind of round. The memory-leak question comes from a general software engineer loop that was advertised as full-stack.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -18903,9 +20635,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical screen',
             format:
-              'About an hour on one applied frontend problem rather than a LeetCode puzzle, built live and usually in React. By video in 2022; on HackerRank, with no CodeSandbox, in 2025, where Vue and Angular were also allowed. A 2024 candidate said working behaviour counted for more than styling.',
+              'About an hour on one applied frontend problem rather than a LeetCode puzzle, built live and usually in React. By video in 2022; on HackerRank, with no CodeSandbox, in 2025, where Vue and Angular were also allowed. A 2024 candidate said working behaviour counted for more than styling. In 2021 there were two screens, a React prompt in each.',
             appliesTo: 'Frontend candidates',
-            sources: [ANDURIL_AN12_CLASS_2025, ANDURIL_AN11_FE_FOCUS_2024, ANDURIL_AN9_OFFER_2022, ANDURIL_AN2_OFFER_2023, ANDURIL_AN6_SCREEN_2025],
+            sources: [
+              ANDURIL_AN12_CLASS_2025,
+              ANDURIL_AN11_FE_FOCUS_2024,
+              ANDURIL_AN9_OFFER_2022,
+              ANDURIL_AN2_OFFER_2023,
+              ANDURIL_AN6_SCREEN_2025,
+              ANDURIL_GD_MAY_2021,
+            ],
             practice: { label: 'File explorer tree', path: '/react/coding/react-file-explorer' },
           },
           {
@@ -18957,6 +20696,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // component was only asked about. Left out by content: the domain-specific system design rounds (AN37).
     // Removed on 2026-11-28 as outside frontend: the general loops' drone sensor class, sensor distance, course
     // schedule, dynamic programming, breadth-first and depth-first search, binary tree traversal and graph problems.
+    // Added 2026-12-23: the search bar and table of the 2021 screens; the other prompt there, a month and year form,
+    // followed on 2026-12-24 with a similar exercise.
     questions: [
       {
         id: 'file-explorer-react',
@@ -19058,6 +20799,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'How would you debug a memory leak in a JavaScript web app? The last question of the same coding round.',
         sources: [ANDURIL_PH_FULLSTACK_2026],
         practice: { label: 'Debugging JavaScript memory leaks', path: '/javascript/trivia/js-memory-leaks-common-sources' },
+      },
+      {
+        id: 'search-bar-and-table',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Search bar and table',
+        question:
+          'Build a search bar and a table in React, in one of the two technical screens of a 2021 loop. The candidate felt both screens went easily and still heard no.',
+        sources: [ANDURIL_GD_MAY_2021],
+        practice: { label: 'Extend a React watchlist on a 35-minute clock', path: '/react/coding/react-watchlist-change-request' },
+      },
+      {
+        id: 'month-and-year-form',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Date entry form',
+        question:
+          'Build a form in React that takes a month and a year. This was one of two technical screens in a 2021 loop, and the account gives no rules for the fields and no follow-up.',
+        sources: [ANDURIL_GD_MAY_2021],
+        practice: { label: 'Bookings form and table: validation, sorting and removal', path: '/react/coding/react-form-and-table' },
       },
     ],
     behaviouralQuestions: [
@@ -20456,13 +22217,13 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   airbnb: {
     summary:
-      'Airbnb\'s careers FAQ says the process depends on the position, can involve a test, a video or an event, and makes it a priority that candidates meet several people on the current team. Frontend accounts from 2024 and 2025 describe a recruiter call and a technical screen, then UI and JavaScript coding, frontend system design and a deep dive into a past project, with core values or behavioural questions in some loops.',
+      'Airbnb\'s careers FAQ says the process depends on the position, can involve a test, a video or an event, and makes it a priority that candidates meet several people on the current team. Frontend accounts, most of them from 2024 to April 2026, describe a recruiter call and a technical screen, then UI and JavaScript coding, frontend system design and a deep dive into a past project, with a core values or behavioural interview in some loops.',
     caveat:
-      'Accounts disagree on algorithms: a 2024 front-end developer had none, while two 2025 candidates got a LeetCode-hard problem. Most accounts list tasks without naming the round, so the rows group them by type and give no order. Several accounts carry a software engineer or full-stack title but describe frontend rounds, and no account of a 2026 frontend interview was found.',
-    checkedAt: '2026-11-13',
+      'Most accounts list tasks without naming the round, so the rows group them by type and give no order. Accounts disagree on algorithms: a 2024 front-end developer had none, while two 2025 candidates got a LeetCode-hard problem. Several accounts carry a software engineer or full-stack title but describe frontend rounds. The accounts from 2026 describe a screen or a single task, not a whole loop. The oldest questions go back to a 2016 onsite and a 2012 take-home.',
+    checkedAt: '2026-12-24',
     variants: [
       {
-        title: 'Frontend engineers, mostly 2024 to 2025',
+        title: 'Frontend engineers, mostly 2024 to April 2026',
         stages: [
           {
             stage: 'Recruiter call',
@@ -20474,65 +22235,101 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical screen',
             format:
-              'A live coding screen whose content differs from one account to the next. In 2024 the code had to pass every test case, and one interviewer said he would keep adding questions until time ran out. A 2025 full-stack screen gave 40 of its 60 minutes to building UI and the rest to product questions, and a 2025 front-end candidate sent frontend prep material got a LeetCode-hard algorithm problem instead. A 2025 poster\'s later edit says the screen is a common UI component or a design question, and a 2021 account had two screens in HTML, CSS and JavaScript.',
+              'A live coding screen, usually one small interface; a few accounts had a JavaScript task, a debugging session or a LeetCode-hard algorithm problem instead. An April 2024 account had two phone screens, one on UI and one on plain JavaScript, and a 2021 account two in HTML, CSS and JavaScript. A 2025 full-stack screen also had product questions. In 2024 the code had to pass every test case, and one interviewer said he would keep adding questions until time ran out. A 2025 poster\'s later edit says to expect a common UI component or a design question.',
             appliesTo: 'Frontend engineers',
-            sources: [AIRBNB_AB9_FE_2025, AIRBNB_AB17_FULLSTACK_2025, AIRBNB_AB7_SCREEN_2025, AIRBNB_AB12_FE_2024, AIRBNB_AB2_POSTER_2024, AIRBNB_AB6_FE_2021],
+            // The first fourteen are the accounts behind "10 of the 14" in the hero; the first ten built an interface.
+            sources: [
+              AIRBNB_FL_SCREEN_APRIL_2026,
+              AIRBNB_FL_FIRST_ROUND_2026,
+              AIRBNB_FL_SCREEN_OCT_2025,
+              AIRBNB_FL_PHONE_OCT_2025,
+              AIRBNB_AB17_FULLSTACK_2025,
+              AIRBNB_FL_SENIOR_PHONE_MAY_2025,
+              AIRBNB_FL_L5_PHONE_2025,
+              AIRBNB_FL_PHONE_MARCH_2025,
+              AIRBNB_FL_PHONE_2024,
+              AIRBNB_FL_VIDEO_2023,
+              AIRBNB_FL_SCREEN_DEC_2025,
+              AIRBNB_AB9_FE_2025,
+              AIRBNB_FL_DEBUG_PHONE_2024,
+              AIRBNB_FL_FULLSTACK_2024,
+              AIRBNB_AB7_SCREEN_2025,
+              AIRBNB_AB12_FE_2024,
+              AIRBNB_AB2_POSTER_2024,
+              AIRBNB_AB6_FE_2021,
+            ],
             practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
           },
           {
             stage: 'Coding: UI or React',
             format:
-              'UI built live, in React or with plain DOM code. A 2025 staff loop and a 2022 front-end loop both built a card game, styled in the 2025 version, and the staff candidate found both of that loop\'s coding challenges unrelated to the job. A 2024 frontend candidate finished neither the DOM or React round nor the JavaScript round before time ran out, and a 2024 software engineer who found the loop not difficult advised studying vanilla JavaScript. A 2021 onsite had one HTML, CSS and JavaScript round, and a 2022 commenter joining as a senior front end engineer found the interviews mostly JavaScript and CSS with some React.',
+              'UI built live, in React or with plain DOM code. The card game of the open question leads, with 7 accounts from 2022 to 2025, one of which had it in the screen. A January 2024 onsite had two UI rounds; a July 2025 onsite had one, beside a JavaScript round. A 2025 staff candidate found both of the loop\'s coding challenges unrelated to the job. A 2024 frontend candidate finished neither the DOM or React round nor the JavaScript round before time ran out, and a 2024 software engineer who found the loop not difficult advised studying vanilla JavaScript. A 2021 onsite had one HTML, CSS and JavaScript round, and a 2022 commenter joining as a senior front end engineer found the interviews mostly JavaScript and CSS with some React. A 2016 onsite had two web development sessions.',
             appliesTo: 'Frontend engineers',
             sources: [
+              AIRBNB_FL_SCREEN_OCT_2025,
+              AIRBNB_FL_SENIOR_ONSITE_2025,
+              AIRBNB_BULK_01,
               AIRBNB_AB10_STAFF_FE_2025,
+              AIRBNB_FL_SENIOR_MARCH_2024,
+              AIRBNB_FL_FULLSTACK_2024,
               AIRBNB_AB1_FE_2022,
               AIRBNB_AB8_SWE_2024,
               AIRBNB_AB12_FE_2024,
               AIRBNB_AB15_SENIOR_2024,
               AIRBNB_AB6_FE_2021,
               AIRBNB_AB4_COMMENT_2022,
+              AIRBNB_GD_ONSITE_2016,
             ],
-            practice: { label: 'React tic-tac-toe', path: '/react/coding/react-tictactoe' },
+            practice: { label: 'Deck of cards: shuffle and deal five', path: '/react/coding/react-shuffle-and-deal-cards' },
           },
           {
             stage: 'Coding: JavaScript',
             format:
-              'JavaScript coding without a framework. A 2024 frontend loop listed it as a round of its own beside the DOM or React one, a 2024 software engineer had some vanilla JavaScript questions, and a 2024 commenter whose rounds were very frontend-focused was asked about JavaScript fundamentals. In a 2024 senior loop the interviewer gave no feedback and ended the session 15 minutes early.',
+              'JavaScript coding without a framework. A July 2025 senior onsite and a 2024 frontend loop had it as a round of its own beside the UI one, a 2024 software engineer had some vanilla JavaScript questions, and a 2024 commenter whose rounds were very frontend-focused was asked about JavaScript fundamentals. In a 2024 senior loop the interviewer gave no feedback and ended the session 15 minutes early.',
             appliesTo: 'Frontend engineers',
-            sources: [AIRBNB_AB12_FE_2024, AIRBNB_AB8_SWE_2024, AIRBNB_AB2_COMMENT_2024, AIRBNB_AB16_SENIOR_2024],
+            sources: [AIRBNB_FL_SENIOR_ONSITE_2025, AIRBNB_AB12_FE_2024, AIRBNB_AB8_SWE_2024, AIRBNB_AB2_COMMENT_2024, AIRBNB_AB16_SENIOR_2024],
             practice: { label: 'Frontend fundamentals quiz', path: '/guides/interview-blueprint/quiz' },
           },
           {
             stage: 'Frontend system design',
             format:
-              'A spoken design of a frontend app or component. A 2024 frontend candidate describes state, data, APIs, trade-offs and optimisations, and in 2022 an Airbnb-badged commenter wrote that you architect a project, one of your own or one the interviewer picks, depending on level. In 2025 a staff candidate felt the design round did not fit the role, and another candidate found the question closer to a devops role than to the front-end-heavy job and its prep packet.',
+              'A spoken design of a frontend app or component. Five candidates, from 2022 to July 2025, were given the same kind of app to design. A 2024 frontend candidate describes state, data, APIs, trade-offs and optimisations, and in 2022 an Airbnb-badged commenter wrote that you architect a project, one of your own or one the interviewer picks, depending on level. In 2025 a staff candidate felt the design round did not fit the role, and another candidate found the question closer to a devops role than to the front-end-heavy job and its prep packet.',
             appliesTo: 'Frontend engineers',
-            sources: [AIRBNB_AB13_SWE_2025, AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB11_FE_2024, AIRBNB_AB12_FE_2024, AIRBNB_AB1_FE_2022, AIRBNB_AB3_COMMENT_2022],
+            sources: [
+              AIRBNB_AB13_SWE_2025,
+              AIRBNB_FL_DESIGN_JULY_2025,
+              AIRBNB_FL_SENIOR_ONSITE_2025,
+              AIRBNB_BULK_01,
+              AIRBNB_AB10_STAFF_FE_2025,
+              AIRBNB_AB11_FE_2024,
+              AIRBNB_AB12_FE_2024,
+              AIRBNB_AB1_FE_2022,
+              AIRBNB_AB3_COMMENT_2022,
+            ],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
             stage: 'Experience deep dive',
             format:
-              'One past project discussed in depth, in one account a project the candidate led. A 2025 staff loop had a deep dive into a past project, and in 2024 an Airbnb-badged commenter called it the technical experience interview and believed every engineer gets one. Two 2022 commenters also had an experience round, one of them recalling six interviews in all.',
+              'One past project discussed in depth, in one account a project the candidate led. A January 2024 onsite gave it half an hour, and a July 2025 senior onsite had behavioural questions on past projects. In 2024 an Airbnb-badged commenter called it the technical experience interview and believed every engineer gets one.',
             appliesTo: 'Frontend engineers',
-            sources: [AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB12_FE_2024, AIRBNB_AB20_COMMENT_2024, AIRBNB_AB4_COMMENT_2022, AIRBNB_AB3_COMMENT_2022],
+            sources: [AIRBNB_FL_SENIOR_ONSITE_2025, AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB12_FE_2024, AIRBNB_FL_FULLSTACK_2024, AIRBNB_AB20_COMMENT_2024, AIRBNB_AB4_COMMENT_2022, AIRBNB_AB3_COMMENT_2022],
             practice: { label: 'Behavioural stories', path: '/guides/behavioral/stories' },
           },
           {
             stage: 'Core values or behavioural',
             format:
-              'A core values interview besides the onsite, in a 2024 account from Mexico. A 2024 senior account lists behavioural questions without giving them, and a 2022 commenter recalled one behavioural interview among six.',
+              'Questions on how you work and whether you fit the culture. A January 2024 onsite had two such interviews, and a 2024 account from Mexico had one besides the onsite. The reported questions are open, below the question list.',
             appliesTo: 'Some loops',
-            sources: [AIRBNB_AB11_FE_2024, AIRBNB_AB14_SENIOR_2024, AIRBNB_AB4_COMMENT_2022],
+            sources: [AIRBNB_FL_BEHAVIOURAL_AUG_2025, AIRBNB_FL_BEHAVIOURAL_JUNE_2025, AIRBNB_FL_FULLSTACK_2024, AIRBNB_AB11_FE_2024, AIRBNB_AB14_SENIOR_2024, AIRBNB_AB4_COMMENT_2022],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
             stage: 'Algorithms',
             format:
-              'Accounts disagree. A 2024 front-end developer in Mexico had no algorithms and a 2022 commenter joining as a senior front end engineer not much, while a 2021 onsite had one array problem and an Airbnb-badged commenter listed one LeetCode-medium problem among the frontend interviews in 2022. In 2025 two candidates got a LeetCode-hard problem, one in the technical screen and one as a 45-minute onsite puzzle.',
+              'Accounts disagree. A 2024 front-end developer in Mexico had no algorithms and a 2022 commenter joining as a senior front end engineer not much, while a 2021 onsite had one array problem and an Airbnb-badged commenter listed one LeetCode-medium problem among the frontend interviews in 2022. A January 2024 onsite had one algorithm round, which the candidate finished 20 minutes early. In 2025 two candidates got a LeetCode-hard problem, one in the technical screen and one as a 45-minute onsite puzzle.',
             appliesTo: 'Some loops',
-            sources: [AIRBNB_AB13_SWE_2025, AIRBNB_AB9_FE_2025, AIRBNB_AB11_FE_2024, AIRBNB_AB4_COMMENT_2022, AIRBNB_AB3_COMMENT_2022, AIRBNB_AB6_FE_2021],
+            sources: [AIRBNB_AB13_SWE_2025, AIRBNB_AB9_FE_2025, AIRBNB_AB11_FE_2024, AIRBNB_FL_FULLSTACK_2024, AIRBNB_AB4_COMMENT_2022, AIRBNB_AB3_COMMENT_2022, AIRBNB_AB6_FE_2021],
             practice: { label: 'DSA for frontend loops', path: '/guides/interview-blueprint/dsa-for-fe' },
           },
           {
@@ -20546,14 +22343,23 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     ],
     // Kept by content from software engineer and full-stack loops: the booking widget (AB17), the validated inputs, the
     // retry function and the tree problem (AB18), and the star rating, the Backbone model and the data object class
-    // (AB15, AB16). AB16 and AB19 may be one recurring task, but AB16 gives one line, so they are two rows. Left out
-    // for want of a subject: a simple React component (AB1), a React component and vanilla JavaScript questions (AB8),
-    // the DOM or React round and the app or component design (AB12), designing a UI with best practices (the AB2
-    // commenter), the unnamed LeetCode-hard problems (AB9, AB13), the front-end system design question (AB11), an array
+    // (AB15, AB16). AB16 and AB19 may be one recurring task, but AB16 gives one line, so they are two rows. The Backbone
+    // model stands on the row of AB19 since 2026-12-24, because a December 2025 screen builds such a Model class part by
+    // part. Left out for want of a subject: a simple React component (AB1), a React component and vanilla JavaScript
+    // questions (AB8), the DOM or React round and the app or component design (AB12), designing a UI with best practices
+    // (the AB2 commenter), the unnamed LeetCode-hard problems (AB9, AB13), the front-end system design question (AB11), an array
     // problem and the HTML, CSS and JavaScript screens (AB6), and round counts (AB3, AB4, AB20). Left out as advice
     // rather than an account: the edit to AB7 naming store-style design questions. Left out by content: the rental
     // watchlist design (AB18), which matches cancellations to watches and notifies users, and the backend half of the
     // booking widget's currency follow-up. The three problems in Taro's company sidebar belong to no account.
+    // Added 2026-12-23: the autocomplete of the 2016 onsite, whose free-slot problem is an algorithm and stays out. Added
+    // 2026-12-24: that onsite's other web session, star ratings inside a form that posts normally, on the star rating row
+    // of AB15, which takes its round from it; the timed image carousel of a second-hand note from January 2026, which
+    // names no round itself, so the row takes it from the two screens added below; and the 2012 search results take-home, a
+    // step that no stage of the table describes. The booking widget stands as that take-home's second exercise, so its own
+    // page does not count the 2012 task as a report of the widget.
+    // Added 2026-12-24 as well: the forum accounts of 2023 to 2026 on rows the page already had. Left out: two posts of December
+    // 2026 that show only a title, and a water-on-terrain algorithm of two accounts, which has no exercise in the library.
     questions: [
       {
         id: 'card-game-ui',
@@ -20561,9 +22367,17 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Card game UI',
         question:
-          'Write a simple card game with its interface, and style it as well as making it work. A 2025 staff frontend candidate had it as one of two coding challenges and found both unrelated to the job; a 2022 front-end engineer had to build the interface of a simple card game.',
-        sources: [AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB1_FE_2022],
-        practice: { label: 'React tic-tac-toe', path: '/react/coding/react-tictactoe' },
+          'Build a small card game with its interface, in React or plain JavaScript. An October 2025 account gives the rules: make a deck of 52 cards, shuffle it, and draw the first five from the top. Every draw takes five cards, and when the deck runs out it goes on from the start. The brief fixes both numbers, but the interviewer expected the deck and the hand size to be easy to change. Three other accounts mention styling the cards.',
+        sources: [
+          AIRBNB_FL_SCREEN_OCT_2025,
+          AIRBNB_FL_SENIOR_ONSITE_2025,
+          AIRBNB_BULK_01,
+          AIRBNB_AB10_STAFF_FE_2025,
+          AIRBNB_FL_SENIOR_MARCH_2024,
+          AIRBNB_FL_FULLSTACK_2024,
+          AIRBNB_AB1_FE_2022,
+        ],
+        practice: { label: 'Deck of cards: shuffle and deal five', path: '/react/coding/react-shuffle-and-deal-cards' },
       },
       {
         id: 'chat-app-design',
@@ -20571,9 +22385,63 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Frontend system design',
         topic: 'Chat app design',
         question:
-          'Design a chat app. In the 2025 account it was a mobile chat application, and the interviewer wanted detail on WebSockets and on online and offline flows; a 2022 front-end engineer was asked to explain the architecture of a mock chat app.',
-        sources: [AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB1_FE_2022],
+          'Design a chat app. A July 2025 account for a senior role lists offline use, one-to-one chat and group chats, then how the app would work when a chat is opened or created. A February 2025 staff candidate had a mobile chat application, and the interviewer wanted detail on WebSockets and on online and offline flows; a 2022 front-end engineer was asked to explain the architecture of a mock chat app.',
+        sources: [AIRBNB_FL_DESIGN_JULY_2025, AIRBNB_FL_SENIOR_ONSITE_2025, AIRBNB_BULK_01, AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB1_FE_2022],
         practice: { label: 'Real-time messaging inbox case', path: '/system-design/messaging-inbox-frontend' },
+      },
+      {
+        id: 'tabs-component',
+        round: 'Technical screen',
+        kind: 'UI build',
+        topic: 'Tabs component',
+        question:
+          'Starting from basic HTML and CSS, build tabs where clicking a tab shows its content and highlights it. Follow-ups made the component reusable, improved the given code, or turned it into a small library that initialises any DOM node.',
+        sources: [AIRBNB_FL_SENIOR_2025, AIRBNB_FL_L5_PHONE_2025, AIRBNB_FL_PHONE_MARCH_2025, AIRBNB_FL_PHONE_2024, AIRBNB_FL_VIDEO_2023],
+        practice: { label: 'Tabs switcher', path: '/react/coding/react-tabs-switcher' },
+      },
+      {
+        id: 'inputs-with-linked-validators',
+        round: 'Coding: UI or React',
+        kind: 'UI build',
+        topic: 'Form inputs with validators',
+        question:
+          'Build several inputs with validators. An April 2026 technical screen had several inputs, each with a simple check that changes the interface. A September 2025 onsite had three: one checks the length of its value, and another fails when two inputs hold the same value, so editing one input has to re-run the validator of the other. Two more accounts name input validation and give no details.',
+        sources: [AIRBNB_FL_SCREEN_APRIL_2026, AIRBNB_AB18_SWE_2025, AIRBNB_BULK_01, AIRBNB_FL_SENIOR_MARCH_2024],
+        practice: { label: 'Form validation with required fields', path: '/html/coding/html-forms-validation-required' },
+      },
+      {
+        id: 'star-rating',
+        round: 'Coding: UI or React',
+        kind: 'UI build',
+        topic: 'Star rating',
+        question:
+          'Build a star rating that lets the user pick a value and shows it. An October 2025 phone screen started from bare HTML for the stars, left the framework to the candidate and added harder interactions part by part. In two onsites, of January 2024 and 2016, the rating sat inside a form and had to go through the form\'s ordinary submit: the 2024 answer was radio inputs styled as stars, and the 2016 one also had to work for several ratings on one page. A 2024 senior account names the task only.',
+        sources: [AIRBNB_FL_PHONE_OCT_2025, AIRBNB_AB15_SENIOR_2024, AIRBNB_FL_FULLSTACK_2024, AIRBNB_GD_ONSITE_2016],
+        practice: { label: 'React star rating', path: '/react/coding/react-star-rating' },
+      },
+      {
+        id: 'store-data-change-listeners',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Data store with change listeners',
+        question:
+          'Write a class that holds a set of properties and tells listeners when one of them changes. A December 2025 tech screen built it in four parts: get and set; has and unset; a listener for any change, called with the key, the old value and the new value; then a listener for one named property. A 2019 screen gave usage code for a StoreData class with add, has and on. An April 2024 phone screen asked for a class that can add properties and use listeners, and a 2024 senior account calls the task a Backbone model.',
+        sources: [AIRBNB_FL_SCREEN_DEC_2025, AIRBNB_AB15_SENIOR_2024, AIRBNB_FL_PHONE_2024, AIRBNB_AB19_SCREEN_2019],
+        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
+      },
+      {
+        id: 'timed-image-carousel',
+        round: 'Technical screen',
+        kind: 'UI build',
+        topic: 'Timed image carousel',
+        question:
+          'From a list of images, each with its own display time, build a slideshow that moves on when the time is up. It was the task of a 45-minute first round in January 2026 and of a senior phone screen in May 2025, where the images and their durations came as a JSON file. A note of January 2026, passed on second-hand, adds that it stops at the last image, and gives a follow-up: a countdown on every image that brings in the next one at zero.',
+        sources: [AIRBNB_FL_FIRST_ROUND_2026, AIRBNB_GH_CAROUSEL_2026, AIRBNB_FL_SENIOR_PHONE_MAY_2025],
+        practice: {
+          label: 'Looping image carousel: wrap-around, autoplay that pauses, arrow keys',
+          path: '/react/coding/react-looping-image-carousel',
+        },
+        premiumTask: { label: 'React countdown timer with start, pause and reset', path: '/react/coding/react-countdown-timer' },
       },
       {
         id: 'listing-booking-widget',
@@ -20590,27 +22458,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Coding: UI or React',
         kind: 'UI build',
         topic: 'Photo gallery',
-        question: 'Build a photo gallery whose pictures update live, with timeouts; it was one of the two coding challenges in the same loop as the open question.',
+        question: 'Build a photo gallery whose pictures update live, with timeouts; a staff frontend candidate had it as one of two coding challenges, beside the card game.',
         sources: [AIRBNB_AB10_STAFF_FE_2025],
         practice: { label: 'React image slider', path: '/react/coding/react-image-slider' },
-      },
-      {
-        id: 'inputs-with-linked-validators',
-        round: 'Coding: UI or React',
-        kind: 'UI build',
-        topic: 'Form inputs with validators',
-        question:
-          'Build three inputs with validators: one checks the length of its value, and another fails when two inputs hold the same value, so editing one input has to re-run the validator of the other. The account calls it the onsite frontend question.',
-        sources: [AIRBNB_AB18_SWE_2025],
-        practice: { label: 'Form validation with required fields', path: '/html/coding/html-forms-validation-required' },
-      },
-      {
-        id: 'star-rating',
-        kind: 'UI build',
-        topic: 'Star rating',
-        question: 'Build a star rating as a UI component; the account names the task and gives neither details nor a round.',
-        sources: [AIRBNB_AB15_SENIOR_2024],
-        practice: { label: 'React star rating', path: '/react/coding/react-star-rating' },
       },
       {
         id: 'currying-callbacks-prototypes',
@@ -20648,24 +22498,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Write a JavaScript class that stores a data object; the candidate knew the solution was correct only because the test cases passed.',
         sources: [AIRBNB_AB16_SENIOR_2024],
         practice: { label: 'Storage TTL cache', path: '/javascript/coding/js-storage-ttl-cache' },
-      },
-      {
-        id: 'store-data-change-listeners',
-        round: 'Technical screen',
-        kind: 'JavaScript',
-        topic: 'Data store with change listeners',
-        question:
-          'Implement a StoreData class against usage code the interviewer supplies: add and has methods, and listeners registered with an on method for a key that receive the old value, the new value and the key whenever that value changes.',
-        sources: [AIRBNB_AB19_SCREEN_2019],
-        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
-      },
-      {
-        id: 'backbone-model',
-        kind: 'JavaScript',
-        topic: 'Backbone model',
-        question: 'A task the account names only as a Backbone model, without its prompt or its round.',
-        promptNotShared: true,
-        sources: [AIRBNB_AB15_SENIOR_2024],
       },
       {
         id: 'chat-platform-api-trivia',
@@ -20707,16 +22539,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Sum tree with node changes', path: '/javascript/coding/js-sum-tree-values' },
       },
       {
-        id: 'tabs-component',
-        round: 'Technical screen',
-        kind: 'UI build',
-        topic: 'Tabs component',
-        question:
-          'Starting from basic HTML and CSS, build tabs where clicking a tab shows its content and highlights it. Follow-ups made the component reusable, improved the given code, or turned it into a small library that initialises any DOM node.',
-        sources: [AIRBNB_FL_SENIOR_2025, AIRBNB_FL_L5_PHONE_2025, AIRBNB_FL_PHONE_MARCH_2025, AIRBNB_FL_PHONE_2024, AIRBNB_FL_VIDEO_2023],
-        practice: { label: 'Tabs switcher', path: '/react/coding/react-tabs-switcher' },
-      },
-      {
         id: 'promise-from-scratch',
         round: 'Technical screen',
         kind: 'JavaScript',
@@ -20726,12 +22548,82 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [AIRBNB_FL_FULLSTACK_2024],
         practice: { label: 'Implement a Promise from scratch', path: '/javascript/coding/js-promise-polyfill' },
       },
+      {
+        id: 'autocomplete-from-json-endpoint',
+        round: 'Coding: UI or React',
+        kind: 'UI build',
+        topic: 'Autocomplete from a JSON endpoint',
+        question:
+          'You get an input and an endpoint that returns a JSON list. Extend the input so that it suggests results as its value changes, and let the keyboard move through them. The 2016 candidate had built something similar at work and finished it.',
+        sources: [AIRBNB_GD_ONSITE_2016],
+        practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
+      },
+      {
+        id: 'search-results-page-take-home',
+        kind: 'UI build',
+        topic: 'Search results page take-home',
+        question:
+          'Turn a mock-up into a search results page, in a three-hour take-home of 2012, the oldest task in this list. Listings load through JSONP and link to their own pages. The search form, sent with GET, takes a location, check-in and check-out dates from a date picker and 1 to 16 guests; a location is required, and so is a check-out date once a check-in date is set. The code was judged on object-oriented JavaScript, semantic HTML, CSS, graceful degradation and attention to the design.',
+        sources: [AIRBNB_GH_SEARCH_PAGE_2012],
+        practice: { label: 'Design a hotel search page frontend (system design)', path: '/system-design/hotel-search-page-frontend' },
+        premiumTask: { label: 'Listing booking widget in React', path: '/react/coding/react-listing-booking-widget' },
+      },
     ],
     behaviouralQuestions: [
       {
         id: 'past-project-in-depth',
         question: 'Talk through a past project in depth; in a 2024 frontend loop, a project you led.',
-        sources: [AIRBNB_AB12_FE_2024, AIRBNB_AB10_STAFF_FE_2025],
+        sources: [AIRBNB_FL_SENIOR_ONSITE_2025, AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB12_FE_2024, AIRBNB_FL_FULLSTACK_2024],
+      },
+      {
+        id: 'why-airbnb',
+        question: 'Why Airbnb?',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'handling-conflict',
+        question: 'How do you handle conflict?',
+        sources: [AIRBNB_FL_BEHAVIOURAL_AUG_2025],
+      },
+      {
+        id: 'mistake-and-lesson',
+        question: 'Tell us about a mistake you made and what you learned from it.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'uncomfortable-environment',
+        question: 'Give an example from your life of entering an uncomfortable environment, and how you got through it.',
+        sources: [AIRBNB_FL_FULLSTACK_2024],
+      },
+      {
+        id: 'wrong-and-changed-your-mind',
+        question: 'Describe a time you were wrong and changed your mind.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_AUG_2025],
+      },
+      {
+        id: 'project-with-ambiguity',
+        question: 'Walk through a project where much was unclear, and how you found your way.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'mission-and-core-values',
+        question: 'How do Airbnb\'s mission and core values show in the way you work?',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'project-close-to-the-team',
+        question: 'Describe a project that is close to the work of the team you would join.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_AUG_2025],
+      },
+      {
+        id: 'limited-resources',
+        question: 'Describe a creative solution you found with few resources.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'growth-mindset',
+        question: 'How have you shown a growth mindset in your team?',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
       },
     ],
   },
@@ -22226,7 +24118,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       "Verkada's careers page describes four stages: a call with a recruiter, a talk with the hiring manager or a potential team member that mixes behavioural and role-specific questions, technical assessments that candidates may be asked to complete depending on the role, and interviews at an office that often include team members and technical exercises. In frontend accounts from 2023 to 2026, most of them senior loops, a recruiter call comes first, then live coding on video with an engineer, an hour in a 2024 account, then an onsite at the San Mateo office: four hours of frontend rounds in 2024, and a full day with lunch with the team in 2023. Most of the screens reported in 2025 that name a task asked for a video player built from still frames.",
     caveat:
-      'Most 2025 and 2026 accounts are short posts about one coding round, and among the loops that reached an onsite, the newest to name a question is from 2024. No intern or new-grad frontend account could be read, and the take-homes that candidates published solutions for end in 2024.',
+      'Most 2025 and 2026 accounts are short posts about one coding round. Of the loops that reached an onsite, the one from 2025 that says what was asked gives only topics, and the newest to describe a task is from 2024. No intern or new-grad frontend account could be read, and the take-homes that candidates published solutions for end in 2024.',
     checkedAt: '2026-11-25',
     sourceDisplay: 'year',
     variants: [
@@ -22251,7 +24143,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical screen',
             format:
-              'Live coding on video with an engineer, in an online editor; the one account that gives a length, from 2024, says an hour, and a senior screen reported in 2025 was on CodeSignal. Most of the screens reported in 2025 that name a task asked for a video player built from still frames, or for its controller. Other screens asked for a small UI built from a design file (2023 and 2025), a React component in three steps (2024) and a list fetched from an API (2026).',
+              'Live coding on video with an engineer, in an online editor; the one account that gives a length, from 2024, says an hour, and a senior screen reported in 2025 was on CodeSignal. Most of the screens reported in 2025 that name a task asked for a video player built from still frames, or for its controller; one senior screen that year, in React, was close to the company\'s own video product. Other screens asked for a small UI built from a design file (2023 and 2025), a React component in three steps (2024) and a list fetched from an API (2026).',
             appliesTo: VERKADA_FE_ROLE,
             sources: [
               VERKADA_FL1_2025,
@@ -22261,6 +24153,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               VERKADA_FL5_2025,
               VERKADA_FL6_2026,
               VERKADA_TA1_2025,
+              VERKADA_GD_JUN_2025,
               VERKADA_TA5_2024,
               VERKADA_TA6_2024,
               VERKADA_TA9_2023,
@@ -22270,9 +24163,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Onsite at the San Mateo office',
             format:
-              "Several technical interviews and a behavioural or manager interview: four hours in 2024, and in 2023 a full day of three technical interviews and a less technical manager interview, with lunch with the team. The questions these loops report, round not stated: selection in a grid, broken JavaScript to fix, the frontend architecture of a camera grid, and questions on React. The 2024 candidate met no LeetCode-style problem; in 2025 a candidate preparing for a frontend onsite wrote that it has one algorithm round, and the candidate who got an offer found the questions close to Verkada's business and the daily work.",
+              "Several technical interviews and a behavioural or manager interview: four hours in 2024, and in 2023 a full day of three technical interviews and a less technical manager interview, with lunch with the team. The questions these loops report, round not stated: selection in a grid, broken JavaScript to fix, the frontend architecture of a camera grid, and questions on React. A senior onsite in 2025 had two coding rounds, one in plain JavaScript or TypeScript and one on a small component that worked with grids, then a system design interview. The 2024 candidate met no LeetCode-style problem; in 2025 a candidate preparing for a frontend onsite wrote that it has one algorithm round, and the candidate who got an offer found the questions close to Verkada's business and the daily work.",
             appliesTo: 'Candidates who pass the screen',
-            sources: [VERKADA_TA2_2025, VERKADA_TA6_2024, VERKADA_TA11_2023, VERKADA_B1_2025],
+            sources: [VERKADA_TA2_2025, VERKADA_GD_JUN_2025, VERKADA_TA6_2024, VERKADA_TA11_2023, VERKADA_B1_2025],
             practice: { label: 'Onsite questions and story drill', path: '/companies/verkada/preview', fragment: 'verkada-round-onsite', drill: true },
           },
           {
@@ -22316,7 +24209,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         title: 'A frontend loop with a take-home, United States, 2019',
-        note: 'One account, through a staffing agency; it reports no later stage. Older and later take-homes appear in the guide, from the solutions candidates published.',
+        note: 'One account, through a staffing agency; it reports no later stage and does not describe the take-home. The camera thumbnail row comes from solutions candidates published from 2018 to 2021 and the floor plan row from solutions of 2021 and a 2024 write-up; the guide covers the other take-homes.',
         stages: [
           {
             stage: 'Agency and recruiter call',
@@ -22334,7 +24227,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
     ],
     // Removed on 2026-11-28 as outside frontend: the periods of camera motion above a threshold from general software
-    // loops.
+    // loops. Added on 2026-12-24: the camera thumbnail page, with a similar exercise, and the floor plan, with its own.
+    // The floor plan has no round: it was a take-home in 2021 and a timed interview, of no stated stage, in 2024.
     questions: [
       {
         id: 'fetch-and-display-a-list',
@@ -22422,6 +24316,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         answerGuide: 'hover-video-cards',
       },
       {
+        id: 'floor-plan-camera-placement',
+        kind: 'React build',
+        topic: 'Cameras on a floor plan',
+        question:
+          'Draw a floor plan from a small two-dimensional array of walls and open cells, and let the user place cameras on it: on open cells only, at most one on each. Then save the placements in a structure you design. That was a take-home in 2021, where dragging a camera into place and giving it a direction were extras. A candidate who met the plan in a timed coding interview, written up in 2024, also had to remove a camera with a click; the second part, a dropdown for placing other devices, was left unfinished when the time ran out.',
+        sources: [VERKADA_GH_FLOOR_PLAN_2024, VERKADA_GH_FLOOR_PLAN_2021],
+        practice: { label: 'Floor plan editor with a saved layout', path: '/react/coding/react-floor-plan-editor' },
+      },
+      {
         id: 'fix-broken-javascript',
         kind: 'JavaScript',
         topic: 'Broken JavaScript',
@@ -22440,6 +24343,28 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         open: true,
         sources: [VERKADA_TA7_2024],
         practice: { label: 'Hardware acceleration and compositing in CSS animation', path: '/css/trivia/css-hardware-acceleration' },
+      },
+      {
+        id: 'call-apply-and-promises',
+        round: 'Onsite at the San Mateo office',
+        kind: 'JavaScript',
+        topic: 'call, apply and promises',
+        question:
+          'How call(), apply() and promises work, in the plain JavaScript or TypeScript round of a 2025 senior onsite. The candidate keeps the problems to themselves and says only that they stayed with the core of the language and were very straightforward.',
+        promptNotShared: true,
+        open: true,
+        sources: [VERKADA_GD_JUN_2025],
+        practice: { label: 'call, apply and bind', path: '/javascript/trivia/js-call-apply-bind' },
+      },
+      {
+        id: 'camera-thumbnail-timeline',
+        round: 'Take-home',
+        kind: 'UI build',
+        topic: 'Camera thumbnail timeline',
+        question:
+          "Show about a month of one camera's thumbnails on a single scrolling page, in time order and three to a row. There is one image for every 20 seconds, addressed by its Unix timestamp, so the page spans more than 100,000 of them. Draw only the rows near the viewport, while the scrollbar still covers the whole month. One version lets the user change the time step; candidates published solutions from 2018 to 2021, in React, Angular and plain JavaScript.",
+        sources: [VERKADA_GH_THUMBNAILS_2021, VERKADA_GH_THUMBNAILS_2018],
+        practice: { label: 'Virtualized list: 10,000 rows, twenty nodes', path: '/react/coding/react-virtualized-list-recycling' },
       },
       {
         id: 'dashboard-with-filters',
@@ -22517,7 +24442,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     variants: [
       {
         title: 'Front End track and frontend-leaning loops, experienced, 2022 to 2026',
-        note: "Notion's Front End guide gives the 2026 rounds; accounts from 2022 to 2026 fill them in, and the round that accounts before 2026 describe and the Front End guide does not list is marked as such.",
+        note: "Notion's Front End guide gives the 2026 rounds; accounts from 2022 to 2026 fill them in, and the round that accounts before 2026 describe and the Front End guide does not list is marked as such. One take-home, known from solutions published in 2021 and 2023, is in the question list rather than in this table, because the roles that got it are not stated.",
         stages: [
           {
             stage: 'Recruiter call',
@@ -22688,6 +24613,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     ],
     // Removed on 2026-11-28 as outside frontend: the document store classes and the topological sort, both in the
     // general group.
+    // Added 2026-12-24: the university search page. It has no round, as no account places it in a loop, and no answer
+    // guide: it leads to its two exercises.
     questions: [
       {
         id: 'stop-re-renders',
@@ -22816,6 +24743,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [NOTION_TA_685C6E6A_2024],
         practice: { label: 'Event log from a design spec', path: '/react/coding/react-event-log-design-spec' },
         answerGuide: 'ui-from-a-screenshot',
+      },
+      {
+        id: 'university-search-page',
+        kind: 'UI build',
+        topic: 'University search page take-home',
+        question:
+          'Turn a design file into a responsive page: a header with navigation, a hero banner, a search field and a grid with a card for each US university in the CSV file you are given. Typing in the field narrows the cards. One candidate finished the take-home in about two hours and noted that the brief leaves open how the search should behave. Solutions were published from 2021 to 2023, and which roles got the task is not stated.',
+        sources: [NOTION_GH_UNIVERSITY_SEARCH_2023, NOTION_GH_UNIVERSITY_SEARCH_2021],
+        practice: { label: 'Camera dashboard: combined filters, empty state and a responsive grid', path: '/react/coding/react-dashboard-with-filters' },
+        premiumTask: { label: 'Filterable, searchable user list', path: '/react/coding/react-filterable-user-list' },
       },
       {
         id: 'debugging-round',
@@ -23067,7 +25004,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
     ],
     // Removed on 2026-11-28 as outside frontend: the account transfers above a floor, the number triangle path and the
-    // connected components count.
+    // connected components count. Added on 2026-12-23: the receipt entries page and two questions of the 2021 loop. That
+    // loop's questions on webpack and micro-frontends followed on 2026-12-24, each with a similar exercise, and React 17
+    // once it had a page of its own. The second round also went into Node memory leaks (backend) and security (no
+    // question given); neither is a row.
     questions: [
       {
         id: 'fetch-process-and-show-data',
@@ -23160,6 +25100,68 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'Ambiguous real-world problems scoped out loud and mapped to data structures, usually without code: Airwallex\'s own example is the fastest way to cross a city. A 2022 account was asked to explain how a CD player works, and a 2023 senior frontend final in Sydney ended with brain teasers; neither account says how the question was handled.',
         sources: [AIRWALLEX_T5_2023, AIRWALLEX_S2_2022, AIRWALLEX_GETTING_HIRED],
         answerGuide: 'ambiguous-problem-to-data-structure',
+      },
+      {
+        id: 'receipt-entries-page',
+        kind: 'React build',
+        topic: 'Receipt entries page',
+        question:
+          'Build an entries page that reads like a receipt: a table of names and amounts, and a form that adds a row. The notes put styling second, leave virtualization aside and trust the input at first, with validation as the next step. The task is known only from a public code sandbox of November 2026 that carries the name of an Airwallex frontend interview, so it may be a rehearsal rather than a live round.',
+        sources: [AIRWALLEX_GH_SANDBOX_2026],
+        practice: { label: 'Form and table (React)', path: '/react/coding/react-form-and-table' },
+      },
+      {
+        id: 'react-17-changes',
+        round: 'Technical round 1',
+        kind: 'React concepts',
+        topic: 'What React 17 changed',
+        question: 'What is new in React 17? It was the current version when the first round of a 2021 loop asked this.',
+        open: true,
+        sources: [AIRWALLEX_GH_NOTES_2021],
+        practice: { label: "What's new in React 17", path: '/react/trivia/react-17-whats-new' },
+      },
+      {
+        id: 'class-and-function-components',
+        round: 'Technical round 1',
+        kind: 'React concepts',
+        topic: 'Class and function components',
+        question:
+          'Compare class components with function components: do they differ in memory use and in performance? It comes from the first round of a 2021 loop, which asked no frontend basics and no algorithm.',
+        open: true,
+        sources: [AIRWALLEX_GH_NOTES_2021],
+        practice: { label: 'Function versus class components', path: '/react/trivia/react-functional-vs-class-components' },
+      },
+      {
+        id: 'webpack',
+        round: 'Technical round 1',
+        kind: 'Web fundamentals',
+        topic: 'Webpack, loaders and plugins',
+        question:
+          'How does webpack work, have you written a loader or a plugin of your own, and how would you make it perform better? The first round of a 2021 loop asked all three.',
+        open: true,
+        sources: [AIRWALLEX_GH_NOTES_2021],
+        practice: { label: 'Webpack 4 to 5, and Vite', path: '/javascript/trivia/js-webpack-5-vs-4-and-vite' },
+      },
+      {
+        id: 'micro-frontends',
+        round: 'Technical round 1',
+        kind: 'Frontend system design',
+        topic: 'Micro-frontends',
+        question:
+          'What do you know about micro-frontends? In the first of two rounds in 2021 the candidate read this as a question about sharing a common library between several apps. The second round came back to the subject and to the problems it brings; the team used single-spa.',
+        sources: [AIRWALLEX_GH_NOTES_2021],
+        practice: { label: 'Code splitting and module federation', path: '/react/trivia/react-code-splitting-module-federation' },
+        premiumTask: { label: 'Design a hotel search page frontend for several teams', path: '/system-design/hotel-search-page-frontend' },
+      },
+      {
+        id: 'base-component-design',
+        round: 'Technical round 2',
+        kind: 'Frontend system design',
+        topic: 'Designing base components',
+        question:
+          "How do you approach the design of base components, the ones the rest of the interface is built from? In 2021 it followed questions on the candidate's own projects, in the second of two rounds.",
+        sources: [AIRWALLEX_GH_NOTES_2021],
+        practice: { label: 'Component-driven design system architecture', path: '/system-design/component-design-system-architecture' },
       },
       {
         id: 'tic-tac-toe-with-ai',
@@ -23711,15 +25713,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   rippling: {
     summary:
-      "Rippling's engineering interview kit lists a technical screen run as pair programming, a departmental screen with the hiring manager, two coding rounds and a system design round, and its kit for all roles adds a recruiter screen and a behavioural panel. Frontend and frontend-leaning accounts from 2024 to 2026 follow that outline: a technical screen that was either a React list growing into infinite scroll or a key-value store with transactions, a hiring manager conversation, and an onsite of web fundamentals, frontend system design and an algorithm round.",
+      "Rippling's engineering interview kit lists a technical screen run as pair programming, a departmental screen with the hiring manager, two coding rounds and a system design round, and its kit for all roles adds a recruiter screen and a behavioural panel. Frontend and frontend-leaning accounts from 2024 to 2026 follow that outline: a technical screen that was either a React list growing into infinite scroll or a key-value store with transactions, a hiring manager conversation, and an onsite of web fundamentals, frontend system design and an algorithm round. Frontend loops from 2020 to 2022 opened with JavaScript and CSS fundamentals instead.",
     caveat:
-      'Only one experienced frontend loop is public in full, a 2024 US loop for a full-stack role with a frontend focus, and a 2025 account adds the list of onsite rounds. Rippling posts most frontend work under full-stack titles, so a screen can lean towards the backend. Question-bank items and early-career rows sit in groups of their own, and general engineering loops inform only the notes.',
+      'Only one recent frontend loop for experienced candidates is public in full, a 2024 US loop for a full-stack role with a frontend focus, and a 2025 account adds the list of onsite rounds. Rippling posts most frontend work under full-stack titles, so a screen can lean towards the backend. More than half of the questions come from 2018 to 2022, and those rounds may have changed since. Question-bank items and early-career rows sit in groups of their own, and general engineering loops inform only the notes.',
     checkedAt: '2026-12-15',
     sourceDisplay: 'year',
     variants: [
       {
         title: 'Experienced frontend and frontend-leaning full-stack roles, 2024 to 2026',
-        note: 'Most accounts are mid-level or senior, in the United States or India, and loops differ by team: in a 2024 loop the hiring manager call doubled as team matching. General engineering loops from 2025 and 2026 describe an opt-in AI-assisted coding format; no frontend account mentions it.',
+        note: 'Most accounts are mid-level or senior, in the United States or India, and loops differ by team: in a 2024 loop the hiring manager call doubled as team matching. General engineering loops from 2025 and 2026 describe an opt-in AI-assisted coding format; no frontend account mentions it. The JavaScript coding, hiring manager and frontend system design stages also draw on loops from 2020 to 2022.',
         stages: [
           {
             stage: 'Recruiter screen',
@@ -23739,9 +25741,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Hiring manager (departmental screen)',
             format:
-              'Officially a talk with the hiring manager about the role, the team and the company, and Rippling publishes nine leadership principles for behavioural preparation. In a 2024 loop it covered one project in depth and career goals: the first call came from a backend team the candidate had been moved to and ended on team fit, and a second call, with a frontend team, went through. A 2025 frontend candidate was told the onsite held four rounds: web fundamentals, the hiring manager, frontend system design and algorithms.',
+              'Officially a talk with the hiring manager about the role, the team and the company, and Rippling publishes nine leadership principles for behavioural preparation. In a 2024 loop it covered one project in depth and career goals: the first call came from a backend team the candidate had been moved to and ended on team fit, and a second call, with a frontend team, went through. A 2025 frontend candidate was told the onsite held four rounds: web fundamentals, the hiring manager, frontend system design and algorithms. In loops of 2020 and 2021 this round also set a coding problem on hierarchical data.',
             appliesTo: 'All candidates',
-            sources: [RIPPLING_ENG_KIT, RIPPLING_LIFE, RIPPLING_S12_2024, RIPPLING_S14_2025],
+            sources: [RIPPLING_ENG_KIT, RIPPLING_LIFE, RIPPLING_S12_2024, RIPPLING_S14_2025, RIPPLING_GD_MAY_2021, RIPPLING_GD_SEP_2020],
             practice: { label: 'Hiring manager questions and story drill', path: '/companies/rippling/preview', fragment: 'rippling-round-onsite-and-hiring-manager', drill: true },
           },
           {
@@ -23754,9 +25756,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Frontend system design',
             format:
-              'Officially a design that meets a set of requirements and is compared with other approaches; the tips ask for fault tolerance, high availability and scale, and nothing in it is frontend-specific. Frontend accounts from 2024 describe image sites, one of them a marketplace, and the first-hand candidate followed a standard frontend design framework.',
+              "Officially a design that meets a set of requirements and is compared with other approaches; the tips ask for fault tolerance, high availability and scale, and nothing in it is frontend-specific. Frontend accounts from 2024 describe image sites, one of them a marketplace, and the first-hand candidate followed a standard frontend design framework. In a 2021 senior loop, the second of three rounds asked for a component's API instead.",
             appliesTo: 'Candidates at the onsite',
-            sources: [RIPPLING_ENG_KIT, RIPPLING_S12_2024, RIPPLING_U9_2024],
+            sources: [RIPPLING_ENG_KIT, RIPPLING_S12_2024, RIPPLING_U9_2024, RIPPLING_GD_MAY_2021],
             practice: { label: 'Infinite scroll system design (free)', path: '/system-design/infinite-scroll-list' },
           },
           {
@@ -23770,18 +25772,36 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'JavaScript coding',
             format:
-              'Where a loop asks for it, async utilities in plain JavaScript: a memoize for callback-style functions in a 2025 senior round, and a task runner with a concurrency limit, an event emitter, throttle, flatten and bind in question banks. Where this sits in the loop is not clear.',
+              'Where a loop asks for it, JavaScript without a framework. Recent senior accounts have async utilities: a memoize for callback-style functions, and a map that keeps only a few tasks running. Question banks add an event emitter, throttle and flatten. Where this sits in a loop today is not clear. From 2020 to 2022 it was the first technical round, an hour and a half in one senior loop, on output snippets, closures, currying and CSS.',
             appliesTo: 'Some loops',
-            sources: [RIPPLING_ENG_KIT, RIPPLING_S13_2025, RIPPLING_S4_BANK, RIPPLING_LIST_JS],
+            sources: [
+              RIPPLING_ENG_KIT,
+              RIPPLING_S13_2025,
+              RIPPLING_S10_2025,
+              RIPPLING_S4_BANK,
+              RIPPLING_LIST_JS,
+              RIPPLING_GD_JUL_2022,
+              RIPPLING_S16_2022,
+              RIPPLING_S15_2022,
+              RIPPLING_GD_MAY_2021,
+              RIPPLING_GD_SEP_2020,
+              RIPPLING_GD_MAY_2020,
+            ],
             practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
           },
         ],
       },
     ],
-    // Not rows (record P1.5): a 2026 prep note and an undated senior account that name tasks too briefly, and the
-    // loops from 2018 to 2022; the guide's source boundary carries them as notes. General loops' algorithm rows stay
-    // in the record. In the question-bank and early-career groups a row with a Premium task is locked (owner, 12-17);
-    // the rest stay open and link free practice or none.
+    // The rows from `concurrency-limited-task-runner` to `hocs-refs-imperative-handle` joined the headline rows on
+    // 2026-12-23. Loops from 2020 to 2022 had been notes only; now they give a row where the catalog has the exercise,
+    // and two question-bank rows, the task runner and bind, moved up because an account describes each.
+    // `component-api-design` followed on 2026-12-24 with a similar exercise; the same candidate's forum post (S17)
+    // remembers it as a generic tabs or accordion component. Later that day came two with exercises of their own: the
+    // same candidate's div to centre, and the seat booking take-home of 2018, which closes the headline rows and names
+    // no round because the table has no take-home stage. Still notes, in the guide's source boundary: a 2026 prep note
+    // that names its task too briefly, and from the older loops debounce, a level-by-level flatten, flex widths and a
+    // Redux-like store. General loops' algorithm rows stay in the record. In the question-bank and early-career groups a
+    // row with a Premium task is locked (owner, 12-17); the rest stay open and link free practice or none.
     questions: [
       {
         id: 'pagination-and-promises-topics',
@@ -23891,13 +25911,220 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'concurrency-limited-task-runner',
+        round: 'JavaScript coding',
         kind: 'JavaScript',
         topic: 'Task runner with a limit',
-        question: 'Write an async task runner that lets at most n tasks run at once and queues the rest until a slot frees.',
-        audience: 'question-bank',
-        sources: [RIPPLING_S4_BANK],
+        question:
+          'Write an async task runner that lets at most n tasks run at once and queues the rest until a slot frees. A senior account had it as a map with a limit, then asked what changes when tasks of different lengths arrive every second, and which to start first when several could run side by side.',
+        sources: [RIPPLING_S10_2025, RIPPLING_S4_BANK],
         practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
         answerGuide: 'concurrency-limited-task-runner',
+      },
+      {
+        id: 'memoize-function',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Memoize a function',
+        question:
+          'Write a memoize function. In a 2022 senior round it had to count the calls and return the first result every time. Another senior account raised it in steps, from numbers to strings to objects, where the same keys in another order still had to hit the cache.',
+        sources: [RIPPLING_S10_2025, RIPPLING_GD_JUL_2022],
+        practice: { label: 'Memoization', path: '/javascript/coding/js-memoize-function' },
+      },
+      {
+        id: 'web-performance-and-caching',
+        round: 'Technical screen',
+        kind: 'Web fundamentals',
+        topic: 'Web performance and caching',
+        question: 'A senior first round that went from past projects to web performance, and to caching above all.',
+        promptNotShared: true,
+        open: true,
+        sources: [RIPPLING_S10_2025],
+        practice: { label: 'HTTP caching and 304 responses', path: '/javascript/trivia/http-caching-basics' },
+      },
+      {
+        id: 'modal-closed-by-a-click',
+        round: 'JavaScript coding',
+        kind: 'UI build',
+        topic: 'Modal that closes on a click',
+        question: 'You are building a modal that should close when the user clicks anywhere on the screen. How would you implement that?',
+        sources: [RIPPLING_GD_JUL_2022],
+        practice: { label: 'Dialog and tooltips through portals', path: '/react/coding/react-modal-tooltip-portal' },
+      },
+      {
+        id: 'component-api-design',
+        round: 'Frontend system design',
+        kind: 'Frontend system design',
+        topic: 'Component API design',
+        question:
+          'How would you design a component such as a tab bar or an autocomplete? You describe its API, and no code is needed. A 2021 senior loop asked this in the second of its three rounds, which also covered React hooks and how the candidate thinks while reviewing code.',
+        sources: [RIPPLING_GD_MAY_2021],
+        practice: { label: 'Select with compound components', path: '/react/coding/react-select-compound-api' },
+      },
+      {
+        id: 'currying-two-ways',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Currying',
+        question: 'What are the two ways to implement currying? Write out an example of each. Two other candidates had to write a curry function from scratch.',
+        sources: [RIPPLING_GD_JUL_2022, RIPPLING_S15_2022, RIPPLING_GD_MAY_2021],
+        practice: { label: 'Curry function', path: '/javascript/coding/js-curry-function' },
+      },
+      {
+        id: 'real-uses-of-closures',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Real uses of closures',
+        question: 'When would you use a closure in real life? Give a few examples.',
+        open: true,
+        sources: [RIPPLING_GD_JUL_2022, RIPPLING_GD_MAY_2021],
+        practice: { label: 'Explain closures', path: '/javascript/trivia/js-closures' },
+      },
+      {
+        id: 'immutability',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Immutability',
+        question: 'Describe immutability and say why it matters, with an example.',
+        open: true,
+        sources: [RIPPLING_GD_JUL_2022],
+        practice: { label: 'References and Object.freeze', path: '/javascript/trivia/js-mutability-vs-immutability' },
+      },
+      {
+        id: 'optimising-javascript-performance',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Optimising JavaScript performance',
+        question: 'What different things could you do to make JavaScript perform better?',
+        open: true,
+        sources: [RIPPLING_GD_JUL_2022],
+        practice: { label: 'Performance profiling in browser DevTools', path: '/javascript/trivia/js-performance-profiling-workflow' },
+      },
+      {
+        id: 'scope-and-hoisting-output',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Scope and hoisting output',
+        question:
+          'Predict what short snippets print when the answer turns on scope, hoisting and how a variable was declared. A 2022 round worked closures and context into the same kind of snippet.',
+        promptNotShared: true,
+        open: true,
+        sources: [RIPPLING_S15_2022, RIPPLING_GD_SEP_2020, RIPPLING_GD_MAY_2020],
+        practice: { label: 'Predict var hoisting and function shadowing', path: '/javascript/trivia/js-var-hoisting-shadowing-output' },
+      },
+      {
+        id: 'this-and-arrow-functions',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'this and arrow functions',
+        question:
+          'Say what an object method that logs this.value prints, then keep the object as the context when the method runs later. Other first rounds had output snippets on this, and one of them on arrow functions too.',
+        sources: [RIPPLING_S16_2022, RIPPLING_S15_2022, RIPPLING_GD_SEP_2020],
+        practice: { label: 'Why this is undefined in a callback', path: '/javascript/trivia/js-this-keyword' },
+      },
+      {
+        id: 'implement-bind',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Function.prototype.bind',
+        question: 'Implement Function.prototype.bind yourself.',
+        open: true,
+        sources: [RIPPLING_S16_2022, RIPPLING_LIST_JS],
+        practice: { label: 'Implement Function.prototype.bind', path: '/javascript/coding/js-implement-bind' },
+      },
+      {
+        id: 'prototypes-and-inheritance',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Prototypes and inheritance',
+        question: 'How prototypes and inheritance work in JavaScript. In 2020 inheritance came as code whose output you had to predict.',
+        promptNotShared: true,
+        open: true,
+        sources: [RIPPLING_GD_MAY_2021, RIPPLING_GD_SEP_2020],
+        practice: { label: 'Prototypal inheritance', path: '/javascript/trivia/js-prototypal-inheritance' },
+      },
+      {
+        id: 'hierarchy-from-flat-records',
+        round: 'Hiring manager (departmental screen)',
+        kind: 'Algorithm',
+        topic: 'Hierarchy from flat records',
+        question:
+          'Records arrive as a flat list of objects that belong in a hierarchy. Work with them efficiently; the interviewer wanted optimised code, and one candidate took it as a topological sort.',
+        open: true,
+        sources: [RIPPLING_GD_MAY_2021, RIPPLING_GD_SEP_2020],
+        practice: { label: 'Build a tree from a flat list of nodes', path: '/javascript/coding/js-build-tree-from-flat-list' },
+      },
+      {
+        id: 'log-timeout-promise-order',
+        round: 'JavaScript coding',
+        kind: 'JavaScript',
+        topic: 'Order of log, timeout and promise',
+        question: 'A script has a plain log line, a log in a setTimeout callback and a callback on a promise that is already resolved. In what order do they run?',
+        open: true,
+        sources: [RIPPLING_GD_MAY_2020],
+        practice: { label: 'Predict the output of a nested microtask', path: '/javascript/trivia/js-event-loop-nested-microtask-output' },
+      },
+      {
+        id: 'css-position-values',
+        round: 'JavaScript coding',
+        kind: 'Web fundamentals',
+        topic: 'CSS position values',
+        question: 'Explain the values of the CSS position property. A 2022 candidate also had to give flex items different widths.',
+        open: true,
+        sources: [RIPPLING_S16_2022, RIPPLING_GD_SEP_2020],
+        practice: { label: 'Relative, absolute and fixed positioning', path: '/css/trivia/css-position-relative-absolute-fixed' },
+      },
+      {
+        id: 'css-specificity',
+        round: 'JavaScript coding',
+        kind: 'Web fundamentals',
+        topic: 'CSS specificity',
+        question: 'Which CSS rule wins? It came up in a first round made up mostly of predict-the-output questions.',
+        promptNotShared: true,
+        open: true,
+        sources: [RIPPLING_GD_SEP_2020],
+        practice: { label: 'Cascade, specificity and !important', path: '/css/trivia/css-cascade-order' },
+      },
+      {
+        id: 'centre-a-div',
+        round: 'JavaScript coding',
+        kind: 'Web fundamentals',
+        topic: 'Centring a div in a div',
+        question:
+          'Centre a div inside another div with CSS alone. Then the follow-up: the size of the inner div is not known in advance. A senior candidate met both in the first round of a 2021 loop.',
+        open: true,
+        sources: [RIPPLING_GD_MAY_2021],
+        practice: { label: 'Center a div when its size is unknown', path: '/css/coding/css-center-div-unknown-size' },
+      },
+      {
+        id: 'box-sizing-coding-question',
+        round: 'JavaScript coding',
+        kind: 'Web fundamentals',
+        topic: 'CSS box-sizing',
+        question: 'A CSS coding question that turns on box-sizing. The candidate thought nobody could answer it without having met the property before.',
+        promptNotShared: true,
+        open: true,
+        sources: [RIPPLING_GD_MAY_2020],
+        practice: { label: 'The box model and box-sizing', path: '/css/trivia/css-box-model' },
+      },
+      {
+        id: 'hocs-refs-imperative-handle',
+        round: 'JavaScript coding',
+        kind: 'React concepts',
+        topic: 'HoCs, refs and useImperativeHandle',
+        question: 'Higher-order components and refs in React, and a third topic the candidate wrote down as "imperativeLayout", most likely useImperativeHandle.',
+        promptNotShared: true,
+        open: true,
+        sources: [RIPPLING_GD_MAY_2020],
+        practice: { label: 'useImperativeHandle and refs', path: '/react/trivia/react-useimperativehandle-forwardref' },
+      },
+      {
+        id: 'seat-booking-take-home',
+        kind: 'UI build',
+        topic: 'Seat booking take-home',
+        question:
+          'Build a page that books cinema seats. Enter a name and how many seats you need, then pick exactly that many from rows that show which seats are free, chosen and taken. A confirmed booking joins a list, and its seats are still taken after a reload. Two candidates published this take-home in April and May 2018 without its brief, so this is what they built, not what was asked.',
+        sources: [RIPPLING_GH_SEATS_MAY_2018, RIPPLING_GH_SEATS_APR_2018],
+        practice: { label: 'Seat picker with saved bookings', path: '/react/coding/react-seat-picker' },
       },
       {
         id: 'event-emitter',
@@ -23926,16 +26153,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         audience: 'question-bank',
         sources: [RIPPLING_LIST_JS],
         practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
-      },
-      {
-        id: 'implement-bind',
-        kind: 'JavaScript',
-        topic: 'Function.prototype.bind',
-        question: 'Implement Function.prototype.bind yourself.',
-        open: true,
-        audience: 'question-bank',
-        sources: [RIPPLING_LIST_JS],
-        practice: { label: 'Implement Function.prototype.bind', path: '/javascript/coding/js-implement-bind' },
       },
       {
         id: 'file-explorer-tree',
@@ -24053,7 +26270,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     variants: [
       {
         title: 'Experienced frontend roles, 2022 to 2026',
-        note: "From 2017 to 2021 frontend candidates published a chat-app take-home built against a mock API, and DoorDash's 2021 post describes a coding round in which you add or change a feature in the app you built; no take-home is reported after 2021. The same post links an example coding question, the time spent in each room from enter and exit events, that no candidate reports. General and full-stack loops from 2025 and 2026 add a debugging round and a payments or donation design; no frontend-titled account describes either.",
+        note: "From 2017 to 2021 frontend candidates published a chat-app take-home built against a mock API, and the onsite of those years came back to the app; no take-home is reported after 2021. DoorDash's 2021 post links an example coding question, the time spent in each room from enter and exit events, that no candidate reports. General and full-stack loops from 2025 and 2026 add a debugging round and a payments or donation design; no frontend-titled account describes either.",
         stages: [
           {
             stage: 'Recruiter call',
@@ -24133,9 +26350,12 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     ],
     // Package of 2026-12-16 (record section 2): 9 headline rows, then five rows that rest only on a question bank
     // (moved out of the headline after the blind read, owner 12-18), the entry-level row and five general-loop rows.
+    // `types-of-testing` closed the headline rows on 2026-12-23. The two rows before it, on the candidate's own
+    // take-home, came on 2026-12-24 from loops of 2017 to 2021, each with a similar exercise. The two take-homes before
+    // them, the chat app and the 2021 bottom sheet, followed once each had an exercise of its own. They name no round,
+    // because the table has no take-home stage.
     // A grouped row with a Premium task or an answer guide is locked (owner, 12-17); the other grouped rows stay open
-    // and link free practice or none. Record rows 13 and 26 and the
-    // take-home loops are notes, not rows.
+    // and link free practice or none. Record rows 13 and 26 are notes, not rows.
     questions: [
       {
         id: 'render-images-from-an-api',
@@ -24235,6 +26455,53 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [DOORDASH_S33_2026, DOORDASH_S1_2026],
         practice: { label: 'Live delivery tracking over Server-Sent Events', path: '/react/coding/react-live-delivery-tracking-sse' },
         answerGuide: 'delivery-tracking-ai-session',
+      },
+      {
+        id: 'chat-app-take-home',
+        kind: 'UI build',
+        topic: 'Chat app take-home',
+        question:
+          'Build a chat app on a small API server that comes with the task, in any framework. A first screen takes a username. After it, a panel of fixed width shows who you are, how long you have been online and the rooms; the rest of the window is the chosen room, with its people and its messages from oldest to newest. Messages are read and posted room by room, and a new one scrolls the list to the bottom. A 2017 copy of the task allows about two hours and later ones three to six; solutions were judged on readable, testable code and on how the app is to use. Nothing after 2021 mentions it.',
+        sources: [DOORDASH_GD_MAR_2019, DOORDASH_GD_SEP_2017, DOORDASH_GH_CHAT_TAKE_HOME_2017],
+        practice: { label: 'Chat app with rooms over a small API', path: '/react/coding/react-chat-rooms' },
+      },
+      {
+        id: 'draggable-bottom-sheet',
+        kind: 'UI build',
+        topic: 'Draggable bottom sheet',
+        question:
+          'Build a bottom sheet that other screens can reuse. It is dismissed, collapsed or expanded, and a finger drags it from one state to another. Its content scrolls without moving the page behind it, a button closes it and a tap outside may too, the caller is told when it opens and closes, and it carries the ARIA attributes it needs. This take-home of 2021 allowed three to four hours and was set for a Design Technologist, not for a frontend engineer.',
+        sources: [DOORDASH_GH_BOTTOM_SHEET_2021],
+        practice: { label: 'Bottom sheet with drag and three positions', path: '/react/coding/react-bottom-sheet' },
+      },
+      {
+        id: 'extend-your-take-home',
+        round: 'Onsite: feature coding',
+        kind: 'Practical coding',
+        topic: 'Extending your take-home',
+        question:
+          "Go back to the app you built as your take-home and work on it at the onsite: add a feature, write a test or refactor. A call to explain its structure and trade-offs usually came first. In one 2017 loop most of the technical questions were about this app; in a 2021 loop extending it was one of four interviews on the final day. DoorDash's own post from 2021 describes the round too.",
+        sources: [DOORDASH_GD_MAY_2021, DOORDASH_GD_MAR_2019, DOORDASH_GD_SEP_2017, DOORDASH_GD_AUG_2017, DOORDASH_GH_CHAT_TAKE_HOME_2017, DOORDASH_PREP_2021],
+        practice: { label: 'Extend a React watchlist on a 35-minute clock', path: '/react/coding/react-watchlist-change-request' },
+      },
+      {
+        id: 'make-it-production-ready',
+        kind: 'Practical coding',
+        topic: 'Production readiness of a take-home',
+        question:
+          "Suppose the app from your take-home had to run in production: what would you rework, and what would you add? A 2021 candidate lists the question without saying which interview asked it. That loop had a call about the app's logic and architecture, then, on the final day, an interview that extended it.",
+        sources: [DOORDASH_GD_MAY_2021],
+        practice: { label: 'Defending and extending a take-home in review', path: '/react/trivia/react-take-home-table-review-questions' },
+      },
+      {
+        id: 'types-of-testing',
+        round: 'Onsite: domain knowledge',
+        kind: 'Web fundamentals',
+        topic: 'Types of testing',
+        question: 'What types of testing are you familiar with? The question comes from the onsite of a 2017 loop.',
+        open: true,
+        sources: [DOORDASH_GD_AUG_2017],
+        practice: { label: 'Unit vs integration tests', path: '/javascript/trivia/js-unit-vs-integration-testing' },
       },
       {
         id: 'product-cards-from-an-api',
@@ -24834,6 +27101,791 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         answerCheck:
           'Continuous learning: put the feedback in one sentence, then say what you changed because of it and how you know the change worked.',
       }, // D7
+    ],
+  },
+  visa: {
+    summary:
+      'Visa publishes five hiring steps for all roles: application review, a first talk with a recruiter, an assessment where the role needs one, two to four interview rounds of 30 to 60 minutes, and an offer. Frontend accounts from 2021 to 2026 fill in the middle: an online assessment in React, or a take-home, then rounds on React coding, concepts, design and behaviour.',
+    caveat:
+      "Visa's hiring pages do not mention frontend, and no account says which teams send a take-home. The last accounts of a whole loop are from 2024; those from 2025 and 2026 stop at the assessment, the take-home or one technical round. Treat the table as what was reported, not as a fixed order.",
+    checkedAt: '2026-12-24',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Experienced frontend engineers, 2021 to 2026',
+        note:
+          'The accounts behind this table that name a place are from the United States and Warsaw. Where candidates give a length, the process took two weeks, three weeks or two months. Visa prohibits AI in interviews and says it can end the interview and the application. In the assessment, use only what the invitation allows.',
+        stages: [
+          {
+            stage: 'Recruiter call',
+            format:
+              'One account puts it at about 30 minutes. Visa says the recruiter asks about your background, your goals, your right to work and your expected pay, and explains the next steps. One 2026 candidate in Warsaw was asked about experience, degree and past employers by mail.',
+            appliesTo: 'All roles, as Visa describes its steps',
+            sources: [VISA_CANDIDATE_JOURNEY, VISA_INITIAL_SCREENING, VISA_WARSAW_2026, VISA_AUSTIN_2025, VISA_WARSAW_STAFF_2024],
+          },
+          {
+            stage: 'Online assessment in React',
+            format:
+              "One small app, built in steps: show records, add one through a form, take the list from an API and page through it. One account gives a length: 90 minutes, proctored. A 2023 candidate only calls it a simple React app. Visa's page names HackerRank, with your camera on throughout; a 2026 candidate names CodeSignal. Your invitation says how long you have and what you may use.",
+            appliesTo: 'Some candidates; others get a take-home',
+            sources: [VISA_ASSESSMENTS, VISA_CANDIDATE_PRIVACY, VISA_STAFF_UI_2026, VISA_WARSAW_2026, VISA_WARSAW_STAFF_2024, VISA_SENIOR_2024, VISA_FRONT_END_DEC_2023],
+            practice: { label: 'Inventory table in four levels, 90 minutes on a clock', path: '/react/coding/react-inventory-table-four-levels' },
+          },
+          {
+            stage: 'Take-home',
+            format:
+              'A small app to build on your own. Two published projects list, add, edit and delete records (2021, 2024). Two are a tool for a design-system team that finds components from a description (2025). One candidate got the task after a 30-minute call, another after two talks with the team.',
+            appliesTo: 'Some teams, in place of the assessment',
+            sources: [VISA_GH_DESIGN_SYSTEM_A_2025, VISA_GH_DESIGN_SYSTEM_B_2025, VISA_AUSTIN_2025, VISA_GH_BOOKS_2024, VISA_LOS_ANGELES_2022, VISA_GH_CONTACTS_2021],
+            practice: { label: 'Bookings form and table: validation, sorting and removal', path: '/react/coding/react-form-and-table' },
+          },
+          {
+            stage: 'Team interview on the take-home',
+            format:
+              'The team goes through your project with you. One 2022 candidate had this interview; a 2025 candidate was told that a panel would follow the take-home.',
+            appliesTo: 'Some teams, after a take-home',
+            sources: [VISA_AUSTIN_2025, VISA_LOS_ANGELES_2022],
+            practice: { label: 'Defend and extend a files table in a take-home review', path: '/react/trivia/react-take-home-table-review-questions' },
+          },
+          {
+            stage: 'React coding round',
+            format:
+              "Build something small in React during the interview: in 2024 and 2026 that was a card, a calculator, or the task from the assessment again. The only account that gives a length says 60 minutes. Visa's advice for coding interviews: talk the solution through before you write it, ask whether the approach makes sense, and run the code early and often.",
+            appliesTo: 'Three candidates who passed the assessment',
+            sources: [VISA_INTERVIEWS, VISA_WARSAW_2026, VISA_WARSAW_STAFF_2024, VISA_SENIOR_2024],
+            practice: { label: 'Fetch and render a list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+          },
+          {
+            stage: 'Concepts round',
+            format:
+              '50 to 60 minutes on promises and async code, making a site faster, debounce, browser and HTTP caching, security, and what a snippet prints. In some loops it shares a round with coding.',
+            appliesTo: 'Five candidates, Senior and Staff among them',
+            sources: [VISA_SENIOR_2025, VISA_WARSAW_STAFF_2024, VISA_SENIOR_2024, VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+            practice: { label: 'Promise chains, async/await and callback hell', path: '/javascript/trivia/js-promises-async-await' },
+          },
+          {
+            stage: 'Design round',
+            format:
+              'Two accounts with little in common. One candidate designed an admin dashboard for managing users. The other had 50 minutes on server and client rendering, sign-in and TypeScript, with a short coding task.',
+            appliesTo: 'Two candidates, one of them for a Staff role',
+            sources: [VISA_WARSAW_STAFF_2024, VISA_FRONT_END_DEC_2023],
+            practice: { label: 'Admin console for managing users (system design)', path: '/system-design/admin-user-management-console' },
+          },
+          {
+            stage: 'Behavioural round',
+            format:
+              'About 50 minutes in one account: a conflict, a complex task, why Visa, how you collect feedback. Another 2023 candidate had a round with HR. Visa suggests the STAR method as one way to build an answer, and examples of about three to five minutes.',
+            appliesTo: "Two candidates; Visa's advice covers all roles",
+            sources: [VISA_INTERVIEWS, VISA_LEADERSHIP_PRINCIPLES, VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+            practice: {
+              label: 'Behavioural drill with the eight reported questions',
+              path: '/companies/visa/preview',
+              fragment: 'visa-round-behavioural-round',
+              drill: true,
+            },
+          },
+        ],
+      },
+      {
+        title: 'New graduates, general software loop, 2025',
+        note: 'Two accounts of general software loops, not frontend ones. One of them took three months.',
+        stages: [
+          {
+            stage: 'Phone screen and assessment',
+            format: 'A phone screen, then an online test. The account does not say what the test asked.',
+            appliesTo: 'One new graduate',
+            sources: [VISA_NEW_GRAD_MAR_2025],
+          },
+          {
+            stage: 'Technical rounds, manager and team match',
+            format: 'A hiring manager, two technical rounds with a small React build and an algorithm, and a team match at the end.',
+            appliesTo: 'Two new graduates',
+            sources: [VISA_NEW_GRAD_OCT_2025, VISA_NEW_GRAD_MAR_2025],
+            practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
+          },
+        ],
+      },
+    ],
+    // The fourteen counted rows first, then two of early-career loops and three of general loops. The first row is open, and so
+    // are the six counted rows and all five of other loops whose practice is free and whose accounts give nothing a lock would
+    // add. Row numbers of the draft and of the record are in the trailing comments.
+    questions: [
+      {
+        id: 'react-app-in-steps',
+        round: 'Online assessment in React',
+        kind: 'React build',
+        topic: 'React app built in steps',
+        question:
+          'Build one small React app in steps, on employee records. In 2024 a candidate had 90 proctored minutes and four levels: show an employee card; add a form that puts an employee in a department; load the departments, then the employees of each, from an API; move an employee from one department to another. In 2026 a candidate had four questions on CodeSignal: render an employee into a given HTML template; load employees from an API; add an employee; switch off the previous and next buttons at the ends of the list.',
+        sources: [VISA_STAFF_UI_2026, VISA_SENIOR_2024],
+        practice: { label: 'Inventory table in four levels (90 minutes; the same format on other data)', path: '/react/coding/react-inventory-table-four-levels' },
+        premiumTask: { label: 'Star catalogue in four levels (75 minutes; a second one for another day)', path: '/react/coding/react-star-catalogue-four-levels' },
+        answerGuide: 'app-in-steps-pacing',
+      }, // Q1, record rows 1, 20
+      {
+        id: 'task-board-by-status',
+        round: 'Online assessment in React',
+        kind: 'React build',
+        topic: 'Task board by status',
+        question:
+          "Build a task board. Show tasks from given JSON as cards in columns by status, and add a form that puts a new task in the To-do column. Then load the tasks from an API, with the users' names from a second endpoint, and say what you would change for a very long list. The same board came back in two of the three technical rounds after the assessment.",
+        sources: [VISA_WARSAW_STAFF_2024],
+        practice: { label: 'Issue board with columns and cards (it also moves cards, which the account does not mention)', path: '/react/coding/react-drag-drop-board' },
+        premiumTask: { label: 'Live task list over a mock API (the load, the form and the failed request, on one list)', path: '/react/coding/react-live-task-list' },
+        answerGuide: 'task-board-two-requests',
+      }, // Q2, record row 14
+      {
+        id: 'small-react-builds',
+        round: 'React coding round',
+        kind: 'React build',
+        topic: 'Small React builds: card, calculator',
+        question:
+          "Build something small in React during the interview. In 2026 a candidate made a card component that gets its data through props. In 2024 a candidate had 60 minutes for a calculator, to be kept modular and easy to extend; an employee card had been the first level of that candidate's assessment.",
+        sources: [VISA_WARSAW_2026, VISA_SENIOR_2024],
+        practice: { label: 'Calculator widget (40 minutes; the guide covers how to keep it easy to extend)', path: '/react/coding/react-calculator' },
+        premiumTask: { label: 'Feed card grid (20 minutes)', path: '/react/coding/react-feed-card-grid' },
+        answerGuide: 'card-and-calculator',
+      }, // Q3, record rows 2, 21
+      {
+        id: 'context-without-extra-renders',
+        round: 'React coding round',
+        kind: 'React build',
+        topic: 'Context without extra renders',
+        question:
+          'Share state through a Context provider, then stop the child components from rendering again when it changes. Also write a hook that forces a component to render.',
+        sources: [VISA_SENIOR_2024],
+        practice: {
+          label: 'useMemo by hand and a Context data provider (the forced render is in the guide only)',
+          path: '/react/coding/react-implement-usememo-context',
+        },
+        answerGuide: 'context-who-renders',
+      }, // Q4, record rows 23, 24
+      {
+        id: 'admin-dashboard-design',
+        round: 'Design round',
+        kind: 'Frontend system design',
+        topic: 'Admin dashboard design',
+        question:
+          'Design an admin dashboard for managing users: the roles and what each may see, a list of 10,000 to 20,000 users with search and pagination, adding a user, the architecture, and how it stays secure as it grows.',
+        sources: [VISA_WARSAW_STAFF_2024],
+        practice: { label: 'Admin console for managing 20,000 users (a written design page)', path: '/system-design/admin-user-management-console' },
+        answerGuide: 'admin-screen-in-fifty-minutes',
+      }, // Q5, record row 19
+      {
+        id: 'sign-in-and-access-control',
+        round: 'Design round',
+        kind: 'Web fundamentals',
+        topic: 'Sign-in and access control',
+        question: 'How would you sign users in with credentials? What separates authentication from authorisation, and how would you protect it?',
+        sources: [VISA_FRONT_END_DEC_2023],
+        practice: {
+          label:
+            'Component architecture of an authenticated web app (a written design page: route guards, a session that ends while someone writes, sign-out with several tabs open)',
+          path: '/system-design/authenticated-app-component-architecture',
+        },
+        premiumTask: {
+          label: 'Support console with role-aware routes (40 minutes; which pages a role may open, and the way back after sign-in; no password form)',
+          path: '/react/coding/react-role-aware-routes',
+        },
+        answerGuide: 'session-through-the-browser',
+      }, // Q6, record row 28
+      {
+        id: 'records-app-take-home',
+        round: 'Take-home',
+        kind: 'UI build',
+        topic: 'Records app take-home',
+        question:
+          'Build a small app that lists records and lets people add, view, edit and delete them, with a confirm step before a delete. The 2024 project is a book library in Angular with a small Express server that checks the input as well. The 2021 project is a contact list in React.',
+        sources: [VISA_GH_BOOKS_2024, VISA_GH_CONTACTS_2021],
+        practice: {
+          label: 'Bookings form and table (adding, checking and removing; editing a record is in the inventory table of question 1)',
+          path: '/react/coding/react-form-and-table',
+        },
+        premiumTask: {
+          label: "Defend and extend a files table in a take-home review (six questions with answers; the example is another company's take-home)",
+          path: '/react/trivia/react-take-home-table-review-questions',
+        },
+        answerGuide: 'records-app-small-and-finished',
+      }, // Q7, record row 26
+      {
+        id: 'design-system-take-home',
+        round: 'Take-home',
+        kind: 'UI build',
+        topic: 'Take-home for design-system roles',
+        question:
+          "Build a page where a developer describes a component in plain words and gets suggested components from a design system, with a live preview and the code. Both published versions use Visa's own design system, which is public. Both candidates wrote down their assumptions and shortcuts, what they would add with more time, and how they used AI.",
+        sources: [VISA_GH_DESIGN_SYSTEM_A_2025, VISA_GH_DESIGN_SYSTEM_B_2025],
+        practice: {
+          label: 'Component-driven design system architecture (a written design page; the search by description is in the guide only)',
+          path: '/system-design/component-design-system-architecture',
+        },
+        answerGuide: 'component-finder-rules-first',
+      }, // Q8, record row 4
+      {
+        id: 'callbacks-promises-async-await',
+        round: 'Concepts round',
+        kind: 'JavaScript',
+        topic: 'Callbacks, promises, async/await',
+        question: 'Explain callbacks, promises and async/await from the ground up.',
+        open: true,
+        sources: [VISA_SENIOR_2025, VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUL_2021],
+        practice: {
+          label: 'Why does my .then() get undefined? Promise chains, async/await and callback hell (a full written answer)',
+          path: '/javascript/trivia/js-promises-async-await',
+        },
+      }, // Q9, record row 12
+      {
+        id: 'make-a-site-faster',
+        round: 'Concepts round',
+        kind: 'Web fundamentals',
+        topic: 'Make a site faster',
+        question: 'How would you make a React app, or a plain JavaScript site, faster?',
+        open: true,
+        sources: [VISA_SENIOR_2025, VISA_FRONT_END_DEC_2023],
+        practice: { label: 'How to make a web page respond or load faster (a full written answer)', path: '/javascript/trivia/web-performance-optimize-load-time' },
+      }, // Q10, record row 11
+      {
+        id: 'what-a-snippet-prints',
+        round: 'Concepts round',
+        kind: 'JavaScript',
+        topic: 'What a snippet prints',
+        question: 'Say what a short JavaScript snippet prints. The 2025 account does not give the snippet; one from 2017 adds a number to a string.',
+        open: true,
+        sources: [VISA_SENIOR_2025, VISA_JUNIOR_2017],
+        practice: { label: 'What is type coercion in JavaScript? (a full written answer)', path: '/javascript/trivia/js-type-coercion' },
+      }, // Q11, record row 13
+      {
+        id: 'debounce-throttle-memoize',
+        round: 'Concepts round',
+        kind: 'JavaScript',
+        topic: 'Debounce, throttle, memoize',
+        question: 'Explain debounce and write it. One of the two candidates was also asked about throttle and wrote a memoize function whose cache lives in a closure.',
+        open: true,
+        sources: [VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+        practice: { label: 'Debounce function, against its checks', path: '/javascript/coding/js-debounce' },
+      }, // Q12, record rows 33, 36
+      {
+        id: 'redux-or-context',
+        round: 'Concepts round',
+        kind: 'React concepts',
+        topic: 'Redux or Context',
+        question: 'Redux or the Context API: when would you pick each? The 2021 account only names the two as topics.',
+        open: true,
+        sources: [VISA_SENIOR_2024, VISA_FRONT_END_JUL_2021],
+        practice: {
+          label: 'When does a React app need Redux? Local state, Context and external stores (a full written answer)',
+          path: '/react/trivia/react-state-management-redux',
+        },
+      }, // Q13, record row 22
+      {
+        id: 'typescript-versus-javascript',
+        round: 'Design round',
+        kind: 'JavaScript',
+        topic: 'TypeScript versus JavaScript',
+        question: 'What is the difference between TypeScript and JavaScript, and what does TypeScript give you?',
+        open: true,
+        sources: [VISA_FRONT_END_DEC_2023, VISA_LOS_ANGELES_2022],
+        practice: {
+          label: 'What TypeScript adds to JavaScript, and interface or type (a full written answer)',
+          path: '/javascript/trivia/js-typescript-interface-vs-type',
+        },
+      }, // Q14, record row 27
+      {
+        id: 'to-do-list-in-react',
+        round: 'Technical rounds, manager and team match',
+        kind: 'React build',
+        topic: 'To-do list in React',
+        question: 'Build a to-do list in React.',
+        open: true,
+        audience: 'early-career',
+        sources: [VISA_NEW_GRAD_MAR_2025],
+        practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
+      }, // Q15, record row 7
+      {
+        id: 'dashboard-in-react',
+        round: 'Technical rounds, manager and team match',
+        kind: 'React build',
+        topic: 'Dashboard in React',
+        question: 'Build a dashboard in React. The account does not say what it showed.',
+        open: true,
+        audience: 'early-career',
+        sources: [VISA_NEW_GRAD_OCT_2025],
+        practice: { label: 'Camera dashboard: filters, an empty state and a responsive grid', path: '/react/coding/react-dashboard-with-filters' },
+      }, // Q16, record row 3
+      {
+        id: 'react-component-lifecycle',
+        kind: 'React concepts',
+        topic: 'Lifecycle of a React component',
+        question: 'Explain the lifecycle methods of a React component.',
+        open: true,
+        audience: 'general',
+        sources: [VISA_GENERAL_APR_2025],
+        practice: { label: 'Functional and class components: what actually differs (a full written answer)', path: '/react/trivia/react-functional-vs-class-components' },
+      }, // Q17, record row 5
+      {
+        id: 'errors-in-a-react-app',
+        kind: 'React concepts',
+        topic: 'Errors in a React app',
+        question: 'How do you handle errors in a React app?',
+        open: true,
+        audience: 'general',
+        sources: [VISA_GENERAL_APR_2025],
+        practice: { label: 'Error boundaries, and what they do not catch (a full written answer)', path: '/react/trivia/react-error-boundaries-what-they-solve' },
+      }, // Q18, record row 6
+      {
+        id: 'live-visitor-count',
+        kind: 'Web fundamentals',
+        topic: 'Live visitor count',
+        question: 'Show the live number of visitors on a page without a refresh.',
+        open: true,
+        audience: 'general',
+        sources: [VISA_GENERAL_FEB_2025],
+        practice: { label: 'Server-Sent Events compared with WebSocket (a full written answer)', path: '/javascript/trivia/sse-vs-websocket-real-time' },
+      }, // Q19, record row 8
+    ],
+    // Open to everyone. Each check says what the answer should show; the drill under the behavioural round asks the same eight.
+    behaviouralQuestions: [
+      {
+        id: 'project-on-your-resume',
+        question: 'Walk me through a project on your resume.',
+        sources: [VISA_AUSTIN_2025, VISA_SENIOR_2025],
+        answerCheck: 'You say what the project was for, what was yours in it and what changed for its users, in about three minutes.',
+      }, // record row B1
+      {
+        id: 'why-visa',
+        question: 'Why Visa?',
+        sources: [VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+        answerCheck: 'You name something Visa builds or a payment problem you care about, and link it to work you have done.',
+      }, // record row B2
+      {
+        id: 'conflict-with-a-colleague',
+        question: 'Tell me about a conflict with a colleague.',
+        sources: [VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+        answerCheck:
+          "You give the other person's reasons fairly, then say what you did and what the two of you decided; one of Visa's principles is to encourage constructive debate.",
+      }, // record row B3
+      {
+        id: 'most-complex-task',
+        question: 'What was the most complex task you had, and how did you get through a topic that was hard for you?',
+        sources: [VISA_FRONT_END_DEC_2023],
+        answerCheck: 'You explain what made it hard in two sentences, then what you tried first, what failed and what you know now.',
+      }, // record row B4
+      {
+        id: 'values-and-goals',
+        question: 'What do you value at work, and what are your goals?',
+        sources: [VISA_FRONT_END_DEC_2023],
+        answerCheck: 'You name one value and a time you acted on it, and a goal that this role would move forward.',
+      }, // record row B5
+      {
+        id: 'collecting-feedback',
+        question: 'How do you collect feedback?',
+        sources: [VISA_FRONT_END_DEC_2023],
+        answerCheck: 'You describe one piece of feedback you asked for, who gave it and what you changed because of it.',
+      }, // record row B6
+      {
+        id: 'more-than-you-had-to',
+        question: 'How do you stand out, and when did you do more than you had to?',
+        sources: [VISA_FRONT_END_JUN_2023],
+        answerCheck: 'You pick one time you went past the task, and say why it was worth it and what it cost you.',
+      }, // record row B7
+      {
+        id: 'in-your-managers-place',
+        question: "What would you do in your manager's place?",
+        sources: [VISA_FRONT_END_JUN_2023],
+        answerCheck: 'You name one change you would make, who it would help and what you would ask before you made it.',
+      }, // record row B8
+    ],
+  },
+  deel: {
+    summary:
+      'Deel does not publish how it interviews engineers. Most accounts from 2022 to 2026 show the same outline: a recruiter call, a take-home, a technical interview of about an hour, and a talk with a manager or director. The culture talk is that same call in some accounts and one of its own in others.',
+    caveat:
+      'The order changes: one 2026 candidate began with the hiring manager, and another met a director in the third of five stages. For the online assessment, two short posts are all we have. Ask your recruiter which of these steps are in your own process.',
+    checkedAt: '2026-12-25',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend and senior frontend engineers, 2022 to 2026',
+        note:
+          'Accounts with and without "senior" in the title show the same steps, and none is from a staff engineer. Of the 24 candidates who give a length, 17 say two or three weeks; the shortest process took three days and the longest four weeks. Seven of the thirteen who name a place are in Latin America.',
+        stages: [
+          {
+            stage: 'Recruiter call',
+            format:
+              'About 30 minutes on your background, your reasons and your pay. Technical questions can come up this early: one candidate was asked how React renders components, another about TypeScript, and that one says the answers were scored with AI.',
+            appliesTo: 'Both titles; in 2026 one senior candidate met the hiring manager instead',
+            sources: [
+              DEEL_SOFTWARE_ENGINEER_2026,
+              DEEL_SENIOR_LAGOS_2026,
+              DEEL_RIO_2026,
+              DEEL_DEVELOPER_DEC_2025,
+              DEEL_FRONTEND_MAY_2025,
+              DEEL_LAGOS_2025,
+              DEEL_BENGALURU_2024,
+              DEEL_FRONT_END_JAN_2024,
+              DEEL_FRONTEND_SEP_2023,
+              DEEL_SENIOR_JAN_2023,
+              DEEL_DEVELOPER_AUG_2022,
+            ],
+          },
+          {
+            stage: 'Online assessment',
+            format:
+              'Two short posts mention one. A senior candidate passed it before the first round in 2026. A post from 2024 names HackerRank and 105 minutes, but no role. Neither says what it asks.',
+            appliesTo: 'Some candidates, one of them for a senior role',
+            sources: [DEEL_ASSESSMENT_2026, DEEL_ASSESSMENT_2024],
+          },
+          {
+            stage: 'Take-home',
+            format:
+              'An autocomplete in React and TypeScript with no other library. The brief plans up to 90 minutes of work. Candidates had between 48 hours and seven days to send it back. In sources up to July 2025 the brief also has a written part. Two accounts from 2026 mention a home task and give it no name.',
+            appliesTo: 'Both titles; most of the reviews mention one',
+            sources: [
+              DEEL_SENIOR_LAGOS_2026,
+              DEEL_RIO_2026,
+              DEEL_FORUM_AUG_2025,
+              DEEL_GH_JUL_2025,
+              DEEL_GH_JUN_2025,
+              DEEL_FRONTEND_MAY_2025,
+              DEEL_FRONT_END_NOV_2024,
+              DEEL_FRONTEND_OCT_2024,
+              DEEL_FRONTEND_APR_2024,
+              DEEL_GH_APR_2024,
+              DEEL_GH_MAR_2024,
+              DEEL_FRONTEND_DEC_2023,
+              DEEL_FRONTEND_SEP_2023,
+              DEEL_FRONTEND_JUL_2023,
+              DEEL_FRONTEND_APR_2023,
+              DEEL_SENIOR_JAN_2023,
+              DEEL_DEVELOPER_AUG_2022,
+              DEEL_SAO_PAULO_2022,
+            ],
+            practice: { label: 'Autocomplete search field (40 minutes, with checks)', path: '/react/coding/react-autocomplete-search-starter' },
+          },
+          {
+            stage: 'Technical interview',
+            format:
+              'About an hour, mostly questions on React and JavaScript. Six of the 17 candidates also talked about their take-home. One built a component and solved an algorithm in the same hour, and two had a live challenge in parts with React debugging in it. One 2026 candidate had to write code from memory, without documentation or AI.',
+            appliesTo: 'Both titles, and one software engineer',
+            sources: [
+              DEEL_SOFTWARE_ENGINEER_2026,
+              DEEL_SENIOR_LAGOS_2026,
+              DEEL_RIO_2026,
+              DEEL_SAO_PAULO_2026,
+              DEEL_SENIOR_SEP_2025,
+              DEEL_FRONTEND_MAY_2025,
+              DEEL_LAGOS_2025,
+              DEEL_SENIOR_DEC_2024,
+              DEEL_FRONTEND_OCT_2024,
+              DEEL_FRONTEND_DEC_2023,
+              DEEL_FRONTEND_SEP_2023,
+              DEEL_FRONTEND_APR_2023,
+              DEEL_BUENOS_AIRES_2023,
+              DEEL_FRONT_END_APR_2023,
+              DEEL_SENIOR_SEP_2022,
+              DEEL_DEVELOPER_AUG_2022,
+              DEEL_SAO_PAULO_2022,
+            ],
+            practice: {
+              label: 'One hour with short questions, a search bar and an easy algorithm, rehearsed',
+              path: '/react/trivia/react-phone-screen-search-bar-rehearsal',
+            },
+          },
+          {
+            stage: 'Engineering manager or director',
+            format:
+              'About 30 minutes on past work, motivation and pace. One 2024 candidate was turned down after a second talk with a manager, over doubts about motivation. In four accounts this call is also the culture talk.',
+            appliesTo: 'Both titles; one 2023 candidate met the CTO',
+            sources: [
+              DEEL_SOFTWARE_ENGINEER_2026,
+              DEEL_SENIOR_LAGOS_2026,
+              DEEL_SENIOR_AUG_2026,
+              DEEL_RIO_2026,
+              DEEL_SENIOR_DEC_2024,
+              DEEL_FRONTEND_OCT_2024,
+              DEEL_BRAZIL_2024,
+              DEEL_NEW_YORK_2024,
+              DEEL_FRONTEND_SEP_2023,
+              DEEL_FRONTEND_APR_2023,
+              DEEL_DEVELOPER_AUG_2022,
+            ],
+            practice: {
+              label: 'Behavioural drill with the six reported questions',
+              path: '/companies/deel/preview',
+              fragment: 'deel-round-manager-and-culture',
+              drill: true,
+            },
+          },
+          {
+            stage: 'Culture talk',
+            format:
+              'How you would act in a situation, the team and the values. One 2025 candidate had two of them, called "Elevate" and "Culture fit". Another had it with an employee.',
+            appliesTo: 'Some candidates; for others it is part of the call before',
+            sources: [DEEL_RIO_2026, DEEL_FRONTEND_MAY_2025, DEEL_BUENOS_AIRES_2023],
+            practice: {
+              label: 'Behavioural drill with the six reported questions',
+              path: '/companies/deel/preview',
+              fragment: 'deel-round-manager-and-culture',
+              drill: true,
+            },
+          },
+          {
+            stage: 'Offer',
+            format: 'One 2025 candidate had it two days after the last talk. Pay follows the country you live in.',
+            appliesTo: 'Candidates who passed; one of them spoke with the CTO in 2022',
+            sources: [DEEL_OFFER_2026, DEEL_FRONTEND_MAY_2025, DEEL_OFFER_DEC_2024, DEEL_OFFER_JAN_2024, DEEL_DEVELOPER_AUG_2022],
+          },
+        ],
+      },
+    ],
+    // The first row is open, and so are the nine whose practice is free and whose accounts give nothing a lock would add. Row
+    // numbers of the draft and of the record are in the trailing comments.
+    questions: [
+      {
+        id: 'autocomplete-take-home',
+        round: 'Take-home',
+        kind: 'React build',
+        topic: 'Autocomplete take-home',
+        question:
+          'Build an autocomplete in React and TypeScript, with no other library. An asynchronous function filters mock data, each suggestion highlights the part that matches, and you handle the edge cases. The brief asks for function components with hooks, basic CSS and a README, allows no state library, and counts a real API as a bonus.',
+        sources: [
+          DEEL_FORUM_AUG_2025,
+          DEEL_GH_JUL_2025,
+          DEEL_GH_JUN_2025,
+          DEEL_FRONTEND_OCT_2024,
+          DEEL_FRONTEND_APR_2024,
+          DEEL_GH_APR_2024,
+          DEEL_GH_MAR_2024,
+          DEEL_FRONTEND_DEC_2023,
+          DEEL_FRONTEND_JUL_2023,
+          DEEL_SENIOR_JAN_2023,
+          DEEL_DEVELOPER_AUG_2022,
+          DEEL_SAO_PAULO_2022,
+        ],
+        practice: {
+          label: 'Autocomplete search field (40 minutes, on a list of cities; Premium adds a timed mode of 45 minutes in which the requirements change)',
+          path: '/react/coding/react-autocomplete-search-starter',
+        },
+        premiumTask: {
+          label: 'Autocomplete engine in plain JavaScript (the part behind the field: the pause, the cache and the late replies)',
+          path: '/javascript/coding/js-autocomplete-engine',
+        },
+        answerGuide: 'autocomplete-in-ninety-minutes',
+      }, // Q1, record row 10
+      {
+        id: 'defend-and-extend-take-home',
+        round: 'Technical interview',
+        kind: 'Practical coding',
+        topic: 'Defend and extend your take-home',
+        question:
+          'Walk the interviewers through your take-home, say what you would improve with more time, and extend it. Two candidates in 2023 were asked how they would improve their code, and a third how to extend a component. Three more, the last in August 2026, say that the interview went through their solution and name no question.',
+        sources: [DEEL_SENIOR_LAGOS_2026, DEEL_LAGOS_2025, DEEL_SENIOR_DEC_2024, DEEL_FRONTEND_DEC_2023, DEEL_FRONTEND_APR_2023, DEEL_FRONT_END_APR_2023],
+        practice: {
+          label: 'Defend and extend an autocomplete take-home (a written answer: eight things a reviewer tries, a finished project with its README, and what to say)',
+          path: '/react/trivia/react-take-home-autocomplete-review-questions',
+        },
+        premiumTask: { label: 'Invite chips input (the extension to practise: several choices in one field)', path: '/react/coding/react-chips-input-autocomplete' },
+        answerGuide: 'take-home-talk',
+      }, // Q2, record rows 26, 30
+      {
+        id: 'written-react-questions',
+        round: 'Take-home',
+        kind: 'React concepts',
+        topic: 'The eleven written questions',
+        question:
+          'Answer eleven short questions in writing and from memory: ten on React, one on errors in asynchronous code. They cover pure components, context, passing information to a parent, re-renders, fragments, higher-order components, setState, class and function components, styling, and HTML that comes from the server. One account gives 45 minutes for all of them.',
+        sources: [DEEL_GH_JUL_2025, DEEL_FRONTEND_APR_2024, DEEL_GH_MAR_2024, DEEL_SENIOR_JAN_2023, DEEL_DEVELOPER_AUG_2022],
+        practice: {
+          label: 'Why a component re-renders although its props stayed the same (the questions on pure components and re-renders)',
+          path: '/react/trivia/react-rerender-decision-and-render',
+        },
+        answerGuide: 'written-part-answers',
+      }, // Q3, record rows 11-21
+      {
+        id: 'live-react-debugging',
+        round: 'Technical interview',
+        kind: 'React debugging',
+        topic: 'Live React debugging',
+        question:
+          'Find out why a React component misbehaves, and fix it while the interviewers watch. In 2025 this was one of four parts of a live challenge, next to questions, design systems and a TypeScript problem. In 2026 a software engineer had it in the technical interview.',
+        promptNotShared: true,
+        sources: [DEEL_SOFTWARE_ENGINEER_2026, DEEL_SENIOR_SEP_2025],
+        practice: { label: 'Debug a product search (four bug reports and one small feature)', path: '/react/coding/react-debug-api-misuse' },
+        premiumTask: { label: 'Debug a transcript highlight (four more bugs, among them a timer and a late reply)', path: '/react/coding/react-debug-transcript-sync' },
+        answerGuide: 'react-bug-hunt',
+      }, // Q4, record row 3
+      {
+        id: 'useeffect-and-its-problems',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'useEffect and what it can break',
+        question:
+          'What is useEffect for, and which problems can it cause? In February 2026 a candidate had to explain hooks such as useEffect from memory, without documentation or AI. A software engineer whose account is from September was asked about the problems.',
+        sources: [DEEL_SOFTWARE_ENGINEER_2026, DEEL_SAO_PAULO_2026],
+        practice: {
+          label: 'Effect setup and cleanup under Strict Mode (one connection that opens, closes and never doubles)',
+          path: '/react/coding/react-use-effect-once',
+        },
+        premiumTask: { label: 'Debug a component that renders twice (an effect that should not be there)', path: '/react/coding/react-debug-double-render' },
+        answerGuide: 'effects-from-memory',
+      }, // Q5, record row 1
+      {
+        id: 'memoization-and-usecallback',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Memoization and useCallback',
+        question: 'Explain memoization. Where would you use useCallback, and how? The first question is from 2026, the second from the live challenge of 2025.',
+        sources: [DEEL_SENIOR_LAGOS_2026, DEEL_SENIOR_SEP_2025],
+        practice: { label: 'Write useMemo yourself, then a Context provider that uses it', path: '/react/coding/react-implement-usememo-context' },
+        premiumTask: { label: 'Memoize a function in plain JavaScript (the same idea without React)', path: '/javascript/coding/js-memoize-function' },
+        answerGuide: 'memoization-out-loud',
+      }, // Q6, record rows 5, 9
+      {
+        id: 'slow-tables-and-large-data',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Slow tables and large data',
+        question:
+          'How would you make a slow table faster? One candidate got this question in 2024. Two candidates in 2023 name only the topics: performance in React, and a large amount of data that comes from the backend.',
+        sources: [DEEL_FRONTEND_OCT_2024, DEEL_FRONTEND_SEP_2023, DEEL_FRONTEND_APR_2023],
+        practice: { label: 'Virtualized list: 10,000 rows, twenty nodes (30 minutes; only the rows in view)', path: '/react/coding/react-virtualized-list-recycling' },
+        premiumTask: {
+          label: 'Cursor-paged list with infinite scroll (45 minutes; the data arrives page by page)',
+          path: '/react/coding/react-cursor-list-infinite-scroll',
+        },
+        answerGuide: 'slow-table-answer',
+      }, // Q7, record rows 24, 27, 31
+      {
+        id: 'virtual-dom-and-reconciliation',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Virtual DOM and reconciliation',
+        question:
+          'How does React get from a change of state to the screen? One candidate was asked about the virtual DOM, one about reconciliation, and one how React renders components; that last question came in the first call.',
+        open: true,
+        sources: [DEEL_FRONTEND_OCT_2024, DEEL_BRAZIL_2024, DEEL_BENGALURU_2024],
+        practice: { label: 'Reconciliation and the diffing algorithm (a written answer)', path: '/react/trivia/react-diffing-algorithm' },
+      }, // Q8, record row 23
+      {
+        id: 'event-loop',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Event loop',
+        question: 'Explain the event loop.',
+        open: true,
+        sources: [DEEL_SENIOR_LAGOS_2026],
+        practice: { label: 'Event loop visualizer: predict the order, then watch it run', path: '/javascript/trivia/js-event-loop' },
+      }, // Q9, record row 4
+      {
+        id: 'hoisting',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Hoisting',
+        question: 'Explain hoisting.',
+        open: true,
+        sources: [DEEL_SENIOR_LAGOS_2026],
+        practice: { label: 'Hoisting and the temporal dead zone (a written answer)', path: '/javascript/trivia/js-hoisting' },
+      }, // Q10, record row 6
+      {
+        id: 'promises',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Promises',
+        question: 'What is a promise? The account comes from a software engineer.',
+        open: true,
+        sources: [DEEL_SOFTWARE_ENGINEER_2026],
+        practice: { label: 'Promises, async/await and a .then() that gets undefined (a written answer)', path: '/javascript/trivia/js-promises-async-await' },
+      }, // Q11, record row 2
+      {
+        id: 'lazy-loading',
+        round: 'Technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Lazy loading',
+        question: 'Explain lazy loading.',
+        open: true,
+        sources: [DEEL_SAO_PAULO_2026],
+        practice: { label: 'Lazy loading by hand, with IntersectionObserver (a written answer)', path: '/javascript/trivia/js-lazy-loading-intersection-observer' },
+      }, // Q12, record row 7
+      {
+        id: 'typescript-interface-or-type',
+        round: 'Recruiter call',
+        kind: 'JavaScript',
+        topic: 'TypeScript: interface or type',
+        question: 'What is the difference between an interface and a type in TypeScript?',
+        open: true,
+        sources: [DEEL_DEVELOPER_DEC_2025],
+        practice: { label: 'Interface or type, and what TypeScript adds to JavaScript (a written answer)', path: '/javascript/trivia/js-typescript-interface-vs-type' },
+      }, // Q13, record row 8
+      {
+        id: 'what-a-snippet-prints',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'What a snippet prints',
+        question: 'Say what a few small snippets print. The account does not give the snippets.',
+        open: true,
+        sources: [DEEL_FRONTEND_MAY_2025],
+        practice: { label: 'Predict var hoisting and function shadowing, then run the snippets', path: '/javascript/trivia/js-var-hoisting-shadowing-output' },
+      }, // Q14, record row 22
+      {
+        id: 'lifecycle-and-class-components',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Lifecycle and class components',
+        question: 'Talk through the lifecycle methods of a React component. The 2022 account names class and function components as the topic.',
+        open: true,
+        sources: [DEEL_FRONTEND_OCT_2024, DEEL_SENIOR_SEP_2022],
+        practice: { label: 'Class and function components: what really differs (a written answer)', path: '/react/trivia/react-functional-vs-class-components' },
+      }, // Q15, record rows 25, 19
+      {
+        id: 'state-management-in-react',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'State management in React',
+        question: 'How do you manage state in a React app? The account gives it as a topic, next to caching.',
+        open: true,
+        sources: [DEEL_FRONTEND_SEP_2023],
+        practice: { label: 'Local state, Context or a store: when an app needs Redux (a written answer)', path: '/react/trivia/react-state-management-redux' },
+      }, // Q16, record rows 28, 29
+    ],
+    // Open to everyone. Each check says what the answer should show; the drill under the manager round asks the same six.
+    behaviouralQuestions: [
+      {
+        id: 'project-you-liked-least',
+        question: 'Which project did you like least, and why?',
+        sources: [DEEL_SENIOR_AUG_2026],
+        answerCheck: 'You pick a real project, say what made it hard without blaming a person, and name one thing you do differently since then.',
+      }, // record row B1
+      {
+        id: 'working-at-high-speed',
+        question: 'How do you feel about working at high speed?',
+        sources: [DEEL_PORTO_ALEGRE_2025],
+        answerCheck: 'You describe one fast delivery, what you left out to make the date and how you kept it safe; "Deel Speed" is one of the six values.',
+      }, // record row B2
+      {
+        id: 'why-deel',
+        question: 'What have you heard about Deel, and why do you want to work here?',
+        sources: [DEEL_SENIOR_DEC_2024, DEEL_FRONTEND_JUL_2023, DEEL_SENIOR_JAN_2023],
+        answerCheck:
+          'You say in one sentence what Deel sells, name one part of hiring or paying people abroad that interests you, and connect it to something you have built.',
+      }, // record row B3
+      {
+        id: 'career-in-a-few-years',
+        question: 'What would your ideal career look like in a few years?',
+        sources: [DEEL_NEW_YORK_2024],
+        answerCheck: 'You name a direction that this role moves forward, because doubts about motivation ended the process for the candidate who got this question.',
+      }, // record row B4
+      {
+        id: 'proud-of-earlier-work',
+        question: 'Tell us about something you are proud of from an earlier job.',
+        sources: [DEEL_BUENOS_AIRES_2023],
+        answerCheck: 'You give the result first, then your own part in it, then the decision that was hardest to make.',
+      }, // record row B5
+      {
+        id: 'why-a-developer',
+        question: 'Why did you become a developer?',
+        sources: [DEEL_FRONT_END_APR_2023],
+        answerCheck: 'You answer in under a minute with one moment that really happened, and end with what still holds your interest.',
+      }, // record row B6
     ],
   },
 };
