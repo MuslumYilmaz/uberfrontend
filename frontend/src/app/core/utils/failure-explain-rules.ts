@@ -12465,11 +12465,31 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-landing-page-design-spec-wide',
       title: 'Measure the wide layout',
-      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 1680 px wide with other texts, and the text of one card is very long. It measures where the hero, the cards and the numbers start, how wide they are, and where the cards end.'),
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 1680 px wide with other texts, and the text of one card is very long. It measures where the hero, the strip, the cards and the numbers start, how wide they are, how high the three cards are, and where they end.'),
       actions: [
         'Make the preview at least 1440 px wide; the dark bar says how wide it is. Then compare the edges of your content with those of the header.',
+        'Look at the hero. Do the picture and the text stand beside each other, or does one of them start below the other?',
         'Inspect the hero, a card and a number in the browser, and compare their widths and the spaces between them with the design.',
-        'Make one card text in `src/content.ts` twenty times as long. Look at the cards beside it and at the end of the long text.',
+        'Make one card text in `src/content.ts` twenty times as long, so that it is longer than your screen is high. Look at the cards beside it and at the end of the long text.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-1440',
+    questionId: 'react-landing-page-design-spec',
+    priority: 128,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A page exactly 1440 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-1440',
+      title: 'Look at the page at exactly 1440 px',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out exactly 1440 px wide, the first width with the wide layout. It measures where the hero, the cards and the numbers start and how wide they are.'),
+      actions: [
+        'Make the preview exactly 1440 px wide; the dark bar says how wide it is. Is the picture on the left and the text beside it, and are there three columns?',
+        'Make the preview slowly wider and narrower. At which width does your layout change?',
+        'Compare the left edges of the picture and the text with the two numbers that the page gives for 1440 px.',
       ],
       confidence: 0.78,
     }),
@@ -12494,6 +12514,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     }),
   },
   {
+    ruleId: 'react-landing-page-design-spec-320',
+    questionId: 'react-landing-page-design-spec',
+    priority: 118,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a page 320 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-320',
+      title: 'Make the phone narrower',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide. It looks for anything that is wider than the page, and then it measures the hero, a card and a number.'),
+      actions: [
+        'Make the preview 320 px wide. If the page scrolls sideways, find the first element that sticks out on the right.',
+        'Measure the space on the left and on the right of a card at 375 px and at 320 px. The design has one number for both.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-1000',
+    questionId: 'react-landing-page-design-spec',
+    priority: 116,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Between the two layouts']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-1000',
+      title: 'Look at a page between a phone and a wide screen',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 1000 px wide. The columns are your choice there, so it looks only at the two sides: no part of the hero, no card and no number may come closer than 20 px to the edge of the page.'),
+      actions: [
+        'Make the preview 1000 px wide and compare the content with the header. Do both start and end at the same place?',
+        'Make the preview slowly narrower, from 1200 px down to 376 px. At which width does the space on the sides change?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
     ruleId: 'react-landing-page-design-spec-strip',
     questionId: 'react-landing-page-design-spec',
     priority: 110,
@@ -12503,12 +12559,30 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-landing-page-design-spec-strip',
       title: 'Look at the strip second by second',
-      why: buildProgressAwareWhy(snapshot, 'This check uses three partners on a page 1920 px wide. It stops the strip, measures the names at 0 seconds, shortly before a round ends and after many rounds, starts it again and stops it, and then looks at the strip with less motion.'),
+      why: buildProgressAwareWhy(snapshot, 'This check uses three partners on a page 2000 px wide. It stops the strip, measures the names at 0 seconds and shortly before the first and the second round end, and looks whether the strip still moves after many rounds. Then it goes back to second 5, starts the strip and stops it again.'),
       actions: [
         'Take three partners out of `src/content.ts`, pause the strip, and show it at second 0, 14.5 and 15 with the field in the dark bar. Second 0 and second 15 should look the same, and at 14.5 the strip should be full up to its right edge.',
+        'Watch the strip for two rounds, which take 30 seconds with three partners. Do the names always move to the left, and is there no scroll bar below them?',
         'Read the word after `Strip` in the dark bar before and after a click on the button. It should change between `moving` and `paused`, and the names should stay where they are.',
-        'Tick `Less motion`, and see whether the button still starts the strip.',
         'Inspect the names in the browser. How many times would a screen reader read each one?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-strip-seven',
+    questionId: 'react-landing-page-design-spec',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With seven partners']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-strip-seven',
+      title: 'Add one partner',
+      why: buildProgressAwareWhy(snapshot, 'This check uses seven partners on a page 1000 px wide. It stops the strip, and measures the names at 0 seconds and shortly before the first round ends.'),
+      actions: [
+        'Add one partner in `src/content.ts`, pause the strip, and show it at second 0, 34.5 and 35 with the field in the dark bar. Second 35 should look like second 0, and at 34.5 the strip should be full up to its right edge.',
+        'Do the same with three partners and with six. After how many seconds does each strip look as it did at the start?',
       ],
       confidence: 0.78,
     }),
@@ -12523,11 +12597,31 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-landing-page-design-spec-numbers',
       title: 'Scroll away in the middle of the count',
-      why: buildProgressAwareWhy(snapshot, 'This check reads the numbers before they are on the screen, about one second after they come on it, after scrolling away and back, and with less motion. It uses other values than your page.'),
+      why: buildProgressAwareWhy(snapshot, 'This check reads the numbers before they are on the screen, about one second after they come on it, when the count has to be over, and after scrolling away and back. At the end it starts the page again while the numbers are on the screen. It uses other values than your page.'),
       actions: [
         'Tick `Less motion` in the dark bar and remove the tick, which starts the page again. Wait three seconds at the top, and then scroll down to the numbers. Do they start at `0`?',
         'Scroll away while they count, wait three seconds and come back. Are they complete, and do they stand still?',
         'Watch the commas, the unit and the decimals while the numbers change, and not only at the end.',
+        'Scroll down to the numbers, tick `Less motion` there and remove the tick. The page starts again with the numbers on the screen. Do they count?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-less-motion',
+    questionId: 'react-landing-page-design-spec',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With less motion the strip']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-less-motion',
+      title: 'Read the page with less motion',
+      why: buildProgressAwareWhy(snapshot, 'This check starts the page with less motion and with other numbers. It reads the numbers before they are on the screen, looks at the strip, clicks `Play partners`, and reads the numbers again after a scroll down to them.'),
+      actions: [
+        'Tick `Less motion` in the dark bar, and look for the numbers in the inspector before you scroll to them. What do they say?',
+        'Scroll down to them. Do they stand still, or do they start to count?',
+        'Read the word after `Strip` in the dark bar, and see whether the button still starts the strip.',
       ],
       confidence: 0.78,
     }),
@@ -12542,12 +12636,12 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-landing-page-design-spec-film',
       title: 'Open the film twice',
-      why: buildProgressAwareWhy(snapshot, 'This check opens the film, clicks the sound button several times, closes the film with the sound on, and opens it again. Each time it reads the text of the button and what the player was told.'),
+      why: buildProgressAwareWhy(snapshot, 'This check opens the film, clicks the sound button several times, and closes the film with the sound on, first with `Close` and then with Escape. After each of them it opens the film again and reads what the player was told.'),
       actions: [
         'Open the film. Does it move, and does the line under it say that the sound is off?',
         'Compare the text of the button with that line after every click.',
-        'Turn the sound on, close the film and open it again. What does the line say now?',
-        'Inspect the dialog. How does a screen reader learn that the page behind it is blocked?',
+        'Turn the sound on, close the film and open it again, once with `Close` and once with Escape. What does the line say now?',
+        'Inspect the dialog while the film is open. How does a screen reader learn that it must not read the page behind it?',
       ],
       confidence: 0.78,
     }),
@@ -12562,9 +12656,9 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-landing-page-design-spec-film-close',
       title: 'Use the film with the keyboard only',
-      why: buildProgressAwareWhy(snapshot, 'This check opens the film, moves the focus to `Close` and presses Escape. Then it opens the film again and clicks `Close`. After each of them it looks for a player on the page and reads where the focus is.'),
+      why: buildProgressAwareWhy(snapshot, 'This check opens the film and presses Escape at once. Then it opens the film again and clicks `Close`. After each of them it looks for a player on the page and reads where the focus is.'),
       actions: [
-        'Reach `Watch the film` with the Tab key, open it with Enter, go to `Close` with Tab and press Escape. Press Enter once more: does the film open again?',
+        'Reach `Watch the film` with the Tab key, open it with Enter and press Escape at once. Press Enter once more: does the film open again?',
         'Do the same with `Close` instead of Escape. Each of the two ways can fail on its own.',
         'Search the page in the browser for `film-player` before you open the film and after you close it.',
       ],
@@ -12579,7 +12673,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-landing-page-design-spec-default',
       title: 'Start with what does not move',
-      why: buildProgressAwareWhy(snapshot, 'The checks find the parts of the page by their class names, such as `hero-text` and `card`. The two layout checks need no motion and no film.'),
+      why: buildProgressAwareWhy(snapshot, 'The checks find the parts of the page by their class names, such as `hero-text` and `card`. The layout checks need no motion and no film.'),
       actions: [
         'Put every text from `src/content.ts` on the page first, with the class names of the design.',
         'Then do the phone layout and the wide layout, and run the checks for the first time.',
@@ -12594,16 +12688,17 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 120,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['Draws every open cell as a button']),
+      anyFailingTestNameIncludes(snapshot, ['Draws every open cell of both plans']),
     buildHint: (snapshot) => ({
       ruleId: 'react-floor-plan-editor-cells',
       title: 'Compare the plan on the page with src/plans.ts',
-      why: buildProgressAwareWhy(snapshot, 'This check shows the March plan on a wide page. It counts the buttons, reads the names of seven open cells from the first to the last, looks for a button in the place of a wall, and compares the places of some cells, first without devices and then with a row full of them.'),
+      why: buildProgressAwareWhy(snapshot, 'This check shows the March plan on a wide page. It counts the buttons, reads the names of seven open cells from the first to the last, looks for a button in the place of a wall, and compares the places of some cells, first without devices and then with a row full of them. After that it shows the June plan and compares places again.'),
       actions: [
         'Inspect the first and the last cell of the third row in the browser. Compare their names with the row and the column you see.',
         'Count the buttons in the fourth row, and compare it with the same row in src/plans.ts.',
         'Make the preview as wide as you can. Does the first open cell of the first row stand above the third cell of the third row, also when you fill the third row with devices?',
         'Compare one name character by character with the example on the page.',
+        'Click `Show the June plan`. Count the buttons in the fourth row, and look whether the cells still stand under each other.',
       ],
       confidence: 0.78,
     }),
@@ -12655,7 +12750,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-floor-plan-editor-save-load',
       title: 'Compare the plan at the save with the plan after the load',
-      why: buildProgressAwareWhy(snapshot, 'This check loads before the first save. Then it saves three layouts one after another, the last one empty, changes the devices after each save, and loads. After the first load it places a device without a new choice, and before the second one it reopens the editor.'),
+      why: buildProgressAwareWhy(snapshot, 'This check loads before the first save. Then it saves three layouts one after another, the last one empty, changes the devices after each save, and loads. After the first load of a saved layout it places a device without a new choice, and before the second one it reopens the editor.'),
       actions: [
         'Run the preview again, place one device and click Load layout before you save anything. Then save a plan without devices, place one, and load.',
         'Save devices of every type and every direction, and read the stored text under the editor. Does it say everything that you see on the plan, and can each part of it mean only one thing?',
@@ -12675,11 +12770,12 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-floor-plan-editor-other-plan',
       title: 'Follow one device through a change of the plan',
-      why: buildProgressAwareWhy(snapshot, 'This check places devices on cells that are walls in June, goes to the June plan and back, saves in June and loads in March. After each step it reads the walls, the devices and the summary.'),
+      why: buildProgressAwareWhy(snapshot, 'This check places devices on cells that are walls in June, goes to the June plan and back, saves in June and loads in March. At the end it removes a device on the June plan while two others are left out. After each step it reads the walls, the devices and the summary.'),
       actions: [
         'Place a device in row 2, column 8. Go to the June plan and back, and compare the plan and the summary at each step.',
         'Follow this device through your code: where is it while the June plan has a wall in its place?',
         'On the June plan, place a device in row 4, column 5 and save. Go to the March plan, change something, and load. Which walls, which devices and which numbers do you expect?',
+        'Remove a device on the June plan while others are left out. Is it the device you clicked, and are the others back on the March plan?',
       ],
       confidence: 0.78,
     }),
@@ -12694,7 +12790,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-floor-plan-editor-phone',
       title: 'Look at the plan as a phone shows it',
-      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide, first without devices, then with one, and then with a whole row of them. It measures every column and every row.'),
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide, first without devices, then with one, and then with a whole row of them. It measures every column and every row, and at the end some cells of the June plan.'),
       actions: [
         'Make the preview as narrow as you can, and fill the third row with devices. Does the page scroll sideways, or a part of it?',
         'Look at the first open cell of the first row. Does it stand above the third column of the third row?',

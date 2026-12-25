@@ -66863,7 +66863,7 @@
           "**Files:** write the page in `src/Landing.tsx` and its styles at the end of `src/App.css`. The other files are given. Read `src/content.ts`, `src/useOnScreen.ts`, `src/FilmPlayer.tsx` and the variables in `src/App.css` first.",
           "**Page:** hero, partner strip, cards and numbers, in this order. Apart from the words on the buttons, every text, name and number comes from `content`, and the checks replace them. `hero-text`, `card` and the other names below are class names: the checks find the parts of your page by them.",
           "**Width:** the content is 1120 px wide and centered, like the content of the header. A narrower page keeps 20 px free on each side.",
-          "**Two layouts:** the wide one is for pages of 1440 px and more, the phone one for pages of 375 px and less. Neither of them scrolls sideways. In between you decide.",
+          "**Two layouts:** the wide one is for pages of 1440 px and more, the phone one for pages of 375 px and less. In between you decide. Neither of the two layouts scrolls sideways, and in both of them `hero-picture`, `hero-text`, every `card` and every `stat` fill the width of their column.",
           "**Hero:** `hero-picture` holds `<HeroPicture />`. `hero-text` holds the title, the text and a button `Watch the film`. Wide: two equal columns with 64 px between them, the picture on the left. Phone: the text, and 32 px below it the picture.",
           "**Cards:** a `card` holds a title, and its text in `card-text`. The cards in a row are equally high. Each card shows its whole text, however long it is, without a scroll bar in the card.",
           "**Numbers:** a `stat` holds a label, and its number in `stat-number`, which holds nothing else.",
@@ -66874,7 +66874,7 @@
           "**Counting:** the numbers show zero, such as `0` or `0%`, until they come on the screen for the first time. Then they count up to their values in 2 seconds, and they do it once: scrolling away does not stop them, and coming back does not start them again. Every step is a whole number in the format of `numberText`.",
           "**Film:** `Watch the film` opens a modal dialog with the title of the film and `<FilmPlayer />`. The film plays, and it starts without sound every time. One button reads `Turn sound on` or `Turn sound off`, and does what it says.",
           "**End of the film:** Escape and a button `Close` close the dialog. Then no player is left on the page, and the focus is back on `Watch the film`.",
-          "**Less motion:** `lessMotion` is true for people who ask their system for less motion. Then the strip stands still until somebody clicks `Play partners`, and the numbers show their values at once."
+          "**Less motion:** `lessMotion` is true for people who ask their system for less motion. Then the strip stands still until somebody clicks `Play partners`, and the numbers show their values from the start, without counting."
         ],
         "expectedBehavior": [
           "On a page 1440 px wide, `hero-picture` starts 160 px from the left edge and `hero-text` 752 px.",
@@ -66939,16 +66939,16 @@
     "frameworkTests": [
       {
         "id": "landing-wide",
-        "name": "Shows every text, and lays out the hero, the cards and the numbers as the design says on a wide page",
+        "name": "Shows every text, also a very long one, and lays out the hero, the equally high cards and the numbers as the design says on a wide page",
         "viewport": {
           "width": 1680,
-          "height": 4000
+          "height": 900
         },
         "steps": [
           {
             "type": "mockStorage",
             "entries": {
-              "tool-library": "{\"lessMotion\":false,\"hero\":{\"title\":\"One shed for the whole street\",\"text\":\"Forty households share one shed. Come in, look around, and take what you need for the weekend.\"},\"cards\":[{\"title\":\"Tell us your plan\",\"text\":\"We know which tool does the job.\"},{\"title\":\"Sign the card\",\"text\":\"Every loan starts with a card. Write down your name, your street and the number on the tool, and tell us when you want to bring it back. A volunteer then shows you the tool: how to switch it on, how to change the blade or the bit, and what to do when it gets stuck. Ask as often as you like, because nobody expects you to know a tile cutter from the start. Before you leave, look at the tool together with the volunteer. Is the cable whole, does the battery hold, is a part missing? We write everything down, so that nobody has to argue about it later. Some tools come with a case. Count the parts in it before you go home, and count them again before you bring it back. Gloves, glasses and ear protection are free, and you take them with you for every tool that cuts, grinds or is loud. Please wear them. If a tool breaks while you use it, stop, take out the plug and call us. This happens, and in most cases you pay nothing. You pay for a new part only if the tool was used for something it is not made for, such as a wood saw for metal. If you need the tool for longer, call us two days before the loan ends. We look whether somebody waits for it, and if nobody does, you can keep it for another week. Large tools are different. Ladders, the cement mixer and the floor sander go out for three days, because many people ask for them, and you need a car or a friend with one. Never carry a ladder on a bicycle. For the cement mixer you need a second person, and you have to wash it before the cement gets hard. Bring it back clean, or we have to charge you for an hour of work. When you come back, put the tool on the green table and not on the shelf. A volunteer tests it, writes down that it is here again and puts it in its place. If you found a trick that makes the work easier, tell us, and we write it on the back of the card for the next person. You can also bring your own tools and give them to the library. We take everything that works and that fits through the door, and we repair a lot of what does not work. Every first Saturday of the month there is a repair table, where you can learn how to fix a lamp, a chair or a bicycle. Bring something that is broken and some time. We have coffee, and the children can build something from the wood that is left over. If you want to help, one evening a month is enough.\"},{\"title\":\"Come back\",\"text\":\"Put the tool on the green table.\"}],\"stats\":[{\"value\":48250,\"unit\":\"\",\"label\":\"evenings of work\"},{\"value\":7316,\"unit\":\"\",\"label\":\"repairs by volunteers\"},{\"value\":87,\"unit\":\"%\",\"label\":\"of members live in this street\"}]}"
+              "tool-library": "{\"lessMotion\":false,\"hero\":{\"title\":\"One shed for the whole street\",\"text\":\"Forty households share one shed. Come in, look around, and take what you need for the weekend.\"},\"cards\":[{\"title\":\"Tell us your plan\",\"text\":\"We know which tool does the job.\"},{\"title\":\"Sign the card\",\"text\":\"Every loan starts with a card. Write down your name, your street and the number on the tool, and tell us when you want to bring it back. A volunteer then shows you the tool: how to switch it on, how to change the blade or the bit, and what to do when it gets stuck. Ask as often as you like, because nobody expects you to know a tile cutter from the start. Before you leave, look at the tool together with the volunteer. Is the cable whole, does the battery hold, is a part missing? We write everything down, so that nobody has to argue about it later. Some tools come with a case. Count the parts in it before you go home, and count them again before you bring it back. Gloves, glasses and ear protection are free, and you take them with you for every tool that cuts, grinds or is loud. Please wear them. If a tool breaks while you use it, stop, take out the plug and call us. This happens, and in most cases you pay nothing. You pay for a new part only if the tool was used for something it is not made for, such as a wood saw for metal. If you need the tool for longer, call us two days before the loan ends. We look whether somebody waits for it, and if nobody does, you can keep it for another week. Large tools are different. Ladders, the cement mixer and the floor sander go out for three days, because many people ask for them, and you need a car or a friend with one. Never carry a ladder on a bicycle. For the cement mixer you need a second person, and you have to wash it before the cement gets hard. Bring it back clean, or we have to charge you for an hour of work. When you come back, put the tool on the green table and not on the shelf. A volunteer tests it, writes down that it is here again and puts it in its place. If you found a trick that makes the work easier, tell us, and we write it on the back of the card for the next person. You can also bring your own tools and give them to the library. We take everything that works and that fits through the door, and we repair a lot of what does not work. Every first Saturday of the month there is a repair table, where you can learn how to fix a lamp, a chair or a bicycle. Bring something that is broken and some time. We have coffee, and the children can build something from the wood that is left over. If you want to help, one evening a month is enough. If you live alone, or if you have just moved here, come on a Wednesday evening. Nobody has to borrow anything then. We sort screws, sharpen chisels and talk about the week, and most people leave with the name of a neighbor who can help. Children are welcome in every room but one. The room with the saws stays closed for them, also when an adult is there, and we do not make an exception. Do you need a tool that we do not have? Write it on the list beside the door. Every spring we count the names on it and buy the three tools that most people asked for. Last year these were a tile cutter, a long hedge trimmer and a machine that takes the paper off a wall. If you have one of them at home and use it once in ten years, think about it: here it would work every week. We pay for repairs, for the rent of the shed and for new blades with the money of the members and with what the summer fair brings in. You can read all the numbers in a folder on the desk, and you can ask about each of them. Two things we do not lend. The first is everything that burns gas, because we cannot test it here. The second is our own ladder at the shelves, which is older than most of us and which only we know how to climb. One more word about the weather. Wood swells and steel rusts, so please keep the tools inside at night, also in summer. If a saw got wet, dry it, and tell us about it when you come back. It takes us five minutes to put oil on the blade the same day, and an hour to take off the rust a month later. If nobody opens when you come, walk around the house. In good weather we work behind it, and we do not always hear the bell. When the lamp above the door is on, somebody is here, and you can come in without a date. We close for two weeks in August and between Christmas and New Year. What you borrow before that stays with you until we are back, and you pay nothing for the longer time. Thank you for reading to the end. The people who built this place wrote these rules at one long table, and they changed them many times. If one of them makes no sense to you, say so. It may be the next one that we change.\"},{\"title\":\"Come back\",\"text\":\"Put the tool on the green table.\"}],\"stats\":[{\"value\":5190,\"unit\":\"\",\"label\":\"evenings of work\"},{\"value\":604,\"unit\":\"\",\"label\":\"repairs by volunteers\"},{\"value\":73,\"unit\":\"%\",\"label\":\"of members live in this street\"}]}"
             }
           },
           {
@@ -67024,7 +67024,7 @@
             "type": "expectText",
             "selector": ".card-text",
             "index": 1,
-            "text": "want to help, one evening a month is enough.",
+            "text": "It may be the next one that we change.",
             "match": "contains"
           },
           {
@@ -67083,6 +67083,56 @@
             "width": 528
           },
           {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "below",
+            "than": {
+              "selector": ".hero-text"
+            },
+            "atMost": -40
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "above",
+            "than": {
+              "selector": ".hero-text"
+            },
+            "atMost": -40
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".partner-strip",
+            "index": 0,
+            "side": "below",
+            "than": {
+              "selector": ".hero-text"
+            },
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".partner-strip",
+            "index": 0,
+            "side": "below",
+            "than": {
+              "selector": ".hero-picture"
+            },
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 0,
+            "side": "below",
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "atLeast": 0
+          },
+          {
             "type": "expectBox",
             "selector": ".card",
             "index": 0,
@@ -67177,6 +67227,41 @@
               "selector": ".stat"
             },
             "top": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card",
+            "index": 1,
+            "property": "height",
+            "atLeast": 1200
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card",
+            "index": 0,
+            "property": "height",
+            "atLeast": 1200
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card",
+            "index": 2,
+            "property": "height",
+            "atLeast": 1200
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card",
+            "index": 1,
+            "property": "max-height",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card-text",
+            "index": 1,
+            "property": "max-height",
+            "value": "none"
           },
           {
             "type": "expectPlaced",
@@ -67222,11 +67307,114 @@
             "atLeast": 0
           },
           {
-            "type": "expectStyle",
+            "type": "expectNoOverflow",
+            "selector": "html"
+          }
+        ]
+      },
+      {
+        "id": "landing-1440",
+        "name": "A page exactly 1440 px wide has the wide layout already: the picture on the left, the text beside it, and three columns",
+        "viewport": {
+          "width": 1440,
+          "height": 3000
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stat",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".hero-picture",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0,
+            "width": 528
+          },
+          {
+            "type": "expectBox",
+            "selector": ".hero-text",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 592,
+            "width": 528
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "below",
+            "than": {
+              "selector": ".hero-text"
+            },
+            "atMost": -40
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "above",
+            "than": {
+              "selector": ".hero-text"
+            },
+            "atMost": -40
+          },
+          {
+            "type": "expectBox",
             "selector": ".card",
             "index": 1,
-            "property": "height",
-            "atLeast": 600
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 381.33,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 2,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 762.67,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 1,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 381.33,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 2,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 762.67,
+            "width": 357.33
           },
           {
             "type": "expectNoOverflow",
@@ -67239,13 +67427,13 @@
         "name": "On a phone: one column in reading order with the spaces of the design, and nothing scrolls sideways",
         "viewport": {
           "width": 375,
-          "height": 6000
+          "height": 800
         },
         "steps": [
           {
             "type": "mockStorage",
             "entries": {
-              "tool-library": "{\"lessMotion\":false,\"partners\":[\"Dunnock Glass\",\"Pellwick Paint\",\"Thornsby Tiles\"],\"cards\":[{\"title\":\"Tell us your plan\",\"text\":\"We know which tool does the job.\"},{\"title\":\"Sign the card\",\"text\":\"Every loan starts with a card. Write down your name, your street and the number on the tool, and tell us when you want to bring it back. A volunteer then shows you the tool: how to switch it on, how to change the blade or the bit, and what to do when it gets stuck. Ask as often as you like, because nobody expects you to know a tile cutter from the start. Before you leave, look at the tool together with the volunteer. Is the cable whole, does the battery hold, is a part missing? We write everything down, so that nobody has to argue about it later. Some tools come with a case. Count the parts in it before you go home, and count them again before you bring it back. Gloves, glasses and ear protection are free, and you take them with you for every tool that cuts, grinds or is loud. Please wear them. If a tool breaks while you use it, stop, take out the plug and call us. This happens, and in most cases you pay nothing. You pay for a new part only if the tool was used for something it is not made for, such as a wood saw for metal. If you need the tool for longer, call us two days before the loan ends. We look whether somebody waits for it, and if nobody does, you can keep it for another week. Large tools are different. Ladders, the cement mixer and the floor sander go out for three days, because many people ask for them, and you need a car or a friend with one. Never carry a ladder on a bicycle. For the cement mixer you need a second person, and you have to wash it before the cement gets hard. Bring it back clean, or we have to charge you for an hour of work. When you come back, put the tool on the green table and not on the shelf. A volunteer tests it, writes down that it is here again and puts it in its place. If you found a trick that makes the work easier, tell us, and we write it on the back of the card for the next person. You can also bring your own tools and give them to the library. We take everything that works and that fits through the door, and we repair a lot of what does not work. Every first Saturday of the month there is a repair table, where you can learn how to fix a lamp, a chair or a bicycle. Bring something that is broken and some time. We have coffee, and the children can build something from the wood that is left over. If you want to help, one evening a month is enough.\"},{\"title\":\"Come back\",\"text\":\"Put the tool on the green table.\"}]}"
+              "tool-library": "{\"lessMotion\":false,\"hero\":{\"title\":\"A drill for one afternoon\",\"text\":\"You need it for ten minutes a year. We have six of them, and they are bored.\"},\"partners\":[\"Harrowmere Farm\",\"Pellwick Paint\",\"Brindlecot Bikes\"],\"cards\":[{\"title\":\"Read the label\",\"text\":\"Each tool has a label with its number, its weight and the name of the volunteer who knows it best. Read it before you take the tool off the shelf. A red label means that you need a short lesson first, which takes ten minutes and which you can have at any time while the shed is open. A yellow label means that something small is wrong. The tool works, but ask what to look out for. A tool without a label is not for lending: it waits for a test, or it belongs to a person who only left it here for an hour. Then look at the size of the tool and at the size of your car. A floor sander weighs as much as two children, and it does not like stairs. Bring somebody who can lift with you, or choose the small one, which takes longer and spares your back. Think about the noise too. Your neighbors hear a drill through three walls, so do the loud work before the evening, and tell them the day before. They are more patient when they know when it ends. For work outside, look at the sky first. No tool with a cable goes into the rain, not even for the last two minutes. Now the work itself. Try the tool on a piece of wood or stone that nobody will see, and find out how fast it goes. Hold it with both hands. Put the part that you work on into a clamp and never between your knees. Take out the plug before you change a blade, a bit or a disc, every time, and also when you are in a hurry. Most accidents that we hear about happen to people who are nearly done. When you are done, let the tool cool down. Brush off the dust, wipe the handle, and look for screws that came loose. Do not oil anything, because each tool needs its own oil and we have them all here. Put the parts back into the case in the order of the picture in the lid. If the lid does not close, something lies the wrong way round, and pushing harder has never helped. Did you find out that the tool was not the right one? That happens to all of us. Come back and change it, and we do not count it as a second loan. Did you like it so much that you want to buy one? Ask us what we would buy and what we would not. We have repaired enough of them to know which ones last. Please be honest about what broke. We are not angry about a broken tool. We are angry about a broken tool that goes back on the shelf without a word, because the next person finds out on a ladder. If you cannot come back in time, call. Somebody is always waiting for the pressure washer, and nobody has ever waited for the chimney brush, so the answer depends on the tool. If you are ill, a friend or a neighbor can bring it back for you. They need your card and nothing else. Some people ask why there is no fine for being late. We tried it for a year. Those who paid came later than before, because they had paid for it, and those who could not pay did not come back at all. Now we call, we ask how the work is going, and most tools are here the next day. One last thing. The library is not a shop, and you are not a customer. Sweep the floor when you see that it needs it, make a new pot of coffee when you take the last cup, and show the person behind you where the gloves are. That is the whole price, and so far everybody has been able to pay it.\"},{\"title\":\"Mind the rain\",\"text\":\"One wet night is enough to ruin a good saw.\"},{\"title\":\"Pass it on\",\"text\":\"Somebody is already waiting for it.\"}],\"stats\":[{\"value\":2045,\"unit\":\"\",\"label\":\"keys on one ring\"},{\"value\":310,\"unit\":\" kg\",\"label\":\"of screws in the drawers\"},{\"value\":14,\"unit\":\"\",\"label\":\"ladders of every length\"}]}"
             }
           },
           {
@@ -67262,6 +67450,48 @@
             "type": "expectCount",
             "selector": ".partner-strip",
             "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".hero-text",
+            "index": 0,
+            "text": "A drill for one afternoon",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 0,
+            "text": "Read the label",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 0,
+            "text": "That is the whole price, and so far everybody has been able to pay it.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 2,
+            "text": "Somebody is already waiting for it.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat",
+            "index": 1,
+            "text": "of screws in the drawers",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": "kg",
+            "match": "contains"
           },
           {
             "type": "expectPlaced",
@@ -67325,20 +67555,34 @@
           },
           {
             "type": "expectPlaced",
-            "selector": ".card-text",
+            "selector": ".card",
             "index": 1,
-            "side": "above",
+            "side": "below",
             "than": {
-              "selector": ".stat"
+              "selector": ".card-text"
             },
             "atLeast": 0
           },
           {
             "type": "expectStyle",
             "selector": ".card",
-            "index": 1,
+            "index": 0,
             "property": "height",
-            "atLeast": 600
+            "atLeast": 1000
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card",
+            "index": 0,
+            "property": "max-height",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card-text",
+            "index": 0,
+            "property": "max-height",
+            "value": "none"
           },
           {
             "type": "expectBox",
@@ -67358,7 +67602,7 @@
               "selector": ".site-header-inner"
             },
             "atLeast": -335,
-            "atMost": -320
+            "atMost": -315
           },
           {
             "type": "expectBox",
@@ -67378,7 +67622,7 @@
               "selector": ".site-header-inner"
             },
             "atLeast": -335,
-            "atMost": -320
+            "atMost": -315
           },
           {
             "type": "expectBox",
@@ -67398,7 +67642,7 @@
               "selector": ".site-header-inner"
             },
             "atLeast": -335,
-            "atMost": -320
+            "atMost": -315
           },
           {
             "type": "expectBox",
@@ -67418,7 +67662,7 @@
               "selector": ".site-header-inner"
             },
             "atLeast": -335,
-            "atMost": -320
+            "atMost": -315
           },
           {
             "type": "expectBox",
@@ -67438,7 +67682,7 @@
               "selector": ".site-header-inner"
             },
             "atLeast": -335,
-            "atMost": -320
+            "atMost": -315
           },
           {
             "type": "expectBox",
@@ -67458,7 +67702,7 @@
               "selector": ".site-header-inner"
             },
             "atLeast": -335,
-            "atMost": -320
+            "atMost": -315
           },
           {
             "type": "expectBox",
@@ -67478,7 +67722,7 @@
               "selector": ".site-header-inner"
             },
             "atLeast": -335,
-            "atMost": -320
+            "atMost": -315
           },
           {
             "type": "expectBox",
@@ -67498,7 +67742,7 @@
               "selector": ".site-header-inner"
             },
             "atLeast": -335,
-            "atMost": -320
+            "atMost": -315
           },
           {
             "type": "expectNoOverflow",
@@ -67507,10 +67751,306 @@
         ]
       },
       {
+        "id": "landing-320",
+        "name": "On a page 320 px wide 20 px stay free on each side of the content, and nothing scrolls sideways",
+        "viewport": {
+          "width": 320,
+          "height": 4000
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stat",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".hero-text",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-text",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -280,
+            "atMost": -260
+          },
+          {
+            "type": "expectBox",
+            "selector": ".hero-picture",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -280,
+            "atMost": -260
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -280,
+            "atMost": -260
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -280,
+            "atMost": -260
+          }
+        ]
+      },
+      {
+        "id": "landing-1000",
+        "name": "Between the two layouts, on a page 1000 px wide, 20 px stay free on each side of the content too",
+        "viewport": {
+          "width": 1000,
+          "height": 5000
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stat",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-text",
+            "index": 0,
+            "side": "right",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-text",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "right",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 0,
+            "side": "right",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 1,
+            "side": "right",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 1,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 2,
+            "side": "right",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 2,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 0,
+            "side": "right",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 1,
+            "side": "right",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 1,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 2,
+            "side": "right",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 2,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -960
+          }
+        ]
+      },
+      {
         "id": "landing-strip",
         "name": "The partner strip has no gap and no jump, stops and goes on where it was, and names each partner once",
         "viewport": {
-          "width": 1920,
+          "width": 2000,
           "height": 1200
         },
         "media": {
@@ -67594,8 +68134,18 @@
             "than": {
               "selector": "html"
             },
-            "atLeast": -1920,
-            "atMost": -1905
+            "atLeast": -2000,
+            "atMost": -1980
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".partner-strip",
+            "property": "overflow-x",
+            "anyOf": [
+              "auto",
+              "scroll"
+            ],
+            "expected": false
           },
           {
             "type": "expectBox",
@@ -67672,7 +68222,56 @@
           {
             "type": "setValue",
             "selector": ".strip-second",
+            "value": "29.5"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".partner",
+            "index": 6,
+            "side": "left",
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "atLeast": -780,
+            "atMost": -180
+          },
+          {
+            "type": "setValue",
+            "selector": ".strip-second",
             "value": "108108005"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Play partners"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "moving",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Pause partners"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "paused",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "setValue",
+            "selector": ".strip-second",
+            "value": "5"
           },
           {
             "type": "expectBox",
@@ -67742,26 +68341,21 @@
             },
             "atLeast": -160,
             "atMost": -100
-          },
+          }
+        ]
+      },
+      {
+        "id": "landing-strip-seven",
+        "name": "With seven partners on a page 1000 px wide the strip has no gap and no jump either",
+        "viewport": {
+          "width": 1000,
+          "height": 1200
+        },
+        "steps": [
           {
-            "type": "click",
-            "selector": ".less-motion"
-          },
-          {
-            "type": "wait",
-            "durationMs": 300
-          },
-          {
-            "type": "expectNoText",
-            "selector": ".strip-state",
-            "index": 0,
-            "text": "moving"
-          },
-          {
-            "type": "click",
-            "by": {
-              "role": "button",
-              "name": "Play partners"
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false,\"partners\":[\"Thornsby Tiles\",\"Kestrel Knots\",\"Dunnock Glass\",\"Larkhill Lamps\",\"Ottermoor Timber\",\"Fieldfare Fabrics\",\"Pellwick Paint\"]}"
             }
           },
           {
@@ -67769,21 +68363,91 @@
             "selector": ".strip-state",
             "index": 0,
             "text": "moving",
-            "timeoutMs": 1000
+            "timeoutMs": 3000
           },
           {
-            "type": "expectCount",
+            "type": "click",
             "by": {
               "role": "button",
               "name": "Pause partners"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "paused",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "setValue",
+            "selector": ".strip-second",
+            "value": "0"
+          },
+          {
+            "type": "expectText",
+            "selector": ".partner",
+            "index": 0,
+            "text": "Thornsby Tiles",
+            "match": "contains"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 0,
+            "than": {
+              "selector": ".partner-strip"
             },
-            "count": 1
+            "left": 0,
+            "width": 160
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 1,
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "left": 200,
+            "width": 160
+          },
+          {
+            "type": "setValue",
+            "selector": ".strip-second",
+            "value": "34.5"
+          },
+          {
+            "type": "expectText",
+            "selector": ".partner",
+            "index": 7,
+            "text": "Thornsby Tiles",
+            "match": "contains"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 7,
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "left": 20,
+            "width": 160
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 11,
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "left": 820,
+            "width": 160
           }
         ]
       },
       {
         "id": "landing-numbers",
-        "name": "The numbers wait until they are on the screen, count up once in 2 seconds and end on the exact values",
+        "name": "The numbers wait until they are on the screen, count up once in about 2 seconds and end on the exact values",
         "viewport": {
           "width": 390,
           "height": 1200
@@ -67890,6 +68554,19 @@
             "match": "contains"
           },
           {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": "0%"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": ".",
+            "match": "contains"
+          },
+          {
             "type": "scroll",
             "selector": "html",
             "top": 0
@@ -67900,25 +68577,52 @@
             "top": 0
           },
           {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "48,250"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": ".",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": ".",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": ".",
+            "match": "contains"
+          },
+          {
             "type": "waitForText",
             "selector": ".stat-number",
             "index": 0,
             "text": "48,250",
-            "timeoutMs": 3000
+            "timeoutMs": 1300
           },
           {
             "type": "waitForText",
             "selector": ".stat-number",
             "index": 1,
             "text": "7,316",
-            "timeoutMs": 3000
+            "timeoutMs": 200
           },
           {
             "type": "waitForText",
             "selector": ".stat-number",
             "index": 2,
             "text": "87%",
-            "timeoutMs": 3000
+            "timeoutMs": 200
           },
           {
             "type": "scroll",
@@ -67957,22 +68661,119 @@
             "selector": ".less-motion"
           },
           {
+            "type": "click",
+            "selector": ".less-motion"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "48,250",
+            "timeoutMs": 3000
+          }
+        ]
+      },
+      {
+        "id": "landing-less-motion",
+        "name": "With less motion the strip stands still until a click on Play partners, and the numbers show their values from the start",
+        "viewport": {
+          "width": 390,
+          "height": 700
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":true,\"stats\":[{\"value\":5021,\"unit\":\"\",\"label\":\"nails sorted by hand\"},{\"value\":640,\"unit\":\" kg\",\"label\":\"of paint for the bridge\"},{\"value\":93,\"unit\":\"%\",\"label\":\"of loans in dry weather\"}]}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stat-number",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
             "type": "expectText",
             "selector": ".stat-number",
             "index": 0,
-            "text": "48,250"
+            "text": "5,021"
           },
           {
             "type": "expectText",
             "selector": ".stat-number",
             "index": 1,
-            "text": "7,316"
+            "text": "640 kg"
           },
           {
             "type": "expectText",
             "selector": ".stat-number",
             "index": 2,
-            "text": "87%"
+            "text": "93%"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "moving"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Play partners"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "moving",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Pause partners"
+            },
+            "count": 1
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 99999
+          },
+          {
+            "type": "scroll",
+            "selector": "body",
+            "top": 99999
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "5,021"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": "640 kg"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": "93%"
           }
         ]
       },
@@ -68023,7 +68824,7 @@
           },
           {
             "type": "expectCount",
-            "selector": "dialog:modal, dialog[aria-modal=\"true\"], [role=\"dialog\"][aria-modal=\"true\"]",
+            "selector": "dialog:modal, [role=\"dialog\"][aria-modal=\"true\"]",
             "count": 1
           },
           {
@@ -68156,6 +68957,60 @@
               "name": "Turn sound on"
             },
             "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Turn sound on"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Close"
+            }
+          },
+          {
+            "type": "key",
+            "key": "Escape"
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".film-player",
+            "attribute": "data-muted",
+            "expected": "true"
           }
         ]
       },
@@ -68215,11 +69070,8 @@
             "count": 1
           },
           {
-            "type": "focus",
-            "by": {
-              "role": "button",
-              "name": "Close"
-            }
+            "type": "wait",
+            "durationMs": 200
           },
           {
             "type": "key",
@@ -68404,7 +69256,7 @@
     "frameworkTests": [
       {
         "id": "floor-plan-cells",
-        "name": "Draws every open cell as a button in its place, named by its row and column, and no button for a wall",
+        "name": "Draws every open cell of both plans as a button in its place, named by its row and column, and no button for a wall",
         "viewport": {
           "width": 800,
           "height": 900
@@ -68558,6 +69410,24 @@
           },
           {
             "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 5:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 7:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
             "selector": "button[aria-label^=\"Row 1, column 3:\"]",
             "than": {
               "selector": ".plan"
@@ -68675,6 +69545,24 @@
               "selector": "button[aria-label^=\"Row 6, column 7:\"]"
             },
             "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 5:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 7:\"]"
+            },
+            "side": "left",
             "atLeast": -8
           },
           {
@@ -68828,6 +69716,24 @@
           },
           {
             "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 5:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 7:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
             "selector": "button[aria-label^=\"Row 1, column 3:\"]",
             "than": {
               "selector": ".plan"
@@ -68861,6 +69767,156 @@
             },
             "side": "right",
             "atMost": -12
+          },
+          {
+            "type": "click",
+            "selector": ".other-plan"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "count": 1,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan button",
+            "count": 38
+          },
+          {
+            "type": "expectCount",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "count": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+            },
+            "side": "above",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 6:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 6:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 2, column 9:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 4, column 5:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 5, column 3:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "below",
+            "atMost": -12
+          },
+          {
+            "type": "expectOnTop",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]"
           }
         ]
       },
@@ -68975,6 +70031,24 @@
           },
           {
             "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 5:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 7:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
             "selector": "button[aria-label^=\"Row 1, column 3:\"]",
             "than": {
               "selector": ".plan"
@@ -69195,6 +70269,24 @@
           },
           {
             "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 5:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 7:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
             "selector": "button[aria-label^=\"Row 1, column 3:\"]",
             "than": {
               "selector": ".plan"
@@ -69352,6 +70444,24 @@
           },
           {
             "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 5:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 6:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 7:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
             "selector": "button[aria-label^=\"Row 1, column 3:\"]",
             "than": {
               "selector": ".plan"
@@ -69477,6 +70587,114 @@
             "type": "expectStyle",
             "selector": "button[aria-label^=\"Row 5, column 2:\"]",
             "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "click",
+            "selector": ".other-plan"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "count": 1,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": ".plan"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 6:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 6:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 5, column 3:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 5, column 3:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "property": "width",
             "atLeast": 24
           },
           {
@@ -70150,6 +71368,61 @@
             "type": "expectText",
             "selector": ".summary",
             "text": "Devices: 2, lamps: 0, speakers: 1, projectors: 1, left out: 2",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "text": "Row 4, column 5: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "Row 3, column 9: speaker facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 1, lamps: 0, speakers: 1, projectors: 0, left out: 2",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": ".other-plan"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "text": "Row 2, column 8: lamp facing north",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "Row 3, column 9: speaker facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 6, column 2:\"]",
+            "text": "Row 6, column 2: projector facing south",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 3, lamps: 1, speakers: 1, projectors: 1, left out: 0",
             "match": "contains"
           }
         ]
