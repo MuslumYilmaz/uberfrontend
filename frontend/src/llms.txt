@@ -13,6 +13,7 @@
 - [Frontend interview questions bank](https://frontendatlas.com/coding): Filter frontend coding, trivia, debug, and system design practice by technology and focus area.
 - [Frontend interview questions](https://frontendatlas.com/interview-questions): Main interview question hub.
 - [Essential 60 interview questions](https://frontendatlas.com/interview-questions/essential): Curated shortlist of high-value frontend interview questions.
+- [Frontend machine coding questions](https://frontendatlas.com/machine-coding): What the frontend machine coding round is, rounds that candidates reported at companies hiring in India, and UI tasks to build in a live editor.
 - [JavaScript interview questions](https://frontendatlas.com/javascript/interview-questions): JavaScript coding and concept practice.
 - [React interview questions](https://frontendatlas.com/react/interview-questions): React hooks, state, effects, rendering, and performance practice.
 - [Angular interview questions](https://frontendatlas.com/angular/interview-questions): Angular RxJS, change detection, DI, forms, and testing practice.
