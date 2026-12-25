@@ -366,28 +366,30 @@ export class CompanyQuestionListComponent {
     return 'You have one free unlock. Click a locked question to use it there; it counts across all company guides.';
   });
 
-  /** A reader with an account sees how many of the list's practice tasks they have solved, as their plan counts them. */
+  /**
+   * How many of the list's practice pages a reader with an account has done, once they have done the first. Only the
+   * list's own rows count: with the rows from other loops, and at zero, the line read as padding (blind reads,
+   * 2026-12-22 and 2026-12-25).
+   */
   readonly progress = computed(() => {
     const practised = this.practised();
     if (!practised || this.viewer() === 'guest') return null;
-    const tasks = new Set(this.rows().flatMap((row) => (row.question.practice ? [practiceTaskId(row.question.practice.path)] : [])));
-    if (!tasks.size) return null;
-    const solved = [...tasks].filter((task) => practised.has(task)).length;
-    return { solved, total: tasks.size };
+    const pages = new Set(this.leadRows().flatMap((row) => (row.question.practice ? [practiceTaskId(row.question.practice.path)] : [])));
+    const done = [...pages].filter((page) => practised.has(page)).length;
+    return done ? { done, total: pages.size } : null;
   });
 
   /** The same count as a share, for the bar under the line. */
   readonly progressPercent = computed(() => {
     const count = this.progress();
-    return count ? Math.round((count.solved / count.total) * 100) : 0;
+    return count ? Math.round((count.done / count.total) * 100) : 0;
   });
 
-  /** Said of this list's tasks, so it does not read as another count of the company's set or of a plan. */
+  /** Pages done, not tasks solved: many of the list's practice links lead to a written answer. */
   readonly progressLine = computed(() => {
     const count = this.progress();
     if (!count) return null;
-    const tasks = count.total === 1 ? 'the one practice task in this list' : `the ${count.total} practice tasks in this list`;
-    return `Your ${this.companyLabel()} prep: ${count.solved} of ${tasks} solved`;
+    return `Your ${this.companyLabel()} prep: ${count.done} of ${count.total} practice ${count.total === 1 ? 'page' : 'pages'} done`;
   });
 
   readonly showOffer = computed(() => this.features().premiumPull && this.locking() && this.offer() !== null);

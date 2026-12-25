@@ -436,21 +436,40 @@ describe('CompanyQuestionListComponent', () => {
     const progress = (host: HTMLElement) => host.querySelector('[data-testid="company-question-progress"]')?.textContent?.trim() ?? null;
     const solvedRows = (host: HTMLElement) => rows(host).map((row) => !!row.querySelector('[data-testid="company-question-solved"]'));
 
-    it('counts the practice tasks the account has solved, as the plan does, and tags each solved row', () => {
+    it('counts the practice pages the account has done and tags each row', () => {
       const host = create('account', { practised: new Set(['react-x', 'not-on-this-list']) });
-      expect(progress(host)).toBe('Your Acme prep: 1 of the one practice task in this list solved');
+      expect(progress(host)).toBe('Your Acme prep: 1 of 1 practice page done');
       expect(solvedRows(host)).toEqual([false, true, false, false]);
     });
 
-    it('counts none for an account that has not practised yet', () => {
-      const host = create('account', { practised: new Set() });
-      expect(progress(host)).toBe('Your Acme prep: 0 of the one practice task in this list solved');
+    it('says nothing until the account has done the first page', () => {
+      const host = create('account', { practised: new Set(['not-on-this-list']) });
+      expect(progress(host)).toBeNull();
+      expect(host.querySelector('.cq__progress-bar')).toBeNull();
       expect(solvedRows(host)).toEqual([false, false, false, false]);
+    });
+
+    it('counts the list\'s own questions only: a page done in a group of other loops tags its row and moves no count', () => {
+      const edit = (process: CompanyInterviewProcess): CompanyInterviewProcess => ({
+        ...process,
+        questions: [
+          ...process.questions!.map((question) => (question.id === 'open-one' ? { ...question, practice: { label: 'Open it', path: '/react/coding/react-y' } } : question)),
+          { id: 'new-grad', audience: 'early-career', kind: 'React build', topic: 'To-do list', question: 'Build a to-do list.', sources: [account('0000000e', '2025-03')], practice: { label: 'Do it', path: '/react/coding/react-z' } },
+        ],
+      });
+      const elsewhere = create('account', { edit, practised: new Set(['react-z']) });
+      expect(progress(elsewhere)).toBeNull();
+      expect(solvedRows(elsewhere)).toEqual([false, false, false, false, true]);
+
+      TestBed.resetTestingModule();
+      const listed = create('account', { edit, practised: new Set(['react-y', 'react-z']) });
+      expect(progress(listed)).toBe('Your Acme prep: 1 of 2 practice pages done');
+      expect(listed.querySelector<HTMLElement>('.cq__progress-bar > span')!.style.width).toBe('50%');
     });
 
     it('shows a member the same count, beside the open rows', () => {
       const host = create('member', { practised: new Set(['react-x']) });
-      expect(progress(host)).toBe('Your Acme prep: 1 of the one practice task in this list solved');
+      expect(progress(host)).toBe('Your Acme prep: 1 of 1 practice page done');
       expect(solvedRows(host)).toEqual([false, true, false, false]);
     });
 
