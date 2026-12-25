@@ -2607,6 +2607,29 @@ test.describe('seo-ssr', () => {
     });
   });
 
+  test('raw machine coding hub defines the round before its list of questions', async ({ request }) => {
+    const html = await readRawHtml(request, '/machine-coding');
+    const definition = rawTestIdMarkup(html, 'machine-definition');
+
+    expect(extractRawCanonical(html)).toBe(expectedCanonical('/machine-coding'));
+    expect(rawVisibleTextPreserveCase(definition)).toContain('A machine coding round is a timed interview where you build something that runs');
+    expect(definition, 'the definition is open').not.toMatch(/<details\b/i);
+    expectTextOrder(html, [
+      'data-testid="machine-definition"',
+      'data-testid="machine-featured-questions"',
+      'data-testid="machine-rubric-section"',
+    ], '/machine-coding');
+
+    // Clicked before hydration, a bare "#id" would open the home page because of <base href="/">.
+    const jumps = Array.from(rawTestIdMarkup(html, 'machine-toc').matchAll(/href="([^"]*)"/g), (match) => match[1]);
+    expect(jumps.length).toBeGreaterThan(0);
+    for (const jump of jumps) {
+      const [path, id] = jump.split('#');
+      expect(path).toBe('/machine-coding');
+      expect(html, `${jump} has a target`).toContain(`id="${id}"`);
+    }
+  });
+
   test('raw prerendered HTML carries premium index intent without paid-content exposure', async ({ request }) => {
     for (const entry of RAW_HTML_CASES) {
       const html = await readRawHtml(request, entry.path);

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';
@@ -13,9 +13,14 @@ type HubLink = {
   path: string;
 };
 
-type HubStat = {
-  value: string;
+type SectionLink = {
+  id: string;
   label: string;
+};
+
+type RoundFact = {
+  label: string;
+  value: string;
 };
 
 type FeaturedQuestion = {
@@ -68,15 +73,27 @@ type FaqItem = {
 })
 export class MachineCodingHubComponent implements OnInit {
   private readonly seo = inject(SeoService);
+  private readonly document = inject(DOCUMENT);
 
   /** Most of the list needs Premium; the card says so before the click rather than on the lock page after it. */
   readonly isPremium = (question: FeaturedQuestion): boolean => isPremiumRoute(question.path);
 
-  readonly stats: HubStat[] = [
-    { value: String(SHOWCASE_STATS.totalQuestions), label: 'practice questions' },
-    { value: '3', label: 'guided plans' },
-    { value: 'May 2026', label: 'updated' },
-    { value: 'Live', label: 'editor + checks' },
+  readonly totalQuestions = SHOWCASE_STATS.totalQuestions;
+
+  readonly sectionLinks: SectionLink[] = [
+    { id: 'machine-definition-title', label: 'What it is' },
+    { id: 'machine-featured-title', label: 'Questions' },
+    { id: 'machine-rubric-title', label: 'Scoring' },
+    { id: 'machine-timebox-title', label: '60-minute plan' },
+    { id: 'machine-example-title', label: 'Worked example' },
+    { id: 'machine-faq-title', label: 'FAQ' },
+  ];
+
+  readonly roundFacts: RoundFact[] = [
+    { label: 'Time', value: '45 to 120 minutes, most often 60' },
+    { label: 'Task', value: 'One small UI that runs' },
+    { label: 'Tools', value: 'Most often React; Flipkart asks for plain JavaScript' },
+    { label: 'After', value: 'Questions about your code' },
   ];
 
   readonly featuredQuestions: FeaturedQuestion[] = [
@@ -606,5 +623,19 @@ export class MachineCodingHubComponent implements OnInit {
         faqPage,
       ],
     });
+  }
+
+  /**
+   * Scrolls to a section in place. Left to the router, the jump would count as another page view and put the route's
+   * tags back over the page's own structured data.
+   */
+  jumpTo(event: MouseEvent, id: string): void {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = this.document.getElementById(id);
+    const view = this.document.defaultView;
+    if (!target || !view) return;
+    event.preventDefault();
+    target.scrollIntoView({ block: 'start' });
+    view.history.replaceState(view.history.state, '', `${view.location.pathname}${view.location.search}#${id}`);
   }
 }

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { SeoService } from '../../core/services/seo.service';
 import { PREMIUM_QUESTION_ROUTES } from '../../generated/premium-question-routes';
@@ -54,6 +55,19 @@ describe('MachineCodingHubComponent', () => {
     );
   });
 
+  it('answers what the round is before the list, open to every reader', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    const definition = host.querySelector('[data-testid="machine-definition"]') as HTMLElement;
+    const list = host.querySelector('[data-testid="machine-featured-questions"]')!;
+
+    expect(definition.querySelector('h2')?.textContent).toBe('What is a machine coding round?');
+    expect(definition.querySelector('.machine-definition')?.textContent?.trim()).toMatch(/^A machine coding round is a timed interview/);
+    expect(definition.closest('details')).toBeNull();
+    expect(definition.querySelector('details')).toBeNull();
+    expect(definition.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(Array.from(definition.querySelectorAll('dt'), (term) => term.textContent)).toEqual(['Time', 'Task', 'Tools', 'After']);
+  });
+
   it('renders the core machine-coding prompt inventory with practice links', () => {
     const host = fixture.nativeElement as HTMLElement;
     const text = host.textContent || '';
@@ -95,6 +109,29 @@ describe('MachineCodingHubComponent', () => {
     expect(target('React machine coding')).toBe('/coding?tech=react');
     expect(target('Angular machine coding')).toBe('/coding?tech=angular');
     expect(target('Vue machine coding')).toBe('/coding?tech=vue');
+  });
+
+  it('jumps to each section in place, without a navigation that would count as another page view', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+    const replace = spyOn(history, 'replaceState');
+    const links = Array.from(host.querySelectorAll<HTMLAnchorElement>('[data-testid="machine-toc"] a'));
+
+    expect(links.length).toBe(6);
+    for (const link of links) {
+      const [path, id] = link.getAttribute('href')!.split('#');
+      const heading = host.querySelector(`[id="${id}"]`) as HTMLElement;
+      const scroll = spyOn(heading, 'scrollIntoView');
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+      link.dispatchEvent(event);
+
+      expect(path).toBe('/machine-coding');
+      expect(heading.tagName).withContext(id).toBe('H2');
+      expect(scroll).toHaveBeenCalledOnceWith({ block: 'start' });
+      expect(event.defaultPrevented).toBeTrue();
+      expect(replace.calls.mostRecent().args[2]).toMatch(new RegExp(`#${id}$`));
+    }
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it('renders rubric, timebox, worked example, and FAQ sections', () => {

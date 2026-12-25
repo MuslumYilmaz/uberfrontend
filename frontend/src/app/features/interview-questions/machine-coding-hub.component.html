@@ -19,13 +19,41 @@
       </a>
     </div>
 
-    <div class="machine-stats" aria-label="Frontend machine coding hub trust signals">
-      <div class="machine-stat" *ngFor="let stat of stats">
-        <strong>{{ stat.value }}</strong>
-        <span>{{ stat.label }}</span>
-      </div>
-    </div>
+    <p class="machine-hero__count">{{ totalQuestions }} practice questions · live editor and checks</p>
   </header>
+
+  <!-- The full path, not a bare "#id": <base href="/"> would send a click before hydration to the home page. -->
+  <nav class="machine-toc" aria-label="On this page" data-testid="machine-toc">
+    @for (link of sectionLinks; track link.id) {
+      <a [attr.href]="'/machine-coding#' + link.id" (click)="jumpTo($event, link.id)">{{ link.label }}</a>
+    }
+  </nav>
+
+  <section class="machine-section" aria-labelledby="machine-definition-title" data-testid="machine-definition">
+    <div class="machine-section__head">
+      <p class="machine-kicker">The round in short</p>
+      <h2 id="machine-definition-title">What is a machine coding round?</h2>
+      <p class="machine-definition">
+        A machine coding round is a timed interview where you build something that runs, then explain
+        your code. In a frontend round that means a small UI, such as a to-do list, a search box with
+        suggestions or a file explorer. Candidates most often report 60 or 90 minutes; some rounds run
+        for two hours.
+      </p>
+      <p>
+        Backend roles use the same name for a different task, designing classes for a parking lot or an
+        expense splitter, usually with no screen; this page covers only the frontend round.
+      </p>
+    </div>
+
+    <dl class="machine-facts">
+      @for (fact of roundFacts; track fact.label) {
+        <div>
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
 
   <section
     class="machine-section"

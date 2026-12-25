@@ -10,6 +10,7 @@
 .machine-hero {
   display: grid;
   gap: 16px;
+  margin-bottom: 0;
 }
 
 .machine-hero__actions {
@@ -44,14 +45,52 @@
   background: color-mix(in srgb, var(--uf-accent) 16%, var(--uf-surface));
 }
 
-.machine-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 880px;
+.machine-hero__count {
+  margin: 0;
+  color: var(--uf-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.machine-stat,
+/* The same row of section links as under a company guide's title: one line that scrolls on a phone. */
+.machine-toc {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.machine-toc::-webkit-scrollbar {
+  display: none;
+}
+
+.machine-toc a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--uf-border-subtle);
+  border-radius: var(--uf-radius-pill);
+  background: color-mix(in srgb, var(--uf-surface) 90%, var(--uf-text-primary) 10%);
+  color: var(--uf-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.machine-toc a:hover,
+.machine-toc a:focus-visible {
+  border-color: color-mix(in srgb, var(--uf-accent) 45%, var(--uf-border-subtle));
+  color: var(--uf-text-primary);
+}
+
+/* A jump shows the section's kicker too, clear of the sticky header. */
+.machine-section__head h2 {
+  scroll-margin-top: calc(var(--app-safe-top, 56px) + 52px);
+}
+
 .machine-question-card,
 .machine-rubric-card,
 .machine-timebox li,
@@ -62,26 +101,6 @@
   border: 1px solid color-mix(in srgb, var(--uf-border-subtle) 86%, transparent);
   border-radius: 8px;
   background: color-mix(in srgb, var(--uf-surface-alt) 72%, var(--uf-surface));
-}
-
-.machine-stat {
-  min-height: 72px;
-  padding: 12px;
-}
-
-.machine-stat strong {
-  display: block;
-  color: var(--uf-text-primary);
-  font-size: 24px;
-  line-height: 1.1;
-}
-
-.machine-stat span {
-  display: block;
-  margin-top: 4px;
-  color: color-mix(in srgb, var(--uf-text-secondary) 88%, transparent);
-  font-size: 12px;
-  line-height: 1.35;
 }
 
 .machine-section {
@@ -118,6 +137,37 @@
   margin: 8px 0 0;
   color: color-mix(in srgb, var(--uf-text-secondary) 88%, transparent);
   line-height: 1.55;
+}
+
+.machine-section__head .machine-definition {
+  color: var(--uf-text-primary);
+  font-size: 16px;
+}
+
+.machine-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.machine-facts > div {
+  padding-left: 12px;
+  border-left: 2px solid color-mix(in srgb, var(--uf-accent) 45%, var(--uf-border-subtle));
+}
+
+.machine-facts dt {
+  color: var(--uf-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.machine-facts dd {
+  margin: 0;
+  color: var(--uf-text-primary);
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .machine-question-grid,
@@ -370,7 +420,7 @@
   .machine-faq-grid,
   .machine-sequence,
   .machine-timebox,
-  .machine-stats {
+  .machine-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -382,8 +432,7 @@
   .machine-faq-grid,
   .machine-focus-grid,
   .machine-sequence,
-  .machine-timebox,
-  .machine-stats {
+  .machine-timebox {
     grid-template-columns: 1fr;
   }
 
@@ -399,5 +448,19 @@
   .machine-focus-link,
   .machine-sequence li {
     min-height: auto;
+  }
+
+  /* A phone shows the same text in fewer lines: a label beside its value. */
+  .machine-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .machine-facts > div {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: baseline;
+    padding-left: 0;
+    border-left: 0;
   }
 }
