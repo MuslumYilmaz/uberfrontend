@@ -6,3 +6,6 @@
 !README.md
 !/content-drafts/**/*.md
 !/docs/ai-context/**/*.md
+
+# Backlink outreach rules stay local too
+/docs/ai-context/backlink-outreach.md
