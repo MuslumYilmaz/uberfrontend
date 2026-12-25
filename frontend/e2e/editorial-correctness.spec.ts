@@ -144,7 +144,7 @@ const publicCopyCases = [
   },
   {
     path: '/companies/deel/preview',
-    expected: 'The take-home first, then your own code out loud, then React from memory',
+    expected: 'What to do with one evening, three evenings or a week',
   },
   {
     path: '/system-design',

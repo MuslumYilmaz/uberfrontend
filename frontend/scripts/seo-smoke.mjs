@@ -828,7 +828,7 @@ const AUTHORED_GUIDE_SMOKE = [
     h1: 'Deel Frontend Interview Questions',
     kicker: 'Deel frontend prep guide',
     headings: [
-      'The take-home first, then your own code out loud, then React from memory',
+      'What to do with one evening, three evenings or a week',
       'Who stands behind these questions, and what nobody has reported',
       'questions candidates reported',
       'A 7-day Deel frontend interview preparation plan',

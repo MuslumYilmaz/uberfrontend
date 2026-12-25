@@ -6603,6 +6603,28 @@
         },
         {
           "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>The same field for any kind of record</strong>\n\nThe brief asks for TypeScript, and in 2025 a live challenge had a TypeScript problem that its account does not describe. No Deel candidate reports the request below. We added it because the types do most of the work in it: the field should take cities or people as well as countries. Give it a type parameter, and let the parent say what the key and the label are:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "type Props<T> = {\n  label: string;\n  value: T | null;\n  onChange: (next: T | null) => void;\n  search: (query: string, signal: AbortSignal) => Promise<T[]>;\n  getKey: (item: T) => string;\n  getLabel: (item: T) => string;\n};\n\nexport function RecordField<T>({ label, value, onChange, search, getKey, getLabel }: Props<T>) {\n  const [draft, setDraft] = useState<string | null>(null);\n  const text = draft ?? (value === null ? '' : getLabel(value));\n  // ... the rest is CountryField, with getKey(item) for .code and getLabel(item) for .name\n}"
+        },
+        {
+          "type": "text",
+          "text": "In the parent, a field for cities then looks like this:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "<RecordField\n  label=\"City\"\n  value={city}\n  onChange={setCity}\n  search={searchCities}\n  getKey={item => item.id}\n  getLabel={item => item.name}\n/>"
+        },
+        {
+          "type": "text",
+          "text": "- **The type comes from the props.** Nobody writes `RecordField<City>`. Pass `setCountry` to a field for cities, and it no longer compiles.\n- **Functions for the key and the label, not names of properties.** The label of a person takes two properties, first and last name. And with `labelKey: keyof T`, the label could be a number.\n- **The hook takes the same parameter.** Only its types change: `Country[]` becomes `T[]`.\n- **An arrow function needs a comma.** In a `.tsx` file, `<T>` is read as a tag, and `<T,>` is not.\n\nThe price is two more props wherever the field is used. With one kind of record, `CountryField` is the better code, so make this change when the second kind arrives."
+        },
+        {
+          "type": "text",
           "text": "<i class='fa-solid fa-vial'></i> <strong>Four tests to write first</strong>\n\n1. Type, press the down arrow and Enter: `onChange` gets the country, and the list closes.\n2. The parent clears the value: the field is empty.\n3. The request fails: the message appears, and \"Try again\" brings the options.\n4. A late reply changes nothing. Here the test itself decides when each reply arrives:"
         },
         {
@@ -6736,9 +6758,10 @@
         "Tell a late, a failed and an empty reply apart.",
         "Keep the highlighted option in view and the click on it alive.",
         "Answer \"what would you improve with more time?\" in order, and price five extensions.",
+        "Give the field a type parameter, so that it takes any kind of record.",
         "Compare your own project with a finished one and its README."
       ],
-      "unlockDescription": "Premium unlocks eight reviewer checks, a finished project in six files and a README, a weak and a strong submission side by side, five extensions with their price, and a short answer to say out loud."
+      "unlockDescription": "Premium unlocks eight reviewer checks, a finished project in six files and a README, a weak and a strong submission side by side, five extensions with their price, the field for any kind of record in TypeScript, and a short answer to say out loud."
     },
     "type": "trivia",
     "tags": [

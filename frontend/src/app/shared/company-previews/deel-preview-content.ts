@@ -35,11 +35,11 @@ export const DEEL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   },
   studyPriorities: {
     kicker: 'Study priorities',
-    title: 'The take-home first, then your own code out loud, then React from memory',
+    title: 'What to do with one evening, three evenings or a week',
     paragraphs: [
-      'Start with the take-home, the one task that many accounts share. Build it once against the clock. Then try it the way a reviewer would: a late reply, a failed request, an empty result, only the keyboard. In 2024 a candidate was turned down for missing error handling, which the brief had not even mentioned.',
-      'Next, talk about your own code. Six of the 17 technical interviews went through the take-home, though only one of them since May 2025. The work pays off either way, because it finds what a reviewer would write down before the reviewer does.',
-      'Then practise React and JavaScript without documentation: effects, memoization, the event loop, promises. All four are from 2026 accounts, and one of those candidates had to write from memory. Add two debugging sessions, and one slow table that you explain aloud.',
+      'One evening: build the autocomplete with a 90-minute clock, or take the one you have already sent. Then run the eight checks of the written answer, "Defend and extend an autocomplete take-home", and fix the first two that fail. We would not start a second exercise instead. This is the code you hand in and may have to explain.',
+      'Three evenings: keep the first as it is. On the second, take "Debug a product search" with a 30-minute clock, and say what you expect before each look. On the third, explain effects, the event loop, memoization and promises, two minutes each, aloud and without notes. Read afterwards, and only about the ones that went badly.',
+      'A week: follow the plan above. If you lose a day, skip day 3 when your brief has no written part, or leave the algorithm out of day 6. Keep day 2. It is the day on which you find the mistakes before a reviewer does.',
     ],
   },
   sourceBoundary: {
@@ -139,26 +139,26 @@ export const DEEL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   ],
   roleLenses: {
     kicker: 'Role lenses',
-    title: 'Which Deel accounts match your role',
-    intro: 'The first two groups follow the titles candidates give. The third follows the roles that were open in December 2026.',
+    title: 'What to prepare for your role at Deel',
+    intro: "Our advice, not Deel's. The first two groups follow the titles candidates give, the third the roles that were open in December 2026.",
     items: [
       {
         title: 'Frontend engineers',
         description:
-          'About three quarters of the interview reviews we read are for this level. The usual path is a recruiter call, the take-home, an hour with engineers, and a manager or director. The fullest 2026 account had React questions, a component to build and an algorithm in that hour, then a call with a director and a culture talk with an employee.',
-        practiceFocus: 'The autocomplete against the clock, then one hour that mixes questions, a small build and an easy algorithm.',
+          'Hand in a small field that is finished: its own words for waiting, failed and nothing found, full use by keyboard, and a README with two commands. Then take the field into the hour with engineers. It holds an example for four topics from 2026: the event loop in the pause before a request, promises in the reply, effects in the request itself, and memoization in a reply you keep. Point at the line first, then give the definition.',
+        practiceFocus: 'The autocomplete against the clock, then four answers that each start from a line of it.',
       },
       {
         title: 'Senior frontend engineers',
         description:
-          'Eight reviews carry this title, and they show the same steps. In 2026 one candidate began with the hiring manager and was then asked about the event loop, memoization and hoisting. In 2025 another had the live challenge in four parts and was turned down for needing guidance in the React part. In 2024 a third was turned down over motivation. Deel publishes no levels; one 2025 candidate says the take-home decides yours. Our advice: write the README for a colleague who takes the component over, and raise errors, tests and the next feature before they do.',
-        practiceFocus: 'The talk about your own code, live debugging, and an honest answer to where you want to be in a few years.',
+          'Deel publishes no levels, and one 2025 candidate says the take-home decides yours. So raise these points before they do. The list is ours: who owns the value, and why the typed text stays inside the field; what people see and can do after a failed request; what changes at 5,000 options, and what that costs; how another team would use the field; what you left out, and why. Put two into your two-minute tour and one into the README, and keep the rest for their questions.',
+        practiceFocus: 'The tour with two of these points in it, one debugging session aloud, and an honest answer to where you want to be in a few years.',
       },
       {
         title: 'Full-stack and design engineers',
         description:
-          'On 24 December 2026 the careers page listed 218 open roles, 13 of them in engineering. None had frontend in its title. Three were for full-stack engineers, and the nearest other one was a Senior Design Engineer. The software engineer who wrote in September 2026 had promises, effects and React debugging, but also a system design exercise and a database migration. This page does not cover those two.',
-        practiceFocus: 'The React rows here, then one API and one change to a database schema, both explained aloud.',
+          'In December 2026 three open roles were for full-stack engineers, one for a senior design engineer, and none had frontend in its title. One software engineer that year had a system design exercise and a database migration next to the React questions. For the first, take "Design a Pet Adoption App from Front End to Back End" on this site. For the second, change one column of a live table in steps: add the new one, write to both, copy the old rows, switch the reads, drop the old one. For a design role, show the look of the field: contrast, focus, a long name on a narrow screen.',
+        practiceFocus: 'The React rows here, one design from the screen to the API, and one change to a live table.',
       },
     ],
   },
@@ -346,7 +346,7 @@ export const DEEL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Actionable preparation',
     title: 'A 7-day Deel frontend interview preparation plan',
     intro:
-      'Seven days in the order most accounts give: the take-home, your own code, the hour with engineers, the manager. If you have already handed the take-home in, start with day 2. If your first step is an online assessment, or you do not know it yet, do days 1 and 4 first. No account says what the assessment asks, and these two days cover a React build and plain JavaScript.',
+      'Seven days in the order most accounts give: the take-home, your own code, the hour with engineers, the manager. Take-home already handed in? Start with day 2. A brief that asks for something other than an autocomplete? Build that on day 1. Day 2 still fits: any screen that loads data can be late, fail or come back empty. An online assessment first, or still waiting to hear? Take days 1 and 4 before the others. No account says what the assessment asks; these two days cover a React build and plain JavaScript.',
     days: [
       {
         day: 'Day 1',
@@ -355,6 +355,7 @@ export const DEEL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         artifact: 'A project that a stranger can start from its README, and a list of what is still missing.',
         practice: [
           { label: 'Autocomplete search field', path: '/react/coding/react-autocomplete-search-starter' },
+          { label: 'Fetch and render a list, if your brief is not an autocomplete', path: '/react/coding/react-fetch-list-states' },
         ],
       },
       {
@@ -471,12 +472,18 @@ export const DEEL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   resourceLinks: {
     kicker: 'Free public practice',
     title: 'Free practice around the autocomplete and the hour after it',
-    intro: 'These seven pages are free, and each one goes back to something a candidate reported. Deel did not write any of them.',
+    intro:
+      'These eight pages are free. Seven go back to something a candidate reported, and the list is there for a take-home that is not the autocomplete. Deel did not write any of them.',
     items: [
       {
         label: 'Autocomplete search field',
         description: 'The task of the take-home on a list of cities, with checks for the keyboard, late replies and empty results.',
         path: '/react/coding/react-autocomplete-search-starter',
+      },
+      {
+        label: 'Fetch and render a list',
+        description: 'For a brief with another task: a list that loads, fails, comes back empty, and can be tried again.',
+        path: '/react/coding/react-fetch-list-states',
       },
       {
         label: 'Reconciliation and the diffing algorithm',
