@@ -1026,6 +1026,164 @@ export default function App() {
     ]);
   });
 
+  it('centres in the part of an element inside its borders, and only across or down when a step names an axis', async () => {
+    const page = `<!doctype html><html><head><style>
+      body { margin: 0; }
+      .frame { position: absolute; left: 10px; top: 10px; width: 300px; height: 200px; border: solid; border-width: 0 0 0 20px; overflow: auto; }
+      .inner, .high { position: absolute; left: 50px; top: 50px; width: 200px; height: 100px; }
+      .high { top: 10px; }
+      .beside { position: absolute; left: 70px; top: 60px; width: 200px; height: 100px; }
+    </style></head><body>
+      <div class="frame"><div class="inner"></div><div class="high"></div></div><div class="beside"></div>
+      <script>setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);<\/script></body></html>`;
+    const inFrame = (selector: string, extra: Record<string, unknown> = {}) => ({ type: 'expectCentered', selector, than: { selector: '.frame' }, ...extra });
+    const results = await runner.runFramework(page, [
+      { id: 'inside', name: 'Inside', viewport: { width: 800, height: 600 }, steps: [inFrame('.inner')] },
+      // In the middle of the whole frame, the border with it, and so 10px left of the middle that its content sees.
+      { id: 'border', name: 'Border', viewport: { width: 800, height: 600 }, steps: [inFrame('.beside')] },
+      { id: 'across', name: 'Across', viewport: { width: 800, height: 600 }, steps: [inFrame('.high', { axis: 'x' }), inFrame('.beside', { axis: 'y' })] },
+      { id: 'down', name: 'Down', viewport: { width: 800, height: 600 }, steps: [inFrame('.high', { axis: 'y' })] },
+    ] as any);
+
+    expect(results).toEqual([
+      { name: 'Inside', passed: true },
+      { name: 'Border', passed: false, error: '.beside sits 10px left of the centre of .frame', failureKind: 'assertion' },
+      { name: 'Across', passed: true },
+      { name: 'Down', passed: false, error: '.high sits 40px above the centre of .frame', failureKind: 'assertion' },
+    ]);
+  });
+
+  it('centres in the part of the frame that its scroll bars leave', async () => {
+    const page = `<!doctype html><html><head><style>
+      ::-webkit-scrollbar { width: 20px; }
+      html { overflow-y: scroll; }
+      body { margin: 0; }
+      .overlay { position: fixed; inset: 0; display: grid; place-items: center; }
+      .box, .behind { width: 200px; height: 100px; }
+      .behind { position: fixed; left: 300px; top: 250px; }
+    </style></head><body>
+      <div class="overlay"><div class="box"></div></div><div class="behind"></div>
+      <script>setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);<\/script></body></html>`;
+    const viewport = { width: 800, height: 600 };
+    const results = await runner.runFramework(page, [
+      { id: 'room', name: 'Room', viewport, steps: [{ type: 'expectBox', selector: '.overlay', than: { selector: 'body' }, width: 780 }] },
+      { id: 'left', name: 'Left', viewport, steps: [{ type: 'expectCentered', selector: '.box' }] },
+      // In the middle of the whole frame, the scroll bar with it.
+      { id: 'whole', name: 'Whole', viewport, steps: [{ type: 'expectCentered', selector: '.behind' }] },
+    ] as any);
+
+    expect(results).toEqual([
+      { name: 'Room', passed: true },
+      { name: 'Left', passed: true },
+      { name: 'Whole', passed: false, error: '.behind sits 10px right of the centre of the frame', failureKind: 'assertion' },
+    ]);
+  });
+
+  it('presses beside the centre of an element and lets go where the pointer last was, also when the element has moved', async () => {
+    const page = `<!doctype html><html><body style="margin: 0">
+      <div class="handle" style="position: absolute; left: 100px; top: 50px; width: 40px; height: 20px"></div>
+      <div class="line" style="position: absolute; left: 0; top: 200px; width: 300px; height: 20px"></div>
+      <p class="seen"></p>
+      <script>
+        const handle = document.querySelector('.handle');
+        for (const type of ['pointerdown', 'pointermove', 'pointerup', 'click']) {
+          document.addEventListener(type, (event) => {
+            document.querySelector('.seen').textContent += type + ' ' + event.clientX + ',' + event.clientY + ' ';
+            if (type === 'pointermove' && event.buttons) handle.style.top = '150px';
+          });
+        }
+        setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);
+      <\/script></body></html>`;
+    const seen = (text: string) => ({ type: 'expectText', selector: '.seen', text, match: 'equals' });
+    const results = await runner.runFramework(page, [
+      {
+        id: 'beside',
+        name: 'Beside',
+        steps: [
+          { type: 'drag', selector: '.handle', offset: { x: 5, y: -4 }, through: [{ selector: '.line', offset: { x: -50 } }], to: { selector: '.line', offset: { y: 3 } } },
+          seen('pointermove 125,56 pointerdown 125,56 pointermove 100,210 pointermove 150,213 pointerup 150,213 click 150,213'),
+        ],
+      },
+      {
+        id: 'moved',
+        name: 'Moved',
+        steps: [
+          { type: 'drag', selector: '.handle', through: [], to: { selector: '.handle', offset: { y: 8 } } },
+          seen('pointermove 120,60 pointerdown 120,60 pointermove 120,68 pointerup 120,68 click 120,68'),
+        ],
+      },
+    ] as any);
+
+    expect(results).toEqual([{ name: 'Beside', passed: true }, { name: 'Moved', passed: true }]);
+  });
+
+  it('starts a drag only once the page has been laid out, so the pointer stands on the element', async () => {
+    const page = `<!doctype html><html><body style="margin: 0; display: none">
+      <div class="handle" style="position: absolute; left: 100px; top: 50px; width: 40px; height: 20px"></div>
+      <div class="line" style="position: absolute; left: 0; top: 200px; width: 300px; height: 20px"></div>
+      <p class="seen"></p>
+      <script>
+        for (const type of ['pointerdown', 'pointerup']) {
+          document.addEventListener(type, (event) => {
+            document.querySelector('.seen').textContent += type + ' ' + event.clientX + ',' + event.clientY + ' ';
+          });
+        }
+        setTimeout(() => { document.body.style.display = 'block'; }, 150);
+        setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);
+      <\/script></body></html>`;
+    const seen = { type: 'expectText', selector: '.seen', text: 'pointerdown 120,60 pointerup 150,210', match: 'equals' };
+    const results = await runner.runFramework(page, [
+      { id: 'travels', name: 'Travels', steps: [{ type: 'drag', selector: '.handle', through: [], to: { selector: '.line' } }, seen] },
+      { id: 'jumps', name: 'Jumps', steps: [{ type: 'drag', selector: '.handle', to: { selector: '.line' } }, seen] },
+    ] as any);
+
+    expect(results).toEqual([{ name: 'Travels', passed: true }, { name: 'Jumps', passed: true }]);
+  });
+
+  it('moves the focus with a press as a browser does when a drag asks for it, and leaves it alone otherwise', async () => {
+    const page = `<!doctype html><html><body>
+      <button class="entry">Entry</button><p class="plain">Plain</p>
+      <div class="box" tabindex="-1"><span class="inside">Inside</span></div><p class="kept">Kept</p><p class="seen"></p>
+      <script>
+        const name = (node) => (node && node.className) || 'nothing';
+        for (const type of ['focusin', 'focusout']) {
+          document.addEventListener(type, (event) => {
+            document.querySelector('.seen').textContent += type + ' ' + name(event.target) + ' ' + name(event.relatedTarget) + ', ';
+          });
+        }
+        document.querySelector('.kept').addEventListener('mousedown', (event) => event.preventDefault());
+        setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);
+      <\/script></body></html>`;
+    const pressOn = (selector: string, extra: Record<string, unknown> = { defaultAction: true }) => ({ type: 'drag', selector, through: [], to: { selector }, ...extra });
+    const results = await runner.runFramework(page, [
+      {
+        id: 'away',
+        name: 'Away',
+        steps: [
+          { type: 'focus', selector: '.entry' },
+          pressOn('.plain', {}),
+          { type: 'expectFocused', selector: '.entry' },
+          pressOn('.plain'),
+          { type: 'expectText', selector: '.seen', text: 'focusin entry nothing, focusout entry nothing,', match: 'equals' },
+        ],
+      },
+      {
+        id: 'nearest',
+        name: 'Nearest',
+        steps: [
+          { type: 'focus', selector: '.entry' },
+          pressOn('.inside'),
+          { type: 'expectFocused', selector: '.box' },
+          pressOn('.kept'),
+          { type: 'expectFocused', selector: '.box' },
+          { type: 'expectText', selector: '.seen', text: 'focusin entry nothing, focusout entry box, focusin box entry,', match: 'equals' },
+        ],
+      },
+    ] as any);
+
+    expect(results).toEqual([{ name: 'Away', passed: true }, { name: 'Nearest', passed: true }]);
+  });
+
   it('drags an element onto a target as a browser does, with the data protected until the drop', async () => {
     const page = `<!doctype html><html><body>
       <ul><li class="card" draggable="true" data-id="a">A</li><li class="card" draggable="true" data-id="b">B</li><li class="plain">P</li></ul>
@@ -1988,6 +2146,29 @@ export default function App() {
         { name: 'Class', passed: true },
         { name: 'Still', passed: true },
         { name: 'Moving', passed: false, error: '.panel expected transition-duration to be at most 0 but it was 0.2s', failureKind: 'assertion' },
+      ]);
+    });
+
+    it('gives an element another text, so styles that were made for one text show', async () => {
+      const page = `<!doctype html><html><head><style>
+          .fits, .fixed { width: fit-content; padding: 0 10px; }
+          .fixed { width: 200px; }
+        </style></head><body><p class="fits">A longer text than that</p><p class="fixed">A longer text than that</p></body></html>`;
+      const short = (selector: string) => [
+        // Waits for the frame's first layout: until then a width is the word in the CSS.
+        { type: 'expectNoOverflow', selector },
+        { type: 'setText', selector, text: 'OK' },
+        { type: 'expectText', selector, text: 'OK', match: 'equals' },
+        { type: 'expectStyle', selector, property: 'width', atMost: 80 },
+      ];
+      const results = await runner.runFramework(page, [
+        { id: 'fits', name: 'Fits', steps: short('.fits') },
+        { id: 'fixed', name: 'Fixed', steps: short('.fixed') },
+      ] as any, staticRun);
+
+      expect(results).toEqual([
+        { name: 'Fits', passed: true },
+        { name: 'Fixed', passed: false, error: '.fixed expected width to be at most 80 but it was 200px', failureKind: 'assertion', step: 4, steps: 4 },
       ]);
     });
 
