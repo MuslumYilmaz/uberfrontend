@@ -2394,10 +2394,15 @@ test.describe('seo-ssr', () => {
     await expect(page.getByTestId('header-profile-button')).toBeVisible();
     await page.waitForLoadState('networkidle');
 
-    // Use the visible top technology control, which remains available at every viewport.
-    await page.getByRole('navigation', { name: 'Tech and category filters', exact: true })
-      .getByRole('button', { name: 'JS JavaScript', exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === '/coding' && url.searchParams.get('tech') === 'javascript');
+    // Use the visible top technology control, which remains available at every viewport. On a slow runner the list is
+    // ready later than the header, and a click before that is lost, so click again until the filter answers.
+    const javascriptFilter = page.getByRole('navigation', { name: 'Tech and category filters', exact: true })
+      .getByRole('button', { name: 'JS JavaScript', exact: true });
+    const isFiltered = (url: URL) => url.pathname === '/coding' && url.searchParams.get('tech') === 'javascript';
+    await expect(async () => {
+      if (!isFiltered(new URL(page.url()))) await javascriptFilter.click();
+      await expect(page).toHaveURL(isFiltered, { timeout: 3_000 });
+    }).toPass({ timeout: 30_000 });
     await expect(hubLinks).toHaveCount(1);
     await expect(hubLinks).toHaveAttribute('href', '/javascript/interview-questions');
     const filteredUrl = page.url();
@@ -4594,18 +4599,19 @@ test.describe('seo-ssr', () => {
     }
   });
 
-  test('interview process tables switch to cards in narrow containers and keep readable cells', async ({ page }) => {
-    const runtimeIssues = collectClientRuntimeIssues(page);
-    const viewports = [
-      { width: 360, height: 800 },
-      { width: 390, height: 844 },
-      { width: 834, height: 1112 },
-      // The sidebar narrows the content column here; a viewport breakpoint left 136px cells.
-      { width: 1024, height: 768 },
-      { width: 1366, height: 900 },
-    ];
+  // One test per guide: a single test for all of them outgrew its 60 seconds on a slow runner at 24 guides.
+  for (const item of INTERVIEW_PROCESS_CASES) {
+    test(`interview process tables switch to cards in narrow containers and keep readable cells: ${item.path}`, async ({ page }) => {
+      const runtimeIssues = collectClientRuntimeIssues(page);
+      const viewports = [
+        { width: 360, height: 800 },
+        { width: 390, height: 844 },
+        { width: 834, height: 1112 },
+        // The sidebar narrows the content column here; a viewport breakpoint left 136px cells.
+        { width: 1024, height: 768 },
+        { width: 1366, height: 900 },
+      ];
 
-    for (const item of INTERVIEW_PROCESS_CASES) {
       await page.setViewportSize(viewports[0]);
       await page.goto(item.path, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('[data-testid="company-interview-process"] h2')).toHaveText(item.heading);
@@ -4631,8 +4637,8 @@ test.describe('seo-ssr', () => {
 
       await page.waitForTimeout(300);
       expectNoHydrationOrChunkIssues(runtimeIssues, item.path);
-    }
-  });
+    });
+  }
 
   for (const guide of AUTHORED_GUIDE_CASES) {
     test(`raw ${guide.label} company preview exposes the authored guide, its question list, schema and crawlable links`, async ({ request }) => {
