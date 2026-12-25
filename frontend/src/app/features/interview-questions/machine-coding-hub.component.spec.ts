@@ -2,8 +2,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { SeoService } from '../../core/services/seo.service';
+import { SHOWCASE_STATS } from '../../generated/content-metadata';
 import { PREMIUM_QUESTION_ROUTES } from '../../generated/premium-question-routes';
 import { MachineCodingHubComponent } from './machine-coding-hub.component';
+import { MACHINE_CODING_ROUNDS } from './machine-coding-rounds';
 
 describe('MachineCodingHubComponent', () => {
   let fixture: ComponentFixture<MachineCodingHubComponent>;
@@ -55,17 +57,48 @@ describe('MachineCodingHubComponent', () => {
     );
   });
 
-  it('answers what the round is before the list, open to every reader', () => {
+  it('answers what the round is before the lists, open to every reader', () => {
     const host = fixture.nativeElement as HTMLElement;
     const definition = host.querySelector('[data-testid="machine-definition"]') as HTMLElement;
-    const list = host.querySelector('[data-testid="machine-featured-questions"]')!;
+    const lists = ['machine-rounds', 'machine-featured-questions'].map((id) => host.querySelector(`[data-testid="${id}"]`)!);
 
     expect(definition.querySelector('h2')?.textContent).toBe('What is a machine coding round?');
     expect(definition.querySelector('.machine-definition')?.textContent?.trim()).toMatch(/^A machine coding round is a timed interview/);
     expect(definition.closest('details')).toBeNull();
     expect(definition.querySelector('details')).toBeNull();
-    expect(definition.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const list of lists) {
+      expect(definition.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
     expect(Array.from(definition.querySelectorAll('dt'), (term) => term.textContent)).toEqual(['Time', 'Task', 'Tools', 'After']);
+  });
+
+  it('lists every reported company, the first six open and the rest one click away', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    const section = host.querySelector('[data-testid="machine-rounds"]') as HTMLElement;
+    const rows = Array.from(section.querySelectorAll<HTMLElement>('[data-testid="machine-round"]'));
+    const more = section.querySelector('[data-testid="machine-rounds-more"]') as HTMLDetailsElement;
+
+    expect(rows.map((row) => row.querySelector('h3')?.textContent)).toEqual(MACHINE_CODING_ROUNDS.map((round) => round.company));
+    expect(rows.filter((row) => !more.contains(row)).length).toBe(6);
+    expect(more.open).toBeFalse();
+    expect(more.querySelector('summary')?.textContent).toContain('13 more companies');
+    expect(section.textContent).toContain('From 30 candidate reports at 19 companies, 2023 to 2026, 7 of them from one candidate.');
+    // By number of reports: the company a reader most likely has a round at comes first.
+    MACHINE_CODING_ROUNDS.reduce((previous, round) => {
+      expect(round.reports).withContext(round.company).toBeLessThanOrEqual(previous.reports);
+      return round;
+    });
+  });
+
+  it('keeps companies with a guide of ours out of the open list and links those guides instead', () => {
+    const guides = Object.keys(SHOWCASE_STATS.companyCounts);
+    const slug = (company: string) => company.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const linked = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.machine-rounds__notes a'), (link) => link.getAttribute('href'));
+
+    // A guide keeps most of its reported questions for Premium; a row here would give them away.
+    expect(MACHINE_CODING_ROUNDS.filter((round) => guides.includes(slug(round.company)))).toEqual([]);
+    expect(linked.length).toBe(5);
+    for (const href of linked) expect(guides).toContain(String(href).split('/')[2]);
   });
 
   it('renders the core machine-coding prompt inventory with practice links', () => {
@@ -102,6 +135,21 @@ describe('MachineCodingHubComponent', () => {
     expect(host.querySelector('[data-testid="machine-question-3"] [data-testid="machine-question-premium"]')).toBeNull();
   });
 
+  it('marks every exercise in the company list as free or Premium before the click, from the generated Premium routes', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    const exercises = Array.from(host.querySelectorAll('.machine-round__exercise'), (item) => ({ link: item.querySelector('a')!, holder: item }));
+    const free = exercises.filter(({ link }) => !PREMIUM_QUESTION_ROUTES.includes(link.getAttribute('href') || ''));
+
+    expect(exercises.length).toBeGreaterThan(19);
+    expect(free.length).toBeGreaterThan(0);
+    expect(free.length).toBeLessThan(exercises.length);
+    for (const { link, holder } of exercises) {
+      const premium = PREMIUM_QUESTION_ROUTES.includes(link.getAttribute('href') || '');
+      const marks = Array.from(holder.querySelectorAll('.machine-access'), (mark) => mark.textContent?.trim());
+      expect(marks).withContext(link.getAttribute('href') || '').toEqual([premium ? 'Premium' : 'Free']);
+    }
+  });
+
   it('sends the framework links to exercises, not to concept questions', () => {
     const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.machine-focus-link'));
     const target = (label: string) => links.find((link) => link.textContent?.includes(label))?.getAttribute('href');
@@ -117,7 +165,7 @@ describe('MachineCodingHubComponent', () => {
     const replace = spyOn(history, 'replaceState');
     const links = Array.from(host.querySelectorAll<HTMLAnchorElement>('[data-testid="machine-toc"] a'));
 
-    expect(links.length).toBe(6);
+    expect(links.length).toBe(7);
     for (const link of links) {
       const [path, id] = link.getAttribute('href')!.split('#');
       const heading = host.querySelector(`[id="${id}"]`) as HTMLElement;

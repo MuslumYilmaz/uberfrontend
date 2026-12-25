@@ -170,6 +170,221 @@
   line-height: 1.45;
 }
 
+/* The open sidebar takes 280px, so a row follows the width of the list and not of the screen. */
+.machine-rounds {
+  container-type: inline-size;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.machine-round {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 24px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid var(--uf-border-subtle);
+}
+
+.machine-round__who,
+.machine-round__task,
+.machine-round__exercises {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* On a phone the company and the time share the first line; a long pair wraps. */
+.machine-round__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+.machine-round__who p {
+  flex: 1 0 100%;
+}
+
+.machine-round__exercises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+
+@container (min-width: 620px) {
+  .machine-round {
+    grid-template-columns: minmax(0, 13fr) minmax(0, 29fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .machine-round__who {
+    display: grid;
+    grid-row: span 2;
+    gap: 4px;
+  }
+}
+
+/* Room for three columns: who asked, what was built, what to practice. */
+@container (min-width: 960px) {
+  .machine-round {
+    grid-template-columns: minmax(0, 13fr) minmax(0, 20fr) minmax(0, 17fr);
+    grid-template-rows: auto;
+  }
+
+  .machine-round__who {
+    grid-row: auto;
+  }
+
+  .machine-round__exercises {
+    display: grid;
+  }
+}
+
+.machine-round h3,
+.machine-round p {
+  margin: 0;
+}
+
+.machine-round h3 {
+  color: var(--uf-text-primary);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.machine-round p {
+  color: var(--uf-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.machine-round .machine-round__task > p:first-child {
+  color: var(--uf-text-primary);
+  font-size: 14px;
+}
+
+/* The count wraps as one piece. */
+.machine-round__reports {
+  white-space: nowrap;
+}
+
+.machine-round__time {
+  color: var(--uf-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.machine-round__exercises p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.machine-round__label {
+  line-height: 24px;
+}
+
+.machine-round__exercise {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  min-height: 24px;
+}
+
+.machine-round__exercise a,
+.machine-rounds__notes a {
+  display: inline-block;
+  color: var(--uf-text-primary);
+  line-height: 24px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.machine-round__exercise a:hover,
+.machine-rounds__notes a:hover {
+  color: var(--uf-accent-strong);
+}
+
+.machine-rounds__notes {
+  display: grid;
+  gap: 6px;
+  max-width: 820px;
+}
+
+.machine-rounds__notes p {
+  margin: 0;
+  color: var(--uf-text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Quiet on purpose: it only says, before the click, whether an exercise is free. */
+.machine-access {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid var(--uf-border-subtle);
+  border-radius: var(--uf-radius-pill);
+  color: var(--uf-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.machine-access--premium {
+  border-color: color-mix(in srgb, var(--uf-accent) 45%, transparent);
+  color: var(--uf-accent-strong);
+}
+
+/* The closed companies go on from the open ones: the group's line takes the place of the next row's. */
+.machine-rounds + .machine-more {
+  margin-top: -16px;
+}
+
+/* The site's closed group: a turning arrow, a title and a line that names what is inside. */
+.machine-more__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-height: 44px;
+  padding: 10px 0;
+  border-top: 1px solid var(--uf-border-subtle);
+  cursor: pointer;
+  list-style: none;
+}
+
+.machine-more__summary::-webkit-details-marker {
+  display: none;
+}
+
+.machine-more__summary::before {
+  content: '▸';
+  flex: none;
+  color: var(--uf-accent);
+  transition: transform 160ms ease;
+}
+
+.machine-more[open] > .machine-more__summary::before {
+  transform: rotate(90deg);
+}
+
+.machine-more__title {
+  color: var(--uf-text-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.machine-more__hint {
+  color: var(--uf-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .machine-question-grid,
 .machine-rubric-grid,
 .machine-example-grid,

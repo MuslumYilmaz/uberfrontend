@@ -55,6 +55,46 @@
     </dl>
   </section>
 
+  <section class="machine-section" aria-labelledby="machine-rounds-title" data-testid="machine-rounds">
+    <div class="machine-section__head">
+      <p class="machine-kicker">Reported rounds</p>
+      <h2 id="machine-rounds-title">Frontend machine coding rounds at companies hiring in India</h2>
+      <p>What candidates had to build, and the exercises here that match it.</p>
+    </div>
+
+    <ul class="machine-rounds">
+      @for (round of leadRounds; track round.company) {
+        <ng-container *ngTemplateOutlet="roundRow; context: { $implicit: round }"></ng-container>
+      }
+    </ul>
+
+    <!-- Closed so that the page stays short; the rows are in the page for search and open on request. -->
+    <details class="machine-more" data-testid="machine-rounds-more">
+      <summary class="machine-more__summary">
+        <span class="machine-more__title">{{ moreRounds.length }} more companies</span>
+        <span class="machine-more__hint">{{ moreRoundsHint }}</span>
+      </summary>
+      <ul class="machine-rounds">
+        @for (round of moreRounds; track round.company) {
+          <ng-container *ngTemplateOutlet="roundRow; context: { $implicit: round }"></ng-container>
+        }
+      </ul>
+    </details>
+
+    <div class="machine-rounds__notes">
+      <p>
+        {{ roundsNote }} Where a time or a tool is missing, the reports do not state it. Companies change
+        their rounds, so ask your recruiter.
+      </p>
+      <p>
+        Companies with a full guide here:
+        @for (guide of companyGuides; track guide.slug; let last = $last) {
+          <a [routerLink]="['/companies', guide.slug, 'preview']">{{ guide.label }}</a>{{ last ? '.' : ', ' }}
+        }
+      </p>
+    </div>
+  </section>
+
   <section
     class="machine-section"
     aria-labelledby="machine-featured-title"
@@ -81,7 +121,7 @@
           <span>#{{ question.rank }}</span>
           <span>{{ question.tier }}</span>
           <span>{{ question.difficulty }}</span>
-          <span *ngIf="isPremium(question)" class="machine-question-card__premium" data-testid="machine-question-premium">Premium</span>
+          <span *ngIf="isPremium(question.path)" class="machine-question-card__premium" data-testid="machine-question-premium">Premium</span>
         </div>
         <h3>{{ question.title }}</h3>
         <p>{{ question.signal }}</p>
@@ -224,4 +264,56 @@
       </article>
     </div>
   </section>
+
+  <!-- One company: who asked, what was built and under which terms, and the exercises to practice it with. -->
+  <ng-template #roundRow let-round>
+    <li class="machine-round" data-testid="machine-round">
+      <div class="machine-round__who">
+        <h3>{{ round.company }}</h3>
+        @if (round.time) {
+          <span class="machine-round__time">{{ round.time }}</span>
+        }
+        <p>
+          {{ round.role }}, {{ round.years.join(' to ') }}@if (round.reports > 1) {,
+            <span class="machine-round__reports">{{ round.reports }} reports</span>
+          }
+        </p>
+      </div>
+      <div class="machine-round__task">
+        <p>{{ round.task }}</p>
+        @if (round.tools) {
+          <p class="machine-round__tools">{{ round.tools }}</p>
+        }
+      </div>
+      <div class="machine-round__exercises">
+        @if (round.practice) {
+          <ng-container *ngTemplateOutlet="exercises; context: { label: 'Practice', links: round.practice }"></ng-container>
+        }
+        @if (round.similar) {
+          <ng-container *ngTemplateOutlet="exercises; context: { label: 'Similar', links: round.similar }"></ng-container>
+        }
+      </div>
+    </li>
+  </ng-template>
+
+  <ng-template #exercises let-label="label" let-links="links">
+    <p>
+      <span class="machine-round__label">{{ label }}:</span>
+      @for (link of links; track link.path) {
+        <span class="machine-round__exercise">
+          <a [routerLink]="link.path">{{ link.label }}</a>
+          <ng-container *ngTemplateOutlet="access; context: { $implicit: link.path }"></ng-container>
+        </span>
+      }
+    </p>
+  </ng-template>
+
+  <!-- Says before the click whether an exercise is free. -->
+  <ng-template #access let-path>
+    @if (isPremium(path)) {
+      <span class="machine-access machine-access--premium" data-testid="machine-premium">Premium</span>
+    } @else {
+      <span class="machine-access" data-testid="machine-free">Free</span>
+    }
+  </ng-template>
 </main>

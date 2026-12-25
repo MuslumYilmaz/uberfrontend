@@ -4,6 +4,11 @@ import { RouterModule } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';
 import { isPremiumRoute } from '../../core/utils/premium-route.util';
 import { SHOWCASE_STATS } from '../../generated/content-metadata';
+import {
+  MACHINE_CODING_REPORTS_BY_ONE_CANDIDATE,
+  MACHINE_CODING_ROUNDS,
+  MachineCodingRound,
+} from './machine-coding-rounds';
 
 type HubLink = {
   label: string;
@@ -65,6 +70,9 @@ type FaqItem = {
   answer: string;
 };
 
+/** Rows past this number wait in a closed group, so that a phone reaches the next section sooner. */
+const OPEN_ITEMS = 6;
+
 @Component({
     selector: 'app-machine-coding-hub',
     imports: [CommonModule, RouterModule],
@@ -75,13 +83,14 @@ export class MachineCodingHubComponent implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly document = inject(DOCUMENT);
 
-  /** Most of the list needs Premium; the card says so before the click rather than on the lock page after it. */
-  readonly isPremium = (question: FeaturedQuestion): boolean => isPremiumRoute(question.path);
+  /** Most exercises here need Premium; the mark says so before the click rather than on the lock page after it. */
+  readonly isPremium = isPremiumRoute;
 
   readonly totalQuestions = SHOWCASE_STATS.totalQuestions;
 
   readonly sectionLinks: SectionLink[] = [
     { id: 'machine-definition-title', label: 'What it is' },
+    { id: 'machine-rounds-title', label: 'Companies' },
     { id: 'machine-featured-title', label: 'Questions' },
     { id: 'machine-rubric-title', label: 'Scoring' },
     { id: 'machine-timebox-title', label: '60-minute plan' },
@@ -94,6 +103,20 @@ export class MachineCodingHubComponent implements OnInit {
     { label: 'Task', value: 'One small UI that runs' },
     { label: 'Tools', value: 'Most often React; Flipkart asks for plain JavaScript' },
     { label: 'After', value: 'Questions about your code' },
+  ];
+
+  readonly leadRounds = MACHINE_CODING_ROUNDS.slice(0, OPEN_ITEMS);
+  readonly moreRounds = MACHINE_CODING_ROUNDS.slice(OPEN_ITEMS);
+  readonly moreRoundsHint = `${this.moreRounds.slice(0, 4).map((round) => round.company).join(', ')} and ${this.moreRounds.length - 4} others`;
+  readonly roundsNote = this.describeRounds(MACHINE_CODING_ROUNDS);
+
+  /** Companies whose reported rounds are in a guide of ours, so they have no row in the list. */
+  readonly companyGuides = [
+    { label: 'Microsoft', slug: 'microsoft' },
+    { label: 'Uber', slug: 'uber' },
+    { label: 'Amazon', slug: 'amazon' },
+    { label: 'ServiceNow', slug: 'servicenow' },
+    { label: 'Intuit', slug: 'intuit' },
   ];
 
   readonly featuredQuestions: FeaturedQuestion[] = [
@@ -637,5 +660,12 @@ export class MachineCodingHubComponent implements OnInit {
     event.preventDefault();
     target.scrollIntoView({ block: 'start' });
     view.history.replaceState(view.history.state, '', `${view.location.pathname}${view.location.search}#${id}`);
+  }
+
+  private describeRounds(rounds: readonly MachineCodingRound[]): string {
+    const reports = rounds.reduce((sum, round) => sum + round.reports, 0);
+    const years = rounds.flatMap((round) => round.years);
+    return `From ${reports} candidate reports at ${rounds.length} companies, ${Math.min(...years)} to ${Math.max(...years)}, `
+      + `${MACHINE_CODING_REPORTS_BY_ONE_CANDIDATE} of them from one candidate.`;
   }
 }
