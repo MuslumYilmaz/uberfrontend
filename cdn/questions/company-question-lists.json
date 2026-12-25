@@ -23395,6 +23395,10 @@
             "route": "/system-design/authenticated-app-component-architecture",
             "access": "premium"
           },
+          "premiumTask": {
+            "route": "/react/coding/react-role-aware-routes",
+            "access": "premium"
+          },
           "answerGuide": "session-through-the-browser"
         },
         {

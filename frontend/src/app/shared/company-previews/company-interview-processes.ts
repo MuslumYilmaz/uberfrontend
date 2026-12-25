@@ -27076,8 +27076,13 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'How would you sign users in with credentials? What separates authentication from authorisation, and how would you protect it?',
         sources: [VISA_FRONT_END_DEC_2023],
         practice: {
-          label: 'Component architecture of an authenticated web app (a written design page; it keeps a short-lived token in memory beside the cookie)',
+          label:
+            'Component architecture of an authenticated web app (a written design page: route guards, a session that ends while someone writes, sign-out with several tabs open)',
           path: '/system-design/authenticated-app-component-architecture',
+        },
+        premiumTask: {
+          label: 'Support console with role-aware routes (40 minutes; which pages a role may open, and the way back after sign-in; no password form)',
+          path: '/react/coding/react-role-aware-routes',
         },
         answerGuide: 'session-through-the-browser',
       }, // Q6, record row 28

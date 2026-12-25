@@ -410,7 +410,7 @@ export const VISA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Actionable preparation',
     title: 'A 7-day Visa frontend interview preparation plan',
     intro:
-      'Seven days in the order most accounts run: the assessment first, then the small builds, the design talk and your stories. If your first step is a take-home, start with day 5 and go back to day 1 once it is handed in.',
+      'Seven days in the order most accounts run: the assessment first, then the small builds, the design talk and your stories. If your first step is a take-home, start with day 5 and go back to day 1 once it is handed in. If you do not know yet, do days 1 and 5 first: the assessment and the take-home both often ask for a small app with a list and a form.',
     days: [
       {
         day: 'Day 1',
