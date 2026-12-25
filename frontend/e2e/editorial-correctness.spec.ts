@@ -139,6 +139,10 @@ const publicCopyCases = [
     expected: 'Finish all four levels first, then the live-data screens, then the onsite',
   },
   {
+    path: '/companies/visa/preview',
+    expected: 'First the app in steps, then small React builds, then one admin screen',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

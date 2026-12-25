@@ -1,5 +1,74 @@
 [
   {
+    "id": "admin-user-management-console",
+    "title": "Design an Admin Console for Managing 20,000 Users",
+    "description": "Design the frontend of an admin console for 20,000 users: roles the server checks on each request, a searchable list whose view lives in the URL, a form that meets a taken email, masked personal data, and growth to 200,000.",
+    "discovery": {
+      "teaser": "A slow search that replies late, an email that is already taken and a list of 20,000 people put the server, not the browser, in charge.",
+      "guideLabel": "Plan the user console"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "concurrency",
+      "error-handling",
+      "forms",
+      "frontend-architecture",
+      "pagination",
+      "roles",
+      "routing",
+      "search",
+      "security",
+      "validation"
+    ],
+    "companies": [],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the frontend of an admin console. Support staff look up one person among 20,000 users, add new users and suspend accounts, and each role sees and does different things. Walk through the roles, the searchable list and the form that adds a user. Then cover an email that is already taken, a slow search that replies late, and personal data on the screen. Close with what changes at 200,000 users.",
+      "constraints": [
+        "The server checks every action.",
+        "The browser never holds all users.",
+        "Personal data is masked by default."
+      ],
+      "expectedDecisions": [
+        "Send the signed-in person's permissions with the session, hide what they cannot do, and have the server check the same permission on each request.",
+        "Keep search, filters, sort and page in the URL, let the server reply with one page of rows and a total, and show a reply only if it still fits the URL.",
+        "Save a new user with a request id, turn a taken email into a link to the existing user, and record who changed what."
+      ],
+      "prerequisites": [
+        "Query strings",
+        "HTTP 403 and 409",
+        "Request cancellation"
+      ],
+      "coreSkills": [
+        "Role-based screens",
+        "Server-side search and paging",
+        "Errors that come from the server",
+        "Privacy and audit records"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "The server searches, sorts and pages; the URL keeps the view.",
+          "Hidden buttons are tidy; the server refuses."
+        ],
+        "strongSignals": [
+          "A late reply never replaces a newer search.",
+          "A taken email leads to the existing user."
+        ],
+        "expertStretch": "A cursor replaces page numbers before 200,000 users.",
+        "redFlag": "Loading all users once and filtering in the browser."
+      }
+    }
+  },
+  {
     "id": "shopping-cart-page-and-widget",
     "title": "Design a Shopping Cart Page and Cart Widget",
     "description": "Design the cart page of an online shop and the cart widget in its header: one cart behind two views, shop pages from a shared cache, guests who sign in, several open tabs, and prices and stock that change.",

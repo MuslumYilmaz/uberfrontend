@@ -436,7 +436,8 @@
     "updatedAt": "2026-01-31",
     "companies": [
       "apple",
-      "zalando"
+      "zalando",
+      "visa"
     ],
     "seo": {
       "title": "Functional vs class components in React: what is the difference?",
@@ -4955,7 +4956,8 @@
     "difficulty": "intermediate",
     "importance": 4,
     "companies": [
-      "walmart"
+      "walmart",
+      "visa"
     ],
     "description": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree. Error Boundaries isolate render-time crashes only. Explain why errors in event handlers, async callbacks, server-side rendering, and the boundary itself slip past them, what to do for each case, and how fallback UI plus monitoring fit together.",
     "answer": {
@@ -5742,7 +5744,8 @@
       "disney",
       "binance",
       "bloomberg",
-      "doordash"
+      "doordash",
+      "visa"
     ],
     "difficulty": "intermediate",
     "importance": 4,

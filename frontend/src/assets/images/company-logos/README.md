@@ -18,6 +18,8 @@ Checked on 2026-12-16: Simple Icons 16.36.0's Coinbase mark is the wordmark, abo
 
 Added on 2026-12-17: `doordash.svg`, from Simple Icons 16.36.0 (CC0 1.0). Simple Icons 16.36.0 has no Rippling mark, so Rippling keeps a monogram.
 
+Decided on 2026-12-25: Visa's mark is a wide wordmark, which is small inside the 22-pixel square, so Visa keeps a monogram and no file was added.
+
 Waymo, JPMorgan Chase, Agoda, Anduril, Capital One and CrowdStrike have no mark in these sets and keep a monogram. Walmart (its brand center forbids use without written consent) and ServiceNow (Simple Icons lists it as permission required) keep a monogram on purpose.
 
 Licence notices for the two MIT marks:

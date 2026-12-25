@@ -39,6 +39,7 @@ export const COMPANY_SIGNATURES: Readonly<Record<string, string>> = {
   tesla: 'Frontend system design',
   uber: 'Frontend specialization',
   verkada: 'Video player from still frames',
+  visa: 'React online assessment',
   walmart: 'JavaScript and React round',
   waymo: 'Virtual onsite',
   xai: 'React coding interview',

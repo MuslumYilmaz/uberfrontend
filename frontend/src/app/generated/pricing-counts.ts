@@ -28,7 +28,7 @@ export interface PricingCounts {
 
 export const PRICING_COUNTS: PricingCounts = {
   "updatedMonth": "2026-12",
-  "companyGuides": 40,
+  "companyGuides": 41,
   "premiumRehearsals": 5,
   "areas": {
     "react": {
@@ -68,14 +68,14 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 0
     },
     "systemDesign": {
-      "total": 38,
+      "total": 39,
       "free": 9,
-      "premium": 29,
+      "premium": 30,
       "premiumHard": 15
     },
     "trivia": {
-      "total": 285,
-      "free": 282,
+      "total": 286,
+      "free": 283,
       "premium": 3,
       "premiumHard": 1
     },

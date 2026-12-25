@@ -24,6 +24,7 @@ import { BLOOMBERG_COMPANY_PREVIEW } from './bloomberg-preview-content';
 import { RIPPLING_COMPANY_PREVIEW } from './rippling-preview-content';
 import { DOORDASH_COMPANY_PREVIEW } from './doordash-preview-content';
 import { COINBASE_COMPANY_PREVIEW } from './coinbase-preview-content';
+import { VISA_COMPANY_PREVIEW } from './visa-preview-content';
 import { SPOTIFY_COMPANY_PREVIEW } from './spotify-preview-content';
 import { WAYMO_COMPANY_PREVIEW } from './waymo-preview-content';
 import { XAI_COMPANY_PREVIEW } from './xai-preview-content';
@@ -63,6 +64,7 @@ export const AUTHORED_COMPANY_PREVIEWS: Readonly<Record<string, AuthoredCompanyP
   rippling: RIPPLING_COMPANY_PREVIEW,
   doordash: DOORDASH_COMPANY_PREVIEW,
   coinbase: COINBASE_COMPANY_PREVIEW,
+  visa: VISA_COMPANY_PREVIEW,
 };
 
 export type AuthoredCompanyPreviewRegistry = Readonly<Record<string, AuthoredCompanyPreview>>;

@@ -36,7 +36,7 @@ describe('company interview processes', () => {
     expect(entries.map(([slug]) => slug).sort()).toEqual([
       'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit', 'jpmorgan',
       'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
-      'verkada', 'walmart', 'waymo', 'xai', 'zalando',
+      'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando',
     ]);
     for (const [slug] of entries) {
       expect(COMPANY_BRANDS[slug]).withContext(slug).toBeDefined();

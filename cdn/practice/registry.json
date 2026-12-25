@@ -8592,6 +8592,28 @@
     "assetRef": "questions/javascript/trivia.json#js-http2-vs-http1-keep-alive"
   },
   {
+    "id": "js-typescript-interface-vs-type",
+    "family": "question",
+    "title": "What does TypeScript add to JavaScript, and when do you use an interface or a type?",
+    "route": "/javascript/trivia/js-typescript-interface-vs-type",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "TypeScript adds types that a compiler checks before the code runs. Then the types are removed, and plain JavaScript is left. For an object, an interface and a type both work.",
+    "tags": [
+      "typescript",
+      "types",
+      "type-checking",
+      "type-system",
+      "runtime-validation",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-typescript-interface-vs-type"
+  },
+  {
     "id": "js-window-history-api",
     "family": "question",
     "title": "What does window.history do?",
@@ -13047,6 +13069,34 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/web-file-browser/meta.json"
+  },
+  {
+    "id": "admin-user-management-console",
+    "family": "question",
+    "title": "Design an Admin Console for Managing 20,000 Users",
+    "route": "/system-design/admin-user-management-console",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design the frontend of an admin console where support staff find one person among 20,000 users, add new ones and suspend accounts. The page follows one late search reply, one taken email and one account that comes back.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "concurrency",
+      "error-handling",
+      "forms",
+      "frontend-architecture",
+      "pagination",
+      "roles",
+      "routing",
+      "search",
+      "security",
+      "validation"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/admin-user-management-console/meta.json"
   },
   {
     "id": "ai-chat-textarea-design",

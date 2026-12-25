@@ -182,6 +182,12 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'Frontend accounts build in React, and six of the seven web postings name it; two accounts could use a framework of their choice.',
   },
+  visa: {
+    framework: 'react',
+    mixed: true,
+    aliases: ['Visa Inc'],
+    evidence: 'Every interview account from 2023 on that names a framework names React; one 2024 take-home is in Angular and a 2022 candidate got Angular questions.',
+  },
   walmart: {
     framework: 'react',
     mixed: true,

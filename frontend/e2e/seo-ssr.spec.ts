@@ -23,6 +23,7 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   rippling: 'Reported once, in 2026',
   doordash: 'Reported once, in 2025',
   coinbase: 'Reported once, in 2025',
+  visa: 'Reported by 2 candidates, in 2024 and 2026',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -1589,6 +1590,34 @@ const AUTHORED_GUIDE_CASES = [
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl:
       'https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250',
+  },
+  {
+    label: 'Visa',
+    path: '/companies/visa/preview',
+    title: 'Visa Frontend Interview Questions: 14 Reported + Prep Guide',
+    description:
+      'Visa frontend interview: a React assessment built in steps or a take-home, coding and design rounds, and 14 reported questions.',
+    h1: 'Visa Frontend Interview Questions',
+    kicker: 'Visa frontend prep guide',
+    headings: [
+      'First the app in steps, then small React builds, then one admin screen',
+      'What the accounts leave open, and what only your recruiter can say',
+      'questions candidates reported',
+      'A 7-day Visa frontend interview preparation plan',
+      'Common Visa frontend interview preparation questions',
+      'Free practice for the Visa rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'Visa has confirmed none of them',
+    resources: [
+      '/react/coding/react-fetch-list-states',
+      '/react/coding/react-todo-list',
+      '/javascript/coding/js-debounce',
+      '/javascript/trivia/http-caching-basics',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291',
   },
   {
     label: 'Notion',
@@ -4405,6 +4434,16 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-star-catalogue-four-levels',
     },
     {
+      path: '/companies/visa/preview',
+      heading: 'Visa frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="visa-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291',
+      practicePath: '/react/coding/react-fetch-list-states',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4419,7 +4458,7 @@ test.describe('seo-ssr', () => {
   const COMPANIES_WITH_PROCESS_TABLES = [
     'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit',
     'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
-    'verkada', 'walmart', 'waymo', 'xai', 'zalando',
+    'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando',
   ];
 
   test('raw company previews render a sourced process table for every company', async ({ request }) => {

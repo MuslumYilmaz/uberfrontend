@@ -792,6 +792,34 @@ const AUTHORED_GUIDE_SMOKE = [
       'https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250',
   },
   {
+    label: 'Visa',
+    route: '/companies/visa/preview',
+    title: 'Visa Frontend Interview Questions: 14 Reported + Prep Guide',
+    description:
+      'Visa frontend interview: a React assessment built in steps or a take-home, coding and design rounds, and 14 reported questions.',
+    h1: 'Visa Frontend Interview Questions',
+    kicker: 'Visa frontend prep guide',
+    headings: [
+      'First the app in steps, then small React builds, then one admin screen',
+      'What the accounts leave open, and what only your recruiter can say',
+      'questions candidates reported',
+      'A 7-day Visa frontend interview preparation plan',
+      'Common Visa frontend interview preparation questions',
+      'Free practice for the Visa rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'Visa has confirmed none of them',
+    resources: [
+      '/react/coding/react-fetch-list-states',
+      '/react/coding/react-todo-list',
+      '/javascript/coding/js-debounce',
+      '/javascript/trivia/http-caching-basics',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T14:25:06.672Z",
+  "generatedAt": "2026-12-25T05:11:13.523Z",
   "entries": [
     {
       "tech": "angular",
@@ -2520,6 +2520,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-type-coercion",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-typescript-interface-vs-type",
       "file": "javascript/trivia.json"
     },
     {

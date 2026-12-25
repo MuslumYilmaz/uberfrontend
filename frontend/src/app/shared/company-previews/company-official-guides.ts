@@ -708,4 +708,48 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       checkedAt: CHECKED_DEC_12,
     },
   ],
+  visa: [
+    {
+      label: 'Visa candidate journey',
+      url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d51000bec274841f190000',
+      covers:
+        'The five steps for all roles: application review, a first talk with a recruiter, an assessment where the role needs one, interviews and an offer. It says nothing about frontend roles.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa: assessments in the application process',
+      url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d510015832681e4f8a0000',
+      covers:
+        'The online coding test for technical roles: HackerRank, proctored, with your camera on throughout and no phones or other devices unless your instructions allow them. The invitation gives the length, the requirements and the resources you may use, and Visa recommends one or two practice tests first.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa: interviews',
+      url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d51001597a1b68735a0000',
+      covers:
+        'Two to four interview rounds, usually of 30 to 60 minutes, mostly online, with the hiring manager and members of the team. Advice on STAR answers and on coding interviews, and the rule that AI tools are prohibited during interviews.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa leadership principles',
+      url: 'https://corporate.visa.com/en/about-visa/leadership-principles.html',
+      covers:
+        'The twelve principles in four groups, for the behavioural round. Visa says they help shape the conversations in its hiring process.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa early careers: virtual interview tips',
+      url: 'https://corporate.visa.com/en/careers/early-careers.html',
+      covers:
+        'For students and new graduates: how to prepare for a video interview, from light and background to being on time.',
+      checkedAt: CHECKED_DEC_24,
+    },
+    {
+      label: 'Visa Product Design System',
+      url: 'https://design.visa.com/about-VPDS',
+      covers:
+        "Visa's public design system: components, patterns and code for React, Angular, CSS and Flutter. Useful reading before a design-system role.",
+      checkedAt: CHECKED_DEC_24,
+    },
+  ],
 };

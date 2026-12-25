@@ -2211,4 +2211,84 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  visa: {
+    variants: [
+      {
+        id: 'experienced',
+        title: 'Experienced frontend engineers, 2021 to 2026',
+        from: 'experienced frontend candidates, from 2021 to 2026',
+        ask: 'Interviewing for an experienced frontend role?',
+        default: true,
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'About 30 minutes on your background, your goals, your right to work and your expected pay.',
+          },
+          {
+            id: 'online-assessment-in-react',
+            stage: 'Online assessment in React',
+            kinds: ['coding'],
+            note: 'One small app in steps: show records, add one through a form, load the list from an API, page through it.',
+          },
+          {
+            id: 'take-home',
+            stage: 'Take-home',
+            kinds: ['coding'],
+            note: 'A small app to build on your own, such as a list of records with add, edit and delete.',
+          },
+          { id: 'team-interview-on-the-take-home', stage: 'Team interview on the take-home', kinds: ['coding'] },
+          {
+            id: 'react-coding-round',
+            stage: 'React coding round',
+            kinds: ['coding'],
+            note: 'Build something small in React: a card, a calculator, or the task from the assessment again.',
+            // Both were asked in this round; without the picks the plan files them under the assessment.
+            picks: ['/react/coding/react-calculator', '/react/coding/react-implement-usememo-context'],
+          },
+          {
+            id: 'concepts-round',
+            stage: 'Concepts round',
+            kinds: ['coding'],
+            note: '50 to 60 minutes on promises, making a site faster, debounce, caching, security and what a snippet prints.',
+          },
+          {
+            id: 'design-round',
+            stage: 'Design round',
+            kinds: ['design'],
+            note: 'An admin dashboard for managing users in one account; rendering, sign-in and TypeScript in the other.',
+          },
+          {
+            id: 'behavioural-round',
+            stage: 'Behavioural round',
+            kinds: ['people'],
+            note: 'A conflict, a complex task, why Visa and how you collect feedback; about 50 minutes in one account.',
+          },
+        ],
+      },
+      {
+        id: 'new-grads',
+        title: 'New graduates, general software loop, 2025',
+        from: 'two new graduates in general software loops',
+        ask: 'Interviewing as a new graduate?',
+        students: true,
+        rounds: [
+          // The account does not say what the test asked, so no task is filed under it; the React builds go where one was asked.
+          {
+            id: 'phone-screen-and-assessment',
+            stage: 'Phone screen and assessment',
+            kinds: ['recruiter', 'other'],
+            note: 'A phone screen, then an online test. The account does not say what the test asked.',
+          },
+          {
+            id: 'technical-rounds-manager-and-team-match',
+            stage: 'Technical rounds, manager and team match',
+            kinds: ['coding', 'people'],
+            picks: ['/react/coding/react-dashboard-with-filters'],
+          },
+        ],
+      },
+    ],
+  },
 };

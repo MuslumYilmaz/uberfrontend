@@ -98,6 +98,7 @@ const pilotExpectations = {
   'pet-adoption-app-front-to-back': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
   'electric-meter-usage-portal': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
   'shopping-cart-page-and-widget': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'admin-user-management-console': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
 };
 
 for (const [id, expected] of Object.entries(pilotExpectations)) {
@@ -1108,6 +1109,66 @@ assert.doesNotMatch(
   ]),
   /\b(?:larger|merge[ds]?|baseVersion|409|refus\w+|conflict\w*)\b/i,
   'Public cart texts must not give away the locked rules',
+);
+
+const adminConsole = bundleText('admin-user-management-console');
+const adminConsoleContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('admin-user-management-console', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(adminConsole, /checks the same name again on each request/i, 'A hidden button must not be the only guard');
+assert.match(adminConsole, /holds 50 rows and a total/i, 'The server must search and page');
+assert.match(adminConsole, /filed under its own query/i, 'A late reply must not reach the list');
+assert.match(adminConsole, /adds one user, not two/i, 'A repeated save must not add a second user');
+assert.match(adminConsole, /links to that person/i, 'A taken email must lead to the existing user');
+assert.match(adminConsole, /travels in a request body/i, 'A full email must stay out of the URL');
+assert.match(adminConsole, /Show both values and let the second lead choose/i, 'A change by a colleague must not be lost silently');
+for (const contract of [
+  'Role',
+  'Permission',
+  'UserStatus',
+  'UserQuery',
+  'UserRow',
+  'UserPage',
+  'NewUser',
+  'AuditEntry',
+  'SaveResult',
+  'UserApi',
+]) {
+  assert.match(
+    adminConsoleContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Admin console must define ${contract}`,
+  );
+}
+// A row carries only the masked email, and the full one is a request of its own.
+assert.match(adminConsoleContractCode, /interface UserRow \{[^}]*maskedEmail: string;/);
+assert.doesNotMatch(
+  adminConsoleContractCode.match(/interface UserRow \{[^}]*\}/)[0],
+  /\bemail\b/,
+  'A row must not carry the full email',
+);
+assert.match(adminConsoleContractCode, /showEmail\(userId: string\): Promise<string>/);
+// A page names the query it answers, so the list can tell a late reply from the one it waits for.
+assert.match(adminConsoleContractCode, /interface UserPage \{\n  query: UserQuery;/);
+// A write names the version it is based on, and a new user carries an id that lets the server count a repeated save once.
+assert.match(adminConsoleContractCode, /setStatus\(userId: string, version: number, status: UserStatus\)/);
+assert.match(adminConsoleContractCode, /interface NewUser \{\n  requestId: string;/);
+// The locked page shows these texts to everybody, so they name the topics and not the mechanisms.
+const adminConsoleMeta = read('admin-user-management-console', 'meta');
+const adminConsoleEntry = index.find((item) => item.id === 'admin-user-management-console');
+assert.doesNotMatch(
+  JSON.stringify([
+    adminConsoleMeta.description,
+    adminConsoleMeta.seo,
+    adminConsoleMeta.premiumPreview,
+    adminConsoleMeta.practice.candidatePrompt,
+    adminConsoleMeta.practice.constraints,
+    adminConsoleEntry.discovery,
+  ]),
+  /\b(?:409|412|If-Match|request id|totalIsExact|cursor|OFFSET)\b/i,
+  'Public admin console texts must not give away the locked mechanisms',
 );
 
 const autosave = bundleText('multi-step-form-autosave');

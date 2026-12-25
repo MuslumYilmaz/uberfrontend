@@ -1,0 +1,39 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "Five decisions for a console with 20,000 users",
+      "steps": [
+        {
+          "title": "Write down who may do what",
+          "text": "Most of the 20,000 are customers; staff accounts sit in the same list. Assume three staff roles: agents look people up, leads also add and suspend users, and administrators change roles. A table of roles against actions becomes permission names, such as user.suspend. The server sends them with the session and checks the same name again on each request. The user service stays a black box behind its contract; billing and password resets are out of scope."
+        },
+        {
+          "title": "Let the server search and page",
+          "text": "A list request carries the search text, the filters, the sort and the page; the reply holds 50 rows and a total. The same values live in the URL, so a filtered view survives a reload, the back button returns to it and a colleague can open the link."
+        },
+        {
+          "title": "Keep a fast typist and a slow network apart",
+          "text": "After a short pause in the typing, the search text goes into the URL, and the URL starts the request. A new search cancels the one before it, which saves work. Safety comes from another rule: each reply is filed under its own query, and the list reads only the entry that matches the URL. So a late reply for mar cannot cover the reply for maria, even where a cancel comes too late or is missing."
+        },
+        {
+          "title": "Treat a taken email as a normal reply",
+          "text": "The form checks the shape of a name and an email; the server checks the truth. If the email belongs to someone, the form keeps each value and links to that person, because the next step is often to reactivate an account. Each save carries a request id, so a retry after a timeout adds one user, not two."
+        },
+        {
+          "title": "Protect people, then plan for growth",
+          "text": "Rows show a masked email. Showing the full one is a request of its own, and the server records it. An email typed in full travels in a request body, because URLs end up in logs and in the browser history. Each user has a history: who changed what, when, and the value before. At 200,000 users, a cursor replaces page numbers and work on many users becomes a job."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: load all users once and filter in the browser",
+      "text": "It looks fast, because a search never leaves the page. At about 250 bytes a user, though, 20,000 users are 5 MB before the first row appears, and each agent's laptop holds personal data of all customers. The copy also goes stale: an account suspended a minute ago looks active until a reload. A page of 50 rows arrives quickly and shows the current state. The cost is one request per search, which an agent on the phone hardly notices."
+    }
+  ]
+}

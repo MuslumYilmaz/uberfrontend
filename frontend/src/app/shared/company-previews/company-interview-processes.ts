@@ -5658,6 +5658,145 @@ const COINBASE_NK1_2024: InterviewProcessSource = {
 }; // NK1
 const COINBASE_FE_ROLE = 'Frontend engineers in the accounts';
 
+// Visa, added 2026-12-25 from docs/references/company-questions/visa.md (record ids in the trailing comments: OF for
+// official pages, GD, LC, GH and S for candidate accounts). The guide names no source (sourceDisplay: 'year'): these
+// constants feed the years, the counts and the checks, and no reporter, site or link reaches the page. Every candidate
+// account is labelled "Candidate"; reviews and take-home repos are cited, never linked. The four repos were scanned for
+// secrets, older commits included, and none was found. S2 has a copy from 2025-10 under another name, which is not
+// cited. Dates are the interview month where an account gives it, else the month of the post; for a repo, the month it
+// was created. The official pages were read on 2026-12-24.
+const VISA_CANDIDATE_JOURNEY: InterviewProcessSource = {
+  label: 'Visa candidate journey',
+  url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d51000bec274841f190000',
+  kind: 'official',
+  date: '2026-12',
+}; // OF7
+const VISA_INITIAL_SCREENING: InterviewProcessSource = {
+  label: 'Visa: initial screening',
+  url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d5100157fc857f97610000',
+  kind: 'official',
+  date: '2026-12',
+}; // OF8
+const VISA_ASSESSMENTS: InterviewProcessSource = {
+  label: 'Visa: assessments in the application process',
+  url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d510015832681e4f8a0000',
+  kind: 'official',
+  date: '2026-12',
+}; // OF9
+const VISA_INTERVIEWS: InterviewProcessSource = {
+  label: 'Visa: interviews',
+  url: 'https://visa.wd5.myworkdayjobs.com/Visa/page/537e919487d51001597a1b68735a0000',
+  kind: 'official',
+  date: '2026-12',
+}; // OF10
+const VISA_CANDIDATE_PRIVACY: InterviewProcessSource = {
+  label: 'Visa candidate privacy notice',
+  url: 'https://usa.visa.com/legal/global-privacy-notice/candidate-privacy-notice.html',
+  kind: 'official',
+  date: '2026-12',
+}; // OF13
+const VISA_LEADERSHIP_PRINCIPLES: InterviewProcessSource = {
+  label: 'Visa leadership principles',
+  url: 'https://corporate.visa.com/en/about-visa/leadership-principles.html',
+  kind: 'official',
+  date: '2026-12',
+}; // OF1
+const VISA_STAFF_UI_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291', '2026-03'),
+  role: 'Staff Software Engineer, UI',
+}; // S1
+const VISA_WARSAW_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW102774423.htm', '2026-02'),
+  role: 'Software Engineer, Front End',
+  location: 'Poland',
+  outcome: 'no offer',
+}; // GD-FED-1
+const VISA_NEW_GRAD_OCT_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW100943435.htm', '2025-10'),
+  role: 'Software Engineer, new graduate',
+  outcome: 'declined offer',
+}; // GD-NG-2
+const VISA_GH_DESIGN_SYSTEM_A_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/Evan-Varan/Visa_DesignSystemEngineering_TakeHomeAssignment', '2025-07'),
+  role: 'Design system engineer',
+}; // GH-1
+const VISA_GH_DESIGN_SYSTEM_B_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/AminaHaque27/visa-ui-gen', '2025-07'),
+  role: 'Design system engineer',
+}; // GH-2
+const VISA_AUSTIN_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW99520600.htm', '2025-06'),
+  role: 'Frontend Engineer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // GD-FE-1
+const VISA_GENERAL_APR_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/6676020/', '2025-04'),
+  role: 'Software Engineer',
+}; // LC-4
+const VISA_NEW_GRAD_MAR_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW97903785.htm', '2025-03'),
+  role: 'Software Engineer, new graduate',
+  location: 'United States',
+  outcome: 'accepted offer',
+}; // GD-NG-1
+const VISA_GENERAL_FEB_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/6357478/', '2025-02'),
+  role: 'Software Engineer 1',
+}; // LC-3
+const VISA_SENIOR_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/6563900/', '2025-01'),
+  role: 'Senior frontend engineer',
+}; // LC-1
+const VISA_WARSAW_STAFF_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW95252918.htm', '2024-12'),
+  role: 'Staff Engineer',
+  location: 'Poland',
+  outcome: 'no offer',
+}; // GD-STE-2
+const VISA_SENIOR_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://jaynil-gaglani.hashnode.dev/frontend-interview-experience-at-visa', '2024-09'),
+  role: 'Senior Software Engineer, Frontend',
+}; // S2
+const VISA_GH_BOOKS_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/JWest2323/library-app', '2024-07'),
+  role: 'Front End Engineer',
+}; // GH-3
+const VISA_FRONT_END_DEC_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW82308089.htm', '2023-12'),
+  role: 'Software Engineer, Front End',
+  outcome: 'no offer',
+}; // GD-FED-2
+const VISA_FRONT_END_JUN_2023: InterviewProcessSource = {
+  ...report(
+    'Candidate',
+    'https://www.naukri.com/code360/interview-experiences/visa/visa-interview-experience-frontend-developer-jun-2023-exp-0-2-years',
+    '2023-06',
+  ),
+  role: 'Frontend Developer',
+}; // S3
+const VISA_LOS_ANGELES_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW89762508.htm', '2022-05'),
+  role: 'Front End Engineer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // GD-FEE-1
+const VISA_FRONT_END_JUL_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW50433409.htm', '2021-07'),
+  role: 'Front End Developer',
+  outcome: 'accepted offer',
+}; // GD-FED-3
+const VISA_GH_CONTACTS_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/Harrison-Lara/visa-interview', '2021-07'),
+  role: 'Front End Software Engineer',
+}; // GH-4
+const VISA_JUNIOR_2017: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Visa-Inc-Interview-E3035-RVW18198675.htm', '2017-12'),
+  role: 'Junior Front End Developer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // GD-JR-1
+
 export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyInterviewProcess>> = {
   amazon: {
     title: 'Amazon Front End Engineer interview process',
@@ -26759,6 +26898,394 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         answerCheck:
           'Continuous learning: put the feedback in one sentence, then say what you changed because of it and how you know the change worked.',
       }, // D7
+    ],
+  },
+  visa: {
+    summary:
+      'Visa publishes five hiring steps for all roles: application review, a first talk with a recruiter, an assessment where the role needs one, two to four interview rounds of 30 to 60 minutes, and an offer. Frontend accounts from 2021 to 2026 fill in the middle: an online assessment in React, or a take-home, then rounds on React coding, concepts, design and behaviour.',
+    caveat:
+      "Visa's hiring pages do not mention frontend, and no account says which teams send a take-home. The last accounts of a whole loop are from 2024; those from 2025 and 2026 stop at the assessment, the take-home or one technical round. Treat the table as what was reported, not as a fixed order.",
+    checkedAt: '2026-12-24',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Experienced frontend engineers, 2021 to 2026',
+        note:
+          'The accounts behind this table that name a place are from the United States and Warsaw. Where candidates give a length, the process took two weeks, three weeks or two months. Visa prohibits AI in interviews and says it can end the interview and the application. In the assessment, use only what the invitation allows.',
+        stages: [
+          {
+            stage: 'Recruiter call',
+            format:
+              'One account puts it at about 30 minutes. Visa says the recruiter asks about your background, your goals, your right to work and your expected pay, and explains the next steps. One 2026 candidate in Warsaw was asked about experience, degree and past employers by mail.',
+            appliesTo: 'All roles, as Visa describes its steps',
+            sources: [VISA_CANDIDATE_JOURNEY, VISA_INITIAL_SCREENING, VISA_WARSAW_2026, VISA_AUSTIN_2025, VISA_WARSAW_STAFF_2024],
+          },
+          {
+            stage: 'Online assessment in React',
+            format:
+              "One small app, built in steps: show records, add one through a form, take the list from an API and page through it. One account gives a length: 90 minutes, proctored. A 2023 candidate only calls it a simple React app. Visa's page names HackerRank, with your camera on throughout; a 2026 candidate names CodeSignal. Your invitation says how long you have and what you may use.",
+            appliesTo: 'Some candidates; others get a take-home',
+            sources: [VISA_ASSESSMENTS, VISA_CANDIDATE_PRIVACY, VISA_STAFF_UI_2026, VISA_WARSAW_2026, VISA_WARSAW_STAFF_2024, VISA_SENIOR_2024, VISA_FRONT_END_DEC_2023],
+            practice: { label: 'Inventory table in four levels, 90 minutes on a clock', path: '/react/coding/react-inventory-table-four-levels' },
+          },
+          {
+            stage: 'Take-home',
+            format:
+              'A small app to build on your own. Two published projects list, add, edit and delete records (2021, 2024). Two are a tool for a design-system team that finds components from a description (2025). One candidate got the task after a 30-minute call, another after two talks with the team.',
+            appliesTo: 'Some teams, in place of the assessment',
+            sources: [VISA_GH_DESIGN_SYSTEM_A_2025, VISA_GH_DESIGN_SYSTEM_B_2025, VISA_AUSTIN_2025, VISA_GH_BOOKS_2024, VISA_LOS_ANGELES_2022, VISA_GH_CONTACTS_2021],
+            practice: { label: 'Bookings form and table: validation, sorting and removal', path: '/react/coding/react-form-and-table' },
+          },
+          {
+            stage: 'Team interview on the take-home',
+            format:
+              'The team goes through your project with you. One 2022 candidate had this interview; a 2025 candidate was told that a panel would follow the take-home.',
+            appliesTo: 'Some teams, after a take-home',
+            sources: [VISA_AUSTIN_2025, VISA_LOS_ANGELES_2022],
+            practice: { label: 'Defend and extend a files table in a take-home review', path: '/react/trivia/react-take-home-table-review-questions' },
+          },
+          {
+            stage: 'React coding round',
+            format:
+              "Build something small in React during the interview: in 2024 and 2026 that was a card, a calculator, or the task from the assessment again. The only account that gives a length says 60 minutes. Visa's advice for coding interviews: talk the solution through before you write it, ask whether the approach makes sense, and run the code early and often.",
+            appliesTo: 'Three candidates who passed the assessment',
+            sources: [VISA_INTERVIEWS, VISA_WARSAW_2026, VISA_WARSAW_STAFF_2024, VISA_SENIOR_2024],
+            practice: { label: 'Fetch and render a list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+          },
+          {
+            stage: 'Concepts round',
+            format:
+              '50 to 60 minutes on promises and async code, making a site faster, debounce, browser and HTTP caching, security, and what a snippet prints. In some loops it shares a round with coding.',
+            appliesTo: 'Five candidates, Senior and Staff among them',
+            sources: [VISA_SENIOR_2025, VISA_WARSAW_STAFF_2024, VISA_SENIOR_2024, VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+            practice: { label: 'Promise chains, async/await and callback hell', path: '/javascript/trivia/js-promises-async-await' },
+          },
+          {
+            stage: 'Design round',
+            format:
+              'Two accounts with little in common. One candidate designed an admin dashboard for managing users. The other had 50 minutes on server and client rendering, sign-in and TypeScript, with a short coding task.',
+            appliesTo: 'Two candidates, one of them for a Staff role',
+            sources: [VISA_WARSAW_STAFF_2024, VISA_FRONT_END_DEC_2023],
+            practice: { label: 'Admin console for managing users (system design)', path: '/system-design/admin-user-management-console' },
+          },
+          {
+            stage: 'Behavioural round',
+            format:
+              'About 50 minutes in one account: a conflict, a complex task, why Visa, how you collect feedback. Another 2023 candidate had a round with HR. Visa suggests the STAR method as one way to build an answer, and examples of about three to five minutes.',
+            appliesTo: "Two candidates; Visa's advice covers all roles",
+            sources: [VISA_INTERVIEWS, VISA_LEADERSHIP_PRINCIPLES, VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+            practice: {
+              label: 'Behavioural drill with the eight reported questions',
+              path: '/companies/visa/preview',
+              fragment: 'visa-round-behavioural-round',
+              drill: true,
+            },
+          },
+        ],
+      },
+      {
+        title: 'New graduates, general software loop, 2025',
+        note: 'Two accounts of general software loops, not frontend ones. One of them took three months.',
+        stages: [
+          {
+            stage: 'Phone screen and assessment',
+            format: 'A phone screen, then an online test. The account does not say what the test asked.',
+            appliesTo: 'One new graduate',
+            sources: [VISA_NEW_GRAD_MAR_2025],
+          },
+          {
+            stage: 'Technical rounds, manager and team match',
+            format: 'A hiring manager, two technical rounds with a small React build and an algorithm, and a team match at the end.',
+            appliesTo: 'Two new graduates',
+            sources: [VISA_NEW_GRAD_OCT_2025, VISA_NEW_GRAD_MAR_2025],
+            practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
+          },
+        ],
+      },
+    ],
+    // The fourteen counted rows first, then two of early-career loops and three of general loops. The first row is open, and so
+    // are the six counted rows and all five of other loops whose practice is free and whose accounts give nothing a lock would
+    // add. Row numbers of the draft and of the record are in the trailing comments.
+    questions: [
+      {
+        id: 'react-app-in-steps',
+        round: 'Online assessment in React',
+        kind: 'React build',
+        topic: 'React app built in steps',
+        question:
+          'Build one small React app in steps, on employee records. In 2024 a candidate had 90 proctored minutes and four levels: show an employee card; add a form that puts an employee in a department; load the departments, then the employees of each, from an API; move an employee from one department to another. In 2026 a candidate had four questions on CodeSignal: render an employee into a given HTML template; load employees from an API; add an employee; switch off the previous and next buttons at the ends of the list.',
+        sources: [VISA_STAFF_UI_2026, VISA_SENIOR_2024],
+        practice: { label: 'Inventory table in four levels (90 minutes; the same format on other data)', path: '/react/coding/react-inventory-table-four-levels' },
+        premiumTask: { label: 'Star catalogue in four levels (75 minutes; a second one for another day)', path: '/react/coding/react-star-catalogue-four-levels' },
+        answerGuide: 'app-in-steps-pacing',
+      }, // Q1, record rows 1, 20
+      {
+        id: 'task-board-by-status',
+        round: 'Online assessment in React',
+        kind: 'React build',
+        topic: 'Task board by status',
+        question:
+          "Build a task board. Show tasks from given JSON as cards in columns by status, and add a form that puts a new task in the To-do column. Then load the tasks from an API, with the users' names from a second endpoint, and say what you would change for a very long list. The same board came back in two of the three technical rounds after the assessment.",
+        sources: [VISA_WARSAW_STAFF_2024],
+        practice: { label: 'Issue board with columns and cards (it also moves cards, which the account does not mention)', path: '/react/coding/react-drag-drop-board' },
+        premiumTask: { label: 'Live task list over a mock API (the load, the form and the failed request, on one list)', path: '/react/coding/react-live-task-list' },
+        answerGuide: 'task-board-two-requests',
+      }, // Q2, record row 14
+      {
+        id: 'small-react-builds',
+        round: 'React coding round',
+        kind: 'React build',
+        topic: 'Small React builds: card, calculator',
+        question:
+          "Build something small in React during the interview. In 2026 a candidate made a card component that gets its data through props. In 2024 a candidate had 60 minutes for a calculator, to be kept modular and easy to extend; an employee card had been the first level of that candidate's assessment.",
+        sources: [VISA_WARSAW_2026, VISA_SENIOR_2024],
+        practice: { label: 'Calculator widget (40 minutes; the guide covers how to keep it easy to extend)', path: '/react/coding/react-calculator' },
+        premiumTask: { label: 'Feed card grid (20 minutes)', path: '/react/coding/react-feed-card-grid' },
+        answerGuide: 'card-and-calculator',
+      }, // Q3, record rows 2, 21
+      {
+        id: 'context-without-extra-renders',
+        round: 'React coding round',
+        kind: 'React build',
+        topic: 'Context without extra renders',
+        question:
+          'Share state through a Context provider, then stop the child components from rendering again when it changes. Also write a hook that forces a component to render.',
+        sources: [VISA_SENIOR_2024],
+        practice: {
+          label: 'useMemo by hand and a Context data provider (the forced render is in the guide only)',
+          path: '/react/coding/react-implement-usememo-context',
+        },
+        answerGuide: 'context-who-renders',
+      }, // Q4, record rows 23, 24
+      {
+        id: 'admin-dashboard-design',
+        round: 'Design round',
+        kind: 'Frontend system design',
+        topic: 'Admin dashboard design',
+        question:
+          'Design an admin dashboard for managing users: the roles and what each may see, a list of 10,000 to 20,000 users with search and pagination, adding a user, the architecture, and how it stays secure as it grows.',
+        sources: [VISA_WARSAW_STAFF_2024],
+        practice: { label: 'Admin console for managing 20,000 users (a written design page)', path: '/system-design/admin-user-management-console' },
+        answerGuide: 'admin-screen-in-fifty-minutes',
+      }, // Q5, record row 19
+      {
+        id: 'sign-in-and-access-control',
+        round: 'Design round',
+        kind: 'Web fundamentals',
+        topic: 'Sign-in and access control',
+        question: 'How would you sign users in with credentials? What separates authentication from authorisation, and how would you protect it?',
+        sources: [VISA_FRONT_END_DEC_2023],
+        practice: {
+          label: 'Component architecture of an authenticated web app (a written design page; it keeps a short-lived token in memory beside the cookie)',
+          path: '/system-design/authenticated-app-component-architecture',
+        },
+        answerGuide: 'session-through-the-browser',
+      }, // Q6, record row 28
+      {
+        id: 'records-app-take-home',
+        round: 'Take-home',
+        kind: 'UI build',
+        topic: 'Records app take-home',
+        question:
+          'Build a small app that lists records and lets people add, view, edit and delete them, with a confirm step before a delete. The 2024 project is a book library in Angular with a small Express server that checks the input as well. The 2021 project is a contact list in React.',
+        sources: [VISA_GH_BOOKS_2024, VISA_GH_CONTACTS_2021],
+        practice: {
+          label: 'Bookings form and table (adding, checking and removing; editing a record is in the inventory table of question 1)',
+          path: '/react/coding/react-form-and-table',
+        },
+        premiumTask: {
+          label: "Defend and extend a files table in a take-home review (six questions with answers; the example is another company's take-home)",
+          path: '/react/trivia/react-take-home-table-review-questions',
+        },
+        answerGuide: 'records-app-small-and-finished',
+      }, // Q7, record row 26
+      {
+        id: 'design-system-take-home',
+        round: 'Take-home',
+        kind: 'UI build',
+        topic: 'Take-home for design-system roles',
+        question:
+          "Build a page where a developer describes a component in plain words and gets suggested components from a design system, with a live preview and the code. Both published versions use Visa's own design system, which is public. Both candidates wrote down their assumptions and shortcuts, what they would add with more time, and how they used AI.",
+        sources: [VISA_GH_DESIGN_SYSTEM_A_2025, VISA_GH_DESIGN_SYSTEM_B_2025],
+        practice: {
+          label: 'Component-driven design system architecture (a written design page; the search by description is in the guide only)',
+          path: '/system-design/component-design-system-architecture',
+        },
+        answerGuide: 'component-finder-rules-first',
+      }, // Q8, record row 4
+      {
+        id: 'callbacks-promises-async-await',
+        round: 'Concepts round',
+        kind: 'JavaScript',
+        topic: 'Callbacks, promises, async/await',
+        question: 'Explain callbacks, promises and async/await from the ground up.',
+        open: true,
+        sources: [VISA_SENIOR_2025, VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUL_2021],
+        practice: {
+          label: 'Why does my .then() get undefined? Promise chains, async/await and callback hell (a full written answer)',
+          path: '/javascript/trivia/js-promises-async-await',
+        },
+      }, // Q9, record row 12
+      {
+        id: 'make-a-site-faster',
+        round: 'Concepts round',
+        kind: 'Web fundamentals',
+        topic: 'Make a site faster',
+        question: 'How would you make a React app, or a plain JavaScript site, faster?',
+        open: true,
+        sources: [VISA_SENIOR_2025, VISA_FRONT_END_DEC_2023],
+        practice: { label: 'How to make a web page respond or load faster (a full written answer)', path: '/javascript/trivia/web-performance-optimize-load-time' },
+      }, // Q10, record row 11
+      {
+        id: 'what-a-snippet-prints',
+        round: 'Concepts round',
+        kind: 'JavaScript',
+        topic: 'What a snippet prints',
+        question: 'Say what a short JavaScript snippet prints. The 2025 account does not give the snippet; one from 2017 adds a number to a string.',
+        open: true,
+        sources: [VISA_SENIOR_2025, VISA_JUNIOR_2017],
+        practice: { label: 'What is type coercion in JavaScript? (a full written answer)', path: '/javascript/trivia/js-type-coercion' },
+      }, // Q11, record row 13
+      {
+        id: 'debounce-throttle-memoize',
+        round: 'Concepts round',
+        kind: 'JavaScript',
+        topic: 'Debounce, throttle, memoize',
+        question: 'Explain debounce and write it. One of the two candidates was also asked about throttle and wrote a memoize function whose cache lives in a closure.',
+        open: true,
+        sources: [VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+        practice: { label: 'Debounce function, against its checks', path: '/javascript/coding/js-debounce' },
+      }, // Q12, record rows 33, 36
+      {
+        id: 'redux-or-context',
+        round: 'Concepts round',
+        kind: 'React concepts',
+        topic: 'Redux or Context',
+        question: 'Redux or the Context API: when would you pick each? The 2021 account only names the two as topics.',
+        open: true,
+        sources: [VISA_SENIOR_2024, VISA_FRONT_END_JUL_2021],
+        practice: {
+          label: 'When does a React app need Redux? Local state, Context and external stores (a full written answer)',
+          path: '/react/trivia/react-state-management-redux',
+        },
+      }, // Q13, record row 22
+      {
+        id: 'typescript-versus-javascript',
+        round: 'Design round',
+        kind: 'JavaScript',
+        topic: 'TypeScript versus JavaScript',
+        question: 'What is the difference between TypeScript and JavaScript, and what does TypeScript give you?',
+        open: true,
+        sources: [VISA_FRONT_END_DEC_2023, VISA_LOS_ANGELES_2022],
+        practice: {
+          label: 'What TypeScript adds to JavaScript, and interface or type (a full written answer)',
+          path: '/javascript/trivia/js-typescript-interface-vs-type',
+        },
+      }, // Q14, record row 27
+      {
+        id: 'to-do-list-in-react',
+        round: 'Technical rounds, manager and team match',
+        kind: 'React build',
+        topic: 'To-do list in React',
+        question: 'Build a to-do list in React.',
+        open: true,
+        audience: 'early-career',
+        sources: [VISA_NEW_GRAD_MAR_2025],
+        practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
+      }, // Q15, record row 7
+      {
+        id: 'dashboard-in-react',
+        round: 'Technical rounds, manager and team match',
+        kind: 'React build',
+        topic: 'Dashboard in React',
+        question: 'Build a dashboard in React. The account does not say what it showed.',
+        open: true,
+        audience: 'early-career',
+        sources: [VISA_NEW_GRAD_OCT_2025],
+        practice: { label: 'Camera dashboard: filters, an empty state and a responsive grid', path: '/react/coding/react-dashboard-with-filters' },
+      }, // Q16, record row 3
+      {
+        id: 'react-component-lifecycle',
+        kind: 'React concepts',
+        topic: 'Lifecycle of a React component',
+        question: 'Explain the lifecycle methods of a React component.',
+        open: true,
+        audience: 'general',
+        sources: [VISA_GENERAL_APR_2025],
+        practice: { label: 'Functional and class components: what actually differs (a full written answer)', path: '/react/trivia/react-functional-vs-class-components' },
+      }, // Q17, record row 5
+      {
+        id: 'errors-in-a-react-app',
+        kind: 'React concepts',
+        topic: 'Errors in a React app',
+        question: 'How do you handle errors in a React app?',
+        open: true,
+        audience: 'general',
+        sources: [VISA_GENERAL_APR_2025],
+        practice: { label: 'Error boundaries, and what they do not catch (a full written answer)', path: '/react/trivia/react-error-boundaries-what-they-solve' },
+      }, // Q18, record row 6
+      {
+        id: 'live-visitor-count',
+        kind: 'Web fundamentals',
+        topic: 'Live visitor count',
+        question: 'Show the live number of visitors on a page without a refresh.',
+        open: true,
+        audience: 'general',
+        sources: [VISA_GENERAL_FEB_2025],
+        practice: { label: 'Server-Sent Events compared with WebSocket (a full written answer)', path: '/javascript/trivia/sse-vs-websocket-real-time' },
+      }, // Q19, record row 8
+    ],
+    // Open to everyone. Each check says what the answer should show; the drill under the behavioural round asks the same eight.
+    behaviouralQuestions: [
+      {
+        id: 'project-on-your-resume',
+        question: 'Walk me through a project on your resume.',
+        sources: [VISA_AUSTIN_2025, VISA_SENIOR_2025],
+        answerCheck: 'You say what the project was for, what was yours in it and what changed for its users, in about three minutes.',
+      }, // record row B1
+      {
+        id: 'why-visa',
+        question: 'Why Visa?',
+        sources: [VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+        answerCheck: 'You name something Visa builds or a payment problem you care about, and link it to work you have done.',
+      }, // record row B2
+      {
+        id: 'conflict-with-a-colleague',
+        question: 'Tell me about a conflict with a colleague.',
+        sources: [VISA_FRONT_END_DEC_2023, VISA_FRONT_END_JUN_2023],
+        answerCheck:
+          "You give the other person's reasons fairly, then say what you did and what the two of you decided; one of Visa's principles is to encourage constructive debate.",
+      }, // record row B3
+      {
+        id: 'most-complex-task',
+        question: 'What was the most complex task you had, and how did you get through a topic that was hard for you?',
+        sources: [VISA_FRONT_END_DEC_2023],
+        answerCheck: 'You explain what made it hard in two sentences, then what you tried first, what failed and what you know now.',
+      }, // record row B4
+      {
+        id: 'values-and-goals',
+        question: 'What do you value at work, and what are your goals?',
+        sources: [VISA_FRONT_END_DEC_2023],
+        answerCheck: 'You name one value and a time you acted on it, and a goal that this role would move forward.',
+      }, // record row B5
+      {
+        id: 'collecting-feedback',
+        question: 'How do you collect feedback?',
+        sources: [VISA_FRONT_END_DEC_2023],
+        answerCheck: 'You describe one piece of feedback you asked for, who gave it and what you changed because of it.',
+      }, // record row B6
+      {
+        id: 'more-than-you-had-to',
+        question: 'How do you stand out, and when did you do more than you had to?',
+        sources: [VISA_FRONT_END_JUN_2023],
+        answerCheck: 'You pick one time you went past the task, and say why it was worth it and what it cost you.',
+      }, // record row B7
+      {
+        id: 'in-your-managers-place',
+        question: "What would you do in your manager's place?",
+        sources: [VISA_FRONT_END_JUN_2023],
+        answerCheck: 'You name one change you would make, who it would help and what you would ask before you made it.',
+      }, // record row B8
     ],
   },
 };

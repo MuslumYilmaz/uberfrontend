@@ -1062,7 +1062,8 @@
       "shopee",
       "crowdstrike",
       "cloudflare",
-      "rippling"
+      "rippling",
+      "visa"
     ],
     "answer": {
       "blocks": [
@@ -4799,7 +4800,8 @@
       "google",
       "meta",
       "amazon",
-      "walmart"
+      "walmart",
+      "visa"
     ],
     "answer": {
       "blocks": [
@@ -8547,7 +8549,8 @@
       "apple",
       "zalando",
       "walmart",
-      "binance"
+      "binance",
+      "visa"
     ],
     "answer": {
       "blocks": [
@@ -9283,7 +9286,8 @@
     "companies": [
       "openai",
       "walmart",
-      "binance"
+      "binance",
+      "visa"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -17492,6 +17496,213 @@
       "readerPromise": "You can name two ways to stop a form, say what each one stops and what still gets through, and write a submit listener that checks with the server before it sends.",
       "uniqueAngle": "Every way is tied to the step it works at (click, validation or submit event), so the reader can work out what gets through, and every row was tried in Chromium with real clicks and key presses.",
       "factCheckedAt": "2026-12-24",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-typescript-interface-vs-type",
+    "title": "What does TypeScript add to JavaScript, and when do you use an interface or a type?",
+    "description": "TypeScript adds types that a compiler checks before the code runs. Then the types are removed, and plain JavaScript is left. For an object, an interface and a type both work. Use a type for a union or a type made from another one, and an interface to extend an object or to let the users of a library add fields.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "typescript",
+      "types",
+      "type-checking",
+      "type-system",
+      "runtime-validation",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "visa"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nTypeScript is JavaScript plus types. You write down which data a function takes and gives back, and a compiler checks every use of it before the code runs. Then the types are removed, and the browser runs ordinary JavaScript. So TypeScript finds mistakes in your own code early, but it does not check the data that arrives while the page runs.\n\n**Interface or type?** For an object, such as the props of a component, both work, so follow the codebase. Use a `type` for a union, or for a type made from another one. Use an `interface` when one object extends another, or when the users of your library should be able to add fields."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>What the compiler finds</strong>\n\nOne example, a payment, with two ordinary slips:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type Payment = {\n  id: string;\n  amountInCents: number;\n  status: 'pending' | 'settled' | 'refunded';\n};\n\nfunction label(payment: Payment): string {\n  if (payment.status === 'paid') return 'Done';\n  // error: This comparison appears to be unintentional because the types\n  // '\"pending\" | \"settled\" | \"refunded\"' and '\"paid\"' have no overlap.\n\n  return `${payment.amount / 100} EUR`;\n  // error: Property 'amount' does not exist on type 'Payment'.\n}"
+        },
+        {
+          "type": "text",
+          "text": "JavaScript runs both lines without a word. The comparison is false each time, and the label says `NaN EUR`. With TypeScript, the editor marks both while you type. The types help in quieter ways too: the editor completes the names of fields, and after you rename one, it lists the places that still use the old name.\n\nYou do not get faster code, and you do not get proof that the logic is right. A function that adds where it should subtract has correct types."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "rows": [
+            [
+              "When do you notice a wrong field name?",
+              "When that line runs, or when a user reports it",
+              "While you type, and again in the build"
+            ],
+            [
+              "What does this function expect?",
+              "Read its body, its comments or its tests",
+              "Read its first line"
+            ],
+            [
+              "May a variable change from a number to a string?",
+              "Yes",
+              "No, unless its type allows both"
+            ],
+            [
+              "What does the browser run?",
+              "Your code",
+              "Your code without the types"
+            ],
+            [
+              "What does it cost?",
+              "Nothing to set up",
+              "A build or check step, types to write and errors to read"
+            ]
+          ],
+          "caption": "The same project with and without types.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "How JavaScript itself treats types while it runs is a question of its own: [static or dynamic typing](/javascript/trivia/js-static-vs-dynamic-typing)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-ghost'></i> <strong>The types are gone when the code runs</strong>\n\n`response.json()` gives you the type `any`, so `const payment: Payment = await response.json()` compiles, whatever the server sends. That line is a promise from you, not a check. Where data enters the app, take it as `unknown` and test it:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function isPayment(value: unknown): value is Payment {\n  if (typeof value !== 'object' || value === null) return false;\n  const p = value as Record<string, unknown>;\n  return (\n    typeof p.id === 'string' &&\n    typeof p.amountInCents === 'number' &&\n    (p.status === 'pending' || p.status === 'settled' || p.status === 'refunded')\n  );\n}\n\nasync function loadPayment(id: string): Promise<Payment> {\n  const response = await fetch(`/api/payments/${encodeURIComponent(id)}`);\n  if (!response.ok) throw new Error(`Payment ${id}: status ${response.status}`);\n\n  const data: unknown = await response.json();\n  if (!isPayment(data)) throw new Error(`Payment ${id} has an unexpected shape`);\n  return data; // checked, so the type is true\n}"
+        },
+        {
+          "type": "text",
+          "text": "The compiler believes a guard such as `isPayment`, so give it a test of its own. In a larger app, a schema library does this work: you describe the shape once and get both the check and the type.\n\nA few features do produce JavaScript, for example an `enum` or a constructor parameter written as `private client: Client`. The option `erasableSyntaxOnly` forbids them. That suits tools that only strip the types and check nothing, which is how Node.js runs a `.ts` file."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Interface or type: what each can do</strong>\n\nFor a plain object the two are very close. These are the differences that matter:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What you want",
+            "`interface`",
+            "`type`"
+          ],
+          "rows": [
+            [
+              "Describe an object",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Build on another object",
+              "`extends`. If two fields clash, you get an error on that line",
+              "`&`. If two fields clash, the field can become `never`, and the error comes later, where you use it"
+            ],
+            [
+              "Let a class implement it",
+              "Yes",
+              "Yes, unless it is a union"
+            ],
+            [
+              "Name a union, a tuple or a primitive",
+              "No",
+              "Yes, for example `type Status = 'pending' | 'settled'`"
+            ],
+            [
+              "Make a new type from another",
+              "Only by extending the result",
+              "Yes, for example `Partial<Payment>`"
+            ],
+            [
+              "Declare it twice",
+              "Yes, the fields are merged",
+              "No, that is an error"
+            ]
+          ],
+          "caption": "Interface and type side by side.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "interface ButtonProps {\n  label: string;\n  onPress: () => void;\n}\n\ninterface IconButtonProps extends ButtonProps {\n  icon: string;\n}\n\ntype LoadState =\n  | { status: 'loading' }\n  | { status: 'failed'; message: string }\n  | { status: 'ready'; payment: Payment };\n\ntype PaymentPatch = Partial<Pick<Payment, 'status'>>;\n\nfunction text(state: LoadState): string {\n  switch (state.status) {\n    case 'loading':\n      return 'Loading';\n    case 'failed':\n      return state.message; // exists only in this case\n    case 'ready':\n      return state.payment.status;\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-branch'></i> <strong>Which one to pick</strong>\n\n- **Props of a component:** either. You need a `type` once the props are a union, for example a button that has either a link or an action.\n- **A state with several shapes:** a `type`, like `LoadState`. The field `message` can be read only after you have checked the status.\n- **Options of a library:** an `interface`, because its users can declare it again and add fields.\n- **A type made from another:** a `type`, like `PaymentPatch`.\n\nIf the project has no rule, the TypeScript handbook offers one: take an `interface` until you need something that only a `type` can do. Some teams do it the other way round, because two interfaces with the same name merge without a warning. In an interview, say which rule you follow and why."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- Writing `as Payment` on data from an API. It silences the compiler and checks nothing.\n- Using `any` to get past an error. It switches the checks off for everything that value touches.\n- Writing types the compiler can work out. `const count = 0` needs none; the parameters of a function do.\n- Making every field optional. Two clear shapes in a union say more than one shape full of question marks."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"What is the difference between `any` and `unknown`?\"** Both accept every value. With `any` you may then do anything with it. With `unknown` you have to check what it is before you use it.\n\n**\"Can an interface extend a type?\"** Yes, if the type describes an object. It cannot extend a union.\n\n**\"What does `strict` change?\"** It switches on a group of checks. The one you notice first is `strictNullChecks`: if a value may be `null` or `undefined`, you have to check it before you use it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nTypeScript checks your code before it runs and is gone afterwards. Let it guard what your own functions agree on, test what comes from outside, and choose by need: an `interface` to extend or merge, a `type` for unions and types made from others."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-25",
+    "publishedAt": "2026-12-25",
+    "seo": {
+      "title": "TypeScript Interface vs Type, and TypeScript vs JavaScript",
+      "description": "What TypeScript adds to JavaScript, what it cannot check while a page runs, and how to choose between an interface and a type in an interview."
+    },
+    "incidentCard": {
+      "title": "Typed, but Still Broken",
+      "scenario": "A payments page is written in TypeScript with strict on, and each payment has amountInCents: number. One day the page shows a total of 12503.00 for two payments of 12.50 and 3.00. The build has no errors, and neither has the console. The API has started to send the amounts as text. What is the right fix?",
+      "options": [
+        {
+          "id": "turn-on-more-checks",
+          "label": "A stricter compiler setting is missing. With it, the browser refuses the text, because the field is declared as a number."
+        },
+        {
+          "id": "use-an-interface",
+          "label": "The payment was described with a type. An interface stays in the code, so it keeps the field a number while the page runs."
+        },
+        {
+          "id": "test-data-where-it-enters",
+          "label": "The type was a promise, not a check. Take the reply as unknown, test its fields where it enters the app, and show an error if they do not fit."
+        }
+      ],
+      "correctOptionId": "test-data-where-it-enters",
+      "rereadPrompt": "Not quite. Nothing checks types in the browser, whatever the settings, and neither a type nor an interface is left there. The amounts were text, so 0 + \"1250\" + \"300\" joined them instead of adding. Reread The types are gone when the code runs."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what TypeScript does and does not do for you, and whether you choose between an interface and a type for a reason.",
+      "tests": [
+        "What the compiler finds before the code runs, and what it cannot see",
+        "Why data from an API still needs a check, and how to write one",
+        "What an interface and a type have in common, and the few cases that decide between them"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-typescript-interface-vs-type.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-typescript-interface-vs-type.json",
+      "primaryKeyword": "typescript interface vs type",
+      "searchIntent": "A frontend candidate wants to say what TypeScript gives over JavaScript and when an interface or a type is the better choice.",
+      "readerPromise": "You can say what TypeScript checks and when, show how to test data from an API, and choose between an interface and a type for props, a state, a library and a derived type.",
+      "uniqueAngle": "One payment goes through all of it: two slips the compiler finds, one reply it cannot check, and the shapes that ask for an interface or a type.",
+      "factCheckedAt": "2026-12-25",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

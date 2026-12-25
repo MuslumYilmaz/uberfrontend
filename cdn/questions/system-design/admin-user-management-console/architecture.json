@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/admin-user-management-console/admin-console-list-flow.svg",
+      "alt": "Data flow of the user list: the search field and filters change the URL, the URL becomes a query, the server checks the permission and returns one page, and the table shows it.",
+      "caption": "The URL holds the view, the server holds the users, and the browser holds one page.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Search field and filters, URL, UserQuery, query cache, UserApi, the check of user.view on the server, one UserPage, and the table, which reads the entry that matches the URL."
+    },
+    {
+      "type": "table",
+      "title": "Where each piece of the user list lives",
+      "columns": [
+        "Piece",
+        "Lives in",
+        "Why there"
+      ],
+      "rows": [
+        [
+          "Search text, filters, sort and page",
+          "The URL",
+          "A view survives a reload and can be shared"
+        ],
+        [
+          "Text still being typed",
+          "The search field",
+          "The URL changes only after a pause"
+        ],
+        [
+          "The page of users",
+          "The query cache, one entry per query",
+          "Going back shows the last rows at once"
+        ],
+        [
+          "Permissions",
+          "The session, sent by the server",
+          "Routes and buttons read one list"
+        ],
+        [
+          "A half-filled form",
+          "The form itself",
+          "A sign-in dialog does not clear it"
+        ],
+        [
+          "A full email that was shown",
+          "The open user page",
+          "Gone after the visit, and not in the cache"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "One query, one page of users, one check per action",
+      "text": "UserQuery is read from the URL. UserApi.list turns it into one UserPage: up to 50 UserRow values and a total. A row carries a masked email and a version, and each write sends that version back. A Permission is checked twice, by the screen to hide a button and by the server to allow the request. A write ends in one SaveResult, and each change leaves an AuditEntry.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: one late reply, one email shown, one returning customer",
+      "steps": [
+        {
+          "title": "An agent looks for Maria",
+          "text": "Dana, a support agent, types maria. The URL becomes /users?q=maria&page=1, and the list shows 14 users. The slower reply for mar slips past the cancel. It is filed under mar, so the list does not move."
+        },
+        {
+          "title": "Is it the right Maria?",
+          "text": "Dana opens user u_2041, whose email reads m...@example.com, and presses Show email. The server checks user.reveal, returns the full email and adds a line to the history."
+        },
+        {
+          "title": "A lead adds a user",
+          "text": "Tom, a lead, fills in the form for a new customer. The server replies with 409: the email belongs to u_877, a suspended user. The form keeps what Tom typed and links to that account."
+        },
+        {
+          "title": "The account comes back",
+          "text": "Tom opens u_877 and presses Reactivate. The request carries version 6, the reply version 7. The history says who did it, when, and that the status was suspended before."
+        },
+        {
+          "title": "The list catches up",
+          "text": "Back in the list, the row for u_877 says Active, because the console updated it from the reply. A message names the change, and focus returns to the row."
+        }
+      ]
+    }
+  ]
+}

@@ -46,7 +46,7 @@
       "angular": 23,
       "vue": 23,
       "javascript": 97,
-      "systemDesign": 29
+      "systemDesign": 30
     },
     "familyMembers": {
       "accordion": {
@@ -296,6 +296,16 @@
       "access": "free",
       "minutes": 15
     },
+    "/companies/visa/preview#visa-round-behavioural-round": {
+      "id": "/companies/visa/preview#visa-round-behavioural-round",
+      "title": "Behavioural drill with the eight reported questions",
+      "route": "/companies/visa/preview",
+      "fragment": "visa-round-behavioural-round",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
     "/guides/behavioral": {
       "id": "/guides/behavioral",
       "title": "Behavioral interview guide",
@@ -359,6 +369,14 @@
       "kind": "guide",
       "access": "free",
       "minutes": 15
+    },
+    "admin-user-management-console": {
+      "id": "admin-user-management-console",
+      "title": "Design an Admin Console for Managing 20,000 Users",
+      "route": "/system-design/admin-user-management-console",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
     },
     "ai-chat-textarea-design": {
       "id": "ai-chat-textarea-design",
@@ -3134,6 +3152,32 @@
         "algo"
       ]
     },
+    "js-type-coercion": {
+      "id": "js-type-coercion",
+      "title": "What is type coercion in JavaScript?",
+      "route": "/javascript/trivia/js-type-coercion",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
+    "js-typescript-interface-vs-type": {
+      "id": "js-typescript-interface-vs-type",
+      "title": "What does TypeScript add to JavaScript, and when do you use an interface or a type?",
+      "route": "/javascript/trivia/js-typescript-interface-vs-type",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-unique-array": {
       "id": "js-unique-array",
       "title": "Remove Duplicates",
@@ -3783,6 +3827,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 50,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-feed-card-grid": {
+      "id": "react-feed-card-grid",
+      "title": "Feed Card Grid: Local Data First, Then an API",
+      "route": "/react/coding/react-feed-card-grid",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 20,
       "focus": [
         "ui"
       ]
@@ -20317,6 +20373,363 @@
             },
             {
               "id": "react-useeffect-purpose"
+            }
+          ]
+        }
+      ]
+    },
+    "visa": {
+      "name": "Visa",
+      "signature": "React online assessment",
+      "framework": "react",
+      "mixed": true,
+      "aliases": [
+        "Visa Inc"
+      ],
+      "checkedAt": "2026-12-24",
+      "sourceCount": 25,
+      "promptCount": 8,
+      "questionCount": 14,
+      "variants": [
+        {
+          "id": "experienced",
+          "title": "Experienced frontend engineers, 2021 to 2026",
+          "from": "experienced frontend candidates, from 2021 to 2026",
+          "ask": "Interviewing for an experienced frontend role?",
+          "default": true,
+          "sourceCount": 19,
+          "newestReport": "2026-03",
+          "rounds": [
+            {
+              "id": "recruiter-call",
+              "name": "Recruiter call",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "About 30 minutes on your background, your goals, your right to work and your expected pay.",
+              "sources": [],
+              "years": [
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "online-assessment-in-react",
+              "name": "Online assessment in React",
+              "kinds": [
+                "coding"
+              ],
+              "note": "One small app in steps: show records, add one through a form, load the list from an API, page through it.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024",
+                "2026"
+              ]
+            },
+            {
+              "id": "take-home",
+              "name": "Take-home",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A small app to build on your own, such as a list of records with add, edit and delete.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2021",
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "team-interview-on-the-take-home",
+              "name": "Team interview on the take-home",
+              "kinds": [
+                "coding"
+              ],
+              "note": "The team goes through your project with you.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "react-coding-round",
+              "name": "React coding round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Build something small in React: a card, a calculator, or the task from the assessment again.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2026"
+              ]
+            },
+            {
+              "id": "concepts-round",
+              "name": "Concepts round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "50 to 60 minutes on promises, making a site faster, debounce, caching, security and what a snippet prints.",
+              "focus": [
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "design-round",
+              "name": "Design round",
+              "kinds": [
+                "design"
+              ],
+              "note": "An admin dashboard for managing users in one account; rendering, sign-in and TypeScript in the other.",
+              "focus": [
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024"
+              ]
+            },
+            {
+              "id": "behavioural-round",
+              "name": "Behavioural round",
+              "kinds": [
+                "people"
+              ],
+              "note": "A conflict, a complex task, why Visa and how you collect feedback; about 50 minutes in one account.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2023"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-inventory-table-four-levels",
+              "lead": true,
+              "rounds": [
+                "online-assessment-in-react"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-form-and-table",
+              "lead": true,
+              "rounds": [
+                "take-home"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-take-home-table-review-questions",
+              "lead": true,
+              "rounds": [
+                "team-interview-on-the-take-home"
+              ]
+            },
+            {
+              "id": "react-fetch-list-states",
+              "lead": true,
+              "rounds": [
+                "react-coding-round"
+              ]
+            },
+            {
+              "id": "js-promises-async-await",
+              "lead": true,
+              "rounds": [
+                "concepts-round"
+              ]
+            },
+            {
+              "id": "admin-user-management-console",
+              "lead": true,
+              "rounds": [
+                "design-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "/companies/visa/preview#visa-round-behavioural-round",
+              "lead": true,
+              "rounds": [
+                "behavioural-round"
+              ]
+            },
+            {
+              "id": "react-calculator",
+              "rounds": [
+                "react-coding-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-implement-usememo-context",
+              "rounds": [
+                "react-coding-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-drag-drop-board",
+              "prompt": true,
+              "rounds": [
+                "online-assessment-in-react"
+              ]
+            },
+            {
+              "id": "authenticated-app-component-architecture",
+              "prompt": true,
+              "rounds": [
+                "design-round"
+              ]
+            },
+            {
+              "id": "component-design-system-architecture",
+              "prompt": true,
+              "rounds": [
+                "design-round"
+              ]
+            },
+            {
+              "id": "react-feed-card-grid"
+            },
+            {
+              "id": "react-dashboard-with-filters"
+            }
+          ]
+        },
+        {
+          "id": "new-grads",
+          "title": "New graduates, general software loop, 2025",
+          "from": "two new graduates in general software loops",
+          "ask": "Interviewing as a new graduate?",
+          "students": true,
+          "sourceCount": 2,
+          "newestReport": "2025-10",
+          "rounds": [
+            {
+              "id": "phone-screen-and-assessment",
+              "name": "Phone screen and assessment",
+              "kinds": [
+                "recruiter",
+                "other"
+              ],
+              "note": "A phone screen, then an online test. The account does not say what the test asked.",
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            },
+            {
+              "id": "technical-rounds-manager-and-team-match",
+              "name": "Technical rounds, manager and team match",
+              "kinds": [
+                "coding",
+                "people"
+              ],
+              "note": "A hiring manager, two technical rounds with a small React build and an algorithm, and a team match at the end.",
+              "focus": [
+                "algo",
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-todo-list",
+              "lead": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-dashboard-with-filters",
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-inventory-table-four-levels",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-drag-drop-board",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-calculator",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-implement-usememo-context",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-form-and-table",
+              "prompt": true,
+              "rounds": [
+                "technical-rounds-manager-and-team-match"
+              ]
+            },
+            {
+              "id": "react-feed-card-grid"
+            },
+            {
+              "id": "js-promises-async-await"
+            },
+            {
+              "id": "js-type-coercion"
+            },
+            {
+              "id": "web-performance-optimize-load-time"
+            },
+            {
+              "id": "js-typescript-interface-vs-type"
             }
           ]
         }

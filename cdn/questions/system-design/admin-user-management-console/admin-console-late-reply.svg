@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="auc-late-title auc-late-desc">
+  <title id="auc-late-title">Two searches, and the first reply comes last</title>
+  <desc id="auc-late-desc">Time runs downwards. The URL says mar, and a request for mar goes to the user service. The URL then says maria, a second request goes out, and the cancel of the first one comes too late. The reply for maria arrives first, is filed under maria and fills the table with 14 users. The reply for mar arrives last and is filed under mar. The table does not read that entry, because the URL still says maria.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#172033">Two searches, and the first reply comes last</text>
+    <text x="150" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">URL and table</text>
+    <text x="480" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">Query cache</text>
+    <text x="810" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">User service</text>
+    <rect x="24" y="302" width="912" height="94" rx="14" fill="#eaf6ef" stroke="#8cc3a4" stroke-width="1.5"/>
+    <rect x="24" y="412" width="912" height="94" rx="14" fill="#fdf0ea" stroke="#e3a98f" stroke-width="1.5"/>
+    <rect x="40" y="112" width="220" height="68" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="56" y="142" font-size="19" font-weight="700" fill="#172033">URL: mar</text>
+    <text x="56" y="167" font-size="16" fill="#46536b">first search</text>
+    <rect x="700" y="112" width="220" height="68" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="716" y="142" font-size="19" font-weight="700" fill="#172033">works on mar</text>
+    <text x="716" y="167" font-size="16" fill="#46536b">slowly</text>
+    <rect x="40" y="206" width="220" height="68" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="56" y="236" font-size="19" font-weight="700" fill="#172033">URL: maria</text>
+    <text x="56" y="261" font-size="16" fill="#46536b">cancels mar, too late</text>
+    <rect x="700" y="206" width="220" height="68" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="716" y="236" font-size="19" font-weight="700" fill="#172033">works on maria</text>
+    <text x="716" y="261" font-size="16" fill="#46536b">quickly</text>
+    <rect x="40" y="315" width="220" height="68" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="56" y="345" font-size="19" font-weight="700" fill="#172033">Table: maria</text>
+    <text x="56" y="370" font-size="16" fill="#46536b">14 users</text>
+    <rect x="370" y="315" width="220" height="68" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="386" y="345" font-size="19" font-weight="700" fill="#172033">Entry for maria</text>
+    <text x="386" y="370" font-size="16" fill="#46536b">matches the URL</text>
+    <text x="810" y="354" font-size="17" font-weight="700" fill="#1f7a4a" text-anchor="middle">reply for maria</text>
+    <rect x="40" y="425" width="220" height="68" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="56" y="455" font-size="19" font-weight="700" fill="#172033">Table: still maria</text>
+    <text x="56" y="480" font-size="16" fill="#46536b">14 users</text>
+    <rect x="370" y="425" width="220" height="68" rx="12" fill="#ffffff" stroke="#b93a0a" stroke-width="2"/>
+    <text x="386" y="455" font-size="19" font-weight="700" fill="#172033">Entry for mar</text>
+    <text x="386" y="480" font-size="16" fill="#46536b">does not match</text>
+    <text x="810" y="464" font-size="17" font-weight="700" fill="#b93a0a" text-anchor="middle">late reply for mar</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 180V204" stroke="#315ee8"/>
+    <path d="M150 204m-8 -12 8 12 8-12" stroke="#315ee8"/>
+    <path d="M260 146H698" stroke="#315ee8"/>
+    <path d="M698 146m-12 -8 12 8-12 8" stroke="#315ee8"/>
+    <path d="M260 240H698" stroke="#315ee8"/>
+    <path d="M698 240m-12 -8 12 8-12 8" stroke="#315ee8"/>
+    <path d="M730 349H592" stroke="#1f7a4a"/>
+    <path d="M592 349m12 -8-12 8 12 8" stroke="#1f7a4a"/>
+    <path d="M370 349H262" stroke="#1f7a4a"/>
+    <path d="M262 349m12 -8-12 8 12 8" stroke="#1f7a4a"/>
+    <path d="M720 459H592" stroke="#b93a0a"/>
+    <path d="M592 459m12 -8-12 8 12 8" stroke="#b93a0a"/>
+    <path d="M370 459H322" stroke="#b93a0a" stroke-dasharray="6 7"/>
+    <path d="M306 450l18 18M324 450l-18 18" stroke="#b93a0a"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="480" y="135" font-size="16" font-weight="700" fill="#315ee8" text-anchor="middle">request for mar</text>
+    <text x="480" y="229" font-size="16" font-weight="700" fill="#315ee8" text-anchor="middle">request for maria</text>
+    <text x="316" y="338" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">shown</text>
+    <text x="316" y="441" font-size="16" font-weight="700" fill="#b93a0a" text-anchor="middle">not shown</text>
+  </g>
+</svg>

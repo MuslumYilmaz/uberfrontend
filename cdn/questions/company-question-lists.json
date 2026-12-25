@@ -23262,6 +23262,360 @@
         }
       ]
     },
+    "visa": {
+      "total": 14,
+      "rounds": [
+        {
+          "stage": "Online assessment in React",
+          "count": 2
+        },
+        {
+          "stage": "Take-home",
+          "count": 2
+        },
+        {
+          "stage": "React coding round",
+          "count": 2
+        },
+        {
+          "stage": "Concepts round",
+          "count": 5
+        },
+        {
+          "stage": "Design round",
+          "count": 3
+        }
+      ],
+      "roundNotStated": 0,
+      "newestAccount": "2026-03",
+      "questions": [
+        {
+          "id": "react-app-in-steps",
+          "round": "Online assessment in React",
+          "kind": "React build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-inventory-table-four-levels",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-star-catalogue-four-levels",
+            "access": "premium"
+          },
+          "answerGuide": "app-in-steps-pacing"
+        },
+        {
+          "id": "task-board-by-status",
+          "round": "Online assessment in React",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-12",
+          "newUntil": "2025-03-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-drag-drop-board",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-live-task-list",
+            "access": "premium"
+          },
+          "answerGuide": "task-board-two-requests"
+        },
+        {
+          "id": "small-react-builds",
+          "round": "React coding round",
+          "kind": "React build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-02",
+          "newUntil": "2026-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-calculator",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-feed-card-grid",
+            "access": "premium"
+          },
+          "answerGuide": "card-and-calculator"
+        },
+        {
+          "id": "context-without-extra-renders",
+          "round": "React coding round",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-implement-usememo-context",
+            "access": "premium"
+          },
+          "answerGuide": "context-who-renders"
+        },
+        {
+          "id": "admin-dashboard-design",
+          "round": "Design round",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-12",
+          "newUntil": "2025-03-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/admin-user-management-console",
+            "access": "premium"
+          },
+          "answerGuide": "admin-screen-in-fifty-minutes"
+        },
+        {
+          "id": "sign-in-and-access-control",
+          "round": "Design round",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-12",
+          "newUntil": "2024-02-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/authenticated-app-component-architecture",
+            "access": "premium"
+          },
+          "answerGuide": "session-through-the-browser"
+        },
+        {
+          "id": "records-app-take-home",
+          "round": "Take-home",
+          "kind": "UI build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2024-07",
+          "newUntil": "2024-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-form-and-table",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/trivia/react-take-home-table-review-questions",
+            "access": "premium"
+          },
+          "answerGuide": "records-app-small-and-finished"
+        },
+        {
+          "id": "design-system-take-home",
+          "round": "Take-home",
+          "kind": "UI build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/component-design-system-architecture",
+            "access": "premium"
+          },
+          "answerGuide": "component-finder-rules-first"
+        },
+        {
+          "id": "callbacks-promises-async-await",
+          "round": "Concepts round",
+          "kind": "JavaScript",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2025-01",
+          "newUntil": "2025-04-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-promises-async-await",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "make-a-site-faster",
+          "round": "Concepts round",
+          "kind": "Web fundamentals",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-01",
+          "newUntil": "2025-04-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-performance-optimize-load-time",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "what-a-snippet-prints",
+          "round": "Concepts round",
+          "kind": "JavaScript",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-01",
+          "newUntil": "2025-04-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-type-coercion",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "debounce-throttle-memoize",
+          "round": "Concepts round",
+          "kind": "JavaScript",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2023-12",
+          "newUntil": "2024-02-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-debounce",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "redux-or-context",
+          "round": "Concepts round",
+          "kind": "React concepts",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-state-management-redux",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "typescript-versus-javascript",
+          "round": "Design round",
+          "kind": "JavaScript",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2023-12",
+          "newUntil": "2024-02-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-typescript-interface-vs-type",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "to-do-list-in-react",
+          "round": "Technical rounds, manager and team match",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-03",
+          "newUntil": "2025-05-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/react/coding/react-todo-list",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "dashboard-in-react",
+          "round": "Technical rounds, manager and team match",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/react/coding/react-dashboard-with-filters",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "react-component-lifecycle",
+          "round": null,
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-04",
+          "newUntil": "2025-06-29",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": {
+            "route": "/react/trivia/react-functional-vs-class-components",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "errors-in-a-react-app",
+          "round": null,
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-04",
+          "newUntil": "2025-06-29",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": {
+            "route": "/react/trivia/react-error-boundaries-what-they-solve",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "live-visitor-count",
+          "round": null,
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/trivia/sse-vs-websocket-real-time",
+            "access": "free"
+          },
+          "answerGuide": null
+        }
+      ]
+    },
     "walmart": {
       "total": 67,
       "rounds": [

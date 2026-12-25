@@ -2581,6 +2581,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What does TypeScript add to JavaScript, and when do you use an interface or a type?",
+    "route": "/javascript/trivia/js-typescript-interface-vs-type",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What does window.history do?",
     "route": "/javascript/trivia/js-window-history-api",
     "access": "free"

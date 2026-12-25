@@ -3452,6 +3452,165 @@
           ]
         }
       ]
+    },
+    "admin-user-management-console": {
+      "assertions": [
+        {
+          "id": "server-checks-each-request",
+          "target": "visible",
+          "require": [
+            "checks the same name again on each request",
+            "stays a black box behind its contract"
+          ]
+        },
+        {
+          "id": "server-searches-and-pages",
+          "target": "visible",
+          "require": [
+            "the reply holds 50 rows and a total",
+            "The same values live in the URL"
+          ]
+        },
+        {
+          "id": "late-reply-cannot-win",
+          "target": "visible",
+          "require": [
+            "each reply is filed under its own query",
+            "matches the URL"
+          ]
+        },
+        {
+          "id": "taken-email-is-normal",
+          "target": "visible",
+          "require": [
+            "the form keeps each value and links to that person",
+            "adds one user, not two"
+          ]
+        },
+        {
+          "id": "personal-data-is-masked",
+          "target": "visible",
+          "require": [
+            "Rows show a masked email",
+            "An email typed in full travels in a request body"
+          ]
+        },
+        {
+          "id": "no-full-copy-in-the-browser",
+          "target": "visible",
+          "require": [
+            "Rejected alternative: load all users once and filter in the browser"
+          ]
+        },
+        {
+          "id": "cursor-at-ten-times",
+          "target": "visible",
+          "require": [
+            "a cursor replaces page numbers",
+            "totalIsExact"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "Permission",
+          "requiredLiterals": [
+            "user.view",
+            "user.reveal",
+            "user.create",
+            "user.suspend",
+            "role.grant"
+          ]
+        },
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "UserStatus",
+          "requiredLiterals": [
+            "active",
+            "invited",
+            "suspended"
+          ]
+        },
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "UserQuery",
+          "requiredMembers": [
+            "text",
+            "role",
+            "status",
+            "sort",
+            "page"
+          ]
+        },
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "UserRow",
+          "requiredMembers": [
+            "userId",
+            "version",
+            "name",
+            "maskedEmail",
+            "role",
+            "status",
+            "lastSeenAt"
+          ]
+        },
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "UserPage",
+          "requiredMembers": [
+            "query",
+            "rows",
+            "total",
+            "totalIsExact"
+          ]
+        },
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "NewUser",
+          "requiredMembers": [
+            "requestId",
+            "name",
+            "email",
+            "role"
+          ]
+        },
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "AuditEntry",
+          "requiredMembers": [
+            "actorId",
+            "targetUserId",
+            "action",
+            "before",
+            "after"
+          ]
+        },
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "SaveResult",
+          "requiredLiterals": [
+            "saved",
+            "email-taken",
+            "invalid",
+            "changed-meanwhile",
+            "forbidden"
+          ]
+        },
+        {
+          "group": "admin-user-management-console-contract",
+          "name": "UserApi",
+          "requiredMembers": [
+            "list",
+            "findByEmail",
+            "create",
+            "setStatus",
+            "showEmail",
+            "history"
+          ]
+        }
+      ]
     }
   }
 }

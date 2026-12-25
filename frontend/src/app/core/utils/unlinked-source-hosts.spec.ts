@@ -24,6 +24,9 @@ describe('isUnlinkedSourceUrl', () => {
   it('drops the link for Glassdoor reviews and keeps GitHub linked outside the take-home repos listed by path', () => {
     expect(isUnlinkedSourceUrl('https://www.glassdoor.com/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://github.com/HarryXiong24/tesla-energy-service-demo-project')).toBeFalse();
+    for (const repo of ['AminaHaque27/visa-ui-gen', 'Evan-Varan/Visa_DesignSystemEngineering_TakeHomeAssignment', 'Harrison-Lara/visa-interview', 'JWest2323/library-app']) {
+      expect(isUnlinkedSourceUrl(`https://github.com/${repo}`)).withContext(repo).toBeTrue();
+    }
   });
 
   it('drops the link for one listed forum thread and keeps the rest of that forum linked', () => {

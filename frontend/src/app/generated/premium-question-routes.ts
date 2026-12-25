@@ -209,6 +209,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-weekly-calendar",
   "/react/trivia/react-phone-screen-search-bar-rehearsal",
   "/react/trivia/react-take-home-table-review-questions",
+  "/system-design/admin-user-management-console",
   "/system-design/ai-image-generation-mvp",
   "/system-design/ai-ux-considerations",
   "/system-design/ai-voice-shopping-assistant",

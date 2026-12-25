@@ -122,6 +122,7 @@
 /companies/tesla/preview
 /companies/uber/preview
 /companies/verkada/preview
+/companies/visa/preview
 /companies/walmart/preview
 /companies/waymo/preview
 /companies/xai/preview
@@ -531,6 +532,7 @@
 /javascript/trivia/js-tree-shaking
 /javascript/trivia/js-truthy-falsy-pass-by-value-reference-strict-equality-use-case
 /javascript/trivia/js-type-coercion
+/javascript/trivia/js-typescript-interface-vs-type
 /javascript/trivia/js-undefined-vs-not-defined
 /javascript/trivia/js-unit-vs-integration-testing
 /javascript/trivia/js-use-strict-describe
@@ -699,6 +701,7 @@
 /research
 /research/angular-onpush-readiness
 /system-design
+/system-design/admin-user-management-console
 /system-design/ai-agent-run-inspector
 /system-design/ai-chat-textarea-design
 /system-design/ai-image-generation-mvp

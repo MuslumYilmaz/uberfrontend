@@ -1,0 +1,56 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "The types follow two rules. A row carries only what the table shows, so the masked email is the only one in it. And a page of users carries the query it belongs to, so the list can tell a late reply from the one it is waiting for."
+    },
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type Role = 'customer' | 'agent' | 'lead' | 'administrator';\ntype Permission =\n  | 'user.view'\n  | 'user.reveal'\n  | 'user.create'\n  | 'user.suspend'\n  | 'role.grant';\ntype UserStatus = 'active' | 'invited' | 'suspended';\ntype SortKey = 'name' | 'lastSeen' | 'created';\n\ninterface UserQuery {\n  text: string;\n  role: Role | null;\n  status: UserStatus | null;\n  sort: SortKey;\n  page: number;\n}\n\ninterface UserRow {\n  userId: string;\n  version: number;\n  name: string;\n  maskedEmail: string;\n  role: Role;\n  status: UserStatus;\n  lastSeenAt: string | null;\n}\n\ninterface UserPage {\n  query: UserQuery;\n  rows: UserRow[];\n  total: number;\n  totalIsExact: boolean;\n}\n\ninterface NewUser {\n  requestId: string;\n  name: string;\n  email: string;\n  role: Role;\n}\n\ninterface AuditEntry {\n  entryId: string;\n  actorId: string;\n  targetUserId: string;\n  action: Permission;\n  at: string;\n  before: string | null;\n  after: string | null;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "admin-user-management-console-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "What staff see in each state of the list",
+      "columns": [
+        "State",
+        "On the screen",
+        "What staff can do"
+      ],
+      "rows": [
+        [
+          "First load",
+          "The search field, the filters and gray rows",
+          "Type at once"
+        ],
+        [
+          "A new search is running",
+          "The old rows, dimmed, and a busy mark by the field",
+          "Keep typing; the newer search wins"
+        ],
+        [
+          "Nothing found",
+          "The text and the filters that were used",
+          "Clear the filters, or add a user"
+        ],
+        [
+          "The request failed",
+          "A message above the last rows that loaded",
+          "Retry without typing the search again"
+        ],
+        [
+          "The page is past the end",
+          "A note that the list is shorter now",
+          "Go to the last page"
+        ]
+      ]
+    }
+  ]
+}

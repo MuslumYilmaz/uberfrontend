@@ -63,6 +63,7 @@ describe('company branding helpers', () => {
       'tesla',
       'uber',
       'verkada',
+      'visa',
       'walmart',
       'waymo',
       'xai',

@@ -1,0 +1,129 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "From 20,000 users to 200,000"
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: ten times the users, one change at a time",
+      "steps": [
+        {
+          "title": "The last pages get slow",
+          "text": "With LIMIT and OFFSET, the database still works through the rows it skips, so page 3,000 costs far more than page 1. A cursor asks for the rows after the last one shown, at a flat cost. Staff can then no longer jump to page 40, so the filters do that work."
+        },
+        {
+          "title": "The total gets expensive",
+          "text": "The server counts up to 1,000 and then says more than 1,000; totalIsExact tells the screen which of the two it got."
+        },
+        {
+          "title": "Search moves to an index",
+          "text": "An index finds part of a name quickly, but it runs a moment behind the database. So the console opens a new user from the save reply, not from a search."
+        },
+        {
+          "title": "Work on many users becomes a job",
+          "text": "To suspend 3,000 accounts, the console sends the filter and a reason, not 3,000 requests. The server replies with a job, and the screen shows its progress and the accounts it could not change."
+        },
+        {
+          "title": "Longer pages stay an exception",
+          "text": "If staff ask for 500 rows on one page, draw only the rows in view, and check that the keyboard, a screen reader and the page search of the browser still work."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/admin-user-management-console/admin-console-late-reply.svg",
+      "alt": "Sequence diagram: the search for mar starts first and its reply comes last; the list keeps showing maria, because the URL says maria.",
+      "caption": "The URL decides which reply is shown.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Request for mar, request for maria, the reply for maria fills the list, the late reply for mar is filed under mar."
+    },
+    {
+      "type": "table",
+      "title": "When the console meets trouble: detection and response",
+      "columns": [
+        "Failure",
+        "Detection",
+        "Response"
+      ],
+      "rows": [
+        [
+          "Save is pressed twice or retried",
+          "The server knows the request id",
+          "Return the first result, so one user is added"
+        ],
+        [
+          "Two leads change one user",
+          "412 for the older version",
+          "Show both values and let the second lead choose"
+        ],
+        [
+          "A role is taken away during a shift",
+          "403 with the missing permission",
+          "Say so, hide the action and load the permissions again"
+        ],
+        [
+          "The user service is down",
+          "Several requests fail in a row",
+          "Keep the last rows with their time, and offer a retry"
+        ]
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": "Console tests that protect customers and staff",
+      "items": [
+        "Search for mar, then for maria, and delay the first reply; assert that the list shows maria.",
+        "Call the suspend endpoint as an agent, without the screen; assert a 403 and no change.",
+        "Add a user with a taken email; assert that each field keeps its value and the link opens the right person.",
+        "Send one save twice with the same request id; assert one user.",
+        "Change one user from two tabs; assert that the second save is refused and both values are shown.",
+        "Search, sort, page and suspend with the keyboard and a screen reader; assert that the count and the result are read out."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Watch the time from the last key press to the first row, searches that find nothing, replies with 403 and 412, and how many full emails are opened. More 403 replies after a release usually mean that the screen shows a button the role does not have."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "PostgreSQL: LIMIT and OFFSET",
+          "href": "https://www.postgresql.org/docs/current/queries-limit.html",
+          "description": "Why skipped rows still cost time."
+        },
+        {
+          "label": "OWASP Authorization Cheat Sheet",
+          "href": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "description": "Checking each request on the server."
+        },
+        {
+          "label": "OWASP Logging Cheat Sheet",
+          "href": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+          "description": "What to record and what to leave out."
+        },
+        {
+          "label": "WCAG 2.2 Status Messages",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+          "description": "Announcing the number of results without moving focus."
+        },
+        {
+          "label": "ARIA APG: Sortable Table",
+          "href": "https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/",
+          "description": "aria-sort on the header and a button inside it."
+        },
+        {
+          "label": "MDN AbortController",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+          "description": "Cancelling a search that is out of date."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}
