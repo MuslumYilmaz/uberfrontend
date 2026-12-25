@@ -68,8 +68,8 @@ describe('MachineCodingHubComponent', () => {
     expect(text).toContain('React Nested Checkbox Tree');
     expect(text).toContain('React Paginated Data Table');
     expect(text).toContain('React Transfer List');
-    expect(text).toContain('Sync parent, child, and indeterminate states across a recursive nested checkbox tree.');
-    expect(text).toContain('Paginate rows, handle empty pages, keep controls stable, and explain client vs server paging.');
+    expect(text).toContain('Sync one parent checkbox with its children, and show it as indeterminate when only some are checked.');
+    expect(text).toContain('Show five users per page, label the current page, and disable Previous and Next at the ends.');
     expect(autocomplete?.getAttribute('href') || '').toContain('/react/coding/react-autocomplete-search-starter');
     expect(nestedCheckbox?.getAttribute('href') || '').toContain('/react/coding/react-nested-checkboxes');
     expect(dataTable?.getAttribute('href') || '').toContain('/react/coding/react-pagination-table');
@@ -86,6 +86,15 @@ describe('MachineCodingHubComponent', () => {
     expect(marked).toEqual(premium);
     // The free autocomplete stays unmarked, so the list still shows where to start without paying.
     expect(host.querySelector('[data-testid="machine-question-3"] [data-testid="machine-question-premium"]')).toBeNull();
+  });
+
+  it('sends the framework links to exercises, not to concept questions', () => {
+    const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.machine-focus-link'));
+    const target = (label: string) => links.find((link) => link.textContent?.includes(label))?.getAttribute('href');
+
+    expect(target('React machine coding')).toBe('/coding?tech=react');
+    expect(target('Angular machine coding')).toBe('/coding?tech=angular');
+    expect(target('Vue machine coding')).toBe('/coding?tech=vue');
   });
 
   it('renders rubric, timebox, worked example, and FAQ sections', () => {
@@ -127,6 +136,7 @@ describe('MachineCodingHubComponent', () => {
     expect(collection?.about?.some((entry: any) => entry?.name === 'frontend machine coding questions')).toBeTrue();
     expect(collection?.about?.some((entry: any) => entry?.name === 'UI component coding interview questions')).toBeTrue();
     expect(collection?.mentions?.some((entry: any) => entry?.name === '30-day guided plan')).toBeTrue();
+    expect(new Set(collection?.mentions?.map((entry: any) => entry.url)).size).toBe(collection?.mentions?.length);
     expect(itemList?.numberOfItems).toBe(16);
     expect(itemList?.itemListElement?.some((entry: any) => entry?.name === 'React Autocomplete Interview Question')).toBeTrue();
     expect(faqPage?.mainEntity?.some((entry: any) => entry?.name === 'What is a frontend machine coding round?')).toBeTrue();
