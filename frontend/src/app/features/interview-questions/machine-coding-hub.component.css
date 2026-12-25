@@ -95,7 +95,6 @@
 .machine-rubric-card,
 .machine-timebox li,
 .machine-example-card,
-.machine-faq-card,
 .machine-focus-link,
 .machine-sequence li {
   border: 1px solid color-mix(in srgb, var(--uf-border-subtle) 86%, transparent);
@@ -388,17 +387,16 @@
 .machine-question-grid,
 .machine-rubric-grid,
 .machine-example-grid,
-.machine-faq-grid,
 .machine-focus-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
 .machine-question-card {
   display: grid;
   gap: 10px;
-  min-height: 258px;
+  align-content: start;
   padding: 14px;
   color: inherit;
   text-decoration: none;
@@ -417,7 +415,7 @@
   align-items: center;
 }
 
-.machine-question-card__topline span,
+.machine-question-card__topline span:not(.machine-access),
 .machine-tag-row span,
 .machine-check-row span {
   display: inline-flex;
@@ -439,17 +437,10 @@
   background: color-mix(in srgb, var(--uf-accent) 14%, var(--uf-surface));
 }
 
-.machine-question-card__topline .machine-question-card__premium {
-  color: var(--uf-text-primary);
-  border-color: color-mix(in srgb, var(--uf-accent) 40%, var(--uf-border-subtle));
-  background: color-mix(in srgb, var(--uf-accent) 22%, transparent);
-}
-
 .machine-question-card h3,
 .machine-rubric-card h3,
 .machine-timebox h3,
 .machine-example-card h3,
-.machine-faq-card h3,
 .machine-sequence h3 {
   margin: 0;
   color: var(--uf-text-primary);
@@ -457,10 +448,15 @@
   line-height: 1.3;
 }
 
-.machine-question-card p,
+.machine-question-card p {
+  margin: 0;
+  color: color-mix(in srgb, var(--uf-text-secondary) 88%, transparent);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .machine-rubric-card p,
 .machine-timebox p,
-.machine-faq-card p,
 .machine-sequence p {
   margin: 8px 0 0;
   color: color-mix(in srgb, var(--uf-text-secondary) 88%, transparent);
@@ -468,8 +464,8 @@
   line-height: 1.5;
 }
 
-.machine-question-card__requirement {
-  padding-top: 8px;
+.machine-question-card .machine-question-card__requirement {
+  padding-top: 10px;
   border-top: 1px solid color-mix(in srgb, var(--uf-border-subtle) 72%, transparent);
   color: color-mix(in srgb, var(--uf-text-secondary) 94%, transparent);
 }
@@ -482,15 +478,8 @@
   align-self: end;
 }
 
-.machine-rubric-grid,
-.machine-example-grid,
-.machine-faq-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .machine-rubric-card,
-.machine-example-card,
-.machine-faq-card {
+.machine-example-card {
   min-height: 168px;
   padding: 14px;
   overflow-wrap: anywhere;
@@ -628,14 +617,59 @@
   font-weight: 900;
 }
 
+/* The same closed questions as in a company guide's FAQ. */
+.machine-faq-item {
+  padding: 4px 0;
+  border-top: 1px solid var(--uf-border-subtle);
+}
+
+.machine-faq-item__summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--uf-accent-strong);
+  cursor: pointer;
+  list-style: none;
+}
+
+.machine-faq-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.machine-faq-item__summary::before {
+  content: '▸';
+  flex: none;
+  margin-right: 8px;
+  transition: transform 160ms ease;
+}
+
+.machine-faq-item[open] > .machine-faq-item__summary::before {
+  transform: rotate(90deg);
+}
+
+.machine-faq-item__summary h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.machine-faq-item > p {
+  max-width: 820px;
+  margin: 0 0 12px;
+  color: var(--uf-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 @media (max-width: 980px) {
   .machine-question-grid,
   .machine-rubric-grid,
   .machine-example-grid,
-  .machine-faq-grid,
+  .machine-facts,
   .machine-sequence,
-  .machine-timebox,
-  .machine-facts {
+  .machine-timebox {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -644,28 +678,29 @@
   .machine-question-grid,
   .machine-rubric-grid,
   .machine-example-grid,
-  .machine-faq-grid,
   .machine-focus-grid,
   .machine-sequence,
   .machine-timebox {
     grid-template-columns: 1fr;
   }
 
+  .machine-hub {
+    gap: 14px;
+  }
+
   .machine-section {
     padding: 14px;
   }
 
-  .machine-question-card,
   .machine-rubric-card,
   .machine-timebox li,
   .machine-example-card,
-  .machine-faq-card,
   .machine-focus-link,
   .machine-sequence li {
     min-height: auto;
   }
 
-  /* A phone shows the same text in fewer lines: a label beside its value. */
+  /* A phone shows the same text in fewer lines: a label beside its value, and the card without its topic tags. */
   .machine-facts {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
@@ -677,5 +712,33 @@
     align-items: baseline;
     padding-left: 0;
     border-left: 0;
+  }
+
+  .machine-tag-row {
+    display: none;
+  }
+
+  .machine-timebox li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 10px;
+  }
+
+  .machine-timebox li > span {
+    margin-bottom: 0;
+  }
+
+  .machine-timebox p {
+    grid-column: 1 / -1;
+  }
+
+  .machine-focus-grid {
+    gap: 8px;
+  }
+
+  .machine-focus-link {
+    gap: 4px;
+    padding: 10px 12px;
   }
 }

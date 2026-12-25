@@ -2607,10 +2607,11 @@ test.describe('seo-ssr', () => {
     });
   });
 
-  test('raw machine coding hub defines the round before its lists and serves the closed companies too', async ({ request }) => {
+  test('raw machine coding hub defines the round before its lists and serves the closed groups too', async ({ request }) => {
     const html = await readRawHtml(request, '/machine-coding');
     const definition = rawTestIdMarkup(html, 'machine-definition');
     const rounds = rawTestIdMarkup(html, 'machine-rounds');
+    const questions = rawTestIdMarkup(html, 'machine-featured-questions');
 
     expect(extractRawCanonical(html)).toBe(expectedCanonical('/machine-coding'));
     expect(rawVisibleTextPreserveCase(definition)).toContain('A machine coding round is a timed interview where you build something that runs');
@@ -2622,9 +2623,11 @@ test.describe('seo-ssr', () => {
       'data-testid="machine-rubric-section"',
     ], '/machine-coding');
 
-    // The first and the last company: the list is whole without a click or JavaScript.
+    // The first and the last company, and the last card: the lists are whole without a click or JavaScript.
     expect(rounds.match(/data-testid="machine-round"/g)).toHaveLength(19);
     expectTextOrder(rawVisibleTextPreserveCase(rounds), ['Flipkart', '13 more companies', 'Eightfold', 'Companies with a full guide here'], 'the company list');
+    expect(questions.match(/data-testid="machine-question-\d+"/g)).toHaveLength(20);
+    expectCleanRawLink(questions, '/react/coding/react-transfer-list', '/machine-coding');
 
     // Clicked before hydration, a bare "#id" would open the home page because of <base href="/">.
     const jumps = Array.from(rawTestIdMarkup(html, 'machine-toc').matchAll(/href="([^"]*)"/g), (match) => match[1]);

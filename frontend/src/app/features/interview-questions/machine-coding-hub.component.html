@@ -104,33 +104,28 @@
       <p class="machine-kicker">Most asked prompts</p>
       <h2 id="machine-featured-title">Most asked frontend machine coding questions</h2>
       <p>
-        Start with these frontend machine coding interview questions with requirements
-        signals for async state, forms, tables, keyboard behavior, accessibility, and
-        tradeoff explanation.
+        These frontend machine coding round questions are ordered by how often the task appears in the
+        {{ reportCount }} candidate reports we read. Each one opens in a live editor with checks.
       </p>
     </div>
 
     <div class="machine-question-grid">
-      <a
-        *ngFor="let question of featuredQuestions"
-        class="machine-question-card"
-        [routerLink]="question.route"
-        [attr.data-testid]="'machine-question-' + question.rank"
-      >
-        <div class="machine-question-card__topline">
-          <span>#{{ question.rank }}</span>
-          <span>{{ question.tier }}</span>
-          <span>{{ question.difficulty }}</span>
-          <span *ngIf="isPremium(question.path)" class="machine-question-card__premium" data-testid="machine-question-premium">Premium</span>
-        </div>
-        <h3>{{ question.title }}</h3>
-        <p>{{ question.signal }}</p>
-        <p class="machine-question-card__requirement">{{ question.requirement }}</p>
-        <div class="machine-tag-row" aria-label="Prompt focus areas">
-          <span *ngFor="let tag of question.tags">{{ tag }}</span>
-        </div>
-      </a>
+      @for (question of leadQuestions; track question.path) {
+        <ng-container *ngTemplateOutlet="questionCard; context: { $implicit: question }"></ng-container>
+      }
     </div>
+
+    <details class="machine-more" data-testid="machine-questions-more">
+      <summary class="machine-more__summary">
+        <span class="machine-more__title">{{ moreQuestions.length }} more questions</span>
+        <span class="machine-more__hint">Filterable list, tabs, accordion, dropdown, long list and others</span>
+      </summary>
+      <div class="machine-question-grid">
+        @for (question of moreQuestions; track question.path) {
+          <ng-container *ngTemplateOutlet="questionCard; context: { $implicit: question }"></ng-container>
+        }
+      </div>
+    </details>
   </section>
 
   <section
@@ -257,11 +252,14 @@
       </p>
     </div>
 
-    <div class="machine-faq-grid">
-      <article class="machine-faq-card" *ngFor="let item of faqItems">
-        <h3>{{ item.question }}</h3>
-        <p>{{ item.answer }}</p>
-      </article>
+    <div class="machine-faq-list">
+      <!-- Each answer opens on its question; the text is in the page for search. -->
+      @for (item of faqItems; track item.question) {
+        <details class="machine-faq-item">
+          <summary class="machine-faq-item__summary"><h3>{{ item.question }}</h3></summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
     </div>
   </section>
 
@@ -306,6 +304,28 @@
         </span>
       }
     </p>
+  </ng-template>
+
+  <ng-template #questionCard let-question>
+    <a
+      class="machine-question-card"
+      [routerLink]="question.route"
+      [attr.data-testid]="'machine-question-' + question.rank"
+    >
+      <div class="machine-question-card__topline">
+        <span>{{ question.reports }} {{ question.reports === 1 ? 'report' : 'reports' }}{{ question.reportScope ? ', ' + question.reportScope : '' }}</span>
+        <span>{{ question.difficulty }}</span>
+        <ng-container *ngTemplateOutlet="access; context: { $implicit: question.path }"></ng-container>
+      </div>
+      <h3>{{ question.title }}</h3>
+      <p>{{ question.signal }}</p>
+      <p class="machine-question-card__requirement">{{ question.requirement }}</p>
+      <div class="machine-tag-row" aria-label="Prompt focus areas">
+        @for (tag of question.tags; track tag) {
+          <span>{{ tag }}</span>
+        }
+      </div>
+    </a>
   </ng-template>
 
   <!-- Says before the click whether an exercise is free. -->

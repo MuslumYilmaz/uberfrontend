@@ -1,7 +1,10 @@
 /**
- * What /machine-coding says about rounds at real companies, kept in one place so that a new report is one edit.
- * Read on 24 and 25 December 2026.
+ * What /machine-coding says about real rounds, kept in one place so that a new report is one edit.
+ *
+ * Read on 24 and 25 December 2026: 81 candidate reports of frontend rounds. 50 of them call the round "machine
+ * coding"; the other 31 describe the same kind of round under another name.
  */
+export const MACHINE_CODING_REPORT_COUNT = 81;
 
 /** One exercise of ours, by its path. The page asks the generated route list whether it needs Premium. */
 export type MachineCodingExercise = { label: string; path: string };
@@ -242,3 +245,17 @@ export const MACHINE_CODING_ROUNDS: readonly MachineCodingRound[] = [
 
 /** Reports on the list by one and the same candidate: the rows whose comment says "notes". */
 export const MACHINE_CODING_REPORTS_BY_ONE_CANDIDATE = 7;
+
+/** The two FAQ answers that count reports. Both count the 50 that call the round "machine coding". */
+export const MACHINE_CODING_REPORT_FAQS = [
+  {
+    question: 'How long is a machine coding round?',
+    answer:
+      'Most often 60 minutes. We read 50 reports that call it a machine coding round, and 27 give a time: 13 say 60 minutes, six say 90, five say two hours and three say 45 to 60 minutes. In three of the 60-minute rounds, the build itself got only 20 to 30 minutes.',
+  },
+  {
+    question: 'Can I use React in a machine coding round?',
+    answer:
+      'Often, but ask your recruiter first. In the 50 reports we read that call it a machine coding round, 18 rounds were done in React and 10 did not allow a framework. Every Flipkart report that names the tools asks for plain HTML, CSS and JavaScript; candidates at Razorpay, Swiggy and Postman built in React. If frameworks are not allowed, redo one exercise here in plain JavaScript before the day.',
+  },
+];

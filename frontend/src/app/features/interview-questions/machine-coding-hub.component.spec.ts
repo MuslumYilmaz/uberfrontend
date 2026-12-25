@@ -101,46 +101,34 @@ describe('MachineCodingHubComponent', () => {
     for (const href of linked) expect(guides).toContain(String(href).split('/')[2]);
   });
 
-  it('renders the core machine-coding prompt inventory with practice links', () => {
-    const host = fixture.nativeElement as HTMLElement;
-    const text = host.textContent || '';
-    const questionCards = host.querySelectorAll('.machine-question-card');
-    const autocomplete = host.querySelector('[data-testid="machine-question-3"]') as HTMLAnchorElement | null;
-    const nestedCheckbox = host.querySelector('[data-testid="machine-question-5"]') as HTMLAnchorElement | null;
-    const dataTable = host.querySelector('[data-testid="machine-question-6"]') as HTMLAnchorElement | null;
-    const transferList = host.querySelector('[data-testid="machine-question-12"]') as HTMLAnchorElement | null;
-
-    expect(questionCards.length).toBe(16);
-    expect(text).toContain('React Autocomplete Interview Question');
-    expect(text).toContain('React Nested Checkbox Tree');
-    expect(text).toContain('React Paginated Data Table');
-    expect(text).toContain('React Transfer List');
-    expect(text).toContain('Sync one parent checkbox with its children, and show it as indeterminate when only some are checked.');
-    expect(text).toContain('Show five users per page, label the current page, and disable Previous and Next at the ends.');
-    expect(autocomplete?.getAttribute('href') || '').toContain('/react/coding/react-autocomplete-search-starter');
-    expect(nestedCheckbox?.getAttribute('href') || '').toContain('/react/coding/react-nested-checkboxes');
-    expect(dataTable?.getAttribute('href') || '').toContain('/react/coding/react-pagination-table');
-    expect(transferList?.getAttribute('href') || '').toContain('/react/coding/react-transfer-list');
-  });
-
-  it('marks every Premium prompt before the click, from the generated Premium routes', () => {
+  it('orders the prompts by candidate reports, six open and the rest one click away', () => {
     const host = fixture.nativeElement as HTMLElement;
     const cards = Array.from(host.querySelectorAll<HTMLAnchorElement>('.machine-question-card'));
-    const marked = cards.filter((card) => card.querySelector('[data-testid="machine-question-premium"]'));
-    const premium = cards.filter((card) => PREMIUM_QUESTION_ROUTES.includes(card.getAttribute('href') || ''));
+    const more = host.querySelector('[data-testid="machine-questions-more"]') as HTMLDetailsElement;
+    const reports = cards.map((card) => Number.parseInt(card.querySelector('.machine-question-card__topline')?.textContent || '', 10));
 
-    expect(premium.length).toBeGreaterThan(0);
-    expect(marked).toEqual(premium);
-    // The free autocomplete stays unmarked, so the list still shows where to start without paying.
-    expect(host.querySelector('[data-testid="machine-question-3"] [data-testid="machine-question-premium"]')).toBeNull();
+    expect(cards.length).toBe(20);
+    expect(new Set(cards.map((card) => card.getAttribute('href'))).size).toBe(20);
+    expect(cards.filter((card) => !more.contains(card)).length).toBe(6);
+    expect(more.open).toBeFalse();
+    expect(reports).toEqual([...reports].sort((a, b) => b - a));
+    expect(reports[0]).toBe(9);
+    // The two most reported prompts are free, so the list starts with something a visitor can open.
+    expect(cards.slice(0, 2).map((card) => card.getAttribute('href'))).toEqual([
+      '/react/coding/react-todo-list',
+      '/react/coding/react-autocomplete-search-starter',
+    ]);
   });
 
-  it('marks every exercise in the company list as free or Premium before the click, from the generated Premium routes', () => {
+  it('marks every exercise as free or Premium before the click, from the generated Premium routes', () => {
     const host = fixture.nativeElement as HTMLElement;
-    const exercises = Array.from(host.querySelectorAll('.machine-round__exercise'), (item) => ({ link: item.querySelector('a')!, holder: item }));
+    const exercises = [
+      ...Array.from(host.querySelectorAll('.machine-question-card'), (card) => ({ link: card, holder: card })),
+      ...Array.from(host.querySelectorAll('.machine-round__exercise'), (item) => ({ link: item.querySelector('a')!, holder: item })),
+    ];
     const free = exercises.filter(({ link }) => !PREMIUM_QUESTION_ROUTES.includes(link.getAttribute('href') || ''));
 
-    expect(exercises.length).toBeGreaterThan(19);
+    expect(exercises.length).toBeGreaterThan(40);
     expect(free.length).toBeGreaterThan(0);
     expect(free.length).toBeLessThan(exercises.length);
     for (const { link, holder } of exercises) {
@@ -200,6 +188,8 @@ describe('MachineCodingHubComponent', () => {
     expect(text).toContain('What is a frontend machine coding round?');
     expect(text).toContain('How are frontend UI coding interviews evaluated?');
     expect(text).toContain('How should I prepare for a 60-minute machine coding round?');
+    expect(text).toContain('How long is a machine coding round?');
+    expect(text).toContain('Can I use React in a machine coding round?');
   });
 
   it('publishes CollectionPage schema for machine-coding intent', () => {
@@ -222,9 +212,16 @@ describe('MachineCodingHubComponent', () => {
     expect(collection?.about?.some((entry: any) => entry?.name === 'UI component coding interview questions')).toBeTrue();
     expect(collection?.mentions?.some((entry: any) => entry?.name === '30-day guided plan')).toBeTrue();
     expect(new Set(collection?.mentions?.map((entry: any) => entry.url)).size).toBe(collection?.mentions?.length);
-    expect(itemList?.numberOfItems).toBe(16);
+    expect(itemList?.numberOfItems).toBe(20);
     expect(itemList?.itemListElement?.some((entry: any) => entry?.name === 'React Autocomplete Interview Question')).toBeTrue();
     expect(faqPage?.mainEntity?.some((entry: any) => entry?.name === 'What is a frontend machine coding round?')).toBeTrue();
     expect(faqPage?.mainEntity?.some((entry: any) => entry?.name === 'How should I prepare for a 60-minute machine coding round?')).toBeTrue();
+    // The schema repeats the questions and answers that the page shows, no more and no less.
+    expect(faqPage?.mainEntity?.map((entry: any) => [entry.name, entry.acceptedAnswer.text])).toEqual(
+      Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.machine-faq-item'), (item) => [
+        item.querySelector('h3')?.textContent,
+        item.querySelector('p')?.textContent,
+      ]),
+    );
   });
 });
