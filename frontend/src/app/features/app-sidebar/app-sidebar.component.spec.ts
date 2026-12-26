@@ -3,7 +3,7 @@ import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
-import { of } from 'rxjs';
+import { defer, of } from 'rxjs';
 import { Tooltip } from 'primeng/tooltip';
 import { BugReportService } from '../../core/services/bug-report.service';
 import { PracticeRegistryService } from '../../core/services/practice-registry.service';
@@ -142,6 +142,7 @@ describe('AppSidebarComponent', () => {
             ),
             isLoggedIn: signal(isLoggedIn),
             authUiState,
+            logout: jasmine.createSpy('logout').and.returnValue(of(void 0)),
           },
         },
       ],
@@ -457,6 +458,7 @@ describe('AppSidebarComponent', () => {
     expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-signup"]')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-login"]')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-pricing"]')).toBeFalsy();
+    expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-logout"]')).toBeFalsy();
 
     const prepLink = fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-start-prep"]') as HTMLAnchorElement;
     expect(prepLink).toBeTruthy();
@@ -476,6 +478,7 @@ describe('AppSidebarComponent', () => {
     expect(pending.getAttribute('aria-hidden')).toBe('true');
     expect(actions.getAttribute('aria-busy')).toBe('true');
     expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-profile"]')).toBeFalsy();
+    expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-logout"]')).toBeFalsy();
     expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-pricing"]')).toBeFalsy();
     expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-signup"]')).toBeFalsy();
     expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-login"]')).toBeFalsy();
@@ -541,11 +544,34 @@ describe('AppSidebarComponent', () => {
     expect(profileLink.getAttribute('href') || '').toContain('/profile');
   });
 
+  it('logs out from the mobile drawer: the request is sent, the drawer closes and the home page opens', async () => {
+    await configureTestingModule({ isLoggedIn: true });
+    let requests = 0;
+    (TestBed.inject(AuthService).logout as unknown as jasmine.Spy).and.returnValue(defer(() => {
+      requests += 1;
+      return of(void 0);
+    }));
+    const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    const drawer = TestBed.inject(AppSidebarDrawerService);
+    const fixture = TestBed.createComponent(AppSidebarComponent);
+    drawer.open();
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-logout"]') as HTMLButtonElement;
+    expect((button.textContent || '').trim()).toBe('Log out');
+    button.click();
+
+    expect(requests).toBe(1);
+    expect(drawer.isOpen()).toBeFalse();
+    expect(navigate).toHaveBeenCalledOnceWith(['/']);
+  });
+
   it('hides the pricing shortcut for premium users in the mobile drawer footer', async () => {
     await configureTestingModule({ isLoggedIn: true, isPro: true });
     const fixture = TestBed.createComponent(AppSidebarComponent);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-pricing"]')).toBeFalsy();
+    expect(fixture.nativeElement.querySelector('[data-testid="sidebar-mobile-logout"]')).toBeTruthy();
   });
 });
