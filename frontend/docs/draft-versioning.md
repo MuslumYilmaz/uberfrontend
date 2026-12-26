@@ -48,7 +48,10 @@ Hashing is implemented in `frontend/src/app/core/utils/content-version.util.ts`:
 
 A draft is one record that holds both languages, both panes or all files. A save reads the stored record first and changes only its own part, so a tab does not take back what another one saved in the rest. When two tabs edit the same language, pane or file, the last save wins.
 
-One exception: JavaScript or TypeScript typed in the last 200 ms before the tab closes. A read may come too late then, so that save starts from the tab's own copy of the other language.
+Two exceptions, where a save starts from the tab's own copy instead:
+
+- JavaScript or TypeScript typed in the last 200 ms before the tab closes. A read may come too late then, so the other language is written back as this tab knew it.
+- An edit that found no room in storage, until it is written or another tab has saved since.
 
 ## UI behavior
 

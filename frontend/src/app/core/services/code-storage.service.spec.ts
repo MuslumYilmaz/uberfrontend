@@ -322,6 +322,11 @@ describe('CodeStorageService blank draft archives', () => {
   });
 });
 
+/** Saves carry the time to the millisecond, and a fast machine makes two within one. */
+function holdClock(): void {
+  spyOn(Date.prototype, 'toISOString').and.returnValue(new Date().toISOString());
+}
+
 describe('CodeStorageService with a task open in two tabs', () => {
   const qid = 'spec-two-tabs@v1';
   const web = { html: '<main>Starter</main>', css: 'main { color: white; }' };
@@ -388,12 +393,28 @@ describe('CodeStorageService with a task open in two tabs', () => {
   });
 
   it('keeps an edit that found no room in storage for as long as the tab is open', async () => {
+    holdClock();
+    await first.saveWebAsync(qid, 'css', 'main { color: red; }', { allowEmpty: true });
     const put = spyOn(IDBObjectStore.prototype, 'put').and.throwError(new DOMException('full', 'QuotaExceededError'));
     await first.saveWebAsync(qid, 'html', '<main>No room</main>', { allowEmpty: true });
     expect(put).toHaveBeenCalled();
     put.and.callThrough();
 
-    expect((await first.initWebAsync(qid, web)).html).toBe('<main>No room</main>');
+    expect(await first.initWebAsync(qid, web)).toEqual({
+      html: '<main>No room</main>', css: 'main { color: red; }', restored: true,
+    });
+  });
+
+  it('keeps every edit of a new draft that never found room', async () => {
+    const fresh = 'spec-no-room@v1';
+    spyOn(IDBObjectStore.prototype, 'put').and.throwError(new DOMException('full', 'QuotaExceededError'));
+    await first.initWebAsync(fresh, web);
+    await first.saveWebAsync(fresh, 'html', '<main>Mine</main>', { allowEmpty: true });
+    await first.saveWebAsync(fresh, 'css', 'main { color: red; }', { allowEmpty: true });
+
+    expect(await first.initWebAsync(fresh, web)).toEqual({
+      html: '<main>Mine</main>', css: 'main { color: red; }', restored: true,
+    });
   });
 });
 
@@ -467,6 +488,8 @@ describe('CodeStorageService code kept beside a loaded solution', () => {
   });
 
   it('keeps the own files beside an edited solution that found no room, and stores both once there is some', async () => {
+    holdClock();
+    await service.saveFrameworkFileAsync(qid, 'react', 'src/App.tsx', ownFiles['src/App.tsx'], { allowEmpty: true });
     const put = spyOn(IDBObjectStore.prototype, 'put').and.throwError(new DOMException('full', 'QuotaExceededError'));
     await service.setFrameworkBundleAsync(qid, 'react', solution, 'src/App.tsx', [ownFiles]);
     expect(put).toHaveBeenCalled();

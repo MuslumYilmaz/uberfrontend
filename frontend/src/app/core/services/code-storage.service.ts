@@ -130,6 +130,8 @@ export class CodeStorageService {
   private readonly jsBundleCache = new Map<string, JsBundleV2>();
   private readonly webBundleCache = new Map<string, WebBundleV2>();
   private readonly fwBundleCache = new Map<string, FrameworkBundleV2>();
+  /** Bundles whose last write found no room: only this tab's copy has that edit. */
+  private readonly unwritten = new Set<string>();
 
   private enqueueBundleOp<T>(key: string, op: () => Promise<T>): Promise<T> {
     const prev = this.bundleOpQueue.get(key) ?? Promise.resolve();
@@ -158,7 +160,8 @@ export class CodeStorageService {
   /**
    * The bundle as IndexedDB holds it now. A bundle is written whole, and each tab keeps a copy of its own: a change
    * that starts from an old copy drops what another tab saved since. So every change of a part starts here. This tab's
-   * copy stands in when the store cannot be read, or when it holds an edit that could not be written (no room left).
+   * copy stands in when the store cannot be read, or when it holds an edit that could not be written (no room left)
+   * and no other tab has saved since.
    */
   private async readStored<V extends { updatedAt: string }>(
     store: LocalForageInstance | null,
@@ -173,16 +176,34 @@ export class CodeStorageService {
     } catch {
       return own;
     }
+    let stored: V | null = null;
     if (raw) {
       try {
-        const stored = JSON.parse(raw) as V;
-        if (own && own.updatedAt > stored.updatedAt) return own;
-        this.cacheSet(cache, key, stored);
-        return stored;
+        stored = JSON.parse(raw) as V;
       } catch { /* unreadable: as if nothing were stored */ }
     }
-    cache.delete(key);
-    return null;
+    if (own && this.unwritten.has(key) && !(stored && stored.updatedAt > own.updatedAt)) return own;
+    this.unwritten.delete(key);
+    if (stored) this.cacheSet(cache, key, stored);
+    else cache.delete(key);
+    return stored;
+  }
+
+  /** Writes a bundle whole. This tab's copy comes first, so that it goes on from here even if the write finds no room. */
+  private async writeStored<V>(
+    store: LocalForageInstance | null,
+    cache: Map<string, V>,
+    key: string,
+    bundle: V
+  ): Promise<void> {
+    if (!store) return;
+    this.cacheSet(cache, key, bundle);
+    try {
+      await store.setItem(key, JSON.stringify(bundle));
+      this.unwritten.delete(key);
+    } catch {
+      this.unwritten.add(key); // out of quota, or a blocked store
+    }
   }
 
   // ---------- PUBLIC: JS (IndexedDB) ----------
@@ -383,21 +404,7 @@ export class CodeStorageService {
     bundle: JsBundleV2,
     opts?: { silent?: boolean }
   ): Promise<void> {
-    const key = V2_JS_BUNDLE(qid);
-    const payload = JSON.stringify(bundle);
-
-    const store = getJsStore();
-    if (store) {
-      // First, so that this tab goes on from here even if the write finds no room (see readStored).
-      this.cacheSet(this.jsBundleCache, key, bundle);
-      try {
-        // Primary: IndexedDB
-        await store.setItem(key, payload);
-        return;
-      } catch {
-        // Out of quota or a blocked store: nothing else to do.
-      }
-    }
+    await this.writeStored(getJsStore(), this.jsBundleCache, V2_JS_BUNDLE(qid), bundle);
   }
 
   async initJsAsync(
@@ -531,19 +538,7 @@ export class CodeStorageService {
     bundle: WebBundleV2,
     opts?: { silent?: boolean }
   ): Promise<void> {
-    const key = V2_WEB_BUNDLE(qid);
-    const payload = JSON.stringify(bundle);
-
-    const store = getWebStore();
-    if (store) {
-      this.cacheSet(this.webBundleCache, key, bundle);
-      try {
-        await store.setItem(key, payload);
-        return;
-      } catch {
-        // Out of quota or a blocked store: nothing else to do.
-      }
-    }
+    await this.writeStored(getWebStore(), this.webBundleCache, V2_WEB_BUNDLE(qid), bundle);
   }
 
   async initWebAsync(
@@ -751,20 +746,7 @@ export class CodeStorageService {
     bundle: FrameworkBundleV2,
     opts?: { silent?: boolean }
   ): Promise<void> {
-    const qid = String(qidRaw);
-    const key = V2_FW_BUNDLE(tech, qid);
-    const payload = JSON.stringify(bundle);
-
-    const store = getNgStore();
-    if (store) {
-      this.cacheSet(this.fwBundleCache, key, bundle);
-      try {
-        await store.setItem(key, payload);
-        return;
-      } catch {
-        // Out of quota or a blocked store: nothing else to do.
-      }
-    }
+    await this.writeStored(getNgStore(), this.fwBundleCache, V2_FW_BUNDLE(tech, String(qidRaw)), bundle);
   }
 
   async initFrameworkAsync(
