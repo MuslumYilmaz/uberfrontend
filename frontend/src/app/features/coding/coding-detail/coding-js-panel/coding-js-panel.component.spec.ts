@@ -1846,6 +1846,83 @@ describe('CodingJsPanelComponent', () => {
     }
   });
 
+  describe('own code under loaded solutions', () => {
+    const question = {
+      id: 'spec-js-own-code',
+      starterCode: 'export default function f() {}',
+      starterCodeTs: 'export default function f(): void {}',
+      tests: '',
+      testsTs: '',
+    } as any;
+    const storageKey = makeDraftKey(question.id, computeJsQuestionContentVersion(question));
+    const storage = new CodeStorageService();
+    const solution = 'export default function f() { return "solution"; }';
+    const own = 'export default function f() { return "mine"; }';
+    const clearDraft = async () => {
+      await storage.clearJsAsync(storageKey);
+      clearSolutionDraft(storageKey);
+      localStorage.removeItem(draftIndexKey(question.id));
+    };
+    const openTask = async () => {
+      const panel = TestBed.runInInjectionContext(() => new CodingJsPanelComponent(storage));
+      panel.disablePersistence = false;
+      panel.question = question;
+      await panel.initFromQuestion();
+      return panel;
+    };
+    const type = (panel: CodingJsPanelComponent, code: string) => {
+      panel['_hydrating'] = false;
+      panel.onCodeChange(code);
+    };
+    const showsBanner = (panel: CodingJsPanelComponent) => panel.restoredFromStorage() && !panel.restoreDismissed();
+
+    beforeEach(clearDraft);
+    afterEach(clearDraft);
+
+    it('comes back after the edited solution that a second solution replaced, one step at a time', async () => {
+      const edited = 'export default function f() { return "an hour of work on the solution"; }';
+      const first = await openTask();
+      type(first, own);
+      await first.applySolution(solution);
+      type(first, edited);
+      first.dismissRestoreBanner();
+      await first.applySolution(solution);
+      first.ngOnDestroy();
+
+      const second = await openTask();
+      await second.revertToUserCodeFromBanner();
+      expect(second.editorContent()).toBe(edited);
+      expect(showsBanner(second)).toBeTrue();
+      second.ngOnDestroy();
+
+      const third = await openTask();
+      expect(third.editorContent()).toBe(edited);
+      await third.revertToUserCodeFromBanner();
+      expect(third.editorContent()).toBe(own);
+      expect(showsBanner(third)).toBeFalse();
+      expect(readSolutionDraft(storageKey)).toBeNull();
+      third.ngOnDestroy();
+    });
+
+    it('is kept for each language', async () => {
+      const ownTs = 'export default function f(): string { return "mine in TypeScript"; }';
+      const panel = await openTask();
+      type(panel, own);
+      await panel.applySolution(solution);
+      await panel.setLanguage('ts');
+      type(panel, ownTs);
+      await panel.applySolution(solution);
+
+      await panel.revertToUserCodeFromBanner();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['ts', ownTs]);
+      expect(showsBanner(panel)).toBeTrue();
+      await panel.revertToUserCodeFromBanner();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', own]);
+      expect(showsBanner(panel)).toBeFalse();
+      panel.ngOnDestroy();
+    });
+  });
+
   it('keeps edited tests for the draft across a refresh and drops them on reset', async () => {
     const question = {
       id: 'js-tests-draft',

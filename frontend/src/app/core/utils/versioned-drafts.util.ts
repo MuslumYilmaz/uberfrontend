@@ -136,10 +136,12 @@ export function keepBeforeSolution<T>(kept: readonly T[], current: T): T[] {
   return [...kept.slice(0, 1), current];
 }
 
-export type SolutionDraftRecord = {
-  lang: JsDraftLang;
-  /** The user's own code from before "Load into editor" replaced it. */
-  code: string;
+export type JsDraftCode = { lang: JsDraftLang; code: string };
+
+/** `lang` and `code` are the user's own code from before "Load into editor" replaced it. */
+export type SolutionDraftRecord = JsDraftCode & {
+  /** What other loaded solutions replaced since: an edited solution, or the code of the other language. */
+  later?: JsDraftCode[];
   /** True until the user edits, reverts or resets; drives the solution banner after a refresh. */
   viewingSolution: boolean;
   savedAt: string; // ISO
@@ -169,13 +171,19 @@ export function readSolutionDraft(storageKeyRaw: string): SolutionDraftRecord | 
   const storageKey = String(storageKeyRaw ?? '').trim();
   if (!storageKey) return null;
   const parsed = safeParse(safeGet(solutionDraftKey(storageKey)));
-  if (!parsed || typeof parsed.code !== 'string') return null;
+  const own = asDraftCode(parsed);
+  if (!own) return null;
+  const later = Array.isArray(parsed.later) ? parsed.later.map(asDraftCode).filter((item: unknown) => !!item) : [];
   return {
-    lang: parsed.lang === 'ts' ? 'ts' : 'js',
-    code: parsed.code,
+    ...own,
+    ...(later.length ? { later } : {}),
     viewingSolution: parsed.viewingSolution === true,
     savedAt: typeof parsed.savedAt === 'string' ? parsed.savedAt : '',
   };
+}
+
+function asDraftCode(raw: any): JsDraftCode | null {
+  return typeof raw?.code === 'string' ? { lang: raw.lang === 'ts' ? 'ts' : 'js', code: raw.code } : null;
 }
 
 export function writeSolutionDraft(
@@ -187,6 +195,7 @@ export function writeSolutionDraft(
   const payload: SolutionDraftRecord = {
     lang: record.lang === 'ts' ? 'ts' : 'js',
     code: String(record.code ?? ''),
+    ...(record.later?.length ? { later: record.later } : {}),
     viewingSolution: record.viewingSolution === true,
     savedAt: new Date().toISOString(),
   };

@@ -40,7 +40,7 @@ Hashing is implemented in `frontend/src/app/core/utils/content-version.util.ts`:
 
 - HTML/CSS and React/Angular/Vue keep it in the draft's own IndexedDB record (`beforeSolution`), in the same write as the code that replaces it. A React/Angular/Vue solution becomes the draft with its first edit; until then the draft is still the own code.
 - JavaScript/TypeScript keeps it in localStorage: `fa:solutionDraft:${draftKey}`.
-- HTML/CSS and React/Angular/Vue keep at most two (`keepBeforeSolution`): the first own code, and the last edited solution that another one was loaded over. The banner goes back one at a time.
+- At most two are kept (`keepBeforeSolution`), in JavaScript/TypeScript for each language: the first own code, and the last edited solution that another one was loaded over. The banner goes back one at a time.
 - Closing the banner drops nothing. A reset, and copying an older draft into the latest, do.
 
 ## A task open in several tabs
