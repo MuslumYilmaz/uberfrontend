@@ -1,0 +1,211 @@
+{
+  "questionId": "js-number-warm-ups",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function findPair(numbers, target) {\n  const firstPosition = new Map(); // number -> the position where it stood first\n  for (let second = 0; second < numbers.length; second += 1) {\n    const number = numbers[second];\n    const first = firstPosition.get(target - number);\n    if (first !== undefined) {\n      return [first, second];\n    }\n    if (!firstPosition.has(number)) {\n      firstPosition.set(number, second);\n    }\n  }\n  return null;\n}\n\nfunction negativesFirst(points) {\n  const negatives = points.filter((value) => value < 0);\n  const others = points.filter((value) => value >= 0);\n  return [...negatives, ...others];\n}\n\nfunction nextLarger(number) {\n  const digits = [...String(number)];\n\n  // From the right, find the first digit that is smaller than its right neighbour.\n  let place = digits.length - 2;\n  while (place >= 0 && digits[place] >= digits[place + 1]) {\n    place -= 1;\n  }\n  if (place < 0) {\n    return null;\n  }\n\n  // From the right again, find the first digit that is larger, and swap the two.\n  let larger = digits.length - 1;\n  while (digits[larger] <= digits[place]) {\n    larger -= 1;\n  }\n  [digits[place], digits[larger]] = [digits[larger], digits[place]];\n\n  // The digits behind the place never rise from left to right. Turn them around.\n  const rest = digits.splice(place + 1).reverse();\n  return Number([...digits, ...rest].join(''));\n}\n\nclass FactorLog {\n  // products[i] is the product of the first i factors after the last 0.\n  #products = [1];\n\n  record(factor) {\n    if (factor === 0) {\n      this.#products = [1];\n    } else {\n      this.#products.push(this.#products[this.#products.length - 1] * factor);\n    }\n  }\n\n  productOfLast(k) {\n    const last = this.#products.length - 1;\n    if (k > last) {\n      return 0; // The last 0 is among these k factors.\n    }\n    return this.#products[last] / this.#products[last - k];\n  }\n}\n\nconst numberWarmUps = { findPair, negativesFirst, nextLarger, FactorLog };\nexport default numberWarmUps;\n",
+      "nodes": [
+        {
+          "id": "d1-remember-what-came-before",
+          "title": "Remember only what came before",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const firstPosition = new Map(); // number -> the position where it stood first"
+          },
+          "why": "Every number asks for one exact partner, and a Map answers that question in one step. It holds only the numbers in front of the current one, so every pair it finds has two different positions.",
+          "alternative": "Compare every number with every other one in two loops.",
+          "tradeoff": "The loops need no memory, but 200,000 numbers make almost 20 billion pairs."
+        },
+        {
+          "id": "d2-search-before-storing",
+          "title": "Search before the number goes in",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "const first = firstPosition.get(target - number);"
+          },
+          "why": "At this moment the Map does not know the current number yet. A single 4 finds no partner for the target 8, and a second 4 finds the first one.",
+          "alternative": "Fill the whole Map first and search in a second loop.",
+          "tradeoff": "It needs one more check so that a number does not find itself. The pair that it finds first can also have a larger second position."
+        },
+        {
+          "id": "d3-position-0-is-a-position",
+          "title": "Compare with undefined",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (first !== undefined) {"
+          },
+          "why": "The Map returns undefined for a number that it does not know. Position 0 is a good answer and has to count as one.",
+          "alternative": "Write if (first).",
+          "tradeoff": "It is shorter, but 0 counts as false, so every pair that starts at position 0 is lost."
+        },
+        {
+          "id": "d4-the-first-position-stays",
+          "title": "Let the first position stay",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "if (!firstPosition.has(number)) {"
+          },
+          "why": "When a number occurs again, its later position is of no use. The rule asks for the smallest first position.",
+          "alternative": "Call set for every number.",
+          "tradeoff": "It saves this line, but a later position would replace the earlier one, and the wrong pair would win."
+        },
+        {
+          "id": "d5-two-filters",
+          "title": "Let two filters keep the order",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const negatives = points.filter((value) => value < 0);"
+          },
+          "why": "filter goes from left to right and never moves a value past another one of its group. Every number is either below 0 or not, and 0 and -0 are not, so nothing gets lost.",
+          "alternative": "Swap the negative numbers to the front in the same array.",
+          "tradeoff": "It needs no second array. But a swap also moves a number of the other group, and that group loses its order."
+        },
+        {
+          "id": "d6-go-left-while-nothing-rises",
+          "title": "Find the digit that has to grow",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "while (place >= 0 && digits[place] >= digits[place + 1]) {"
+          },
+          "why": "The digits that the loop has passed are in their largest order, so no swap among them makes the number larger. Equal digits do not rise either, and so the loop passes them too.",
+          "alternative": "Count up from the number and compare the digits each time.",
+          "tradeoff": "It is easy to write and right for small numbers. For 15 digits it can take hundreds of trillions of steps."
+        },
+        {
+          "id": "d7-the-smallest-larger-digit",
+          "title": "Take the smallest larger digit",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "while (digits[larger] <= digits[place]) {"
+          },
+          "why": "The number has to grow, but as little as possible. The digits behind the place never rise from left to right, so the first larger one from the right is the smallest.",
+          "alternative": "Take the right neighbour, because it is always larger.",
+          "tradeoff": "The result would be a larger number with the same digits, but often not the next one."
+        },
+        {
+          "id": "d8-turn-the-rest-around",
+          "title": "Turn the rest around",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "const rest = digits.splice(place + 1).reverse();"
+          },
+          "why": "After the swap, the rest still never rises. Turned around it is in ascending order, which makes the number as small as possible.",
+          "alternative": "Sort the rest.",
+          "tradeoff": "It gives the same result, and a reader sees the goal at once. It does more work, but for 15 digits that does not matter."
+        },
+        {
+          "id": "d9-start-again-after-a-0",
+          "title": "Start again after a 0",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "if (factor === 0) {"
+          },
+          "why": "A running product cannot get rid of a 0: all later ones would be 0, and dividing by them gives NaN. Every answer that reaches back to a 0 is 0, so the old products are never needed again.",
+          "alternative": "Keep all products and store the turn of every 0.",
+          "tradeoff": "It works when a 0 is left out of the product. But the product then grows over all zeros, and it can leave the range in which numbers are exact."
+        },
+        {
+          "id": "d10-one-division",
+          "title": "Answer with one division",
+          "anchor": {
+            "lineStart": 63,
+            "lineEnd": 63,
+            "snippet": "return this.#products[last] / this.#products[last - k];"
+          },
+          "why": "Both products begin at the same factor. The division takes the older factors out and leaves the last k, so a large k costs no more than a small one.",
+          "alternative": "Multiply the last k factors for every answer.",
+          "tradeoff": "It needs no running products and no rule for 0, but 150,000 questions with a large k would take billions of steps."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function findPair(numbers, target) {\n  const seen = new Set();\n  const second = numbers.findIndex((number) => {\n    if (seen.has(target - number)) {\n      return true;\n    }\n    seen.add(number);\n    return false;\n  });\n  return second === -1 ? null : [numbers.indexOf(target - numbers[second]), second];\n}\n\nfunction negativesFirst(points) {\n  // Number(true) is 1 and Number(false) is 0. Numbers of the same kind keep their order.\n  return [...points].sort((a, b) => Number(b < 0) - Number(a < 0));\n}\n\nfunction nextLarger(number) {\n  const removed = Array(10).fill(0); // removed[d]: how many digits d were taken off the right end\n  let front = number;\n  let neighbour = 0;\n  while (front > 0) {\n    const digit = front % 10;\n    front = Math.floor(front / 10);\n    removed[digit] += 1;\n    if (digit < neighbour) {\n      const larger = removed.findIndex((count, value) => count > 0 && value > digit);\n      removed[larger] -= 1;\n      const rest = removed.flatMap((count, value) => Array(count).fill(value));\n      return Number([front, larger, ...rest].join(''));\n    }\n    neighbour = digit;\n  }\n  return null;\n}\n\nclass FactorLog {\n  #turns = 0;\n  #lastZero = 0; // the turn of the last 0, or 0 when there was none\n  #larger = []; // the factors above 1 since the last 0, each with its turn\n\n  record(factor) {\n    this.#turns += 1;\n    if (factor === 0) {\n      this.#lastZero = this.#turns;\n      this.#larger = [];\n    } else if (factor > 1) {\n      this.#larger.push({ turn: this.#turns, factor });\n    }\n  }\n\n  productOfLast(k) {\n    const before = this.#turns - k; // only later turns count\n    if (this.#lastZero > before) {\n      return 0;\n    }\n    return this.#larger\n      .filter(({ turn }) => turn > before)\n      .reduce((product, { factor }) => product * factor, 1);\n  }\n}\n\nconst numberWarmUps = { findPair, negativesFirst, nextLarger, FactorLog };\nexport default numberWarmUps;\n",
+      "nodes": [
+        {
+          "id": "d1-stop-at-the-second-position",
+          "title": "Let findIndex stop at the second position",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const second = numbers.findIndex((number) => {"
+          },
+          "why": "The function returns true for the first number that has a partner before it. findIndex stops there, and that is the smallest second position.",
+          "alternative": "A for loop with a return in it.",
+          "tradeoff": "It does the same. Here the two halves of the rule stand in two calls, one for each position."
+        },
+        {
+          "id": "d2-one-search-for-the-first-position",
+          "title": "Search the first position once",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "return second === -1 ? null : [numbers.indexOf(target - numbers[second]), second];"
+          },
+          "why": "indexOf returns the smallest position by itself. It runs once, when the second position is known, so it costs one more pass at most.",
+          "alternative": "Keep the positions in a Map during the search.",
+          "tradeoff": "It saves that pass, but the first position must not be overwritten when a number occurs again."
+        },
+        {
+          "id": "d3-sort-by-one-question",
+          "title": "Sort by one question",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "return [...points].sort((a, b) => Number(b < 0) - Number(a < 0));"
+          },
+          "why": "The function says only whether the two numbers belong to different groups. For two numbers of one group it returns 0, and sort then keeps their order.",
+          "alternative": "Sort by value with a - b.",
+          "tradeoff": "It would also put the negative numbers in front, but it would change the order inside both groups."
+        },
+        {
+          "id": "d4-count-the-digits",
+          "title": "Count the digits that come off",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "removed[digit] += 1;"
+          },
+          "why": "Ten counts are enough for all digits, and no array of digits has to be swapped or turned around. The digits come off with % 10, from the right.",
+          "alternative": "Work on an array of the digits.",
+          "tradeoff": "It is closer to how you would do it on paper, but it needs a swap and a second step for the rest."
+        },
+        {
+          "id": "d5-leave-out-the-ones",
+          "title": "Leave out the factors of 1",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "} else if (factor > 1) {"
+          },
+          "why": "A 1 changes no product. The other factors are at least 2, and the product stays below 2 ** 53, so there are never more than 52 of them.",
+          "alternative": "Store every factor.",
+          "tradeoff": "The log would be simpler, but the list could grow with every turn, and so could the time for an answer."
+        },
+        {
+          "id": "d6-only-the-last-0-counts",
+          "title": "Remember only the last 0",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "if (this.#lastZero > before) {"
+          },
+          "why": "When a 0 is among the last k turns, the latest one is among them too. One number is enough, however many zeros there were.",
+          "alternative": "Store the turns of all zeros.",
+          "tradeoff": "It gives the same answers, but the older turns are never needed."
+        }
+      ]
+    }
+  }
+}

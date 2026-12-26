@@ -1,0 +1,127 @@
+{
+  "questionId": "js-highest-average-per-name",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function topAverage(rounds) {\n  // Team -> the sum of its points and the number of its rounds.\n  const totals = new Map();\n  for (const [team, points] of rounds) {\n    const total = totals.get(team) ?? { sum: 0, count: 0 };\n    total.sum += points;\n    total.count += 1;\n    totals.set(team, total);\n  }\n\n  let best = null;\n  for (const { sum, count } of totals.values()) {\n    const average = sum / count;\n    if (best === null || average > best) {\n      best = average;\n    }\n  }\n  return best;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-a-map-for-the-teams",
+          "title": "Use the names as keys of a Map",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const totals = new Map();"
+          },
+          "why": "A Map holds only what the code has put into it, so any text can be the name of a team.",
+          "alternative": "A plain object with the names as keys.",
+          "tradeoff": "It works for most names. Names such as constructor and __proto__ already mean something there."
+        },
+        {
+          "id": "d2-two-numbers-per-team",
+          "title": "Keep a sum and a count, not an average",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "const total = totals.get(team) ?? { sum: 0, count: 0 };"
+          },
+          "why": "Both numbers stay exact, however many rounds a team has. The single scores are not needed again.",
+          "alternative": "Keep the average and correct it after every round.",
+          "tradeoff": "Every correction is rounded a little. After nine rounds, an average of 6 can come out as 5.999999999999999."
+        },
+        {
+          "id": "d3-no-average-yet",
+          "title": "Start with null, not with a number",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "let best = null;"
+          },
+          "why": "null says that there is no average yet. For an empty list it stays, and this is the answer that the task asks for.",
+          "alternative": "Start at -Infinity and answer the empty list on its own.",
+          "tradeoff": "It works as well, with one more condition. A start at 0 does not work, because every average can be below zero."
+        },
+        {
+          "id": "d4-divide-at-the-end",
+          "title": "Divide after the last round",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "const average = sum / count;"
+          },
+          "why": "Only now has the whole list been read, so every sum is complete. There is one division for each team.",
+          "alternative": "Compare inside the first loop, after every round.",
+          "tradeoff": "A team can be in front after its first round and fall back later. The result would then be too high."
+        },
+        {
+          "id": "d5-ask-for-null-itself",
+          "title": "Ask for null itself",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "if (best === null || average > best) {"
+          },
+          "why": "An average of 0 is a result like any other, so the condition looks for null and for nothing else.",
+          "alternative": "if (!best || average > best)",
+          "tradeoff": "It is shorter, but it is also true for a best average of 0. The next team then takes the place, even with a lower average."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function average(numbers) {\n  const sum = numbers.reduce((total, value) => total + value, 0);\n  return sum / numbers.length;\n}\n\nexport default function topAverage(rounds) {\n  // Team -> all of its points, one number per round.\n  const pointsByTeam = new Map();\n  for (const [team, points] of rounds) {\n    const numbers = pointsByTeam.get(team);\n    if (numbers) {\n      numbers.push(points);\n    } else {\n      pointsByTeam.set(team, [points]);\n    }\n  }\n\n  if (pointsByTeam.size === 0) {\n    return null;\n  }\n\n  const averages = [...pointsByTeam.values()].map((numbers) => average(numbers));\n  return averages.reduce((highest, value) => Math.max(highest, value));\n}\n",
+      "nodes": [
+        {
+          "id": "d1-a-function-for-the-average",
+          "title": "Give the average its own function",
+          "anchor": {
+            "lineStart": 1,
+            "lineEnd": 1,
+            "snippet": "function average(numbers) {"
+          },
+          "why": "It gets a list of numbers and knows nothing about teams. When another rule decides which scores count, the rest of the code stays as it is.",
+          "alternative": "Add up inside the grouping loop, as approach 1 does.",
+          "tradeoff": "That needs less memory, but the single scores are gone afterwards."
+        },
+        {
+          "id": "d2-keep-every-score",
+          "title": "Keep every score of a team",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "pointsByTeam.set(team, [points]);"
+          },
+          "why": "The first round of a team makes its array, and every other round is added to it. The best five scores or the median can be read from it later.",
+          "alternative": "Group the pairs with Map.groupBy.",
+          "tradeoff": "One line instead of a loop. Older browsers do not have it, and the groups still hold whole pairs."
+        },
+        {
+          "id": "d3-one-average-per-team",
+          "title": "Make one average of every array",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "const averages = [...pointsByTeam.values()].map((numbers) => average(numbers));"
+          },
+          "why": "The task asks for a number and not for a name, so the names are not needed from here on.",
+          "alternative": "Keep each name next to its average.",
+          "tradeoff": "That is needed as soon as somebody asks which team was the best."
+        },
+        {
+          "id": "d4-begin-with-the-first-average",
+          "title": "Begin with the first average",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "return averages.reduce((highest, value) => Math.max(highest, value));"
+          },
+          "why": "Without a start value, reduce begins with the first average. The empty list has already returned, so there is one.",
+          "alternative": "Math.max(...averages).",
+          "tradeoff": "It is shorter, but every average becomes an argument of one call, and with a very large number of teams that call throws."
+        }
+      ]
+    }
+  }
+}

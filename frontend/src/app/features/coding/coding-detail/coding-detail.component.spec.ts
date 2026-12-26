@@ -2003,6 +2003,38 @@ describe('CodingDetailComponent', () => {
     expect(solution.querySelector('app-monaco-editor')).toBeNull();
   });
 
+  it('shows the files of a framework solution once, under the last of its approaches', async () => {
+    const files = {
+      'src/App.tsx': "export { List as default } from './List';",
+      'src/List.tsx': 'export function List() { return <ul />; }',
+      'src/ListByKey.tsx': 'export function ListByKey() { return <ul key="a" />; }',
+    };
+    const question = {
+      id: 'react-two-approaches', title: 'Two approaches', technology: 'react', type: 'coding',
+      access: 'free', difficulty: 'easy', tags: ['react'], description: 'Build a list.',
+      solutionBlock: {
+        overview: 'One list, two ways.',
+        approaches: [{ title: 'With a cleanup', prose: 'Stop the old request.' }, { title: 'With a key', prose: 'Start again.' }],
+      },
+    } as any;
+    const fixture = TestBed.createComponent(CodingDetailComponent);
+    const component = fixture.componentInstance;
+    component.questionId = question.id;
+    component.questionTech = 'react';
+    questionService.loadQuestions.and.returnValue(of([question]));
+    spyOn(component as any, 'resolveSolutionAsset').and.resolveTo({ files, initialPath: 'src/App.tsx' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const solution = fixture.nativeElement.querySelector('[data-testid="coding-solution-panel"]') as HTMLElement;
+    const text = solution.textContent ?? '';
+    expect(Array.from(solution.querySelectorAll('[data-solution-file]')).map((block) => block.getAttribute('data-solution-file')).sort())
+      .toEqual(Object.keys(files).sort());
+    expect(text.indexOf('With a cleanup')).toBeLessThan(text.indexOf('With a key'));
+    expect(text.indexOf('With a key')).toBeLessThan(text.indexOf('function ListByKey'));
+  });
+
   it('keeps course solution confirmation and cancellation read-only and tracks only the confirmed reveal', async () => {
     spyOnProperty(window, 'innerWidth', 'get').and.returnValue(390);
     const base = makeDeferredPromiseQuestion();

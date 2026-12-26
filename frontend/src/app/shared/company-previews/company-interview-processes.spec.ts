@@ -34,7 +34,7 @@ describe('company interview processes', () => {
 
   it('covers the companies with enough sourced evidence, using known company slugs', () => {
     expect(entries.map(([slug]) => slug).sort()).toEqual([
-      'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit', 'jpmorgan',
+      'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'intuit', 'jpmorgan',
       'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
       'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando',
     ]);

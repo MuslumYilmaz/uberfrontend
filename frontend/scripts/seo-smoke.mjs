@@ -848,6 +848,61 @@ const AUTHORED_GUIDE_SMOKE = [
       'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
   },
   {
+    label: 'Goldman Sachs',
+    route: '/companies/goldman-sachs/preview',
+    title: 'Goldman Sachs Frontend Interview Questions (29 Reported)',
+    description:
+      'Goldman Sachs frontend interview: the CoderPad screen, the Superday, where JavaScript and React come up, and 29 reported questions from 2018 to 2026.',
+    h1: 'Goldman Sachs Frontend Interview Questions',
+    kicker: 'Goldman Sachs frontend prep guide',
+    headings: [
+      'First the coding screen, then JavaScript by hand, then your own project',
+      'Where these questions come from',
+      'questions candidates reported',
+      'A 7-day Goldman Sachs frontend interview preparation plan',
+      'Common Goldman Sachs frontend interview preparation questions',
+      'Free practice for the coding screen and the interviews after it',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who interviewed at Goldman Sachs reported these questions',
+    resources: [
+      '/javascript/coding/js-highest-average-per-name',
+      '/javascript/coding/js-create-counter',
+      '/react/trivia/react-hooks-youve-used',
+      '/react/trivia/react-entry-point-createroot',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7160822/',
+  },
+  {
+    label: 'Expedia',
+    route: '/companies/expedia/preview',
+    title: 'Expedia Frontend Interview Questions: 40 Reported + Prep Guide',
+    description:
+      'Expedia frontend interview: a React app with REST and GraphQL, a TypeScript component, algorithm rounds in India, and 40 reported questions.',
+    h1: 'Expedia Frontend Interview Questions',
+    kicker: 'Expedia frontend prep guide',
+    headings: [
+      'First React against the clock, then answers without notes, then the design of a page',
+      'Where these questions come from',
+      'questions candidates reported',
+      'A 7-day Expedia frontend interview preparation plan',
+      'Common Expedia frontend interview preparation questions',
+      'Free practice for the topics behind the questions',
+      'How this guide was made',
+    ],
+    trustFragment: 'Candidates wrote about these questions after interviews at Expedia',
+    resources: [
+      '/react/coding/react-rest-and-graphql-list',
+      '/react/coding/react-dashboard-with-filters',
+      '/javascript/trivia/http-status-codes',
+      '/react/trivia/react-stale-state-closures',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://www.teamblind.com/post/outside-prospective-how-did-it-go-qxualmqh',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

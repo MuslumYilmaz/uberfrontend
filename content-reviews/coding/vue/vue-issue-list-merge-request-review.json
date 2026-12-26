@@ -1,0 +1,30 @@
+{
+  "id": "vue-issue-list-merge-request-review",
+  "tech": "vue",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "2399511195e85a1522200d8e3e766982aa54dc932b45afa0a4c6c560bc19a0ab",
+  "pageHash": "86104a8299a8d56e14dd9d7404726f8593d3468485a7fc6a62904eaa3645a3c2",
+  "checksHash": "5721a22d7f7ba808fd0fb3713abab0a7dae7a80e6fcbc3f53a697075f1aef568",
+  "reviewedAt": "2026-12-26",
+  "mode": "skip",
+  "skipReason": "The page and the starter are unchanged. The check for the label filter clicks a second label now, so its result no longer depends on timing.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

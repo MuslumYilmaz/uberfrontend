@@ -1540,8 +1540,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 705,
-  "premiumPracticeCount": 290,
+  "totalQuestions": 719,
+  "premiumPracticeCount": 297,
   "companyCounts": {
     "agoda": {
       "all": 14,
@@ -1676,12 +1676,26 @@ export const SHOWCASE_STATS = {
       "system": 2,
       "debug": 2
     },
+    "expedia": {
+      "all": 29,
+      "coding": 11,
+      "trivia": 18,
+      "system": 0,
+      "debug": 0
+    },
     "gitlab": {
       "all": 8,
       "coding": 5,
       "trivia": 2,
       "system": 0,
       "debug": 1
+    },
+    "goldman-sachs": {
+      "all": 29,
+      "coding": 16,
+      "trivia": 13,
+      "system": 0,
+      "debug": 0
     },
     "google": {
       "all": 48,

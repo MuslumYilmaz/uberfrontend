@@ -629,7 +629,8 @@
       "agoda",
       "disney",
       "binance",
-      "verkada"
+      "verkada",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -739,7 +740,8 @@
       "apple",
       "meta",
       "spotify",
-      "bloomberg"
+      "bloomberg",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -902,7 +904,9 @@
       "microsoft",
       "booking-com",
       "walmart",
-      "crowdstrike"
+      "crowdstrike",
+      "goldman-sachs",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -1067,7 +1071,8 @@
       "cloudflare",
       "rippling",
       "visa",
-      "deel"
+      "deel",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -2007,7 +2012,8 @@
       "google",
       "amazon",
       "meta",
-      "microsoft"
+      "microsoft",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -3072,7 +3078,8 @@
       "apple",
       "spotify",
       "walmart",
-      "deel"
+      "deel",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -5136,7 +5143,8 @@
     "companies": [
       "google",
       "walmart",
-      "bloomberg"
+      "bloomberg",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -5354,7 +5362,8 @@
       "google",
       "meta",
       "amazon",
-      "microsoft"
+      "microsoft",
+      "goldman-sachs"
     ],
     "answer": {
       "blocks": [
@@ -7215,7 +7224,9 @@
       "accumulators"
     ],
     "importance": 4,
-    "companies": [],
+    "companies": [
+      "goldman-sachs"
+    ],
     "answer": {
       "blocks": [
         {
@@ -8042,7 +8053,8 @@
     "companies": [
       "netflix",
       "walmart",
-      "binance"
+      "binance",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -10915,7 +10927,9 @@
       "best-practices"
     ],
     "importance": 4,
-    "companies": [],
+    "companies": [
+      "expedia"
+    ],
     "answer": {
       "blocks": [
         {
@@ -16697,7 +16711,9 @@
     ],
     "importance": 3,
     "companies": [
-      "bloomberg"
+      "bloomberg",
+      "goldman-sachs",
+      "expedia"
     ],
     "answer": {
       "blocks": [
@@ -16921,7 +16937,8 @@
     ],
     "importance": 4,
     "companies": [
-      "zalando"
+      "zalando",
+      "goldman-sachs"
     ],
     "answer": {
       "blocks": [
@@ -17712,6 +17729,774 @@
       "readerPromise": "You can say what TypeScript checks and when, show how to test data from an API, and choose between an interface and a type for props, a state, a library and a derived type.",
       "uniqueAngle": "One payment goes through all of it: two slips the compiler finds, one reply it cannot check, and the shapes that ask for an interface or a type.",
       "factCheckedAt": "2026-12-25",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "http-path-vs-query-parameters",
+    "title": "Path parameter or query parameter: where does a value belong in a URL?",
+    "description": "The path says which one: /teas/42 is one tea, and an unknown id is a 404. The query says which of many, and in what order: ?kind=green&sort=price. It is normally optional, and no match means an empty list. Encode each value instead of gluing text together, and keep tokens and personal data out of the URL.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "easy",
+    "tags": [
+      "http",
+      "api-calls",
+      "routing",
+      "filtering",
+      "pagination",
+      "web-apis",
+      "fetch",
+      "history",
+      "caching",
+      "security",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "goldman-sachs"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nA **path parameter** says which one: in `/teas/42`, the `42` names one tea. A **query parameter** usually says which of many, and in what order: `/teas?kind=green&sort=price&page=2` filters the list, sorts it and picks a page.\n\nTo decide, take the value away. If the URL no longer says which thing you mean, the value belongs in the path. If a default steps in instead, such as every kind, the usual order or page 1, the value belongs in the query.\n\nAs a rule, a path parameter is required and a query parameter is optional. An unknown id in the path gets a `404`. A filter without a match gets a `200` with an empty list."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Path parameter vs query parameter, side by side</strong>\n\nOne URL of a small tea shop, taken apart:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "https://tea.example/teas/42/reviews?sort=new&page=2#review-7\n\n/teas/42/reviews   path: the reviews of tea 42\n?sort=new&page=2   query: newest first, the second page\n#review-7          fragment: a place on the page, never sent to the server"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "Path parameter",
+            "Query parameter"
+          ],
+          "rows": [
+            [
+              "What does it say?",
+              "Which one: `/teas/42`",
+              "Which of many, and in what order: `/teas?kind=green&sort=price`"
+            ],
+            [
+              "What if you leave it out?",
+              "You get another address, often the whole list",
+              "The default applies: every kind, the usual order, page 1. With no good default: `400`"
+            ],
+            [
+              "What about several values?",
+              "Each has a fixed place, and the order shows what belongs to what: `/shops/7/teas/42`",
+              "Each has a name, so the server rarely cares about the order. A name can repeat"
+            ],
+            [
+              "What if nothing is there?",
+              "`404`: there is no such tea",
+              "`200` with an empty list: no tea matches"
+            ],
+            [
+              "What if the value makes no sense?",
+              "`404` or `400`",
+              "`400`, or the server uses the default"
+            ],
+            [
+              "Is it part of the route?",
+              "Yes: `/teas/:id`",
+              "No. The route is `/teas`, with or without filters"
+            ]
+          ],
+          "caption": "The same shop, both kinds of parameter.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The two answers for \"nothing\" lead to two screens. After a `404`, say that this tea does not exist. With an empty list, say that nothing matches and offer to remove a filter. The path in front of the query still counts: if there is no shop 99, `/shops/99/teas?kind=green` is a `404`, not an empty list. See also [HTTP status codes](/javascript/trivia/http-status-codes).\n\nA query parameter can also sit on one thing: `/teas/42?currency=eur` is still tea 42, now with its price in euros. And a filter can become a thing: if green tea gets a page of its own, `/green-tea` is a good address for it.\n\nHTTP does not force this split. Path and query together name what you ask for, and a server could read `/teas?id=42` just as well. But a path is made for a hierarchy, and a query for loose pairs of name and value. REST APIs, routers and other developers count on that. With the id in the path, a typo also does less harm. On `DELETE /teas?ids=42`, a server that ignores unknown names may delete every tea. `DELETE /teas/42` has no name to misspell."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a tea shop and the code that builds its URLs</strong>\n\nThe article numbers of this shop, called `sku` in the code, contain a slash, such as `LG/100`. Customers type whatever they like. The server has two routes:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// server.mjs, with Express 5\nimport express from 'express';\n\nconst teas = [\n  { sku: 'LG/100', name: 'lemon & ginger', kind: 'herbal', price: 6 },\n  { sku: 'LV/50', name: 'lemon verbena', kind: 'herbal', price: 4 },\n  { sku: 'SE/100', name: 'sencha', kind: 'green', price: 9 },\n  { sku: 'AS/250', name: 'assam', kind: 'black', price: 8 },\n];\nconst app = express();\n\n// The path says which tea.\napp.get('/teas/:sku', (req, res) => {\n  const tea = teas.find((item) => item.sku === req.params.sku);\n  if (tea) res.json(tea);\n  else res.status(404).json({ error: 'No such tea' });\n});\n\n// The query says which of them, and in what order.\napp.get('/teas', (req, res) => {\n  const { q = '', kind = [], sort } = req.query;\n  const kinds = [kind].flat(); // one value arrives as text, several as an array\n  const found = teas.filter((tea) =>\n    tea.name.includes(q) && (kinds.length === 0 || kinds.includes(tea.kind)));\n  if (sort === 'price') found.sort((a, b) => a.price - b.price);\n  res.json(found); // [] is a normal answer\n});\n\napp.listen(4000);"
+        },
+        {
+          "type": "text",
+          "text": "The client has one function for each kind of address:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// client.mjs\nconst SHOP = 'http://localhost:4000';\n\nfunction teaUrl(sku) {\n  if (!sku) throw new Error('No article number');\n  return new URL(`/teas/${encodeURIComponent(sku)}`, SHOP);\n}\n\nfunction teaListUrl({ q, kinds = [], sort } = {}) {\n  const url = new URL('/teas', SHOP);\n  if (q) url.searchParams.set('q', q); // what is empty stays out\n  for (const kind of kinds) url.searchParams.append('kind', kind);\n  if (sort) url.searchParams.set('sort', sort);\n  return url;\n}\n\nasync function show(url) {\n  const response = await fetch(url);\n  const body = await response.json();\n  const { pathname, search } = new URL(response.url);\n  console.log(response.status, pathname + search);\n  console.log('   ', Array.isArray(body) ? body.map((tea) => tea.name) : body);\n}\n\nawait show(teaListUrl({ kinds: ['black', 'green'], sort: 'price' }));\nawait show(teaListUrl({ kinds: ['white'] }));\nawait show(teaUrl('LG/100'));\nawait show(teaUrl('LG/200'));\n\nconst typed = 'lemon & ginger'; // from the search field\nawait show(`${SHOP}/teas?q=${typed}`); // glued together\nawait show(teaListUrl({ q: typed })); // built"
+        },
+        {
+          "type": "text",
+          "text": "Install Express with `npm install express` and start `node server.mjs`. Then `node client.mjs` prints:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "200 /teas?kind=black&kind=green&sort=price\n    [ 'assam', 'sencha' ]\n200 /teas?kind=white\n    []\n200 /teas/LG%2F100\n    { sku: 'LG/100', name: 'lemon & ginger', kind: 'herbal', price: 6 }\n404 /teas/LG%2F200\n    { error: 'No such tea' }\n200 /teas?q=lemon%20&%20ginger\n    [ 'lemon & ginger', 'lemon verbena' ]\n200 /teas?q=lemon+%26+ginger\n    [ 'lemon & ginger' ]"
+        },
+        {
+          "type": "text",
+          "text": "The last two requests look for the same words. The glued URL gets a `200` and causes no error, but the list holds a tea that does not match. The `&` ended the value. The server searched only for the part before it and took the part after it for the name of a second parameter. `searchParams.set` writes the `&` as `%26`, so it stays part of the text.\n\nThe slash in `LG/100` is the same problem in the path. Glued together, the request goes to `/teas/LG/100`. No route fits, and Express answers with its own `404` page in HTML, for a tea that exists. `encodeURIComponent` writes the slash as `%2F`, and the number stays in one piece."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>What breaks without encoding</strong>\n\nSome characters have a job in a URL. Inside a value, encode them, so that they count as text."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Value",
+            "Glued into the URL",
+            "Encoded"
+          ],
+          "rows": [
+            [
+              "`lemon & ginger` in the query",
+              "The `&` ends the value",
+              "`/teas?q=lemon+%26+ginger`"
+            ],
+            [
+              "`mint + lime` in the query",
+              "The server reads the `+` as a space",
+              "`/teas?q=mint+%2B+lime`"
+            ],
+            [
+              "`blend #4` in the query",
+              "The `#` starts the fragment, so the `4` never reaches the server",
+              "`/teas?q=blend+%234`"
+            ],
+            [
+              "`LG/100` in the path",
+              "The `/` makes two parts, and no route fits",
+              "`/teas/LG%2F100`"
+            ],
+            [
+              "`100% organic` in the path",
+              "A lone `%` cannot be decoded, and Express answers `400`",
+              "`/teas/100%25%20organic`"
+            ]
+          ],
+          "caption": "Five values, glued in and encoded, sent to the server above.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **One path segment,** the part between two slashes: `encodeURIComponent(value)`. The `URL` constructor cannot do this for you. A slash is allowed in a path, so it does not know that yours belongs to a name. Only `.` and `..` cannot be saved this way: they are steps in a path, even when they are encoded.\n- **A value in the query:** `url.searchParams.set(name, value)`, with the text as it was typed. If you encode it first, it is encoded twice, and the server reads `lemon%20%26%20ginger`.\n- **Several values of one name:** `append` in a loop gives `?kind=black&kind=green`. `getAll('kind')` reads both, `get('kind')` only the first. Usually this means black or green. A second filter narrows the list further: `kind=green&maxPrice=8` means green teas for 8 or less. Some APIs want `kind=black,green` or `kind[]=black` instead, so check.\n- **A space:** `URLSearchParams` writes `+`, `encodeURIComponent` writes `%20`. In a query, servers normally read both as a space. In a path, a `+` is a plus.\n\nIf you can, use ids without special characters. Some servers refuse `%2F` in a path, for example Apache with its default settings.\n\nTo practice the other direction, write [a function that reads a query string](/javascript/coding/js-querystring-parse-1)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>In a single-page app</strong>\n\nThe address bar of your own app follows the same rule. `/teas/LG%2F100` says which screen and which tea. `?kind=green&sort=price` says how the list looks right now. Filters in the query survive a reload, can be sent to a friend and come back with the Back button. Without a router, `new URLSearchParams(location.search)` reads the query.\n\n- **Push or replace?** Add a history entry for a step people want to undo with Back, such as a filter or the next page. Replace the entry while someone types in a search field, or Back goes through every letter. See [pushState and replaceState](/javascript/trivia/js-window-history-api).\n- **When a filter or the sorting changes, remove `page`.** The old page may not exist in the new list, and many servers then send an empty one.\n- **Keep the other filters.** In a router, a new query replaces the old one. If you pass only `sort`, the kind is gone.\n- **Check what you read,** in the app and on the server. Everything in a URL is text, and anyone can change it. Turn `page` into a number, and use the default unless it is a whole number from 1 up. The text `'false'` counts as true.\n\nHere three routers set `sort` to `price`. The kind stays, and the page goes:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// React Router: setSearchParams comes from useSearchParams()\nsetSearchParams((old) => {\n  old.set('sort', 'price');\n  old.delete('page');\n  return old;\n});\n\n// Angular\nrouter.navigate([], {\n  queryParams: { sort: 'price', page: null },\n  queryParamsHandling: 'merge',\n});\n\n// Vue Router\nrouter.push({ query: { ...route.query, sort: 'price', page: undefined } });"
+        },
+        {
+          "type": "text",
+          "text": "To replace the entry instead, React Router takes `{ replace: true }` as a second argument, Angular takes `replaceUrl: true`, and Vue has `router.replace()`.\n\nAngular's `router.navigate(['/teas', sku])` and Vue's `{ name: 'tea', params: { sku } }` encode the id for you. In React Router you write the path as text, so put `encodeURIComponent(sku)` in it.\n\nMore on [React Router](/react/trivia/react-router-client-side-routing), [Angular routing](/angular/trivia/angular-routing) and [Vue Router](/vue/trivia/vue-router-navigation)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Caches see the whole URL</strong>\n\nA browser tells its cache entries apart by the whole URL up to the `#`. These four hold the same list, and still they are four requests and four entries:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "/teas?kind=green&sort=price\n/teas?sort=price&kind=green\n/teas?kind=green&sort=price&page=1\n/teas?kind=green&sort=price&utm_source=mail"
+        },
+        {
+          "type": "text",
+          "text": "So build the URL in one place, leave out defaults such as `page=1`, and call `url.searchParams.sort()` at the end. It sorts by name. Two values of one name keep their order, so add those in a fixed order.\n\n`utm_source` is a tracking parameter. Whoever sends the link adds it, so it reaches your server anyway. A CDN, the cache servers in front of your site, can be told to ignore it, and the response header `No-Vary-Search` tells some browsers the same. But check what else the CDN ignores. If it leaves out the whole query, every filter gets the same list. For how long an entry may be used, see [HTTP caching](/javascript/trivia/http-caching-basics)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>What does not belong in a URL</strong>\n\nURLs get copied: into the browser history, the logs of the server and the CDN, monitoring tools, and the chat where someone shares the link. HTTPS protects them on the way, not in these places. So keep tokens, passwords, email addresses and similar details out of the query, and out of the path too. An accepted exception is the link to reset a password. It carries a token, so that token must work only once and for a short time.\n\nThe browser copies them too. In the `Referer` header, it tells a server which page a request came from. By default, a request to another origin carries at most `https://tea.example/`. A request to the same origin carries the path and the query as well, and a loose `Referrer-Policy` such as `unsafe-url` sends them to other sites too.\n\nA request has two more places for a value. **Headers** carry facts about the request, such as who is asking (`Authorization` or a cookie) and which language they want. The **body** carries the data itself, such as a new order, or a search by email address that you send as a `POST`. For sign-in tokens, see [where a single-page app keeps its tokens](/javascript/trivia/js-spa-oauth-token-storage)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Filters in the path,** such as `/teas/green/50/price`. Nobody can tell what `50` means. If you leave one out, the next one takes its place, and each new filter changes the route.\n- **A verb in the path,** such as `/getTea?id=42`. The method already says what happens: `GET /teas/42`.\n- **A fixed word in the place of an id.** `/teas/new` also fits `/teas/:sku`. In Express and Angular, the first route that fits wins, so put the fixed one first. React Router and Vue Router pick it on their own.\n- **An empty id.** With an empty `sku`, `/teas/${sku}` is `/teas/`. Some servers, Express among them, ignore the last slash and answer with the whole list. With `undefined`, it asks for a tea called `undefined`. So check the id first, as `teaUrl` does.\n- **Arrays and missing values.** `new URLSearchParams({ kind: ['black', 'green'] })` makes one value, `black,green`, and `{ q: undefined }` becomes `q=undefined`.\n- **`encodeURI` for a value.** It is made for a whole URL and leaves `&`, `/`, `+`, `?` and `#` as they are.\n- **A lost base path.** `new URL('/teas', 'https://tea.example/shop/')` drops `/shop`. Write `'teas'` without the slash, and end the base with one."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"`/customers/7/orders` or `/orders?customer=7`?\"** Both are fine. Take the first if an order makes sense only inside its customer. Take the second if people also search the orders of all customers, because then the customer is one filter of several.\n\n**\"Which requests may be sent twice?\"** `GET`, `PUT` and `DELETE` are idempotent, `POST` is not: sending one of the first three twice is meant to have the same effect as sending it once, so a client may repeat it after a lost connection. The second `DELETE` may answer `404`, which is fine, because the tea is gone either way.\n\n**\"What if the filters get too long for a URL?\"** The HTTP standard recommends support for at least 8,000 bytes, and nginx and Apache stop at about that length by default. Beyond that, send the search as the body of a `POST`. The link then no longer holds the search, unless the server stores it under an address of its own. The `QUERY` method (RFC 10008, June 2026) is a read with a body, but check that your server and CDN know it.\n\n**\"Can I change the id in the URL and see someone else's order?\"** Not if the server does its job. It has to check on every request whether this person may see that order. If not, it answers `403`, or `404` if even the existence of the order is private. An id is an address, not a permission.\n\n**\"Show me a URL from your own project.\"** Take a list with filters. Say what the path names and what each query parameter does, then what happens on a reload, on Back and when nothing matches."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nA value that names the thing goes into the path, and a missing thing is a `404`. A value that filters, sorts or pages goes into the query, and no match is an empty list. Encode every value, and keep out of the URL what a stranger must not read."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-25",
+    "publishedAt": "2026-12-25",
+    "seo": {
+      "title": "Path Parameter vs Query Parameter: When to Use Which",
+      "description": "When a value belongs in the path and when in the query: 404 or an empty list, encoding, filters people can share, and an example you can run."
+    },
+    "incidentCard": {
+      "title": "Twelve Teas Found, None Shown",
+      "scenario": "A tea shop keeps its filters in the address bar. Some customers write that the page says \"12 teas\", but the list below it is empty. It happens when they pick a kind of tea, and only after they have paged through the full list. The network tab shows GET /teas?kind=green&page=7 with status 200, a total of 12 and an empty list. What is the right fix?",
+      "options": [
+        {
+          "id": "answer-404-for-an-empty-page",
+          "label": "There is no page 7 of green tea. A 404 from the server solves the problem, because the app then shows its error page instead of an empty list."
+        },
+        {
+          "id": "drop-page-with-a-new-filter",
+          "label": "The 7 belongs to the list without a filter. The code that adds kind to the query has to take page out, so the green teas start at their first page."
+        },
+        {
+          "id": "move-page-into-the-path",
+          "label": "The page number is required, so it belongs in the path. With /teas/pages/7?kind=green, the server knows which page of the green teas is meant."
+        }
+      ],
+      "correctOptionId": "drop-page-with-a-new-filter",
+      "rereadPrompt": "Not quite. The server answered the question it got: page 7 of a list with 12 teas is empty. Neither a 404 nor another place for the number gives the customer the 12 teas. The old page must not travel along with the new filter. Reread In a single-page app."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can design a URL that others can read, and whether you know what happens to it afterwards: who decodes it, who stores it and who gets to see it.",
+      "tests": [
+        "Which value names one thing and which one describes a list, and what the server answers when nothing is there",
+        "How typed text gets into a URL without changing its meaning, in the path and in the query",
+        "What else uses a URL: the history of a single-page app, caches, logs and other sites"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/http-path-vs-query-parameters.md",
+      "competitorReview": "content-reviews/trivia/javascript/http-path-vs-query-parameters.json",
+      "primaryKeyword": "path parameter vs query parameter",
+      "searchIntent": "A frontend candidate wants a clear rule for path and query parameters, and wants to know what follows from the choice for errors, encoding, routing and caching.",
+      "readerPromise": "You can say in a minute where a value belongs, build the URL without breaking what a user typed, and explain what happens to it in the router, the cache and the logs.",
+      "uniqueAngle": "One small shop goes through all of it: the same search glued into a URL and built with URLSearchParams gives two different lists, and what the page says on encoding, routers, the browser cache and the Referer header was run in Node or Chromium.",
+      "factCheckedAt": "2026-12-25",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-solid-principles",
+    "title": "What are the SOLID principles, and which ones does your frontend code follow?",
+    "description": "SOLID names five principles for code that has to change. Single responsibility: one reason to change. Open/closed: a new case means new code, not an edit in code that works. Liskov substitution: a subtype works wherever its base type is expected. Interface segregation: ask only for what you use. Dependency inversion: depend on an abstraction, not on a detail. In React you apply them with props, children, custom hooks and functions. Then name one that your own code follows and one that it breaks.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "architecture",
+      "object-oriented",
+      "best-practices",
+      "maintainability",
+      "refactoring",
+      "typescript",
+      "components",
+      "props",
+      "composition",
+      "dependency-injection"
+    ],
+    "importance": 4,
+    "companies": [
+      "goldman-sachs"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Where this comes up</strong>\n\nInterviewers ask for the five letters, then pick one and want to see it in code. The harder question comes last: which of them does your own code follow, and which does it break? Some also ask for a principle outside SOLID."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nSOLID names five principles for code that has to change:\n\n- **S, single responsibility:** one reason to change. Code that changes for different reasons belongs in different places.\n- **O, open/closed:** open for extension, closed for modification. A new case means new code, not an edit in code that already works.\n- **L, Liskov substitution:** a subtype can stand in for its base type. Code written for the base type keeps working.\n- **I, interface segregation:** no code should be forced to depend on things it does not use. Ask only for what you need.\n- **D, dependency inversion:** depend on an abstraction (a type), not on a detail (the browser or the server). Your component says which type it needs, and the code for the browser or the server has to fit.\n\nIn React you apply them with props, `children`, custom hooks and functions you pass in, rarely with classes. Hardly any project follows all five everywhere. So name one you follow and one you break, and say why."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-ol'></i> <strong>One button, five requests</strong>\n\nThe principles are about change, so here is a small component and five requests to change it. It copies the shopping list of a recipe:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "import { useState } from 'react';\n\ntype Item = { name: string; grams: number };\ntype Recipe = { title: string; author: string; items: Item[]; steps: string[] };\n\nfunction CopyList({ recipe }: { recipe: Recipe }) {\n  const [status, setStatus] = useState('');\n\n  async function handleCopy() {\n    const text = recipe.items.map((item) => `${item.name}, ${item.grams} g`).join('\\n');\n    try {\n      await navigator.clipboard.writeText(text);\n      setStatus('Copied');\n    } catch {\n      setStatus('Could not copy');\n    }\n  }\n\n  return (\n    <>\n      <button type=\"button\" onClick={handleCopy}>Copy list</button>\n      <p role=\"status\">{status}</p>\n    </>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "For one button on one page, this is enough. Then come the requests."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>S and O: new wording, more formats</strong>\n\n**S.** A line should say \"500 g Flour\", not \"Flour, 500 g\". The recipe editors ask for that. Changes to the button come from the designers. Two groups, two reasons to change, so the wording gets a place of its own:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const toLine = (item: Item) => `${item.grams} g ${item.name}`;\nconst toPlainText = (items: Item[]) => items.map(toLine).join('\\n');"
+        },
+        {
+          "type": "text",
+          "text": "**O.** The list should also be copied as a checklist, with a preview above each button. An `if` in the component would do, and the next format would bring the next `if`. Instead, every format becomes an object of the same type:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// Every list works, and an empty list gives an empty text.\ntype ListFormat = {\n  label: string;\n  toText: (items: Item[]) => string;\n};\n\nconst plain: ListFormat = { label: 'text', toText: toPlainText };\n\nconst checklist: ListFormat = {\n  label: 'checklist',\n  toText: (items) => items.map((item) => `- [ ] ${toLine(item)}`).join('\\n'),\n};"
+        },
+        {
+          "type": "text",
+          "text": "The finished component, further below, gets a list of these objects and draws a button for each. A new text format is then one more object and one more entry in the list, and the component stays as it is. A PDF is not a text, so it would still change `ListFormat`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>L: a format that compiles and breaks the page</strong>\n\nThe third request is a format with the total weight, so one more `ListFormat`. The preview does not know which format it gets. A draft of a recipe can still have an empty list. Then the preview counts on the promise in the comment above `ListFormat`: an empty list gives an empty text."
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function preview(format: ListFormat, items: Item[]): string {\n  return format.toText(items) || 'No items yet';\n}\n\nconst withTotal: ListFormat = {\n  label: 'text with total',\n  toText: (items) => {\n    const total = items.map((item) => item.grams).reduce((a, b) => a + b);\n    return `${toPlainText(items)}\\nTotal: ${total} g`;\n  },\n};\n\npreview(plain, []);\n// 'No items yet'\n\npreview(withTotal, []);\n// TypeError: Reduce of empty array with no initial value"
+        },
+        {
+          "type": "text",
+          "text": "The rule behind the L: **a subtype must not ask for more than its base type, and it must not promise less.** In textbook words: no stronger preconditions (what the caller has to bring), no weaker postconditions (what the caller gets), and invariants (what is always true) stay true.\n\n`withTotal` asks for more, a list with at least one item. There is no `extends` here, but `: ListFormat` says the same as `extends` does: this object can be used wherever a `ListFormat` is expected, so also with an empty list.\n\nThe component (its full code comes below) calls `preview` while it renders. Without an [error boundary](/react/trivia/react-error-boundaries-what-they-solve), a component that catches such errors, React then removes everything it has rendered.\n\nTypeScript reports nothing, even with `strict`. It compares types, and they fit. It does not read the comment. Had the format asked for `[Item, ...Item[]]`, a list with at least one item, TypeScript would have refused it.\n\nThe quick repair is a start value of `0`. It stops the crash, but now the format promises less: an empty list gives `'\\nTotal: 0 g'`, so \"No items yet\" never appears. This repair keeps the whole promise:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const withTotal: ListFormat = {\n  label: 'text with total',\n  toText: (items) => {\n    if (items.length === 0) return '';\n    const total = items.reduce((sum, item) => sum + item.grams, 0);\n    return `${toPlainText(items)}\\nTotal: ${total} g`;\n  },\n};\n\n// One list for every page and for the test\nconst recipeFormats: ListFormat[] = [plain, checklist, withTotal];\n\npreview(withTotal, []);\n// 'No items yet'\n\npreview(withTotal, [{ name: 'Flour', grams: 500 }]);\n// '500 g Flour\\nTotal: 500 g'"
+        },
+        {
+          "type": "text",
+          "text": "Then write the promise down as a test that goes through `recipeFormats`: `expect(format.toText([])).toBe('')`.\n\nOr change the promise for all formats: the comment says that a format only gets a list with at least one item, and `preview` checks for an empty one itself."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-puzzle-piece'></i> <strong>I and D: the pantry and the phone app</strong>\n\n**I.** The buttons should also appear on the pantry page. The pantry has items but no recipe, so it would have to invent a title, an author and steps. The component only reads `items`, so it asks for `items`.\n\n**D.** The recipes also come as a phone app, which shows the same page in a web view, a browser window inside the app. There, copying goes through a function of the phone, not through `navigator.clipboard`. So the component says what it needs, a function that copies a text, and the page around it passes in one that fits:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "type CopyListProps = {\n  // I: only what the component reads\n  items: Item[];\n  // O: a new format is a new object\n  formats: ListFormat[];\n  // D: copies the text, and rejects if that fails\n  copy: (text: string) => Promise<void>;\n};\n\nfunction CopyList({ items, formats, copy }: CopyListProps) {\n  const [status, setStatus] = useState('');\n\n  async function handleCopy(format: ListFormat) {\n    try {\n      await copy(format.toText(items));\n      setStatus(`Copied as ${format.label}`);\n    } catch {\n      setStatus('Could not copy');\n    }\n  }\n\n  return (\n    <>\n      {formats.map((format) => (\n        <div key={format.label}>\n          <pre>{preview(format, items)}</pre>\n          <button\n            type=\"button\"\n            disabled={items.length === 0}\n            onClick={() => handleCopy(format)}\n          >\n            Copy as {format.label}\n          </button>\n        </div>\n      ))}\n      <p role=\"status\">{status}</p>\n    </>\n  );\n}\n\n// The page on the web. In the phone app, copy calls the function of the phone.\nfunction RecipePage({ recipe }: { recipe: Recipe }) {\n  return (\n    <CopyList\n      items={recipe.items}\n      formats={recipeFormats}\n      copy={async (text) => navigator.clipboard.writeText(text)}\n    />\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "The web version and the phone version each choose `copy` once, where the app starts. They hand it down as a prop or through a context (a value that every component below can read).\n\nIn textbook words: high-level code (the component) does not depend on low-level code (the function in `RecipePage`). Both depend on an abstraction, the type of `copy`.\n\nDo not shorten it to `copy={navigator.clipboard.writeText}`. That compiles, but the call fails: the method has lost its `this`, the clipboard it belongs to."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>The same letters with classes</strong>\n\nThe five come from object-oriented design. So the SOLID principles in React are a translation, with props, functions and objects in place of classes:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Letter",
+            "In React",
+            "With classes"
+          ],
+          "rows": [
+            [
+              "S",
+              "A custom hook runs the kitchen timer, and the page only shows it",
+              "The class that calculates an invoice does not also print it"
+            ],
+            [
+              "O",
+              "`children`: a `Dialog` shows whatever you put into it. A [render prop](/react/trivia/react-render-props-vs-hocs): the function `renderItem` says how one item looks",
+              "A new class behind the same interface"
+            ],
+            [
+              "L",
+              "A component with the props of `Button` behaves like `Button`",
+              "The parent's tests run over every subclass as well"
+            ],
+            [
+              "I",
+              "The props are the [interface](/javascript/trivia/js-typescript-interface-vs-type). Two small contexts instead of a large one",
+              "Several small interfaces instead of a large one"
+            ],
+            [
+              "D",
+              "The component sets the type of a function and gets it as a prop, as the argument of a hook or from a context",
+              "The class with the business rules sets the interface, the database class implements it"
+            ]
+          ],
+          "caption": "The five letters in React and with classes.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "To show the L with classes, use the square:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "class Rectangle {\n  width = 0;\n  height = 0;\n  setWidth(value: number) { this.width = value; }\n  setHeight(value: number) { this.height = value; }\n}\n\nclass Square extends Rectangle {\n  // All sides of a square are equal, so each setter changes both.\n  override setWidth(value: number) { this.width = this.height = value; }\n  override setHeight(value: number) { this.width = this.height = value; }\n}\n\nfunction areaOf3By4(shape: Rectangle) {\n  shape.setWidth(3);\n  shape.setHeight(4);\n  return shape.width * shape.height;\n}\n\nareaOf3By4(new Rectangle());\n// 12\n\nareaOf3By4(new Square());\n// 16"
+        },
+        {
+          "type": "text",
+          "text": "The function relies on a promise of `Rectangle`: each side changes on its own. A square cannot keep it. So give the square a type of its own, with one `setSide`. Then TypeScript refuses a square as the argument of `areaOf3By4`. Or make both sides `readonly` and drop the setters: if neither shape can change after it is created, a square is a perfectly good rectangle.\n\nTypeScript reports nothing here either: all types fit. For methods it even checks less than for functions: a subclass method may take only numbers where the parent's method takes numbers and strings. The strict setting `strictFunctionTypes` leaves methods out."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Where each one goes too far</strong>\n\nEach principle costs names and files. Signs that it costs more than it saves:\n\n- **S:** files of one line that a single component imports. Keep one file until a second reason to change appears.\n- **O:** a list with one format, or options that nobody sets. Write the plain version until the second case is real.\n- **L:** expecting every format to behave the same. They may differ in whatever the type does not promise.\n- **I:** an `ICopyList` that only repeats the props of one component. One props type next to the component is enough.\n- **D:** `Math.round` as a prop, handed through three components. Call directly what has only one version. Pass in what has two, like the clipboard on the web and on the phone, or a clock that a test has to set."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-comments'></i> <strong>Which ones does your own code follow?</strong>\n\n\"All five\" is a weak answer, because the next question is \"Where?\". An honest answer has four parts and fits into a minute:\n\n1. **One you follow:** \"We follow [letter] in [place]. When [change] came, we only touched [file].\"\n2. **One you break:** \"We break [letter] in [place]. It costs us [problem].\"\n3. **Why it is still so:** \"I have left it because [reason]. I would change it when [event].\"\n4. **The other three,** half a sentence each.\n\nFor the recipe app:\n\n\"We follow open/closed in the copy buttons. When the format with the total came, we added one object and one entry in the list, and left the component alone. We break single responsibility in the recipe page. The backend team changes it for the API, the designers for the timer and support for the comments, and we keep getting merge conflicts in it. I have left it because the page gets a new design in spring. If that is delayed, the timer moves into a hook of its own, because it changes most. For the L, a test runs every format with an empty list, because the new one crashed on it at first. For the I, the buttons take the items and not the whole recipe. For the D, they only ask for a function that copies a text, and the page passes it in.\"\n\nTell only what really happened: the next question asks for details. A course project is fine.\n\nNo example in mind? These signs point to a broken letter, but they are no proof:\n\n- **S:** a file that changes for unrelated reasons. `git log --follow -- <file>` lists its commits. The message, or the ticket it names, says why each one was made.\n- **O:** a new case that needs edits in several `if` or `switch` blocks.\n- **L:** a caller with a special case for one object.\n- **I:** a test that has to make up fields the component never reads.\n- **D:** a test that has to replace an imported file with a fake one."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-lightbulb'></i> <strong>Principles besides SOLID</strong>\n\n- **Composition over inheritance:** build a component out of smaller ones instead of extending a base component.\n- **Keep it simple (KISS):** of two versions that do the job, take the one with fewer parts, and build nothing that nobody has asked for yet (YAGNI, \"you aren't gonna need it\").\n- **Do not repeat yourself (DRY):** keep each rule in one place. Two pieces of code that only look alike may stay apart: they will change for different reasons.\n\nDo not answer with observer or singleton. Those are [design patterns](/javascript/trivia/js-design-patterns), ready-made solutions. A principle helps you choose one."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- Saying that S means \"do one thing\". It means one reason to change, and a component that does several small things can still have only one reason. If the interviewer says \"one thing\", do not argue. Add whose changes you mean.\n- Checking for one special format in the caller, `if (format === withTotal)`. Then the caller needs an edit for every such format: a broken L breaks the O too."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Does Liskov need inheritance?\"** No. The rule is about types, not about `extends`. A `SubmitButton` that takes the props of `Button` and ignores `disabled` compiles, and breaks every form that relies on it.\n\n**\"Is dependency inversion the same as dependency injection?\"** No. Injection means that something is passed in. Inversion is about who sets the type. A prop `clipboard: Clipboard` would be injection without inversion: the type comes from the browser, so the phone app would have to imitate the whole browser clipboard. In Angular, the framework does the passing in: [dependency injection](/angular/trivia/angular-dependency-injection).\n\n**\"Is single responsibility the same as separation of concerns?\"** They are close. Separation of concerns is older and wider: keep different topics apart. Single responsibility asks who wants the change. More on [separation of concerns](/javascript/trivia/js-separation-of-concerns-single-file-components).\n\n**\"Where does SOLID come from?\"** Robert C. Martin collected the five. Open/closed is older and comes from Bertrand Meyer's book of 1988, and the L goes back to Barbara Liskov. Michael Feathers found the word SOLID later."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nLearn one phrase and one example for each letter. Have one place in your own code ready that follows a principle, and one that breaks it."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-25",
+    "publishedAt": "2026-12-25",
+    "seo": {
+      "title": "SOLID Principles in React and TypeScript: Interview Answer",
+      "description": "The five SOLID principles on one React button, a Liskov mistake that TypeScript lets through, and how to say which ones your own code follows."
+    },
+    "incidentCard": {
+      "title": "The One-Line Swap",
+      "scenario": "A recipe site replaces UnitSelect with a new UnitSearch. Both take the same props type, so the swap is one line, and TypeScript reports nothing with strict on. UnitSelect calls onChange('') when the user clears the field. UnitSearch empties its own text and calls nothing. Now a cleared field still saves the old unit. What is the right fix?",
+      "options": [
+        {
+          "id": "check-in-every-page",
+          "label": "Every page that uses UnitSearch should look for an empty field before it saves, and remove the unit from the recipe itself."
+        },
+        {
+          "id": "make-the-prop-required",
+          "label": "The props type is too loose. Once onChange is a required prop, the compiler refuses a component that takes it and never calls it."
+        },
+        {
+          "id": "keep-the-promise-of-the-type",
+          "label": "UnitSearch should call onChange('') when the field is cleared, as UnitSelect does, and the test for clearing should run over both components."
+        }
+      ],
+      "correctOptionId": "keep-the-promise-of-the-type",
+      "rereadPrompt": "Not quite. The compiler can check that UnitSearch takes onChange, not that it ever calls it. And a check in one page has to be repeated in every page that uses the field. The component that claims the type has to keep its promise. Reread L: a format that compiles and breaks the page."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can use the five principles on frontend code, show one of them in code, and judge your own project without claiming that it follows them all.",
+      "tests": [
+        "Each principle in one sentence, with the kind of change it makes cheaper",
+        "A subtype that compiles and still breaks its caller, why the type checker misses it, and the repair",
+        "One place in your own code that follows a principle and one that breaks it, with the reason"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-solid-principles.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-solid-principles.json",
+      "primaryKeyword": "SOLID principles in React",
+      "searchIntent": "A frontend candidate wants to explain the SOLID principles on React and TypeScript code, show one of them in code, and say which ones their own project follows.",
+      "readerPromise": "You can say each letter in one sentence, show the L with a call that breaks and repair it, and tell an interviewer in a minute which principle your code follows and which it breaks.",
+      "uniqueAngle": "One copy button gets five requests for a change, one for each letter. The L is a format that TypeScript accepts and that breaks on an empty list, and the last question is answered with a pattern that readers fill in for their own project.",
+      "factCheckedAt": "2026-12-25",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-app-several-languages",
+    "title": "How would you design a web app that supports several languages?",
+    "description": "Decide for every step where the language comes from. A public page takes it from its address, such as /pl/timetable: a cache never mixes languages, a search engine can list each version, and a shared link shows everyone the same page. The API gets it from the page, and the email from the booking. Texts live in one catalog per language, and Intl picks the plural form.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "intl",
+      "system-design",
+      "frontend-architecture",
+      "routing",
+      "http",
+      "ssr",
+      "hydration",
+      "seo",
+      "date-time",
+      "strings",
+      "layout",
+      "testing"
+    ],
+    "importance": 3,
+    "companies": [
+      "goldman-sachs"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Where this comes up</strong>\n\nThe question also comes as \"Design a multi-language web app\" or \"How do you handle i18n?\". The interviewer wants the whole flow, from the browser to the email.\n\n**Internationalization** (i18n) prepares an app for any language. **Localization** (l10n) adds one of them.\n\nThe examples use a ferry line that sells tickets in English, Polish and Arabic."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n- **Address:** every language gets its own address (URL), such as `/pl/timetable`. So a cache never mixes languages, a search engine can list each version, and a shared link shows everyone the same page.\n- **First visit:** only an address without a language, such as the entry page `/`, needs a guess. A saved choice wins over the browser's settings.\n- **Texts:** one catalog per language holds whole sentences, and the browser loads only one. The built-in `Intl` picks the plural form and writes numbers, money and dates.\n- **HTML:** the server sends a finished page with `lang` and `dir`. The browser does not choose again.\n- **Backend:** texts are stored per language, errors are codes, and a booking keeps its language for the email."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>One booking, step by step</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Step",
+            "What happens",
+            "Language taken from"
+          ],
+          "rows": [
+            [
+              "1. `GET /`",
+              "The server redirects to `/pl/`",
+              "The saved choice, or the browser on a first visit"
+            ],
+            [
+              "2. `GET /pl/timetable`",
+              "The server sends finished HTML in Polish, with `lang` and `dir`",
+              "The address"
+            ],
+            [
+              "3. The page starts in the browser",
+              "It goes on with the same Polish texts",
+              "`lang` in the HTML"
+            ],
+            [
+              "4. `POST /api/bookings`",
+              "The API saves the booking and its language, or answers with an error code",
+              "The page, which sends `\"language\": \"pl\"`"
+            ],
+            [
+              "5. An hour later",
+              "A background job sends the ticket by email, in Polish",
+              "The booking"
+            ]
+          ],
+          "caption": "Where the language comes from at each step.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-signs-post'></i> <strong>Choose the language</strong>\n\nTake the first of these that exists:\n\n1. **The address.** `/pl/timetable` is Polish for everyone.\n2. **A saved choice,** in a [cookie](/javascript/trivia/js-cookie-options), because the server cannot read `localStorage`. At sign-in, the language in the user's profile wins over the cookie, and the server changes the cookie.\n3. **The `Accept-Language` header,** the languages set in the browser. It is a guess: people borrow a computer or never change the default. The IP address shows a country, not a language.\n4. **Your default language.**\n\nOn a normal page, the server reads `pl` from the path. A language that is not in `languages` below gets a 404. Only the entry page and old addresses without a language, such as `/timetable`, need steps 2 to 4:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// The first language is the default: keep en first\nconst languages = {\n  en: { locale: 'en-GB', dir: 'ltr' },\n  pl: { locale: 'pl-PL', dir: 'ltr' },\n  ar: { locale: 'ar-EG', dir: 'rtl' },\n};\n\napp.get(['/', '/timetable'], (req, res) => {\n  const saved = req.cookies.language; // from cookie-parser\n  const guess = req.acceptsLanguages() // best first, such as ['en-GB', 'pl']\n    .map((tag) => tag.split('-')[0])\n    .find((tag) => Object.hasOwn(languages, tag));\n  const language = Object.hasOwn(languages, saved) ? saved : guess ?? 'en';\n  res.set('Cache-Control', 'no-store');\n  res.redirect(302, `/${language}${req.url}`); // keeps ?utm_source=mail\n});"
+        },
+        {
+          "type": "text",
+          "text": "The answer depends on the visitor, so neither the browser nor the CDN, a shared cache in front of your server, may keep it. Use 302, not 301: a 301 says that the page has moved for good, but here the target changes with the visitor's choice.\n\n**Why not one address for all?** The CDN [keeps one copy per address](/javascript/trivia/http-caching-basics), so everyone would get the first visitor's language. The header `Vary: Cookie` makes the CDN compare cookies too, but first visitors have none and all look the same. Later, session and analytics cookies give every visitor a separate copy. With `Vary: Accept-Language` the language is right, but browsers write that header in so many ways that the CDN rarely finds a copy. Google's crawler usually sends none, so it may see only the default language.\n\n**The language menu** links to the same page in the other languages. A click also asks the server to save the choice: in the cookie, for a year, and in the profile. The page is just closing, so this `fetch` needs `keepalive: true`. Write each name in its own language, such as \"Polski\", without flags."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-book'></i> <strong>Keep the texts in catalogs</strong>\n\nA component contains a key, not a text: `t('seats', { count: 2 })`. The component does not name the language, because the page has set it before. In the code below, it is the first argument of `t()`.\n\n- **Each place on the screen has its own key** and a note, because \"Book\" can be a verb or a noun. A script sends new keys and notes to the translation tool, and finished texts come back as a pull request.\n- **The browser loads one file,** with a dynamic `import()`. When a Polish text is still missing, the build puts the English one into the Polish file, under `en`: `{ pl: { … }, en: { departure: '…' } }`. So `t()` can see that this sentence is English."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a small t() in Node</strong>\n\nIn Polish, the number changes the noun and the verb: \"Zostały 2 miejsca\" (2 seats left), but \"Zostało 5 miejsc\" (5 seats left). So the catalog holds one sentence per plural form, and `Intl.PluralRules` names the form. Polish has four: `one`, `few`, `many`, and `other` for fractions. Arabic has six, also `zero` and `two`.\n\nThe code uses `languages` from above:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const catalogs = {\n  en: {\n    seats: { one: '{count} seat left', other: '{count} seats left' },\n    total: 'Total for the group: {price}',\n    departure: 'Your ferry leaves on {date}.',\n  },\n  pl: {\n    seats: {\n      one: 'Zostało {count} miejsce',\n      few: 'Zostały {count} miejsca',\n      many: 'Zostało {count} miejsc',\n      other: 'Zostało {count} miejsca',\n    },\n    total: 'Razem za grupę: {price}',\n    // departure: not translated yet\n  },\n};\n\n// {count}, {price}, {date}. In real code, keep the formatters: creating them is slow\nconst write = {\n  count: (locale, count) => new Intl.NumberFormat(locale).format(count),\n  price: (locale, { amount, currency }) =>\n    new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount),\n  date: (locale, { moment, timeZone }) =>\n    new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone }).format(new Date(moment)),\n};\n\nfunction t(language, key, values = {}) {\n  // No text in this language? Then the whole sentence is English\n  const textLanguage = catalogs[language]?.[key] ? language : 'en';\n  const { locale } = languages[textLanguage];\n  const message = catalogs[textLanguage]?.[key] ?? key;\n  const form = new Intl.PluralRules(locale).select(values.count);\n  const text = typeof message === 'string' ? message : message[form] ?? message.other;\n\n  return text.replace(/\\{(\\w+)\\}/g, (whole, name) => {\n    const value = values[name];\n    if (value === undefined) return whole;\n    return write[name] ? write[name](locale, value) : value;\n  });\n}\n\n// Plain values, as the API sends them\nconst price = { amount: 12480, currency: 'EUR' };\nconst date = { moment: '2026-12-31T23:30:00Z', timeZone: 'Europe/Warsaw' };\nconst print = (text) => console.log(text.replaceAll('\\u00a0', '[nbsp]')); // no-break spaces\n\nfor (const language of ['en', 'pl']) {\n  for (const count of [1, 5, 10022]) print(t(language, 'seats', { count }));\n  print(t(language, 'total', { price }));\n  print(t(language, 'departure', { date }));\n}"
+        },
+        {
+          "type": "text",
+          "text": "Node 22.24 prints:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "1 seat left\n5 seats left\n10,022 seats left\nTotal for the group: €12,480.00\nYour ferry leaves on 1 January 2027.\nZostało 1 miejsce\nZostało 5 miejsc\nZostały 10[nbsp]022 miejsca\nRazem za grupę: 12[nbsp]480,00[nbsp]€\nYour ferry leaves on 1 January 2027."
+        },
+        {
+          "type": "text",
+          "text": "**The last line** belongs to the Polish page, but the departure has no Polish text. So the whole sentence is English, its date too. That works because `t()` gets plain values and writes them itself. If the caller wrote the date first, customers would read \"Your ferry leaves on 1 stycznia 2027.\"\n\n**The check in CI** compares every language with English. On each pull request, it stops broken translations: a missing plural form, or a form that has lost its `{count}`. It only lists missing texts, because translations come days later. Before a release, a missing text stops the build too, unless it is in `exceptions`. Those gaps get the English text.\n\nThe check does not see an outdated translation. For that, each translation keeps a hash of the English text it was made from. When that text changes, the translation counts as missing."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const exceptions = ['pl: departure']; // may go live in English\nconst missing = [];\nconst broken = [];\n\nconst placeholders = (text) => [...new Set(text.match(/\\{\\w+\\}/g))].sort().join();\n\nfor (const [language, { locale }] of Object.entries(languages)) {\n  const plurals = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;\n\n  for (const [key, english] of Object.entries(catalogs.en)) {\n    const id = `${language}: ${key}`;\n    const message = catalogs[language]?.[key];\n    if (!message) {\n      missing.push(id);\n      continue;\n    }\n\n    const texts = typeof english === 'string'\n      ? [['text', message]]\n      : plurals.map((form) => [form, message[form]]);\n    for (const [form, text] of texts) {\n      if (!text) {\n        broken.push(`${id}: no ${form}`);\n      } else if (placeholders(text) !== placeholders(english.other ?? english)) {\n        broken.push(`${id}: wrong placeholder in ${form}`);\n      }\n    }\n  }\n}\n\nconsole.log('Missing:', missing);\nif (process.argv.includes('--release')) {\n  broken.push(...missing.filter((id) => !exceptions.includes(id)));\n}\nif (broken.length > 0) throw new Error(broken.join('\\n')); // stops the build"
+        },
+        {
+          "type": "text",
+          "text": "Here, it lists the Polish departure and all three Arabic texts, because there is no Arabic catalog. With `--release`, only the Arabic ones stop the build."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Formats, money, time and direction</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Setting",
+            "Take it from",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Number and date format",
+              "The locale in `languages`, with its region",
+              "Plain `en` writes 1 February 2027 as `2/1/2027`, `en-GB` as `01/02/2027`"
+            ],
+            [
+              "Currency",
+              "The price, saved as amount and currency",
+              "Someone who reads Polish still pays in euros"
+            ],
+            [
+              "Time zone",
+              "The harbor",
+              "At 23:30 UTC on 31 December, it is already 1 January at [the harbor](/javascript/trivia/js-intl-datetime-timezone)"
+            ],
+            [
+              "Text direction",
+              "`languages` too",
+              "`lang=\"ar\"` does not turn the page around. Set `dir=\"rtl\"`"
+            ]
+          ],
+          "caption": "Where four more settings come from.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-server'></i> <strong>Render the right language on the server</strong>\n\nThe Arabic timetable starts like this:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<html lang=\"ar\" dir=\"rtl\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>…</title>\n    <link rel=\"alternate\" hreflang=\"en\" href=\"https://ferry.example/en/timetable\">\n    <link rel=\"alternate\" hreflang=\"pl\" href=\"https://ferry.example/pl/timetable\">\n    <link rel=\"alternate\" hreflang=\"ar\" href=\"https://ferry.example/ar/timetable\">\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://ferry.example/timetable\">\n  </head>"
+        },
+        {
+          "type": "text",
+          "text": "- **`hreflang`** tells search engines which address holds which language. Every version lists all of them, itself included. `x-default` is the address that guesses.\n- **The browser must not choose again.** In [hydration](/react/trivia/react-ssr-hydration), React takes over the HTML from the server, and its first output must be the same. On a Polish page in an English browser, code that reads `navigator.language` breaks this. Let the script that starts the app read `document.documentElement.lang` and pass it on.\n- **The texts must be there when React starts:** as JSON in the HTML, or in a catalog that is loaded first. In that JSON, write each `<` as `\\u003c`, so that no text can end the script block.\n- **A date range can differ.** Node and the browser can put different spaces into the same range, and then the first output does not match. So the server sends this finished sentence along, and the browser uses it once. Later values the browser writes itself, so the API sends them plain: the moment in UTC, the time zone of the harbor, the amount and the currency.\n- **On the server, hand the language on with each request.** With one variable for all requests, two visitors at the same time can get a mix of languages.\n- **No server rendering?** Build one `index.html` per language, with its own `lang`, `dir` and title."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-table-columns'></i> <strong>Leave room in the layout</strong>\n\n- **Long texts.** Short labels grow most in translation. Let them wrap, set no fixed widths or heights, and put no text into images.\n- **Right to left.** Write `margin-inline-start` instead of `margin-left`, and `text-align: start` instead of `left`.\n- **Text in the other direction.** An English sentence on the Arabic page needs `lang=\"en\"` and `dir=\"ltr\"`, or its full stop jumps to the front. So `t()` should also return the language it used. For text from users, use `dir=\"auto\"`, and `<bdi>` around a name."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-database'></i> <strong>The backend</strong>\n\n- **Texts per language.** The names and descriptions of the harbors stand in a table of their own, with `harbor_id` and `language` as its primary key. One query takes the Polish row or, if there is none, the English one, and the API says which. Editors need a screen that shows the gaps, as in [this React exercise](/react/coding/react-article-translations-editor).\n- **The page sends its language with every request,** because `fetch` by itself sends the languages of the browser. The API checks it against `languages` and answers 400 for any other value. Otherwise the email fails an hour later. In a `GET` request, the language belongs in the address, `/api/harbors/7?language=pl`, because the same cache rule applies.\n- **Errors are codes,** such as [status 409](/javascript/trivia/http-status-codes) with `{ \"code\": \"NOT_ENOUGH_SEATS\", \"seatsLeft\": 1 }`. The page has a sentence for each code, and a general one for codes it does not know.\n- **Emails** use the language of the booking and the same catalogs, on the server. They are HTML too, so Arabic needs `dir=\"rtl\"`.\n- **Sorting.** A plain sort puts the towns Łeba and Świnoujście after Zakopane. Use `new Intl.Collator('pl').compare` in the browser, and a Polish collation in the database.\n- **UTF-8 everywhere:** files, database, API and HTML."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-vial'></i> <strong>Test it</strong>\n\n- **A pseudo-language.** A script makes every English text longer and adds accents and brackets: `[Yöûŕ féŕŕý léåvéš ~~~~~~~]`. If you still see normal English, that text is not in the catalog. If a bracket is missing, the text is cut off.\n- **One right-to-left language** from the start, with screenshots.\n- **The finished HTML.** Request `/pl/timetable` with `Accept-Language: en`. Title, texts and `lang` must still be Polish."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-comments'></i> <strong>In the interview</strong>\n\n**Ask three questions first:**\n\n1. Which languages, now and later? Is one of them written from right to left?\n2. Are the pages public or behind a sign-in?\n3. Only the interface, or content and emails too? Who translates them?\n\n**Then say your first decision:** \"The pages are public, so every language gets its own address. Caches, search engines and links all work by address.\" If everything is behind a sign-in, the profile can hold the language."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Minutes",
+            "What to cover"
+          ],
+          "rows": [
+            [
+              "1",
+              "The three questions"
+            ],
+            [
+              "2",
+              "The address, the saved choice, the first guess"
+            ],
+            [
+              "3",
+              "Catalogs, whole sentences, plurals, the fallback, the check in CI"
+            ],
+            [
+              "2",
+              "Finished HTML, and the same language in the browser"
+            ],
+            [
+              "1",
+              "Texts per language, error codes, emails"
+            ],
+            [
+              "1",
+              "Long texts, right to left, the pseudo-language"
+            ]
+          ],
+          "caption": "One way to split ten minutes.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Name a library in one sentence, FormatJS or i18next. Compare only if asked."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Gluing a sentence from pieces,** such as `t('only') + count + t('seatsLeft')`. Word order and endings differ between languages.\n- **Inserting a message as HTML.** A placeholder can hold a name that a user typed. Insert it as text."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"An English reader opens a Polish link. What do they see?\"** The Polish page. After React has started, the browser can add a line: \"This page is also available in English.\" The server cannot, because the CDN gives everyone the same HTML, and React's first output must match it.\n\n**\"Would you use a library?\"** Yes. This `t()` handles one number per text. Two numbers, or a verb that depends on a person's gender, need a message format, usually ICU MessageFormat. For a link inside a sentence, a library such as FormatJS adds tags.\n\n**\"Why a path, and not a domain for each country?\"** A domain stands for a country, but a Polish family in Spain still wants Polish. And a cookie counts for one domain only, so the saved choice and the sign-in would stay behind.\n\n**\"Half of the Arabic texts are missing. Do you go live?\"** Not with Arabic. Mark it with `live: false` in `languages`. Pull requests and the test system still use it. But the release check, the menu, `hreflang`, the entry page and public addresses take only live languages. In Polish, one new sentence may go live in English, but never the refund rules."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nGuess only at an address without a language, and only until the visitor chooses. When someone sees the wrong language, look for the step that guessed again, or for the one that never got the language."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-25",
+    "publishedAt": "2026-12-25",
+    "seo": {
+      "title": "Design a Multi-Language Web App: i18n Interview Answer",
+      "description": "How to design a web app in several languages: an address per language, text catalogs, plural rules, Intl, server rendering, RTL layout and tests."
+    },
+    "incidentCard": {
+      "title": "English Visitors Get Polish Pages",
+      "scenario": "The timetable has one address, /timetable. The server picks the language from a cookie or from Accept-Language. That worked for months. Yesterday the team put a CDN in front of the site. Now English visitors sometimes get the whole page in Polish, and choosing English again does not help. The server log shows no request for these visits. What went wrong?",
+      "options": [
+        {
+          "id": "one-copy-per-address",
+          "label": "The CDN keeps one copy per address and gives it to everyone. Each language needs its own address, such as /pl/timetable."
+        },
+        {
+          "id": "wrong-browser-setting",
+          "label": "The visitors have Polish in their browser settings, so Accept-Language asks for it. The page should read navigator.language after it loads and translate itself."
+        },
+        {
+          "id": "cookie-was-lost",
+          "label": "The CDN removes the language cookie, so the server falls back to its default. The saved choice has to move to localStorage."
+        }
+      ],
+      "correctOptionId": "one-copy-per-address",
+      "rereadPrompt": "Not quite. The server log shows no request, so the server did not choose anything for these visitors. The CDN answered with a copy it had kept for this address. Reread Choose the language."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can follow one language through a whole app: from the address and the server to the browser, the database and the email.",
+      "tests": [
+        "Where the language comes from at each step, and why public pages need an address for each language",
+        "How you handle texts, plurals, numbers, money and dates without gluing sentences, and what happens when a text is missing",
+        "What else has to change: server rendering, layout for long and right-to-left texts, error codes, emails and tests"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-app-several-languages.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-app-several-languages.json",
+      "primaryKeyword": "multi-language web app",
+      "searchIntent": "A candidate wants to answer a design question about a web app in several languages: how the language is chosen, where the texts live, what the server, the API and the emails do, and how to test it.",
+      "readerPromise": "You can walk through a multi-language web app from the address to the email, say which decision comes first, and explain plurals, money, dates, right-to-left layout and missing translations.",
+      "uniqueAngle": "One booking is followed step by step, and every step names where its language comes from. The claims about plurals, caches, redirects, layout and hydration were run in Node and Chromium, including a date range that both print differently for the same language.",
+      "factCheckedAt": "2026-12-26",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

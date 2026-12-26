@@ -1,0 +1,205 @@
+{
+  "questionId": "js-trapping-rain-water",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function waterAfterRain(heights) {\n  const count = heights.length;\n  // The highest column from the left end up to i, and from the right end up to i.\n  const highestLeft = new Array(count);\n  const highestRight = new Array(count);\n\n  let highest = 0;\n  for (let i = 0; i < count; i += 1) {\n    highest = Math.max(highest, heights[i]);\n    highestLeft[i] = highest;\n  }\n\n  highest = 0;\n  for (let i = count - 1; i >= 0; i -= 1) {\n    highest = Math.max(highest, heights[i]);\n    highestRight[i] = highest;\n  }\n\n  let water = 0;\n  for (let i = 0; i < count; i += 1) {\n    const level = Math.min(highestLeft[i], highestRight[i]);\n    water += level - heights[i];\n  }\n  return water;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-two-lists",
+          "title": "Write the highest column down for every position",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "const highestLeft = new Array(count);"
+          },
+          "why": "Each list can be logged and checked alone, and in the end the water level of every column is there. This helps when the game wants to draw the water.",
+          "alternative": "Keep a list only for the right side and use one variable for the left side.",
+          "tradeoff": "It saves one list and one loop. The last loop then does two things at once."
+        },
+        {
+          "id": "d2-carry-the-highest-column",
+          "title": "Carry the highest column along",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "highest = Math.max(highest, heights[i]);"
+          },
+          "why": "From one column to the next, only one new height comes in. One comparison is enough to bring the number up to date.",
+          "alternative": "Search all columns on that side again for every position.",
+          "tradeoff": "The result is the same, but 200,000 columns then take billions of steps."
+        },
+        {
+          "id": "d3-the-column-counts-too",
+          "title": "Count the column itself on both sides",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "highestLeft[i] = highest;"
+          },
+          "why": "The number is stored after the current height has been compared. So the level is never below the top of the column, and both ends give 0 without extra code.",
+          "alternative": "Store only the highest column before position i.",
+          "tradeoff": "A column that is higher than one of its sides then gives a negative number, and the sum needs Math.max(0, ...) around it."
+        },
+        {
+          "id": "d4-a-pass-from-the-right",
+          "title": "Go through the list again from the right end",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "for (let i = count - 1; i >= 0; i -= 1) {"
+          },
+          "why": "Coming from the left, nobody knows yet which columns follow. From the right end, every step knows all of them.",
+          "alternative": "Use the highest column of the whole list for the right side.",
+          "tradeoff": "That column can stand on the left. The code then counts water that runs off on the right."
+        },
+        {
+          "id": "d5-one-column-at-a-time",
+          "title": "Ask the question for one column",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "const level = Math.min(highestLeft[i], highestRight[i]);"
+          },
+          "why": "Two numbers decide how high the water stands on a column. The code never has to find out where a dip begins or ends.",
+          "alternative": "Look for the dips and fill one after the other.",
+          "tradeoff": "A low column in the middle of a wide dip then looks like the side of a dip."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default function waterAfterRain(heights) {\n  let left = 0;\n  let right = heights.length - 1;\n  let highestLeft = 0;\n  let highestRight = 0;\n  let water = 0;\n\n  while (left <= right) {\n    highestLeft = Math.max(highestLeft, heights[left]);\n    highestRight = Math.max(highestRight, heights[right]);\n\n    // Columns in the middle can only raise the higher side. The lower one decides.\n    if (highestLeft <= highestRight) {\n      water += highestLeft - heights[left];\n      left += 1;\n    } else {\n      water += highestRight - heights[right];\n      right -= 1;\n    }\n  }\n  return water;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-start-at-both-ends",
+          "title": "Start at both ends",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "let right = heights.length - 1;"
+          },
+          "why": "At the two ends, one side of the column is known completely, because nothing stands outside.",
+          "alternative": "Search for the highest column first and go to it from both ends.",
+          "tradeoff": "It also needs no extra list and is easier to explain, but it goes over the list twice."
+        },
+        {
+          "id": "d2-until-the-pointers-have-passed",
+          "title": "Go on until the pointers have passed each other",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "while (left <= right) {"
+          },
+          "why": "With <=, the last column is counted like all the others. An empty list never enters the loop, because right starts at -1.",
+          "alternative": "Stop when the pointers meet, with left < right.",
+          "tradeoff": "The total is still right, because the pointers meet at a highest column and no water stands on it. You have to be able to explain that."
+        },
+        {
+          "id": "d3-first-the-highest-column",
+          "title": "Bring both numbers up to date first",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "highestLeft = Math.max(highestLeft, heights[left]);"
+          },
+          "why": "The column then counts on its own side. A new highest column adds 0.",
+          "alternative": "Add the difference first and update the number afterwards.",
+          "tradeoff": "A column that is higher than all the ones before it would add a negative number."
+        },
+        {
+          "id": "d4-trust-the-lower-side",
+          "title": "Let the lower side decide",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "if (highestLeft <= highestRight) {"
+          },
+          "why": "The columns between the pointers can only raise the other side, and the other side is high enough already. So the lower number is the water level, whatever stands in the middle.",
+          "alternative": "Compare the two columns at the pointers instead of the two highest columns.",
+          "tradeoff": "That is right as well, and many solutions do it. The reason is harder to see, because the numbers that are compared are not the ones that give the level."
+        },
+        {
+          "id": "d5-one-pointer-moves",
+          "title": "Move one pointer per round",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "left += 1;"
+          },
+          "why": "Only the column on the lower side is finished. The one on the other side still waits for its level.",
+          "alternative": "Move both pointers in every round.",
+          "tradeoff": "The level on the higher side is not known yet, so its column would be counted wrong or not at all."
+        }
+      ]
+    },
+    "approach3": {
+      "language": "javascript",
+      "code": "export default function waterAfterRain(heights) {\n  // Positions of columns that can still be the left side of a dip.\n  const open = [];\n  let water = 0;\n\n  for (let right = 0; right < heights.length; right += 1) {\n    // How high the dip next to this column is filled so far.\n    let filled = 0;\n    while (open.length > 0) {\n      const left = open[open.length - 1];\n      const level = Math.min(heights[left], heights[right]);\n      water += (level - filled) * (right - left - 1);\n      filled = level;\n      if (heights[left] > heights[right]) {\n        break;\n      }\n      open.pop();\n    }\n    open.push(right);\n  }\n  return water;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-positions-on-the-stack",
+          "title": "Put positions on the stack, not heights",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const open = [];"
+          },
+          "why": "A position gives both numbers that a layer needs: the height of the column and the distance to the other side.",
+          "alternative": "Put only the heights on the stack.",
+          "tradeoff": "The width of a layer cannot be worked out from heights."
+        },
+        {
+          "id": "d2-fill-in-layers",
+          "title": "Fill the dip in layers",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "water += (level - filled) * (right - left - 1);"
+          },
+          "why": "A layer is a rectangle, so one multiplication counts all its blocks, however wide it is. What was filled before is not counted again.",
+          "alternative": "Go over the columns between the two sides and add their water one by one.",
+          "tradeoff": "A wide dip would be read again for every layer."
+        },
+        {
+          "id": "d3-stop-at-a-higher-column",
+          "title": "Stop at a column that is higher",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "if (heights[left] > heights[right]) {"
+          },
+          "why": "The new column is now the lower side. More water would run off over it, so the columns further left add nothing.",
+          "alternative": "Go on to the bottom of the stack, but leave the higher columns on it.",
+          "tradeoff": "The other layers all have the height 0. The total would be the same, but every new column could go through the whole stack."
+        },
+        {
+          "id": "d4-take-lower-columns-off",
+          "title": "Take columns off that are not higher",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "open.pop();"
+          },
+          "why": "The new column is at least as high and stands closer to everything that follows, so it is the better left side.",
+          "alternative": "Leave these columns on the stack.",
+          "tradeoff": "The heights on the stack would go up and down, and the layers would no longer fit on each other."
+        },
+        {
+          "id": "d5-right-after-every-column",
+          "title": "Have the right total after every column",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "open.push(right);"
+          },
+          "why": "At this point, water is exact for all columns so far. Heights that arrive one by one can go through the same code.",
+          "alternative": "Wait for the last column and use approach 1 or 2.",
+          "tradeoff": "Both need less thought, but they need the right end of the list before they can start."
+        }
+      ]
+    }
+  }
+}
