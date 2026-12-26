@@ -41,11 +41,14 @@ Hashing is implemented in `frontend/src/app/core/utils/content-version.util.ts`:
 - HTML/CSS and React/Angular/Vue keep it in the draft's own IndexedDB record (`beforeSolution`), in the same write as the code that replaces it. A React/Angular/Vue solution becomes the draft with its first edit; until then the draft is still the own code.
 - JavaScript/TypeScript keeps it in localStorage: `fa:solutionDraft:${draftKey}`.
 - At most two are kept (`keepBeforeSolution`), in JavaScript/TypeScript for each language: the first own code, and the last edited solution that another one was loaded over. The banner goes back one at a time.
+- A solution nobody edited is not own code, also after a reload. HTML/CSS and JavaScript/TypeScript store it as it was loaded (`loadedSolution`, `loaded`) to tell the two apart; React/Angular/Vue does not have it in the draft yet.
 - Closing the banner drops nothing. A reset, and copying an older draft into the latest, do.
 
 ## A task open in several tabs
 
-A draft is one record that holds both languages, both panes or all files. A save reads the stored record first and changes only its own part, so a tab never takes back what another one saved in the rest. When two tabs edit the same language, pane or file, the last save wins.
+A draft is one record that holds both languages, both panes or all files. A save reads the stored record first and changes only its own part, so a tab does not take back what another one saved in the rest. When two tabs edit the same language, pane or file, the last save wins.
+
+One exception: JavaScript or TypeScript typed in the last 200 ms before the tab closes. A read may come too late then, so that save starts from the tab's own copy of the other language.
 
 ## UI behavior
 

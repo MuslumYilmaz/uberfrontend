@@ -130,10 +130,13 @@ export type JsDraftLang = 'js' | 'ts';
 
 /**
  * What to keep when a loaded solution replaces `current`: the first own code, and the last that was replaced since (an
- * edited solution that another one is loaded over). "Revert to your code" goes back one at a time.
+ * edited solution that another one is loaded over). "Revert to your code" goes back one at a time. Code that is still
+ * as the last solution was `loaded` is not the person's own.
  */
-export function keepBeforeSolution<T>(kept: readonly T[], current: T): T[] {
-  return [...kept.slice(0, 1), current];
+export function keepBeforeSolution<T>(kept: readonly T[], current: T, loaded?: T | null): T[] {
+  const isCurrent = (other: unknown) => JSON.stringify(other) === JSON.stringify(current);
+  if (isCurrent(loaded)) return [...kept];
+  return [...kept.slice(0, 1).filter((first) => !isCurrent(first)), current];
 }
 
 export type JsDraftCode = { lang: JsDraftLang; code: string };
@@ -142,6 +145,8 @@ export type JsDraftCode = { lang: JsDraftLang; code: string };
 export type SolutionDraftRecord = JsDraftCode & {
   /** What other loaded solutions replaced since: an edited solution, or the code of the other language. */
   later?: JsDraftCode[];
+  /** The last solution loaded in each language, as it came. */
+  loaded?: JsDraftCode[];
   /** True until the user edits, reverts or resets; drives the solution banner after a refresh. */
   viewingSolution: boolean;
   savedAt: string; // ISO
@@ -173,10 +178,12 @@ export function readSolutionDraft(storageKeyRaw: string): SolutionDraftRecord | 
   const parsed = safeParse(safeGet(solutionDraftKey(storageKey)));
   const own = asDraftCode(parsed);
   if (!own) return null;
-  const later = Array.isArray(parsed.later) ? parsed.later.map(asDraftCode).filter((item: unknown) => !!item) : [];
+  const later = asDraftCodes(parsed.later);
+  const loaded = asDraftCodes(parsed.loaded);
   return {
     ...own,
     ...(later.length ? { later } : {}),
+    ...(loaded.length ? { loaded } : {}),
     viewingSolution: parsed.viewingSolution === true,
     savedAt: typeof parsed.savedAt === 'string' ? parsed.savedAt : '',
   };
@@ -184,6 +191,10 @@ export function readSolutionDraft(storageKeyRaw: string): SolutionDraftRecord | 
 
 function asDraftCode(raw: any): JsDraftCode | null {
   return typeof raw?.code === 'string' ? { lang: raw.lang === 'ts' ? 'ts' : 'js', code: raw.code } : null;
+}
+
+function asDraftCodes(raw: unknown): JsDraftCode[] {
+  return Array.isArray(raw) ? raw.map(asDraftCode).filter((item) => item !== null) : [];
 }
 
 export function writeSolutionDraft(
@@ -196,6 +207,7 @@ export function writeSolutionDraft(
     lang: record.lang === 'ts' ? 'ts' : 'js',
     code: String(record.code ?? ''),
     ...(record.later?.length ? { later: record.later } : {}),
+    ...(record.loaded?.length ? { loaded: record.loaded } : {}),
     viewingSolution: record.viewingSolution === true,
     savedAt: new Date().toISOString(),
   };
@@ -206,6 +218,16 @@ export function clearSolutionDraft(storageKeyRaw: string): void {
   const storageKey = String(storageKeyRaw ?? '').trim();
   if (!storageKey) return;
   safeRemove(solutionDraftKey(storageKey));
+}
+
+/** Other code took the place of the draft in one language: what is kept for the other one stays. */
+export function clearSolutionDraftLang(storageKey: string, lang: JsDraftLang): void {
+  const stored = readSolutionDraft(storageKey);
+  if (!stored) return;
+  const inOtherLang = (items: readonly JsDraftCode[] = []) => items.filter((item) => item.lang !== lang);
+  const [first, ...later] = inOtherLang([{ lang: stored.lang, code: stored.code }, ...(stored.later ?? [])]);
+  if (first) writeSolutionDraft(storageKey, { ...first, later, loaded: inOtherLang(stored.loaded), viewingSolution: false });
+  else clearSolutionDraft(storageKey);
 }
 
 export function readTestsDraft(storageKeyRaw: string, lang: JsDraftLang): string | null {

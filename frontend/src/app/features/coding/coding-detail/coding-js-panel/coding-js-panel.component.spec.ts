@@ -1857,6 +1857,7 @@ describe('CodingJsPanelComponent', () => {
     const storageKey = makeDraftKey(question.id, computeJsQuestionContentVersion(question));
     const storage = new CodeStorageService();
     const solution = 'export default function f() { return "solution"; }';
+    const otherSolution = 'export default function f() { return "another solution"; }';
     const own = 'export default function f() { return "mine"; }';
     const clearDraft = async () => {
       await storage.clearJsAsync(storageKey);
@@ -1921,6 +1922,67 @@ describe('CodingJsPanelComponent', () => {
       expect(showsBanner(panel)).toBeFalse();
       panel.ngOnDestroy();
     });
+
+    it('is never a solution that was only looked at, whichever language was open in between', async () => {
+      const edited = 'export default function f() { return "solution, edited"; }';
+      const panel = await openTask();
+      type(panel, own);
+      await panel.applySolution(solution);
+      type(panel, edited);
+      await panel.applySolution(otherSolution);
+      await panel.setLanguage('ts');
+      await panel.applySolution(solution);
+      await panel.setLanguage('js');
+      await panel.applySolution(solution);
+
+      await panel.revertToUserCodeFromBanner();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', edited]);
+      await panel.revertToUserCodeFromBanner();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', own]);
+      panel.ngOnDestroy();
+    });
+
+    it('is one step away when the solution on screen was loaded before the site kept solutions apart', async () => {
+      await storage.saveJsAsync(storageKey, solution, 'js', { force: true });
+      writeSolutionDraft(storageKey, { lang: 'js', code: own, viewingSolution: true });
+      const panel = await openTask();
+      await panel.applySolution(otherSolution);
+
+      await panel.revertToUserCodeFromBanner();
+      expect(panel.editorContent()).toBe(own);
+      expect(showsBanner(panel)).toBeFalse();
+      panel.ngOnDestroy();
+    });
+
+    for (const from of ['the banner of the latest draft', 'the older draft']) {
+      it(`stays under a TypeScript solution when older JavaScript is copied from ${from}`, async () => {
+        const older = 'export default function f() { return "older draft"; }';
+        const olderKey = makeDraftKey(question.id, 'spec-older');
+        await storage.saveJsAsync(olderKey, older, 'js', { force: true });
+        const panel = await openTask();
+        await panel.setLanguage('ts');
+        type(panel, own);
+        await panel.applySolution(solution);
+        await panel.setLanguage('js');
+        type(panel, '// mine too');
+        await panel.applySolution(solution);
+
+        if (from === 'the older draft') {
+          await panel.openOlderDraft('spec-older');
+          await panel.copyActiveDraftIntoLatest();
+        } else {
+          await panel.copyDraftIntoLatest('spec-older');
+        }
+        expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', older]);
+        expect(panel.viewingSolution()).toBeFalse();
+
+        await panel.revertToUserCodeFromBanner();
+        expect([panel.jsLang(), panel.editorContent()]).toEqual(['ts', own]);
+        expect(panel.canRevertToUserCode()).toBeFalse();
+        panel.ngOnDestroy();
+        await storage.clearJsAsync(olderKey);
+      });
+    }
   });
 
   it('keeps edited tests for the draft across a refresh and drops them on reset', async () => {

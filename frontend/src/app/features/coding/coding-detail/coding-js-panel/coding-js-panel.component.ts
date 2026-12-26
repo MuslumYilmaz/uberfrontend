@@ -27,6 +27,7 @@ import {
   keepBeforeSolution,
   listOtherVersions,
   clearSolutionDraft,
+  clearSolutionDraftLang,
   clearTestsDraft,
   makeDraftKey,
   readSolutionDraft,
@@ -456,6 +457,8 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
   restoreDismissed = signal(false);
   /** What loaded solutions replaced, oldest first within a language. */
   private beforeSolution = signal<JsDraftCode[]>([]);
+  /** The last solution loaded in each language, as it came: as long as it is there, the editor holds nothing own. */
+  private loadedSolution: JsDraftCode[] = [];
   canRevertToUserCode = computed(() => this.beforeSolution().length > 0);
   restoreBannerIsSolutionContext = computed(
     () => this.viewingSolution() || this.canRevertToUserCode()
@@ -472,8 +475,14 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     this.decisionGraphPopupOpen.set(false);
   }
 
-  private clearSolutionDraftSnapshot(): void {
+  /** Memory only: what is stored beside a draft stays with it. */
+  private forgetSolutionDraftSnapshot(): void {
     this.beforeSolution.set([]);
+    this.loadedSolution = [];
+  }
+
+  private clearSolutionDraftSnapshot(): void {
+    this.forgetSolutionDraftSnapshot();
     const storageKey = this.storageKeyFor(this.question);
     if (storageKey) clearSolutionDraft(storageKey);
   }
@@ -487,14 +496,20 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     const [first, ...later] = this.beforeSolution();
     const storageKey = this.storageKeyFor(this.question);
     if (!first || !storageKey) return;
-    writeSolutionDraft(storageKey, { ...first, later, viewingSolution: this.viewingSolution() });
+    writeSolutionDraft(storageKey, {
+      ...first, later, loaded: this.loadedSolution, viewingSolution: this.viewingSolution(),
+    });
   }
 
   /** The user's own code from before "Load into editor" survives a refresh and a look at an older draft. */
   private restoreSolutionDraftSnapshot(storageKey: string): void {
+    this.forgetSolutionDraftSnapshot();
     const stored = readSolutionDraft(storageKey);
     if (!stored) return;
     this.beforeSolution.set([{ lang: stored.lang, code: stored.code }, ...(stored.later ?? [])]);
+    // A record from before `loaded` existed: the solution it speaks of is the code in the editor.
+    this.loadedSolution = stored.loaded
+      ?? (stored.viewingSolution ? [{ lang: this.jsLang(), code: this.editorContent() }] : []);
     if (stored.viewingSolution) this.viewingSolution.set(true);
   }
 
@@ -507,11 +522,10 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
   private captureSolutionDraftSnapshot(): void {
     const kept = this.beforeSolution();
     const lang = this.jsLang();
-    // One solution loaded over another replaces nothing of the person's own.
-    if (this.viewingSolution() && kept.at(-1)?.lang === lang) return;
+    const inLang = (item: JsDraftCode) => item.lang === lang;
     this.beforeSolution.set([
-      ...kept.filter((item) => item.lang !== lang),
-      ...keepBeforeSolution(kept.filter((item) => item.lang === lang), { lang, code: this.editorContent() }),
+      ...kept.filter((item) => !inLang(item)),
+      ...keepBeforeSolution(kept.filter(inLang), { lang, code: this.editorContent() }, this.loadedSolution.find(inLang)),
     ]);
     this.persistSolutionDraftSnapshot();
   }
@@ -549,8 +563,10 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     }
 
     this.codeChange.emit({ lang: targetLang, code: targetCode });
+    const loadedElsewhere = this.loadedSolution.filter((item) => item.lang !== targetLang);
     this.clearSolutionDraftSnapshot();
     this.beforeSolution.set(kept.filter((item) => item !== snapshot));
+    this.loadedSolution = loadedElsewhere;
     this.persistSolutionDraftSnapshot();
     this.restoredFromStorage.set(this.canRevertToUserCode());
     this.restoreDismissed.set(!this.canRevertToUserCode());
@@ -1093,8 +1109,8 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     const q = this.question as Question; if (!q) return;
     this.resetRunnerStateForQuestionChange();
     this.flushPendingTestsPersist();
-    // Memory only: the stored snapshot for this draft is restored below.
-    this.beforeSolution.set([]);
+    // The stored snapshot for this draft is restored below.
+    this.forgetSolutionDraftSnapshot();
     this.viewingSolution.set(false);
     this._hydrating = true;
     const { js: sJs, ts: sTs } = this.startersForBoth(q);
@@ -1528,8 +1544,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     await this.codeStore.saveJsAsync(activeKey, this.editorContent(), this.jsLang(), { allowEmpty: true }).catch(() => { });
 
     this._hydrating = true;
-    // Memory only: the snapshot stored for the draft being left stays with it.
-    this.beforeSolution.set([]);
+    this.forgetSolutionDraftSnapshot();
     this.exitSolutionMode();
     this.topTab.set('code');
     this.subTab.set('tests');
@@ -1603,8 +1618,8 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     const nextCode = (state?.hasUserCode ? state.code : state?.baseline) || starterForLang;
 
     await this.codeStore.saveJsAsync(toKey, nextCode, langToCopy, { force: true }).catch(() => { });
-    // The latest draft no longer holds a loaded solution, so there is nothing to revert from.
-    clearSolutionDraft(toKey);
+    // In this language the latest draft no longer holds a loaded solution, so there is nothing to revert from.
+    clearSolutionDraftLang(toKey, langToCopy);
 
     // If we were looking at an older draft, jump back to latest so the user sees the copied content.
     if (this.isViewingOlderVersion()) {
@@ -1614,7 +1629,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
 
     // We are already on latest → update editor in-place.
     this._hydrating = true;
-    this.clearSolutionDraftSnapshot();
+    this.restoreSolutionDraftSnapshot(toKey);
     this.editorContent.set(nextCode);
     this.testCode.set(this.testsFor(q, langToCopy));
     this.exitSolutionMode();
@@ -2303,7 +2318,10 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     if (runToken !== this.applySolutionToken) return;
 
     // Mark the solution banner visible (and remember it across refreshes)
-    this.setViewingSolution(true);
+    const lang = this.jsLang();
+    this.loadedSolution = [...this.loadedSolution.filter((item) => item.lang !== lang), { lang, code }];
+    this.viewingSolution.set(true);
+    this.persistSolutionDraftSnapshot();
     this.restoredFromStorage.set(true);
     this.restoreDismissed.set(false);
     this.refreshDecisionGraphDecorations();

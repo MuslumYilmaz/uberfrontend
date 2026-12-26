@@ -466,6 +466,18 @@ describe('CodeStorageService code kept beside a loaded solution', () => {
     });
   });
 
+  it('keeps the own files beside an edited solution that found no room, and stores both once there is some', async () => {
+    const put = spyOn(IDBObjectStore.prototype, 'put').and.throwError(new DOMException('full', 'QuotaExceededError'));
+    await service.setFrameworkBundleAsync(qid, 'react', solution, 'src/App.tsx', [ownFiles]);
+    expect(put).toHaveBeenCalled();
+    put.and.callThrough();
+    await service.saveFrameworkFileAsync(qid, 'react', 'src/App.tsx', 'export default () => "edited";', { allowEmpty: true });
+
+    const stored = await reloaded().initFrameworkAsync(qid, 'react', files);
+    expect(stored.files).toEqual({ ...solution, 'src/App.tsx': 'export default () => "edited";' });
+    expect(stored.beforeSolution).toEqual([ownFiles]);
+  });
+
   it('puts the own files back without a copy beside them, each still with its starter to compare to', async () => {
     await service.setFrameworkBundleAsync(qid, 'react', solution, 'src/App.tsx', [ownFiles]);
     await service.setFrameworkBundleAsync(qid, 'react', ownFiles, 'src/App.tsx');

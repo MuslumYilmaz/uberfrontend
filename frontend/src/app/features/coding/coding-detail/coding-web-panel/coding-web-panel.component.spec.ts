@@ -404,7 +404,6 @@ describe('CodingWebPanelComponent attempt feedback', () => {
       first.onHtmlChange(own.html);
       first.onCssChange(own.css);
       await first.applySolution({ html: '<main>Solution</main>', css: 'main { gap: 1rem; }' });
-      expect(first.viewingSolution()).toBeTrue();
       first.onHtmlChange('<main>Solution, edited</main>');
       await leaveTask(first);
 
@@ -434,6 +433,20 @@ describe('CodingWebPanelComponent attempt feedback', () => {
 
       expect(code(panel)).toEqual(own);
       expect(panel.canRevertToUserCode()).toBeFalse();
+    });
+
+    it('is one step away after a look at one approach, a reload and a look at another', async () => {
+      const first = await openTask();
+      first.onHtmlChange(own.html);
+      first.onCssChange(own.css);
+      await first.applySolution({ html: '<main>First approach</main>', css: '' });
+      await leaveTask(first);
+
+      const second = await openTask();
+      await second.applySolution({ html: '<main>Second approach</main>', css: '' });
+      await second.revertToUserCodeFromBanner();
+      expect(code(second)).toEqual(own);
+      expect(second.canRevertToUserCode()).toBeFalse();
     });
 
     it('comes back after the edited solution that a second solution replaced, one step at a time', async () => {

@@ -39,6 +39,8 @@ export interface WebBundleV2 {
   css?: { code?: string; baseline?: string; updatedAt?: string; userCleared?: boolean };
   /** What loaded solutions took the place of, oldest first (see keepBeforeSolution). */
   beforeSolution?: WebPanes[];
+  /** The panes as the last solution was loaded into them. */
+  loadedSolution?: WebPanes;
   version: 'v2';
   updatedAt: string;
 }
@@ -386,10 +388,11 @@ export class CodeStorageService {
 
     const store = getJsStore();
     if (store) {
+      // First, so that this tab goes on from here even if the write finds no room (see readStored).
+      this.cacheSet(this.jsBundleCache, key, bundle);
       try {
         // Primary: IndexedDB
         await store.setItem(key, payload);
-        this.cacheSet(this.jsBundleCache, key, bundle);
         return;
       } catch {
         // Out of quota or a blocked store: nothing else to do.
@@ -533,9 +536,9 @@ export class CodeStorageService {
 
     const store = getWebStore();
     if (store) {
+      this.cacheSet(this.webBundleCache, key, bundle);
       try {
         await store.setItem(key, payload);
-        this.cacheSet(this.webBundleCache, key, bundle);
         return;
       } catch {
         // Out of quota or a blocked store: nothing else to do.
@@ -546,7 +549,7 @@ export class CodeStorageService {
   async initWebAsync(
     qidRaw: string | number,
     starters: { html: string; css: string }
-  ): Promise<{ html: string; css: string; restored: boolean; beforeSolution?: WebPanes[] }> {
+  ): Promise<{ html: string; css: string; restored: boolean; beforeSolution?: WebPanes[]; loadedSolution?: WebPanes }> {
     const qid = String(qidRaw);
     const key = V2_WEB_BUNDLE(qid);
     return this.enqueueBundleOp(key, async () => {
@@ -596,18 +599,21 @@ export class CodeStorageService {
       return {
         html: htmlInitial, css: cssInitial, restored,
         ...(bundle.beforeSolution ? { beforeSolution: bundle.beforeSolution } : {}),
+        ...(bundle.loadedSolution ? { loadedSolution: bundle.loadedSolution } : {}),
       };
     });
   }
 
   /**
    * Puts both panes in place of the draft. `beforeSolution` is what loaded solutions replaced, stored in the same
-   * write: the draft cannot be written over without it. Left out, nothing is kept.
+   * write: the draft cannot be written over without it. Left out, nothing is kept. `loadedSolution` is given when the
+   * panes hold a solution as it was loaded.
    */
   async setWebBundleAsync(
     qidRaw: string | number,
     panes: WebPanes,
-    beforeSolution: WebPanes[] = []
+    beforeSolution: WebPanes[] = [],
+    loadedSolution?: WebPanes | null
   ): Promise<void> {
     const qid = String(qidRaw);
     const key = V2_WEB_BUNDLE(qid);
@@ -625,6 +631,7 @@ export class CodeStorageService {
         html: pane('html'),
         css: pane('css'),
         ...(beforeSolution.length ? { beforeSolution } : {}),
+        ...(loadedSolution ? { loadedSolution } : {}),
         version: 'v2',
         updatedAt: now,
       });
@@ -683,8 +690,8 @@ export class CodeStorageService {
     await this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
       const stored = (await this.readStored(getWebStore(), this.webBundleCache, key)) || { version: 'v2', updatedAt: now } as WebBundleV2;
-      // A reset starts over: what loaded solutions replaced goes with it.
-      const { beforeSolution: _, ...cur } = stored;
+      // A reset starts over: loaded solutions and what they replaced go with it.
+      const { beforeSolution: _, loadedSolution: __, ...cur } = stored;
 
       const htmlBaseline = starters?.html ?? cur.html?.baseline ?? '';
       const cssBaseline = starters?.css ?? cur.css?.baseline ?? '';
@@ -750,9 +757,9 @@ export class CodeStorageService {
 
     const store = getNgStore();
     if (store) {
+      this.cacheSet(this.fwBundleCache, key, bundle);
       try {
         await store.setItem(key, payload);
-        this.cacheSet(this.fwBundleCache, key, bundle);
         return;
       } catch {
         // Out of quota or a blocked store: nothing else to do.
@@ -1165,6 +1172,7 @@ export class CodeStorageService {
     html: { code: string; baseline: string };
     css: { code: string; baseline: string };
     beforeSolution?: WebPanes[];
+    loadedSolution?: WebPanes;
     updatedAt: string;
   } | null> {
     const qid = String(qidRaw);
@@ -1174,6 +1182,7 @@ export class CodeStorageService {
       html: { code: String(bundle.html?.code ?? ''), baseline: String(bundle.html?.baseline ?? '') },
       css: { code: String(bundle.css?.code ?? ''), baseline: String(bundle.css?.baseline ?? '') },
       ...(bundle.beforeSolution ? { beforeSolution: bundle.beforeSolution } : {}),
+      ...(bundle.loadedSolution ? { loadedSolution: bundle.loadedSolution } : {}),
       updatedAt: String(bundle.updatedAt ?? ''),
     };
   }
