@@ -1268,6 +1268,7 @@
 
       <app-premium-task-card
         [checks]="lockedChecks()"
+        [explainFailure]="hasExplainFailure()"
         [approaches]="lockedApproaches()"
         [followUp]="lockedFollowUp()"
         [priceLine]="lockedPriceLine()"
@@ -1336,19 +1337,21 @@
               <svg class="locked-lock locked-lock--lg" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             </span>
             <p class="locked-overlay__text">
-              <b>The editor, the checks and Explain failure open with Premium.</b>
+              <b>{{ hasExplainFailure() ? 'The editor, the checks and Explain failure open' : 'The editor and the checks open' }} with Premium.</b>
               <span>{{ lockedOverlayLine() }}</span>
             </p>
             <button faButton variant="primary" type="button" data-testid="coding-locked-overlay-cta" (click)="goToPricing('coding_locked', 'overlay')">Unlock with Premium</button>
             <!-- What Explain failure writes, shown on a free task's check so this page keeps no Premium check or hint
                  of its own; out of snippets so the sample never stands for this task. -->
-            <div class="locked-overlay__sample" data-testid="coding-locked-explain-sample" data-nosnippet>
-              <p class="locked-overlay__sample-label">Example from the free {{ explainSample.taskTitle }} task</p>
-              <p class="locked-overlay__sample-check">
-                <span class="locked-overlay__sample-x" aria-hidden="true">✕</span><span class="locked-sr">Failing check: </span>{{ explainSample.check }}
-              </p>
-              <p class="locked-overlay__sample-hint"><b>{{ explainSample.title }}.</b> {{ explainSample.why }}</p>
-            </div>
+            @if (hasExplainFailure()) {
+              <div class="locked-overlay__sample" data-testid="coding-locked-explain-sample" data-nosnippet>
+                <p class="locked-overlay__sample-label">Example from the free {{ explainSample.taskTitle }} task</p>
+                <p class="locked-overlay__sample-check">
+                  <span class="locked-overlay__sample-x" aria-hidden="true">✕</span><span class="locked-sr">Failing check: </span>{{ explainSample.check }}
+                </p>
+                <p class="locked-overlay__sample-hint"><b>{{ explainSample.title }}.</b> {{ explainSample.why }}</p>
+              </div>
+            }
           </div>
         </div>
       </div>

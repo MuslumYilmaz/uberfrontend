@@ -704,18 +704,21 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     const q = this.question();
     return q ? freeSiblingLink(this.relatedCandidates(), q.tags ?? [], this.tech, q.id) : null;
   });
-  /** Under the results frame: how many checks there are and that a red one explains itself. */
+  /** Under the results frame: how many checks there are and what a red one says. */
   lockedResultsLine = computed(() => {
     const count = this.lockedChecks().length;
-    const explain = 'A failing check comes with Explain failure: why it failed and what to change.';
+    const explain = this.hasExplainFailure()
+      ? 'A failing check comes with Explain failure: why it failed and what to change.'
+      : 'A failing check says what failed.';
     if (!count) return explain;
     if (count === 1) return `One check, shown above. ${explain}`;
     return `${capitalizeWord(numberWord(count))} checks, one shown. ${explain}`;
   });
   lockedOverlayLine = computed(() => {
     const count = this.lockedChecks().length;
-    if (!count) return 'Your code runs against the checks; a red one explains itself.';
-    return `Your code runs against the ${count === 1 ? 'check' : `${numberWord(count)} checks`}; a red one explains itself.`;
+    const red = this.hasExplainFailure() ? 'a red one explains itself' : 'a red one says what failed';
+    if (!count) return `Your code runs against the checks; ${red}.`;
+    return `Your code runs against the ${count === 1 ? 'check' : `${numberWord(count)} checks`}; ${red}.`;
   });
 
   // ✅ UI solved: only true when authenticated
@@ -4130,6 +4133,8 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
   isWebTech(): boolean { return this.tech === 'html' || this.tech === 'css'; }
   isHtmlTech(): boolean { return this.tech === 'html'; }
   isFrameworkTech(): boolean { return this.tech === 'angular' || this.tech === 'react' || this.tech === 'vue'; }
+  /** Explain failure is part of the JavaScript editor. The others show the check's failed step and its reason. */
+  hasExplainFailure(): boolean { return !this.isFrameworkTech() && !this.isWebTech(); }
 
   interviewQuestionsHubRoute(): any[] {
     return [this.interviewQuestionsHubPath()];

@@ -671,7 +671,13 @@ test.describe('production/SSR public remediation smoke', () => {
       await expect(page.getByTestId('premium-task-card-checks')).toContainText(
         new RegExp(`^${lockedCase.checks} checks? that runs? on your code: “`),
       );
-      await expect(page.getByTestId('premium-task-card-explain')).toContainText('Explain failure');
+      // Only the JavaScript editor has Explain failure, so only its tasks may sell it.
+      if (lockedCase.path.startsWith('/javascript/')) {
+        await expect(page.getByTestId('premium-task-card-explain')).toContainText('Explain failure');
+        await expect(page.getByTestId('coding-locked-explain-sample')).toBeVisible();
+      } else {
+        await expect(page.locator('.locked-shell')).not.toContainText(/explain failure|explains itself/i);
+      }
       const unlockCta = page.getByTestId('premium-task-card-cta');
       await expect(unlockCta).toHaveText('Unlock with Premium');
       const ctaTop = (await unlockCta.boundingBox())!.y;

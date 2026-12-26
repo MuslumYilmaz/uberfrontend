@@ -40,10 +40,12 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
             <span class="premium-task-card__text"><b>{{ checkCount() }}</b> that {{ checks().length === 1 ? 'runs' : 'run' }} on your code: “{{ checks()[0] }}”@if (moreChecks().length) { and {{ moreChecksWord() }} more <span class="premium-task-card__sr">Premium checks.</span><span class="premium-task-card__blur" data-nosnippet aria-hidden="true">@for (fragment of moreChecks(); track $index; let last = $last) {<span class="premium-locked">{{ fragment }}</span>@if (!last) {<span class="premium-task-card__dot"> · </span>}}</span>}</span>
           </li>
         }
-        <li class="premium-task-card__row" data-testid="premium-task-card-explain">
-          <svg class="premium-task-card__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
-          <span class="premium-task-card__text"><b>Explain failure</b> on every red check: why it failed and what to change</span>
-        </li>
+        @if (explainFailure()) {
+          <li class="premium-task-card__row" data-testid="premium-task-card-explain">
+            <svg class="premium-task-card__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+            <span class="premium-task-card__text"><b>Explain failure</b> on every red check: why it failed and what to change</span>
+          </li>
+        }
         @if (approaches().length) {
           <li class="premium-task-card__row" data-testid="premium-task-card-approaches">
             <svg class="premium-task-card__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
@@ -78,6 +80,8 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 export class PremiumTaskCardComponent {
   /** Every check's name, in run order; only the first is shown in clear. */
   readonly checks = input<readonly string[]>([]);
+  /** Whether the task's editor has Explain failure; only the JavaScript editor does. */
+  readonly explainFailure = input(true);
   /** Solution approach titles, without their numbering. */
   readonly approaches = input<readonly string[]>([]);
   /** The follow-up guide's title at the company a visitor sees open, when its guide has one. */

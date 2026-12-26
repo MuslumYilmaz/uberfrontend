@@ -378,11 +378,11 @@ describe('CodingDetailComponent', () => {
     const freeSibling = () => ({ ...makeDeferredPromiseQuestion(), id: 'js-debounce', title: 'Debounce Function', access: 'free' });
     const text = (element: Element | null | undefined) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
-    async function renderLocked(question: any) {
+    async function renderLocked(question: any, tech: 'javascript' | 'react' | 'html' = 'javascript') {
       const fixture = TestBed.createComponent(CodingDetailComponent);
       const component = fixture.componentInstance;
       component.questionId = question.id;
-      component.questionTech = 'javascript';
+      component.questionTech = tech;
       questionService.loadQuestions.and.returnValue(of([question, freeSibling()] as any));
       spyOn(component as any, 'resolveSolutionAsset').and.resolveTo({ files: {}, initialPath: '' });
       fixture.detectChanges();
@@ -459,6 +459,34 @@ describe('CodingDetailComponent', () => {
       expect(all).not.toContain('View pricing');
       expect(host.querySelector('app-locked-preview')).toBeNull();
       expect(host.querySelector('[data-testid="coding-workspace-panel"]')).toBeNull();
+    });
+
+    it('promises Explain failure only on tasks whose editor has it', async () => {
+      taskEvidence.load.and.returnValue(of(null));
+      const named = (host: HTMLElement) => /explain failure|explains itself/i.test(text(host));
+      const overlay = (host: HTMLElement) => Array.from(host.querySelectorAll('.locked-overlay__text > *'), text);
+      const resultsLine = (host: HTMLElement) => text(host.querySelector('.locked-results__line'));
+
+      for (const tech of ['react', 'html'] as const) {
+        const question = { ...lockedQuestion(), id: `spec-locked-${tech}`, technology: tech, tests: '', frameworkTests: [{ name: 'opens the dialog' }, { name: 'closes it' }] };
+        const { host } = await renderLocked(question, tech);
+        expect(host.querySelector('[data-testid="coding-locked-page"]')).withContext(tech).not.toBeNull();
+        expect(named(host)).withContext(tech).toBeFalse();
+        expect(host.querySelector('[data-testid="coding-locked-explain-sample"]')).withContext(tech).toBeNull();
+        expect(overlay(host)).withContext(tech).toEqual([
+          'The editor and the checks open with Premium.',
+          'Your code runs against the two checks; a red one says what failed.',
+        ]);
+        expect(resultsLine(host)).withContext(tech).toBe('Two checks, one shown. A failing check says what failed.');
+      }
+
+      const { host } = await renderLocked(lockedQuestion());
+      expect(host.querySelector('[data-testid="premium-task-card-explain"]')).not.toBeNull();
+      expect(overlay(host)).toEqual([
+        'The editor, the checks and Explain failure open with Premium.',
+        'Your code runs against the five checks; a red one explains itself.',
+      ]);
+      expect(resultsLine(host)).toBe('Five checks, one shown. A failing check comes with Explain failure: why it failed and what to change.');
     });
 
     it('names the saved plan only under a task of its own framework, and never a plan that is not there', async () => {
