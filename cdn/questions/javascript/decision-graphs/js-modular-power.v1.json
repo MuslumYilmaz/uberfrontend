@@ -1,0 +1,151 @@
+{
+  "questionId": "js-modular-power",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function starNumber(seed, time, count) {\n  const size = BigInt(count);\n  let factor = BigInt(seed) % size;\n  let left = BigInt(time);\n  let result = 1n % size;\n\n  while (left > 0n) {\n    if (left % 2n === 1n) result = (result * factor) % size;\n    factor = (factor * factor) % size;\n    left /= 2n;\n  }\n\n  return Number(result);\n}\n",
+      "nodes": [
+        {
+          "id": "d1-one-number-type-inside",
+          "title": "Use one number type inside",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const size = BigInt(count);"
+          },
+          "why": "All three values become BigInts before the first calculation. A product of two BigInts keeps every digit, and no line mixes the two types.",
+          "alternative": "Stay with Numbers and use BigInt only for each product.",
+          "tradeoff": "It is exact too, but every product needs its own conversions. When one of them is missing, digits get lost without an error."
+        },
+        {
+          "id": "d2-remainder-of-the-seed",
+          "title": "Reduce the seed first",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "let factor = BigInt(seed) % size;"
+          },
+          "why": "The remainder of a product stays the same when a factor is replaced by its own remainder. So the loop can start with a number below count.",
+          "alternative": "Start with the seed itself.",
+          "tradeoff": "With BigInt the result is the same, because the first round reduces it. With Numbers, a large seed would lose digits at once."
+        },
+        {
+          "id": "d3-remainder-of-1",
+          "title": "Start with the remainder of 1",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "let result = 1n % size;"
+          },
+          "why": "For a time of 0 the loop never runs, and this value is the answer: 0 for a count of 1, and 1 for every other count.",
+          "alternative": "Start with 1n and add an if for a count of 1.",
+          "tradeoff": "It works, but it is one more special case that has to be remembered."
+        },
+        {
+          "id": "d4-one-round-for-each-binary-digit",
+          "title": "One round for each binary digit",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "while (left > 0n) {"
+          },
+          "why": "A minute of today has 41 binary digits, so 41 rounds are enough. The factor stands for the powers 1, 2, 4, 8 and so on.",
+          "alternative": "One round for each step of the power.",
+          "tradeoff": "It is easier to read, but a minute of today would need 1.8 trillion rounds."
+        },
+        {
+          "id": "d5-multiply-where-the-digit-is-1",
+          "title": "Multiply where the digit is 1",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "if (left % 2n === 1n) result = (result * factor) % size;"
+          },
+          "why": "The binary digits say which squares make up the power. For a time of 13, which is 1101, these are the powers 8, 4 and 1.",
+          "alternative": "Read the digits from the left: square the result, then multiply it by the seed where the digit is 1.",
+          "tradeoff": "It is the same amount of work, but the digits have to be known first, for example from time.toString(2)."
+        },
+        {
+          "id": "d6-remainder-after-every-product",
+          "title": "Take the remainder after every product",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "factor = (factor * factor) % size;"
+          },
+          "why": "The factor stays below count, so the next product is as cheap as this one.",
+          "alternative": "Calculate the whole power and take one remainder at the end.",
+          "tradeoff": "It is one short line, but the power of a minute of today would have trillions of digits. The engine throws a RangeError."
+        },
+        {
+          "id": "d7-convert-back-at-the-end",
+          "title": "Convert back at the end",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "return Number(result);"
+          },
+          "why": "The caller expects a Number. The result is smaller than count, so the conversion is exact.",
+          "alternative": "Return the BigInt.",
+          "tradeoff": "Every caller would have to convert it before a comparison with === and before JSON.stringify."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// The remainder of a + b. Both are smaller than count, and nothing here ever passes count.\nfunction add(a, b, count) {\n  return a < count - b ? a + b : a - (count - b);\n}\n\n// The remainder of a * b, put together from sums.\nfunction multiply(a, b, count) {\n  let sum = 0;\n  while (b > 0) {\n    if (b % 2 === 1) sum = add(sum, a, count);\n    a = add(a, a, count);\n    b = Math.floor(b / 2);\n  }\n  return sum;\n}\n\nexport default function starNumber(seed, time, count) {\n  let factor = seed % count;\n  let left = time;\n  let result = 1 % count;\n\n  while (left > 0) {\n    if (left % 2 === 1) result = multiply(result, factor, count);\n    factor = multiply(factor, factor, count);\n    left = Math.floor(left / 2);\n  }\n\n  return result;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-compare-before-the-sum",
+          "title": "Compare before you add",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "return a < count - b ? a + b : a - (count - b);"
+          },
+          "why": "The sum of two remainders can be almost twice as large as count. When count is close to the limit, a Number cannot hold that exactly. This line never builds a number above count.",
+          "alternative": "(a + b) % count",
+          "tradeoff": "It is shorter, but it is exact only for a count up to about half of Number.MAX_SAFE_INTEGER."
+        },
+        {
+          "id": "d2-a-product-made-of-sums",
+          "title": "Build the product from sums",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "if (b % 2 === 1) sum = add(sum, a, count);"
+          },
+          "why": "a is doubled in every round and added where the binary digit of b is 1. Every step is a small sum, so no digit gets lost.",
+          "alternative": "(a * b) % count",
+          "tradeoff": "It is one step in place of up to 106, but it can lose digits when count is above about 94.9 million."
+        },
+        {
+          "id": "d3-halve-with-a-division",
+          "title": "Halve with a division",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "b = Math.floor(b / 2);"
+          },
+          "why": "Math.floor(b / 2) is exact for every whole number up to Number.MAX_SAFE_INTEGER.",
+          "alternative": "b >>= 1",
+          "tradeoff": "It is shorter, but the operator works with 32 bits, and b can have 53."
+        },
+        {
+          "id": "d4-the-same-loop-for-the-power",
+          "title": "Use the same loop for the power",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "if (left % 2 === 1) result = multiply(result, factor, count);"
+          },
+          "why": "This is the loop of approach 1 with multiply for every product. The loop in multiply has the same shape, so whoever understands one of them understands both.",
+          "alternative": "Write one helper that runs the loop, and give it add or multiply.",
+          "tradeoff": "The loop stands there only once, but the reader has to keep two meanings of it apart."
+        }
+      ]
+    }
+  }
+}

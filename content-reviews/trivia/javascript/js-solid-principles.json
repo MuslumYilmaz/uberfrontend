@@ -1,0 +1,163 @@
+{
+  "contentId": "js-solid-principles",
+  "tech": "javascript",
+  "query": "SOLID principles in React",
+  "reviewedAt": "2026-12-25",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "No GreatFrontEnd question or page on SOLID was found: a web search limited to the site returned none, and our audit of 2026-10-11, which compares its quiz list with our topics, does not mention one. The site itself could not be opened for this review. Its open handbook on GitHub names one of the five, in a single line that tells the reader to follow the open-closed principle when designing a component, and links to an encyclopedia for the rest. There is no explanation to compare with."
+  },
+  "competitors": [
+    {
+      "label": "Robert C. Martin, Clean Coder Blog: Solid Relevance",
+      "url": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html",
+      "category": "canonical_docs",
+      "selectionReason": "The author of the set goes through all five letters once more, in one paragraph each, as an answer to somebody who asks whether they still belong in an interview. It is the nearest thing to an official text on SOLID.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The post gives the best short wording of each letter and says plainly that the L is about subtypes and not about inheritance. It also answers the objection that simple code is enough, which our page does not argue, so followUpConfusion stays a tie. It has no code at all, and its examples are business rules, databases and services. Our page takes one copy button through five requests, shows a format that crashes on an empty list together with a half repair and two sound ones, and gives a pattern for the question about the reader's own code.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Changes to the button come from the designers.",
+          "The pantry has items but no recipe",
+          "copying goes through a function of the phone"
+        ],
+        "actionableExamples": [
+          "`withTotal` asks for more, a list with at least one item.",
+          "This repair keeps the whole promise:",
+          "\"We break [letter] in [place]. It costs us [problem].\""
+        ]
+      },
+      "theirStrengths": [
+        "Puts each letter into one sentence that can be quoted, by the person who collected the five.",
+        "Takes the strongest criticism of SOLID seriously, that one should just write simple code, and answers it letter by letter."
+      ],
+      "theirGaps": [
+        "No code and no frontend case; a reader who has to show the L in code is left alone.",
+        "Nothing on where a principle is overdone or on how to judge one's own project."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of business rules apart from the user interface, of SQL apart from protocols, and of writing to a file, a printer or a screen in the same way; no component and no browser."
+        ],
+        "actionableExamples": [
+          "Has no code block; every letter gets one quoted sentence and one or two paragraphs of argument."
+        ],
+        "followUpConfusion": [
+          "Corrects the belief that the L is about inheritance, explains why a small interface still matters when unused methods are never called, and discusses whether the principles are out of date."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a follow-up on whether SOLID is out of date, with the objection that simple code is enough and a two-sentence answer, since the post argues this point and our page only shows where each letter goes too far."
+        ]
+      }
+    },
+    {
+      "label": "clean-code-typescript: SOLID",
+      "url": "https://github.com/labs42io/clean-code-typescript#solid",
+      "category": "tutorial_reference",
+      "selectionReason": "A widely copied guide to clean TypeScript with a section for each of the five letters, each with a bad and a good version in code.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It shows a bad and a good version for every letter, which our page does only for the button and for the L, so actionableExamples stays a tie. Its cases are user settings, an HTTP client, a square that is a rectangle, a printer and a report reader, five separate ones and none from a frontend. It does not say how such a mistake gets past the compiler, what the letters become without classes, or when to stop. Our page keeps one small feature for all five and takes the square only for the question about classes. It says for both broken subtypes why the strict type checker is silent, and names a sign of overdoing for each letter.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The list should also be copied as a checklist",
+          "and we keep getting merge conflicts in it"
+        ],
+        "followUpConfusion": [
+          "TypeScript reports nothing, even with `strict`.",
+          "The strict setting `strictFunctionTypes` leaves methods out.",
+          "Injection means that something is passed in.",
+          "expecting every format to behave the same"
+        ]
+      },
+      "theirStrengths": [
+        "Every letter has a before and an after in TypeScript, so a reader can compare the two at a glance.",
+        "Says that dependency inversion and dependency injection are related but not the same."
+      ],
+      "theirGaps": [
+        "All five examples are classes, and none is a component, a prop or a hook.",
+        "The adapter in the good version for O does not compile, because TypeScript does not allow async on an abstract method."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "User settings with a credential check, an HTTP requester with two adapters, rectangles and squares, printers with fax and scan, and a report reader for XML and JSON."
+        ],
+        "actionableExamples": [
+          "Ten code blocks for five letters, always a bad one and a good one, with most method bodies left out."
+        ],
+        "followUpConfusion": [
+          "Explains the L with a formal and an informal definition and sends the reader to a container for D; silent on the type checker, on code without classes and on overdoing."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a three-line version of the component with the if for each format above the list of format objects, since the guide shows the worse code next to the better one for O and our page only describes the if."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "DevEnigma: SOLID Principles in React",
+      "url": "https://carefree-ladka.github.io/dev.enigma/docs/Frontend/Frameworks-Libraries/React/SOLIDPrinciples",
+      "category": "interview_prep",
+      "selectionReason": "Interview notes for frontend developers with a page on exactly this query. A web search for the query and for the L in React returned the site both times.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It shows a bad and a good React version for each letter, among them a dashboard that is split in two and a list that gets its API passed in, so actionableExamples stays a tie. Its L is an animal that cannot speak, and it closes with lists of good habits. It does not say why a change would hurt the bad version, how the mistake gets past TypeScript, or when to leave a principle out. Our page gives each letter a request that forces the change, and answers the question that follows in an interview, which of the five the candidate's own code follows.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "we added one object and one entry in the list, and left the component alone",
+          "The backend team changes it for the API, the designers for the timer and support for the comments"
+        ],
+        "followUpConfusion": [
+          "a subtype must not ask for more than its base type, and it must not promise less",
+          "It does not read the comment.",
+          "files of one line that a single component imports"
+        ]
+      },
+      "theirStrengths": [
+        "Every letter is shown on React components, with the worse version first.",
+        "Its example for D passes the API into a hook, a form that our page names in a table and does not show."
+      ],
+      "theirGaps": [
+        "The example for the L is an animal that throws, without a caller that breaks and without a word on what TypeScript sees.",
+        "No origin of the principles, no other principle, and no sign of when one of them is overdone."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A dashboard with a user and orders, a button with three looks, a profile with address and payment data, and a list of users from an API; each case stands alone and none says who asked for the change."
+        ],
+        "actionableExamples": [
+          "Ten short blocks, a bad and a good one for each letter, some with the handlers left empty."
+        ],
+        "followUpConfusion": [
+          "Ends with general lists on organising components, props, state and tests; no follow-up question is answered."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Show the hook form of D in code, a useCopy hook that gets the copy function as its argument, since their page passes an API into a hook and our table only names it."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

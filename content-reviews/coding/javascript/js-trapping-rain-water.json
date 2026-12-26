@@ -1,0 +1,55 @@
+{
+  "id": "js-trapping-rain-water",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "3ed8fba9ed7ee573599441b9f4948e3b968e1c0046aaf561112ed2f7de9f49a2",
+  "pageHash": "1e110911c8d0038eb8a80a50a221506d71d1ef00b5bbcaed237677bd6c61d35e",
+  "checksHash": "05e03b2d64458b6af78d7521caac3e949824a7010d53235a34f5903ebe5f2a9d",
+  "reviewedAt": "2026-12-26",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Slow solutions on a copy of the list do not show in the read count, so the long lists have to stop them. Two of the three did not finish within 120 seconds (a4-3, a4-5). The third passes the review, which has no time limit for a single check (a4-4); it needs 3.9 seconds here, and the site stops a check after about a second. A slow solution on the given list fails two checks on purpose, so that the long lists never start."
+  }
+}

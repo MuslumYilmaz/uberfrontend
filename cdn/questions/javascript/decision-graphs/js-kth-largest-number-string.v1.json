@@ -1,0 +1,169 @@
+{
+  "questionId": "js-kth-largest-number-string",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Puts the higher of two bids first.\nfunction highestFirst(a, b) {\n  if (a.length !== b.length) {\n    return b.length - a.length;\n  }\n  if (a === b) {\n    return 0;\n  }\n  return a > b ? -1 : 1;\n}\n\nexport default function lowestWinningBid(bids, copies) {\n  const ranking = [...bids].sort(highestFirst);\n  return ranking[copies - 1];\n}\n",
+      "nodes": [
+        {
+          "id": "d1-the-length-decides-first",
+          "title": "Let the number of digits decide first",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "if (a.length !== b.length) {"
+          },
+          "why": "No bid starts with a 0, so the bid with more digits is always the higher one. A string knows its length, so no digit has to be read here.",
+          "alternative": "Compare the two strings with > right away.",
+          "tradeoff": "Text is compared from the left, so '95' would count as higher than '100'."
+        },
+        {
+          "id": "d2-equal-bids-give-zero",
+          "title": "Say that two bids are equal",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (a === b) {"
+          },
+          "why": "sort can ask about two equal bids in either order, and both answers have to fit together. With 0, equal bids stay in the order in which they came in.",
+          "alternative": "Leave this check out and return 1 for equal bids.",
+          "tradeoff": "The result of this task would be the same, but the function would say that each of the two bids comes after the other one."
+        },
+        {
+          "id": "d3-text-for-equally-long-bids",
+          "title": "Compare equally long bids as text",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "return a > b ? -1 : 1;"
+          },
+          "why": "The first digit that differs decides, for text and for numbers of the same length alike. It works for any number of digits.",
+          "alternative": "Convert both bids with BigInt here.",
+          "tradeoff": "The order is the same, but every comparison then reads all digits of both bids."
+        },
+        {
+          "id": "d4-sort-a-copy",
+          "title": "Sort a copy of the list",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "const ranking = [...bids].sort(highestFirst);"
+          },
+          "why": "sort changes the list on which it is called, and the auction page still needs the bids in the order in which they came in.",
+          "alternative": "Call sort on bids itself, without a copy.",
+          "tradeoff": "The function would return the right bid, but the page would show the bids in another order afterwards."
+        },
+        {
+          "id": "d5-the-index-of-the-last-copy",
+          "title": "Read the bid that gets the last copy",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "return ranking[copies - 1];"
+          },
+          "why": "The highest bid has index 0, so the bid for the last copy has index copies - 1. Equal bids have an index each, so they are counted one by one.",
+          "alternative": "Sort from low to high and read index bids.length - copies.",
+          "tradeoff": "It works as well, but a reader has to count from the end of the list."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// Puts the higher of two amounts first. sort() needs a number here, and b - a would be a BigInt.\nfunction highestFirst(a, b) {\n  if (a === b) {\n    return 0;\n  }\n  return a > b ? -1 : 1;\n}\n\nexport default function lowestWinningBid(bids, copies) {\n  const amounts = bids.map((bid) => BigInt(bid));\n  amounts.sort(highestFirst);\n  return String(amounts[copies - 1]);\n}\n",
+      "nodes": [
+        {
+          "id": "d1-return-a-sign",
+          "title": "Return a number, not the difference",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "return a > b ? -1 : 1;"
+          },
+          "why": "sort needs a number and reads only its sign. The operator > works for BigInts, and -1 or 1 says who comes first.",
+          "alternative": "Return b - a, as for numbers.",
+          "tradeoff": "The difference of two BigInts is a BigInt, and sort throws a TypeError. Number(b - a) would work, because its sign is always right."
+        },
+        {
+          "id": "d2-convert-once",
+          "title": "Convert every bid once",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "const amounts = bids.map((bid) => BigInt(bid));"
+          },
+          "why": "One conversion for each bid is enough for the whole sort. map returns a new list, so bids stays as it is.",
+          "alternative": "Convert both bids inside the comparison function.",
+          "tradeoff": "The order is the same. For 1,000 bids, that makes about 17,000 conversions instead of 1,000."
+        },
+        {
+          "id": "d3-back-to-text",
+          "title": "Write the amount as text again",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "return String(amounts[copies - 1]);"
+          },
+          "why": "The task asks for a string. No bid starts with a 0, so the text has the same digits as the bid in the list.",
+          "alternative": "Keep the string next to its amount and return the string.",
+          "tradeoff": "It needs an object for each bid. In return, it would still be right if a bid could start with a 0."
+        }
+      ]
+    },
+    "approach3": {
+      "language": "javascript",
+      "code": "function isHigher(a, b) {\n  return a.length === b.length ? a > b : a.length > b.length;\n}\n\nexport default function lowestWinningBid(bids, copies) {\n  // The bids that win so far, from the highest to the lowest.\n  const winners = [];\n  for (const bid of bids) {\n    // Go up from the lowest winner to the place of this bid.\n    let place = winners.length;\n    while (place > 0 && isHigher(bid, winners[place - 1])) {\n      place -= 1;\n    }\n    winners.splice(place, 0, bid);\n    if (winners.length > copies) {\n      winners.pop();\n    }\n  }\n  return winners[copies - 1];\n}\n",
+      "nodes": [
+        {
+          "id": "d1-only-the-winners",
+          "title": "Keep only the bids that win so far",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "const winners = [];"
+          },
+          "why": "A bid that has lost its copy never gets it back, because further bids can only push the lowest winner up. So nobody has to remember it.",
+          "alternative": "Sort all bids.",
+          "tradeoff": "Less code, and better for many copies. But it also puts all the losing bids in order, and nobody asks for that."
+        },
+        {
+          "id": "d2-start-at-the-lowest-winner",
+          "title": "Start at the lowest winner",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "while (place > 0 && isHigher(bid, winners[place - 1])) {"
+          },
+          "why": "With few copies and many bids, most bids lose. They are done after one comparison.",
+          "alternative": "Start at the highest winner and go down.",
+          "tradeoff": "A losing bid would then be compared with all winners before it is out."
+        },
+        {
+          "id": "d3-put-it-in-its-place",
+          "title": "Keep the winners in order",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "winners.splice(place, 0, bid);"
+          },
+          "why": "The last entry is the lowest winner after every bid, and this is the one that the next bid has to beat.",
+          "alternative": "A heap with the lowest winner on top.",
+          "tradeoff": "It needs fewer steps when there are thousands of copies. JavaScript has no heap of its own, so you would have to write one."
+        },
+        {
+          "id": "d4-drop-the-last-one",
+          "title": "Take out the bid that gets no copy",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "if (winners.length > copies) {"
+          },
+          "why": "The list never holds more than one bid too many, however long the auction runs.",
+          "alternative": "Keep all bids in the list and read the right index at the end.",
+          "tradeoff": "The answer is the same, but every bid would then have to find its place among all the bids before it."
+        }
+      ]
+    }
+  }
+}

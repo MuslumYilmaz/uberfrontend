@@ -1,0 +1,58 @@
+{
+  "id": "js-number-warm-ups",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "9d3818bbc59ddad020149d52151c0177954c443338b1147dd9b3139f01d14705",
+  "pageHash": "2c1fc820e51b9ee67088cb98d086f8e9c9c9246031a5b2623140c36512c535ad",
+  "checksHash": "f8b9cfd8eea8e3a0d978ed7d4667748396335eebfbbaeb2b3b37cb3e2259cdba",
+  "reviewedAt": "2026-12-26",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 0
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "All wrong variants fail, one of them in other checks than the one written for it (a4-7). Eight fair solutions play the long game of FactorLog in 2 to 97 ms, so the limit of one second leaves much room. One correct block search with slow inner loops (a3-1) needs about 1.6 seconds and misses the limit that the page states. Both hints for findPair were corrected after the review.",
+    "A4": "All wrong variants fail, one of them in other checks than the one written for it (a4-7). Eight fair solutions play the long game of FactorLog in 2 to 97 ms, so the limit of one second leaves much room. One correct block search with slow inner loops (a3-1) needs about 1.6 seconds and misses the limit that the page states. Both hints for findPair were corrected after the review.",
+    "C3": "All wrong variants fail, one of them in other checks than the one written for it (a4-7). Eight fair solutions play the long game of FactorLog in 2 to 97 ms, so the limit of one second leaves much room. One correct block search with slow inner loops (a3-1) needs about 1.6 seconds and misses the limit that the page states. Both hints for findPair were corrected after the review.",
+    "C4": "All wrong variants fail, one of them in other checks than the one written for it (a4-7). Eight fair solutions play the long game of FactorLog in 2 to 97 ms, so the limit of one second leaves much room. One correct block search with slow inner loops (a3-1) needs about 1.6 seconds and misses the limit that the page states. Both hints for findPair were corrected after the review."
+  }
+}

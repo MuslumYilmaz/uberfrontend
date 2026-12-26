@@ -5605,7 +5605,9 @@
       "tesla",
       "bloomberg",
       "coinbase",
-      "deel"
+      "deel",
+      "goldman-sachs",
+      "expedia"
     ],
     "sources": [
       {
@@ -17485,7 +17487,8 @@
       "binance",
       "airwallex",
       "coinbase",
-      "deel"
+      "deel",
+      "goldman-sachs"
     ],
     "sources": [
       {
@@ -64891,6 +64894,9 @@
       "testing",
       "debugging"
     ],
+    "companies": [
+      "expedia"
+    ],
     "description": {
       "summary": "Four pull requests are open on a small React and TypeScript page, and an AI reviewer has commented on each. Decide for each one whether it can merge, and whether the comment is right. Then repair the code and compare with a sample review. The pull requests and the comments were written in advance, so no assistant runs on this page.",
       "specs": {
@@ -84506,6 +84512,3905 @@
             "type": "expectCount",
             "selector": ".open-at-the-stop[hidden]",
             "count": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "react-login-form",
+    "title": "React Login Form: Validation, One Request at a Time and a Clear Error",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 30,
+    "tags": [
+      "react",
+      "typescript",
+      "forms",
+      "validation",
+      "authentication",
+      "async",
+      "error-handling",
+      "loading-states",
+      "focus",
+      "accessibility"
+    ],
+    "companies": [
+      "goldman-sachs"
+    ],
+    "description": {
+      "summary": "Kettle Row sells tea by post, and its customers sign in to see their orders. Write the login form in React and TypeScript. It works with a password manager, and it says what is missing before it sends anything. It sends one request at a time, and it does not blame the password when the service is down. The page around the form and the sign-in service are given.",
+      "specs": {
+        "requirements": [
+          "**Files:** write the form in `src/LoginForm.tsx`. The other files are given, and you may add more. The styles already know the classes `field`, `error` and `message`, but you do not have to use them.",
+          "**The fields:** there are two, each with a visible label that is tied to it, `Email` and `Password`. The email has `type=\"email\"`, `name=\"email\"` and `autoComplete=\"username\"`. The password has `type=\"password\"`, `name=\"password\"` and `autoComplete=\"current-password\"`. The form keeps its `noValidate`, because it shows its own messages and not those of the browser.",
+          "**Sending:** a click on `Sign in` and Enter in either field do the same. The page does not load again.",
+          "**Before the request:** an empty email gets the message `Enter your email address`, an email without an `@` gets `Enter an email address with an @`, and an empty password gets `Enter your password`. When both fields are wrong, both messages are there at once. Each message is tied to its field with `aria-describedby`, and the field has `aria-invalid=\"true\"`. The focus goes to the first wrong field, nothing is sent, and a message about an earlier answer goes away.",
+          "**No other check, and none too early:** every email with an `@` in it goes to the service, also `jonas@`, and so does a password of one character. Before the first try there is no message, also not when the user types, empties a field or leaves it empty.",
+          "**The request:** call `signIn` with the email and with the password exactly as it was typed, spaces included. While it runs, the button is `disabled` and says `Signing in`, and the messages of the last try are gone. As long as the button is disabled, no `submit` sends another request. At all other times the button is enabled and says `Sign in`.",
+          "**Wrong email or password:** the only message is `Email or password is wrong`. The email stays, the password is emptied, and the focus goes to the password.",
+          "**Service down:** the promise of `signIn` rejects. The only message is `Sign-in is not working, try again later`. Both fields stay as they are, and the focus goes to the button.",
+          "**Screen readers:** each of these two messages is announced when it appears.",
+          "**Signed in:** call `onSignedIn` with the user of the answer. The given page then greets this user in place of the form."
+        ],
+        "expectedBehavior": [
+          "Click `Sign in` while both fields are empty. Both messages are there, the email has the focus, and the page still says `Requests: 0`.",
+          "Enter `maya@example.com` and `two cups of sun`, and press Enter. The button says `Signing in`, and then the form says `Email or password is wrong`. The email is still there, and the password is empty and has the focus.",
+          "Tick `The service is down`, enter the right password, `two cups of rain`, and click `Sign in`. The form says `Sign-in is not working, try again later`, and both fields are as you left them. Untick the box and click `Sign in` again: the page says `Welcome back, Maya`."
+        ],
+        "implementationNotes": [
+          "Both accounts of the shop are in `src/signIn.ts`. With the two boxes under the form you can make the service slow, so that an answer takes three seconds, or take it down. The line beside them counts the requests that the service gets.",
+          "The preview cannot reload the page. When nothing stops the `submit`, a browser would reload, and a red line under the form says so.",
+          "In the preview, Enter in a field fires the `submit` event of the form, and no `click` on the button. It does so even while the button is disabled. A browser would do nothing then, but a script on the page can still send a `submit`.",
+          "Where a message stands in the form, and when it goes away before the next try, is up to you. For the screen reader, every usual way to announce a message counts, but the message is in the page only once. The checks also take an element with `role=\"status\"` that comes in together with its text. Some screen readers stay silent then, so compare this part with the solution yourself.",
+          "The preview runs React 18 without StrictMode and loads only the styles in `src/App.css`. The checks run in a frame that is never drawn, so `requestAnimationFrame` does nothing there."
+        ],
+        "techFocus": [
+          "Fields that a password manager can fill",
+          "A message at the field before anything is sent",
+          "One request at a time",
+          "A wrong password and a service that is down",
+          "Focus and messages for the keyboard and the screen reader"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "The fields keep their own values, and `FormData` reads them at the moment when the form is sent. The form keeps one thing in state, the step it is in: ready, incomplete, sending, refused or down. The messages, the button and the place of the focus all follow from this step.",
+      "approaches": [
+        {
+          "title": "Read the fields when the form is sent, and keep one state for the step",
+          "prose": "1. Minutes 0 to 4: read the page and the given files, and say how you see the task: \"Three things make a login form different from other forms. A password manager has to recognize its two fields. It must not send twice. And the service has three answers: yes, no, and none at all, and the last two need different words. So I write the fields first, then the steps that the form can be in.\" The interviewer now knows your plan before you have written a line.\n2. Minutes 4 to 10, the fields: `htmlFor` ties each label to its field, so a click on `Email` leads into the field, and a screen reader says its name. `autoComplete` tells the password manager what a field is for. `username` is whatever the user signs in with, also when it is an email address, and `current-password` is the password of an account that exists. The button is a submit button inside the form, so Enter works without any code.\n3. The fields keep their own values, so they are uncontrolled. The form needs the values once, when it is sent, and `FormData` reads them then, typed or filled in by the password manager. There is no state for them, no `onChange`, and no new render for every key.\n4. Another way is controlled fields: `value` and `onChange`, and both values in state. This passes the checks as well. It pays off when the page shows something while the user types, such as how strong a new password is. A login form has nothing to show before it is sent.\n5. Minutes 10 to 14, the steps: `FormState` lists the five steps, and the form is always in exactly one of them. With a boolean for each step, the form could be refused and sending at the same time. With one value, a new step ends the old one, so the old message is gone as soon as the next request starts.\n6. Minutes 14 to 20, `handleSubmit`: it listens to the `submit` of the form, because every way to send the form ends there: the click, Enter, and a script. `preventDefault()` comes first. Without it the browser sends the form itself. The page loads again, and the password stands in its address.\n7. `findErrors` asks only what the form can know: is there a value, and is there an `@` in the email. Only the service knows whether a password is right, so a short one is sent like any other. A space at the end is sent too, because it can be part of the password.\n8. The button is disabled while a request runs. In a browser this also stops Enter, because Enter works through the submit button. But a script that calls `form.requestSubmit()` does not ask the button. Every `submit` goes through `handleSubmit`, so the same rule stands there once more.\n9. Minutes 20 to 25, the answers: the `try` holds the request and nothing else. When the promise rejects, nobody has looked at the password. So the form does not blame it and leaves both fields alone. When the answer is no, the password is emptied, because nobody can see where the mistake is, and the email stays.\n10. The focus has to wait for the page. Right after `setState` the button is still disabled, and a disabled button cannot take the focus. The effect runs when the new step is on the page, and it puts the focus where the user goes on: at the first wrong field, at the password, or at the button for one more try.\n11. Minutes 25 to 30: go through the three answers, once with the mouse and once with only the keyboard, and run the checks. Then say what you left out, such as a link for a forgotten password, and a limit for wrong tries, which belongs to the server.\n\n**Follow-ups an interviewer asks**\n- What does React 19 change? There a form can take a function as its `action`, and `useActionState` gives you the last result and `isPending` for the button. Two things are different from this solution. After the action React empties the fields, also when the answer was no or did not come, so what has to stay must come back through `defaultValue`. And a second submit is not thrown away: React runs it after the first one, so the button still has to be disabled. The workspace runs React 18, which has neither of the two.\n- Is the step in state enough to stop a second request? For everything that a user does, yes: React shows the new step before it handles the next click or key. But when a script calls `requestSubmit()` twice in a row, both calls still see the old step. A flag in a ref changes at once and stops this too.\n- Who decides that a user is signed in? The server does, with every request again. `onSignedIn` only changes what the page shows, and everybody can change a page in their own browser. So the server sends an order only when the request comes with a valid session, and otherwise it answers with 401.\n- Where does the session live? In a cookie that the server sets with its answer, with `HttpOnly`, `Secure` and `SameSite`. The browser sends it along by itself, and no script on the page can read it. A token in `localStorage` is open to every script that runs on the page, also to one that an attacker has put there. Two of the links below go further: where a single-page app keeps its tokens, and what the options of a cookie do.\n- Why does the message not say that the email is unknown? Because then everybody could find out who has an account in the shop. The words alone are not enough. The status code and the time until the answer must not tell it either, and neither must the page for a forgotten password.\n- What changes with a second factor? The service gets one more answer: the password is right, but a code is missing. The user is not signed in yet, so the form does not call `onSignedIn`. It asks for the code in a field with `autoComplete=\"one-time-code\"`, so that a phone can offer the code from a text message. The server remembers for a few minutes that the password was right.\n- And with a passkey? The email gets `autoComplete=\"username webauthn\"`, and when the page opens, it calls `navigator.credentials.get()` from the WebAuthn API, with `mediation: 'conditional'`. The browser then offers the passkey in the same list as the saved passwords. The device signs a challenge from the server, and the server checks the signature. Nobody types a password, so none can be wrong or stolen. The form stays for everybody who has no passkey.\n- How would you add a button that shows the password? It changes the `type` of the field from `password` to `text` and back. The button needs `type=\"button\"`, because inside a form a button without a type sends the form."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "A click handler on a button with `type=\"button\"`, in place of `onSubmit` on the form. The mouse works, and Enter does nothing.",
+          "`autoComplete=\"off\"`, to make the login safer. Many browsers ignore it here. Where it works, people have to type their password, and they choose one that is easy to remember.",
+          "One `catch` for everything, with the message for a wrong password. When the service is down, users then change a password that was right.",
+          "`focus()` right after `setState`. The button is still disabled at this moment, so nothing happens.",
+          "The check of the browser for the email, such as `field.validity.typeMismatch`. It refuses `jonas@` too, and the message then asks for an `@` that is there.",
+          "Messages that are worked out from the values at every render. After a wrong password the form empties the field, and then the page asks for a password before the user has done anything."
+        ],
+        "edgeCases": [
+          "The right password with a space at the end. For the service this is another password, and the form must not repair it.",
+          "Two wrong tries in a row. The text is the same both times. It has to go away in between, or a screen reader does not notice the second one.",
+          "An empty password while the email is right. The focus goes to the password, not always to the first field."
+        ],
+        "techniques": [
+          "`FormData` reads all fields of a form by their `name`.",
+          "One union type for the step, so that two steps are never true at once.",
+          "An effect that moves the focus once the new step is on the page.",
+          "A live region that is on the page from the start, so that a screen reader notices the text that comes into it."
+        ]
+      },
+      "relatedLinks": [
+        {
+          "id": "js-spa-oauth-token-storage",
+          "title": "Where should a single-page app keep its OAuth tokens?",
+          "route": [
+            "/",
+            "javascript",
+            "trivia",
+            "js-spa-oauth-token-storage"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "js-cookie-options",
+          "title": "What are the options (attributes) in a cookie?",
+          "route": [
+            "/",
+            "javascript",
+            "trivia",
+            "js-cookie-options"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "js-prevent-form-submission",
+          "title": "How Do You Stop a Form From Submitting?",
+          "route": [
+            "/",
+            "javascript",
+            "trivia",
+            "js-prevent-form-submission"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "react-controlled-vs-uncontrolled",
+          "title": "Why does React warn about an uncontrolled input becoming controlled?",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-controlled-vs-uncontrolled"
+          ],
+          "label": "Theory"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN – autocomplete",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete"
+        },
+        {
+          "title": "MDN – FormData",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/FormData"
+        },
+        {
+          "title": "React – useActionState",
+          "url": "https://react.dev/reference/react/useActionState"
+        },
+        {
+          "title": "OWASP – Authentication Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        }
+      ]
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-login-form.v1.json",
+      "openFile": "/src/LoginForm.tsx",
+      "storageKey": "v2:ui:react:react-login-form"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-login-form-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-login-form.v1.json",
+    "access": "free",
+    "updatedAt": "2026-12-25",
+    "seo": {
+      "title": "React Login Form: Validation, Loading and Error States",
+      "description": "Build a login form in React and TypeScript: check both fields, work with a password manager, send one request at a time and show a clear error."
+    },
+    "frameworkTests": [
+      {
+        "id": "login-form-fields",
+        "name": "Shows two labelled fields that a password manager can fill, and no message before the first try",
+        "steps": [
+          {
+            "type": "expectAttribute",
+            "selector": "form",
+            "attribute": "novalidate",
+            "expected": true
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email"
+            },
+            "text": "Email",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "input[name=\"email\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "input[name=\"email\"]",
+            "text": "Email"
+          },
+          {
+            "type": "expectOnTop",
+            "by": {
+              "text": "Email"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "input[name=\"email\"]",
+            "attribute": "type",
+            "expected": "email"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "input[name=\"email\"]",
+            "attribute": "autocomplete",
+            "expected": "username"
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Password"
+            },
+            "text": "Password",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "input[name=\"password\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "input[name=\"password\"]",
+            "text": "Password"
+          },
+          {
+            "type": "expectOnTop",
+            "by": {
+              "text": "Password"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "input[name=\"password\"]",
+            "attribute": "type",
+            "expected": "password"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "input[name=\"password\"]",
+            "attribute": "autocomplete",
+            "expected": "current-password"
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            },
+            "disabled": false
+          },
+          {
+            "type": "focus",
+            "selector": "input[name=\"email\"]"
+          },
+          {
+            "type": "focus",
+            "selector": "input[name=\"password\"]"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter your email address"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter your password"
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya"
+          },
+          {
+            "type": "focus",
+            "selector": "input[name=\"password\"]"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter an email address with an @"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "x"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": ""
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter your email address"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter your password"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 0",
+            "timeoutMs": 1000
+          }
+        ],
+        "viewport": {
+          "width": 480,
+          "height": 800
+        }
+      },
+      {
+        "id": "login-form-checks",
+        "name": "Refuses only empty fields and an email without an @, with a message at the field and the focus there",
+        "steps": [
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"email\"]",
+            "text": "Enter your email address"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"password\"]",
+            "text": "Enter your password"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "input[name=\"email\"]",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "input[name=\"password\"]",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "input[name=\"email\"]"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectFocused",
+            "selector": "input[name=\"email\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"email\"]",
+            "text": "Enter an email address with an @"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"password\"]",
+            "text": "Enter your password"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "input[name=\"email\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "two cups of rain"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"email\"]",
+            "text": "Enter your email address"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter your password"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectFocused",
+            "selector": "input[name=\"email\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"email\"]",
+            "text": "Enter an email address with an @"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "input[name=\"email\"]",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter your password"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "input[name=\"password\"][aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectFocused",
+            "selector": "input[name=\"email\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "jonas.example.com"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"email\"]",
+            "text": "Enter an email address with an @"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": ""
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"password\"]",
+            "text": "Enter your password"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "input[name=\"password\"]",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter an email address with an @"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "input[name=\"email\"][aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectFocused",
+            "selector": "input[name=\"password\"]"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 0",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "jonas@shop"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "   "
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter your password"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "jonas@"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "x"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 2",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "@shop"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "x"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 3",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "jonas@@shop"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "x"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 4",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          }
+        ]
+      },
+      {
+        "id": "login-form-send",
+        "name": "Signs in with Enter and with a click, without loading the page again, and passes on the user",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "two cups of rain"
+          },
+          {
+            "type": "key",
+            "selector": "input[name=\"password\"]",
+            "key": "Enter"
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Welcome back, Maya"
+            },
+            "text": "Welcome back, Maya",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": "form",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".reload",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign out"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "Lid-4-the-pot"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "jonas@example.com"
+          },
+          {
+            "type": "key",
+            "selector": "input[name=\"email\"]",
+            "key": "Enter"
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Welcome back, Jonas"
+            },
+            "text": "Welcome back, Jonas",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 2",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".reload",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign out"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "two cups of rain"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Welcome back, Maya"
+            },
+            "text": "Welcome back, Maya",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 3",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".reload",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign out"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".reload",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "login-form-once",
+        "name": "Disables the button while a request runs, and sends no second one for another submit",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "jonas@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "Lid-5-the-pot"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The service is slow"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "button",
+              "name": "Signing in"
+            },
+            "count": 1,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": "form :is(button, input[type=\"submit\"]):disabled",
+            "count": 1
+          },
+          {
+            "type": "key",
+            "selector": "input[name=\"password\"]",
+            "key": "Enter"
+          },
+          {
+            "type": "submit",
+            "selector": "form"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "button",
+              "name": "Signing in"
+            },
+            "count": 1,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": "form :is(button, input[type=\"submit\"]):disabled",
+            "count": 1
+          },
+          {
+            "type": "submit",
+            "selector": "form"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            },
+            "count": 1,
+            "timeoutMs": 6000
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "login-form-refused",
+        "name": "After a refusal says that email or password is wrong, keeps the email, puts the focus on the empty password, and drops the message at the next try",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "two cups of sun"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectLiveRegion",
+            "by": {
+              "text": "Email or password is wrong"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter your password"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya@example.com"
+          },
+          {
+            "type": "expectValue",
+            "selector": "input[name=\"password\"]",
+            "value": ""
+          },
+          {
+            "type": "expectFocused",
+            "selector": "input[name=\"password\"]"
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            },
+            "disabled": false
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "two cups of rain "
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": " two cups of rain"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "nora@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "Lid-4-the-pot"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectValue",
+            "selector": "input[name=\"email\"]",
+            "value": "nora@example.com"
+          },
+          {
+            "type": "expectValue",
+            "selector": "input[name=\"password\"]",
+            "value": ""
+          },
+          {
+            "type": "expectFocused",
+            "selector": "input[name=\"password\"]"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 4",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"password\"]",
+            "text": "Enter your password"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 4",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "login-form-down",
+        "name": "When the service is down, does not blame the password, keeps both fields, and lets the user try again",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "two cups of sun"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "text": "Email or password is wrong",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The service is down"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "two cups of rain"
+          },
+          {
+            "type": "focus",
+            "selector": "input[name=\"password\"]"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Sign-in is not working, try again later"
+            },
+            "text": "Sign-in is not working, try again later",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Sign-in is not working, try again later"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectLiveRegion",
+            "by": {
+              "text": "Sign-in is not working, try again later"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Email or password is wrong"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": "input[name=\"email\"]",
+            "value": "maya@example.com"
+          },
+          {
+            "type": "expectValue",
+            "selector": "input[name=\"password\"]",
+            "value": "two cups of rain"
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            },
+            "disabled": false
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The service is down"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Sign-in is not working, try again later"
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Welcome back, Maya"
+            },
+            "text": "Welcome back, Maya",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 3",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign out"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The service is down"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"email\"]",
+            "value": "jonas@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": "Lid-4-the-pot"
+          },
+          {
+            "type": "key",
+            "selector": "input[name=\"email\"]",
+            "key": "Enter"
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Sign-in is not working, try again later"
+            },
+            "text": "Sign-in is not working, try again later",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Sign-in is not working, try again later"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectValue",
+            "selector": "input[name=\"email\"]",
+            "value": "jonas@example.com"
+          },
+          {
+            "type": "expectValue",
+            "selector": "input[name=\"password\"]",
+            "value": "Lid-4-the-pot"
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 4",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "setValue",
+            "selector": "input[name=\"password\"]",
+            "value": ""
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Sign in"
+            }
+          },
+          {
+            "type": "expectDescription",
+            "selector": "input[name=\"password\"]",
+            "text": "Enter your password"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Sign-in is not working, try again later"
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 4",
+            "timeoutMs": 1000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "react-rest-and-graphql-list",
+    "title": "React List from a REST and a GraphQL Endpoint: Fill In the Missing Parts",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 40,
+    "tags": [
+      "react",
+      "typescript",
+      "graphql",
+      "fetch",
+      "api-calls",
+      "async",
+      "effects",
+      "abort-controller",
+      "error-handling",
+      "loading-states",
+      "sorting",
+      "lists"
+    ],
+    "companies": [
+      "expedia"
+    ],
+    "description": {
+      "summary": "A site for weekend trips moves its cabins from a REST endpoint to a GraphQL endpoint, and for now its page has to work with both. The page, the card and a small server are given, but the parts between the server and the cards are missing. Fill them in with React and TypeScript: ask the chosen endpoint for the cabins of a town, and show the same cards for both.",
+      "specs": {
+        "requirements": [
+          "**Files:** write your code in `src/CabinList.tsx`. The comments `TODO 1` to `TODO 5` mark the missing parts. The other files are given, and you may add more. Read the comment at the top of `src/server.ts` first: it describes both endpoints.",
+          "**Requests:** send them with `request` from `src/server.ts`. For REST, send a `GET` request to `/api/cabins` with the parameter `town`. For GraphQL, send a `POST` request to `/graphql` with the header `Content-Type: application/json` and a JSON body with `query` and `variables`. The town is one of the variables and never a part of the text of the query. The server has to get every name unchanged, also `Moss & Fell` and `The \"Old\" Camp #4`.",
+          "**One type:** both loaders return a list of the same type, `Cabin`. The code that shows the cabins does not ask which endpoint they came from.",
+          "**Cards:** each cabin is one `CabinCard` with its name, its town, its price and its rating. The price always has two decimals, such as `$114.35 per night`. The rating is a text such as `Rated 4.7 of 5`, or `No rating yet` when nobody has rated the cabin.",
+          "**Order:** `Recommended` is the order of the answer. `Lowest price` puts the cheapest cabin first, and cabins with the same price stand in the order of their names. A change of the order sends no request, and a cabin that the user has saved stays saved.",
+          "**Messages:** they stand in the given paragraph with the class `message`. While the page waits for an answer, it says `Loading cabins`. When a town has no cabins, it says so with the name of the town, such as `No cabins in Winter Pass.` When a request has failed, it says `Could not load cabins.` No card stands beside a message, and no message stands beside the cards.",
+          "**Failures:** a request has failed when its promise rejects, when the status is not between 200 and 299, or when a GraphQL answer has `errors`. Such an answer has failed even when there is `data` beside the `errors`.",
+          "**Another choice:** every change of the endpoint or the town sends one request, to the endpoint that is chosen now. From then on the page says `Loading cabins` until the answer is in, also after a failure, after a town without cabins, and when the user comes back to a choice whose cabins were on the page a moment ago. Only the last choice counts: what an older request brings, cabins or a failure, changes nothing on the page, whenever it comes in. This holds for an older request for the same town too."
+        ],
+        "expectedBehavior": [
+          "`Alder Bay` shows the same four cards with both endpoints. The first card says `Otter Lodge`, `Alder Bay`, `$89.50 per night` and `Rated 4.4 of 5`. With `Lowest price` the order is `Fern Cabin`, `Birch Hut`, `Otter Lodge`, `Heron House`.",
+          "Choose `Long Lake`, and choose `Winter Pass` before the answer is in. The page says `Loading cabins` and then `No cabins in Winter Pass.` The cabins of `Long Lake` never show.",
+          "`Gull Island` shows two cards with REST. With GraphQL the page says `Could not load cabins.`"
+        ],
+        "implementationNotes": [
+          "An answer takes 0.2 seconds. `Long Lake` takes 1.5 seconds on both endpoints, and so does `Gull Island` on GraphQL.",
+          "`Winter Pass` and `Pine Gap` have no cabins. Four towns fail. `Stone Ferry` gets the status 503 from REST, and `errors` without cabins from GraphQL. `High Moor` gets no answer at all from either of them. `Cedar Point` gets the status 403 from both, and the body beside it looks like the one for a town without cabins. `Gull Island` fails only on GraphQL, which sends its cabins and `errors`.",
+          "The list `Requests` under the cabins shows every request with its town and its result, and also what the server says about a request that it refuses.",
+          "`Save` is a part of the given card. When the user chooses another town or endpoint, the cards go away, and their saved marks may go with them.",
+          "The checks cannot see whether both loaders return one type. Compare this part with the solution yourself.",
+          "The preview runs React 18 without StrictMode and loads only the styles in `src/App.css`."
+        ],
+        "techFocus": [
+          "One list from two endpoints",
+          "The failures of REST and of GraphQL",
+          "Answers that come in late",
+          "Cards that move and keep their state"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "Each endpoint has a loader. It sends the request, finds out whether the request has failed, and turns the answer into a list of `Cabin`. Everything after the loaders works with this one type and does not know the endpoint. `CabinList` keeps one state: loading, failed, or loaded with a town and its cabins. The order is worked out at every render. Both approaches share all of this. They differ in how they keep the answer to an older choice away from the page.",
+      "approaches": [
+        {
+          "title": "Stop the old request in the cleanup of the effect",
+          "prose": "1. Minutes 0 to 5: read the page and the comment in `src/server.ts`, and say how you see the task: \"Both endpoints send the same cabins, but in two shapes, and they fail in different ways. I write one type with what the page needs, and one loader for each endpoint that returns it. After the loaders, the code does not have to know the endpoint. The other difficulty is time. The user can choose another town while a request runs, so I have to decide what happens to the old answer.\" The interviewer now knows your plan before you have written a line.\n2. Minutes 5 to 10, the type: `Cabin` has the names that the page uses, not the names of an answer. Two fields need a decision. The id is a number in REST and a text in GraphQL, so it becomes a text. A missing rating is left out in REST and `null` in GraphQL, so it becomes `null`. The display then has only one case to ask for.\n3. Minutes 10 to 15, REST: `encodeURIComponent` prepares the town for the URL. Without it, the `&` in `Moss & Fell` starts a new parameter, and the server looks for a town with the name `Moss`. In `The \"Old\" Camp #4`, everything from the `#` on never reaches the server. The status 503 is an answer too, and the promise of `request` does not reject for it. So the loader has to look at `response.ok` itself.\n4. Minutes 15 to 25, GraphQL: the text of the query is always the same, and the town goes beside it in `variables`. `JSON.stringify` writes the quotes in `The \"Old\" Camp #4` in a way that the server reads back unchanged. Inside the text of the query, the town would end at its first quote, and a text from a user could change what the query asks for.\n5. Here a failure can stand in two places. The status says whether the server could read the request and was willing to answer it. It is 403 for `Cedar Point`, and the `data` beside it looks like a town without cabins. When the request was fine, the status is always 200, and what went wrong stands in `errors`. So the loader looks at the status first and at `errors` second. For REST the status is enough, because the whole answer is about one thing. For `High Moor` no answer comes in at all. The promise rejects, and the loader passes this on without a line of its own.\n6. `Gull Island` shows why it is not enough to look for `data`. All its cabins are there, but the rating service did not answer, so every `rating` is `null`. The page would say `No rating yet` about cabins that have a rating.\n7. Minutes 25 to 35, the effect: it depends on `endpoint` and `town`. When one of them changes, it runs again and sends one request. The order is not in the list, so a change of the order sends nothing. The state is one value, and the page cannot be loading and failed at the same time.\n8. Answers can arrive in any order, and React does not know which choice an answer belongs to. Without more code, the cabins of `Long Lake` would replace the cabins of the town that was chosen after it. The cleanup runs before the next effect, so this is the place to end the old request. `controller.abort()` stops it, and its promise rejects. The user must not see that as a failure, so the code looks at `signal.aborted` before it changes the state. This one line covers a late answer and a late failure.\n9. An ignore flag does the same for the page: `let ignore = false` in the effect, and the cleanup sets it to `true`. The old request then runs to its end, and nobody uses the answer. You need one of the two whenever the component stays on the page while the choice changes.\n10. The state keeps the town beside its cabins. After a change, React renders once with the old state before the effect sets it to loading. With the town from the props, this render could say `No cabins in Alder Bay.`, although the empty list belongs to `Winter Pass`.\n11. Minutes 35 to 40, the display: `inOrder` sorts a copy, because `sort` changes the array itself, and `Recommended` needs the order of the answer again. The prices are compared as cents. They become a text only for the card, and `toFixed(2)` gives it two decimals. The id is the `key` of a card, so React moves the card together with its state. With the index as the key, the saved mark would stay in its place and belong to another cabin.\n12. Then run the checks, and say what you left out, such as a button that tries again, a time limit, and pages for a long list.\n\n**Cost**\n- One request for every change of the endpoint or the town. The browser stops waiting for an old answer, but the server may have done its work already.\n- With `Lowest price`, sorting n cabins takes O(n log n) at every render. For a few dozen cabins nobody notices it. For thousands, sort inside `useMemo` or let the server sort.\n\n**When the endpoint does not work in the interview**\n- Look at the request in the Network tab first: the URL, the method, the headers and the answer. Say what you see, because the mistake may be yours.\n- If the server is broken, do not wait for it. Write one answer down from the schema or the documentation, and let the loader return this sample. The type, the messages and the cards can then be finished.\n- Say that it is a sample, and say what you could not try. Keep the real request in the code, so that one line brings it back.\n\n**What a library takes over**\n- TanStack Query keeps your loaders and takes the place of the effect and the state: `useQuery({ queryKey: ['cabins', endpoint, town], queryFn: ({ signal }) => loaders[endpoint](town, signal) })`. It shows only the answer that belongs to the current key, keeps older answers in a cache, and repeats a request that has failed.\n- Apollo Client is made for GraphQL. It sends the query with its variables, and it treats an answer with `errors` as failed unless you choose another policy. It keeps every cabin once, by its type and its id, so all lists on the page show the same cabin. The page about the GraphQL cache, linked below, explains how this works and where it surprises people."
+        },
+        {
+          "title": "Start a new component for every choice, with a key",
+          "prose": "1. This approach is in `src/CabinListByKey.tsx`. It uses the type, the loaders and the display from `src/CabinList.tsx`. To try it, let `src/App.tsx` import and show `CabinListByKey` instead of `CabinList`.\n2. `CabinListByKey` passes its props on to `CabinsOfOneChoice` and gives it a `key` made of the endpoint and the town. When the key changes, React removes the old component with its state and starts a new one.\n3. A new component starts with `Loading cabins`, because that is the first value of its state. The effect does not have to set it, and no render shows the old state after a change.\n4. The old request runs on. Its answer calls the `setState` of a component that is gone, and React ignores that. So the page needs no controller and no flag.\n5. The order is not in the key. When it changes, the component stays: no request is sent, and a saved cabin stays saved.\n\n**What you pay for the shorter code**\n- Every old request runs to its end. An `AbortController` can stop it here too, but then it only saves work, and the page is right without it.\n- Everything inside the component starts again with each choice. Here that is only the state of the request. An open menu or a text that somebody has typed would be lost too, so such things belong outside.\n- The paragraph with `role=\"status\"` is new each time as well. A screen reader announces a change inside such an element, and it can miss a text that is there from the start. When the announcement matters, keep the paragraph outside the component with the key.\n- The effect looks as if its cleanup had been forgotten. Whoever removes the key brings the late answers back, so a comment should say that the effect relies on it.\n\nChoose the key when a part of the page belongs to one choice as a whole. Choose the cleanup when something has to stay from one choice to the next, such as the old cabins in grey while the new ones load.\n\n**Cost**\n- As many requests as in the first approach, and none of them is stopped.\n- The cards are built anew for each choice. The first approach does that too, because the cards go away while the page loads."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Looking only at `response.ok` for GraphQL. The page then says that `Stone Ferry` has no cabins, although the server could not look them up.",
+          "Looking only at `errors` for GraphQL. `Cedar Point` then looks like a town without cabins, because its answer has the status 403 and no `errors`.",
+          "Looking at `errors` only when `data` is missing. In `Gull Island` every cabin then says `No rating yet`.",
+          "Showing the stopped request as a failure. Its promise rejects too, and the page says `Could not load cabins.` while the new request still runs.",
+          "A `catch` that is meant for the stopped request and swallows everything. When no answer comes in, the page says `Loading cabins` for good.",
+          "Sorting inside the effect. Every change of the order then sends a request, and all saved marks are gone.",
+          "Working out the price with `cents * 0.01`. In JavaScript, `11435 * 0.01` is `114.35000000000001`."
+        ],
+        "edgeCases": [
+          "The name of a town has an `&`, a `#`, a space or quotes in it.",
+          "Two cabins have the same price.",
+          "A rating is missing: REST leaves it out, and GraphQL sends `null`.",
+          "A town has no cabins, or the request has failed. Neither has cards, but the user has to see which of the two it is.",
+          "An older request fails after the answer to a newer one has come in."
+        ],
+        "techniques": [
+          "One type for the page, and an adapter for each endpoint that fills it.",
+          "One state with named cases, such as `loading`, `failed` and `loaded`, so that two of them cannot be true at once.",
+          "An effect whose cleanup ends what the effect has started.",
+          "An id from the data as the `key`, so that a card keeps its state when it moves."
+        ]
+      },
+      "followUp": [
+        "How do you add a button `Try again`? Keep a number in the state, raise it with every click, and add it to the dependencies of the effect. The effect then runs again for the same town. In the second approach the number belongs in the key.",
+        "Could the page show the cabins of `Gull Island` without their ratings? Yes, when the product wants it. The rating then needs a third case, because `null` already means that nobody has rated the cabin. In GraphQL, an entry in `errors` can have a `path` that says which field is missing.",
+        "Do all GraphQL servers answer with the status 200? No. Many do it for every query that they could read. Others send 400 or 500 together with `errors`. So look at both and do not take one for the other.",
+        "The list has thousands of cabins. What changes? The server sends the list in pages. The page then has only a part of it and cannot sort the whole list, so the order becomes a part of the request, and with it a dependency of the effect.",
+        "The user goes back to a town. How do its cabins show at once? Keep the answers by endpoint and town, show the kept one, and ask the server again in the background. You also have to decide how long an answer is good. At this point a library is worth its size.",
+        "Where do the types of the answers come from in a real project? A tool can make them from the GraphQL schema and your queries, and for REST from an OpenAPI description. They say what should come in, and the server can still send something else. When that would do damage, check the answer in the loader.",
+        "How do you test the loaders and the late answer? Give the loaders a fake `request` with one sample answer for each endpoint, and compare the two results. For the late answer, hold the first one back and let it in after the second one."
+      ],
+      "relatedLinks": [
+        {
+          "id": "js-graphql-client-cache-normalization",
+          "title": "How a GraphQL client keeps its answers in a cache",
+          "route": [
+            "/",
+            "javascript",
+            "trivia",
+            "js-graphql-client-cache-normalization"
+          ],
+          "label": "GraphQL"
+        },
+        {
+          "id": "http-status-codes",
+          "title": "HTTP status codes for frontend developers",
+          "route": [
+            "/",
+            "javascript",
+            "trivia",
+            "http-status-codes"
+          ],
+          "label": "HTTP"
+        },
+        {
+          "id": "react-fetch-list-states",
+          "title": "Practice a list with loading, empty, error and retry",
+          "route": [
+            "/",
+            "react",
+            "coding",
+            "react-fetch-list-states"
+          ],
+          "label": "React"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN: Using the Fetch API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+        },
+        {
+          "title": "MDN: AbortController",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+        },
+        {
+          "title": "MDN: encodeURIComponent()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent"
+        },
+        {
+          "title": "GraphQL: Queries and variables",
+          "url": "https://graphql.org/learn/queries/"
+        },
+        {
+          "title": "GraphQL: Serving over HTTP",
+          "url": "https://graphql.org/learn/serving-over-http/"
+        },
+        {
+          "title": "React: useEffect",
+          "url": "https://react.dev/reference/react/useEffect"
+        }
+      ]
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-rest-and-graphql-list.v1.json",
+      "openFile": "/src/CabinList.tsx",
+      "storageKey": "v1:ui:react:react-rest-and-graphql-list"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-rest-and-graphql-list-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-rest-and-graphql-list.v1.json",
+    "access": "free",
+    "updatedAt": "2026-12-25",
+    "seo": {
+      "title": "React List From REST and GraphQL: Coding Exercise",
+      "description": "Practice loading data in React and TypeScript: show the same cards from a REST and a GraphQL endpoint, and handle errors, late answers and sorting."
+    },
+    "frameworkTests": [
+      {
+        "id": "cabins-rest",
+        "name": "REST: one GET request loads Alder Bay, and every card shows its town, its price, and its rating or No rating yet",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Otter Lodge",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Heron House"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 2,
+            "text": "Birch Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 3,
+            "text": "Fern Cabin"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "text": "$89.50 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "text": "Rated 4.4 of 5"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "index": 1,
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 1,
+            "text": "$114.35 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "index": 1,
+            "text": "Rated 4.7 of 5"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "index": 2,
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 2,
+            "text": "$89.50 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "index": 2,
+            "text": "No rating yet"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "index": 3,
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 3,
+            "text": "$64.00 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "index": 3,
+            "text": "Rated 3.9 of 5"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-call",
+            "text": "GET /api/cabins"
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-town",
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-result",
+            "text": "200"
+          }
+        ]
+      },
+      {
+        "id": "cabins-graphql",
+        "name": "GraphQL: one POST request with the town in its variables loads the same cards",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests li",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-call",
+            "index": 1,
+            "text": "POST /graphql"
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-town",
+            "index": 1,
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-result",
+            "index": 1,
+            "text": "200"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Otter Lodge",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Heron House"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 2,
+            "text": "Birch Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 3,
+            "text": "Fern Cabin"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "text": "$89.50 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "text": "Rated 4.4 of 5"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "index": 1,
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 1,
+            "text": "$114.35 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "index": 1,
+            "text": "Rated 4.7 of 5"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "index": 2,
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 2,
+            "text": "$89.50 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "index": 2,
+            "text": "No rating yet"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "index": 3,
+            "text": "Alder Bay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 3,
+            "text": "$64.00 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "index": 3,
+            "text": "Rated 3.9 of 5"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "cabins-town-names",
+        "name": "Moss & Fell and The \"Old\" Camp #4 show their own cabins on both endpoints",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Moss & Fell"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Stream View",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Mill Loft"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "The \"Old\" Camp #4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Granite Room",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Slate Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "text": "The \"Old\" Camp #4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "text": "$57.35 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "text": "No rating yet"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 1,
+            "text": "$57.35 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "index": 1,
+            "text": "Rated 4.1 of 5"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Granite Room",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Slate Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-town",
+            "text": "The \"Old\" Camp #4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "text": "$57.35 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "text": "No rating yet"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 1,
+            "text": "$57.35 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-rating",
+            "index": 1,
+            "text": "Rated 4.1 of 5"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Moss & Fell"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Stream View",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Mill Loft"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "cabins-order",
+        "name": "Lowest price sorts by price and then by name, Recommended brings the order of the answer back, and neither sends a request",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "price"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Fern Cabin",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Birch Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 2,
+            "text": "Otter Lodge"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 3,
+            "text": "Heron House"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "recommended"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Otter Lodge",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Heron House"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 2,
+            "text": "Birch Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 3,
+            "text": "Fern Cabin"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "price"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Gull Island"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Dune Hut",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Tide Cottage"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "recommended"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Tide Cottage",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Dune Hut"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "price"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "The \"Old\" Camp #4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Granite Room",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Slate Hut"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "recommended"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Granite Room",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Slate Hut"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 3
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "price"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Moss & Fell"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Stream View",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Mill Loft"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "text": "$75.05 per night"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-price",
+            "index": 1,
+            "text": "$75.40 per night"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "recommended"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 4
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Alder Bay"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Otter Lodge",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Heron House"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 2,
+            "text": "Birch Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 3,
+            "text": "Fern Cabin"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "price"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Fern Cabin",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Birch Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 2,
+            "text": "Otter Lodge"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 3,
+            "text": "Heron House"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "cabins-saved",
+        "name": "A saved cabin stays saved when the order changes, and no other cabin gets its mark",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Otter Lodge"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "price"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Save Otter Lodge"
+            },
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Save Fern Cabin"
+            },
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "recommended"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Save Otter Lodge"
+            },
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Birch Hut"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Order"
+            },
+            "value": "price"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Save Birch Hut"
+            },
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Save Fern Cabin"
+            },
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Save Heron House"
+            },
+            "attribute": "aria-pressed",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "cabins-rest-messages",
+        "name": "REST: a town without cabins says so, and the statuses 503 and 403 say Could not load cabins.",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Stone Ferry"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Winter Pass"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "No cabins in Winter Pass.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Cedar Point"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Alder Bay"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Otter Lodge",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Heron House"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 2,
+            "text": "Birch Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 3,
+            "text": "Fern Cabin"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "cabins-graphql-messages",
+        "name": "GraphQL: a town without cabins says so, and errors, with data or without, and the status 403 say Could not load cabins.",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Gull Island"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Pine Gap"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "No cabins in Pine Gap.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Stone Ferry"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Winter Pass"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "No cabins in Winter Pass.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Cedar Point"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Alder Bay"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Otter Lodge",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Heron House"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 2,
+            "text": "Birch Hut"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 3,
+            "text": "Fern Cabin"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 8
+          }
+        ]
+      },
+      {
+        "id": "cabins-loading-after-a-message",
+        "name": "Loading cabins also takes the place of a failure and of a town without cabins, and it is there again when the user comes back to a failure",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Stone Ferry"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Long Lake"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Winter Pass"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "No cabins in Winter Pass.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Long Lake"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Swan Nest",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Reed House"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 5
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Gull Island"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Pine Gap"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Gull Island"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 9
+          }
+        ]
+      },
+      {
+        "id": "cabins-last-choice",
+        "name": "Loading cabins shows until an answer is in, and only the answer to the last choice reaches the page",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Long Lake"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Gull Island"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "rest"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Tide Cottage",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Dune Hut"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Tide Cottage",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Dune Hut"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Alder Bay"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "High Moor"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Long Lake"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 50
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 500
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Winter Pass"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Long Lake"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 50
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card-name",
+            "text": "Swan Nest",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-name",
+            "index": 1,
+            "text": "Reed House"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "rest"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Gull Island"
+          },
+          {
+            "type": "wait",
+            "durationMs": 500
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Pine Gap"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Gull Island"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Loading cabins",
+            "timeoutMs": 50
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 16
+          }
+        ]
+      },
+      {
+        "id": "cabins-no-answer",
+        "name": "With REST and with GraphQL, a request that gets no answer says Could not load cabins.",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".requests li:first-child",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 4,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "High Moor"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Pine Gap"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "No cabins in Pine Gap.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Endpoint"
+            },
+            "value": "graphql"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "No cabins in Pine Gap.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "High Moor"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".requests .running",
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "Could not load cabins.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Town"
+            },
+            "value": "Winter Pass"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message",
+            "text": "No cabins in Winter Pass.",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".requests li",
+            "count": 6
           }
         ]
       }

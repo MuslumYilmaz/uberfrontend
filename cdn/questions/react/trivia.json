@@ -116,6 +116,9 @@
       "state",
       "ecosystem"
     ],
+    "companies": [
+      "expedia"
+    ],
     "updatedAt": "2026-01-30",
     "seo": {
       "title": "What problem does React solve and what does it not solve?",
@@ -438,7 +441,9 @@
       "apple",
       "zalando",
       "visa",
-      "deel"
+      "deel",
+      "goldman-sachs",
+      "expedia"
     ],
     "seo": {
       "title": "Functional vs class components in React: what is the difference?",
@@ -1910,7 +1915,8 @@
     "technology": "react",
     "companies": [
       "shopee",
-      "binance"
+      "binance",
+      "expedia"
     ],
     "difficulty": "intermediate",
     "importance": 5,
@@ -3012,6 +3018,9 @@
       "architecture",
       "basics"
     ],
+    "companies": [
+      "expedia"
+    ],
     "updatedAt": "2026-01-30",
     "seo": {
       "title": "Props vs State in React: Difference and Ownership Bugs",
@@ -3151,7 +3160,8 @@
     "technology": "react",
     "companies": [
       "jpmorgan",
-      "binance"
+      "binance",
+      "expedia"
     ],
     "difficulty": "intermediate",
     "importance": 2,
@@ -3359,7 +3369,8 @@
       "binance",
       "airwallex",
       "coinbase",
-      "deel"
+      "deel",
+      "goldman-sachs"
     ],
     "description": "useMemo caches a computed value, useCallback a function reference. Explain when they prevent real work, when the dependency comparison and retained memory cost more than they save, and the pitfalls (stale closures, non-memoized children) that make memoization a no-op.",
     "seo": {
@@ -3633,7 +3644,8 @@
       "revolut",
       "walmart",
       "shopee",
-      "deel"
+      "deel",
+      "goldman-sachs"
     ],
     "seo": {
       "title": "React Reconciliation: How the Diffing Algorithm Works",
@@ -5505,7 +5517,9 @@
       "apple",
       "walmart",
       "notion",
-      "bloomberg"
+      "bloomberg",
+      "goldman-sachs",
+      "expedia"
     ],
     "difficulty": "intermediate",
     "importance": 3,
@@ -8082,6 +8096,242 @@
       "readerPromise": "You can say in under a minute what React 17 changed and why, explain the move of the event listeners with one example, and tell what came only with 18 and 19.",
       "uniqueAngle": "One click on a page with a menu shows the main change in React 16 and since 17, and the behavior described for 17 and later was run in Chromium with React 18.3.1, also with ReactDOM.render, and React 19.3.1.",
       "factCheckedAt": "2026-12-24",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "react-entry-point-createroot",
+    "title": "What is the entry point of a React app, and how do you add React to an existing page?",
+    "description": "The entry point is the file that starts React: src/main.jsx in Vite, src/index.js in the older Create React App. To add one React component to a page that a server renders, for example with JSP (Java) or Handlebars, you write a small entry file too.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "fundamentals",
+      "rendering",
+      "dom",
+      "script-loading",
+      "embedding",
+      "events",
+      "data-attributes",
+      "xss",
+      "lifecycle"
+    ],
+    "importance": 4,
+    "companies": [
+      "goldman-sachs"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n**The entry point.** The page loads the entry file with a script tag. The file takes one element of the page, calls `createRoot` on it and renders `<App />` into it. `app.js` is not the entry point: it holds the top component, which the entry file renders.\n\n**An existing page.** Put an empty element into the template. Load a script that creates a root on it and renders one component. React does not notice when other code removes the element. That code must tell your script, or a custom element notices it for you."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>The React entry point: from index.html to App</strong>"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!-- index.html -->\n<body>\n  <div id=\"root\"></div>\n  <script type=\"module\" src=\"/src/main.jsx\"></script>\n</body>"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// src/main.jsx: the entry file\nimport { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport App from './App.jsx';\n\nconst element = document.getElementById('root');\n\ncreateRoot(element).render(\n  <StrictMode>\n    <App />\n  </StrictMode>\n);"
+        },
+        {
+          "type": "text",
+          "text": "1. The script tag loads the entry file. A browser cannot read JSX, so Vite translates the file first. The build replaces the tag with one for the built file.\n2. A module script runs after the whole HTML is read, like one with [`defer`](/javascript/trivia/js-deferred-scripts), so the `div` is already there. `createRoot` connects React with it, [listens for events there](/react/trivia/react-17-whats-new) and returns a root.\n3. `render` says what to show. React calls `App` and puts the result into the `div`. From now on, React manages everything inside it.\n\nOlder code has one call instead of two: `ReactDOM.render(<App />, element)`. React 19 removed it. `createRoot` came with [React 18](/react/trivia/react-18-whats-new)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-file-code'></i> <strong>What is in app.js?</strong>\n\n`App.js` or `App.jsx` exports the top component. Often it holds the header, the routes, and state that several screens need. It is a separate file, because importing the entry file starts the whole app, for example in a test. So keep other components and business rules out of the entry file too."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Tool",
+            "HTML page",
+            "Entry file",
+            "Top component"
+          ],
+          "rows": [
+            [
+              "Vite",
+              "`index.html`",
+              "`src/main.jsx` (`.tsx` in TypeScript)",
+              "`src/App.jsx`"
+            ],
+            [
+              "Create React App (deprecated)",
+              "`public/index.html`. The build adds the script tag",
+              "`src/index.js`",
+              "`src/App.js`"
+            ],
+            [
+              "Next.js",
+              "None. `app/layout.js` or `pages/_document.js` returns `<html>` and `<body>`",
+              "None. Next.js calls `hydrateRoot` itself",
+              "`app/layout.js` or `pages/_app.js`"
+            ]
+          ],
+          "caption": "To find the entry file in another project, search for createRoot, hydrateRoot or ReactDOM.render.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>What stands around App</strong>\n\n- **`StrictMode`:** extra checks during development, for example [effects run twice](/react/trivia/react-strictmode-double-invoke-effects) at the start. It does nothing in production.\n- **Providers:** components that give data to everything inside them, such as the router or the theme. A provider that only one screen needs belongs around that screen.\n- **An [error boundary](/react/trivia/react-error-boundaries-what-they-solve):** without one, an error during rendering removes the whole app from the page."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>One element, one root</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What you do",
+            "What happens",
+            "State"
+          ],
+          "rows": [
+            [
+              "`createRoot`, but the element is missing",
+              "React throws `Target container is not a DOM element.`, in production `Minified React error #299`. The id is wrong, or the script ran too early",
+              "None"
+            ],
+            [
+              "`render` again on the same root",
+              "React updates the page with the new props",
+              "**Stays**, as long as the same component is in the same place"
+            ],
+            [
+              "`createRoot` again on the same element",
+              "You see the new components, but the old ones still run and can change or empty the element. Only a development build warns you",
+              "Starts from zero"
+            ],
+            [
+              "`unmount`, then a new root",
+              "React removes its elements and runs the cleanup of every effect",
+              "Starts from zero"
+            ]
+          ],
+          "caption": "React 18 and 19 do the same here.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "So give an element only one root at a time. Keep the root in a variable for a later `render` or `unmount`.\n\nIf a page stays empty without an error, there are [other reasons](/javascript/trivia/js-blank-page-on-load)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a React button on a page from the server</strong>\n\nA library shows its books on a page that the server renders with Handlebars. Every book gets a React button to reserve it. The plan:\n\n1. Put an empty element into the template, with the data the component needs.\n2. Write an entry file that creates a root on each of these elements and renders the component into it (mounting).\n3. Build this file and load the result with `type=\"module\"`. It then runs when the elements exist, and its variables stay inside the file.\n4. Let the component report a change through a prop. The entry file then sends an event to the old code of the page or calls one of its functions.\n5. Let the old code send an event after it has changed the list. The entry file then unmounts the roots of removed elements and creates roots for new ones."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!-- books.hbs: the server renders this page -->\n<p id=\"notice\" role=\"status\"></p>\n\n<ul id=\"books\">\n  {{#each books}}\n    <li>\n      {{title}}\n      <div class=\"reserve\" data-id=\"{{id}}\"\n           data-title=\"{{title}}\" data-reserved=\"{{reserved}}\"></div>\n    </li>\n  {{/each}}\n</ul>\n\n<script type=\"application/json\" id=\"reader\">{{{readerJson}}}</script>\n<script defer src=\"/page.js\"></script>\n<script type=\"module\" src=\"/assets/reserve.js\"></script>"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// src/ReserveButton.jsx\nimport { useState } from 'react';\n\nexport function ReserveButton({ id, title, reader, startReserved, onReserved }) {\n  const [status, setStatus] = useState(startReserved ? 'reserved' : 'free');\n  const locked = status === 'sending' || status === 'reserved';\n\n  async function reserve() {\n    if (locked) return; // aria-disabled alone does not stop a click\n    setStatus('sending');\n    const saved = await fetch(`/books/${id}/reserve`, {\n      method: 'POST',\n      headers: { 'X-CSRF-Token': reader.csrfToken },\n    }).then(\n      // After a redirect to the login page, ok is also true\n      (answer) => answer.ok && !answer.redirected,\n      () => false // no connection\n    );\n    setStatus(saved ? 'reserved' : 'failed');\n    if (saved) onReserved();\n  }\n\n  const label = {\n    free: `Reserve ${title}`,\n    sending: `Reserving ${title}`,\n    failed: `Failed. Reserve ${title} again`,\n    reserved: `Reserved for ${reader.name}`,\n  }[status];\n\n  // With disabled, the button would lose the keyboard focus\n  return <button type=\"button\" aria-disabled={locked} onClick={reserve}>{label}</button>;\n}"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// src/reserve.jsx: the entry file of this page\nimport { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { ReserveButton } from './ReserveButton.jsx';\n\nconst list = document.getElementById('books');\nconst reader = JSON.parse(document.getElementById('reader').textContent);\nconst roots = new Map(); // each element with its root\n\nfunction mount(element) {\n  const { id, title, reserved } = element.dataset;\n\n  function tellPage() {\n    list.dispatchEvent(new CustomEvent('book:reserved', { detail: { title } }));\n  }\n\n  const root = createRoot(element);\n  root.render(\n    <StrictMode>\n      <ReserveButton\n        id={id}\n        title={title}\n        reader={reader}\n        startReserved={reserved === 'true'}\n        onReserved={tellPage}\n      />\n    </StrictMode>\n  );\n  roots.set(element, root);\n}\n\nfunction updateRoots() {\n  for (const [element, root] of roots) {\n    if (!element.isConnected) { // no longer on the page\n      root.unmount();\n      roots.delete(element);\n    }\n  }\n  for (const element of list.querySelectorAll('.reserve')) {\n    if (!roots.has(element)) mount(element);\n  }\n}\n\nupdateRoots();\nlist.addEventListener('books:changed', updateRoots);"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// vite.config.js: builds dist/assets/reserve.js, served as /assets/reserve.js\nimport { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n  build: {\n    rolldownOptions: { // up to Vite 7: rollupOptions\n      input: 'src/reserve.jsx', // this page has no index.html\n      output: {\n        entryFileNames: 'assets/[name].js', // the name that the template loads\n        assetFileNames: 'assets/[name][extname]', // the same for CSS\n      },\n    },\n  },\n});"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// page.js: the old code of this page, without React\nconst books = document.getElementById('books');\n\nbooks.addEventListener('book:reserved', (event) => {\n  const notice = document.getElementById('notice');\n  notice.textContent = `You reserved ${event.detail.title}.`;\n});\n\n// Called by the topic menu with new <li> elements, escaped by the server\nfunction showBooks(html) {\n  books.innerHTML = html;\n  books.dispatchEvent(new Event('books:changed')); // calls updateRoots\n}"
+        },
+        {
+          "type": "text",
+          "text": "- An element that stays keeps its root, so a running request or an error message is not lost when books are added. The old code must not change what is inside such an element.\n- If the component imports CSS, the template also needs a `<link rel=\"stylesheet\">` for `assets/reserve.css`. The CSS of the old page reaches your button too. In a file named `button.module.css`, Vite makes the class names unique.\n- The file names never change. Send the header `Cache-Control: no-cache`, so that the browser asks for a new version each time. Or keep Vite's changing names, set `build.manifest: true`, and look them up in `dist/.vite/manifest.json`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>How the first data gets in</strong>\n\n- **In a [data attribute](/html/trivia/html-data-attribute):** for a few values of one element. The HTML escaping of the template is enough, if the value stands in quotes. Your script always gets text, so `\"false\"` is not `false`.\n- **As JSON in a script tag:** for lists, numbers, or data that several roots use. With `type=\"application/json\"`, the browser does not run it.\n\nThe browser ends a script tag at the first `</script>`, even in the middle of a text. If a user takes the name `</script><script>alert(1)</script>`, the first part closes your tag, and the rest runs as code. So write every `<` as `\\u003c`, which `JSON.parse` turns back. Do not use HTML escaping here: it also changes the quotes, and `JSON.parse` fails."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// On the server: only the fields the page needs, safe for a script tag\nconst json = JSON.stringify({ name: reader.name, csrfToken });\nconst readerJson = json.replace(/</g, '\\\\u003c'); // Java: json.replace(\"<\", \"\\\\u003c\")"
+        },
+        {
+          "type": "text",
+          "text": "The CSRF token proves that a POST comes from your page. Many servers refuse one without it.\n\nHandlebars [escapes](/javascript/trivia/js-escape-vs-sanitize) `{{title}}` and prints `{{{readerJson}}}` as it is. JSP escapes nothing in `${...}`. There, write `${fn:escapeXml(book.title)}`, in the text and in the attribute."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>When the old code changes the page</strong>\n\n- **The old code removes or replaces your element.** The button is gone, but its component still runs, with its timers, subscriptions and listeners: [a memory leak](/javascript/trivia/js-memory-leaks-common-sources). You can still call `unmount` afterwards.\n- **The old code overwrites what is inside your element.** The changes of React stay invisible, or appear next to the HTML of the old code. At worst, the browser throws an error, and your component ends. Call `unmount` here too. It runs the cleanups and empties the element, so a new root can start. It can cause a `NotFoundError`: React 19 only reports it, but React 18 throws it at your call. So put `unmount` into `try/catch`.\n\nThe rule: the template owns the element, React owns what is inside."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>createRoot or hydrateRoot?</strong>\n\n`createRoot` is for an element that is empty or holds plain HTML from a template, because the first render replaces what is inside. `hydrateRoot` is for HTML that React made on the server: it keeps those elements and [adds the event handlers](/react/trivia/react-ssr-hydration)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- Passing a list or a jQuery object to `createRoot`. It needs one element, for example `$('.reserve')[0]`.\n- Creating the root on `document.body` of an old page. The first render removes the whole page.\n- Sending your own events with jQuery's `.trigger()`. They do not reach listeners added with `addEventListener`. Use `dispatchEvent`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"How does the old code give a component new data?\"** It sends an event, and the entry file calls `render` again on the root of this element. Pass all props, because React does not keep the ones you leave out. But `useState(startReserved)` reads the prop only once, at the start. So use the prop directly, or give the component a new `key`: then it starts from zero.\n\n**\"Two components on the page need the same data. How do they share it?\"** A provider only reaches the components in its own root. Keep the data in [a store](/react/trivia/react-state-management-redux), an object outside React that both import. Put both into one build, or each gets its own copy. Or use one root and [portals](/react/trivia/react-portals), which show a component in another element of the page. With several roots, an error in one leaves the others alone.\n\n**\"The old code replaces HTML in twenty places. How do you unmount every root?\"** With a custom element, an HTML tag of your own such as `<reserve-button>`. The browser calls its `connectedCallback` when it enters the page and its `disconnectedCallback` when it leaves. Create the root in the first and unmount it in the second. But sorting a list moves the element: both run, and the state is lost.\n\n**\"Our old page has no build. Can we still use React?\"** For a trial, yes. A module script can import React from a CDN, a public server for packages. You then write `createElement` instead of JSX. Files for a plain script tag exist only up to React 18. For more than a trial, add a small build.\n\n**\"Is React worth it for one button?\"** Rarely. React 19 and react-dom alone are almost 70 kB to download, already compressed. It pays off when more components follow."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-25",
+    "publishedAt": "2026-12-25",
+    "seo": {
+      "title": "React Entry Point: createRoot, App.js and Existing Pages",
+      "description": "The entry file calls createRoot and renders App. What main.jsx, index.js and App.js do, and how to add a React component to a server-rendered page."
+    },
+    "incidentCard": {
+      "title": "The List That Keeps Asking",
+      "scenario": "In a list from the server, a React component under each book asks every ten seconds how many copies are free. The cleanup of its effect clears the timer. When the topic changes, old code replaces the list and then sends one event. On this event, the entry file creates a root for each new element and stores the roots in a variable. Requests for earlier books still go on. What is the right repair?",
+      "options": [
+        {
+          "id": "render-old-roots-again",
+          "label": "Call render() once more on the old roots after the list is replaced. React then sees that their elements are gone and runs the cleanups."
+        },
+        {
+          "id": "send-event-earlier",
+          "label": "Send the event before the list is replaced, and change nothing else. A root can no longer be unmounted once its element is gone."
+        },
+        {
+          "id": "roots-not-unmounted",
+          "label": "Call unmount() on the old roots before the variable gets the new ones. React does not notice by itself that their elements are gone."
+        }
+      ],
+      "correctOptionId": "roots-not-unmounted",
+      "rereadPrompt": "Not quite. One more render() only updates the old components. And a root can still be unmounted after its element is gone. An earlier event would give the old list second roots and the new list none. Reread When the old code changes the page."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know how a React app starts, and whether you can use the same step to put a component into a page that React does not own.",
+      "tests": [
+        "How index.html, the entry file, createRoot and App work together, and why App.js is not the entry point",
+        "What happens with a missing element, a second render, a second createRoot and an unmount, and what each of them does to the state",
+        "How one component gets onto a page from JSP or Handlebars: first data, escaping, events for the old code and a clean end"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/react-entry-point-createroot.md",
+      "competitorReview": "content-reviews/trivia/react/react-entry-point-createroot.json",
+      "primaryKeyword": "react entry point",
+      "searchIntent": "A frontend candidate wants to know which file starts a React app, what App.js has to do with it, and how to put a React component into a page that a server renders.",
+      "readerPromise": "You can say how index.html, the entry file and App work together, and describe step by step how one React component gets onto a page from JSP or Handlebars.",
+      "uniqueAngle": "Two calls answer both questions, and the example, a Handlebars page with React buttons and an old script, was run in Chromium with React 19.3.1 and 18.3.1.",
+      "factCheckedAt": "2026-12-25",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }
