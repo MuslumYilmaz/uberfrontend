@@ -747,7 +747,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "<strong>The bug to explain</strong><br><br><code>account.greet()</code> works, but <code>button.addEventListener('click', account.greet)</code> logs <code>Hi, undefined</code> or throws. The method did not change; the call site did. <code>this</code> is the receiver at call time, and a method passed as a callback is called with no receiver, so <code>this</code> is <code>undefined</code> in strict mode and in modules. The fixes are <code>bind</code>, an arrow wrapper, or a class-field arrow, each with a trade-off covered below."
+          "text": "<strong>The bug to explain</strong><br><br><code>account.greet()</code> works, but the same method passed as a callback loses the account. The method did not change; the call site did. <code>this</code> is the receiver at call time, so the code that calls the callback decides it. A plain call, <code>promise.then(account.greet)</code> and a React <code>onClick</code> give no receiver: <code>this</code> is <code>undefined</code> in strict mode and in modules, and reading <code>this.name</code> throws. The browser gives its own: the button for <code>button.addEventListener('click', account.greet)</code>, <code>window</code> for <code>setTimeout(account.greet)</code>, so nothing throws and the name is wrong. The fixes are <code>bind</code>, an arrow wrapper, or a class-field arrow, each with a trade-off covered below."
         },
         {
           "type": "text",
@@ -764,12 +764,17 @@
             [
               "<strong>Global / Default</strong>",
               "In browsers → <code>window</code>, in strict mode → <code>undefined</code>",
-              "<code>console.log(this)</code>"
+              "<code>show()</code>"
             ],
             [
               "<strong>Object method</strong>",
               "The object before the dot",
               "<code>user.sayHi()</code> → <code>this === user</code>"
+            ],
+            [
+              "<strong>Browser callback</strong>",
+              "Set by the browser: the element for a listener, <code>window</code> for a timer",
+              "<code>button.onclick = fn</code> → <code>this === button</code>"
             ],
             [
               "<strong>Constructor</strong>",
@@ -802,7 +807,7 @@
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Example 3: Detached method loses context\nconst greetFn = user.greet;\ngreetFn(); // undefined or 'Hi, undefined' — this is lost"
+          "code": "// Example 3: Detached method loses context\nconst greetFn = user.greet;\ngreetFn(); // TypeError in strict mode and modules; in a sloppy script this is window, not user"
         },
         {
           "type": "text",
@@ -820,7 +825,7 @@
         {
           "type": "code",
           "language": "javascript",
-          "code": "const account = {\n  name: 'Mia',\n  greet() {\n    return `Hi, ${this.name}`;\n  }\n};\n\nconsole.log(account.greet()); // 'Hi, Mia'\n\nconst detached = account.greet;\nconsole.log(detached()); // TypeError or 'Hi, undefined'\n\nconst rebound = account.greet.bind(account);\nconsole.log(rebound()); // 'Hi, Mia'"
+          "code": "const account = {\n  name: 'Mia',\n  greet() {\n    return `Hi, ${this.name}`;\n  }\n};\n\nconsole.log(account.greet()); // 'Hi, Mia'\n\nconst detached = account.greet;\nconsole.log(detached()); // TypeError in strict mode and modules: this is undefined\n\nbutton.addEventListener('click', account.greet); // this is the button\nsetTimeout(account.greet); // this is window, in strict mode too\n\nconst rebound = account.greet.bind(account);\nconsole.log(rebound()); // 'Hi, Mia'"
         },
         {
           "type": "text",
@@ -829,7 +834,7 @@
         {
           "type": "code",
           "language": "javascript",
-          "code": "function Timer() {\n  this.seconds = 0;\n  setInterval(() => {\n    this.seconds++;\n    console.log(this.seconds);\n  }, 1000);\n}\nnew Timer(); // works fine\n\n// But using a normal function would break:\n// setInterval(function() { this.seconds++ }, 1000); // this = undefined"
+          "code": "function Timer() {\n  this.seconds = 0;\n  setInterval(() => {\n    this.seconds++;\n    console.log(this.seconds);\n  }, 1000);\n}\nnew Timer(); // works fine\n\n// But using a normal function would break:\n// setInterval(function() { this.seconds++ }, 1000); // this = window, the timer's seconds stays 0"
         },
         {
           "type": "text",
@@ -854,14 +859,14 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-26",
     "seo": {
       "title": "Why this Is undefined in a Callback: bind and Arrows",
       "description": "Debug lost this: a method passed as a callback loses its receiver. Call-site rules, arrow functions, bind, class fields, and the module-level undefined case."
     },
     "incidentCard": {
       "title": "this Binding Debug Check",
-      "scenario": "You pass `user.greet` as a callback to a button click. Inside the callback, `this.name` becomes `undefined`. What is the best fix?",
+      "scenario": "You add a method as a click listener: `button.addEventListener('click', user.greet)`. When the button is clicked, `this.name` is not the user's name. What is the best fix?",
       "options": [
         {
           "id": "bind-method-to-owner",
@@ -877,7 +882,7 @@
         }
       ],
       "correctOptionId": "bind-method-to-owner",
-      "rereadPrompt": "Close. Re-read call-site rules: when a method is detached, it loses its receiver, so `bind`/explicit invocation is needed."
+      "rereadPrompt": "Close. Re-read the call-site rules: the browser calls a listener with the element as `this`, so the method needs `bind` or a wrapper that calls it on `user`."
     }
   },
   {
@@ -5414,7 +5419,7 @@
         {
           "type": "code",
           "language": "javascript",
-          "code": "class Counter {\n  constructor() {\n    this.count = 0;\n  }\n\n  tickWithArrow() {\n    setTimeout(() => {\n      this.count++;\n      console.log(this.count);\n    }, 0);\n  }\n\n  tickWithRegular() {\n    setTimeout(function () {\n      // this is not Counter instance here\n      // in strict mode it is undefined\n      console.log(this);\n    }, 0);\n  }\n}"
+          "code": "class Counter {\n  constructor() {\n    this.count = 0;\n  }\n\n  tickWithArrow() {\n    setTimeout(() => {\n      this.count++;\n      console.log(this.count);\n    }, 0);\n  }\n\n  tickWithRegular() {\n    setTimeout(function () {\n      // this is not the Counter instance here:\n      // the browser calls a timer callback with window, in strict mode too\n      console.log(this);\n    }, 0);\n  }\n}"
         },
         {
           "type": "text",
@@ -5506,7 +5511,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-26",
     "seo": {
       "title": "Arrow vs regular functions: callbacks, methods, and this binding",
       "description": "Compare arrow and regular functions through callbacks, event listeners, lexical vs dynamic this, constructors, arguments, prototypes, and class-field trade-offs."

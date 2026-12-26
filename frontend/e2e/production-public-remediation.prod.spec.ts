@@ -312,6 +312,31 @@ test.describe('production/SSR public remediation smoke', () => {
     await expect(page.getByTestId('header-pricing-link')).toHaveAttribute('href', '/pricing');
   });
 
+  test('mail links open their own page at once, with no 404 page and no false message', async ({ page, request }) => {
+    for (const [path, checking] of [
+      ['/verify-email', 'Checking your verification link…'],
+      ['/auth/reset-password', 'Checking your reset link…'],
+    ] as const) {
+      const html = await readRawHtml(request, path);
+      expect(html, path).toContain(checking);
+      expect(html, path).not.toContain('missing or no longer available');
+      expect(html, path).toMatch(/<meta name="robots" content="noindex,\s*nofollow"/);
+    }
+
+    // The account never answers here. What the browser read from the link replaces the first state without it.
+    await page.addInitScript(() => localStorage.setItem('fa:auth:session', '1'));
+    await page.route(/\/api\/auth\/me/, () => undefined);
+
+    await page.goto('/auth/reset-password#token=e2e-token');
+    await expect(page.getByTestId('reset-password-password')).toBeVisible();
+    await expect(page.getByTestId('reset-password-page')).not.toContainText(/Checking|missing/);
+    await expect(page).toHaveURL(/\/auth\/reset-password$/);
+
+    await page.goto('/verify-email');
+    await expect(page.getByTestId('verify-email-error')).toContainText('missing');
+    await expect(page.getByTestId('verify-email-page')).not.toContainText('Checking');
+  });
+
   test('homepage renders honest traction, counts, and canonical editorial attribution', async ({ page }) => {
     const bodyText = await openHydratedRoute(
       page,
@@ -646,7 +671,13 @@ test.describe('production/SSR public remediation smoke', () => {
       await expect(page.getByTestId('premium-task-card-checks')).toContainText(
         new RegExp(`^${lockedCase.checks} checks? that runs? on your code: “`),
       );
-      await expect(page.getByTestId('premium-task-card-explain')).toContainText('Explain failure');
+      // Only the JavaScript editor has Explain failure, so only its tasks may sell it.
+      if (lockedCase.path.startsWith('/javascript/')) {
+        await expect(page.getByTestId('premium-task-card-explain')).toContainText('Explain failure');
+        await expect(page.getByTestId('coding-locked-explain-sample')).toBeVisible();
+      } else {
+        await expect(page.locator('.locked-shell')).not.toContainText(/explain failure|explains itself/i);
+      }
       const unlockCta = page.getByTestId('premium-task-card-cta');
       await expect(unlockCta).toHaveText('Unlock with Premium');
       const ctaTop = (await unlockCta.boundingBox())!.y;

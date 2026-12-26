@@ -236,6 +236,11 @@
   background: color-mix(in srgb, var(--uf-text-primary) 8%, var(--uf-surface));
 }
 
+.famh-mobile-logout {
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .famh-mobile-link--active {
   border-color: color-mix(in srgb, var(--uf-accent) 40%, var(--uf-border-subtle));
   background: color-mix(in srgb, var(--uf-accent) 12%, var(--uf-surface));

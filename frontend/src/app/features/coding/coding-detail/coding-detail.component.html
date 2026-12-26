@@ -865,6 +865,11 @@
   <!-- RIGHT COLUMN -->
 <main *ngIf="workspaceAvailable()" class="flex-1 min-h-0 flex flex-col overflow-hidden coding-detail__scroll" data-testid="coding-workspace-panel">
 
+    <!-- The save a guest asked for, finished after the sign-in: the results below are still empty. -->
+    <ng-container *ngIf="postPassPlace() === 'workspace'">
+      <ng-container *ngTemplateOutlet="postPassCard; context: { $implicit: 'workspace' }"></ng-container>
+    </ng-container>
+
     <!-- FRAMEWORK PANEL -->
     <ng-container *ngIf="frameworkWorkspaceReady(); else pressureWorkspaceLoading">
       <app-coding-framework-panel *ngIf="isFrameworkTech() && question() as q" #frameworkPanel [question]="q"
@@ -947,7 +952,8 @@
 
 <!-- After a pass: saved or not, and the next task, inside the results instead of a dialog over the work. -->
 <ng-template #postPassCard let-place>
-  <app-coding-post-pass *ngIf="postPass() as card" [card]="card" [place]="place === 'framework' ? 'framework' : 'results'"
+  <app-coding-post-pass *ngIf="(place === 'workspace') === (postPassPlace() === 'workspace') && postPass() as card"
+    [card]="card" [place]="place === 'framework' ? 'framework' : 'results'"
     [nextLabel]="postPassNextLabel()" [reward]="postPassReward()" (signUp)="postPassAuth('sign_up')" (signIn)="postPassAuth('login')"
     (next)="next()" (personalize)="openOnboardingQuickStart()" (dismiss)="dismissPostPass()">
   </app-coding-post-pass>
@@ -1022,7 +1028,8 @@
   [body]="loginPromptBody"
   [signupLabel]="loginPromptSignupLabel"
   [loginLabel]="loginPromptLoginLabel"
-  [redirectTo]="router.url">
+  [redirectTo]="router.url"
+  (authChosen)="rememberGuestSave()">
 </app-login-required-dialog>
 
 <fa-dialog
@@ -1268,6 +1275,7 @@
 
       <app-premium-task-card
         [checks]="lockedChecks()"
+        [explainFailure]="hasExplainFailure()"
         [approaches]="lockedApproaches()"
         [followUp]="lockedFollowUp()"
         [priceLine]="lockedPriceLine()"
@@ -1336,19 +1344,21 @@
               <svg class="locked-lock locked-lock--lg" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             </span>
             <p class="locked-overlay__text">
-              <b>The editor, the checks and Explain failure open with Premium.</b>
+              <b>{{ hasExplainFailure() ? 'The editor, the checks and Explain failure open' : 'The editor and the checks open' }} with Premium.</b>
               <span>{{ lockedOverlayLine() }}</span>
             </p>
             <button faButton variant="primary" type="button" data-testid="coding-locked-overlay-cta" (click)="goToPricing('coding_locked', 'overlay')">Unlock with Premium</button>
             <!-- What Explain failure writes, shown on a free task's check so this page keeps no Premium check or hint
                  of its own; out of snippets so the sample never stands for this task. -->
-            <div class="locked-overlay__sample" data-testid="coding-locked-explain-sample" data-nosnippet>
-              <p class="locked-overlay__sample-label">Example from the free {{ explainSample.taskTitle }} task</p>
-              <p class="locked-overlay__sample-check">
-                <span class="locked-overlay__sample-x" aria-hidden="true">✕</span><span class="locked-sr">Failing check: </span>{{ explainSample.check }}
-              </p>
-              <p class="locked-overlay__sample-hint"><b>{{ explainSample.title }}.</b> {{ explainSample.why }}</p>
-            </div>
+            @if (hasExplainFailure()) {
+              <div class="locked-overlay__sample" data-testid="coding-locked-explain-sample" data-nosnippet>
+                <p class="locked-overlay__sample-label">Example from the free {{ explainSample.taskTitle }} task</p>
+                <p class="locked-overlay__sample-check">
+                  <span class="locked-overlay__sample-x" aria-hidden="true">✕</span><span class="locked-sr">Failing check: </span>{{ explainSample.check }}
+                </p>
+                <p class="locked-overlay__sample-hint"><b>{{ explainSample.title }}.</b> {{ explainSample.why }}</p>
+              </div>
+            }
           </div>
         </div>
       </div>

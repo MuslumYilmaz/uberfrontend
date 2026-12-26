@@ -259,8 +259,14 @@
   background: color-mix(in srgb, var(--sb-accent) 16%, var(--sb-surface-alt));
 }
 
-.mobile-auth-btn--profile {
+.mobile-auth-btn--profile,
+.mobile-auth-btn--logout {
   gap: 0.55rem;
+}
+
+.mobile-auth-btn--logout {
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .mobile-auth-btn--pricing {

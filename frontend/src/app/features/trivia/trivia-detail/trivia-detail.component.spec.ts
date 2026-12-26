@@ -2,6 +2,7 @@ import { seoContentDateModified } from '../../../core/utils/seo-content-date.uti
 import { SEED_STREAM_SENTENCES } from './rxjs-overlap-playground/rxjs-overlap-playground.content';
 import { SEO_SUPPRESS_TOKEN } from '../../../core/services/seo-context';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { signal } from '@angular/core';
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of, ReplaySubject } from 'rxjs';
@@ -10,6 +11,7 @@ import { AnalyticsService } from '../../../core/services/analytics.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { BugReportService } from '../../../core/services/bug-report.service';
 import { ExperimentService } from '../../../core/services/experiment.service';
+import { GuestSaveService } from '../../../core/services/guest-save.service';
 import { LifecyclePromptService } from '../../../core/services/lifecycle-prompt.service';
 import { OnboardingService } from '../../../core/services/onboarding.service';
 import { QuestionService } from '../../../core/services/question.service';
@@ -3156,6 +3158,54 @@ describe('TriviaDetailComponent', () => {
     expect(component.loginPromptOpen).toBeTrue();
     expect(triviaIncident.getIncident).not.toHaveBeenCalled();
     expect(activity.complete).not.toHaveBeenCalled();
+  });
+
+  it('completes the answer a guest chose to save once they are back with an account, and nothing else', async () => {
+    const user = signal<any>(null);
+    (auth.user as unknown as jasmine.Spy).and.callFake(() => user());
+    (auth.isLoggedIn as unknown as jasmine.Spy).and.callFake(() => !!user());
+    spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    sessionStorage.removeItem('fa:guest-save:v1');
+
+    const asGuest = await createLoadedFixture('free');
+    const page = asGuest.componentInstance;
+    // The dialog alone keeps nothing: a guest who closes it asked for no save.
+    await page.markComplete();
+    expect(page.loginPromptOpen).toBeTrue();
+    expect(sessionStorage.getItem('fa:guest-save:v1')).toBeNull();
+    asGuest.detectChanges();
+    await asGuest.whenStable();
+    (document.querySelector('[data-testid="login-required-login"]') as HTMLButtonElement).click();
+    asGuest.destroy();
+
+    // The account arrives after the question.
+    const back = await createLoadedFixture('free');
+    expect(activity.complete).not.toHaveBeenCalled();
+    user.set({ _id: 'user-1', solvedQuestionIds: [] });
+    back.detectChanges();
+    await back.whenStable();
+    expect(activity.complete).toHaveBeenCalledOnceWith(jasmine.objectContaining({ kind: 'trivia', itemId: 'q1' }));
+    expect(back.componentInstance.solved()).toBeTrue();
+    back.destroy();
+
+    await createLoadedFixture('free');
+    expect(activity.complete).toHaveBeenCalledTimes(1);
+    expect(activity.uncomplete).not.toHaveBeenCalled();
+  });
+
+  it('leaves an answer alone that the account behind the sign-in has already solved', async () => {
+    TestBed.inject(GuestSaveService).remember('trivia', 'q1');
+    progress.isSolved.and.returnValue(true);
+    progress.solvedIds.and.returnValue(['q1']);
+    auth.isLoggedIn.and.returnValue(true);
+    auth.user.and.returnValue({ _id: 'user-1', solvedQuestionIds: ['q1'] } as any);
+
+    const fixture = await createLoadedFixture('free');
+
+    expect(fixture.componentInstance.solved()).toBeTrue();
+    expect(activity.complete).not.toHaveBeenCalled();
+    expect(activity.uncomplete).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('fa:guest-save:v1')).toBeNull();
   });
 
   it('lets an already solved output question be marked incomplete without a fresh check', async () => {

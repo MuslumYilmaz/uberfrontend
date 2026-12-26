@@ -8,6 +8,7 @@ import { PREMIUM_CODING_TASK_COUNT, PremiumTaskCardComponent, PremiumTaskCardPla
   template: `
     <app-premium-task-card
       [checks]="checks"
+      [explainFailure]="explainFailure"
       [approaches]="approaches"
       [followUp]="followUp"
       [priceLine]="priceLine"
@@ -19,6 +20,7 @@ import { PREMIUM_CODING_TASK_COUNT, PremiumTaskCardComponent, PremiumTaskCardPla
 })
 class HostComponent {
   checks: string[] = [];
+  explainFailure = true;
   approaches: string[] = [];
   followUp: string | null = null;
   priceLine: string | null = null;
@@ -122,6 +124,13 @@ describe('PremiumTaskCardComponent', () => {
     expect(host.querySelectorAll('.premium-task-card__row').length).toBe(1);
     expect(text(byTestId(host, 'premium-task-card-explain'))).toContain('Explain failure');
     expect(text(byTestId(host, 'premium-task-card-plans'))).toBe('Interview this month? Monthly covers it.');
+  });
+
+  it('does not sell Explain failure on a task whose editor has none', async () => {
+    const { host } = await render({ checks: THROTTLE_CHECKS, explainFailure: false });
+    expect(byTestId(host, 'premium-task-card-explain')).toBeNull();
+    expect(host.textContent).not.toContain('Explain failure');
+    expect(text(byTestId(host, 'premium-task-card-checks'))).toContain('5 checks that run on your code');
   });
 
   it('leaves out a longer plan the pricing does not name and formats regional cents', async () => {

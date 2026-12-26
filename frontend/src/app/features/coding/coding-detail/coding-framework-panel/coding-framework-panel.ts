@@ -44,6 +44,7 @@ import { userVisibleFailures } from '../../../../core/utils/user-visible-failure
 import {
   dismissUpdateBanner,
   isUpdateBannerDismissed,
+  keepBeforeSolution,
   listOtherVersions,
   makeDraftKey,
   type DraftIndexEntry,
@@ -242,7 +243,11 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
   private deferredPreviewTimer?: number;
   private persistTimer: any = null;
   private pendingPersist: { key: string; tech: Tech; path: string; code: string } | null = null;
-  private userFilesBackup: Record<string, string> | null = null;
+  /** What loaded solutions replaced, oldest first. The draft stores it once an edit over the solution replaces it too. */
+  private readonly beforeSolution = signal<Record<string, string>[]>([]);
+  readonly canRevertToUserCode = computed(() => this.beforeSolution().length > 0);
+  /** A solution is on screen while the draft still holds what it replaced. */
+  private solutionNotInDraft = false;
   private latestStarters: Record<string, string> | null = null;
   private latestEntryHint = '';
   private destroy = false;
@@ -346,6 +351,17 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.pendingPersist = null;
     if (this.disablePersistence) return;
     void this.codeStore.saveFrameworkFileAsync(p.key, p.tech as any, p.path, p.code, { allowEmpty: true });
+  }
+
+  /** Makes the workspace on screen the draft, whole, with what loaded solutions replaced beside it, in one write. */
+  private persistWorkspace(q: Question): void {
+    this.solutionNotInDraft = false;
+    if (this.disablePersistence) return;
+    const files = this.filesMap();
+    const kept = this.beforeSolution();
+    void this.codeStore.setFrameworkBundleAsync(
+      this.storageKey(q), this.tech as any, files, this.pickFirstOpen(files), ...(kept.length ? [kept] : []),
+    );
   }
 
   private schedulePersist(path: string, code: string) {
@@ -497,7 +513,7 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.viewingSolution.set(false);
     this.showRestoreBanner.set(false);
     this.showingFrameworkSolutionPreview.set(false);
-    this.userFilesBackup = null;
+    this.showDraftAsStored([]);
 
     this.bootstrapWorkspaceFromSdk(q, undefined, initToken)
       .catch(() => { })
@@ -521,9 +537,10 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
       return;
     }
 
-    // Backup once
-    if (!this.userFilesBackup) {
-      this.userFilesBackup = { ...this.filesMap() };
+    // One solution loaded over another replaces nothing of the person's own.
+    const replaced = this.filesMap();
+    if (!this.viewingSolution() && Object.keys(replaced).length) {
+      this.beforeSolution.set(keepBeforeSolution(this.beforeSolution(), replaced));
     }
 
     const nextFiles = { ...sol };
@@ -538,6 +555,7 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.editorContent.set(nextFiles[open] ?? '');
 
     this.viewingSolution.set(true);
+    this.solutionNotInDraft = this.canRevertToUserCode();
     this.showRestoreBanner.set(true);
     this.showingFrameworkSolutionPreview.set(false);
     this.clearFrameworkCheckResults();
@@ -551,35 +569,42 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     if (!q) {
       this.viewingSolution.set(false);
       this.showRestoreBanner.set(false);
-      this.userFilesBackup = null;
+      this.showDraftAsStored([]);
       return;
     }
     this.ensurePreviewReady();
 
-    if (!this.userFilesBackup || !Object.keys(this.userFilesBackup).length) {
+    const own = this.beforeSolution().at(-1);
+    if (!own) {
       this.viewingSolution.set(false);
       this.showRestoreBanner.set(false);
       return;
     }
 
-    const nextFiles = { ...this.userFilesBackup };
+    // An edit over the solution that still waits to be saved must not land on the files put back.
+    this.cancelPendingPersist();
+    const nextFiles = { ...own };
     this.filesMap.set(nextFiles);
+    this.showDraftAsStored(this.beforeSolution().slice(0, -1));
 
     const open = this.pickFirstOpen(nextFiles);
     this.openPath.set(open);
     this.frameworkEntryFile = open;
     this.editorContent.set(nextFiles[open] ?? '');
 
-    if (!this.disablePersistence) {
-      void this.codeStore.setFrameworkBundleAsync(this.storageKey(q), this.tech as any, nextFiles, open);
-    }
+    this.persistWorkspace(q);
 
     this.viewingSolution.set(false);
-    this.showRestoreBanner.set(false);
-    this.userFilesBackup = null;
+    this.showRestoreBanner.set(this.canRevertToUserCode());
     this.clearFrameworkCheckResults();
 
     this.scheduleRebuild();
+  }
+
+  /** The workspace shows a draft and not a solution just loaded; `beforeSolution` is what is stored beside the draft. */
+  private showDraftAsStored(beforeSolution: Record<string, string>[] = []): void {
+    this.beforeSolution.set(beforeSolution);
+    this.solutionNotInDraft = false;
   }
 
   /** Parent: CTA "Preview what you need to build" → show solution preview in iframe. */
@@ -644,7 +669,7 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.viewingSolution.set(false);
     this.showRestoreBanner.set(false);
     this.showingFrameworkSolutionPreview.set(false);
-    this.userFilesBackup = null;
+    this.showDraftAsStored([]);
     this.clearFrameworkCheckResults();
 
     await this.bootstrapWorkspaceFromSdk(q, { forceReset: true }, initToken);
@@ -652,7 +677,6 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
 
   dismissRestoreBanner(): void {
     this.showRestoreBanner.set(false);
-    if (!this.viewingSolution()) this.userFilesBackup = null;
   }
 
   // ---------- draft-update banner actions ----------
@@ -693,7 +717,8 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.viewingSolution.set(false);
     this.showRestoreBanner.set(false);
     this.showingFrameworkSolutionPreview.set(false);
-    this.userFilesBackup = null;
+    // Memory only: the draft being left keeps what is stored beside it.
+    this.showDraftAsStored([]);
 
     this.activeDraftVersion.set(version);
     const storageKey = makeDraftKey(baseKey, version);
@@ -721,12 +746,13 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.openPath.set(entry);
     this.frameworkEntryFile = entry;
     this.editorContent.set(visibleFiles[entry] ?? '');
+    this.showDraftAsStored(snap.beforeSolution);
 
     await this.rebuildFrameworkPreview(initToken, q, { freshDocument: true }).catch(() => {
       if (this.isActiveInit(initToken, q)) this.setPreviewHtml(null);
     });
     if (!this.isActiveInit(initToken, q)) return;
-    this.showRestoreBanner.set(restored);
+    if (!this.viewingSolution()) this.showRestoreBanner.set(restored || this.canRevertToUserCode());
     this.loadingPreview.set(false);
   }
 
@@ -756,6 +782,9 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
       const visible = (st.code || st.baseline || '').toString();
       writes.push(this.codeStore.saveFrameworkFileAsync(toKey, this.tech as any, path, visible, { force: true }));
     }
+
+    // The latest draft no longer holds a loaded solution, so there is nothing to revert from.
+    writes.push(this.codeStore.dropBeforeSolutionAsync(toKey, this.tech as any));
 
     await Promise.all(writes).catch(() => { });
 
@@ -893,10 +922,12 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.showUpdateBanner.set(others.length > 0 && !isUpdateBannerDismissed(baseKey, contentVersion));
 
     // Initialize from storage (may restore previous work)
-    const { files, entryFile, restored } =
+    const { files, entryFile, restored, beforeSolution } =
       await this.codeStore.initFrameworkAsync(key, this.tech as any, starters, entryHint);
     if (!this.isActiveInit(initToken, q)) return;
 
+    this.viewingSolution.set(false);
+    this.showDraftAsStored(beforeSolution);
     this.filesMap.set(files);
     this.emitFilesChanged(files);
     this.frameworkEntryFile = entryFile;
@@ -912,9 +943,10 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
       this.loadingPreview.set(true);
     }
     if (!this.isActiveInit(initToken, q)) return;
+    // The preview takes a while to build. A solution loaded meanwhile has set its own banner.
+    if (this.viewingSolution()) return;
 
-    this.showRestoreBanner.set(restored);
-    this.viewingSolution.set(false);
+    this.showRestoreBanner.set(restored || this.canRevertToUserCode());
     this.showingFrameworkSolutionPreview.set(false);
   }
 
@@ -992,8 +1024,9 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.emitFilesChanged(this.filesMap());
     this.clearFrameworkCheckResults();
 
-    // persist user changes
-    this.schedulePersist(path, code);
+    // persist user changes; the first edit over a loaded solution stores all of it, so a reload shows what was there
+    if (this.solutionNotInDraft) this.persistWorkspace(q);
+    else this.schedulePersist(path, code);
 
     // If user was viewing the solution, mark it as edited
     // but keep the restore banner visible so they can still revert manually.

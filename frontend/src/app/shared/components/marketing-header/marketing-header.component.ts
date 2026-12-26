@@ -188,6 +188,12 @@ export class MarketingHeaderComponent {
     trigger?.focus();
   }
 
+  logout() {
+    this.auth.logout().subscribe();
+    this.closeMenu();
+    this.router.navigate(['/']);
+  }
+
   onMenuItemSelected(selection: PrepMenuSelection) {
     this.trackTopNavClick('prep_menu', selection.route, {
       section: selection.section,

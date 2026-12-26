@@ -796,6 +796,7 @@
 /tradeoffs/vif-vs-vshow-vue-visibility-toggle
 /tradeoffs/watch-vs-watcheffect-vue-reactive-effects
 /tradeoffs/web-worker-vs-main-thread-heavy-compute
+/verify-email
 /vue/coding/vue-accordion-faq
 /vue/coding/vue-autocomplete-search
 /vue/coding/vue-chessboard-click-highlight

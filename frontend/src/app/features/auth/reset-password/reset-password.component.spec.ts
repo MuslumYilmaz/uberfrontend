@@ -1,3 +1,4 @@
+import { PLATFORM_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
@@ -47,5 +48,41 @@ describe('ResetPasswordComponent', () => {
     const inputs = fixture.nativeElement.querySelectorAll('input[type="password"]');
     expect(inputs.length).toBe(2);
     expect(Array.from(inputs).every((input: any) => input.autocomplete === 'new-password')).toBeTrue();
+  });
+});
+
+describe('ResetPasswordComponent without a token', () => {
+  const render = async (platform: 'browser' | 'server'): Promise<HTMLElement> => {
+    sessionStorage.clear();
+    window.history.replaceState({}, '', '/auth/reset-password');
+    await TestBed.configureTestingModule({
+      imports: [ResetPasswordComponent],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: {} },
+        { provide: PLATFORM_ID, useValue: platform },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(ResetPasswordComponent);
+    fixture.detectChanges();
+    return fixture.nativeElement;
+  };
+
+  afterEach(() => window.history.replaceState({}, '', '/'));
+
+  it('does not call the link missing in the prerendered page, where no token can be read', async () => {
+    const page = await render('server');
+
+    expect(page.textContent).toContain('Checking your reset link…');
+    expect(page.querySelector('[data-testid="reset-password-missing"]')).toBeNull();
+    expect(page.querySelectorAll('a').length).toBe(0);
+  });
+
+  it('calls the link missing once the browser found no token, and offers a new one', async () => {
+    const page = await render('browser');
+
+    expect(page.textContent).not.toContain('Checking your reset link…');
+    expect(page.querySelector('[data-testid="reset-password-missing"]')).not.toBeNull();
+    expect(page.querySelector('a[href="/auth/forgot-password"]')?.textContent).toContain('Request a new link');
   });
 });

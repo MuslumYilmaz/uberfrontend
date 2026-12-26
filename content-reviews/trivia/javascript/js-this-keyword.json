@@ -72,7 +72,7 @@
       ],
       "ourEvidence": {
         "actionableExamples": [
-          "const detached = account.greet;\nconsole.log(detached()); // TypeError or 'Hi, undefined'"
+          "const detached = account.greet;\nconsole.log(detached()); // TypeError in strict mode and modules: this is undefined"
         ],
         "followUpConfusion": [
           "- In ES modules, top-level <code>this</code> is <code>undefined</code>.\n- Class-field arrow methods capture the instance <code>this</code> once and cannot be rebound.\n- An extracted method stops being a method until you call it with a receiver or bind it."

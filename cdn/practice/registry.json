@@ -3574,7 +3574,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-26",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-arrow-vs-regular-functions"
   },
@@ -9687,7 +9687,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-26",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-this-keyword"
   },
@@ -10737,7 +10737,7 @@
     "route": "/react/trivia/react-fragments-dom-and-reconciliation",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain what React fragments change in the real DOM (no extra wrapper node) and what they still represent in React’s tree (a Fragment fiber).",
+    "summary": "Explain what React fragments change in the real DOM (no extra wrapper node) and when they still count in React’s tree (a Fragment fiber).",
     "tags": [
       "react",
       "fragments",
@@ -10747,7 +10747,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-26",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-fragments-dom-and-reconciliation"
   },
@@ -12765,7 +12765,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-26",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-why-hooks-have-rules"
   },
@@ -15276,7 +15276,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-26",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-data-must-be-function"
   },

@@ -1,7 +1,7 @@
 import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
 import { TestBed } from '@angular/core/testing';
 import { ReplaySubject } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { SeoService } from '../../../core/services/seo.service';
 import { TradeoffBattleProgressService } from '../../../core/services/tradeoff-battle-progress.service';
@@ -9,6 +9,7 @@ import { TradeoffDetailComponent } from './tradeoff-detail.component';
 import { AuthService } from '../../../core/services/auth.service';
 import { BugReportService } from '../../../core/services/bug-report.service';
 import { UserProgressService } from '../../../core/services/user-progress.service';
+import { GuestSaveService } from '../../../core/services/guest-save.service';
 import { computed, signal } from '@angular/core';
 
 describe('TradeoffDetailComponent', () => {
@@ -409,6 +410,63 @@ describe('TradeoffDetailComponent', () => {
     // PrimeNG mounts body-appended overlays outside the component fixture.
     const dialog = document.querySelector('[role="dialog"]');
     expect(dialog?.textContent).toContain('Create a free account to keep completed battles');
+  });
+
+  it('completes the battle a guest chose to save with the choice they made, once the account is there', async () => {
+    sessionStorage.removeItem('fa:guest-save:v1');
+    spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    routeData$.next({ tradeoffBattleDetail: resolvedDetail });
+    const open = async () => {
+      const fixture = TestBed.createComponent(TradeoffDetailComponent);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      return fixture;
+    };
+
+    const asGuest = await open();
+    asGuest.componentInstance.selectOption('zustand');
+    asGuest.componentInstance.revealAnalysis();
+    asGuest.componentInstance.markComplete();
+    asGuest.detectChanges();
+    await asGuest.whenStable();
+    expect(sessionStorage.getItem('fa:guest-save:v1')).toBeNull();
+    (document.querySelector('[data-testid="login-required-signup"]') as HTMLButtonElement).click();
+    asGuest.destroy();
+
+    // Still a guest after going back: the note waits.
+    const back = await open();
+    expect(progress.markCompleted).not.toHaveBeenCalled();
+    authUser.set({ _id: 'user-1' });
+    back.detectChanges();
+    expect(progress.markCompleted).toHaveBeenCalledOnceWith('context-vs-zustand-vs-redux', { selectedOptionId: 'zustand' });
+    expect(back.componentInstance.completed()).toBeTrue();
+    expect(back.componentInstance.selectedOptionId()).toBe('zustand');
+    expect(back.componentInstance.analysisRevealed()).toBeTrue();
+    back.destroy();
+
+    await open();
+    expect(progress.markCompleted).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves the choice a guest made last, also for an account that completed the battle with another one', async () => {
+    TestBed.inject(GuestSaveService).remember('tradeoff-battle', 'context-vs-zustand-vs-redux', 'context');
+    const saved = {
+      started: true, completed: true, analysisRevealed: true, lastPlayedAt: '2026-03-21T10:05:00.000Z', selectedOptionId: 'zustand',
+    };
+    progress.getRecord.and.returnValue(saved);
+    progress.markCompleted.and.callFake((_id, { selectedOptionId = '' }) => ({ ...saved, selectedOptionId }));
+    authUser.set({ _id: 'user-1' });
+    routeData$.next({ tradeoffBattleDetail: resolvedDetail });
+    const fixture = TestBed.createComponent(TradeoffDetailComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(progress.markCompleted).toHaveBeenCalledOnceWith('context-vs-zustand-vs-redux', { selectedOptionId: 'context' });
+    expect(fixture.componentInstance.selectedOptionId()).toBe('context');
+    expect(fixture.componentInstance.completed()).toBeTrue();
+    expect(sessionStorage.getItem('fa:guest-save:v1')).toBeNull();
   });
 
   it('renders the locked premium preview on premium tradeoff battles', async () => {

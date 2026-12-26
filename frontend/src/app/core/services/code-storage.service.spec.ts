@@ -322,6 +322,210 @@ describe('CodeStorageService blank draft archives', () => {
   });
 });
 
+/** Saves carry the time to the millisecond, and a fast machine makes two within one. */
+function holdClock(): void {
+  spyOn(Date.prototype, 'toISOString').and.returnValue(new Date().toISOString());
+}
+
+describe('CodeStorageService with a task open in two tabs', () => {
+  const qid = 'spec-two-tabs@v1';
+  const web = { html: '<main>Starter</main>', css: 'main { color: white; }' };
+  const files = { 'src/App.tsx': 'export default function App() {}', 'src/App.css': '.app {}' };
+  // Each tab has a service, and so a copy of the draft, of its own.
+  let first: CodeStorageService;
+  let second: CodeStorageService;
+
+  async function clearDrafts() {
+    await first.clearJsAsync(qid);
+    await first.clearWebAsync(qid);
+    await first.clearFrameworkAsync('react', qid);
+  }
+
+  beforeEach(async () => {
+    first = new CodeStorageService();
+    second = new CodeStorageService();
+    await clearDrafts();
+    for (const tab of [first, second]) {
+      await tab.setJsBaselineAsync(qid, 'js', 'const starter = 1;');
+      await tab.setJsBaselineAsync(qid, 'ts', 'const starter: number = 1;');
+      await tab.setLastLangAsync(qid, 'js');
+      await tab.initWebAsync(qid, web);
+      await tab.initFrameworkAsync(qid, 'react', files);
+    }
+  });
+  afterEach(clearDrafts);
+
+  it('leaves newer code alone when the idle tab closes', async () => {
+    await second.saveJsAsync(qid, 'const written = "in the other tab";', 'js', { allowEmpty: true });
+
+    // The JavaScript editor records its language on the way out.
+    await first.setLastLangAsync(qid, 'js');
+
+    expect(await new CodeStorageService().getJsForLangAsync(qid, 'js')).toBe('const written = "in the other tab";');
+  });
+
+  it('saves one language, pane or file without taking back what the other tab saved in the rest', async () => {
+    await second.saveJsAsync(qid, 'const mine = 1;', 'js', { allowEmpty: true });
+    await second.saveWebAsync(qid, 'html', '<main>Mine</main>', { allowEmpty: true });
+    await second.saveFrameworkFileAsync(qid, 'react', 'src/App.tsx', 'export default () => "mine";', { allowEmpty: true });
+
+    await first.saveJsAsync(qid, 'const typed: number = 2;', 'ts', { allowEmpty: true });
+    await first.saveWebAsync(qid, 'css', 'main { color: red; }', { allowEmpty: true });
+    await first.saveFrameworkFileAsync(qid, 'react', 'src/App.css', '.mine {}', { allowEmpty: true });
+
+    const reloaded = new CodeStorageService();
+    expect(await reloaded.getJsForLangAsync(qid, 'js')).toBe('const mine = 1;');
+    expect(await reloaded.getJsForLangAsync(qid, 'ts')).toBe('const typed: number = 2;');
+    expect(await reloaded.initWebAsync(qid, web)).toEqual({
+      html: '<main>Mine</main>', css: 'main { color: red; }', restored: true,
+    });
+    expect((await reloaded.initFrameworkAsync(qid, 'react', files)).files).toEqual({
+      'src/App.tsx': 'export default () => "mine";', 'src/App.css': '.mine {}',
+    });
+  });
+
+  it('opens a task on what the other tab saved, not on the copy from its own last visit', async () => {
+    await second.saveWebAsync(qid, 'html', '<main>Newer</main>', { allowEmpty: true });
+    await second.saveFrameworkFileAsync(qid, 'react', 'src/App.tsx', 'export default () => "newer";', { allowEmpty: true });
+
+    expect((await first.initWebAsync(qid, web)).html).toBe('<main>Newer</main>');
+    expect((await first.initFrameworkAsync(qid, 'react', files)).files['src/App.tsx']).toBe('export default () => "newer";');
+  });
+
+  it('keeps an edit that found no room in storage for as long as the tab is open', async () => {
+    holdClock();
+    await first.saveWebAsync(qid, 'css', 'main { color: red; }', { allowEmpty: true });
+    const put = spyOn(IDBObjectStore.prototype, 'put').and.throwError(new DOMException('full', 'QuotaExceededError'));
+    await first.saveWebAsync(qid, 'html', '<main>No room</main>', { allowEmpty: true });
+    expect(put).toHaveBeenCalled();
+    put.and.callThrough();
+
+    expect(await first.initWebAsync(qid, web)).toEqual({
+      html: '<main>No room</main>', css: 'main { color: red; }', restored: true,
+    });
+  });
+
+  it('keeps every edit of a new draft that never found room', async () => {
+    const fresh = 'spec-no-room@v1';
+    spyOn(IDBObjectStore.prototype, 'put').and.throwError(new DOMException('full', 'QuotaExceededError'));
+    await first.initWebAsync(fresh, web);
+    await first.saveWebAsync(fresh, 'html', '<main>Mine</main>', { allowEmpty: true });
+    await first.saveWebAsync(fresh, 'css', 'main { color: red; }', { allowEmpty: true });
+
+    expect(await first.initWebAsync(fresh, web)).toEqual({
+      html: '<main>Mine</main>', css: 'main { color: red; }', restored: true,
+    });
+  });
+});
+
+describe('CodeStorageService code kept beside a loaded solution', () => {
+  const qid = 'spec-before-solution@v2';
+  const older = 'spec-before-solution@v1';
+  const web = { html: '<main>Starter</main>', css: 'main { color: white; }' };
+  const ownWeb = { html: '<main>Mine</main>', css: 'main { color: red; }' };
+  const files = { 'src/App.tsx': 'export default function App() {}', 'src/App.css': '.app {}' };
+  const ownFiles = { 'src/App.tsx': 'export default () => "mine";', 'src/App.css': '.app {}' };
+  const solution = { 'src/App.tsx': 'export default () => "solution";', 'src/App.css': '.app {}', 'src/Row.tsx': 'export {};' };
+  let service: CodeStorageService;
+  const reloaded = () => new CodeStorageService();
+
+  async function clearDrafts() {
+    for (const key of [qid, older]) {
+      await service.clearWebAsync(key);
+      await service.clearFrameworkAsync('react', key);
+    }
+  }
+
+  beforeEach(async () => {
+    service = new CodeStorageService();
+    await clearDrafts();
+    await service.initWebAsync(qid, web);
+    await service.initFrameworkAsync(qid, 'react', files);
+  });
+  afterEach(clearDrafts);
+
+  it('puts a solution in place of the draft together with the own HTML and CSS, and later saves keep them', async () => {
+    await service.setWebBundleAsync(qid, { html: '<main>Solution</main>', css: '' }, [ownWeb]);
+    await service.saveWebAsync(qid, 'css', 'main { gap: 1rem; }', { allowEmpty: true });
+
+    expect(await reloaded().initWebAsync(qid, web)).toEqual({
+      html: '<main>Solution</main>', css: 'main { gap: 1rem; }', restored: true, beforeSolution: [ownWeb],
+    });
+    await service.cloneWebBundleAsync(qid, older);
+    expect((await reloaded().getWebDraftSnapshotAsync(older))?.beforeSolution).toEqual([ownWeb]);
+  });
+
+  it('puts the own HTML and CSS back without a copy beside them, and a reset lets them go', async () => {
+    await service.setWebBundleAsync(qid, { html: '<main>Solution</main>', css: '' }, [ownWeb]);
+    await service.setWebBundleAsync(qid, ownWeb);
+    expect(await reloaded().getWebDraftSnapshotAsync(qid)).toEqual({
+      html: { code: ownWeb.html, baseline: web.html },
+      css: { code: ownWeb.css, baseline: web.css },
+      updatedAt: jasmine.any(String) as any,
+    });
+
+    await service.setWebBundleAsync(qid, { html: '<main>Solution</main>', css: '' }, [ownWeb]);
+    await service.resetWebBothAsync(qid, web);
+    expect(await reloaded().initWebAsync(qid, web)).toEqual({ ...web, restored: false });
+  });
+
+  it('counts a pane that a solution leaves empty as emptied, not as one to fill with the starter', async () => {
+    await service.setWebBundleAsync(qid, { html: '<main>Solution</main>', css: '' }, [ownWeb]);
+
+    expect((await reloaded().initWebAsync(qid, web)).css).toBe('');
+  });
+
+  it('puts an edited solution in place of the draft together with the own files, and later saves keep them', async () => {
+    await service.setFrameworkBundleAsync(qid, 'react', solution, 'src/App.tsx', [ownFiles]);
+    await service.saveFrameworkFileAsync(qid, 'react', 'src/App.tsx', 'export default () => "edited";', { allowEmpty: true });
+
+    expect(await reloaded().initFrameworkAsync(qid, 'react', files)).toEqual({
+      files: { ...solution, 'src/App.tsx': 'export default () => "edited";' },
+      entryFile: 'src/App.tsx',
+      restored: true,
+      beforeSolution: [ownFiles],
+    });
+  });
+
+  it('keeps the own files beside an edited solution that found no room, and stores both once there is some', async () => {
+    holdClock();
+    await service.saveFrameworkFileAsync(qid, 'react', 'src/App.tsx', ownFiles['src/App.tsx'], { allowEmpty: true });
+    const put = spyOn(IDBObjectStore.prototype, 'put').and.throwError(new DOMException('full', 'QuotaExceededError'));
+    await service.setFrameworkBundleAsync(qid, 'react', solution, 'src/App.tsx', [ownFiles]);
+    expect(put).toHaveBeenCalled();
+    put.and.callThrough();
+    await service.saveFrameworkFileAsync(qid, 'react', 'src/App.tsx', 'export default () => "edited";', { allowEmpty: true });
+
+    const stored = await reloaded().initFrameworkAsync(qid, 'react', files);
+    expect(stored.files).toEqual({ ...solution, 'src/App.tsx': 'export default () => "edited";' });
+    expect(stored.beforeSolution).toEqual([ownFiles]);
+  });
+
+  it('puts the own files back without a copy beside them, each still with its starter to compare to', async () => {
+    await service.setFrameworkBundleAsync(qid, 'react', solution, 'src/App.tsx', [ownFiles]);
+    await service.setFrameworkBundleAsync(qid, 'react', ownFiles, 'src/App.tsx');
+
+    const snapshot = await reloaded().getFrameworkDraftSnapshotAsync('react', qid);
+    expect(snapshot?.beforeSolution).toBeUndefined();
+    expect(snapshot?.files).toEqual({
+      'src/App.tsx': { code: ownFiles['src/App.tsx'], baseline: files['src/App.tsx'] },
+      'src/App.css': { code: '.app {}', baseline: '.app {}' },
+    });
+  });
+
+  it('lets the own files go on request and on a reset', async () => {
+    await service.setFrameworkBundleAsync(qid, 'react', solution, 'src/App.tsx', [ownFiles]);
+    await service.dropBeforeSolutionAsync(qid, 'react');
+    expect((await reloaded().initFrameworkAsync(qid, 'react', files)).beforeSolution).toBeUndefined();
+
+    await service.setFrameworkBundleAsync(qid, 'react', solution, 'src/App.tsx', [ownFiles]);
+    await service.resetFrameworkAsync(qid, 'react', files);
+    expect(await reloaded().initFrameworkAsync(qid, 'react', files)).toEqual({
+      files, entryFile: 'src/App.tsx', restored: false,
+    });
+  });
+});
+
 describe('CodeStorageService edited drafts', () => {
   const ids = ['spec-progress-js', 'spec-progress-web', 'spec-progress-react', 'spec-progress-untouched', 'spec-progress-back'];
   const rehearsal = 'rehearsal:spec:spec-progress-js@v1';
