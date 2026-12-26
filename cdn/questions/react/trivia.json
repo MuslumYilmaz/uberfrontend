@@ -2725,12 +2725,12 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 3,
-    "description": "Explain what React fragments change in the real DOM (no extra wrapper node) and what they still represent in React’s tree (a Fragment fiber). Connect this to reconciliation: identity/type matching, keys (especially keyed fragments in lists), and common remount/state-loss gotchas when adding/removing a fragment wrapper.",
+    "description": "Explain what React fragments change in the real DOM (no extra wrapper node) and when they still count in React’s tree (a Fragment fiber). Connect this to reconciliation: identity/type matching, keys (especially keyed fragments in lists), and when adding or removing a fragment wrapper keeps state or loses it.",
     "answer": {
       "blocks": [
         {
           "type": "text",
-          "text": "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node), but it is <em>still a node in React’s internal tree</em>. That means it affects reconciliation (how React matches old vs new children), even though it doesn’t produce a DOM wrapper."
+          "text": "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node). Whether React sees it depends on where it stands. A fragment without a <code>key</code> that wraps everything a component returns, or is the only child of an element, is unwrapped: React works with its children as if it were not there. With a <code>key</code>, next to siblings, or directly inside another fragment it is <em>a node in React’s internal tree</em>, and there it affects reconciliation (how React matches old vs new children)."
         },
         {
           "type": "list",
@@ -2747,8 +2747,8 @@
             ],
             [
               "React tree",
-              "React still creates a Fragment “fiber” that groups children",
-              "Reconciliation can treat “Fragment vs not Fragment” as a type change (can remount)"
+              "Gets a Fragment “fiber” only with a <code>key</code>, next to siblings or nested; a single one is unwrapped",
+              "As a fiber, adding or removing it is a type change (remount); unwrapped, it changes nothing"
             ],
             [
               "Props/attributes",
@@ -2756,11 +2756,11 @@
               "If you need a className, ref to a DOM element, or an event boundary, you need a real element wrapper"
             ]
           ],
-          "caption": "Fragments: invisible in DOM, visible to React"
+          "caption": "Fragments: invisible in the DOM, visible to React only in some places"
         },
         {
           "type": "text",
-          "text": "<strong>How reconciliation sees fragments</strong><br><br>Reconciliation matches elements by <em>type + key + position</em>. A fragment has a distinct element type (<code>Fragment</code>). So introducing/removing a fragment wrapper can change the element type at that position, and React may tear down and recreate that subtree."
+          "text": "<strong>How reconciliation sees fragments</strong><br><br>Reconciliation matches elements by <em>type + key + position</em>. When a single fragment without a key is all there is at a spot, React looks through it first, so <code>&lt;&gt;&lt;Counter /&gt;&lt;/&gt;</code> and <code>&lt;Counter /&gt;</code> match and the state stays. Everywhere else a fragment has a distinct element type (<code>Fragment</code>): introducing or removing it changes the element type at that position, and React tears down and recreates that subtree."
         },
         {
           "type": "list",
@@ -2781,9 +2781,14 @@
               "Subtree often remounts (state reset) because old fiber is replaced"
             ],
             [
-              "Fragment present ↔ fragment removed (wrapping/unwrapping)",
+              "Fragment added or removed around the only child",
+              "The child itself: React looks through one Fragment without a key",
+              "State and DOM node are kept"
+            ],
+            [
+              "Fragment added or removed next to siblings, with a <code>key</code>, or two levels deep",
               "Type at the position changes (Fragment vs Child)",
-              "Can remount the child even if it “looks like the same UI”"
+              "Remounts the child even if it “looks like the same UI”"
             ],
             [
               "Fragments in lists with keys",
@@ -2806,7 +2811,7 @@
         {
           "type": "code",
           "language": "jsx",
-          "code": "// ⚠️ Gotcha: wrapping/unwrapping can remount (state loss)\nfunction Counter() {\n  const [n, setN] = React.useState(0);\n  return <button onClick={() => setN((x) => x + 1)}>{n}</button>;\n}\n\nfunction App({ wrap }) {\n  // If `wrap` toggles, React may replace the subtree because\n  // the element type at this position changes (Fragment vs Counter).\n  return wrap ? (\n    <>\n      <Counter />\n    </>\n  ) : (\n    <Counter />\n  );\n}\n"
+          "code": "function Counter() {\n  const [n, setN] = React.useState(0);\n  return <button onClick={() => setN((x) => x + 1)}>{n}</button>;\n}\n\n// ✅ The only child: toggling `wrap` keeps the count.\n// React looks through the fragment and compares Counter with Counter.\nfunction Alone({ wrap }) {\n  return wrap ? (\n    <>\n      <Counter />\n    </>\n  ) : (\n    <Counter />\n  );\n}\n\n// ⚠️ Next to a sibling: toggling `wrap` resets the count.\n// The element type at this position changes (Fragment vs Counter).\nfunction WithSibling({ wrap }) {\n  return (\n    <div>\n      {wrap ? (\n        <>\n          <Counter />\n        </>\n      ) : (\n        <Counter />\n      )}\n      <p>Total</p>\n    </div>\n  );\n}\n"
         },
         {
           "type": "list",
@@ -2836,11 +2841,11 @@
         },
         {
           "type": "text",
-          "text": "<strong>Interview framing</strong><br><br>“Fragments don’t create DOM nodes, so they keep markup/semantics clean. But they still exist in React’s tree, so they participate in reconciliation: type + key + position. Keyed fragments are mainly for lists where one item returns multiple siblings. Be careful: adding/removing/swapping the fragment wrapper can change element identity and cause remounts.”"
+          "text": "<strong>Interview framing</strong><br><br>“Fragments don’t create DOM nodes, so they keep markup/semantics clean. A single fragment without a key is transparent to reconciliation too: I can add or remove it around the only child and the state stays. With a key, next to siblings or nested, it counts as an element of its own: type + key + position. There, adding or removing it remounts what is inside, and so does swapping it for a <code>&lt;div&gt;</code> anywhere. Keyed fragments are mainly for lists where one item returns multiple siblings.”"
         },
         {
           "type": "text",
-          "text": "<strong>Summary</strong><br><br>Fragments affect the <em>DOM</em> by removing unnecessary wrapper elements. They affect <em>reconciliation</em> because Fragment is still an element type in React’s tree: it can change identity matching (and therefore state preservation), and keyed fragments give stable identity to grouped siblings in lists."
+          "text": "<strong>Summary</strong><br><br>Fragments affect the <em>DOM</em> by removing unnecessary wrapper elements. They affect <em>reconciliation</em> only where React keeps them as an element of their own: with a key, next to siblings, or nested. Adding or removing one there loses the state inside, while around the only child it changes nothing. Keyed fragments give stable identity to grouped siblings in lists."
         }
       ]
     },
@@ -2873,7 +2878,7 @@
       "rendering",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-26",
     "seo": {
       "title": "What do React fragments do and when should you use them?",
       "description": "React fragments group children without adding extra DOM nodes, helping keep markup clean while preserving component structure."
@@ -4009,12 +4014,12 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain why React Hooks must be called unconditionally and in the same order, how React internally matches Hook calls to state slots, and what breaks when that order changes. Hooks rely on call order, so violations cause subtle bugs. Test with lint rules and ensure stable hook order.",
+    "description": "Explain why React Hooks must be called unconditionally and in the same order, how React internally matches Hook calls to state slots, and what breaks when that order changes. Hooks rely on call order: React throws when their number changes between renders, and mixes up values when only their order does. Test with lint rules and ensure stable hook order.",
     "answer": {
       "blocks": [
         {
           "type": "text",
-          "text": "<strong>Short answer</strong><br><br>Hooks have rules because React does <em>not</em> identify Hooks by name. It identifies them by <em>call order</em>. If you call Hooks conditionally, the order changes between renders, and React starts attaching the wrong state/effect/memo to the wrong Hook call."
+          "text": "<strong>Short answer</strong><br><br>Hooks have rules because React does <em>not</em> identify Hooks by name. It identifies them by <em>call order</em>. If you call Hooks conditionally, the order changes between renders and React can no longer tell which call owns which state. When the number of Hooks changes, it throws, for example <em>“Rendered more hooks than during the previous render.”</em> When only their order changes, values can swap places without any error."
         },
         {
           "type": "text",
@@ -4027,7 +4032,7 @@
         },
         {
           "type": "text",
-          "text": "<strong>What breaks here?</strong><br><br>When <code>showExtra</code> is <code>false</code>, the second <code>useState</code> is skipped. That means the <code>name</code> state now occupies <em>slot 1</em> instead of <em>slot 2</em>.<br><br>On the next render when <code>showExtra</code> becomes <code>true</code>, React thinks:<br>• slot 1 = <code>flag</code> state<br>• slot 2 = <code>name</code> state<br><br>But previously:<br>• slot 1 was actually <code>name</code> state 😬<br><br>So now React mixes up states. Values jump between variables. Effects attach to the wrong logic. Everything becomes <em>silently wrong</em>."
+          "text": "<strong>What breaks here?</strong><br><br>When <code>showExtra</code> is <code>false</code>, the second <code>useState</code> is skipped. That means the <code>name</code> state now occupies <em>slot 1</em> instead of <em>slot 2</em>.<br><br>On the next render when <code>showExtra</code> becomes <code>true</code>, React thinks:<br>• slot 1 = <code>flag</code> state<br>• slot 2 = <code>name</code> state<br><br>But previously:<br>• slot 1 was actually <code>name</code> state 😬<br><br>So <code>flag</code> is handed <code>'Alice'</code>, and the third <code>useState</code> asks for a slot that does not exist. React stops there and throws <em>“Rendered more hooks than during the previous render.”</em> When <code>showExtra</code> goes from <code>true</code> to <code>false</code>, it throws <em>“Rendered fewer hooks than expected.”</em> Without an Error Boundary the whole app disappears from the page.<br><br>It can stay quiet when the number of Hooks is the same. If one branch calls <code>useState</code> for <code>email</code> and then <code>phone</code>, and the other branch the other way round, the two values swap and nothing throws. A component whose only Hook is the conditional one shows no error either, so a tiny test can look fine."
         },
         {
           "type": "list",
@@ -4040,17 +4045,17 @@
             [
               "Only call Hooks at the top level",
               "Guarantees stable call order",
-              "State/effects shift between variables"
+              "React throws, or two values swap places"
             ],
             [
               "Never call Hooks conditionally",
               "Ensures same Hooks run every render",
-              "Hooks get mismatched to wrong slots"
+              "React throws “Rendered more hooks…” or “Rendered fewer hooks…”"
             ],
             [
               "Only call Hooks from components or custom Hooks",
               "Ensures React controls render lifecycle",
-              "React cannot track Hook state correctly"
+              "React throws “Invalid hook call”"
             ]
           ],
           "caption": "The real reasons behind the Rules of Hooks"
@@ -4070,12 +4075,12 @@
         },
         {
           "type": "text",
-          "text": "<strong>Production-flavored example: feature flag / modal toggle</strong><br><br>The real bug is not academic. It happens when a feature flag, modal, or debug panel conditionally introduces a Hook and shifts every later slot."
+          "text": "<strong>Production-flavored example: feature flag / modal toggle</strong><br><br>The real bug is not academic. It happens when a feature flag, modal, or debug panel conditionally introduces a Hook and shifts every later slot. The view works until the flag changes while it is on screen; then React throws."
         },
         {
           "type": "code",
           "language": "jsx",
-          "code": "// ❌ When showAdvanced flips, the later hooks move to different slots\nfunction BillingPanel({ showAdvanced }) {\n  const [plan, setPlan] = useState('pro');\n\n  if (showAdvanced) {\n    const [coupon, setCoupon] = useState('');\n  }\n\n  const [notes, setNotes] = useState('');\n  return <Panel />;\n}\n\n// ✅ Keep hook order stable; move the condition inside the hook or JSX\nfunction BillingPanelFixed({ showAdvanced }) {\n  const [plan, setPlan] = useState('pro');\n  const [coupon, setCoupon] = useState('');\n  const [notes, setNotes] = useState('');\n\n  useEffect(() => {\n    if (!showAdvanced) return;\n    validateCoupon(coupon);\n  }, [showAdvanced, coupon]);\n\n  return showAdvanced ? <Advanced coupon={coupon} /> : <Basic notes={notes} />;\n}"
+          "code": "// ❌ When showAdvanced flips, the later hooks move to different slots and React throws\nfunction BillingPanel({ showAdvanced }) {\n  const [plan, setPlan] = useState('pro');\n\n  if (showAdvanced) {\n    const [coupon, setCoupon] = useState('');\n  }\n\n  const [notes, setNotes] = useState('');\n  return <Panel />;\n}\n\n// ✅ Keep hook order stable; move the condition inside the hook or JSX\nfunction BillingPanelFixed({ showAdvanced }) {\n  const [plan, setPlan] = useState('pro');\n  const [coupon, setCoupon] = useState('');\n  const [notes, setNotes] = useState('');\n\n  useEffect(() => {\n    if (!showAdvanced) return;\n    validateCoupon(coupon);\n  }, [showAdvanced, coupon]);\n\n  return showAdvanced ? <Advanced coupon={coupon} /> : <Basic notes={notes} />;\n}"
         },
         {
           "type": "text",
@@ -4084,23 +4089,23 @@
         {
           "type": "code",
           "language": "jsx",
-          "code": "// ❌ Early return skips later hooks on some renders\nfunction Profile({ user }) {\n  const [tab, setTab] = useState('overview');\n  if (!user) return <Spinner />;\n  const [draft, setDraft] = useState(user.name);\n  return <Editor draft={draft} />;\n}\n\n// ✅ Put all hooks first, then branch in render output\nfunction ProfileFixed({ user }) {\n  const [tab, setTab] = useState('overview');\n  const [draft, setDraft] = useState('');\n\n  if (!user) return <Spinner />;\n  return <Editor draft={draft} />;\n}"
+          "code": "// ❌ Early return skips later hooks on some renders: throws when user arrives\nfunction Profile({ user }) {\n  const [tab, setTab] = useState('overview');\n  if (!user) return <Spinner />;\n  const [draft, setDraft] = useState(user.name);\n  return <Editor draft={draft} />;\n}\n\n// ✅ Put all hooks first, then branch in render output\nfunction ProfileFixed({ user }) {\n  const [tab, setTab] = useState('overview');\n  const [draft, setDraft] = useState('');\n\n  if (!user) return <Spinner />;\n  return <Editor draft={draft} />;\n}"
         },
         {
           "type": "text",
-          "text": "<strong>Hook index mental model</strong><br><br>You can think of React as replaying a hook index from top to bottom on every render: slot 0, slot 1, slot 2, and so on. If one render skips slot 1 because a branch changed, every later state/effect/memo lookup shifts and React starts attaching the wrong data to the wrong Hook."
+          "text": "<strong>Hook index mental model</strong><br><br>You can think of React as replaying a hook index from top to bottom on every render: slot 0, slot 1, slot 2, and so on. If one render skips slot 1 because a branch changed, every later state/effect/memo lookup shifts. React throws when it runs out of slots or has some left over. If the count happens to match, the wrong data stays attached to the wrong Hook."
         },
         {
           "type": "text",
-          "text": "<strong>Interview framing</strong><br><br>Say it like this:<br><em>\"React tracks Hooks by call order, not by name. If you call Hooks conditionally, the order changes between renders, so React attaches state and effects to the wrong Hook. The Rules of Hooks exist to guarantee stable ordering.\"</em>"
+          "text": "<strong>Interview framing</strong><br><br>Say it like this:<br><em>\"React tracks Hooks by call order, not by name. If you call Hooks conditionally, the order changes between renders: React throws when their number differs, and mixes up state when it does not. The Rules of Hooks exist to guarantee stable ordering.\"</em>"
         },
         {
           "type": "text",
-          "text": "<strong>Summary</strong><br><br>Hooks must be called in the same order on every render. React relies on call order to map Hook calls to internal state slots. Conditional Hooks break this mapping, causing state and effects to shift between variables and produce unpredictable bugs."
+          "text": "<strong>Summary</strong><br><br>Hooks must be called in the same order on every render. React relies on call order to map Hook calls to internal state slots. Conditional Hooks break this mapping. React throws when the number of Hooks changes between renders; when only their order changes, state moves between variables without an error."
         },
         {
           "type": "text",
-          "text": "<strong>Practical guardrail</strong><br><br>Lint rules matter here because the failure mode is often silent until a branch toggles in production. Keep hooks at the top level, do conditional behavior <em>inside</em> an effect/callback, and let <code>eslint-plugin-react-hooks</code> catch branch-specific mistakes before they become state-slot corruption bugs."
+          "text": "<strong>Practical guardrail</strong><br><br>Lint rules matter here because nothing fails until the branch toggles, and that can first happen in production. Keep hooks at the top level, do conditional behavior <em>inside</em> an effect/callback, and let <code>eslint-plugin-react-hooks</code> catch branch-specific mistakes before they become crashes."
         }
       ]
     },
@@ -4117,14 +4122,14 @@
       "binance",
       "bloomberg"
     ],
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-26",
     "seo": {
       "title": "Why do React Hooks have rules?",
       "description": "Hooks have rules because React maps hook state by call order, so conditional or reordered calls break state and effect matching."
     },
     "incidentCard": {
       "title": "Hook Order Drift Root Cause Check",
-      "scenario": "A developer calls useEffect inside `if (isOpen) { ... }` so it only runs when a panel is open. After toggling isOpen a few times, state and effects behave unpredictably. What is the most likely root cause?",
+      "scenario": "A developer calls useEffect inside `if (isOpen) { ... }` so it only runs when a panel is open. The first time somebody opens the panel, the view disappears and the console shows \"Rendered more hooks than during the previous render.\" What is the most likely root cause?",
       "options": [
         {
           "id": "hooks-need-class-components",
@@ -4136,7 +4141,7 @@
         },
         {
           "id": "conditional-hook-order-shift",
-          "label": "Conditional hook calls changed the hook order between renders, so React matched state/effects to the wrong slots."
+          "label": "The conditional call changed how many hooks run between two renders, so React could no longer match each call to its slot."
         }
       ],
       "correctOptionId": "conditional-hook-order-shift",

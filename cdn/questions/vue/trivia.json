@@ -314,18 +314,18 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "In Vue, component data must be a function so each instance gets its own state object. If it were a shared object, multiple instances would mutate the same reference and leak state between components. This avoids shared state bugs and makes components safer to reuse and test.",
+    "description": "In Vue, component data must be a function so each instance gets its own state object. If it were a shared object, multiple instances would mutate the same reference and leak state between components. Vue 3 throws on a plain object before the component renders; the leak that is still possible is a data function that returns one shared object.",
     "answer": {
       "blocks": [
         {
           "type": "text",
-          "text": "<strong>Core idea</strong><br><br><code>data()</code> must be a function in reusable component definitions so Vue can create a <em>new state object per component instance</em>. If you use a plain object, every instance points to the <em>same object reference</em> (shared state)."
+          "text": "<strong>Core idea</strong><br><br><code>data()</code> must be a function so Vue can create a <em>new state object per component instance</em>. Vue 3 calls it for every instance. A plain object cannot be called, so the component fails before it renders. One object for all instances would be the <em>same object reference</em> (shared state), and that is what the rule prevents."
         },
         {
           "type": "list",
           "columns": [
             "data option",
-            "What Vue needs",
+            "What Vue gets",
             "What happens in practice"
           ],
           "rows": [
@@ -336,7 +336,12 @@
             ],
             [
               "<code>data: { ... }</code>",
-              "A single object",
+              "A plain object it cannot call",
+              "Vue 3 throws and the component does not render; Vue 2 ignored the object with a warning"
+            ],
+            [
+              "<code>data() { return shared }</code>",
+              "A function that returns the same object every time",
               "All instances share the same state (cross-instance leaks)"
             ]
           ],
@@ -344,12 +349,12 @@
         },
         {
           "type": "text",
-          "text": "<strong>What breaks if <code>data</code> is an object?</strong><br><br>Nothing “crashes” immediately—Vue can still make it reactive—but your component stops being instance-safe. The bugs show up as state leaking between instances."
+          "text": "<strong>What breaks if <code>data</code> is an object?</strong><br><br>The component itself. In development Vue 3 warns that <em>“The data option must be a function. Plain object usage is no longer supported.”</em> Then <code>dataOptions.call is not a function</code> is thrown and the mount stops: neither the component nor what follows it in the parent is rendered. Vue 2 only warned and ignored the object, so <code>count</code> was missing in the template.<br><br>The bug the rule protects you from is state leaking between instances. A function alone does not prevent it: if it returns the same object every time, all instances still share that object:"
         },
         {
           "type": "code",
           "language": "html",
-          "code": "<!-- WRONG: shared state across instances -->\n<script>\nconst Counter = {\n  template: `\n    <button @click=\"count++\">Count: {{ count }}</button>\n  `,\n  data: { count: 0 } // ❌ shared reference\n};\n\nexport default {\n  components: { Counter }\n};\n</script>\n\n<template>\n  <Counter />\n  <Counter />\n</template>\n\n<!-- Click one button -> both counters update because they share the same 'count'. -->"
+          "code": "<!-- WRONG: shared state across instances -->\n<script>\nconst shared = { count: 0 };\n\nconst Counter = {\n  template: `\n    <button @click=\"count++\">Count: {{ count }}</button>\n  `,\n  data() {\n    return shared; // ❌ the same object for every instance\n  }\n};\n\nexport default {\n  components: { Counter }\n};\n</script>\n\n<template>\n  <Counter />\n  <Counter />\n</template>\n\n<!-- Click one button -> both counters update because they share the same 'count'. -->"
         },
         {
           "type": "code",
@@ -384,15 +389,15 @@
         },
         {
           "type": "text",
-          "text": "<strong>Rule of thumb</strong><br><br>• If you want <em>instance state</em> (almost always): use <code>data()</code>.<br>• If you want <em>intentionally shared state</em>: don’t “accidentally” share via <code>data: {}</code>—use a store (Pinia) or a clearly named shared module/composable."
+          "text": "<strong>Rule of thumb</strong><br><br>• If you want <em>instance state</em> (almost always): use <code>data()</code>.<br>• If you want <em>intentionally shared state</em>: don’t “accidentally” share by returning one module-level object from <code>data()</code>—use a store (Pinia) or a clearly named shared module/composable."
         },
         {
           "type": "text",
-          "text": "<strong>Summary</strong><br><br>Vue requires <code>data()</code> in component definitions because components are instantiated multiple times. A function returns a fresh object per instance. If <code>data</code> is a plain object, state becomes shared, causing cross-instance bugs and (in SSR) even cross-user data leaks."
+          "text": "<strong>Summary</strong><br><br>Vue requires <code>data()</code> in component definitions because components are instantiated multiple times. A function returns a fresh object per instance. A plain object throws in Vue 3. If <code>data()</code> returns one shared object, state becomes shared, causing cross-instance bugs and (in SSR) even cross-user data leaks."
         },
         {
           "type": "text",
-          "text": "<strong>Practical scenario</strong><br>Rendering a list of card components, each needs isolated local state for toggles and counters.<br><br><strong>Common pitfalls</strong><br><ul><li>Using a shared object for data and leaking state between instances.</li><li>Mutating data outside the component and causing side effects.</li><li>Assuming reactivity works the same for shared references.</li></ul><strong>Trade-off or test tip</strong><br>Returning a function is slightly more boilerplate but safer. Test two instances to ensure state stays isolated.</strong>"
+          "text": "<strong>Practical scenario</strong><br>Rendering a list of card components, each needs isolated local state for toggles and counters.<br><br><strong>Common pitfalls</strong><br><ul><li>Using a shared object for data and leaking state between instances.</li><li>Mutating data outside the component and causing side effects.</li><li>Assuming reactivity works the same for shared references.</li></ul><strong>Trade-off or test tip</strong><br>A function is slightly more boilerplate than an object, but Vue 3 accepts nothing else. Test two instances to ensure state stays isolated.</strong>"
         }
       ]
     },
@@ -406,14 +411,14 @@
       "instances",
       "best-practices"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-26",
     "seo": {
       "title": "Why Vue Component data Must Be a Function",
       "description": "In Vue components, data must be a function so each instance gets its own state object and tracks state independently."
     },
     "incidentCard": {
       "title": "Shared State Leak Check",
-      "scenario": "A team renders two copies of the same `CounterCard` component. Clicking the button in one card also changes the count in the other. One teammate says, \"Vue reactivity is just syncing them faster than expected.\" Another says, \"The real bug is that `data` was defined as a plain object, so both component instances share the same state reference. `data()` needs to return a fresh object for each instance.\" Which explanation is better?",
+      "scenario": "A team renders two copies of the same `CounterCard` component. Clicking the button in one card also changes the count in the other. One teammate says, \"Vue reactivity is just syncing them faster than expected.\" Another says, \"The real bug is that `data()` returns an object that was created once outside the component, so both component instances share the same state reference. It needs to return a fresh object for each instance.\" Which explanation is better?",
       "options": [
         {
           "id": "shared-updates-happen-because-vue-reactivity-links-identical-templates",
@@ -425,7 +430,7 @@
         },
         {
           "id": "data-must-return-a-new-object-per-instance-to-avoid-shared-state",
-          "label": "The second explanation is better. In reusable Vue components, `data()` should act like a factory and return a fresh state object for each instance. If `data` is a plain object, instances can leak state into each other because they are reading and mutating the same reference."
+          "label": "The second explanation is better. In reusable Vue components, `data()` should act like a factory and return a fresh state object for each instance. If it returns one shared object, instances leak state into each other because they are reading and mutating the same reference."
         }
       ],
       "correctOptionId": "data-must-return-a-new-object-per-instance-to-avoid-shared-state",

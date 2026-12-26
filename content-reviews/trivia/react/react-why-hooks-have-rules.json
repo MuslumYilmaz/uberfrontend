@@ -27,7 +27,7 @@
       ],
       "ourEvidence": {
         "followUpConfusion": [
-          "React tracks Hooks by call order, not by name. If you call Hooks conditionally, the order changes between renders, so React attaches state and effects to the wrong Hook."
+          "React tracks Hooks by call order, not by name. If you call Hooks conditionally, the order changes between renders: React throws when their number differs, and mixes up state when it does not."
         ],
         "realWorldUseCases": [
           "Production-flavored example: feature flag / modal toggle"
@@ -58,7 +58,7 @@
           "Keep one ultra-compact line tying hook-slot replay to the lint rule itself."
         ]
       },
-      "winReason": "The lint docs remain canonical, but our page now adds feature-flag and early-return corruption examples on top of the hook-slot explanation, so it is stronger on real use-cases and worked fixes while follow-up depth stays close."
+      "winReason": "The lint docs remain canonical, but our page now adds feature-flag and early-return examples on top of the hook-slot explanation, so it is stronger on real use-cases and worked fixes while follow-up depth stays close."
     },
     {
       "label": "What are the rules of React hooks?",
@@ -70,7 +70,7 @@
         "actionableExamples": "tie",
         "followUpConfusion": "ours"
       },
-      "winReason": "GreatFrontEnd gives a solid interview answer, but our page goes further on the actual failure mode: state slots drifting, effects attaching to the wrong logic, and a clearer under-the-hood reason for why the rule exists.",
+      "winReason": "GreatFrontEnd gives a solid interview answer, but our page goes further on the actual failure mode: which error React throws when the number of Hooks changes, which values swap when it does not, and a clearer under-the-hood reason for why the rule exists.",
       "theirStrengths": [
         "It is concise, interview-oriented, and includes correct-versus-incorrect examples with lint guidance."
       ],
@@ -79,7 +79,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "Values jump between variables. Effects attach to the wrong logic. Everything becomes silently wrong."
+          "The view works until the flag changes while it is on screen; then React throws."
         ],
         "followUpConfusion": [
           "Internally, React stores Hooks for a component in something like an array and uses a pointer while rendering:"
@@ -87,7 +87,7 @@
       },
       "theirEvidence": {
         "realWorldUseCases": [
-          "The page explains the rules and shows incorrect usage, but it is less vivid about the resulting state-drift bug than our answer."
+          "The page explains the rules and shows incorrect usage, but it is less specific about the resulting errors and swapped values than our answer."
         ],
         "actionableExamples": [
           "Its wrong-versus-right examples and ESLint setup keep the example criterion close."
@@ -142,7 +142,7 @@
           "Keep one short note connecting hook-index replay to how React matches later Hook calls."
         ]
       },
-      "winReason": "Our page now covers both conditional-hook corruption and early-return repairs, plus the hook-index mental model, so it is stronger on real use-cases and worked examples while the broader implementation follow-up remains close.",
+      "winReason": "Our page now covers both conditional-hook errors and early-return repairs, plus the hook-index mental model, so it is stronger on real use-cases and worked examples while the broader implementation follow-up remains close.",
       "ourEvidence": {
         "realWorldUseCases": [
           "Production-flavored example: feature flag / modal toggle"

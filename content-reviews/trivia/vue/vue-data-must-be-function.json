@@ -32,7 +32,7 @@
         ],
         "followUpConfusion": [
           "If you want <em>instance state</em> (almost always): use <code>data()</code>.",
-          "If you want <em>intentionally shared state</em>: don’t “accidentally” share via <code>data: {}</code>"
+          "If you want <em>intentionally shared state</em>: don’t “accidentally” share by returning one module-level object from <code>data()</code>"
         ]
       },
       "theirEvidence": {
@@ -43,7 +43,7 @@
           "The official examples are still solid for the API shape, so the example criterion stays tied."
         ],
         "followUpConfusion": [
-          "Our answer is clearer on the likely follow-up distinction between intentional shared state via a store and accidental sharing through a plain object in data."
+          "Our answer is clearer on the likely follow-up distinction between intentional shared state via a store and accidental sharing through one object that data() returns every time."
         ]
       },
       "nextActions": {
@@ -119,7 +119,7 @@
         ],
         "followUpConfusion": [
           "component data must be a function so each instance gets its own state object.",
-          "Returning a function is slightly more boilerplate but safer."
+          "A function is slightly more boilerplate than an object, but Vue 3 accepts nothing else."
         ]
       },
       "theirEvidence": {
