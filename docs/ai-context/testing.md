@@ -77,6 +77,7 @@ UI Regression and the Interview matrices use `scripts/ci-change-scope.mjs`: any 
 3. **Suites no hook runs.** Both Extended suites, the two production e2e steps of Playwright Critical, Playwright React Framework Checks, Playwright Framework Catalog, UI Regression, the Interview cross-browser matrices and Full-stack Smoke.
 4. **Backend tests.** Hooks run related tests only; CI runs the full suite and ESLint.
 5. **Unrelated failures.** New security advisories or an expired allowlist entry fail any pull request; WebKit problems surface up to a week late through the Monday schedule.
+6. **Page dates on `main`.** `npm ci` runs `gen:seo` in every frontend job. On a pull request into `main` it dates the pages from the history of `main` and reads about 150 commits; the checkpoint in `frontend/scripts/seo-content-baseline.json` shortens this on `dev` only. A pull request into `dev` therefore cannot show a failure of that walk. After a change to `frontend/scripts/seo-content-*.mjs`, merge the branch into `origin/main` in a scratch clone and run `NODE_OPTIONS=--max-old-space-size=2048 npm run gen:seo` there (about 25 seconds and 1 GB on 2026-12-26).
 
 ## Before pushing, by change type
 Run from `frontend/` unless noted. After every push, run `git status --short` and commit anything the hook regenerated.
