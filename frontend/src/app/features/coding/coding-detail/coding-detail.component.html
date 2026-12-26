@@ -565,7 +565,7 @@
 
               <!-- Approaches -->
               <ng-container *ngIf="!pressureRequested()">
-              <div class="p-3" *ngFor="let ap of approaches(); let i = index">
+              <div class="p-3" *ngFor="let ap of approaches(); let i = index; let last = last">
                 <div class="ap-row">
                   <span class="ap-num">{{ i + 1 }}</span>
                   <h3 class="ap-title"><fa-inline-code [text]="ap.title"></fa-inline-code></h3>
@@ -637,7 +637,8 @@
                   </div>
                 </ng-template>
 
-                <ng-container *ngTemplateOutlet="frameworkSolutionFiles"></ng-container>
+                <!-- One set of files holds every approach, so it stands once, under the last one. -->
+                <ng-container *ngTemplateOutlet="last ? frameworkSolutionFiles : null"></ng-container>
               </div>
 
               <div *ngIf="isFrameworkTech() && !approaches().length" class="p-3">
