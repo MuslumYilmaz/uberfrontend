@@ -76,7 +76,7 @@ import { ConsoleEntry, ConsoleLoggerComponent, TestResult } from '../console-log
 
 import type { Tech } from '../../../core/models/user.model';
 import { ActivityService } from '../../../core/services/activity.service';
-import { AuthService } from '../../../core/services/auth.service';
+import { AuthService, type User } from '../../../core/services/auth.service';
 import { BugReportService } from '../../../core/services/bug-report.service';
 import { DailyService } from '../../../core/services/daily.service';
 import { QuestionDetailResolved, SolutionSnapshot } from '../../../core/resolvers/question-detail.resolver';
@@ -100,6 +100,7 @@ import { listQuestionFailureHints } from '../../../core/utils/failure-explain-ru
 import type { FailureHint } from '../../../core/models/editor-assist.model';
 import { PreviewBuilderService } from '../../../core/services/preview-builder.service';
 import { PressureModeProgressService } from '../../../core/services/pressure-mode-progress.service';
+import { GuestSaveService } from '../../../core/services/guest-save.service';
 import { PressureModeService } from '../../../core/services/pressure-mode.service';
 import { ReviewModeService } from '../../../core/services/review-mode.service';
 import type { ReviewModePhase, ReviewModeScenario, ReviewModeTech } from '../../../core/models/review-mode.model';
@@ -829,6 +830,8 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
    * the result, an account without a plan is offered one, and everyone gets the next task.
    */
   readonly postPass = signal<PostPassCard | null>(null);
+  /** The card heads the results of a run; a save finished after a sign-in has none yet and stands above the workspace. */
+  readonly postPassPlace = signal<'results' | 'workspace'>('results');
   /** What the last recorded solve earned (XP, current streak), shown beside "Saved as solved". */
   readonly postPassReward = signal<PostPassReward | null>(null);
   lifecyclePromptOpen = false;
@@ -936,8 +939,31 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     return false;
   }
 
+  /** A guest who passed chose an account to save it: this tab keeps the task until they are back with one. */
+  rememberGuestSave(): void {
+    const q = this.question();
+    // Pressure Mode keeps its own claim.
+    if (q && this.loginPromptContext === 'coding_submit') this.guestSave.remember(this.kind, q.id);
+  }
+
+  /** Sends the save a guest asked for, once. A task the account has already solved needs none. */
+  private async finishGuestSave(q: Question, user: User): Promise<void> {
+    if (this.pressureRequested() || this.rehearsalPhase()) return;
+    if (!this.guestSave.take(this.kind, q.id) || user.solvedQuestionIds?.includes(q.id)) return;
+    const byChecks = this.hasFrameworkStructuredChecks(q) && this.checkCoverage() !== 'smoke';
+    const saved = await this.recordCompletion(byChecks ? 'tests' : 'submit');
+    if (!saved || this.question()?.id !== q.id) return;
+    this.solved.set(true);
+    this.postPassPlace.set('workspace');
+    this.postPass.set('saved');
+    this.creditDaily();
+    // One dialog at a time: a new account is asked for its plan here first.
+    if (!this.onboardingPromptOpen) this.maybePromptLifecycle('coding_submit', q.id);
+  }
+
   /** The guest card's buttons: the same sign-up and sign-in pages the dialog opens, back to this task afterwards. */
   postPassAuth(action: 'sign_up' | 'login'): void {
+    this.rememberGuestSave();
     this.analytics.track('auth_prompt_action', {
       prompt_context: 'coding_submit',
       src: 'coding_submit',
@@ -972,6 +998,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     const q = this.question();
     // Only the JavaScript and framework workspaces show the card; Pressure Mode and rehearsals end on their own screens.
     if (!q || this.isWebTech() || this.pressureActive() || this.rehearsalPhase()) return;
+    this.postPassPlace.set('results');
     this.postPass.set(card);
     if (card === 'guest') {
       this.analytics.track('auth_prompt', {
@@ -1271,6 +1298,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     private lifecyclePrompts: LifecyclePromptService,
     private pressureModes: PressureModeService,
     private pressureProgress: PressureModeProgressService,
+    private guestSave: GuestSaveService,
   ) {
     afterNextRender(() => {
       // Match the prerendered reading tree before applying browser-only layout and preferences.
@@ -1288,6 +1316,13 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
         this.solved.set(solvedIds.includes(q.id));
       }
     }, { allowSignalWrites: true });
+
+    // Back from the sign-up or sign-in that was to save the pass. The account can arrive before or after the task.
+    effect(() => {
+      const q = this.question();
+      const user = this.auth.user();
+      if (q && user && this.isBrowser) untracked(() => void this.finishGuestSave(q, user));
+    });
 
     // A lock that starts while the solution is open (timed practice, a review step) closes it.
     effect(() => {
@@ -4087,11 +4122,14 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
         this.progress.markSolvedLocal(q.id);
       }
 
-      this.recorded = true;
-      this.postPassReward.set({
-        xp: Math.max(0, Number(res?.xpAwarded || 0)),
-        streak: Math.max(0, Number(res?.stats?.streak?.current || 0)),
-      });
+      // Whoever has moved on by now is on a task whose own pass still has to be sent.
+      if (this.question()?.id === q.id) {
+        this.recorded = true;
+        this.postPassReward.set({
+          xp: Math.max(0, Number(res?.xpAwarded || 0)),
+          streak: Math.max(0, Number(res?.stats?.streak?.current || 0)),
+        });
+      }
       const actionType: ChallengeActionType = reason === 'tests'
         ? (this.isFrameworkTech() || this.isWebTech() ? 'run_checks' : 'run_tests')
         : (this.isFrameworkTech() || this.isWebTech() ? 'mark_complete' : 'run_tests');

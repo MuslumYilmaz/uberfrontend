@@ -51,4 +51,11 @@ That means:
 - guest solve attempts do not persist solved progress locally for later merge
 - login prompts may interrupt a solve flow, but the solve is not counted until an authenticated completion is submitted
 
+The prompt says that an account saves the result, so it does. A guest who signs up or in from the prompt after a pass has asked for that one result to be saved:
+
+- the tab keeps a note of the item (`fa:guest-save:v1` in session storage, `GuestSaveService`), for at most 30 minutes
+- back on the item with an account, its page takes the note once and sends the normal authenticated completion
+- an item the account has already solved is not sent again
+- nothing else a guest did is carried over, and signing in from anywhere else leaves no note
+
 The authenticated completion flow under `/api/activity/*` is the only canonical write path for gamification state.

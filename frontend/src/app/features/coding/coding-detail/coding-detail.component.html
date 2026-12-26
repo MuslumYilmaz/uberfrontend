@@ -865,6 +865,11 @@
   <!-- RIGHT COLUMN -->
 <main *ngIf="workspaceAvailable()" class="flex-1 min-h-0 flex flex-col overflow-hidden coding-detail__scroll" data-testid="coding-workspace-panel">
 
+    <!-- The save a guest asked for, finished after the sign-in: the results below are still empty. -->
+    <ng-container *ngIf="postPassPlace() === 'workspace'">
+      <ng-container *ngTemplateOutlet="postPassCard; context: { $implicit: 'workspace' }"></ng-container>
+    </ng-container>
+
     <!-- FRAMEWORK PANEL -->
     <ng-container *ngIf="frameworkWorkspaceReady(); else pressureWorkspaceLoading">
       <app-coding-framework-panel *ngIf="isFrameworkTech() && question() as q" #frameworkPanel [question]="q"
@@ -947,7 +952,8 @@
 
 <!-- After a pass: saved or not, and the next task, inside the results instead of a dialog over the work. -->
 <ng-template #postPassCard let-place>
-  <app-coding-post-pass *ngIf="postPass() as card" [card]="card" [place]="place === 'framework' ? 'framework' : 'results'"
+  <app-coding-post-pass *ngIf="(place === 'workspace') === (postPassPlace() === 'workspace') && postPass() as card"
+    [card]="card" [place]="place === 'framework' ? 'framework' : 'results'"
     [nextLabel]="postPassNextLabel()" [reward]="postPassReward()" (signUp)="postPassAuth('sign_up')" (signIn)="postPassAuth('login')"
     (next)="next()" (personalize)="openOnboardingQuickStart()" (dismiss)="dismissPostPass()">
   </app-coding-post-pass>
@@ -1022,7 +1028,8 @@
   [body]="loginPromptBody"
   [signupLabel]="loginPromptSignupLabel"
   [loginLabel]="loginPromptLoginLabel"
-  [redirectTo]="router.url">
+  [redirectTo]="router.url"
+  (authChosen)="rememberGuestSave()">
 </app-login-required-dialog>
 
 <fa-dialog

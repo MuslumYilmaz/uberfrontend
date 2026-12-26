@@ -278,6 +278,8 @@ export type AuthPromptAccountStep = { kicker: string; reason: string; assurance:
 export class LoginRequiredDialogComponent implements OnChanges {
   @Input() visible = false;
   @Output() visibleChange = new EventEmitter<boolean>();
+  /** A way to sign up or in was chosen, not a close; emitted before the page is left. */
+  @Output() readonly authChosen = new EventEmitter<void>();
 
   @Input() context: AuthPromptContext = 'unknown';
   @Input() title = 'Save your progress';
@@ -331,6 +333,7 @@ export class LoginRequiredDialogComponent implements OnChanges {
 
   choose(action: 'sign_up' | 'login'): void {
     this.actionInFlight = true;
+    this.authChosen.emit();
     this.trackAction(action);
     const redirectTo = sanitizeRedirectTarget(this.redirectTo || this.router.url || '/');
     const route = action === 'sign_up' ? '/auth/signup' : '/auth/login';
@@ -342,6 +345,7 @@ export class LoginRequiredDialogComponent implements OnChanges {
 
   chooseOAuth(provider: 'google' | 'github'): void {
     this.actionInFlight = true;
+    this.authChosen.emit();
     this.trackAction(provider);
     const redirectTo = sanitizeRedirectTarget(this.redirectTo || this.router.url || '/');
     const src = this.normalizedContext();
