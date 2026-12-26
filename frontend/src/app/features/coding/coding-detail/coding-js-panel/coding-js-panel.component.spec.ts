@@ -1,6 +1,7 @@
 import { PLATFORM_ID } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { of } from 'rxjs';
+import { CodeStorageService } from '../../../../core/services/code-storage.service';
 import { ExperimentService } from '../../../../core/services/experiment.service';
 import { DecisionGraphService } from '../../../../core/services/decision-graph.service';
 import type { ConsoleEntry, TestResult } from '../../console-logger/console-logger.component';
@@ -10,6 +11,7 @@ import { joinFileBundle } from '../../../../core/utils/file-bundle.util';
 import {
   clearSolutionDraft,
   clearTestsDraft,
+  draftIndexKey,
   makeDraftKey,
   readSolutionDraft,
   readTestsDraft,
@@ -1789,6 +1791,58 @@ describe('CodingJsPanelComponent', () => {
       expect(readSolutionDraft(storageKey)?.viewingSolution).toBeFalse();
     } finally {
       clearSolutionDraft(storageKey);
+    }
+  });
+
+  it('keeps the own code of the latest draft while an older one is open, until the older one is copied over it', async () => {
+    const question = {
+      id: 'spec-js-older-draft',
+      starterCode: 'export default function f() {}',
+      starterCodeTs: 'export default function f(): void {}',
+      tests: '',
+      testsTs: '',
+    } as any;
+    const own = 'export default function f() { return "mine"; }';
+    const older = 'export default function f() { return "older draft"; }';
+    const latestKey = makeDraftKey(question.id, computeJsQuestionContentVersion(question));
+    const olderKey = makeDraftKey(question.id, 'spec-older');
+    const storage = new CodeStorageService();
+    const clearDrafts = async () => {
+      for (const key of [latestKey, olderKey]) {
+        await storage.clearJsAsync(key);
+        clearSolutionDraft(key);
+      }
+      localStorage.removeItem(draftIndexKey(question.id));
+    };
+    await clearDrafts();
+    await storage.saveJsAsync(olderKey, older, 'js', { force: true });
+    const component = TestBed.runInInjectionContext(() => new CodingJsPanelComponent(storage));
+    component.disablePersistence = false;
+    component.question = question;
+
+    try {
+      await component.initFromQuestion();
+      component.editorContent.set(own);
+      await component.applySolution('export default function f() { return "solution"; }');
+
+      await component.openOlderDraft('spec-older');
+      expect(component.editorContent()).toBe(older);
+      expect(component.canRevertToUserCode()).toBeFalse();
+      expect(component.viewingSolution()).toBeFalse();
+
+      await component.backToLatestDraft();
+      expect(component.editorContent()).toContain('solution');
+      expect(component.viewingSolution()).toBeTrue();
+      expect(component.canRevertToUserCode()).toBeTrue();
+
+      await component.openOlderDraft('spec-older');
+      await component.copyActiveDraftIntoLatest();
+      expect(component.editorContent()).toBe(older);
+      expect(component.viewingSolution()).toBeFalse();
+      expect(component.canRevertToUserCode()).toBeFalse();
+    } finally {
+      component.ngOnDestroy();
+      await clearDrafts();
     }
   });
 

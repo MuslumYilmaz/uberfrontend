@@ -3,6 +3,8 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { AttemptInsightsService } from '../../../../core/services/attempt-insights.service';
 import { CodeStorageService } from '../../../../core/services/code-storage.service';
+import { computeWebQuestionContentVersion } from '../../../../core/utils/content-version.util';
+import { draftIndexKey } from '../../../../core/utils/versioned-drafts.util';
 import { CodingWebPanelComponent } from './coding-web-panel.component';
 
 describe('CodingWebPanelComponent attempt feedback', () => {
@@ -350,6 +352,172 @@ describe('CodingWebPanelComponent attempt feedback', () => {
     await component.initFromQuestion();
     expect(component.schemeToggle()).toBeFalse();
     expect(component.previewScheme()).toBe('system');
+  });
+
+  describe('own code under a loaded solution', () => {
+    const own = { html: '<main>Mine</main>', css: 'main { color: red; }' };
+    const task: any = {
+      ...question,
+      id: 'spec-web-own-code',
+      web: { starterHtml: '<main>Starter</main>', starterCss: 'main { color: white; }' },
+    };
+    const key = `${task.id}@${computeWebQuestionContentVersion(task)}`;
+    const olderKey = `${task.id}@spec-older`;
+    let opened: CodingWebPanelComponent[] = [];
+
+    /** The panel as a fresh page load has it: its own storage service, so only what was stored is there. */
+    async function openTask(): Promise<CodingWebPanelComponent> {
+      const panel = TestBed.runInInjectionContext(() => new CodingWebPanelComponent(
+        TestBed.inject(DomSanitizer), TestBed.inject(NgZone), new CodeStorageService(),
+      ));
+      opened.push(panel);
+      spyOn(panel as any, 'scheduleWebPreview').and.stub();
+      panel.question = task;
+      panel.tech = 'html';
+      await panel.initFromQuestion();
+      return panel;
+    }
+
+    /** Leaves the task and lets the last debounced edit reach storage. */
+    async function leaveTask(panel: CodingWebPanelComponent): Promise<void> {
+      await (panel as any).flushPendingWebSaves();
+      panel.ngOnDestroy();
+    }
+
+    const code = (panel: CodingWebPanelComponent) => ({ html: panel.webHtml(), css: panel.webCss() });
+
+    async function clearDrafts(): Promise<void> {
+      const storage = new CodeStorageService();
+      await Promise.all([key, olderKey].map((draft) => storage.clearWebAsync(draft)));
+      localStorage.removeItem(draftIndexKey(task.id));
+    }
+
+    beforeEach(clearDrafts);
+    afterEach(async () => {
+      opened.forEach((panel) => panel.ngOnDestroy());
+      opened = [];
+      await clearDrafts();
+    });
+
+    it('comes back from the banner after the solution was edited and the page reloaded', async () => {
+      const first = await openTask();
+      first.onHtmlChange(own.html);
+      first.onCssChange(own.css);
+      await first.applySolution({ html: '<main>Solution</main>', css: 'main { gap: 1rem; }' });
+      expect(first.viewingSolution()).toBeTrue();
+      first.onHtmlChange('<main>Solution, edited</main>');
+      await leaveTask(first);
+
+      const second = await openTask();
+      expect(second.webHtml()).toBe('<main>Solution, edited</main>');
+      expect(second.showRestoreBanner()).toBeTrue();
+      expect(second.canRevertToUserCode()).toBeTrue();
+      second.onCssChange('main { gap: 2rem; }');
+      await second.revertToUserCodeFromBanner();
+      expect(code(second)).toEqual(own);
+      expect(second.showRestoreBanner()).toBeFalse();
+      expect(second.canRevertToUserCode()).toBeFalse();
+      await leaveTask(second);
+
+      const third = await openTask();
+      expect(code(third)).toEqual(own);
+      expect(third.canRevertToUserCode()).toBeFalse();
+    });
+
+    it('is one step away after looking at one approach and then another', async () => {
+      const panel = await openTask();
+      panel.onHtmlChange(own.html);
+      panel.onCssChange(own.css);
+      await panel.applySolution({ html: '<main>First approach</main>', css: '' });
+      await panel.applySolution({ html: '<main>Second approach</main>', css: '' });
+      await panel.revertToUserCodeFromBanner();
+
+      expect(code(panel)).toEqual(own);
+      expect(panel.canRevertToUserCode()).toBeFalse();
+    });
+
+    it('comes back after the edited solution that a second solution replaced, one step at a time', async () => {
+      const first = await openTask();
+      first.onHtmlChange(own.html);
+      first.onCssChange(own.css);
+      await first.applySolution({ html: '<main>Solution</main>', css: '' });
+      first.onHtmlChange('<main>An hour of work on the solution</main>');
+      first.dismissRestoreBanner();
+      await first.applySolution({ html: '<main>Solution</main>', css: '' });
+      await leaveTask(first);
+
+      const second = await openTask();
+      await second.revertToUserCodeFromBanner();
+      expect(second.webHtml()).toBe('<main>An hour of work on the solution</main>');
+      expect(second.showRestoreBanner()).toBeTrue();
+      await leaveTask(second);
+
+      const third = await openTask();
+      await third.revertToUserCodeFromBanner();
+      expect(code(third)).toEqual(own);
+      expect(third.showRestoreBanner()).toBeFalse();
+    });
+
+    it('stays one step away when the same solution is loaded again after a reload', async () => {
+      const first = await openTask();
+      first.onHtmlChange(own.html);
+      first.onCssChange(own.css);
+      await first.applySolution({ html: '<main>Solution</main>', css: '' });
+      await leaveTask(first);
+
+      const second = await openTask();
+      await second.applySolution({ html: '<main>Solution</main>', css: '' });
+      await second.revertToUserCodeFromBanner();
+      expect(code(second)).toEqual(own);
+    });
+
+    it('goes with a reset, after which the banner has nothing to give back', async () => {
+      const panel = await openTask();
+      const starter = code(panel);
+      panel.onHtmlChange(own.html);
+      await panel.applySolution({ html: '<main>Solution</main>' });
+      await panel.resetQuestion();
+      expect(panel.canRevertToUserCode()).toBeFalse();
+      await leaveTask(panel);
+
+      const reloaded = await openTask();
+      expect(code(reloaded)).toEqual(starter);
+      expect(reloaded.showRestoreBanner()).toBeFalse();
+    });
+
+    it('stays with its own draft while an older one is open, and goes when the older one is copied over it', async () => {
+      const storage = new CodeStorageService();
+      await storage.initWebAsync(olderKey, { html: '<main>Old starter</main>', css: '' });
+      await storage.saveWebAsync(olderKey, 'html', '<main>Older draft</main>', { force: true });
+      const panel = await openTask();
+      panel.onHtmlChange(own.html);
+      panel.onCssChange(own.css);
+      await panel.applySolution({ html: '<main>Solution</main>' });
+
+      await panel.openOlderDraft('spec-older');
+      expect(panel.webHtml()).toBe('<main>Older draft</main>');
+      expect(panel.canRevertToUserCode()).toBeFalse();
+
+      await panel.backToLatestDraft();
+      expect(panel.webHtml()).toBe('<main>Solution</main>');
+      expect(panel.canRevertToUserCode()).toBeTrue();
+
+      await panel.copyDraftIntoLatest('spec-older');
+      expect(panel.webHtml()).toBe('<main>Older draft</main>');
+      expect(panel.canRevertToUserCode()).toBeFalse();
+      expect((await new CodeStorageService().getWebDraftSnapshotAsync(key))?.beforeSolution).toBeUndefined();
+    });
+
+    it('is kept for the visit only where the task saves nothing', async () => {
+      component.onHtmlChange(own.html);
+      component.onCssChange(own.css);
+      await component.applySolution({ html: '<main>Solution</main>' });
+      component.onHtmlChange('<main>Solution, edited</main>');
+      await component.revertToUserCodeFromBanner();
+
+      expect(code(component)).toEqual(own);
+      expect(TestBed.inject(CodeStorageService).saveWebAsync).not.toHaveBeenCalled();
+    });
   });
 
   it('says an edit leaves an earlier pass behind', () => {

@@ -128,6 +128,14 @@ export function dismissUpdateBanner(baseKeyRaw: string, currentVersionRaw: strin
 
 export type JsDraftLang = 'js' | 'ts';
 
+/**
+ * What to keep when a loaded solution replaces `current`: the first own code, and the last that was replaced since (an
+ * edited solution that another one is loaded over). "Revert to your code" goes back one at a time.
+ */
+export function keepBeforeSolution<T>(kept: readonly T[], current: T): T[] {
+  return [...kept.slice(0, 1), current];
+}
+
 export type SolutionDraftRecord = {
   lang: JsDraftLang;
   /** The user's own code from before "Load into editor" replaced it. */

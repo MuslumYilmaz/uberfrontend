@@ -37,8 +37,15 @@ type LocalForageInstance = ReturnType<typeof localForage.createInstance>;
 export interface WebBundleV2 {
   html?: { code?: string; baseline?: string; updatedAt?: string; userCleared?: boolean };
   css?: { code?: string; baseline?: string; updatedAt?: string; userCleared?: boolean };
+  /** What loaded solutions took the place of, oldest first (see keepBeforeSolution). */
+  beforeSolution?: WebPanes[];
   version: 'v2';
   updatedAt: string;
+}
+
+export interface WebPanes {
+  html: string;
+  css: string;
 }
 
 type FrameworkTech = 'angular' | 'react' | 'vue';
@@ -77,6 +84,8 @@ function lastEditOf(parts: readonly (DraftPart | undefined)[], fallbackIso: stri
 interface FrameworkBundleV2 {
   files: Record<string, FrameworkFileState>;
   entryFile?: string;
+  /** What loaded solutions took the place of, oldest first (see keepBeforeSolution). */
+  beforeSolution?: Record<string, string>[];
   version: 'v2';
   updatedAt: string; // ISO
 }
@@ -144,6 +153,36 @@ export class CodeStorageService {
     }
   }
 
+  /**
+   * The bundle as IndexedDB holds it now. A bundle is written whole, and each tab keeps a copy of its own: a change
+   * that starts from an old copy drops what another tab saved since. So every change of a part starts here. This tab's
+   * copy stands in when the store cannot be read, or when it holds an edit that could not be written (no room left).
+   */
+  private async readStored<V extends { updatedAt: string }>(
+    store: LocalForageInstance | null,
+    cache: Map<string, V>,
+    key: string
+  ): Promise<V | null> {
+    const own = this.cacheGet(cache, key);
+    if (!store) return own;
+    let raw: string | null;
+    try {
+      raw = await store.getItem<string>(key);
+    } catch {
+      return own;
+    }
+    if (raw) {
+      try {
+        const stored = JSON.parse(raw) as V;
+        if (own && own.updatedAt > stored.updatedAt) return own;
+        this.cacheSet(cache, key, stored);
+        return stored;
+      } catch { /* unreadable: as if nothing were stored */ }
+    }
+    cache.delete(key);
+    return null;
+  }
+
   // ---------- PUBLIC: JS (IndexedDB) ----------
 
   resetJsToBaseline(qidRaw: string | number, lang: JsLang): void {
@@ -173,7 +212,7 @@ export class CodeStorageService {
     await this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
 
-      const cur = (await this.getBundleAsync(qid)) || { version: 'v2', updatedAt: now } as JsBundleV2;
+      const cur = (await this.readStored(getJsStore(), this.jsBundleCache, key)) || { version: 'v2', updatedAt: now } as JsBundleV2;
 
       const jsBaseline = starters?.js ?? cur.js?.baseline ?? '';
       const tsBaseline = starters?.ts ?? cur.ts?.baseline ?? '';
@@ -214,19 +253,24 @@ export class CodeStorageService {
     return null;
   }
 
-  /** Write the v2 JS bundle to IndexedDB. */
+  /**
+   * Write the v2 JS bundle to IndexedDB. `closing`: the page is going away and may not live to see a read answered, so
+   * the write starts from this tab's copy.
+   */
   async saveJsAsync(
     qidRaw: string | number,
     code: string,
     lang: JsLang = 'js',
-    opts?: { force?: boolean; allowEmpty?: boolean }
+    opts?: { force?: boolean; allowEmpty?: boolean; closing?: boolean }
   ): Promise<void> {
     const qid = String(qidRaw);
     const key = V2_JS_BUNDLE(qid);
     await this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
 
-      const cur = (await this.getBundleAsync(qid)) || { version: 'v2', updatedAt: now } as JsBundleV2;
+      const cur = (opts?.closing
+        ? await this.getBundleAsync(qid)
+        : await this.readStored(getJsStore(), this.jsBundleCache, key)) || { version: 'v2', updatedAt: now } as JsBundleV2;
 
       const existing = cur[lang]?.code ?? '';
       const baseline = cur[lang]?.baseline ?? null;
@@ -265,7 +309,7 @@ export class CodeStorageService {
     await this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
 
-      const cur = (await this.getBundleAsync(qid)) || { version: 'v2', updatedAt: now } as JsBundleV2;
+      const cur = (await this.readStored(getJsStore(), this.jsBundleCache, key)) || { version: 'v2', updatedAt: now } as JsBundleV2;
       const prev = cur[lang] || {};
       const prevCode = typeof prev.code === 'string' ? prev.code : '';
       const prevBaseline = typeof prev.baseline === 'string' ? prev.baseline : '';
@@ -438,13 +482,15 @@ export class CodeStorageService {
     return { code, baseline, dirty, hasUserCode };
   }
 
+  /** Records the language a draft was left in. A tab whose language did not change writes nothing, on its way out too. */
   async setLastLangAsync(qidRaw: string | number, lang: JsLang): Promise<void> {
     const qid = String(qidRaw);
     const key = V2_JS_BUNDLE(qid);
     await this.enqueueBundleOp(key, async () => {
+      if (this.jsBundleCache.get(key)?.lastLang === lang) return;
       const now = new Date().toISOString();
 
-      const cur = (await this.getBundleAsync(qid)) || { version: 'v2', updatedAt: now } as JsBundleV2;
+      const cur = (await this.readStored(getJsStore(), this.jsBundleCache, key)) || { version: 'v2', updatedAt: now } as JsBundleV2;
 
       const next: JsBundleV2 = {
         ...cur,
@@ -500,13 +546,13 @@ export class CodeStorageService {
   async initWebAsync(
     qidRaw: string | number,
     starters: { html: string; css: string }
-  ): Promise<{ html: string; css: string; restored: boolean }> {
+  ): Promise<{ html: string; css: string; restored: boolean; beforeSolution?: WebPanes[] }> {
     const qid = String(qidRaw);
     const key = V2_WEB_BUNDLE(qid);
     return this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
 
-      let bundle = await this.getWebBundleAsync(qid);
+      let bundle = await this.readStored(getWebStore(), this.webBundleCache, key);
 
       // First-time: create baseline-only bundle
       if (!bundle) {
@@ -547,7 +593,41 @@ export class CodeStorageService {
       bundle.updatedAt = now;
       await this.saveWebBundlePrimary(qid, bundle, { silent: true });
 
-      return { html: htmlInitial, css: cssInitial, restored };
+      return {
+        html: htmlInitial, css: cssInitial, restored,
+        ...(bundle.beforeSolution ? { beforeSolution: bundle.beforeSolution } : {}),
+      };
+    });
+  }
+
+  /**
+   * Puts both panes in place of the draft. `beforeSolution` is what loaded solutions replaced, stored in the same
+   * write: the draft cannot be written over without it. Left out, nothing is kept.
+   */
+  async setWebBundleAsync(
+    qidRaw: string | number,
+    panes: WebPanes,
+    beforeSolution: WebPanes[] = []
+  ): Promise<void> {
+    const qid = String(qidRaw);
+    const key = V2_WEB_BUNDLE(qid);
+    await this.enqueueBundleOp(key, async () => {
+      const now = new Date().toISOString();
+      const cur = await this.readStored(getWebStore(), this.webBundleCache, key);
+      const pane = (which: WebLang) => ({
+        code: panes[which],
+        baseline: cur?.[which]?.baseline,
+        updatedAt: now,
+        userCleared: !panes[which].trim(),
+      });
+
+      await this.saveWebBundlePrimary(qid, {
+        html: pane('html'),
+        css: pane('css'),
+        ...(beforeSolution.length ? { beforeSolution } : {}),
+        version: 'v2',
+        updatedAt: now,
+      });
     });
   }
 
@@ -562,7 +642,7 @@ export class CodeStorageService {
     await this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
 
-      const cur = (await this.getWebBundleAsync(qid)) || {
+      const cur = (await this.readStored(getWebStore(), this.webBundleCache, key)) || {
         version: 'v2',
         updatedAt: now,
         html: {},
@@ -602,7 +682,9 @@ export class CodeStorageService {
     const key = V2_WEB_BUNDLE(qid);
     await this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
-      const cur = (await this.getWebBundleAsync(qid)) || { version: 'v2', updatedAt: now } as WebBundleV2;
+      const stored = (await this.readStored(getWebStore(), this.webBundleCache, key)) || { version: 'v2', updatedAt: now } as WebBundleV2;
+      // A reset starts over: what loaded solutions replaced goes with it.
+      const { beforeSolution: _, ...cur } = stored;
 
       const htmlBaseline = starters?.html ?? cur.html?.baseline ?? '';
       const cssBaseline = starters?.css ?? cur.css?.baseline ?? '';
@@ -683,13 +765,13 @@ export class CodeStorageService {
     tech: FrameworkTech,
     starters: Record<string, string>,
     entryHint?: string
-  ): Promise<{ files: Record<string, string>; entryFile: string; restored: boolean }> {
+  ): Promise<{ files: Record<string, string>; entryFile: string; restored: boolean; beforeSolution?: Record<string, string>[] }> {
     const qid = String(qidRaw);
     const key = V2_FW_BUNDLE(tech, qid);
     return this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
 
-      let bundle = await this.getFrameworkBundleAsync(tech, qid);
+      let bundle = await this.readStored(getNgStore(), this.fwBundleCache, key);
 
       // First time: seed from starters as baselines, no user code yet.
       if (!bundle) {
@@ -768,6 +850,7 @@ export class CodeStorageService {
         files: out,
         entryFile: bundle.entryFile!,
         restored,
+        ...(bundle.beforeSolution ? { beforeSolution: bundle.beforeSolution } : {}),
       };
     });
   }
@@ -785,7 +868,7 @@ export class CodeStorageService {
     await this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
 
-      const cur = (await this.getFrameworkBundleAsync(tech, qid)) || {
+      const cur = (await this.readStored(getNgStore(), this.fwBundleCache, key)) || {
         files: {},
         version: 'v2',
         updatedAt: now,
@@ -872,39 +955,62 @@ export class CodeStorageService {
     });
   }
 
+  /**
+   * Puts a whole workspace in place of the draft. `beforeSolution` is what loaded solutions replaced, stored in the
+   * same write: the draft cannot be written over without it. Left out, nothing is kept.
+   */
   async setFrameworkBundleAsync(
     qidRaw: string | number,
     tech: FrameworkTech,
     files: Record<string, string>,
-    entryFile?: string
+    entryFile?: string,
+    beforeSolution: Record<string, string>[] = []
   ): Promise<void> {
     const qid = String(qidRaw);
-    const now = new Date().toISOString();
+    const key = V2_FW_BUNDLE(tech, qid);
+    await this.enqueueBundleOp(key, async () => {
+      const now = new Date().toISOString();
+      const cur = await this.readStored(getNgStore(), this.fwBundleCache, key);
 
-    const nextFiles: Record<string, FrameworkFileState> = {};
-    for (const [pRaw, code] of Object.entries(files || {})) {
-      const p = pRaw.replace(/^\/+/, '');
-      nextFiles[p] = {
-        code,
-        baseline: nextFiles[p]?.baseline, // keep existing if any in future extensions
+      const nextFiles: Record<string, FrameworkFileState> = {};
+      for (const [pRaw, code] of Object.entries(files || {})) {
+        const p = pRaw.replace(/^\/+/, '');
+        nextFiles[p] = {
+          code,
+          // Without its starter an untouched file would count as edited (listEditedDraftsAsync).
+          baseline: cur?.files?.[p]?.baseline,
+          updatedAt: now,
+          userCleared: !code.trim(),
+        };
+      }
+
+      const ef =
+        (entryFile && nextFiles[entryFile.replace(/^\/+/, '')])
+          ? entryFile.replace(/^\/+/, '')
+          : Object.keys(nextFiles)[0] || '';
+
+      const bundle: FrameworkBundleV2 = {
+        files: nextFiles,
+        entryFile: ef,
+        ...(beforeSolution.length ? { beforeSolution } : {}),
+        version: 'v2',
         updatedAt: now,
-        userCleared: !code.trim(),
       };
-    }
 
-    const ef =
-      (entryFile && nextFiles[entryFile.replace(/^\/+/, '')])
-        ? entryFile.replace(/^\/+/, '')
-        : Object.keys(nextFiles)[0] || '';
+      await this.saveFrameworkBundlePrimary(tech, qid, bundle);
+    });
+  }
 
-    const bundle: FrameworkBundleV2 = {
-      files: nextFiles,
-      entryFile: ef,
-      version: 'v2',
-      updatedAt: now,
-    };
-
-    await this.saveFrameworkBundlePrimary(tech, qid, bundle);
+  /** Lets go of what loaded solutions replaced: another draft was put in place of this one. */
+  async dropBeforeSolutionAsync(qidRaw: string | number, tech: FrameworkTech): Promise<void> {
+    const qid = String(qidRaw);
+    const key = V2_FW_BUNDLE(tech, qid);
+    await this.enqueueBundleOp(key, async () => {
+      const cur = await this.readStored(getNgStore(), this.fwBundleCache, key);
+      if (!cur?.beforeSolution) return;
+      const { beforeSolution: _, ...draft } = cur;
+      await this.saveFrameworkBundlePrimary(tech, qid, draft);
+    });
   }
 
   // ---------- Versioned draft helpers (used by UI migration / banners) ----------
@@ -1058,6 +1164,7 @@ export class CodeStorageService {
   async getWebDraftSnapshotAsync(qidRaw: string | number): Promise<{
     html: { code: string; baseline: string };
     css: { code: string; baseline: string };
+    beforeSolution?: WebPanes[];
     updatedAt: string;
   } | null> {
     const qid = String(qidRaw);
@@ -1066,6 +1173,7 @@ export class CodeStorageService {
     return {
       html: { code: String(bundle.html?.code ?? ''), baseline: String(bundle.html?.baseline ?? '') },
       css: { code: String(bundle.css?.code ?? ''), baseline: String(bundle.css?.baseline ?? '') },
+      ...(bundle.beforeSolution ? { beforeSolution: bundle.beforeSolution } : {}),
       updatedAt: String(bundle.updatedAt ?? ''),
     };
   }
@@ -1076,6 +1184,7 @@ export class CodeStorageService {
   ): Promise<{
     files: Record<string, { code: string; baseline: string }>;
     entryFile: string;
+    beforeSolution?: Record<string, string>[];
     updatedAt: string;
   } | null> {
     const qid = String(qidRaw);
@@ -1094,6 +1203,7 @@ export class CodeStorageService {
     return {
       files,
       entryFile: String(bundle.entryFile ?? ''),
+      ...(bundle.beforeSolution ? { beforeSolution: bundle.beforeSolution } : {}),
       updatedAt: String(bundle.updatedAt ?? ''),
     };
   }

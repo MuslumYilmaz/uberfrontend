@@ -307,7 +307,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
   }
 
   private _persistLangOnUnload = () => {
-    this.flushPendingPersist();
+    this.flushPendingPersist(true);
     this.flushPendingTestsPersist();
     if (this.disablePersistence) return;
     const q = this.question;
@@ -337,7 +337,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     }, 200);
   }
 
-  private flushPendingPersist() {
+  private flushPendingPersist(closing = false) {
     if (!this.pendingPersist) return;
     if (this.persistTimer) {
       clearTimeout(this.persistTimer);
@@ -346,7 +346,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     const p = this.pendingPersist;
     this.pendingPersist = null;
     if (!this.disablePersistence) {
-      void this.codeStore.saveJsAsync(p.key, p.code, p.lang, { allowEmpty: true });
+      void this.codeStore.saveJsAsync(p.key, p.code, p.lang, closing ? { allowEmpty: true, closing } : { allowEmpty: true });
     }
   }
 
@@ -489,6 +489,14 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     const storageKey = this.storageKeyFor(this.question);
     if (!snapshot || !storageKey) return;
     writeSolutionDraft(storageKey, { ...snapshot, viewingSolution: this.viewingSolution() });
+  }
+
+  /** The user's own code from before "Load into editor" survives a refresh and a look at an older draft. */
+  private restoreSolutionDraftSnapshot(storageKey: string): void {
+    const stored = readSolutionDraft(storageKey);
+    if (!stored) return;
+    this.solutionDraftSnapshot.set({ lang: stored.lang, code: stored.code });
+    if (stored.viewingSolution) this.viewingSolution.set(true);
   }
 
   private setViewingSolution(value: boolean): void {
@@ -1205,12 +1213,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     this.restoredFromStorage.set(restored);
     this.restoreDismissed.set(false);
 
-    // The user's own code from before "Load into editor" survives a refresh.
-    const solutionDraft = readSolutionDraft(storageKey);
-    if (solutionDraft) {
-      this.solutionDraftSnapshot.set({ lang: solutionDraft.lang, code: solutionDraft.code });
-      if (solutionDraft.viewingSolution) this.viewingSolution.set(true);
-    }
+    this.restoreSolutionDraftSnapshot(storageKey);
     this.loadAssistStateForQuestion(q);
     await this.loadDecisionGraphForCurrentCode(q, preferred, initial);
     if (!this.isActiveInit(initToken, q)) return;
@@ -1519,7 +1522,8 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     await this.codeStore.saveJsAsync(activeKey, this.editorContent(), this.jsLang(), { allowEmpty: true }).catch(() => { });
 
     this._hydrating = true;
-    this.clearSolutionDraftSnapshot();
+    // Memory only: the snapshot stored for the draft being left stays with it.
+    this.solutionDraftSnapshot.set(null);
     this.exitSolutionMode();
     this.topTab.set('code');
     this.subTab.set('tests');
@@ -1558,6 +1562,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
 
     this.restoredFromStorage.set(state.dirty);
     this.restoreDismissed.set(false);
+    this.restoreSolutionDraftSnapshot(storageKey);
 
     await this.codeStore.setLastLangAsync(storageKey, preferred).catch(() => { });
 
@@ -1592,6 +1597,8 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     const nextCode = (state?.hasUserCode ? state.code : state?.baseline) || starterForLang;
 
     await this.codeStore.saveJsAsync(toKey, nextCode, langToCopy, { force: true }).catch(() => { });
+    // The latest draft no longer holds a loaded solution, so there is nothing to revert from.
+    clearSolutionDraft(toKey);
 
     // If we were looking at an older draft, jump back to latest so the user sees the copied content.
     if (this.isViewingOlderVersion()) {

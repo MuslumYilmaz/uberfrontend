@@ -21,7 +21,7 @@ import { ButtonModule } from 'primeng/button';
 import type { FrameworkTest, FrameworkTestMedia, Question } from '../../../../core/models/question.model';
 import type { Tech } from '../../../../core/models/user.model';
 import { AttemptInsightsService } from '../../../../core/services/attempt-insights.service';
-import { CodeStorageService } from '../../../../core/services/code-storage.service';
+import { CodeStorageService, type WebPanes } from '../../../../core/services/code-storage.service';
 import { computeWebQuestionContentVersion } from '../../../../core/utils/content-version.util';
 import { editorKeys } from '../../../../core/utils/editor-keys.util';
 import { classifyFailureCategory } from '../../../../core/utils/error-taxonomy.util';
@@ -32,6 +32,7 @@ import { rewritePreferenceMedia } from '../../../../core/utils/preference-media.
 import {
   dismissUpdateBanner,
   isUpdateBannerDismissed,
+  keepBeforeSolution,
   listOtherVersions,
   makeDraftKey,
   type DraftIndexEntry,
@@ -309,8 +310,8 @@ const WEB_CHECK_VIEWPORT = { width: 1024, height: 768 };
 	  <!-- Restore banner -->
 	  <app-restore-banner *ngIf="!hideRestoreBanner"
 	    [isVisible]="showRestoreBanner()"
-	    [isSolution]="viewingSolution()"
-	    (reset)="resetFromBanner()"
+	    [isSolution]="canRevertToUserCode()"
+	    (reset)="canRevertToUserCode() ? revertToUserCodeFromBanner() : resetFromBanner()"
 	    (dismiss)="dismissRestoreBanner()">
 	  </app-restore-banner>
 
@@ -586,6 +587,9 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
   isDraggingRight = signal(false);
 
   viewingSolution = signal(false);
+  /** What loaded solutions replaced, oldest first. The draft stores it too, so it outlives a reload. */
+  private readonly beforeSolution = signal<WebPanes[]>([]);
+  readonly canRevertToUserCode = computed(() => this.beforeSolution().length > 0);
 
   // results/console
   testResults = signal<TestResult[]>([]);
@@ -761,6 +765,8 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
     const initToken = ++this.initSeq;
     const q = this.question;
     if (!q) return;
+    this.showDraftAsStored([]);
+    this.showRestoreBanner.set(false);
     this.cancelWebCheckRun();
     this.webChecks.set(this.normalizeWebChecks(q));
     this.webCheckResults.set([]);
@@ -821,12 +827,13 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
       this.availableOlderDrafts.set(others);
       this.showUpdateBanner.set(others.length > 0 && !isUpdateBannerDismissed(baseKey, contentVersion));
 
-      const { html, css, restored } = await this.codeStorage.initWebAsync(key, starters);
+      const { html, css, restored, beforeSolution } = await this.codeStorage.initWebAsync(key, starters);
       if (!this.isActiveInit(initToken, q)) return;
 
       this.htmlCode.set(html);
       this.cssCode.set(css);
-      this.showRestoreBanner.set(restored);
+      this.showDraftAsStored(beforeSolution);
+      this.showRestoreBanner.set(restored || this.canRevertToUserCode());
     }
 
     this.testCode.set(this.getWebTests(q));
@@ -860,6 +867,14 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
     this.webSaveTimer = setTimeout(() => {
       void this.flushPendingWebSaves();
     }, 200);
+  }
+
+  private cancelPendingWebSaves(): void {
+    if (this.webSaveTimer) {
+      clearTimeout(this.webSaveTimer);
+      this.webSaveTimer = null;
+    }
+    this.pendingWebSaves = {};
   }
 
   private async flushPendingWebSaves(): Promise<void> {
@@ -959,6 +974,7 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
 
     this.htmlCode.set(starters.html);
     this.cssCode.set(starters.css);
+    this.showDraftAsStored([]);
     this.ensurePreviewReady();
     this.scheduleWebPreview();
 
@@ -1196,7 +1212,8 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
     if (!this.isActiveInit(initToken, q)) return;
 
     this.exitSolutionPreview('open older draft');
-    this.viewingSolution.set(false);
+    // Memory only: the draft being left keeps what is stored beside it.
+    this.showDraftAsStored([]);
     this.hasRunTests = false;
     this.testResults.set([]);
     this.consoleEntries.set([]);
@@ -1218,7 +1235,8 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
 
     this.htmlCode.set(html || '');
     this.cssCode.set(css || '');
-    this.showRestoreBanner.set(restored);
+    this.showDraftAsStored(snap.beforeSolution);
+    this.showRestoreBanner.set(restored || this.canRevertToUserCode());
     this.scheduleWebPreview();
   }
 
@@ -1243,10 +1261,8 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
     const nextHtml = (snap.html.code?.trim() ? snap.html.code : snap.html.baseline) || starters.html;
     const nextCss = (snap.css.code?.trim() ? snap.css.code : snap.css.baseline) || starters.css;
 
-    await Promise.all([
-      this.codeStorage.saveWebAsync(toKey, 'html', nextHtml, { force: true }),
-      this.codeStorage.saveWebAsync(toKey, 'css', nextCss, { force: true }),
-    ]).catch(() => { });
+    // Nothing is kept beside it: the latest draft no longer holds a loaded solution to go back from.
+    await this.codeStorage.setWebBundleAsync(toKey, { html: nextHtml, css: nextCss }).catch(() => { });
 
     if (this.isViewingOlderVersion()) {
       await this.initFromQuestion();
@@ -1254,7 +1270,7 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
     }
 
     this.exitSolutionPreview('copied older draft into latest');
-    this.viewingSolution.set(false);
+    this.showDraftAsStored([]);
     this.htmlCode.set(nextHtml);
     this.cssCode.set(nextCss);
     this.showRestoreBanner.set(true);
@@ -1269,6 +1285,39 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
   }
 
   dismissRestoreBanner() { this.showRestoreBanner.set(false); }
+
+  /** Puts back what the last loaded solution replaced, in the editors and in the draft. */
+  async revertToUserCodeFromBanner(): Promise<void> {
+    const q = this.question;
+    const own = this.beforeSolution().at(-1);
+    if (!q || !own) return;
+    const storageKey = this.storageKeyFor(q);
+    this.cancelPendingWebSaves();
+
+    this.htmlCode.set(own.html);
+    this.cssCode.set(own.css);
+    this.showDraftAsStored(this.beforeSolution().slice(0, -1));
+    this.showRestoreBanner.set(this.canRevertToUserCode());
+    this.exitSolutionPreview('reverted to own code');
+    this.scheduleWebPreview();
+
+    // What ran on the solution says nothing about this code.
+    this.filesChanged.emit();
+    this.cancelWebCheckRun();
+    this.webCheckResults.set([]);
+    this.hasRunTests = false;
+    this.testResults.set([]);
+    this.consoleEntries.set([]);
+
+    if (!this.disablePersistence) await this.codeStorage.setWebBundleAsync(storageKey, own, this.beforeSolution());
+  }
+
+  /** The editors show a draft and not a solution just loaded; `beforeSolution` is what is stored beside the draft. */
+  private showDraftAsStored(beforeSolution: WebPanes[] = []): void {
+    this.beforeSolution.set(beforeSolution);
+    this.viewingSolution.set(false);
+  }
+
   async resetFromBanner() { await this.resetQuestion(); this.showRestoreBanner.set(false); }
 
   async resetQuestion() {
@@ -1283,6 +1332,7 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
 
     this.htmlCode.set(starters.html);
     this.cssCode.set(starters.css);
+    this.showDraftAsStored([]);
     this.scheduleWebPreview();
 
     this.consoleEntries.set([]);
@@ -1773,6 +1823,9 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
     const q = this.question;
     if (!q) return;
     const storageKey = this.storageKeyFor(q);
+    const replaced: WebPanes = { html: this.htmlCode(), css: this.cssCode() };
+    // One solution loaded over another replaces nothing of the person's own.
+    const overSolution = this.viewingSolution();
 
     // 1) Normalize incoming content. Object payloads may intentionally update
     // only one pane, for example CSS-only solution variants.
@@ -1797,11 +1850,13 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
     // 3) Update editors
     this.htmlCode.set(nextHtml);
     this.cssCode.set(nextCss);
+    if (!overSolution && (replaced.html !== nextHtml || replaced.css !== nextCss)) {
+      this.beforeSolution.set(keepBeforeSolution(this.beforeSolution(), replaced));
+    }
 
-    // 4) Persist immediately (force = bypass guards)
+    // 4) Persist immediately, with what it replaced beside it
     if (!this.disablePersistence) {
-      await this.codeStorage.saveWebAsync(storageKey, 'html', nextHtml, { force: true });
-      await this.codeStorage.saveWebAsync(storageKey, 'css', nextCss, { force: true });
+      await this.codeStorage.setWebBundleAsync(storageKey, { html: nextHtml, css: nextCss }, this.beforeSolution());
     }
 
     // 5) Exit solution preview state

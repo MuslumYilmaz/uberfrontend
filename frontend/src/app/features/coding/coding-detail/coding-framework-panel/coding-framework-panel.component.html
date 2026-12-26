@@ -12,8 +12,8 @@
     </app-draft-update-banner>
 
     <!-- Restore banner -->
-    <app-restore-banner [isVisible]="showRestoreBanner()" [isSolution]="viewingSolution()"
-        (reset)="viewingSolution() ? revertToUserCodeFromBanner() : resetToStarter()"
+    <app-restore-banner [isVisible]="showRestoreBanner()" [isSolution]="viewingSolution() || canRevertToUserCode()"
+        (reset)="viewingSolution() || canRevertToUserCode() ? revertToUserCodeFromBanner() : resetToStarter()"
         (dismiss)="dismissRestoreBanner()">
     </app-restore-banner>
 

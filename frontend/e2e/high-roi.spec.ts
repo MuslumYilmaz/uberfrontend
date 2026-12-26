@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import {
   JS_QUESTION,
+  WEB_QUESTION,
   getMonacoModelValue,
   setMonacoModelValue,
   waitForIndexedDbKeyPrefixContains,
@@ -455,6 +456,65 @@ test('solution view is non-destructive; loading approach overwrites editor', asy
 
   assertNoRequestFailures(requestFailures);
 });
+
+for (const task of [
+  {
+    editor: 'HTML/CSS',
+    path: `/${WEB_QUESTION.tech}/coding/${WEB_QUESTION.id}`,
+    model: `q-${WEB_QUESTION.id}-html`,
+    draft: { dbName: 'frontendatlas', storeName: 'fa_web', keyPrefix: `v2:code:web2:${WEB_QUESTION.id}@` },
+    own: (marker: string) => `<main>${marker}</main>`,
+    edit: (code: string, marker: string) => `${code}\n<!-- ${marker} -->\n`,
+  },
+  {
+    editor: 'React',
+    path: '/react/coding/react-counter',
+    model: 'src/App.tsx',
+    draft: { dbName: 'frontendatlas', storeName: 'fa_ng', keyPrefix: 'v2:code:fw2:react:react-counter@' },
+    own: (marker: string) => `export default function App() { return <p>${marker}</p>; }\n`,
+    edit: (code: string, marker: string) => `${code}\n// ${marker}\n`,
+  },
+]) {
+  test(`${task.editor}: own code survives a loaded solution that was edited and reloaded`, async ({ page }) => {
+    const requestFailures = trackRequestFailures(page, { allowlist: [blockedMonacoWorkerScript] });
+    const own = task.own(`e2e-own-${Date.now()}`);
+    const editMarker = `e2e-edit-${Date.now()}`;
+    const code = () => getMonacoModelValue(page, task.model);
+
+    await page.goto(task.path);
+    await setMonacoModelValue(page, task.model, own);
+    await waitForIndexedDbKeyPrefixContains(page, { ...task.draft, substring: 'e2e-own-' });
+
+    await page.getByTestId('coding-solution-tab').click();
+    const warning = page.getByTestId('solution-warning');
+    if (await warning.isVisible().catch(() => false)) {
+      await page.getByTestId('solution-warning-view').click();
+      await expect(warning).toBeHidden();
+    }
+    await page.getByRole('button', { name: 'Load into editor', exact: true }).first().click();
+    await expect(page.getByTestId('restore-banner-message')).toContainText('solution code');
+    await expect.poll(code).not.toContain('e2e-own-');
+
+    const edited = task.edit(await code(), editMarker);
+    await setMonacoModelValue(page, task.model, edited);
+    await waitForIndexedDbKeyPrefixContains(page, { ...task.draft, substring: editMarker });
+    await page.reload();
+    await expect.poll(code).toBe(edited);
+
+    const banner = page.getByTestId('restore-banner');
+    await expect(banner).toBeVisible();
+    await expect(page.getByTestId('restore-banner-reset')).toHaveText('Revert to your code');
+    await page.getByTestId('restore-banner-reset').click();
+    await expect(banner).toBeHidden();
+    await expect.poll(code).toBe(own);
+
+    await waitForIndexedDbKeyPrefixNotContains(page, { ...task.draft, substring: editMarker });
+    await page.reload();
+    await expect.poll(code).toBe(own);
+
+    assertNoRequestFailures(requestFailures);
+  });
+}
 
 test('split-pane drag resizes editor/results reliably', async ({ page }) => {
   const requestFailures = trackRequestFailures(page, {
