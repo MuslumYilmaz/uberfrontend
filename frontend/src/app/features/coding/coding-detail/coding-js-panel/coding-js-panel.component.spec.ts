@@ -312,6 +312,49 @@ describe('CodingJsPanelComponent', () => {
     expect(runner.lastArgs?.testCode).toContain('fallback');
   });
 
+  describe('the hint after a red run', () => {
+    const starterCode = 'export default function clamp(value, lower, upper) {\n  // TODO\n}\n';
+    const bothFail = (error: string) => ({
+      results: ['within range', 'below lower'].map((name) => ({ name, passed: false, error })),
+    });
+    const cases: Array<{ what: string; code: string; out: any; hint: string }> = [
+      {
+        what: 'the untouched starter', code: `${starterCode}\n`, hint: 'js-number-clamp-range',
+        out: bothFail('Error: Expected undefined to be 3'),
+      },
+      {
+        what: 'code without a return', code: 'export default function clamp() { 3; }', hint: 'missing-return',
+        out: bothFail('Error: Expected undefined to be 3'),
+      },
+      {
+        what: 'code without a default export', code: 'function clamp() { return 3; }', hint: 'no-default-export',
+        out: bothFail('TypeError: clamp is not a function'),
+      },
+      {
+        what: 'code that does not parse', code: 'export default function clamp( { return 3; }', hint: 'syntax-error',
+        out: { results: [], error: "SyntaxError: Unexpected token '{'" },
+      },
+      {
+        what: 'a wrong bound', code: 'export default function clamp() { return 4; }', hint: 'js-number-clamp-range',
+        out: bothFail('Error: Expected 4 to be 3'),
+      },
+    ];
+    for (const { what, code, out, hint } of cases) {
+      it(`fits ${what}`, async () => {
+        const component = TestBed.runInInjectionContext(() => new CodingJsPanelComponent({} as any));
+        (component as any).loadRunner = async () => ({ runWithTests: async () => ({ entries: [], ...out }) });
+        component.question = { id: 'js-number-clamp', starterCode, tests: '' } as any;
+        component.disablePersistence = true;
+        component.editorContent.set(code);
+        component.testCode.set("import clamp from './clamp';\ntest('within range', () => expect(clamp(3, 0, 5)).toBe(3));");
+
+        await component.runTests();
+
+        expect(component.explainHint()?.ruleId).toBe(hint);
+      });
+    }
+  });
+
   for (const phase of ['editor flush', 'runner load', 'runner result'] as const) {
     it(`discards a test run destroyed during ${phase} without publishing results or attempt insights`, async () => {
       const flush = deferred<void>();

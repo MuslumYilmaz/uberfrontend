@@ -1833,6 +1833,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
   async runTests(options: { suite?: JsTestSuite } = {}) {
     const q = this.question; if (!q || this.destroyed || this.locked) return;
     let rawUserSnapshot = this.editorContent();
+    let codeDidNotLoad = false;
     const suite = options.suite ?? 'editor';
 
     const runId = ++this._runSeq;
@@ -1872,6 +1873,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
         this.consoleEntries.set(this.sanitizeLogs(out?.entries));
         const sandboxResults = out?.results || [];
         if (sandboxResults.length === 0 && (out?.timedOut || !!out?.error)) {
+          codeDidNotLoad = true;
           this.testResults.set([this.buildSandboxFailureResult(out)]);
         } else {
           this.testResults.set(sandboxResults);
@@ -1892,7 +1894,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
       this.solvedChange.emit(passing);
       this.testResultsChange.emit(this.testResults());
       this.consoleEntriesChange.emit(this.consoleEntries());
-      this.processAssistAfterRun(q, rawUserSnapshot, this.testResults());
+      this.processAssistAfterRun(q, rawUserSnapshot, this.testResults(), codeDidNotLoad);
       this.subTab.set('tests');
       if (!passing) this.growResultsForFailure();
     } finally {
@@ -1924,7 +1926,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
       || normalized.includes('execution blocked');
   }
 
-  private processAssistAfterRun(question: Question, rawUserCode: string, results: TestResult[]): void {
+  private processAssistAfterRun(question: Question, rawUserCode: string, results: TestResult[], codeDidNotLoad = false): void {
     if (!this.attemptInsights) return;
 
     const totalCount = results.length;
@@ -1998,8 +2000,13 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     this.lastTrackedStuckLevel = stuck.level;
 
     if (firstFail && this.assistFlags.explainFailure && !this.interviewModeEnabled()) {
+      const starter = this.startersForBoth(question)[this.jsLang()];
+      const exportsByDefault = (code: string) => /\bexport\s+default\b/.test(code);
       const rawHint = buildFailureHint({
         questionId: question.id,
+        codeIsStarter: rawUserCode.trim() === starter.trim(),
+        codeDidNotLoad,
+        noDefaultExport: exportsByDefault(starter) && !exportsByDefault(rawUserCode),
         errorLine: normalizedError,
         firstFailName: firstFail.name,
         category,

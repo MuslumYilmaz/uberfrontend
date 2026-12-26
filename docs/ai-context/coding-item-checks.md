@@ -146,6 +146,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
 - **Hints and explain rules.** `src/app/core/utils/failure-explain-rules.ts` needs a specific and a default rule per item.
   - Needles match check names as case-insensitive substrings, so a renamed check silently disables its hint.
   - Gate specific rules on progress, so the starter's all-fail run shows the default.
+  - A run that says nothing about the task yet (no `export default`, code that did not load, half of the tests or more got nothing back) shows a general hint instead (`findCodeHint`), unless a rule of the task fits because of what the error says. So do not give a rule a needle that any error has, such as `typeerror`.
   - Validate with `node scripts/validate-coding-assist-sync.mjs --staged-files <file listing the paths>`.
 - **Registries.** Run `npm run lint:questions` (regenerates registries and metadata), then `npm run lint:questions:check`. If `validate-question-identities` reports a new id, run `node scripts/update-question-id-manifest.mjs`. Then `node scripts/gen-data-version.mjs`, and commit `cdn/data-version.json`.
 - **Premium.** `premiumPreview` has exactly `summary`, `learningOutcomes` and `unlockDescription`.
