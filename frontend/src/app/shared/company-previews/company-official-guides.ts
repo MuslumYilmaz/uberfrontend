@@ -769,4 +769,82 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       checkedAt: CHECKED_DEC_25,
     },
   ],
+  'goldman-sachs': [
+    {
+      label: 'Interview preparation document (PDF)',
+      url: 'https://www.goldmansachs.com/careers/discover/virtual-interview-prep.pdf',
+      covers:
+        'The most useful page for engineers: the languages in CoderPad, what interviewers look at, how long it takes, video calls, and what happens afterwards.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Guide to HackerRank',
+      url: 'https://www.goldmansachs.com/careers/blog/guide-to-hackerrank',
+      covers:
+        'For students and graduates: Software Fundamentals, Software Diagnostics with Django, Node.js or Spring Boot, and a maths test for quant roles.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Steps for students',
+      url: 'https://www.goldmansachs.com/careers/students/prepare',
+      covers: 'The three steps for interns and graduates, and the limit of four applications at a time.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'India: process for professionals',
+      url: 'https://www.goldmansachs.com/worldwide/india/careers/process-for-professionals',
+      covers: 'The steps for experienced hires in India, with an online assessment for certain roles, and one application at a time.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Purpose and values',
+      url: 'https://www.goldmansachs.com/our-firm/purpose-and-values',
+      covers: 'The four values, worth ten minutes before the talk with the manager.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Frontend Engineer, London (open role)',
+      url: 'https://higher.gs.com/roles/184064',
+      covers: 'One posting for Vice President, Associate and Analyst: one to seven years of JavaScript or TypeScript, React, and full-stack apps on AWS.',
+      checkedAt: CHECKED_DEC_25,
+    },
+  ],
+  expedia: [
+    {
+      label: 'Interview guide',
+      url: 'https://careers.expediagroup.com/interview-guide/',
+      covers: 'The five Behaviors, the STAR form for behavioural questions, and what the recruiter will tell you.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'How we use AI in our hiring process',
+      url: 'https://careers.expediagroup.com/how-we-use-ai-in-our-hiring-process/',
+      covers: 'Where you may use AI while you apply, and where not.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Technology careers',
+      url: 'https://careers.expediagroup.com/technology/',
+      covers: 'The steps from application to offer, and the question why you want to work there.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Careers FAQ',
+      url: 'https://careers.expediagroup.com/faq/',
+      covers: 'Office days, and how often you may apply: up to five openings in 45 days.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Emerging talent: HackerRank technical assessment',
+      url: 'https://careers.expediagroup.com/emergingtalent_hackerrank/',
+      covers: 'For graduates and interns: how the test works, and which languages you may choose.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Emerging talent: final stage software development engineering interviews',
+      url: 'https://careers.expediagroup.com/emergingtalent-prephub-sde/',
+      covers: 'For graduates and interns: the two final interviews, with the rules on cameras and AI tools.',
+      checkedAt: CHECKED_DEC_25,
+    },
+  ],
 };

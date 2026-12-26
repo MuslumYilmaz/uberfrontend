@@ -1,0 +1,163 @@
+{
+  "questionId": "js-search-tree-warm-ups",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function findNode(root, score) {\n  let node = root;\n  while (node !== null && node.val !== score) {\n    node = score < node.val ? node.left : node.right;\n  }\n  return node;\n}\n\nfunction rebuildTree(saved) {\n  let next = 0;\n  // Builds the part of the tree that starts with the next score. A score above the limit belongs further up.\n  const build = (limit) => {\n    if (next === saved.length || saved[next] > limit) {\n      return null;\n    }\n    const val = saved[next];\n    next += 1;\n    // The left side comes first, because its scores come first in the list.\n    const left = build(val);\n    const right = build(limit);\n    return { val, left, right };\n  };\n  return build(Infinity);\n}\n\nfunction matchingIndex(sorted) {\n  let low = 0;\n  let high = sorted.length - 1;\n  while (low <= high) {\n    const middle = Math.floor((low + high) / 2);\n    if (sorted[middle] === middle) {\n      return middle;\n    }\n    if (sorted[middle] < middle) {\n      low = middle + 1;\n    } else {\n      high = middle - 1;\n    }\n  }\n  return -1;\n}\n\nconst searchTree = { findNode, rebuildTree, matchingIndex };\nexport default searchTree;\n",
+      "nodes": [
+        {
+          "id": "d1-one-loop-condition",
+          "title": "Let one condition end the walk",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "while (node !== null && node.val !== score) {"
+          },
+          "why": "The loop stops at the node that holds the score, or at null. In both cases the function has to return exactly this value, and an empty tree needs no line of its own.",
+          "alternative": "Call findNode again for the chosen side.",
+          "tradeoff": "The code is as short, but every level needs an open call."
+        },
+        {
+          "id": "d2-one-side-only",
+          "title": "Go on to one side only",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "node = score < node.val ? node.left : node.right;"
+          },
+          "why": "All lower scores are on the left and all higher ones are on the right, so the other side cannot hold the score. The walk reads one node per level.",
+          "alternative": "Search the left side first and then the right side.",
+          "tradeoff": "The answer is the same, but a score that is missing costs a look at every node."
+        },
+        {
+          "id": "d3-one-place-in-the-list",
+          "title": "Keep one place in the list",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "let next = 0;"
+          },
+          "why": "The place only moves forward, so every score is used once and the list stays as it was. The variable lives inside rebuildTree, so every call begins at 0.",
+          "alternative": "Take the first score out of the list with shift.",
+          "tradeoff": "No variable is needed, but the list of the caller is empty afterwards."
+        },
+        {
+          "id": "d4-a-limit-for-each-side",
+          "title": "Let a limit end each side",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "if (next === saved.length || saved[next] > limit) {"
+          },
+          "why": "A score above the limit belongs further up. One comparison is enough to see that a side is complete, and the list does not have to be cut.",
+          "alternative": "Find the first higher score and cut the list there with slice.",
+          "tradeoff": "This is easier to explain, but every cut copies scores. For a list in rising order the copies hold about n²/2 entries together."
+        },
+        {
+          "id": "d5-the-left-side-first",
+          "title": "Build the left side first",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "const left = build(val);"
+          },
+          "why": "In preorder, the scores of the left side come directly after the node. When this call returns, the next score is the first one that can go to the right.",
+          "alternative": "Write both calls into the object that is returned.",
+          "tradeoff": "That works as long as left stands before right. A later change of this order would break the tree, and few readers would expect it."
+        },
+        {
+          "id": "d6-stop-at-any-match",
+          "title": "Stop at the first match you see",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "if (sorted[middle] === middle) {"
+          },
+          "why": "Every index that matches is a right answer, so the search can end early.",
+          "alternative": "Go on to the left and look for the lowest match.",
+          "tradeoff": "The answer is then easier to predict, but the search always takes all its steps."
+        },
+        {
+          "id": "d7-compare-the-score-with-its-index",
+          "title": "Compare the score with its index",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "if (sorted[middle] < middle) {"
+          },
+          "why": "From left to right, the difference between score and index never gets smaller. When the score in the middle is below its index, all scores before it are below theirs, too.",
+          "alternative": "Check the entries one after the other.",
+          "tradeoff": "This is right as well, and it also works when scores repeat. But it can read the whole list."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// Returns the node that holds the score. When there is none, returns the last node on the way down.\nfunction walkDown(root, score) {\n  let last = null;\n  let node = root;\n  while (node !== null) {\n    last = node;\n    if (node.val === score) {\n      return node;\n    }\n    node = score < node.val ? node.left : node.right;\n  }\n  return last;\n}\n\nfunction findNode(root, score) {\n  const last = walkDown(root, score);\n  return last !== null && last.val === score ? last : null;\n}\n\nfunction rebuildTree(saved) {\n  let root = null;\n  for (const val of saved) {\n    const added = { val, left: null, right: null };\n    const parent = walkDown(root, val);\n    if (parent === null) {\n      root = added;\n    } else if (val < parent.val) {\n      parent.left = added;\n    } else {\n      parent.right = added;\n    }\n  }\n  return root;\n}\n\nfunction matchingIndex(sorted) {\n  let low = 0;\n  let high = sorted.length;\n  while (low < high) {\n    const middle = Math.floor((low + high) / 2);\n    if (sorted[middle] < middle) {\n      low = middle + 1;\n    } else {\n      high = middle;\n    }\n  }\n  return sorted[low] === low ? low : -1;\n}\n\nconst searchTree = { findNode, rebuildTree, matchingIndex };\nexport default searchTree;\n",
+      "nodes": [
+        {
+          "id": "d1-remember-the-last-node",
+          "title": "Remember the last node",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "last = node;"
+          },
+          "why": "When a score is missing, the walk ends below this node. A new node with the score has to be added exactly there.",
+          "alternative": "Write one walk for finding and another one for adding.",
+          "tradeoff": "Each of them is easy to read, but they are almost the same code, and a mistake has to be corrected twice."
+        },
+        {
+          "id": "d2-add-in-the-order-of-the-list",
+          "title": "Add the scores in the order of the list",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "for (const val of saved) {"
+          },
+          "why": "In preorder, a node comes before all nodes below it. So the way to its old place is complete when a score is added.",
+          "alternative": "Sort the scores before you add them.",
+          "tradeoff": "The tree would then hold the same scores, but it would be one long chain."
+        },
+        {
+          "id": "d3-start-at-the-root-each-time",
+          "title": "Start at the root for every score",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "const parent = walkDown(root, val);"
+          },
+          "why": "The code needs no memory of its own for the way back up, and there is no recursion that could get too deep.",
+          "alternative": "Go through the list once with a limit, as in approach 1.",
+          "tradeoff": "That is faster. For 1,000 scores in rising order, this version takes about 500,000 steps."
+        },
+        {
+          "id": "d4-keep-the-middle-entry",
+          "title": "Keep the middle entry in the search",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "high = middle;"
+          },
+          "why": "The score in the middle is not below its index here, so this entry can be the match itself.",
+          "alternative": "Go on with middle - 1, as in approach 1.",
+          "tradeoff": "A match in the middle would get lost, because this loop does not check for one."
+        },
+        {
+          "id": "d5-compare-once-at-the-end",
+          "title": "Check for a match once, at the end",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "return sorted[low] === low ? low : -1;"
+          },
+          "why": "The loop finds the first score that is not below its index. This score can still be above it, so one comparison decides.",
+          "alternative": "Check for a match in every step.",
+          "tradeoff": "The search can then end earlier, but which of several matches it returns depends on the length of the list."
+        }
+      ]
+    }
+  }
+}

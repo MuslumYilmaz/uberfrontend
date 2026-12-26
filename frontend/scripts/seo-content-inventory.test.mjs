@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import v8 from 'node:v8';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { shouldIncludeRegistryDetailInSitemap } from './registry-detail-access-policy.mjs';
@@ -267,6 +269,32 @@ test('current public registry has complete coverage and deterministic output', (
   for (const route of ['/', '/coding', '/guides/framework-prep', '/guides/framework-prep/javascript-prep-path/mastery', '/companies/google/preview']) assert.ok(inventory.has(route), route);
   assert.deepEqual(buildSeoInventory(current), inventory);
   assert.ok([...inventory.values()].every((entry) => /^[a-f0-9]{64}$/.test(entry.fingerprint) && entry.sources.length));
+});
+
+// The date walk asks an older commit only for the pages it still has to date.
+test('an inventory of some pages holds exactly the entries of the full inventory', () => {
+  const current = currentReader();
+  const full = [...buildSeoInventory(current)];
+  for (let part = 0; part < 3; part += 1) {
+    const expected = full.filter((_, index) => index % 3 === part);
+    assert.deepEqual([...buildSeoInventory(current, { only: new Set(expected.map(([route]) => route)) })], expected);
+  }
+});
+
+// A pull request into main reads about 150 commits. With every version kept, that passed Node's 4 GB heap limit.
+test('versions of the content that are no longer read do not stay in memory', () => {
+  v8.setFlagsFromString('--expose-gc');
+  const collectGarbage = vm.runInNewContext('gc');
+  const page = `${APP}features/pricing/page.ts`;
+  const heapMb = [];
+  for (let version = 1; version <= 9; version += 1) {
+    const text = `Version ${version} `.repeat(100_000);
+    const files = { ...staticFiles(), [CATALOG]: JSON.stringify([question('a', text)]), [page]: component(text) };
+    assert.equal(buildSeoInventory(reader(files)).size, 3);
+    collectGarbage();
+    heapMb.push(process.memoryUsage().heapUsed / 2 ** 20);
+  }
+  assert.ok(heapMb[8] - heapMb[2] < 5, `The heap grew from ${heapMb[2].toFixed(1)} to ${heapMb[8].toFixed(1)} MB over six versions`);
 });
 
 test('actual shared detail component edits never move per-entry dates', () => {

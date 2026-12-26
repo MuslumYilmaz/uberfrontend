@@ -4152,6 +4152,27 @@
     "assetRef": "questions/javascript/coding.json#js-count-vowels"
   },
   {
+    "id": "js-counting-warm-ups",
+    "family": "question",
+    "title": "Counting Warm-Ups: Busiest IP Address, Balanced Pieces, Pairs Out of Order",
+    "route": "/javascript/coding/js-counting-warm-ups",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write three small counting functions in JavaScript: the busiest IP address in a log, the balanced pieces of a string, and the pairs that are out of order in a long line.",
+    "tags": [
+      "algorithms",
+      "counting",
+      "strings",
+      "arrays",
+      "parsing"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-26",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-counting-warm-ups"
+  },
+  {
     "id": "js-create-counter",
     "family": "question",
     "title": "Create a Counter Function",
@@ -5442,6 +5463,27 @@
     "assetRef": "questions/javascript/trivia.json#js-webpack-5-vs-4-and-vite"
   },
   {
+    "id": "js-highest-average-per-name",
+    "family": "question",
+    "title": "Highest Average per Name in a List of Pairs",
+    "route": "/javascript/coding/js-highest-average-per-name",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A quiz app keeps all results in one list. For every round that a team has played, the list holds a pair with the name of the team and its points, such as `['Owls', 12]`.",
+    "tags": [
+      "arrays",
+      "hash-map",
+      "grouping",
+      "numbers",
+      "edge-cases"
+    ],
+    "access": "free",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-26",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-highest-average-per-name"
+  },
+  {
     "id": "js-check-data-type-with-typeof",
     "family": "question",
     "title": "How do you check the data type of a variable in JavaScript?",
@@ -5676,6 +5718,34 @@
     "updatedAt": "2026-11-26",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-compare-two-objects"
+  },
+  {
+    "id": "web-app-several-languages",
+    "family": "question",
+    "title": "How would you design a web app that supports several languages?",
+    "route": "/javascript/trivia/web-app-several-languages",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Decide for every step where the language comes from.",
+    "tags": [
+      "intl",
+      "system-design",
+      "frontend-architecture",
+      "routing",
+      "http",
+      "ssr",
+      "hydration",
+      "seo",
+      "date-time",
+      "strings",
+      "layout",
+      "testing"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-app-several-languages"
   },
   {
     "id": "js-blank-page-on-load",
@@ -6347,6 +6417,27 @@
     "assetRef": "questions/javascript/coding.json#js-keypad-steps-and-square-points"
   },
   {
+    "id": "js-kth-largest-number-string",
+    "family": "question",
+    "title": "Kth Largest Number in a List of Strings",
+    "route": "/javascript/coding/js-kth-largest-number-string",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript function for an auction with several copies of the same item. It finds the lowest bid that still wins, in a list of bids that are strings of digits.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "sorting",
+      "strings",
+      "numbers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-kth-largest-number-string"
+  },
+  {
     "id": "js-linked-list-toolkit",
     "family": "question",
     "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
@@ -6405,6 +6496,26 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-common-substring-and-minimum-window"
+  },
+  {
+    "id": "js-longest-palindromic-substring",
+    "family": "question",
+    "title": "Longest Palindromic Substring in a Row of Beads",
+    "route": "/javascript/coding/js-longest-palindromic-substring",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript function that takes a row of beads and returns its longest piece that looks the same from both ends. Equally long pieces, empty rows and rows with thousands of beads have exact rules.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "iteration",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-longest-palindromic-substring"
   },
   {
     "id": "js-longest-substring-without-repeating",
@@ -6805,6 +6916,27 @@
     "assetRef": "questions/javascript/coding.json#js-islands-as-land-is-added"
   },
   {
+    "id": "js-number-warm-ups",
+    "family": "question",
+    "title": "Number Warm-Ups: Pair Sum, Negatives First, Next Larger, Last-k Product",
+    "route": "/javascript/coding/js-number-warm-ups",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write three JavaScript functions and one small class for an app with number games.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "numbers",
+      "hash-map",
+      "classes"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-number-warm-ups"
+  },
+  {
     "id": "js-object-create-vs-new",
     "family": "question",
     "title": "Object.create vs new in JavaScript (Prototypes, Constructors, and Inheritance)",
@@ -6890,6 +7022,33 @@
     "updatedAt": "2026-04-08",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-passing-by-value-and-by-reference"
+  },
+  {
+    "id": "http-path-vs-query-parameters",
+    "family": "question",
+    "title": "Path parameter or query parameter: where does a value belong in a URL?",
+    "route": "/javascript/trivia/http-path-vs-query-parameters",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "The path says which one: /teas/42 is one tea, and an unknown id is a 404. kind=green&sort=price. It is normally optional, and no match means an empty list.",
+    "tags": [
+      "http",
+      "api-calls",
+      "routing",
+      "filtering",
+      "pagination",
+      "web-apis",
+      "fetch",
+      "history",
+      "caching",
+      "security",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#http-path-vs-query-parameters"
   },
   {
     "id": "js-pattern-matching",
@@ -7331,6 +7490,27 @@
     "assetRef": "questions/javascript/coding.json#js-recover-bst-swapped-nodes"
   },
   {
+    "id": "js-modular-power",
+    "family": "question",
+    "title": "Remainder of a Very Large Power",
+    "route": "/javascript/coding/js-modular-power",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript function that returns the exact remainder of a very large power. It has to be fast for a power in the trillions, and it must not lose a digit.",
+    "tags": [
+      "algorithms",
+      "math",
+      "numbers",
+      "precision",
+      "performance"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-modular-power"
+  },
+  {
     "id": "js-unique-array",
     "family": "question",
     "title": "Remove Duplicates",
@@ -7587,6 +7767,28 @@
     "updatedAt": "2026-07-14",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-sanitize-href-url"
+  },
+  {
+    "id": "js-search-tree-warm-ups",
+    "family": "question",
+    "title": "Search Tree Warm-Ups: Find, Rebuild from Preorder, Value Equals Index",
+    "route": "/javascript/coding/js-search-tree-warm-ups",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write three small JavaScript functions: find the node with a given score in a binary search tree, rebuild a tree from its saved list, and find a score in a sorted list that equals its own index.",
+    "tags": [
+      "algorithms",
+      "tree",
+      "bst",
+      "recursion",
+      "search",
+      "arrays"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-search-tree-warm-ups"
   },
   {
     "id": "js-selector-polyfill-matches-1",
@@ -8181,6 +8383,26 @@
     "assetRef": "questions/javascript/coding.json#js-graph-reachability-and-odd-cycle"
   },
   {
+    "id": "js-trapping-rain-water",
+    "family": "question",
+    "title": "Trapping Rain Water",
+    "route": "/javascript/coding/js-trapping-rain-water",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript function that counts how much rain or sand stays between columns of different heights. It has to be right at both ends and fast enough for a very long list.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-26",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-trapping-rain-water"
+  },
+  {
     "id": "js-trim-by-hand",
     "family": "question",
     "title": "Trim Whitespace from a String Without trim()",
@@ -8524,6 +8746,32 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-cookie-options"
+  },
+  {
+    "id": "js-solid-principles",
+    "family": "question",
+    "title": "What are the SOLID principles, and which ones does your frontend code follow?",
+    "route": "/javascript/trivia/js-solid-principles",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "SOLID names five principles for code that has to change. Single responsibility: one reason to change. Open/closed: a new case means new code, not an edit in code that works.",
+    "tags": [
+      "architecture",
+      "object-oriented",
+      "best-practices",
+      "maintainability",
+      "refactoring",
+      "typescript",
+      "components",
+      "props",
+      "composition",
+      "dependency-injection"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-solid-principles"
   },
   {
     "id": "js-design-patterns",
@@ -11361,6 +11609,60 @@
     "assetRef": "questions/react/coding.json#react-like-button"
   },
   {
+    "id": "react-rest-and-graphql-list",
+    "family": "question",
+    "title": "React List from a REST and a GraphQL Endpoint: Fill In the Missing Parts",
+    "route": "/react/coding/react-rest-and-graphql-list",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A site for weekend trips moves its cabins from a REST endpoint to a GraphQL endpoint, and for now its page has to work with both.",
+    "tags": [
+      "react",
+      "typescript",
+      "graphql",
+      "fetch",
+      "api-calls",
+      "async",
+      "effects",
+      "abort-controller",
+      "error-handling",
+      "loading-states",
+      "sorting",
+      "lists"
+    ],
+    "access": "free",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-rest-and-graphql-list"
+  },
+  {
+    "id": "react-login-form",
+    "family": "question",
+    "title": "React Login Form: Validation, One Request at a Time and a Clear Error",
+    "route": "/react/coding/react-login-form",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Kettle Row sells tea by post, and its customers sign in to see their orders. Write the login form in React and TypeScript. It works with a password manager, and it says what is missing before it sends anything.",
+    "tags": [
+      "react",
+      "typescript",
+      "forms",
+      "validation",
+      "authentication",
+      "async",
+      "error-handling",
+      "loading-states",
+      "focus",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-login-form"
+  },
+  {
     "id": "react-looping-image-carousel",
     "family": "question",
     "title": "React Looping Image Carousel: Wrap-Around, Autoplay That Pauses, Arrow Keys",
@@ -12203,6 +12505,32 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-mixing-state-and-props-responsibilities"
+  },
+  {
+    "id": "react-entry-point-createroot",
+    "family": "question",
+    "title": "What is the entry point of a React app, and how do you add React to an existing page?",
+    "route": "/react/trivia/react-entry-point-createroot",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "js in the older Create React App. To add one React component to a page that a server renders, for example with JSP (Java) or Handlebars, you write a small entry file too.",
+    "tags": [
+      "react",
+      "fundamentals",
+      "rendering",
+      "dom",
+      "script-loading",
+      "embedding",
+      "events",
+      "data-attributes",
+      "xss",
+      "lifecycle"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-entry-point-createroot"
   },
   {
     "id": "react-keys-in-lists",

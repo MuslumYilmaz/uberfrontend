@@ -107,9 +107,19 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'Accounts mention React bug fixes, a React knowledge check and a React take-home. The senior account names no stack.',
   },
+  expedia: {
+    framework: 'react',
+    aliases: ['Expedia Group', 'Vrbo', 'Hotels.com'],
+    evidence: 'Every frontend account that names a framework names React, from the React coding round to the four interviews of the final round.',
+  },
   gitlab: {
     framework: 'vue',
     evidence: 'Merge request rounds name Vue, HTML and CSS.',
+  },
+  'goldman-sachs': {
+    framework: 'react',
+    aliases: ['Goldman', 'GS'],
+    evidence: 'React is the only framework in the frontend and full-stack accounts of the table, and the London posting of December 2026 asks for it.',
   },
   google: {
     framework: 'javascript',

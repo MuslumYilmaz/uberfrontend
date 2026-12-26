@@ -1,0 +1,164 @@
+{
+  "contentId": "http-path-vs-query-parameters",
+  "tech": "javascript",
+  "query": "path parameter vs query parameter",
+  "reviewedAt": "2026-12-25",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: What is a URL?",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL",
+      "category": "canonical_docs",
+      "selectionReason": "MDN has no page that compares the two kinds of parameter. This one explains path, parameters and anchor in one place. Its short reference pages on the path, the query and the fragment were read as well. All were read in the GitHub repository of MDN, because the site could not be opened from the work machine.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "MDN explains the parts of a URL one by one, with a picture for each, and it covers absolute and relative URLs, which our page only touches in the bullet about a lost base path. So followUpConfusion stays a tie. It is written for readers who are new to URLs, though: it says that a server can use the parameters for something extra, and leaves open which value goes where. Our page gives a rule for that, the right answer when nothing is found, and code that builds both kinds of URL.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "After a `404`, say that this tea does not exist. With an empty list, say that nothing matches and offer to remove a filter.",
+          "The old page may not exist in the new list, and many servers then send an empty one."
+        ],
+        "actionableExamples": [
+          "The client has one function for each kind of address:",
+          "The glued URL gets a `200` and causes no error, but the list holds a tea that does not match."
+        ]
+      },
+      "theirStrengths": [
+        "Takes one URL apart step by step, with a picture for scheme, domain, port, path, parameters and anchor.",
+        "Explains absolute, relative and anchor-only URLs with an example for each form."
+      ],
+      "theirGaps": [
+        "Does not say which value belongs in the path and which in the query.",
+        "Shows no code that builds or reads a URL, and does not mention encoding.",
+        "Says nothing about what a server answers when a path or a filter finds nothing."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The only addresses are those of MDN itself, a search page among them, and there is no situation in which a reader has to choose."
+        ],
+        "actionableExamples": [
+          "All code blocks are plain URLs. Building or reading one in JavaScript is not shown."
+        ],
+        "followUpConfusion": [
+          "Says that the part after the # is never sent to the server, as our page does, and explains relative URLs in more depth than we do."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add three lines that show how teas, /teas and ../teas resolve against a base, since MDN explains relative URLs and our page has only the lost base path."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: How do you get the query string values of the current page in JavaScript?",
+      "url": "https://www.greatfrontend.com/questions/quiz/how-do-you-get-the-query-string-values-of-the-current-page-in-javascript",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader, and the closest question on the site that could be read in full: its text stands in the GitHub repository of the question set. The article on REST questions touches the topic too, but the site could not be opened, so it was not compared.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its six short snippets show how to read a query string with get, getAll, has and forEach, and a reader can paste each one into the console. Our page has one line on reading without a router, so actionableExamples stays a tie. The page answers a smaller question, though. It does not build a URL, and it says nothing on the path, on encoding or on what happens when a value is missing on the server.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Filters in the query survive a reload, can be sent to a friend and come back with the Back button.",
+          "Replace the entry while someone types in a search field, or Back goes through every letter."
+        ],
+        "followUpConfusion": [
+          "In a query, servers normally read both as a space. In a path, a `+` is a plus.",
+          "If you encode it first, it is encoded twice",
+          "An unknown id in the path gets a `404`. A filter without a match gets a `200` with an empty list."
+        ]
+      },
+      "theirStrengths": [
+        "Gives the answer in three lines of code at the top.",
+        "Shows get, getAll, has and forEach one after the other, and says that get returns null for a missing name."
+      ],
+      "theirGaps": [
+        "Only reads the query of the current page and does not build or change a URL.",
+        "Says nothing on path parameters or on when a value belongs in the query at all.",
+        "Does not mention encoding, the plus sign or the browser history."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The only situation is a URL with page=2 and sort=asc whose two values are read."
+        ],
+        "actionableExamples": [
+          "Six snippets of two to five lines, each ready to paste, for one value, several values, a check and a loop."
+        ],
+        "followUpConfusion": [
+          "Covers a missing name (null) and a repeated name (getAll), but no question about the path, encoding or the server."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a short snippet that reads all filters from location.search with defaults, since GreatFrontEnd shows reading step by step and our page only names the call."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Zalando RESTful API guidelines: URLs",
+      "url": "https://opensource.zalando.com/restful-api-guidelines/#urls",
+      "category": "tutorial_reference",
+      "selectionReason": "A public rule book for API design that says directly what goes into the path and what into the query. The chapters on URLs and on HTTP requests were read in the GitHub repository of the guidelines.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The rules come from a company that runs many APIs, and their examples (orders of a customer, items in a cart, keys made of two parts) go further into API design than our tea shop, so realWorldUseCases stays a tie. They are written for the people who define an API. The code that calls it, the text a user types, the history of a single-page app and the places a URL is copied to are not their subject, and our page has a tested answer for each of them.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The client has one function for each kind of address:",
+          "Then `node client.mjs` prints:"
+        ],
+        "followUpConfusion": [
+          "A slash is allowed in a path, so it does not know that yours belongs to a name.",
+          "In a router, a new query replaces the old one.",
+          "HTTPS protects them on the way, not in these places."
+        ]
+      },
+      "theirStrengths": [
+        "Clear rules with a level (must, should, may) for sub-resources, nested addresses, naming and the parameters for search, sorting and paging.",
+        "Asks for ids without special characters and forbids empty ones, with the reason.",
+        "Says that a missing thing gets a 404 and an empty collection a 200, and offers POST with a body when a query gets too long."
+      ],
+      "theirGaps": [
+        "The two chapters show no client code and do not say how typed text gets into a URL.",
+        "Their sorting example, sort=+id, holds a plus sign, which servers normally read as a space, and the chapters do not mention it.",
+        "They do not cover the address bar of a single-page app or the Referer header."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Many addresses from a shop, such as shipment orders, cart items and sales orders, with advice on when to nest them."
+        ],
+        "actionableExamples": [
+          "Paths and OpenAPI fragments, but nothing a reader can run."
+        ],
+        "followUpConfusion": [
+          "Answers nested or top-level, the format of lists and the limit on length; names encoding only as a reason for simple ids, and the chapters read leave out routing in the browser and personal data."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one line on cursor and limit against page numbers, since the guidelines describe both and our page knows only page."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

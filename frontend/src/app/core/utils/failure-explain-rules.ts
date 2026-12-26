@@ -13673,6 +13673,1713 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-highest-average-per-name-averages',
+    questionId: 'js-highest-average-per-name',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'highest average of any team',
+        'every round of a team',
+        'weak last round',
+        'anywhere in the list',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-averages',
+      title: 'Compare your averages with averages on paper',
+      why: buildProgressAwareWhy(snapshot, 'These checks use short lists with whole averages above zero, so fractions and signs do not matter in them.'),
+      actions: [
+        'Take the list of a failing line and write down the sum, the number of rounds and the average of every team. Log the same numbers from your code and find the first one that differs.',
+        'Log how many rounds your code counts for each team. Look at rounds with zero points, at equal points, and at rounds that do not stand next to each other.',
+        'Log the best average every time it changes, and check which rounds of that team your code has read by then.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-highest-average-per-name-zero-and-below',
+    questionId: 'js-highest-average-per-name',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['every average is below zero', 'best average is zero', 'null for an empty list']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-zero-and-below',
+      title: 'Try lists whose best average is zero or less',
+      why: buildProgressAwareWhy(snapshot, 'In these checks the list is empty, or no team has an average above zero.'),
+      actions: [
+        'Take a list with the averages -5 and -9. Log your best value before the first comparison and after every one.',
+        'Do the same with the averages 0 and -3, in both orders.',
+        'Call your function with an empty list. Go through it line by line, and compare what comes back with the rule about the empty list.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-highest-average-per-name-fraction',
+    questionId: 'js-highest-average-per-name',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['whole fraction']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-fraction',
+      title: 'Put the average and the result side by side',
+      why: buildProgressAwareWhy(snapshot, 'The highest average has a fraction in every list of this check, on both sides of zero. In the last lists, the teams differ only in the fraction.'),
+      actions: [
+        'Log the average of every team as soon as your code has it, and then the number that you return. Do this for 7.5, -7.5 and 28 / 3.',
+        'When the two numbers differ, look for the first step after which a digit is missing.',
+        'When another team should have won, write down both numbers of every comparison.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-highest-average-per-name-half-points',
+    questionId: 'js-highest-average-per-name',
+    priority: 82,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['half points']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-half-points',
+      title: 'Follow one score from the list into the sum',
+      why: buildProgressAwareWhy(snapshot, 'This check uses points such as 7.5 and -0.5. The averages in it are whole numbers.'),
+      actions: [
+        'Log every score of the list next to the number that your code adds for it.',
+        'Do this for 12, 7.5 and -0.5, and compare each pair.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-highest-average-per-name-names',
+    questionId: 'js-highest-average-per-name',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['any text as the name', 'not exactly equal']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-names',
+      title: 'Look at the names that your code keeps',
+      why: buildProgressAwareWhy(snapshot, 'These checks use names such as constructor and __proto__, a name with a comma, and names that are almost the same.'),
+      actions: [
+        'Ask your store for the team constructor before anything has been stored, and log what you get.',
+        'Store one round for the team __proto__ and log all names that your store has afterwards.',
+        'Compare the names in your store with the names in the list, character by character.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-highest-average-per-name-many-rounds',
+    questionId: 'js-highest-average-per-name',
+    priority: 75,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['many rounds']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-many-rounds',
+      title: 'Print the average with all of its digits',
+      why: buildProgressAwareWhy(snapshot, 'In this check one team has 9, 14, 49, 50, 2,500 or 10,000 rounds, and every digit of its average counts.'),
+      actions: [
+        'Log your result and compare it with the number in the failing line, digit by digit. The comment of that line gives the points and the rounds.',
+        'Log the value after every step that leads to it, and find the first step with a digit that should not be there.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-highest-average-per-name-list',
+    questionId: 'js-highest-average-per-name',
+    priority: 70,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['as they are']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-list',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'This check compares the list, its order and every pair in it with what they were before the call.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls on the list or on a pair, and check whether it returns something new or changes the array itself.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-highest-average-per-name-long-list',
+    questionId: 'js-highest-average-per-name',
+    priority: 65,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['long list']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-long-list',
+      title: 'Count how often your code reads a round',
+      why: buildProgressAwareWhy(snapshot, 'This check uses long lists, up to 100,000 rounds of 20,000 teams, and counts how often some of the names are read.'),
+      actions: [
+        'Count the reads of one round in a list of ten rounds: first with two teams, then with five teams.',
+        'Look at every call inside a loop, and ask how many steps that call takes in a long list.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-highest-average-per-name-default',
+    questionId: 'js-highest-average-per-name',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-highest-average-per-name-default',
+      title: 'Begin with two teams and whole averages',
+      why: buildProgressAwareWhy(snapshot, 'Without fractions and negative numbers, you only have to find the averages and compare them.'),
+      actions: [
+        'Write down a list with two teams and five rounds. Work out the sum, the number of rounds and the average of both teams on paper.',
+        'Get this list right. Then add fractions, averages below zero and the empty list, one at a time.',
+        'At the end, read the task line by line and try one short list for every line.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-counting-warm-ups-addresses',
+    questionId: 'js-counting-warm-ups',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['appears in the most lines', 'two lines are equal', 'whole addresses', 'address in the path']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-counting-warm-ups-addresses',
+      title: 'Compare your counts with the log',
+      why: buildProgressAwareWhy(snapshot, 'These checks use short logs in which one address appears in more lines than any other. In some of them, another address or a path holds the same characters, or the same line comes twice.'),
+      actions: [
+        'Take the log of the failing check, write down the address of every line by hand, and count.',
+        'Log the address that your code reads from each line, and the number that it has for every address at the end.',
+        'Find the first number that differs from yours, and look at the lines that your code added to it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-counting-warm-ups-ties',
+    questionId: 'js-counting-warm-ups',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['share the highest number', 'puts tied addresses']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-counting-warm-ups-ties',
+      title: 'Put the two lists under each other',
+      why: buildProgressAwareWhy(snapshot, 'In these checks, two or three addresses appear in the same number of lines. The check compares the whole list, and the order counts too.'),
+      actions: [
+        'Write the list that your code returns under the list of the check, and find the first entry that differs.',
+        'Ask three questions, one after the other: which addresses are in it, how often, and in which order?',
+        'Read the rule about the order again, and apply it by hand to the addresses of the failing check.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-counting-warm-ups-pieces',
+    questionId: 'js-counting-warm-ups',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['pieces as possible', 'before it is balanced', 'begins with B']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-counting-warm-ups-pieces',
+      title: 'Cut the string by hand first',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare the number of pieces. Some strings begin with F and some with B, and some of them are one single piece.'),
+      actions: [
+        'Write the string of the failing check on paper, cut it, and count the letters in every piece.',
+        'Log the position each time your code counts a piece, and compare these positions with your cuts.',
+        'Swap every F and B in the string and run your code again. The number of pieces must stay the same.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-counting-warm-ups-pairs',
+    questionId: 'js-counting-warm-ups',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['neighbours or not', 'the same height', 'heights as numbers', 'no pair is out of order']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-counting-warm-ups-pairs',
+      title: 'List the pairs of a short line',
+      why: buildProgressAwareWhy(snapshot, 'No line in these checks has more than five dancers. You can write down every pair and compare your list with the number that your code returns.'),
+      actions: [
+        'Write down all pairs of the failing line. Ask for each of them who stands in front, and who is taller.',
+        'Log every number that your code adds, and find the pairs in your list that belong to it.',
+        'Try two dancers of the same height, then heights with decimals, then one height below 100 and one above it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-counting-warm-ups-lists',
+    questionId: 'js-counting-warm-ups',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['leaves the list']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-counting-warm-ups-lists',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'These checks call your function with a list. Then they compare the list with what it was before the call.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls on this list, and check whether it returns something new or changes the list itself.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-counting-warm-ups-long-line',
+    questionId: 'js-counting-warm-ups',
+    priority: 75,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['70,000 dancers']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-counting-warm-ups-long-line',
+      title: 'Read the message of this check',
+      why: buildProgressAwareWhy(snapshot, 'The check has two parts. With lines of 1,500 dancers it looks at your result and counts how often your code reads a height. With lines of up to 70,000 dancers it looks at the result again, and at the time. The message shows which part failed.'),
+      actions: [
+        'When the message names a number of reads, count by hand how often your code looks at the same dancer in a line of 10, and in a line of 20.',
+        'When the message says that the run was stopped, measure your function with 1,000, 2,000 and 4,000 dancers, and see how the time grows.',
+        'When the number is wrong, log the result on the way. Look for pairs that are missed or counted twice, and for a step that makes the result smaller.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-counting-warm-ups-empty',
+    questionId: 'js-counting-warm-ups',
+    priority: 70,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['empty log', 'empty string']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-counting-warm-ups-empty',
+      title: 'Follow your code with nothing to count',
+      why: buildProgressAwareWhy(snapshot, 'These checks call a function with an empty log or an empty string. The task says what each of them has to return.'),
+      actions: [
+        'Go through your function line by line with an empty input, and write down the value of every variable.',
+        'Look for a line that expects at least one entry, and find out what it gives when there is none.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-counting-warm-ups-default',
+    questionId: 'js-counting-warm-ups',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-counting-warm-ups-default',
+      title: 'Write one function at a time',
+      why: buildProgressAwareWhy(snapshot, 'The three functions do not need each other, and each group of checks belongs to one of them.'),
+      actions: [
+        'Begin with busiestAddresses and a log of three lines. Return the right address first, and think about ties afterwards.',
+        'Go on with balancedPieces, and then with pairsOutOfOrder for a short line. Leave the lines of 70,000 dancers for the end.',
+        'Solve the examples of the task on paper before you run the checks.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-one-dip',
+    questionId: 'js-trapping-rain-water',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['one dip', 'one side of the dip']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-one-dip',
+      title: 'Count one small dip by hand',
+      why: buildProgressAwareWhy(snapshot, 'Every list in these checks has a single dip. In some of them, one side of the dip is higher than the other.'),
+      actions: [
+        'Draw the list of the failing line on squared paper. Count the squares with water, and write their number below each column.',
+        'Log what your code adds for each column, and find the first number that differs from your drawing.',
+        'Turn the list around and run it again. The result should stay the same.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-ends',
+    questionId: 'js-trapping-rain-water',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['run off at both ends', 'fewer than three columns']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-ends',
+      title: 'Look at the first and the last columns',
+      why: buildProgressAwareWhy(snapshot, 'Some of these lists only rise or only fall, some fall towards both ends, and some have two columns, one column or none.'),
+      actions: [
+        'Run your code with 1, 3, 4, 7 and with 8, 5, 2, 1, and log what it adds for each column.',
+        'Find the place in your code that says what stands outside the first and the last column, and compare it with the task.',
+        'Log the result for an empty list, for one column and for two columns. It has to be the number 0 each time.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-height-0',
+    questionId: 'js-trapping-rain-water',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['columns of height 0']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-height-0',
+      title: 'Follow a height of 0 through your code',
+      why: buildProgressAwareWhy(snapshot, 'In most of these lists, columns of height 0 stand in the middle of a dip. One list holds nothing but zeros.'),
+      actions: [
+        'Run 6, 1, 6 and then 6, 0, 6. Compare what your code does with the column in the middle.',
+        'Look for a place where a height is used as a condition, and ask what happens there when the height is 0.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-same-height',
+    questionId: 'js-trapping-rain-water',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['same height side by side']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-same-height',
+      title: 'Look at neighbours with the same height',
+      why: buildProgressAwareWhy(snapshot, 'In these lists, columns of the same height stand next to each other, on the floor of a dip or at its sides.'),
+      actions: [
+        'Run 4, 2, 4 and then 4, 4, 2, 4, 4. Both hold the same amount. Find the step where your code takes another way.',
+        'Go through every line that compares two heights, and ask what it does when they are equal.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-wide-dip',
+    questionId: 'js-trapping-rain-water',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['middle of a wide dip']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-wide-dip',
+      title: 'Put a column into the middle of a dip',
+      why: buildProgressAwareWhy(snapshot, 'In these lists, other columns stand inside a wide dip. Most of them are under water, and one is higher than both sides.'),
+      actions: [
+        'Run 6, 1, 1, 1, 6 and then 6, 1, 4, 1, 6. The second result should be lower by exactly 3.',
+        'Log which two columns your code takes as the sides for the second column, and compare them with a drawing.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-several-dips',
+    questionId: 'js-trapping-rain-water',
+    priority: 75,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['several dips', 'longer landscapes']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-several-dips',
+      title: 'Find the first dip that is counted wrong',
+      why: buildProgressAwareWhy(snapshot, 'These lists have more than one dip, and the dips have different depths.'),
+      actions: [
+        'Cut the list of the failing line after its first dip and run only this part. Then add the next dip, and go on until the result is wrong.',
+        'Log your running total after every column. Look for a place where it starts again, or where something from an earlier dip is still in use.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-list-changed',
+    questionId: 'js-trapping-rain-water',
+    priority: 70,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['leaves the list']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-list-changed',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'This check calls your function and then compares the list with a copy that it made before the call.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls on the list, and check whether it returns something new or changes the array itself.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-call-stack',
+    questionId: 'js-trapping-rain-water',
+    priority: 65,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingErrorIncludes(snapshot, ['call stack', 'too much recursion', 'too many arguments']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-call-stack',
+      title: 'Look for a call that gets too big',
+      why: buildProgressAwareWhy(snapshot, 'The browser has room for only so many calls inside each other, and for only so many arguments in one call. With 200,000 columns, your code needs more than that.'),
+      actions: [
+        'Check whether a function calls itself again for every column.',
+        'Look for three dots in front of a list inside the brackets of a call. They turn every height into an argument of its own.',
+        'Run your code with 1,000 columns and with 200,000 columns, and note which line throws.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-reads',
+    questionId: 'js-trapping-rain-water',
+    priority: 62,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['read the whole list']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-reads',
+      title: 'Count how often your code reads the list',
+      why: buildProgressAwareWhy(snapshot, 'This check runs your code with lists of 2,000 columns and counts how often it reads a height. In each list, it stops after 200,000 reads.'),
+      actions: [
+        'Look for a loop or an array method that goes over the list and stands inside another one.',
+        'Write down what your code looks up for one column, and how much of it is new for the next column.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-long-list',
+    questionId: 'js-trapping-rain-water',
+    priority: 60,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['200,000 columns']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-long-list',
+      title: 'Try a very long list',
+      why: buildProgressAwareWhy(snapshot, 'These lists have 200,000 columns, and the heights go up to 100,000. Each landscape holds billions of blocks of water.'),
+      actions: [
+        'When the check was stopped, look for work that is done again for every column or for every block. It is just as slow on a copy of the list.',
+        'When only the total is wrong, look for a place that cannot hold large numbers, such as a bit operator or a typed array.',
+        'Run your code with 2,000, 4,000 and 8,000 columns and note the times. Twice as many columns should take about twice as long.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-trapping-rain-water-default',
+    questionId: 'js-trapping-rain-water',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trapping-rain-water-default',
+      title: 'Begin with a drawing',
+      why: buildProgressAwareWhy(snapshot, 'The task has one exact rule about a single free place, and a drawing shows it best.'),
+      actions: [
+        'Draw the list 3, 1, 2, 4 on squared paper, and mark every square that holds water. There are three.',
+        'Write a version that may be slow, and get the short lists right first.',
+        'Then look for work that it does again and again, and think about how to do it only once.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-bigint-error',
+    questionId: 'js-kth-largest-number-string',
+    priority: 110,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['bigint']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-bigint-error',
+      title: 'Find the step that throws, and look at the types there',
+      why: buildProgressAwareWhy(snapshot, 'JavaScript does not turn a BigInt into a number on its own, and it does not calculate with the two together. BigInt() also throws when it gets something that is not a whole number, such as Infinity.'),
+      actions: [
+        'Log the values and their types, with typeof, before each step that uses them. In the console, the last line above the error shows what the failing step got.',
+        'Ask what this step got and what it can take. When you hand a function to a method, look up what the method does with the value that comes back.',
+      ],
+      confidence: 0.85,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-which-bid',
+    questionId: 'js-kth-largest-number-string',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['lowest bid that wins']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-which-bid',
+      title: 'Hold the auction on paper first',
+      why: buildProgressAwareWhy(snapshot, 'The bids in this check are short, all different and equally long. It only asks which bids win and which one of them comes back.'),
+      actions: [
+        'Take the bids 52, 38, 95 and 71 and two copies. Write down the two winners, and compare the lower one with your result.',
+        'When the digits are right and the check still fails, compare the type of your result with the type of the bids in the list.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-changed-list',
+    questionId: 'js-kth-largest-number-string',
+    priority: 95,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['leaves the list']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-changed-list',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'This check calls your function and then compares the list of bids with what it was before.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls on this list, and check whether it returns something new or changes the array itself.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-more-digits',
+    questionId: 'js-kth-largest-number-string',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['more digits than others']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-more-digits',
+      title: 'Put 9, 10, 95 and 100 in order',
+      why: buildProgressAwareWhy(snapshot, 'In this check, the bids of one list have different numbers of digits.'),
+      actions: [
+        'Log the order in which your code puts 9, 10, 95 and 100, and find the first pair that is wrong.',
+        'Follow this pair through your comparison. What does it look at first, and which type do the two values have there?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-last-digit',
+    questionId: 'js-kth-largest-number-string',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['last digit only']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-last-digit',
+      title: 'Log exactly what your code compares',
+      why: buildProgressAwareWhy(snapshot, 'The bids in this check have 16 to 19 digits, and the bids of one list differ in the last digit only.'),
+      actions: [
+        'Log the two values right before your code compares them. Put them next to the strings from the list and read them digit by digit.',
+        'Turn the list around and run it again. When the answer changes, your code takes two different bids for equal.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-long-bids',
+    questionId: 'js-kth-largest-number-string',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['1,000 digits']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-long-bids',
+      title: 'Find the length at which the order breaks',
+      why: buildProgressAwareWhy(snapshot, 'This check uses bids with 600 to 1,000 digits. Most of its lists also hold a short bid.'),
+      actions: [
+        'Take a bid of nines and one that is a 1 with zeros, one digit longer. Make both longer and longer until the wrong one wins.',
+        'Then take two bids of the same length that differ in one digit, and move this digit from the front to the back.',
+        'Test the part of your code that compares two bids alone with these bids. What is it made for, and how long can its input be?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-equal-bids',
+    questionId: 'js-kth-largest-number-string',
+    priority: 75,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['equal bids']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-equal-bids',
+      title: 'Count the bids after every step',
+      why: buildProgressAwareWhy(snapshot, 'In this check, two or more bids of a list are equal, and each of them needs a copy of its own.'),
+      actions: [
+        'Log how many bids are left after each step of your code, and find the step where an equal bid goes missing.',
+        'Try three equal bids and two copies.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-first-and-last',
+    questionId: 'js-kth-largest-number-string',
+    priority: 70,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['copy for every bid']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-first-and-last',
+      title: 'Try the smallest and the largest number of copies',
+      why: buildProgressAwareWhy(snapshot, 'This check asks for one copy, for as many copies as bids, and for a list with a single bid.'),
+      actions: [
+        'Go through your code with three bids and one copy, then with three bids and three copies. Write down which bids each step looks at.',
+        'When there is a loop, count how often it runs in both cases. Does your code need a step that does not happen when the loop never runs?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-many-bids',
+    questionId: 'js-kth-largest-number-string',
+    priority: 65,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['hundreds of bids']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-many-bids',
+      title: 'Look for the shortest list that goes wrong',
+      why: buildProgressAwareWhy(snapshot, 'This check uses 211 different bids, once in rising, once in falling and once in mixed order.'),
+      actions: [
+        'Try 5, 10 and 20 bids of the same kind, and go on with the shortest list that gives a wrong answer.',
+        'Write down the state of your code after every step for this list, and find the first step that goes wrong.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kth-largest-number-string-default',
+    questionId: 'js-kth-largest-number-string',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kth-largest-number-string-default',
+      title: 'Begin with short bids and two copies',
+      why: buildProgressAwareWhy(snapshot, 'Which bid comes back is one question, and how two bids are compared is another one. Short bids of the same length let you answer the first one alone.'),
+      actions: [
+        'Get the first example of the page right. Its bids all have two digits.',
+        'Go on with bids of different lengths, then with very long ones. Write down for each kind how you would compare two bids by hand.',
+        'At the end, read the task line by line and ask for each line which step of your code takes care of it.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-modular-power-small-powers',
+    questionId: 'js-modular-power',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['small powers']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-modular-power-small-powers',
+      title: 'Check one small power by hand',
+      why: buildProgressAwareWhy(snapshot, 'This check begins with the first example of the page. Then it uses seeds and times from 1 to 9 and counts from 2 to 20. The powers are small enough to write them down.'),
+      actions: [
+        'Take the numbers of the failing line. Write down the power and its remainder, and compare them with your result.',
+        'Log every variable in each round, and find the first value that you did not expect.',
+        'Try the times 1, 2, 3 and 4 with the same seed and the same count. Which of them are right?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-modular-power-speed',
+    questionId: 'js-modular-power',
+    priority: 95,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['within 50 milliseconds']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-modular-power-speed',
+      title: 'Count the rounds',
+      why: buildProgressAwareWhy(snapshot, 'This check calls your function with larger and larger times and stops at the first call that takes too long.'),
+      actions: [
+        'Count how often your loop runs, or your function calls itself, for a time of 10, 100 and 1,000. How does the number grow?',
+        'Write 3 ** 8 on paper with as few products as you can. How many do you need?',
+        'When a call fails with an error and not with a duration, look at how many calls are open at the same time, or how long the largest number gets.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-modular-power-digits',
+    questionId: 'js-modular-power',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['large catalogues', 'MAX_SAFE_INTEGER', 'larger than the count']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-modular-power-digits',
+      title: 'Look at the largest number on the way',
+      why: buildProgressAwareWhy(snapshot, 'These checks use a large count or a large seed, and every digit of the result has to be right.'),
+      actions: [
+        'Log each value just before its remainder is taken. How many digits does the largest one have, and how many digits can its type hold exactly?',
+        'Go through your code line by line. Which type does each value have, and in which line does the type change?',
+        'Work out the last digit of the first large product on paper. Is it the last digit that your log shows?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-modular-power-large-times',
+    questionId: 'js-modular-power',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['above 2 billion']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-modular-power-large-times',
+      title: 'Follow one large time through your code',
+      why: buildProgressAwareWhy(snapshot, 'This check uses times above 2 billion, with small and with large counts. It also stops at a call that takes too long, and then the message shows a duration.'),
+      actions: [
+        'Log the time in every round for 4,294,967,299. Which value does it have in the second round, and which one did you expect?',
+        'Look up every operator that your code uses on the time. For which numbers does it work?',
+        'When the message shows a duration, take care of the check for the 50 milliseconds first.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-modular-power-smallest-inputs',
+    questionId: 'js-modular-power',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['time of 0', 'one star']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-modular-power-smallest-inputs',
+      title: 'Go through the smallest inputs',
+      why: buildProgressAwareWhy(snapshot, 'These checks use a time of 0 or a count of 1, and some calls use both.'),
+      actions: [
+        'Write down the result that you expect for a time of 0, for a count of 1, and for both together.',
+        'Which lines of your function run in these three cases, and what does it return when the loop does not run at all?',
+        'For every early return, ask whether it is right for each seed, each time and each count.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-modular-power-type',
+    questionId: 'js-modular-power',
+    priority: 75,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['type number']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-modular-power-type',
+      title: 'Look at the type of every result',
+      why: buildProgressAwareWhy(snapshot, 'This check reads typeof for the result of every call that the tests make: small and large counts, large times, a time of 0 and a count of 1.'),
+      actions: [
+        'Log typeof for the value in every return of the function, not only in the last one.',
+        'Try the call of the failing line in the console, and look at how the console shows the result.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-modular-power-default',
+    questionId: 'js-modular-power',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-modular-power-default',
+      title: 'Begin with a small power',
+      why: buildProgressAwareWhy(snapshot, 'Every check calls starNumber with three numbers and looks at what it returns. A small power shows whether the calculation itself is right.'),
+      actions: [
+        'Get starNumber(7, 3, 100) right first. The page shows how its result comes about.',
+        'Then take care of a time of 0 and a count of 1.',
+        'At the end, read the rules about the exact result, the type and the time limit again. Ask for each of them whether your code still holds for the largest values.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-login-form-fields',
+    questionId: 'react-login-form',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Shows two labelled fields']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-login-form-fields',
+      title: 'Look at the form before you send it',
+      why: buildProgressAwareWhy(snapshot, 'This check looks whether both labels can be seen, and it reads the type, the name and the autocomplete value of both fields. Then it moves through the form without sending it. It types an email without an @ and leaves the field, and at the end it empties both fields again.'),
+      actions: [
+        'Click the word Email, and then the word Password. Does the cursor go into the field each time?',
+        'Inspect both fields, and compare every attribute with the requirements, letter by letter.',
+        'Open the preview again. Press Tab until you have been through the whole form, go back to the email, type maya and press Tab once more. Then empty the email again. Which messages are on the page now?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-login-form-checks',
+    questionId: 'react-login-form',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Refuses only empty fields']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-login-form-checks',
+      title: 'Send the form in several ways, and compare the fields each time',
+      why: buildProgressAwareWhy(snapshot, 'This check sends the form with both fields empty, and once more without a change. Next come the email maya without a password, a password without an email, the emails maya and jonas.example.com with a password, and a good email without one. After that it sends four emails with an @: jonas@shop with a password of three spaces, and jonas@, @shop and jonas@@shop with a password of one character. It reads the description, the aria-invalid and the focus of the fields, and how many requests the service has got.'),
+      actions: [
+        'Go through these by hand, and click the button each time. Which messages are there, and which field has the focus?',
+        'Inspect a field with a message. Which element does its aria-describedby lead to, and what does this element say?',
+        'Correct one field and send the form again. Is its message gone, and has its aria-invalid changed?',
+        'Read the number of requests under the form after each try. Which of them does the service have to answer?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-login-form-send',
+    questionId: 'react-login-form',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Signs in with Enter and with a click']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-login-form-send',
+      title: 'Sign in three times, each time in another way',
+      why: buildProgressAwareWhy(snapshot, 'This check signs in as Maya with Enter in the password, as Jonas with Enter in the email, and as Maya once more with a click on the button. Each time it reads the greeting and the number of requests, and it looks for the red line about a page that loads again. At the end it clicks Sign in with empty fields and looks for this line once more.'),
+      actions: [
+        'Do the same by hand, with Sign out in between. Is there a way that does nothing?',
+        'Look under the form after each try, also after one with empty fields. Is the red line there? What does a browser do on its own when a form is sent?',
+        'Sign in as Jonas. Whose name does the page show, and where does your code get this name?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-login-form-once',
+    questionId: 'react-login-form',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['sends no second one for another submit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-login-form-once',
+      title: 'Send the form again while the request runs',
+      why: buildProgressAwareWhy(snapshot, 'This check makes the service slow and sends a wrong password with a click. While the request runs, it reads the button, presses Enter in the password and sends the form two more times, the last time about a second after the click. The service may get one request only, also in the moment after its answer.'),
+      actions: [
+        'Tick The service is slow, click Sign in, and then press Enter in the password again and again until the answer is there. How many requests does the page count?',
+        'Look at the button while a request runs. What does it say, and can you click it?',
+        'Follow the second submit through your code. Which line should end it?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-login-form-refused',
+    questionId: 'react-login-form',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After a refusal says']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-login-form-refused',
+      title: 'Get a no from the service four times in a row',
+      why: buildProgressAwareWhy(snapshot, 'This check is refused with a wrong password, with the right password and a space after it, with a space before it, and with an email that has no account. It reads the messages, both fields, the focus and the button after an answer, and it looks for the old message while the next request runs. At the end it clicks Sign in while the password is still empty.'),
+      actions: [
+        'Try two cups of sun, and then two cups of rain with a space at the end, and with one at the start. Which password does the service get each time?',
+        'Compare both fields, the focus and every message on the page with the requirements after each answer.',
+        'Watch the page while the second request runs. Is the message of the first one still there?',
+        'After an answer, click Sign in without typing a password. Which messages are on the page now?',
+        'Inspect the message and the elements around it. How does a screen reader learn that there is something new?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-login-form-down',
+    questionId: 'react-login-form',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When the service is down']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-login-form-down',
+      title: 'Send the right password while the service is down',
+      why: buildProgressAwareWhy(snapshot, 'This check gets a wrong password first. Then it takes the service down and sends the right password. After the message it brings the service back, and clicks Sign in once more without typing anything. Then it signs out and takes the service down again. This time it sends the email and the password of Jonas with Enter, and after the message it tries once more with an empty password.'),
+      actions: [
+        'Do the same with the second box under the form. What does the form say, and what is in both fields?',
+        'When the message has come, press only Enter. Is the form sent again?',
+        'Print the moment when your code moves the focus, and the moment when the button is enabled again. Which one comes first?',
+        'Does the button say Signing in for ever? Open the console, and look for what became of the promise.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-login-form-default',
+    questionId: 'react-login-form',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-login-form-default',
+      title: 'Start with the two fields',
+      why: buildProgressAwareWhy(snapshot, 'Every check fills in the email and the password, and it finds both fields by their name attribute.'),
+      actions: [
+        'Write the two fields with their labels and with every attribute that the requirements give.',
+        'Then follow the requirements from top to bottom, and run the checks after each of them.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-search-tree-warm-ups-find',
+    questionId: 'js-search-tree-warm-ups',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['node that holds the score', 'score is missing', 'finds 0, negative', 'follows a chain']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-search-tree-warm-ups-find',
+      title: 'Follow the way of findNode through the tree',
+      why: buildProgressAwareWhy(snapshot, 'These checks look for scores that are in the tree and for scores that are not. They compare the answer with the node in the tree, or with null.'),
+      actions: [
+        'Draw the tree of the failing line. Mark every node that your code looks at, and find the first step that you did not expect.',
+        'Log the answer for the score at the root, for one at a leaf, for one that is missing, and for an empty tree.',
+        'Put the score 0 into a tree, once at the root and once further down. Look for 0 and for a score below that node.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-search-tree-warm-ups-find-reads',
+    questionId: 'js-search-tree-warm-ups',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) && includesAny(name, ['at most 30 nodes']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-search-tree-warm-ups-find-reads',
+      title: 'Count the nodes that findNode reads',
+      why: buildProgressAwareWhy(snapshot, 'This check uses a full tree with 1,023 nodes on 10 levels. It notes every node that your code looks at, and it stops when there are more than 30.'),
+      actions: [
+        'Count the nodes that your code reads, once for a score at the bottom of a tree and once for a score that is missing.',
+        'Stop at one node and write down what its score tells you about the scores on each side.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-search-tree-warm-ups-rebuild',
+    questionId: 'js-search-tree-warm-ups',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, [
+            'back into its old place',
+            'one node for one score',
+            'several levels higher',
+            'keeps 0, negative',
+            'makes a chain',
+            '200 generated trees',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-search-tree-warm-ups-rebuild',
+      title: 'Draw your tree next to the saved one',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare every node of your tree with the tree that was saved, and also every child that is missing.'),
+      actions: [
+        'Take the list of the failing line and draw the tree that it was saved from. Then draw the tree that your code returns, and find the first score that is in another place.',
+        'Go through your code with the list of the first example. Write down how it finds the parent of 9 and the parent of 31.',
+        'Try an empty list, a list with one score, one that only rises, one that only falls, and one with 0 in the middle.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-search-tree-warm-ups-saved-list',
+    questionId: 'js-search-tree-warm-ups',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) && includesAny(name, ['leaves the saved list']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-search-tree-warm-ups-saved-list',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'This check rebuilds a tree and then compares the list with what it was before.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls on the list, and check whether it returns something new or changes the list itself.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-search-tree-warm-ups-match',
+    questionId: 'js-search-tree-warm-ups',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, [
+            'index that equals its score',
+            'no score equals its index',
+            'first or the last place',
+            'several match',
+            '300 generated lists',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-search-tree-warm-ups-match',
+      title: 'Write down which entries can still match',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare the answer of matchingIndex with the indexes that match, or with -1 when no index does.'),
+      actions: [
+        'Take the list of the failing line. For every step, write down which entries your code still looks at, and why the others are out.',
+        'Try an empty list and lists with one or two entries, where only the first or only the last score equals its index.',
+        'A short list can also fail because of more than 100 reads. Then log in every step how many entries are left, and see whether the number still goes down.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-search-tree-warm-ups-match-reads',
+    questionId: 'js-search-tree-warm-ups',
+    priority: 75,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) && includesAny(name, ['at most 100 of 10,000']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-search-tree-warm-ups-match-reads',
+      title: 'Count the entries that matchingIndex reads',
+      why: buildProgressAwareWhy(snapshot, 'This check uses lists with 10,000 scores and stops when your code reads more than 100 entries.'),
+      actions: [
+        'Count the reads for a list with 10, 100 and 1,000 scores that has no match, and see how fast the number grows.',
+        'Look up each array method that your code calls on the list. Many of them read every entry, and so does a copy.',
+        'Take any entry whose score is below its index. Write down what you then know about the entries before it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-search-tree-warm-ups-default',
+    questionId: 'js-search-tree-warm-ups',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-search-tree-warm-ups-default',
+      title: 'Write one function at a time',
+      why: buildProgressAwareWhy(snapshot, 'The three functions do not need each other, so you can write and test them in any order.'),
+      actions: [
+        'Begin with findNode and the tree of the first example. Then try a score that is missing and an empty tree.',
+        'Go on with matchingIndex and a list of five scores. Take a long list only when the short ones are right.',
+        'For rebuildTree, draw the tree of the first example and mark for every node which part of the list lies on its left side.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-odd-and-even',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['odd number', 'even number']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-odd-and-even',
+      title: 'Log every piece that your code looks at',
+      why: buildProgressAwareWhy(snapshot, 'One of these checks looks for pieces such as wbw, the other one for pieces such as wbbw.'),
+      actions: [
+        'Take the row of the failing line and write its longest piece on paper. Then check whether your code ever looks at this piece.',
+        'Try the four short rows ww, wbw, wbbw and wbybw. Note which of them your code returns whole.',
+        'When your answer is the right piece with one bead too many or too few, look at the two numbers that you hand to slice or substring.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-longest',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 95,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['longest of several']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-longest',
+      title: 'Watch how the best piece changes',
+      why: buildProgressAwareWhy(snapshot, 'In these rows several pieces look the same from both ends. The longest one can come before a shorter one or after it, and two pieces can share beads.'),
+      actions: [
+        'Log every new best piece and the place where it starts.',
+        'Look for a return, a break or a jump that leaves part of the row unread.',
+        'Try the row bgrgrgk by hand and write down every piece in it that has three beads or more.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-equally-long',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['equally long']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-equally-long',
+      title: 'Find out which of two equal answers you keep',
+      why: buildProgressAwareWhy(snapshot, 'In these rows several pieces have the same length. The one that starts first counts, and this holds for single beads too.'),
+      actions: [
+        'Log the best piece each time it changes, for the row owwkbbg. Two pieces in it have two beads.',
+        'Read the comparison that decides whether a new piece replaces the old one, and say aloud what it does when both are equally long.',
+        'Check in which order your code meets the pieces: from the start of the row, or from its end.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-ends-of-the-row',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['first bead of the row', 'last bead of the row', 'whole row']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-ends-of-the-row',
+      title: 'Follow your indexes to the ends of the row',
+      why: buildProgressAwareWhy(snapshot, 'In these rows the longest piece touches the first bead, the last bead, or both.'),
+      actions: [
+        'Take the row bbgr and then its reverse rgbb. Log every index that your code uses, and compare the two runs.',
+        'Check the smallest and the largest index that each loop reaches. Do they include the first and the last bead?',
+        'Take the first row that fails and write down where its longest piece starts and ends. Then find the step in the log that should reach these two places.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-one-piece',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['no bead out', 'other beads between them']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-one-piece',
+      title: 'Look for your answer in the row',
+      why: buildProgressAwareWhy(snapshot, 'In these rows some beads match although the beads between them do not. A piece has to stand in the row as it is, and all of its beads have to match.'),
+      actions: [
+        'Check with row.includes whether the text that you return stands in the row.',
+        'Read your answer from its last bead to its first. If the two readings differ, find the step that accepted it.',
+        'Write the row rgbwwybgr on paper and mark which beads your code compares with each other.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-short-rows',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 75,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['only single beads', 'empty row', 'with one bead']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-short-rows',
+      title: 'Go through your code with the smallest rows',
+      why: buildProgressAwareWhy(snapshot, 'These checks use an empty row, a row with one bead, and rows in which no longer piece than a single bead fits.'),
+      actions: [
+        'Write down the best piece that your code begins with, and what it returns when nothing replaces it.',
+        'Count how often each loop runs for a row with no bead and for a row with one bead.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-capital-letters',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 70,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['capital letter']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-capital-letters',
+      title: 'Compare the letters as they stand in the row',
+      why: buildProgressAwareWhy(snapshot, 'In this check a capital letter stands across from the small one, or it is part of the answer.'),
+      actions: [
+        'Look for every place where your code changes a letter before it compares or returns it.',
+        'Run your function with wBkkbo and with wbkkbo. Only one of the two rows has a piece with four beads.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-mixed-rows',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 65,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['mixed rows']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-mixed-rows',
+      title: 'Make the failing row shorter',
+      why: buildProgressAwareWhy(snapshot, 'This check goes through a list of rows and stops at the first wrong answer. The message shows the row next to your answer.'),
+      actions: [
+        'Take beads off the start or the end of that row as long as the answer stays wrong. The shortest wrong row shows best what is missing.',
+        'Go through this short row by hand, and compare each step with a log of your code.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-long-row',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 60,
+    // A long row with a wrong piece. A call that takes too long has another message and gets the next rule.
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingErrorIncludes(snapshot, ['"beads":']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-long-row',
+      title: 'Read which piece your code found in the long row',
+      why: buildProgressAwareWhy(snapshot, 'Your code answered in time, but with a wrong piece of a long row. The message shows where your piece starts and how many beads it has, and then the same for the right piece.'),
+      actions: [
+        'When your piece has too many beads, turn it around and compare the two texts. When they differ, look at how your code decides that a piece fits.',
+        'When it has too few beads, check whether your code leaves out some places of a long row.',
+        'When your code compares numbers instead of letters, such as a sum or a hash for every piece, remember that two different pieces can have the same number.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-speed',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 55,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['fast enough', 'long row of']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-speed',
+      title: 'Count the comparisons that your code makes',
+      why: buildProgressAwareWhy(snapshot, 'These checks use rows of up to 3,000 beads: a row in one colour, two rows with two long halves and two other beads between them, a row of mixed colours, and a row whose two colours swap again and again.'),
+      actions: [
+        'Build a row like the one in the failing check with 12 beads and one with 24, and count the comparisons. For the mixed row and the one that swaps, take the first 12 and 24 beads. Up to four times as many comparisons is fine. Five times as many or more is too slow for 3,000 beads.',
+        'Log which two places your code compares in a row of ten beads, and count how often the same two places come up.',
+        'When no two places come up twice and it is still too slow, look at what else your code does for every piece. Cutting or joining a text for each of 4.5 million pieces costs more than comparing two beads.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-longest-palindromic-substring-default',
+    questionId: 'js-longest-palindromic-substring',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-longest-palindromic-substring-default',
+      title: 'Get a short row right first',
+      why: buildProgressAwareWhy(snapshot, 'You do not need a fast solution to begin with. A slow one that is right helps you to check the next one.'),
+      actions: [
+        'Write a function that says whether a text looks the same from both ends, and try it with one, two and three beads.',
+        'Use it to find the longest piece in rows of up to ten beads. Then add the rule for equally long pieces and the empty row.',
+        'Go on with the long rows when all other checks pass.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-pair-search',
+    questionId: 'js-number-warm-ups',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['positions of two numbers', 'starts at position 0', 'with a target of 0', 'returns null when no two numbers fit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-pair-search',
+      title: 'Follow one search on paper',
+      why: buildProgressAwareWhy(snapshot, 'These checks call findPair with short lists. At most one pair fits, and the check compares its two positions, or null when no pair fits.'),
+      actions: [
+        'Take the list of the failing line, write the position above every number, starting with 0, and find the pair yourself. Then log what your function returns.',
+        'Look at every condition in findPair. What does it do when the position, the number or the target is 0, and when a number is negative?',
+        'Try an empty list and a list with one number.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-pair-choice',
+    questionId: 'js-number-warm-ups',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['two different positions', 'smallest second position', 'smallest first position']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-pair-choice',
+      title: 'Write down all pairs that fit',
+      why: buildProgressAwareWhy(snapshot, 'In these lists a number is half of the target, or several pairs fit. The page says what counts as a pair and which pair wins.'),
+      actions: [
+        'Write down every pair that fits in the failing list, with both positions. Order the pairs by the second position, then by the first. Is the top one your result?',
+        'Log the pairs in the order in which your code finds them. Which one does it find first?',
+        'Take the list 7, 4, 3 and the target 8. Which numbers can the 4 find when you search for its partner?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-groups-order',
+    questionId: 'js-number-warm-ups',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['order in both groups', 'only one group']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-groups-order',
+      title: 'Read each group from left to right',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare the result of negativesFirst with the expected array, number by number.'),
+      actions: [
+        'Take the failing line. Read only the negative numbers in the points and in your result. Then do the same with all others.',
+        'When your code moves a number, look at the number that stood in that place before. Where does it go?',
+        'Try an empty array, one without negative numbers, and one with only negative numbers.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-groups-zero',
+    questionId: 'js-number-warm-ups',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['leaves a 0', 'treats -0']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-groups-zero',
+      title: 'Test your condition with 0 and with -0',
+      why: buildProgressAwareWhy(snapshot, 'These arrays hold a 0 or a -0. The checks look at its group, at its place in this group, and whether a -0 is still a -0.'),
+      actions: [
+        'Try the condition that chooses the group with -1, -0, 0 and 1, one after the other.',
+        'Count the numbers in your result. Is one of them missing?',
+        'Use Object.is(value, -0) to tell a -0 from a 0. For === and for String, the two are the same.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-arrays',
+    questionId: 'js-number-warm-ups',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['does not change', 'a new array on every call']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-arrays',
+      title: 'Compare the array before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'These checks look at the array that they passed to your function, or they call negativesFirst twice and compare the arrays that come back.'),
+      actions: [
+        'Log the array before the call and after it, and note what is different.',
+        'Look up each array method that your code calls, and check whether it returns something new or changes the array itself.',
+        'Compare your result with points, using ===. Do this also for points in which no number has to move.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-next-number',
+    questionId: 'js-number-warm-ups',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['finds a larger number', 'smallest of all larger numbers', 'digits that occur more than once', 'zeros among the digits', 'there is no larger number', 'every number below 1000']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-next-number',
+      title: 'Write down all orders of the digits',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare nextLarger with the right answer for short numbers. Some have equal digits or zeros, and some have no larger number.'),
+      actions: [
+        'Write down all numbers that have the digits of the failing number, in ascending order. The right answer stands directly behind the number itself.',
+        'Compare the number with the right answer, digit by digit. How many digits at the left end stay the same?',
+        'Log the digits after each step of your code, and find the first step that leads away from the right answer.',
+        'Call nextLarger with 5, 64 and 5555. What comes back, and is it null?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-log-answers',
+    questionId: 'js-number-warm-ups',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['multiplies the last k', 'as often as it is asked', 'two logs apart']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-log-answers',
+      title: 'Write down the factors next to every call',
+      why: buildProgressAwareWhy(snapshot, 'These checks record a few factors and ask for several values of k. They ask the same question twice, ask again after more factors, and use two logs side by side.'),
+      actions: [
+        'Record 2, 5, 1 and 3, and ask with k from 1 to 4. Work out the four answers on paper and compare.',
+        'Log everything that your log stores, before and after a call of productOfLast.',
+        'Create two logs and record a factor in the first one. What does the second one know?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-log-zeros',
+    questionId: 'js-number-warm-ups',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['as long as a 0', 'ignores a 0', 'several zeros']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-log-zeros',
+      title: 'Record a 0 and look at what the log stores',
+      why: buildProgressAwareWhy(snapshot, 'In these checks the log holds one 0 or several. Some values of k reach back to a 0, others reach only the factors after it.'),
+      actions: [
+        'Record 4, 0, 3 and 2, and ask with k from 1 to 4. For which k is the 0 among the last k factors?',
+        'Log everything that your log stores after the 0. Is a 0 or a NaN in it, and does a later answer use it?',
+        'Do the same with two zeros and a few factors between them.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-log-exact',
+    questionId: 'js-number-warm-ups',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['MAX_SAFE_INTEGER', 'in a long game']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-log-exact',
+      title: 'Find the largest number in your log',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare exact products. One uses large factors, the other a game with 1,000 turns and many zeros.'),
+      actions: [
+        'Log the largest number that your log ever stores. The answers stay within Number.MAX_SAFE_INTEGER. Do the stored numbers stay within it too?',
+        'Look for a step that rounds: a logarithm, or a division with a remainder.',
+        'Play the long game with a second log that multiplies the last k factors in a loop, and stop at the first answer that differs.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-pair-speed',
+    questionId: 'js-number-warm-ups',
+    priority: 82,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['findPair answers within']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-pair-speed',
+      title: 'Count how often findPair looks at a number',
+      why: buildProgressAwareWhy(snapshot, 'These checks call findPair with longer and longer lists. In the first check, all numbers are different, and only the last two fit. In the second one, two numbers fill the list, and the first pair comes late. In the third one, every number has a partner, and the pair stands in the middle. In the last one, no two numbers fit. Each check also looks at the result, so a fast but wrong answer fails too.'),
+      actions: [
+        'Count how often your code looks at a number of the list, first for 1,000 numbers and then for 2,000. Is it twice as often, or four times?',
+        'Look for a loop inside a loop. Methods such as indexOf, includes and splice are loops too, and so is every copy of an array.',
+        'Ask yourself what you would have to remember about the numbers that you have already seen.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-log-speed',
+    questionId: 'js-number-warm-ups',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['less than a second']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-log-speed',
+      title: 'Count the steps of one answer',
+      why: buildProgressAwareWhy(snapshot, 'These checks record 150,000 factors and ask one question after each of them. In one game, the questions reach far back. In the other one, every second factor is a 0. The answers are checked too, so a fast but wrong product fails as well.'),
+      actions: [
+        'Count the steps of one call of productOfLast, with k = 10 and with k = 10,000. Do the same with 10 zeros and with 10,000 zeros in the log.',
+        'Count the steps of record too. Does it change values that were stored earlier?',
+        'Ask yourself what record could store, so that an answer needs only a few of the stored values.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-next-speed',
+    questionId: 'js-number-warm-ups',
+    priority: 78,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['nextLarger answers within']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-next-speed',
+      title: 'Count what nextLarger tries before it finds the answer',
+      why: buildProgressAwareWhy(snapshot, 'This check uses numbers with up to 15 digits. The next larger number can be trillions of steps away, and the digits can have billions of orders.'),
+      actions: [
+        'Count how many numbers or orders your code tries for 1999, for 199,999 and for 19,999,999.',
+        'Write a few long numbers above their next larger numbers. Which digits change, and which ones stay?',
+        'When the answer is wrong and not slow, look for a step that cuts a large number down, such as | 0 or >> 0.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-number-warm-ups-default',
+    questionId: 'js-number-warm-ups',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-number-warm-ups-default',
+      title: 'Write one part, run the tests, then write the next',
+      why: buildProgressAwareWhy(snapshot, 'The four parts do not need each other, and the name of each group of tests tells you which part it calls.'),
+      actions: [
+        'Begin with findPair and a short list in which one pair fits.',
+        'Go on with negativesFirst, then with nextLarger and FactorLog.',
+        'Read the rules of a part once more before you go on to the next one. Leave the long inputs for the end.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-cards',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one GET request loads Alder Bay']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-cards',
+      title: 'Compare the four cards of Alder Bay with their data',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the page with REST and reads the name, the town, the price and the rating on all four cards. It also reads the list of requests, which may have one line only.'),
+      actions: [
+        'Find the four cabins in src/cabins.ts, and compare every text on their cards with the requirements, character by character.',
+        'Look at the prices of Otter Lodge and Heron House. How many digits stand after the point?',
+        'Nobody has rated Birch Hut. What does its card say?',
+        'Count the lines under Requests right after the page has opened.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-query',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one POST request with the town in its variables']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-query',
+      title: 'Read what the server says about the GraphQL request',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses GraphQL for Alder Bay. It reads the new line under Requests, with its method, its path, its town and its status, and then the same four cards as with REST.'),
+      actions: [
+        'Choose GraphQL and read the last line under Requests. When the server refuses a request, the reason stands there.',
+        'When this line names no town, the server has not read one from the request. Compare the request with the comment at the top of src/server.ts.',
+        'Follow one cabin of the answer through your code, and compare it with the types in the same comment. Which of its fields are objects?',
+        'Compare the card of Birch Hut with REST. How does each endpoint say that nobody has rated a cabin?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-town-names',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['show their own cabins on both endpoints']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-town-names',
+      title: 'Follow two unusual names to the server',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses Moss & Fell and The "Old" Camp #4 on both endpoints, and waits for the cabins of these towns.'),
+      actions: [
+        'Choose Moss & Fell with REST. Under Requests stands the town as the server has read it. Is it the whole name?',
+        'Print the URL that your code builds for each of the two towns. What do an & and a # mean in a URL?',
+        'Choose The "Old" Camp #4 with GraphQL, and read what the server says. Then print the body that your code sends.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-order',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Lowest price sorts by price']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-order',
+      title: 'Change the order there and back',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses Lowest price, Recommended and Lowest price again. Then it chooses Gull Island, The "Old" Camp #4 and Moss & Fell, and Recommended after each of them. At the end it does the same for Alder Bay with GraphQL. It reads the cards after each step and counts the requests.'),
+      actions: [
+        'Choose Lowest price and then Recommended. Do the cards of Alder Bay stand as in src/cabins.ts again?',
+        'Two cabins in Alder Bay cost the same, and so do both cabins in The "Old" Camp #4. Which one comes first, and what do the requirements say about it?',
+        'Is the cheapest cabin really the first one, and the most expensive one the last? In Moss & Fell, the two prices differ only in the cents.',
+        'Leave the order at Lowest price and choose Gull Island. In which order do its cabins come in?',
+        'Choose GraphQL, Alder Bay and Lowest price. Do the cards stand in the same order as with REST?',
+        'Change only the order. Is there a new line under Requests?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-saved',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A saved cabin stays saved']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-saved',
+      title: 'Save a cabin and watch it move',
+      why: buildProgressAwareWhy(snapshot, 'This check saves Otter Lodge with REST and Birch Hut with GraphQL. Each time it changes the order, and then it looks at the Save buttons of this cabin and of others.'),
+      actions: [
+        'Save Otter Lodge and choose Lowest price. Which card has the green button now?',
+        'When no button is green, the cards are new. Is there also a new line under Requests?',
+        'When the button of another cabin is green, think about where the mark lives: in your list or in the card? How does React know which card belongs to which cabin?',
+        'When it works with REST and not with GraphQL, print one cabin from each of your loaders and compare the two, field by field.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-rest-messages',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['REST: a town without cabins says so']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-rest-messages',
+      title: 'Compare an empty town with a failed one',
+      why: buildProgressAwareWhy(snapshot, 'With REST, this check chooses Stone Ferry, Winter Pass, Cedar Point, and then Alder Bay again. It reads the message after each answer and counts the cards. At the end it counts the requests.'),
+      actions: [
+        'Choose Stone Ferry, Winter Pass and Cedar Point, and read their lines under Requests. Does the page make a difference between a failure and a town without cabins?',
+        'Look at the page after Stone Ferry. Does it still show a card of the town before?',
+        'Choose Alder Bay after a failure. Is the message gone?',
+        'Does each choice add exactly one line under Requests, also when the request fails?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-graphql-messages',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['GraphQL: a town without cabins says so']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-graphql-messages',
+      title: 'Print three GraphQL answers that have failed',
+      why: buildProgressAwareWhy(snapshot, 'With GraphQL, this check chooses Gull Island, Stone Ferry and Cedar Point, with the empty towns Pine Gap and Winter Pass in between, and Alder Bay at the end. It reads the message after each answer and counts the cards. After the last answer it counts the requests.'),
+      actions: [
+        'Choose the three towns with GraphQL and read their lines under Requests. Which status does each of them have?',
+        'Print the status and the whole answer of each of them, before your code takes anything out of it. What does your loader make of every part?',
+        'Choose Alder Bay after a failure. Is the message gone?',
+        'Does each choice add exactly one line under Requests, also when the request fails?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-loading-after-a-message',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 65,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['takes the place of a failure']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-loading-after-a-message',
+      title: 'Leave a failure for a slow town',
+      why: buildProgressAwareWhy(snapshot, 'This check waits for the failure of Stone Ferry and chooses Long Lake, which takes 1.5 seconds. It reads the message while the page still waits. Then it does the same after Winter Pass, a town without cabins, and waits for the two cards of Long Lake. At the end it waits for the failure of Gull Island on GraphQL, chooses Pine Gap, and comes back to Gull Island at once.'),
+      actions: [
+        'Choose Stone Ferry, wait for the message, and choose Long Lake. What does the page say before the cards come?',
+        'Do the same after Winter Pass.',
+        'Choose GraphQL and Gull Island, and wait for the failure. Then choose Pine Gap and Gull Island again. Is the old failure there at once?',
+        'Print everything your component remembers right after such a change. Does a part of it still belong to the town before?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-last-choice',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['only the answer to the last choice']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-last-choice',
+      title: 'Choose a slow town and leave it at once',
+      why: buildProgressAwareWhy(snapshot, 'This check leaves slow requests behind: Long Lake on both endpoints, and Gull Island on GraphQL. When all of them have ended, it reads the page again. It also chooses Alder Bay, High Moor and Long Lake one after the other, and reads the page while only the slow request still runs. Then it leaves Long Lake and comes back to it, so two requests for the same town are on their way. After that it changes only the endpoint, and changes it back at once. The cards on the page have to go each time. At the end it leaves Gull Island on GraphQL and comes back to it, where both requests fail.'),
+      actions: [
+        'Choose Long Lake and then Gull Island at once, and wait two seconds. Do the cards change again?',
+        'Choose GraphQL for Gull Island, and go back to REST at once. Does a message come up later?',
+        'Choose High Moor and then Long Lake at once. Does the page say Loading cabins until the cards of Long Lake are there?',
+        'Choose Long Lake, wait a second, choose Winter Pass, and choose Long Lake again. Do the cards come before the last request has ended?',
+        'Stay in one town, change only the endpoint, and change it back at once. Does the page say Loading cabins both times, without a card?',
+        'Choose Gull Island on GraphQL, wait half a second, choose Pine Gap, and choose Gull Island again. Does the message about the failure wait for the last request?',
+        'Which part of your code runs when an old answer comes in, and what could tell it that the answer is old?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-no-answer',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['a request that gets no answer']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-no-answer',
+      title: 'Follow a request that never gets an answer',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses High Moor, first with REST and then with GraphQL. No answer comes in, so the promise of request rejects. After each of them it chooses a town without cabins, and at the end it counts the requests.'),
+      actions: [
+        'Choose High Moor with REST, and then with GraphQL. What does the page say when the request has ended, and what does the console say?',
+        'Follow the rejected promise from request through your loader to the effect. Where does your code take it up, and what does it do then?',
+        'When your code stops a request, its promise rejects too. Can your code tell the two apart?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-rest-and-graphql-list-default',
+    questionId: 'react-rest-and-graphql-list',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-rest-and-graphql-list-default',
+      title: 'Start with REST and one town',
+      why: buildProgressAwareWhy(snapshot, 'Every check opens the page with REST and Alder Bay, and waits for the first request and its four cards.'),
+      actions: [
+        'Write the type and the REST loader, call it when the page opens, and show the names on the cards. Then add the other texts of a card.',
+        'Write the GraphQL loader when the cards are right with REST. Then follow the requirements from top to bottom, and run the checks after each of them.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

@@ -1,0 +1,133 @@
+{
+  "questionId": "react-rest-and-graphql-list",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState } from 'react';\nimport { CabinCard } from './CabinCard';\nimport { request } from './server';\n\nexport interface CabinListProps {\n  endpoint: 'rest' | 'graphql';\n  town: string;\n  order: 'recommended' | 'price';\n}\n\n/** A cabin as this page uses it, whichever endpoint it came from. */\ninterface Cabin {\n  id: string;\n  name: string;\n  town: string;\n  cents: number;\n  rating: number | null;\n}\n\ninterface RestCabin {\n  id: number;\n  cabin_name: string;\n  town: string;\n  nightly_cents: number;\n  rating?: number;\n}\n\nasync function loadFromRest(town: string, signal?: AbortSignal): Promise<Cabin[]> {\n  const response = await request(`/api/cabins?town=${encodeURIComponent(town)}`, { signal });\n  if (!response.ok) throw new Error(`REST answered with the status ${response.status}`);\n  const { results }: { results: RestCabin[] } = await response.json();\n  return results.map((cabin) => ({\n    id: String(cabin.id),\n    name: cabin.cabin_name,\n    town: cabin.town,\n    cents: cabin.nightly_cents,\n    rating: cabin.rating ?? null,\n  }));\n}\n\nconst cabinsQuery = `\n  query CabinsInTown($town: String!) {\n    cabins(town: $town) {\n      nodes {\n        id\n        name\n        town { name }\n        pricePerNight { cents }\n        rating\n      }\n    }\n  }\n`;\n\ninterface GraphqlCabin {\n  id: string;\n  name: string;\n  town: { name: string };\n  pricePerNight: { cents: number };\n  rating: number | null;\n}\n\ninterface GraphqlAnswer {\n  data?: { cabins: { nodes: GraphqlCabin[] } | null } | null;\n  errors?: { message: string }[];\n}\n\nasync function loadFromGraphql(town: string, signal?: AbortSignal): Promise<Cabin[]> {\n  const response = await request('/graphql', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ query: cabinsQuery, variables: { town } }),\n    signal,\n  });\n  if (!response.ok) throw new Error(`GraphQL answered with the status ${response.status}`);\n  const { data, errors }: GraphqlAnswer = await response.json();\n  if (errors?.length || !data?.cabins) throw new Error(errors?.[0]?.message ?? 'GraphQL sent no cabins');\n  return data.cabins.nodes.map((cabin) => ({\n    id: cabin.id,\n    name: cabin.name,\n    town: cabin.town.name,\n    cents: cabin.pricePerNight.cents,\n    rating: cabin.rating,\n  }));\n}\n\nexport const loaders = { rest: loadFromRest, graphql: loadFromGraphql };\n\nexport type ListState =\n  | { status: 'loading' }\n  | { status: 'failed' }\n  | { status: 'loaded'; town: string; cabins: Cabin[] };\n\nexport function CabinList({ endpoint, town, order }: CabinListProps) {\n  const [state, setState] = useState<ListState>({ status: 'loading' });\n\n  useEffect(() => {\n    const controller = new AbortController();\n\n    async function load() {\n      let next: ListState;\n      try {\n        next = { status: 'loaded', town, cabins: await loaders[endpoint](town, controller.signal) };\n      } catch {\n        next = { status: 'failed' };\n      }\n      // After a newer choice, this answer has no place on the page any more.\n      if (!controller.signal.aborted) setState(next);\n    }\n\n    setState({ status: 'loading' });\n    load();\n    return () => controller.abort();\n  }, [endpoint, town]);\n\n  return <CabinCards state={state} order={order} />;\n}\n\nexport function CabinCards({ state, order }: { state: ListState; order: CabinListProps['order'] }) {\n  const cabins = state.status === 'loaded' ? inOrder(state.cabins, order) : [];\n  return (\n    <section className=\"cabins\" aria-label=\"Cabins\">\n      <p className=\"message\" role=\"status\">\n        {messageFor(state)}\n      </p>\n      <ul className=\"cards\">\n        {cabins.map((cabin) => (\n          <li key={cabin.id}>\n            <CabinCard\n              name={cabin.name}\n              town={cabin.town}\n              price={`$${(cabin.cents / 100).toFixed(2)} per night`}\n              rating={cabin.rating === null ? 'No rating yet' : `Rated ${cabin.rating} of 5`}\n            />\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nfunction messageFor(state: ListState): string {\n  if (state.status === 'loading') return 'Loading cabins';\n  if (state.status === 'failed') return 'Could not load cabins.';\n  return state.cabins.length === 0 ? `No cabins in ${state.town}.` : '';\n}\n\nfunction inOrder(cabins: Cabin[], order: CabinListProps['order']): Cabin[] {\n  if (order === 'recommended') return cabins;\n  // sort() changes the array it is called on, so it gets a copy.\n  return [...cabins].sort((a, b) => a.cents - b.cents || a.name.localeCompare(b.name));\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-type",
+          "title": "One type with the names of the page",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 18,
+            "snippet": "interface Cabin {\n  id: string;\n  name: string;\n  town: string;\n  cents: number;\n  rating: number | null;\n}"
+          },
+          "why": "Both loaders fill this type, so the cards, the order and the messages are written once. It has only what the page shows.",
+          "alternative": "Keep the two shapes, and ask for the endpoint where a card is drawn.",
+          "tradeoff": "That saves the two mappings. But every place that reads a cabin then needs a case for each endpoint, and a third endpoint changes all of them."
+        },
+        {
+          "id": "n2-town-in-the-url",
+          "title": "The name of the town is made ready for the URL",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "await request(`/api/cabins?town=${encodeURIComponent(town)}`, { signal });"
+          },
+          "why": "In a URL, an `&` ends the parameter, and what stands behind a `#` is not sent at all. `encodeURIComponent` writes `%26` and `%23` in their place, and the server reads the whole name.",
+          "alternative": "Build the parameters with `new URLSearchParams({ town })`.",
+          "tradeoff": "It does the same work and is easier to read when there are several parameters. For one parameter, it is one more thing to know."
+        },
+        {
+          "id": "n3-status",
+          "title": "A bad status becomes an error",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "if (!response.ok) throw new Error(`REST answered with the status ${response.status}`);"
+          },
+          "why": "The promise does not reject for the status 503. After this line, a bad status and a missing answer look the same to the effect, and one `catch` is enough for both.",
+          "alternative": "Return `null` for a bad status.",
+          "tradeoff": "The effect then sees the failure as a value. But it needs a `catch` all the same, for the request that gets no answer, so it has to ask twice."
+        },
+        {
+          "id": "n4-variables",
+          "title": "The town travels beside the query",
+          "anchor": {
+            "lineStart": 72,
+            "lineEnd": 72,
+            "snippet": "body: JSON.stringify({ query: cabinsQuery, variables: { town } }),"
+          },
+          "why": "The text of the query is always the same, and `JSON.stringify` takes care of the quotes in a name.",
+          "alternative": "Put the town into the text of the query with a template string.",
+          "tradeoff": "It is shorter, and with `Alder Bay` it works on many servers. The first name with a quote breaks the query, and a text from a user could change what it asks for. This server refuses it."
+        },
+        {
+          "id": "n5-errors",
+          "title": "Errors count, also beside data",
+          "anchor": {
+            "lineStart": 77,
+            "lineEnd": 77,
+            "snippet": "if (errors?.length || !data?.cabins) throw new Error(errors?.[0]?.message ?? 'GraphQL sent no cabins');"
+          },
+          "why": "This server answers with the status 200 when it could fill only a part of `data`. A rating that it could not load is `null`, just like the rating of a cabin that nobody has rated. Only `errors` says which of the two it is.",
+          "alternative": "Show what is in `data`, and throw only when there are no cabins.",
+          "tradeoff": "The user sees more when a small part is missing. But the page then has to say what is missing, and this task asks for the other rule."
+        },
+        {
+          "id": "n6-one-state",
+          "title": "One state with three cases",
+          "anchor": {
+            "lineStart": 89,
+            "lineEnd": 92,
+            "snippet": "export type ListState =\n  | { status: 'loading' }\n  | { status: 'failed' }\n  | { status: 'loaded'; town: string; cabins: Cabin[] };"
+          },
+          "why": "Only one case can be true at a time. Only `loaded` has cabins, and TypeScript refuses code that reads them in another case. The town stands beside its cabins, so the page never names another town for an empty list.",
+          "alternative": "Three states: `cabins`, `isLoading` and `hasFailed`.",
+          "tradeoff": "Each of them is easy to read. But every step has to set all three, and when one is forgotten, an old failure stands beside new cabins."
+        },
+        {
+          "id": "n7-old-answers",
+          "title": "One line for everything that comes in late",
+          "anchor": {
+            "lineStart": 108,
+            "lineEnd": 108,
+            "snippet": "if (!controller.signal.aborted) setState(next);"
+          },
+          "why": "The signal is aborted as soon as the user has chosen something else. The cabins of an old request end here, and so does the error of a request that was stopped.",
+          "alternative": "Leave the `catch` when `error.name` is `'AbortError'`, and do not look at the signal.",
+          "tradeoff": "It says clearly why nothing happens. But when the abort comes a moment after the answer, no error is thrown, and the old cabins still reach the page."
+        },
+        {
+          "id": "n8-dependencies",
+          "title": "The order is not a reason to load",
+          "anchor": {
+            "lineStart": 114,
+            "lineEnd": 114,
+            "snippet": "}, [endpoint, town]);"
+          },
+          "why": "The request is made of these two values, so each change of one of them sends one request. The order only changes how the cabins are shown.",
+          "alternative": "Sort in the effect, and add `order` to this list.",
+          "tradeoff": "The state then holds exactly what the page shows. But every change of the order asks the server for the same cabins, and the cards go away while it answers."
+        },
+        {
+          "id": "n9-key",
+          "title": "The key is the id of the cabin",
+          "anchor": {
+            "lineStart": 128,
+            "lineEnd": 128,
+            "snippet": "<li key={cabin.id}>"
+          },
+          "why": "In another order, React finds each card by its key and moves it with its state. A saved cabin stays saved.",
+          "alternative": "Use the place in the list as the key.",
+          "tradeoff": "Every list has places, also one without ids. But after a new order, the same place belongs to another cabin, and the saved mark goes to that one."
+        },
+        {
+          "id": "n10-copy",
+          "title": "Sort a copy, in cents",
+          "anchor": {
+            "lineStart": 151,
+            "lineEnd": 151,
+            "snippet": "return [...cabins].sort((a, b) => a.cents - b.cents || a.name.localeCompare(b.name));"
+          },
+          "why": "`sort()` changes the array it is called on, and the state has to keep the order of the answer for `Recommended`. The name decides only when the prices are the same, because the first part is then 0.",
+          "alternative": "`cabins.toSorted(…)`, which returns a new array by itself.",
+          "tradeoff": "It needs no copy. But older browsers do not have it, and TypeScript knows it only with the library `ES2023`, which this project does not use."
+        }
+      ]
+    }
+  }
+}

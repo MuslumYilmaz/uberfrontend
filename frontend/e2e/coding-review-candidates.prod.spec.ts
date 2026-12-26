@@ -115,7 +115,8 @@ async function loadFrameworkFiles(page: Page, files: Record<string, string>): Pr
   }
   const drawer = page.locator('.file-drawer');
   if ((await drawer.getAttribute('class').catch(() => ''))?.includes('open')) {
-    await page.getByTitle('File tree', { exact: true }).click();
+    // The open drawer lies over its own button, so a click at the button's place never reaches it.
+    await page.getByTitle('File tree', { exact: true }).dispatchEvent('click');
   }
   // Let the panel persist the draft before the run reads it.
   await page.waitForTimeout(300);

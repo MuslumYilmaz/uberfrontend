@@ -115,7 +115,7 @@ export function rewriteReactModuleToUMD(src: string): string {
   // 6) Kalan named export keyword'lerini kaldır
   //    export const x = ...  -> const x = ...
   s = s.replace(
-    /^[ \t]*export[ \t]+(?=(const|let|var|function|class)\b)/mg,
+    /^[ \t]*export[ \t]+(?=(const|let|var|(?:async[ \t]+)?function|class)\b)/mg,
     ''
   );
 

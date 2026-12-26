@@ -1055,6 +1055,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Counting Warm-Ups: Busiest IP Address, Balanced Pieces, Pairs Out of Order",
+    "route": "/javascript/coding/js-counting-warm-ups",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Create a Counter Function",
     "route": "/javascript/coding/js-create-counter",
     "access": "free"
@@ -1384,6 +1391,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Highest Average per Name in a List of Pairs",
+    "route": "/javascript/coding/js-highest-average-per-name",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Implement `instanceof`",
     "route": "/javascript/coding/js-implement-instanceof",
     "access": "free"
@@ -1496,6 +1510,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Kth Largest Number in a List of Strings",
+    "route": "/javascript/coding/js-kth-largest-number-string",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
     "route": "/javascript/coding/js-linked-list-toolkit",
     "access": "free"
@@ -1512,6 +1533,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Longest Common Substring and Minimum Window",
     "route": "/javascript/coding/js-common-substring-and-minimum-window",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Longest Palindromic Substring in a Row of Beads",
+    "route": "/javascript/coding/js-longest-palindromic-substring",
     "access": "premium"
   },
   {
@@ -1617,6 +1645,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Number of Islands as Land Is Added",
     "route": "/javascript/coding/js-islands-as-land-is-added",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Number Warm-Ups: Pair Sum, Negatives First, Next Larger, Last-k Product",
+    "route": "/javascript/coding/js-number-warm-ups",
     "access": "premium"
   },
   {
@@ -1734,6 +1769,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Remainder of a Very Large Power",
+    "route": "/javascript/coding/js-modular-power",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Remove Duplicates",
     "route": "/javascript/coding/js-unique-array",
     "access": "premium"
@@ -1814,6 +1856,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Sanitize href URL (Block javascript: XSS)",
     "route": "/javascript/coding/js-sanitize-href-url",
     "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Search Tree Warm-Ups: Find, Rebuild from Preorder, Value Equals Index",
+    "route": "/javascript/coding/js-search-tree-warm-ups",
+    "access": "premium"
   },
   {
     "tech": "javascript",
@@ -1960,6 +2009,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Transitive Dependency and Odd Cycle Detection",
     "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Trapping Rain Water",
+    "route": "/javascript/coding/js-trapping-rain-water",
     "access": "premium"
   },
   {
@@ -2273,6 +2329,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "How would you design a web app that supports several languages?",
+    "route": "/javascript/trivia/web-app-several-languages",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "How would you find out why a website loads as a blank page?",
     "route": "/javascript/trivia/js-blank-page-on-load",
     "access": "free"
@@ -2408,6 +2471,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Passing by value vs passing by reference in JavaScript",
     "route": "/javascript/trivia/js-passing-by-value-and-by-reference",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Path parameter or query parameter: where does a value belong in a URL?",
+    "route": "/javascript/trivia/http-path-vs-query-parameters",
     "access": "free"
   },
   {
@@ -2555,6 +2625,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What are the options (attributes) in a cookie?",
     "route": "/javascript/trivia/js-cookie-options",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What are the SOLID principles, and which ones does your frontend code follow?",
+    "route": "/javascript/trivia/js-solid-principles",
     "access": "free"
   },
   {
@@ -2917,6 +2994,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React List from a REST and a GraphQL Endpoint: Fill In the Missing Parts",
+    "route": "/react/coding/react-rest-and-graphql-list",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Login Form: Validation, One Request at a Time and a Clear Error",
+    "route": "/react/coding/react-login-form",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React Snake Game (Grid + Food + Collision)",
     "route": "/react/coding/react-snake-game",
     "access": "free"
@@ -3108,6 +3199,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the difference between state and props in React?",
     "route": "/react/trivia/react-mixing-state-and-props-responsibilities",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What is the entry point of a React app, and how do you add React to an existing page?",
+    "route": "/react/trivia/react-entry-point-createroot",
     "access": "free"
   },
   {

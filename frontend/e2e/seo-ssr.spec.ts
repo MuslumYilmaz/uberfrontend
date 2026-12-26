@@ -25,6 +25,8 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   coinbase: 'Reported once, in 2025',
   visa: 'Reported by 2 candidates, in 2024 and 2026',
   deel: 'Reported by 12 candidates, in 2022, 2023, 2024 and 2025',
+  'goldman-sachs': 'Reported by 15 candidates, in 2020, 2021, 2022, 2024 and 2025',
+  expedia: 'Reported once, in 2026',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -1647,6 +1649,61 @@ const AUTHORED_GUIDE_CASES = [
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl:
       'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
+  },
+  {
+    label: 'Goldman Sachs',
+    path: '/companies/goldman-sachs/preview',
+    title: 'Goldman Sachs Frontend Interview Questions (29 Reported)',
+    description:
+      'Goldman Sachs frontend interview: the CoderPad screen, the Superday, where JavaScript and React come up, and 29 reported questions from 2018 to 2026.',
+    h1: 'Goldman Sachs Frontend Interview Questions',
+    kicker: 'Goldman Sachs frontend prep guide',
+    headings: [
+      'First the coding screen, then JavaScript by hand, then your own project',
+      'Where these questions come from',
+      'questions candidates reported',
+      'A 7-day Goldman Sachs frontend interview preparation plan',
+      'Common Goldman Sachs frontend interview preparation questions',
+      'Free practice for the coding screen and the interviews after it',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who interviewed at Goldman Sachs reported these questions',
+    resources: [
+      '/javascript/coding/js-highest-average-per-name',
+      '/javascript/coding/js-create-counter',
+      '/react/trivia/react-hooks-youve-used',
+      '/react/trivia/react-entry-point-createroot',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7160822/',
+  },
+  {
+    label: 'Expedia',
+    path: '/companies/expedia/preview',
+    title: 'Expedia Frontend Interview Questions: 40 Reported + Prep Guide',
+    description:
+      'Expedia frontend interview: a React app with REST and GraphQL, a TypeScript component, algorithm rounds in India, and 40 reported questions.',
+    h1: 'Expedia Frontend Interview Questions',
+    kicker: 'Expedia frontend prep guide',
+    headings: [
+      'First React against the clock, then answers without notes, then the design of a page',
+      'Where these questions come from',
+      'questions candidates reported',
+      'A 7-day Expedia frontend interview preparation plan',
+      'Common Expedia frontend interview preparation questions',
+      'Free practice for the topics behind the questions',
+      'How this guide was made',
+    ],
+    trustFragment: 'Candidates wrote about these questions after interviews at Expedia',
+    resources: [
+      '/react/coding/react-rest-and-graphql-list',
+      '/react/coding/react-dashboard-with-filters',
+      '/javascript/trivia/http-status-codes',
+      '/react/trivia/react-stale-state-closures',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://www.teamblind.com/post/outside-prospective-how-did-it-go-qxualmqh',
   },
   {
     label: 'Notion',
@@ -4520,6 +4577,24 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-autocomplete-search-starter',
     },
     {
+      path: '/companies/goldman-sachs/preview',
+      heading: 'Goldman Sachs frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="goldman-sachs-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/7160822/',
+      practicePath: '/javascript/coding/js-highest-average-per-name',
+    },
+    {
+      path: '/companies/expedia/preview',
+      heading: 'Expedia frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="expedia-prep-faq"',
+      reportUrl: 'https://www.teamblind.com/post/outside-prospective-how-did-it-go-qxualmqh',
+      practicePath: '/react/coding/react-rest-and-graphql-list',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4532,7 +4607,7 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'intuit',
     'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
     'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando',
   ];

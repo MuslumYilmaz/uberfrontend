@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import v8 from 'node:v8';
+import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
@@ -276,6 +278,29 @@ test('revision/index readers preserve UTF-8 and newline content and reject trave
   assert.equal(reader.read('missing.txt'), null);
   assert.throws(() => reader.read('../outside'), /repository-relative/);
   assert.equal(createIndexReader(f.root).read('nested/a.txt'), reader.read('nested/a.txt'));
+});
+
+test('the walk drops the file versions it has passed', (t) => {
+  v8.setFlagsFromString('--expose-gc');
+  const collectGarbage = vm.runInNewContext('gc');
+  const f = fixture(t);
+  for (let day = 1; day <= 9; day += 1) {
+    f.write('content.json', [{ id: 'a', title: 'A', body: 'Same' }, { id: 'b', title: 'B', body: `Version ${day} `.repeat(100_000) }]);
+    f.commit(`2026-01-0${day}`);
+  }
+  const heapMb = [];
+  const result = f.resolve({
+    inventoryBuilder: (reader) => {
+      const entries = inventory(reader);
+      collectGarbage();
+      heapMb.push(process.memoryUsage().heapUsed / 2 ** 20);
+      return entries;
+    },
+  });
+  assert.equal(result.routes['/a'].lastmod, '2026-01-01');
+  assert.equal(result.routes['/b'].lastmod, '2026-01-09');
+  assert.equal(heapMb.length, 9);
+  assert.ok(heapMb[8] - heapMb[2] < 3, `The heap grew from ${heapMb[2].toFixed(1)} to ${heapMb[8].toFixed(1)} MB over six commits`);
 });
 
 test('adding a formerly missing referenced asset is a known semantic transition', (t) => {

@@ -2512,7 +2512,8 @@
     "title": "What is the difference between Grid and Flexbox, and when should each be used?",
     "technology": "css",
     "companies": [
-      "google"
+      "google",
+      "expedia"
     ],
     "difficulty": "intermediate",
     "importance": 5,

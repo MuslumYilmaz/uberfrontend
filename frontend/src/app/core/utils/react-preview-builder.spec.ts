@@ -106,4 +106,18 @@ describe('rewriteReactModuleToUMD', () => {
     expect(out[0]).toBe('const { useId: makeId } = React;');
     expect(out[4]).toBe('function App() {');
   });
+
+  it('drops the export keyword of an async function too', () => {
+    const src = [
+      'export async function loadList(): Promise<string[]> {',
+      '  return [];',
+      '}',
+      'export function App() {}',
+    ].join('\n');
+
+    const out = rewriteReactModuleToUMD(src).split('\n');
+
+    expect(out[0]).toBe('async function loadList(): Promise<string[]> {');
+    expect(out[3]).toBe('function App() {}');
+  });
 });

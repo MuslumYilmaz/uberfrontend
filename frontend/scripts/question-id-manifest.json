@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T14:00:47.546Z",
+  "generatedAt": "2026-12-26T11:32:31.429Z",
   "entries": [
     {
       "tech": "angular",
@@ -1037,6 +1037,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-counting-warm-ups",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-create-cleanup-bag",
       "file": "javascript/coding.json"
     },
@@ -1325,6 +1331,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-highest-average-per-name",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-implement-bind",
       "file": "javascript/coding.json"
     },
@@ -1391,6 +1403,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-kth-largest-number-string",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-kv-store-transactions",
       "file": "javascript/coding.json"
     },
@@ -1416,6 +1434,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-lodash-get",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-longest-palindromic-substring",
       "file": "javascript/coding.json"
     },
     {
@@ -1487,6 +1511,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-modular-power",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-named-task-scheduler",
       "file": "javascript/coding.json"
     },
@@ -1512,6 +1542,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-number-clamp",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-number-warm-ups",
       "file": "javascript/coding.json"
     },
     {
@@ -1679,6 +1715,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-search-tree-warm-ups",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-selector-polyfill-closest-2",
       "file": "javascript/coding.json"
     },
@@ -1818,6 +1860,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-timer-manager-and-dom-renderer",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-trapping-rain-water",
       "file": "javascript/coding.json"
     },
     {
@@ -2004,6 +2052,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "http-caching-basics",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "http-path-vs-query-parameters",
       "file": "javascript/trivia.json"
     },
     {
@@ -2465,6 +2519,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-solid-principles",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-spa-oauth-token-storage",
       "file": "javascript/trivia.json"
     },
@@ -2616,6 +2676,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "sse-vs-websocket-real-time",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-app-several-languages",
       "file": "javascript/trivia.json"
     },
     {
@@ -2951,6 +3017,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-login-form",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-looping-image-carousel",
       "file": "react/coding.json"
     },
@@ -3024,6 +3096,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-progress-bar-thresholds",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-rest-and-graphql-list",
       "file": "react/coding.json"
     },
     {
@@ -3234,6 +3312,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-diffing-algorithm",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-entry-point-createroot",
       "file": "react/trivia.json"
     },
     {
