@@ -1,6 +1,7 @@
 import ts from 'typescript';
+import { RecentCache } from './recent-cache.mjs';
 
-const sourceFiles = new Map();
+const sourceFiles = new RecentCache();
 
 /** Shared immutable AST reader for current files and historical source snapshots. */
 export function parseTypeScript(source, fileName = 'content.ts') {
@@ -9,6 +10,11 @@ export function parseTypeScript(source, fileName = 'content.ts') {
     sourceFiles.set(key, ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS));
   }
   return sourceFiles.get(key);
+}
+
+/** Drops the trees that nobody has read since the last call; a script that never calls it keeps them all. */
+export function dropUnusedSourceFiles() {
+  sourceFiles.rotate();
 }
 
 export function propertyNameToString(name) {
