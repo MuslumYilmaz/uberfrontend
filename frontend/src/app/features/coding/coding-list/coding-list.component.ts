@@ -2,7 +2,7 @@ import { CommonModule, Location, isPlatformBrowser } from '@angular/common';
 import { Component, PLATFORM_ID, afterNextRender, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, NavigationStart, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationStart, ParamMap, Router, RouterModule } from '@angular/router';
 
 import { InputTextModule } from 'primeng/inputtext';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -43,6 +43,7 @@ import { CodingTechKindTabsComponent } from '../../filters/coding-tech-kind-tabs
 import { AuthService } from '../../../core/services/auth.service';
 import { expandTopicsToTags, loadTopics } from '../../../core/utils/topics.util';
 import { SeoMeta, SeoService } from '../../../core/services/seo.service';
+import { SearchIndex, buildSearchIndex, searchRank } from './coding-list-search.util';
 import { buildCodingListSeoMeta } from './coding-list-seo.util';
 import { interviewPath, warmupPath } from './coding-start-paths.util';
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
@@ -98,6 +99,20 @@ type SortKey =
 /** `.fa-sort__menu` min-width and the page gutter it must keep (coding-list.component.scss). */
 const SORT_MENU_MIN_WIDTH_PX = 260;
 const SORT_MENU_EDGE_PX = 16;
+/** Address parameters that name a list. An address without any of them, a bare /coding, names no list of its own. */
+const LIST_FILTER_PARAMS = ['tech', 'kind', 'q', 'diff', 'imp', 'focus', 'topic', 'category', 'access'] as const;
+const NO_FILTERS: CodingListFilterState = {
+  searchTerm: '',
+  sliderValue: 5,
+  diffs: [],
+  impTiers: [],
+  selectedTech: null,
+  selectedKind: 'coding',
+  selectedCategory: null,
+  selectedTags: [],
+  sort: 'default',
+  tagMatchMode: 'all',
+};
 /** The visitor's "Free only" choice, kept in this browser as well as in the address (`access=free`). */
 const FREE_ONLY_STORAGE_KEY = 'fa:coding-list:free-only';
 /** The progress view (Not solved, In progress, Solved), kept in this browser: it is about this viewer, not the link. */
@@ -362,6 +377,7 @@ export class CodingListComponent implements OnInit, OnDestroy {
   private readonly prefersWarmupsFirst = inject(OnboardingService).getProfile()?.targetRole === 'junior_frontend';
   /** Essential 60 ranks by `<kind>:<id>`, read in the browser after the first render; empty until then. */
   private readonly essentialRanks$ = new BehaviorSubject<ReadonlyMap<string, number>>(new Map());
+  private readonly searchIndexes = new WeakMap<Row, SearchIndex>();
   private static _instanceCounter = 0;
   readonly instanceId = ++CodingListComponent._instanceCounter;
   mobileFiltersOpen = false;
@@ -786,13 +802,13 @@ export class CodingListComponent implements OnInit, OnDestroy {
   ]).pipe(
     map(([questions, term, diffs, tiers, companySlug, selectedTech, selectedCategory, selTags, sortKey, ranks]) => {
       if (questions === null) return null;
-      const t = (term || '').toLowerCase();
+      const rankOf = this.searchRanker(term || '');
       const isFormats = this.isFormatsMode();
 
       if (isFormats && selectedCategory === 'system') {
         const sysBase = (questions ?? []).filter((q: any) => (q as any).__sd === true);
         const sysFiltered = sysBase.filter((q: any) =>
-          this.searchRank(q, t) >= 0 &&
+          rankOf(q) >= 0 &&
           (!companySlug || ((q as any).companies ?? []).includes(companySlug)) &&
           (selTags.length === 0
             ? true
@@ -816,7 +832,7 @@ export class CodingListComponent implements OnInit, OnDestroy {
         });
         const deduped = this.dedupeFrameworkRows(sysFiltered);
         const warmupFirst = (a: any, b: any) => {
-          const byRelevance = this.searchRank(a, t) - this.searchRank(b, t);
+          const byRelevance = rankOf(a) - rankOf(b);
           if (byRelevance) return byRelevance;
 
           if (promoteDefaultStart) {
@@ -839,7 +855,7 @@ export class CodingListComponent implements OnInit, OnDestroy {
       }
 
       const filtered = (questions ?? []).filter((q: any) =>
-        this.searchRank(q, t) >= 0 &&
+        rankOf(q) >= 0 &&
 
         (diffs.length === 0 || diffs.includes(q.difficulty)) &&
 
@@ -883,7 +899,7 @@ export class CodingListComponent implements OnInit, OnDestroy {
       const essentialFirst = this.source === 'global-coding' && !isFormats && !!selectedTech
         && sortKey === 'default' && !this.prefersWarmupsFirst;
       const defaultOrder = (a: any, b: any) => {
-        const byRelevance = this.searchRank(a, t) - this.searchRank(b, t);
+        const byRelevance = rankOf(a) - rankOf(b);
         if (byRelevance) return byRelevance;
 
         if (promoteDefaultStart) {
@@ -1714,7 +1730,7 @@ export class CodingListComponent implements OnInit, OnDestroy {
     if (viewKey === 'formats') {
       if (!shouldReset) {
         // sadece reset yoksa saved state'i restore et
-        this.restoreFiltersFrom('formats');
+        this.restoreFiltersFrom('formats', this.savedFiltersFor('formats', qp));
       }
 
       if (categoryFromUrl) {
@@ -1763,9 +1779,8 @@ export class CodingListComponent implements OnInit, OnDestroy {
     }
 
     // ---------- TECH VIEW (/coding) ----------
-    const allSaved = shouldReset ? {} as any : this.listState.globalCodingState;
-    const saved = allSaved[viewKey];
-    const restoredFromState = !!saved && !shouldReset;
+    const saved = shouldReset ? null : this.savedFiltersFor(viewKey, qp);
+    const restoredFromState = !!saved;
 
     // Search term + slider
     const qFromUrl = qp.get('q');
@@ -1807,7 +1822,7 @@ export class CodingListComponent implements OnInit, OnDestroy {
       this.impTiers$.next([...saved.impTiers]);
     }
 
-    if (saved && !shouldReset) {
+    if (saved) {
       this.selectedTags$.next([...saved.selectedTags]);
       this.sort$.next(saved.sort);
       this.tagMatchMode = saved.tagMatchMode;
@@ -1825,10 +1840,9 @@ export class CodingListComponent implements OnInit, OnDestroy {
 
     // A URL names kind only for concepts (`?kind=trivia`), so a link that sets any other filter means the coding
     // list, whichever kind this visitor last had open.
-    const linkNamesFilters = ['tech', 'q', 'diff', 'imp', 'focus', 'topic', 'category', 'access'].some((k) => qp.get(k) !== null);
     if (kindFromUrl) {
       this.selectedKind$.next(this.normalizeSelectedKind(kindFromUrl));
-    } else if (shouldReset || linkNamesFilters) {
+    } else if (shouldReset || this.namesAList(qp)) {
       this.selectedKind$.next('coding');
     }
     if (qp.get('access') === 'free') this.setFreeOnly(true);
@@ -1858,16 +1872,13 @@ export class CodingListComponent implements OnInit, OnDestroy {
     // If we restored from persisted state and the URL is "plain /coding",
     // sync the full filter set into the URL once (replaceUrl) so refresh/share works.
     if (this.source === 'global-coding' && viewKey === 'tech' && restoredFromState) {
-      const hasAnyExplicitFilter = ['tech', 'kind', 'q', 'diff', 'imp', 'focus', 'topic', 'category', 'access']
-        .some((k) => qp.get(k) !== null);
-
       const tech = this.selectedTech$.value;
       const kind = this.selectedKind$.value;
       const q = (this.searchTerm || '').trim();
       const diffs = this.diffs$.value;
       const imps = this.impTiers$.value;
 
-      if (!hasAnyExplicitFilter) {
+      if (!this.namesAList(qp)) {
         const queryParams: Record<string, any> = {
           tech: tech ?? null,
           kind: kind !== 'coding' ? kind : null,
@@ -2108,16 +2119,32 @@ export class CodingListComponent implements OnInit, OnDestroy {
     return '';
   }
 
-  /**
-   * How a row answers a lowercase search term: 0 when its title has the term, 1 when only a tag or its description
-   * has it, -1 when nothing does. Title matches sort first. An empty term matches every row.
-   */
-  private searchRank(q: Question, rawTerm: string): number {
-    const term = rawTerm.trim();
-    if (!term) return 0;
-    if ((q.title || '').toLowerCase().includes(term)) return 0;
-    if ((q.tags || []).some((tag) => String(tag || '').toLowerCase().includes(term))) return 1;
-    return this.descriptionText(q).toLowerCase().includes(term) ? 1 : -1;
+  /** Ranks the rows for one search text (see `searchRank`), each row once: the filter and the sort both ask. */
+  private searchRanker(term: string): (q: Row) => number {
+    const ranks = new Map<Row, number>();
+    return (q) => {
+      let rank = ranks.get(q);
+      if (rank === undefined) {
+        rank = term.trim() ? searchRank(this.searchIndexOf(q), term) : 0;
+        ranks.set(q, rank);
+      }
+      return rank;
+    };
+  }
+
+  private searchIndexOf(q: Row): SearchIndex {
+    let index = this.searchIndexes.get(q);
+    if (!index) {
+      const tech = q.tech ?? q.technology;
+      index = buildSearchIndex({
+        title: q.title || '',
+        tags: (q.tags || []).map((tag) => String(tag || '')),
+        description: this.descriptionText(q),
+        also: q.__sd ? 'system design' : (tech === 'javascript' ? 'javascript js' : tech),
+      });
+      this.searchIndexes.set(q, index);
+    }
+    return index;
   }
 
   private decodeHtmlEntities(value: string): string {
@@ -2868,10 +2895,42 @@ export class CodingListComponent implements OnInit, OnDestroy {
     this.debug('saveFiltersTo', { view, snapshot });
   }
 
-  private restoreFiltersFrom(view: ViewMode) {
+  private namesAList(qp: ParamMap): boolean {
+    return LIST_FILTER_PARAMS.some((param) => qp.get(param) !== null);
+  }
+
+  /**
+   * What this address brings back of the filters the visitor left here. A bare /coding returns to that list, and so
+   * does the address the list had then (a reload, browser Back). A link that names another list shows that list, so
+   * only the order stays. A search text comes back only with an address that has it: weeks later an old one would
+   * empty the list behind a link that promises something else.
+   */
+  private savedFiltersFor(view: ViewMode, qp: ParamMap): CodingListFilterState | null {
+    const saved = this.listState.globalCodingState[view];
+    if (!saved) return null;
+    if (!this.namesAList(qp)) return { ...saved, searchTerm: '' };
+    return this.isAddressOf(view, saved, qp) ? saved : { ...NO_FILTERS, sort: saved.sort };
+  }
+
+  /** Whether the address is the one the list had with these filters. Tags are in no address, nor most of `formats`. */
+  private isAddressOf(view: ViewMode, saved: CodingListFilterState, qp: ParamMap): boolean {
+    if (qp.get('topic') || qp.get('focus')) return false;
+    const listed = (values: readonly string[]) => values.map((value) => value.trim()).filter(Boolean).sort().join(',');
+    const inAddress = (param: string) => listed((qp.get(param) ?? '').split(','));
+    const sameSearch = (qp.get('q') ?? '').trim() === saved.searchTerm.trim();
+    const sameKind = this.normalizeSelectedKind(qp.get('kind')) === this.normalizeSelectedKind(saved.selectedKind);
+    if (view === 'formats') {
+      return sameSearch && sameKind && (qp.get('category') ?? '') === (saved.selectedCategory ?? '');
+    }
+    return sameSearch && sameKind
+      && (qp.get('tech') ?? '').toLowerCase() === (saved.selectedTech ?? '')
+      && inAddress('diff') === listed(saved.diffs)
+      && inAddress('imp') === listed(saved.impTiers);
+  }
+
+  private restoreFiltersFrom(view: ViewMode, saved = this.listState.globalCodingState[view]) {
     if (this.source !== 'global-coding') return;
 
-    const saved = this.listState.globalCodingState[view];
     this.debug('restoreFiltersFrom: start', { view, hasSaved: !!saved, saved });
 
     if (!saved) {
