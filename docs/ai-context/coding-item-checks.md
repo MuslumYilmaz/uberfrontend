@@ -97,6 +97,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - Anything mounted in an effect needs a `waitForCount` first.
   - Given code that resets state in a mount effect wipes what the first step typed. Use the set-state-during-render pattern instead.
 - **No `requestAnimationFrame`** guarantee in the frame. Ask for timers.
+- **Loops.** A loop that runs for 1 s without giving the page a turn throws an error that names its line, in the preview and in the checks (`src/app/core/utils/preview-loop-guard.ts`). Given code and solutions have to stay well below that.
 - **Scrolling.** A scroll box needs a CSS `min-width`, or it has no scrollable overflow in a 1 px frame. The `scroll` step sets `top`/`left` and dispatches `scroll` itself.
 - **Scroll bars** take 15 to 17 px on Windows, on Linux and on a Mac with a mouse, and none in our headless runs, which hide them. A React or Vue preview always scrolls a little (`body` is 100% high and has 16 px of margin), so everything as wide as the page is narrower there.
   - Do not give such a width in pixels: compare with another element (`expectBox` with `left: 0`, then `expectCentered` with `axis: 'x'`), or let a `max-width` decide in a wider `viewport`. A check that wanted 408 px in a 440 px window failed every solution on Windows, ours too (12-25).
