@@ -1170,6 +1170,7 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-never-resolves.ts', file: 'src/createDialog.ts', fails: ['dialog-confirm', 'dialog-dismiss'] },
   { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-focus-stays.ts', file: 'src/createDialog.ts', fails: ['dialog-focus'] },
   { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-focus-lost.ts', file: 'src/createDialog.ts', fails: ['dialog-focus'] },
+  { framework: 'vue', id: 'vue-issue-list-merge-request-review', premium: true, fixture: 'vue-issue-list-reloads-on-label.vue', fails: ['mr-review-filter-keeps-list'] },
   { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-lone-zero-kept.tsx', fails: ['calc-types-digits'] },
   { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-second-point.tsx', fails: ['calc-decimal-point'] },
   { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-bare-point.tsx', fails: ['calc-decimal-point', 'calc-equals-once', 'calc-clear', 'calc-error-state', 'calc-typing-limit-zero'] },

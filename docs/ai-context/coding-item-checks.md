@@ -124,6 +124,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - A given hook built on `useSyncExternalStore` breaks correct solutions that set state during render. Give stores as `useState` plus a subscription in an effect.
   - Effects run children first. An App effect that clears what a child's effect set uses a stale closure; name the symptom on the page if a check covers it.
   - `<input type="number" max>` blocks submitting out-of-range values, so a clamping task must not set `max`.
+  - Given code that loads twice on start ends the loading text of a click made between the two answers. A check with one click then passed the starter by timing, in about half the runs (12-26). Let the check click twice: no answer from the start is left at the second click.
 - **Pressure mode** opens only with at most 6 rounds and at most 6 checks in total (`pressure-mode.service.ts`). The catalog list has no cap, so merge the last rounds. `PressureFlowContract.checkCounts` is cumulative per round.
 - **Review mode** (`reviewModeAsset`, a file under `cdn/questions/review-modes/`) opens a task on something to judge in writing before the workspace unlocks. `framework-content-regressions.test.mjs` holds each format to its rules.
   - `review` is a merge request, `find` is plain JavaScript read without running it, `changes` is what an AI assistant did for one request, each change accepted, fixed or rejected, and `pulls` is a set of open pull requests, each with an AI reviewer's comment, approved or blocked.
