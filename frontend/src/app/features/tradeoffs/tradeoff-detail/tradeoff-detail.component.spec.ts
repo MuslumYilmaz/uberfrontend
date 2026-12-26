@@ -449,11 +449,13 @@ describe('TradeoffDetailComponent', () => {
     expect(progress.markCompleted).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the record of an account that has already completed the battle', async () => {
+  it('saves the choice a guest made last, also for an account that completed the battle with another one', async () => {
     TestBed.inject(GuestSaveService).remember('tradeoff-battle', 'context-vs-zustand-vs-redux', 'context');
-    progress.getRecord.and.returnValue({
+    const saved = {
       started: true, completed: true, analysisRevealed: true, lastPlayedAt: '2026-03-21T10:05:00.000Z', selectedOptionId: 'zustand',
-    });
+    };
+    progress.getRecord.and.returnValue(saved);
+    progress.markCompleted.and.callFake((_id, { selectedOptionId = '' }) => ({ ...saved, selectedOptionId }));
     authUser.set({ _id: 'user-1' });
     routeData$.next({ tradeoffBattleDetail: resolvedDetail });
     const fixture = TestBed.createComponent(TradeoffDetailComponent);
@@ -461,8 +463,9 @@ describe('TradeoffDetailComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.selectedOptionId()).toBe('zustand');
-    expect(progress.markCompleted).not.toHaveBeenCalled();
+    expect(progress.markCompleted).toHaveBeenCalledOnceWith('context-vs-zustand-vs-redux', { selectedOptionId: 'context' });
+    expect(fixture.componentInstance.selectedOptionId()).toBe('context');
+    expect(fixture.componentInstance.completed()).toBeTrue();
     expect(sessionStorage.getItem('fa:guest-save:v1')).toBeNull();
   });
 

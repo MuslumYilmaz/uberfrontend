@@ -184,13 +184,15 @@ export class TradeoffDetailComponent {
     if (battle) this.guestSave.remember('tradeoff-battle', battle.meta.id, this.selectedOptionId());
   }
 
-  /** The account's record; a completion asked for as a guest is written to it here, once, with the choice made then. */
+  /**
+   * The account's record; a completion asked for as a guest is written to it here, once. The choice made then counts,
+   * also over an earlier one: so does every new choice of someone signed in.
+   */
   private openRecord(id: string): TradeoffBattleProgressRecord {
-    const record = this.progress.getRecord(id);
     const asked = this.renderedUser() ? this.guestSave.take('tradeoff-battle', id) : null;
-    return asked && !record.completed
+    return asked
       ? this.progress.markCompleted(id, { selectedOptionId: asked.selectedOptionId })
-      : record;
+      : this.progress.getRecord(id);
   }
 
   completionLabel(): string {

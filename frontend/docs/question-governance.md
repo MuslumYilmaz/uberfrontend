@@ -55,7 +55,7 @@ The prompt says that an account saves the result, so it does. A guest who signs 
 
 - the tab keeps a note of the item (`fa:guest-save:v1` in session storage, `GuestSaveService`), for at most 30 minutes
 - back on the item with an account, its page takes the note once and sends the normal authenticated completion
-- an item the account has already solved is not sent again
+- an item the account has already solved is not sent again; a trade-off battle takes the choice made last, as it does for someone signed in
 - nothing else a guest did is carried over, and signing in from anywhere else leaves no note
 
 The authenticated completion flow under `/api/activity/*` is the only canonical write path for gamification state.
