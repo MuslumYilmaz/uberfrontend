@@ -22,6 +22,8 @@ Decided on 2026-12-25: Visa's mark is a wide wordmark, which is small inside the
 
 Checked on 2026-12-25: Simple Icons 16.36.0 has no Deel mark, so Deel keeps a monogram.
 
+Added on 2026-12-25: `expedia.svg`, from Simple Icons 16.36.0 (CC0 1.0). Its Goldman Sachs mark is the wordmark on two lines, which does not read at the 22-pixel logo size, so Goldman Sachs keeps a monogram.
+
 Waymo, JPMorgan Chase, Agoda, Anduril, Capital One and CrowdStrike have no mark in these sets and keep a monogram. Walmart (its brand center forbids use without written consent) and ServiceNow (Simple Icons lists it as permission required) keep a monogram on purpose.
 
 Licence notices for the two MIT marks:

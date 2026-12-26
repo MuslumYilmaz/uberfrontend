@@ -147,6 +147,14 @@ const publicCopyCases = [
     expected: 'What to do with one evening, three evenings or a week',
   },
   {
+    path: '/companies/goldman-sachs/preview',
+    expected: 'First the coding screen, then JavaScript by hand, then your own project',
+  },
+  {
+    path: '/companies/expedia/preview',
+    expected: 'First React against the clock, then answers without notes, then the design of a page',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

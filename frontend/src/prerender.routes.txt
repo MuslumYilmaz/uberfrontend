@@ -105,7 +105,9 @@
 /companies/disney/preview
 /companies/doordash/preview
 /companies/elevenlabs/preview
+/companies/expedia/preview
 /companies/gitlab/preview
+/companies/goldman-sachs/preview
 /companies/google/preview
 /companies/intuit/preview
 /companies/jpmorgan/preview
@@ -284,6 +286,7 @@
 /javascript/coding/js-compose
 /javascript/coding/js-concurrency-map-limit
 /javascript/coding/js-count-vowels
+/javascript/coding/js-counting-warm-ups
 /javascript/coding/js-create-cleanup-bag
 /javascript/coding/js-create-counter
 /javascript/coding/js-create-deferred-promise
@@ -332,6 +335,7 @@
 /javascript/coding/js-group-by
 /javascript/coding/js-group-equivalence-classes
 /javascript/coding/js-hash-map-class
+/javascript/coding/js-highest-average-per-name
 /javascript/coding/js-implement-bind
 /javascript/coding/js-implement-instanceof
 /javascript/coding/js-implement-new
@@ -343,11 +347,13 @@
 /javascript/coding/js-k-diff-pairs-and-longest-run
 /javascript/coding/js-keypad-steps-and-square-points
 /javascript/coding/js-keypad-words-and-letter-case
+/javascript/coding/js-kth-largest-number-string
 /javascript/coding/js-kv-store-transactions
 /javascript/coding/js-landing-and-meeting-times
 /javascript/coding/js-linked-list-merge-and-reverse
 /javascript/coding/js-linked-list-toolkit
 /javascript/coding/js-lodash-get
+/javascript/coding/js-longest-palindromic-substring
 /javascript/coding/js-longest-substring-without-repeating
 /javascript/coding/js-matrix-class
 /javascript/coding/js-matrix-diagonals-and-most-ones
@@ -359,11 +365,13 @@
 /javascript/coding/js-memoize-function
 /javascript/coding/js-merge-sorted-arrays
 /javascript/coding/js-min-stack-and-sort-a-stack
+/javascript/coding/js-modular-power
 /javascript/coding/js-named-task-scheduler
 /javascript/coding/js-nested-list-iterator
 /javascript/coding/js-next-greater-and-daily-temperatures
 /javascript/coding/js-next-word-predictor
 /javascript/coding/js-number-clamp
+/javascript/coding/js-number-warm-ups
 /javascript/coding/js-object-create
 /javascript/coding/js-once
 /javascript/coding/js-palindrome-check
@@ -391,6 +399,7 @@
 /javascript/coding/js-run-with-perf-budget
 /javascript/coding/js-safe-json-parse
 /javascript/coding/js-sanitize-href-url
+/javascript/coding/js-search-tree-warm-ups
 /javascript/coding/js-selector-polyfill-closest-2
 /javascript/coding/js-selector-polyfill-matches-1
 /javascript/coding/js-selector-polyfill-qsa-3
@@ -415,6 +424,7 @@
 /javascript/coding/js-throttle
 /javascript/coding/js-timer-manager
 /javascript/coding/js-timer-manager-and-dom-renderer
+/javascript/coding/js-trapping-rain-water
 /javascript/coding/js-tree-path-between-nodes
 /javascript/coding/js-tree-right-view-and-deepest-leaves
 /javascript/coding/js-trim-by-hand
@@ -447,6 +457,7 @@
 /javascript/trivia/content-delivery-caching-strategies-streaming
 /javascript/trivia/debounce-vs-throttle-search-input
 /javascript/trivia/http-caching-basics
+/javascript/trivia/http-path-vs-query-parameters
 /javascript/trivia/http-status-codes
 /javascript/trivia/js-angular-vs-react-vs-vue
 /javascript/trivia/js-argument-passing-object-mutation-output
@@ -523,6 +534,7 @@
 /javascript/trivia/js-separation-of-concerns-single-file-components
 /javascript/trivia/js-service-workers-modern-web-apis
 /javascript/trivia/js-shallow-vs-deep-copy
+/javascript/trivia/js-solid-principles
 /javascript/trivia/js-spa-oauth-token-storage
 /javascript/trivia/js-spread-vs-rest-parameters
 /javascript/trivia/js-static-vs-dynamic-typing
@@ -549,6 +561,7 @@
 /javascript/trivia/js-xss-dom-sinks
 /javascript/trivia/prompt-engineering-frontend
 /javascript/trivia/sse-vs-websocket-real-time
+/javascript/trivia/web-app-several-languages
 /javascript/trivia/web-performance-optimize-load-time
 /legal
 /legal/cookies
@@ -614,6 +627,7 @@
 /react/coding/react-live-delivery-tracking-sse
 /react/coding/react-live-task-list
 /react/coding/react-living-room-home
+/react/coding/react-login-form
 /react/coding/react-looping-image-carousel
 /react/coding/react-memory-card-game
 /react/coding/react-minesweeper
@@ -627,6 +641,7 @@
 /react/coding/react-pagination-table
 /react/coding/react-poll-percentages
 /react/coding/react-progress-bar-thresholds
+/react/coding/react-rest-and-graphql-list
 /react/coding/react-role-aware-routes
 /react/coding/react-schema-form-submit
 /react/coding/react-seat-picker
@@ -663,6 +678,7 @@
 /react/trivia/react-default-vs-named-exports-runtime-break
 /react/trivia/react-derived-state-anti-pattern
 /react/trivia/react-diffing-algorithm
+/react/trivia/react-entry-point-createroot
 /react/trivia/react-error-boundaries-what-they-solve
 /react/trivia/react-fiber-scheduling
 /react/trivia/react-fragments-dom-and-reconciliation
