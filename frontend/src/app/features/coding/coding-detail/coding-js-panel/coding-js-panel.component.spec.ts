@@ -1115,8 +1115,7 @@ describe('CodingJsPanelComponent', () => {
 
   it('resets to starter state when no solution draft snapshot exists', async () => {
     const codeStoreStub = {
-      resetJsBothAsync: jasmine.createSpy('resetJsBothAsync').and.resolveTo(undefined),
-      saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
+      resetJsLangAsync: jasmine.createSpy('resetJsLangAsync').and.resolveTo(undefined),
     };
 
     const component = TestBed.runInInjectionContext(
@@ -1143,8 +1142,8 @@ describe('CodingJsPanelComponent', () => {
     expect(component.canRevertToUserCode()).toBeFalse();
     expect(component.restoredFromStorage()).toBeFalse();
     expect(component.restoreDismissed()).toBeTrue();
-    expect(codeStoreStub.resetJsBothAsync).toHaveBeenCalled();
-    expect(codeStoreStub.saveJsAsync).toHaveBeenCalled();
+    expect(component.editorContent()).toBe('export default function noop() {}');
+    expect(codeStoreStub.resetJsLangAsync).toHaveBeenCalledOnceWith(jasmine.any(String), 'js', 'export default function noop() {}');
   });
 
   it('keeps rationale highlights visible when code is canonical even if viewingSolution is false', () => {
@@ -1760,7 +1759,7 @@ describe('CodingJsPanelComponent', () => {
       getJsForLangAsync: jasmine.createSpy('getJsForLangAsync').and.resolveTo(''),
       saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
       setLastLangAsync: jasmine.createSpy('setLastLangAsync').and.resolveTo(undefined),
-      resetJsBothAsync: jasmine.createSpy('resetJsBothAsync').and.resolveTo(undefined),
+      resetJsLangAsync: jasmine.createSpy('resetJsLangAsync').and.resolveTo(undefined),
     };
   }
 
@@ -2004,6 +2003,29 @@ describe('CodingJsPanelComponent', () => {
       expect(panel.editorContent()).toBe(own);
       expect(showsBanner(panel)).toBeFalse();
       panel.ngOnDestroy();
+    });
+
+    it('stays in the language that is not on screen when the other one goes back to its starter', async () => {
+      const ownTs = 'export default function f(): string { return "mine in TypeScript"; }';
+      const ownTests = "test('mine', () => {});";
+      const panel = await openTask();
+      type(panel, own);
+      await panel.setLanguage('ts');
+      type(panel, ownTs);
+      panel['_hydrating'] = false;
+      panel.onTestsChange(ownTests);
+      await panel.setLanguage('js');
+      await panel.resetToDefault();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', question.starterCode]);
+      panel.ngOnDestroy();
+
+      const again = await openTask();
+      expect([again.jsLang(), again.editorContent()]).toEqual(['ts', ownTs]);
+      expect(again.testCode()).toBe(ownTests);
+      await again.setLanguage('js');
+      expect(again.editorContent()).toBe(question.starterCode);
+      again.ngOnDestroy();
+      clearTestsDraft(storageKey);
     });
 
     for (const from of ['the banner of the latest draft', 'the older draft']) {

@@ -45,7 +45,7 @@ describe('CodeStorageService JS save guards', () => {
         initial: '', restored: true,
       });
 
-      await restoredService.resetJsBothAsync(qid);
+      await restoredService.resetJsLangAsync(qid, lang, 'const starter = true;');
       expect(await restoredService.getJsLangStateAsync(qid, lang)).toEqual({
         code: 'const starter = true;', baseline: 'const starter = true;', dirty: false, hasUserCode: true,
       });

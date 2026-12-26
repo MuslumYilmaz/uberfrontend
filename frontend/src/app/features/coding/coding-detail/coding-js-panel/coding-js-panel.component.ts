@@ -578,16 +578,22 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     this.endHydrationSoon();
   }
 
+  /** Puts the open language back to its starter code and tests. What the other language holds stays as it is. */
   async resetToDefault(): Promise<void> {
     const q = this.question;
     if (!q) return;
+    const lang = this.jsLang();
+    const currentStarter = this.startersForBoth(q)[lang];
     this.cancelPendingPersist();
+    const inOtherLang = (item: JsDraftCode) => item.lang !== lang;
+    const keptElsewhere = this.beforeSolution().filter(inOtherLang);
+    const loadedElsewhere = this.loadedSolution.filter(inOtherLang);
     this.clearSolutionDraftSnapshot();
+    this.beforeSolution.set(keptElsewhere);
+    this.loadedSolution = loadedElsewhere;
+    this.persistSolutionDraftSnapshot();
     if (this.disablePersistence) {
-      const { js: starterJs, ts: starterTs } = this.startersForBoth(q);
-      this.volatileBuffers = { js: starterJs, ts: starterTs };
-      const lang = this.jsLang();
-      const currentStarter = (lang === 'ts') ? starterTs : starterJs;
+      this.volatileBuffers[lang] = currentStarter;
       this.editorContent.set(currentStarter);
       this.testCode.set(this.pickTests(q as any, lang));
       this.restoredFromStorage.set(false);
@@ -603,33 +609,23 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     const storageKey = this.storageKeyFor(q);
     if (!storageKey) return;
 
-    const lang = this.jsLang();
-    const { js: starterJs, ts: starterTs } = this.startersForBoth(q);
-
-    // 1) Persist fresh baselines + code for BOTH languages in LS and IDB
-    await this.codeStore.resetJsBothAsync(storageKey, { js: starterJs, ts: starterTs });
-
-    // 2) Hydrate editor with the active language's starter
-    const currentStarter = (lang === 'ts') ? starterTs : starterJs;
+    await this.codeStore.resetJsLangAsync(storageKey, lang, currentStarter);
     this.editorContent.set(currentStarter);
 
-    // 3) Ensure per-lang record exists and last write wins (bypass guards)
-    await this.codeStore.saveJsAsync(storageKey, currentStarter, lang, { force: true });
-
-    // 3b) Edited tests go back to the canonical ones for both languages
+    // Edited tests go back to the canonical ones
     this.cancelPendingTestsPersist();
-    clearTestsDraft(storageKey);
+    clearTestsDraft(storageKey, lang);
     this.testCode.set(this.pickTests(q as any, lang));
 
-    // 4) Banner & UI state
+    // Banner & UI state
     this.restoredFromStorage.set(false); // no user divergence after a clean reset
     this.restoreDismissed.set(true);     // hide the banner immediately
     this.exitSolutionMode();
 
-    // 5) Notify parent listeners
+    // Notify parent listeners
     this.codeChange.emit({ lang, code: currentStarter });
 
-    // 6) Optional: clear local test/console state for a clean slate
+    // Clear local test/console state for a clean slate
     this.hasRunTests.set(false);
     this.testResults.set([]);
     this.consoleEntries.set([]);
