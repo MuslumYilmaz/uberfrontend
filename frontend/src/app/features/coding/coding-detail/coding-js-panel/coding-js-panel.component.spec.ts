@@ -1,6 +1,6 @@
 import { PLATFORM_ID } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { NEVER, of } from 'rxjs';
 import { CodeStorageService } from '../../../../core/services/code-storage.service';
 import { ExperimentService } from '../../../../core/services/experiment.service';
 import { DecisionGraphService } from '../../../../core/services/decision-graph.service';
@@ -447,6 +447,35 @@ describe('CodingJsPanelComponent', () => {
     expect(codeStoreStub.setLastLangAsync).toHaveBeenCalledWith('js-no-starter-seed@v1', 'js');
   });
 
+  it('saves what is typed while the decision graph of the task is still on its way', fakeAsync(() => {
+    decisionGraphService.load.and.returnValue(NEVER);
+    const codeStoreStub = {
+      getJsAsync: jasmine.createSpy('getJsAsync').and.resolveTo(null),
+      cloneJsBundleAsync: jasmine.createSpy('cloneJsBundleAsync').and.resolveTo(false),
+      setJsBaselineAsync: jasmine.createSpy('setJsBaselineAsync').and.resolveTo(undefined),
+      getJsLangStateAsync: jasmine.createSpy('getJsLangStateAsync').and.resolveTo({ code: '', baseline: '', dirty: false, hasUserCode: false }),
+      getLastLang: jasmine.createSpy('getLastLang').and.resolveTo(null),
+      setLastLangAsync: jasmine.createSpy('setLastLangAsync').and.resolveTo(undefined),
+      saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
+    };
+    const component = TestBed.runInInjectionContext(
+      () => new CodingJsPanelComponent(codeStoreStub as any),
+    );
+    component.disablePersistence = false;
+    component.question = {
+      id: 'js-slow-graph', contentVersion: 'v1', starterCode: 'const starter = 1;', tests: '', decisionGraphAsset: 'graph.json',
+    } as any;
+
+    void component.initFromQuestion();
+    tick(40); // the two frames in which the editor takes over the code
+    expect(decisionGraphService.load).toHaveBeenCalled();
+    expect(component.editorContent()).toBe('const starter = 1;');
+    component.onCodeChange('const mine = 2;');
+    tick(200);
+
+    expect(codeStoreStub.saveJsAsync).toHaveBeenCalledWith('js-slow-graph@v1', 'const mine = 2;', 'js', { allowEmpty: true });
+  }));
+
   it('keeps JS and TS buffers isolated when switching into an empty target language', async () => {
     const codeStoreStub = {
       getJsForLangAsync: jasmine.createSpy('getJsForLangAsync').and.resolveTo(''),
@@ -491,6 +520,29 @@ describe('CodingJsPanelComponent', () => {
     );
     expect(codeStoreStub.setLastLangAsync).toHaveBeenCalledWith('js-buffer-isolation@v1', 'ts');
   });
+
+  it('keeps what is typed right after a language switch, while the language is still being recorded', fakeAsync(() => {
+    const codeStoreStub = {
+      getJsForLangAsync: jasmine.createSpy('getJsForLangAsync').and.resolveTo('const stored: number = 1;'),
+      saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
+      setLastLangAsync: jasmine.createSpy('setLastLangAsync').and.returnValue(new Promise<void>(() => { })),
+    };
+    const component = TestBed.runInInjectionContext(
+      () => new CodingJsPanelComponent(codeStoreStub as any),
+    );
+    component.disablePersistence = false;
+    component.question = { id: 'js-slow-switch', contentVersion: 'v1', starterCode: '', starterCodeTs: '', tests: '', testsTs: '' } as any;
+    (component as any)._hydrating = false;
+
+    void component.setLanguage('ts');
+    tick(40); // the two frames in which the editor takes over the stored code
+    expect(component.editorContent()).toBe('const stored: number = 1;');
+    component.onCodeChange('const typed: number = 2;');
+    tick(200);
+
+    expect(component.editorContent()).toBe('const typed: number = 2;');
+    expect(codeStoreStub.saveJsAsync).toHaveBeenCalledWith('js-slow-switch@v1', 'const typed: number = 2;', 'ts', { allowEmpty: true });
+  }));
 
   it('ignores stale async init results from an older JS question', async () => {
     const oldJsState = deferred<{ code: string; baseline: string; dirty: boolean; hasUserCode: boolean }>();

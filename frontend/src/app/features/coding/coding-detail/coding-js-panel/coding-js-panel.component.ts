@@ -1237,14 +1237,14 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
 
     this.restoreSolutionDraftSnapshot(storageKey);
     this.loadAssistStateForQuestion(q);
+
+    // End hydration before the request below: what is typed in the meantime counts.
+    this.endHydrationSoon(initToken, q);
     await this.loadDecisionGraphForCurrentCode(q, preferred, initial);
     if (!this.isActiveInit(initToken, q)) return;
 
     // Nudge Monaco once the first frame is ready (prevents first-frame squiggles)
     queueMicrotask(() => window.dispatchEvent(new Event('resize')));   // NEW
-
-    // End hydration on next tick
-    this.endHydrationSoon(initToken, q);
   }
 
   private isActiveInit(initToken: number, q: Question): boolean {
@@ -1723,10 +1723,10 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     // Only now flip the language so Monaco sees consistent (lang, code) at once
     this.jsLang.set(next);
     this.langChange.emit(next);
-    await this.codeStore.setLastLangAsync(storageKey, next);
 
-    // End hydration
+    // End hydration before the write below: what is typed in the meantime counts.
     this.endHydrationSoon();
+    await this.codeStore.setLastLangAsync(storageKey, next);
   }
 
   /* ---------- Handlers ---------- */
