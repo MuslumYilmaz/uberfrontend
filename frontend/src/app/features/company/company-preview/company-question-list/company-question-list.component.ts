@@ -347,9 +347,10 @@ export class CompanyQuestionListComponent {
     return `${first} The others show their topic and what is behind the lock; Premium opens ${locked === 1 ? 'the one still locked' : `all ${locked} still locked`}.`;
   });
 
+  /** The process may cite a newer account that names no question, so the line speaks of the question. */
   readonly freshness = computed(() => {
     const newest = this.summary().newestAccount;
-    return newest ? `Newest account ${month(newest)}` : '';
+    return newest ? `Newest question ${month(newest)}` : '';
   });
 
   /** The free unlock explained once, above the rows, for a reader without Premium. */
