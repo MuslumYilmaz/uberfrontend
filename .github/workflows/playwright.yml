@@ -189,18 +189,20 @@ jobs:
           retention-days: 7
 
   e2e-framework-catalog:
-    name: Playwright Framework Catalog (${{ matrix.shard }}/5)
+    name: Playwright Framework Catalog (${{ matrix.shard }}/6)
     runs-on: ubuntu-24.04  # Playwright 1.57 cannot install browsers on ubuntu-26.04, which ubuntu-latest became on 2026-10-22
     # Moved out of Playwright Critical: every framework task's official solution and known wrong solutions against its
     # checks, so the suite runs beside Critical instead of after it. The cases outgrew one job at 717 (2026-12-01), three
     # shards at 1,079 (2026-12-21) and four at 1,370 (2026-12-25): each time a slower runner reached the time limit with
-    # no failed case. 80 cases take 6 to 12 minutes, depending on the runner, and the steps before them about 7, so add a
-    # shard before one holds more than about 300 cases.
+    # no failed case. Six shards since 1,458 (2026-12-26): the slowest cases sit together in the list, so the fourth of
+    # five shards came within 3 minutes of the limit while the others took 29 to 40. 80 cases take 6 to 15 minutes,
+    # depending on the runner and the tasks, and the steps before them about 7, so add a shard before one holds more than
+    # about 250 cases.
     timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5]
+        shard: [1, 2, 3, 4, 5, 6]
     defaults:
       run:
         working-directory: frontend
@@ -234,7 +236,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run canonical framework solution catalog
-        run: npm run test:e2e:framework-catalog:prod -- --shard=${{ matrix.shard }}/5
+        run: npm run test:e2e:framework-catalog:prod -- --shard=${{ matrix.shard }}/6
         env:
           CI: true
 
