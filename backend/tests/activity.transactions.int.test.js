@@ -353,8 +353,9 @@ describe('activity routes inside a transaction', () => {
         const completed = await complete(user, { kind: 'coding', itemId: 'tx-undo' });
         expect(completed.body).toMatchObject({ xpAwarded: 10 + WEEKLY_GOAL_BONUS_XP });
         expect(completed.status).toBe(200);
-        // The daily route records the daily challenge on its own.
-        await DailyChallengeCompletion.create({ userId: user._id, dayKey, questionId: 'tx-undo' });
+        // The solve completed the day with it.
+        expect(completed.body.dailyChallenge).toMatchObject({ completed: true, dayKey });
+        expect(await DailyChallengeCompletion.countDocuments({ userId: user._id, dayKey, questionId: 'tx-undo' })).toBe(1);
 
         const rollback = await post('/api/activity/uncomplete', user, {
             kind: 'coding',

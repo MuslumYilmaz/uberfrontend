@@ -55,6 +55,8 @@ export interface ActivityCompleteResponse {
   credited?: boolean;
   requestId?: string;
   achievementAwards?: AchievementAward[];
+  /** Set when this solve completed the item of the day. */
+  dailyChallenge?: { completed: boolean; dayKey: string; streakIncremented?: boolean; streakBroken?: boolean };
 }
 
 export interface ActivityUncompleteResponse {
@@ -606,6 +608,14 @@ export class ActivityService {
         completed: Number(res?.weeklyGoal?.completed || 0),
         target: Number(res?.weeklyGoal?.target || 0),
       });
+    }
+
+    const daily = res?.dailyChallenge;
+    if (daily?.completed) {
+      const day = { day_key: daily.dayKey };
+      this.analytics.track('daily_challenge_completed', { ...day, question_id: entry.itemId, already_completed: false });
+      if (daily.streakIncremented) this.analytics.track('streak_incremented', day);
+      if (daily.streakBroken) this.analytics.track('streak_broken', day);
     }
 
     if (res?.levelUp) {

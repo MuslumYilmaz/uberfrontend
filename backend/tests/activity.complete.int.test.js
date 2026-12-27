@@ -790,11 +790,7 @@ describe('POST /api/activity/complete', () => {
 
         expect(completeRes.status).toBe(200);
 
-        await DailyChallengeCompletion.create({
-            userId: user._id,
-            dayKey: challenge.dayKey,
-            questionId: challenge.questionId,
-        });
+        expect(completeRes.body.dailyChallenge).toMatchObject({ completed: true, dayKey: challenge.dayKey });
 
         const rollbackRes = await request(app)
             .post('/api/activity/uncomplete')
