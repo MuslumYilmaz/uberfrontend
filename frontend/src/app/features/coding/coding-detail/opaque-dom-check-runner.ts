@@ -472,6 +472,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
   let started = false;
   let lifecycleFailed = false;
   let lastRequestedFocus: Element | null = null;
+  let lastLiveRegion: Element | null = null;
   const httpCalls: Array<{ method: string; url: string; body: string }> = [];
   let httpMock = {
     status: 200,
@@ -2063,6 +2064,12 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       if (step.atomic !== undefined && atomic !== step.atomic) {
         throw new Error(`${target} sits in a live region that is ${atomic ? '' : 'not '}atomic, expected ${step.atomic ? '' : 'not '}atomic`);
       }
+      // With `same`, it is the element that the check's last expectLiveRegion step found. A screen reader reads out what
+      // changes inside a region it knows, so a region that comes new with its text may stay silent.
+      if (step.same && region !== lastLiveRegion) {
+        throw new Error(`${target} sits in a new live region; expected the one that was there before, with another text`);
+      }
+      lastLiveRegion = region;
       return Promise.resolve();
     }
     if (type === 'expectCentered') {

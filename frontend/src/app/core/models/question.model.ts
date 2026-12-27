@@ -266,6 +266,8 @@ export type FrameworkTestStep = {
   politeness?: string;
   /** expectLiveRegion: whether the live region announces itself whole. */
   atomic?: boolean;
+  /** expectLiveRegion: the live region is the element that the check's last expectLiveRegion step found. */
+  same?: boolean;
   /**
    * scroll: the scroll position to set on the target, in CSS pixels from the top and from the left.
    * expectPlaced: `left` is where the target's left edge must be, in CSS pixels from the frame's left edge.

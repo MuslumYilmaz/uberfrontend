@@ -1409,6 +1409,33 @@ export default function App() {
     ]);
   });
 
+  it('tells a live region that stays, whatever its class and its text do, from one that is replaced', async () => {
+    const page = `<!doctype html><html><body><p role="status">1 of 2</p><button class="change">Change</button><button class="replace">Replace</button>
+      <script>
+        const line = () => document.querySelector('[role="status"]');
+        document.querySelector('.change').onclick = () => { line().className = 'done'; line().textContent = '2 of 2'; };
+        document.querySelector('.replace').onclick = () => { line().outerHTML = '<p role="status">2 of 2</p>'; };
+        setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);
+      <\/script></body></html>`;
+    const steps = (button: string) => [
+      { type: 'expectLiveRegion', selector: 'p', politeness: 'polite' },
+      { type: 'click', selector: button },
+      { type: 'expectText', selector: 'p', text: '2 of 2' },
+      { type: 'expectLiveRegion', selector: 'p', politeness: 'polite', same: true },
+    ];
+    const results = await runner.runFramework(page, [
+      { id: 'stays', name: 'Stays', steps: steps('.change') },
+      { id: 'replaced', name: 'Replaced', steps: steps('.replace') },
+      { id: 'first', name: 'First', steps: [{ type: 'expectLiveRegion', selector: 'p', same: true }] },
+    ] as any);
+
+    expect(results.map(({ name, passed, error }) => ({ name, passed, error }))).toEqual([
+      { name: 'Stays', passed: true, error: undefined },
+      { name: 'Replaced', passed: false, error: 'p sits in a new live region; expected the one that was there before, with another text' },
+      { name: 'First', passed: false, error: 'p sits in a new live region; expected the one that was there before, with another text' },
+    ]);
+  });
+
   it('scrolls a box to a position and fires its scroll event, which a page reads at once', async () => {
     const page = `<!doctype html><html><body>
       <div class="box" style="min-width: 200px; height: 100px; overflow: auto"><div style="height: 2000px"></div></div>
