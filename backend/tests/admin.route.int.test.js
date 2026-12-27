@@ -117,6 +117,49 @@ describe('Admin DB diagnostics', () => {
   });
 });
 
+describe('PUT /api/admin/users/:id', () => {
+  test('writes the fields it gets, and never an older copy of progress or billing', async () => {
+    const [admin, member] = await User.create([
+      { email: 'editor@example.com', username: 'editor', passwordHash: 'hash', role: 'admin' },
+      { email: 'member@example.com', username: 'member', passwordHash: 'hash' },
+    ]);
+    const save = (body, id = member._id) => request(app).put(`/api/admin/users/${id}`).set('Authorization', authHeader(admin._id)).send(body);
+    const stored = () => User.findById(member._id).lean();
+
+    const list = await request(app).get('/api/admin/users').set('Authorization', authHeader(admin._id));
+    const read = list.body.find((user) => user._id === String(member._id));
+    // After the list was loaded the member solves an item and a payment arrives.
+    await User.updateOne({ _id: member._id }, {
+      $set: { 'stats.xpTotal': 40, solvedQuestionIds: ['js-debounce'], 'billing.providers.polar.customerId': 'cus_1' },
+    });
+
+    const bio = await save({ bio: 'Writes about CSS', updatedAt: read.updatedAt });
+    expect([bio.status, bio.body.bio]).toEqual([200, 'Writes about CSS']);
+
+    for (const older of [
+      { stats: read.stats, updatedAt: read.updatedAt },
+      { billing: read.billing, updatedAt: read.updatedAt },
+      { solvedQuestionIds: read.solvedQuestionIds },
+      { stats: read.stats, updatedAt: { $ne: null } },
+    ]) {
+      const refused = await save(older);
+      expect([refused.status, refused.body.code]).toEqual([409, 'RECORD_CHANGED']);
+    }
+    expect(await stored()).toMatchObject({
+      bio: 'Writes about CSS',
+      stats: { xpTotal: 40 },
+      solvedQuestionIds: ['js-debounce'],
+      billing: { providers: { polar: { customerId: 'cus_1' } } },
+    });
+
+    const current = await save({ stats: { ...bio.body.stats, xpTotal: 50 }, updatedAt: bio.body.updatedAt });
+    expect([current.status, current.body.stats.xpTotal]).toEqual([200, 50]);
+    expect((await stored()).solvedQuestionIds).toEqual(['js-debounce']);
+
+    expect((await save({ stats: read.stats }, '6b305cd4a19afb8b7ab29d6d')).status).toBe(404);
+  });
+});
+
 describe('Admin billing simulator', () => {
   test('returns retryable 503 when the simulated event already has an active lease', async () => {
     const admin = await User.create({

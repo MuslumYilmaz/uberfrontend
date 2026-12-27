@@ -221,19 +221,27 @@ export class AdminUsersComponent implements OnInit {
       ? row.solvedText.split(',').map(s => s.trim()).filter(Boolean)
       : [];
 
-    const payload: any = {
-      username: row.username,
-      email: row.email,
-      bio: row.bio,
-      avatarUrl: row.avatarUrl,
-      role: row.role,
-      accessTier: row.accessTier,
-      prefs,
-      billing,
-      stats,
-      coupons,
-      solvedQuestionIds: solved,
-    };
+    // Only what was edited here: the rest may have moved on since the list was loaded.
+    const loaded = this.toRow(row.raw);
+    const edited = ([
+      ['username', 'username', row.username],
+      ['email', 'email', row.email],
+      ['bio', 'bio', row.bio],
+      ['avatarUrl', 'avatarUrl', row.avatarUrl],
+      ['role', 'role', row.role],
+      ['accessTier', 'accessTier', row.accessTier],
+      ['prefsText', 'prefs', prefs],
+      ['billingText', 'billing', billing],
+      ['statsText', 'stats', stats],
+      ['couponsText', 'coupons', coupons],
+      ['solvedText', 'solvedQuestionIds', solved],
+    ] as [keyof AdminRow, string, unknown][]).filter(([key]) => row[key] !== loaded[key]);
+    if (!edited.length) {
+      row.error = 'Nothing has changed.';
+      row.saving = false;
+      return;
+    }
+    const payload = { ...Object.fromEntries(edited.map(([, field, value]) => [field, value])), updatedAt: row.updatedAt };
 
     this.http.put<any>(apiUrl(`/admin/users/${row._id}`), payload, {
       headers: this.auth.headers()

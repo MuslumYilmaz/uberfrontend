@@ -202,6 +202,10 @@ router.get('/users', async (_req, res) => {
     }
 });
 
+// These are written as a whole. A copy that is older than the record would undo what happened since it was read: solved
+// items, a payment. The caller names the version it read, and anything newer refuses the write.
+const WHOLE_FIELDS = ['prefs', 'stats', 'billing', 'coupons', 'solvedQuestionIds'];
+
 // PUT /api/admin/users/:id
 router.put('/users/:id', async (req, res) => {
     try {
@@ -226,13 +230,26 @@ router.put('/users/:id', async (req, res) => {
             if (key in requestBody) update[key] = requestBody[key];
         }
 
-        const user = await User.findByIdAndUpdate(req.params.id, update, {
+        const filter = { _id: req.params.id };
+        if (WHOLE_FIELDS.some((key) => key in update)) {
+            const read = new Date(requestBody.updatedAt);
+            // No version matches no record.
+            filter.updatedAt = Number.isNaN(read.getTime()) ? new Date(0) : read;
+        }
+
+        const user = await User.findOneAndUpdate(filter, update, {
             returnDocument: 'after',
             runValidators: true,
             context: 'query',
         }).select('-passwordHash');
 
-        if (!user) return res.status(404).json({ error: 'User not found' });
+        if (!user) {
+            if (!(await User.exists({ _id: req.params.id }))) return res.status(404).json({ error: 'User not found' });
+            return res.status(409).json({
+                code: 'RECORD_CHANGED',
+                error: 'This account has changed since the list was loaded. Press Refresh, then make your change again.',
+            });
+        }
         res.json(user);
     } catch (err) {
         res.status(500).json({ error: err.message });
