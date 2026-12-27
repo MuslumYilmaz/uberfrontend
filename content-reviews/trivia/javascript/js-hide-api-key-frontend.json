@@ -1,0 +1,165 @@
+{
+  "contentId": "js-hide-api-key-frontend",
+  "tech": "javascript",
+  "query": "hide an API key",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Third-party APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Third_party_APIs",
+      "category": "canonical_docs",
+      "selectionReason": "MDN has no page of its own on hiding a key. This lesson is where it tells learners what to do with one. The site could not be opened from the work machine, so only the excerpts of two web searches were read, and the lesson has to be read in full before this review is approved.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The lesson works with real services and explains why a provider hands out keys at all: it wants to know whose account a call belongs to. Our page says that in half a sentence and stays with an invented service, so realWorldUseCases stays a tie. The advice itself is the same as ours: treat the key like a password, put a server of your own in between, and revoke a key that got out. In the excerpts it is a short note. Our page shows that server, runs it, and says who may use it.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "It searches the headers and the body of each answer:",
+          "The second run shows that the check can fail."
+        ],
+        "followUpConfusion": [
+          "If anyone may call `/api/tides`, nobody needs your key any more, because your server adds it for them.",
+          "Is it ever safe to put an API key in the frontend? Yes, if the provider made it for the browser."
+        ]
+      },
+      "theirStrengths": [
+        "Compares an API key with a password, which a beginner understands at once.",
+        "Names the exception: a key may be in the page if the documentation of the vendor allows it.",
+        "Says that a key that got out has to be revoked and replaced immediately."
+      ],
+      "theirGaps": [
+        "The excerpts show no code for the server in between.",
+        "They do not say who may call that server, or how often.",
+        "They do not mention that a build tool writes environment variables into the bundle."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Works with services of other companies that are called from a page, and gives accountability as the reason for keys."
+        ],
+        "actionableExamples": [
+          "The excerpts describe the server in one sentence: it talks to the other API with the key, and the user talks to the server."
+        ],
+        "followUpConfusion": [
+          "Answers what to do after a leak (revoke, then a new key) and when a key may be in the page (when the vendor says so). Limits, restrictions and the git history do not appear in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add the steps for restricting one real maps key, since the MDN lesson works with real services and our page only names the kinds of limits."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Frontend Web Security Interview Questions",
+      "url": "https://www.greatfrontend.com/blog/frontend-web-security-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader, and the article of that site that answers this question. The site could not be opened from the work machine, so only the excerpts of three web searches were read, among them two sentences of its article on build tools. Both have to be read in full before this review is approved.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "One article covers the whole security round, so a reader also gets XSS, CSRF and CORS there, and it lists more kinds of secrets than our page does. That is why followUpConfusion stays a tie. On the key itself, the excerpts hold a rule in a few sentences. Our page builds the same small site with the key in the page and with the key on a server, and searches both.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A typical leak starts when somebody adds the prefix, because then the call works.",
+          "For two places, that is 48 paid calls a day (2 x 24), and no visitor can cause another one."
+        ],
+        "actionableExamples": [
+          "The server adds the key.",
+          "In Chromium, the old page shows its key in two places, the file and the request header."
+        ]
+      },
+      "theirStrengths": [
+        "Says in one sentence when a public key is fine: the provider expects it in a browser and limits it by website, scope and quota.",
+        "Lists what must never leave the server: private keys, signing secrets, database credentials and service tokens.",
+        "Treats the topic next to the other questions of a security round."
+      ],
+      "theirGaps": [
+        "The excerpts show no server that a reader could run.",
+        "They do not say what happens when strangers call the server that holds the key.",
+        "They do not give an order of steps for a key that has leaked."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts name kinds of keys and places where they leak (bundles, source maps, HTML, requests, storage), without a page or a service as an example."
+        ],
+        "actionableExamples": [
+          "The advice is to put the call behind a server route; the excerpts show no code for it."
+        ],
+        "followUpConfusion": [
+          "Answers whether a key may be public and which secrets stay on the server, and has questions on XSS, CSRF and CORS in the same article."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a line on XSS with a link to our page on it, since GreatFrontEnd puts the key next to the other questions of a security round and our page does not say what a foreign script in the page could do with the session."
+        ]
+      }
+    },
+    {
+      "label": "Smashing Magazine: The Safest Way To Hide Your API Keys When Using React",
+      "url": "https://www.smashingmagazine.com/2023/05/safest-way-hide-api-keys-react/",
+      "category": "tutorial_reference",
+      "selectionReason": "The best known long tutorial for this query, and it uses React, which many people add to the search. The site could not be opened from the work machine, so only the excerpts of two web searches were read, and the article has to be read in full before this review is approved.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It leads a React app from a .env file to an Express proxy, with each package and each script, so a beginner can follow along. Our page expects that the reader can start a Node program, and actionableExamples stays a tie. According to the excerpts, the proxy of the article answers every origin and has neither a sign-in nor a limit, and the article does not come back to that. Our page treats exactly this as the second half of the work.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "In a test with two servers, the same member got 40.",
+          "Otherwise, it may open a service that somebody turns on in the same project later."
+        ],
+        "followUpConfusion": [
+          "Somebody could name their own server, and yours would send it the key.",
+          "So the restriction stops other websites, and the quota limits the rest.",
+          "Even after you rewrite the history, clones and forks still have it."
+        ]
+      },
+      "theirStrengths": [
+        "Shows the whole way in a React project, from the first variable to a running proxy.",
+        "Says early that a .env file alone does not protect the key, because it can be read in the bundle.",
+        "Points to key management tools for teams with stricter needs."
+      ],
+      "theirGaps": [
+        "According to the excerpts, the proxy allows every origin and checks neither the user nor the number of calls.",
+        "The excerpts mention no keys that may be public and no short-lived access.",
+        "They do not say what to do with a key that has already leaked."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The case is a React app that reads data from one outside service through the proxy; who uses the app does not come up in the excerpts."
+        ],
+        "actionableExamples": [
+          "A server file with Express, CORS and Axios, a script in package.json that starts it, and the changed call in the React app."
+        ],
+        "followUpConfusion": [
+          "Answers whether a .env file is enough. The excerpts leave open who may call the proxy, what it costs and what follows a leak."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a short list of the files and folders of the example, since the tutorial names each file and our page leaves the reader to put the four blocks in place."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

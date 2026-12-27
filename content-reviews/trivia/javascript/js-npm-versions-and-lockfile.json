@@ -1,0 +1,168 @@
+{
+  "contentId": "js-npm-versions-and-lockfile",
+  "tech": "javascript",
+  "query": "caret vs tilde in package.json",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "GreatFrontEnd has a directly relevant article (npm-and-package-management-interview-questions-for-frontend-developers), but its site was blocked by the network of the work session on 2026-12-27. Only search extracts could be read. They show questions on the lockfile, npm ci, peerDependencies and builds that fail only in the pipeline, but extracts are not enough for a fair verdict. Add a comparison when the article can be opened."
+  },
+  "competitors": [
+    {
+      "label": "npm Docs: npm update",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-update",
+      "category": "canonical_docs",
+      "selectionReason": "The official page that puts caret, tilde and a caret below version 1 side by side, which is what the query asks. The site could not be opened from the work machine, so the page was read in full in the copy that ships inside npm (11.21.3 and 12.2.3, the same text up to the options). The pages on package.json, the lockfile, npm install, npm ci, npm outdated and npm audit were read the same way.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "Its three cases with one list of versions are short and exact. It also explains what npm does when two packages want different ranges of the same one, and that the option save changes package.json too, which our page leaves out. So followUpConfusion stays a tie. But dep1 is an invented package, so nobody can repeat the example, and the page ends where the work starts: it does not say how a new major version comes in, what may break, or which file a team commits. Our page runs each step in one folder with two real packages.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "In the pipeline, `npm install` would take 4.3.1 and hide the mistake.",
+          "If a test fails, you know where to look.",
+          "To go back, revert the commit and run `npm ci`."
+        ],
+        "actionableExamples": [
+          "The command named exact versions, and npm still wrote a caret.",
+          "The folder still kept 1.4.2 until a command moved it:"
+        ]
+      },
+      "theirStrengths": [
+        "Shows caret, tilde and a caret below version 1 against the same list of versions, each with the version that npm would take.",
+        "Explains that npm prefers one version that fits two packages, and what to do if your own package needs a newer one.",
+        "Says that package.json keeps its ranges, and that --save changes this."
+      ],
+      "theirGaps": [
+        "Names the lockfile only in the list of options, so the reader does not learn which file the command changes.",
+        "Says nothing about a new major version, a changelog or tests.",
+        "Uses invented packages, so the reader cannot run the example and compare."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The project is called app and depends on dep1 and dep2. No situation from a team or a pipeline follows."
+        ],
+        "actionableExamples": [
+          "Six fragments of package.json, each with a sentence on the version that npm would take. No output of a command is shown."
+        ],
+        "followUpConfusion": [
+          "Covers a package that two others share, globally installed packages and --save. Leaves open what an update can break and how it gets past the range."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add half a sentence on npm update --save, which also raises the numbers in package.json, since the npm page has it and ours does not."
+        ]
+      }
+    },
+    {
+      "label": "node-semver README: Ranges",
+      "url": "https://www.npmjs.com/package/semver",
+      "category": "canonical_docs",
+      "selectionReason": "The package that npm itself uses to read a range, and the most exact text on the caret and the tilde. The site could not be opened, so the README was read in full in the installed package (7.8.6).",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "theirs"
+      },
+      "winReason": "On ranges alone it goes further than our page: prereleases, x-ranges, hyphen ranges, missing numbers and combined ranges, each with its exact limits. So followUpConfusion is theirs. It is a reference for people who call the package from code, though. It says neither where a range stands nor what an install then picks, and it does not mention package.json or the lockfile. Our page shows what each range really gave on one day, and what keeps that result the same.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A colleague, the build server and you in half a year get the same packages from the same commit.",
+          "npm reads both sides of the lockfile and writes a clean one."
+        ],
+        "actionableExamples": [
+          "Each row was installed into an empty folder on 27 December 2026",
+          "cookie shows the trap again: Wanted stays at 0.4.2, although 2.0.2 exists."
+        ]
+      },
+      "theirStrengths": [
+        "Gives the exact limits of every form of a range, also with a missing minor or patch number.",
+        "Explains why a prerelease does not fit a normal range, and when it does.",
+        "Says in one sentence what the caret holds, with the reason for versions below 1."
+      ],
+      "theirGaps": [
+        "Does not mention package.json or the lockfile, so the reader has to know where a range is used.",
+        "Shows no real package, so nobody sees how far a project can fall behind with a caret below version 1.",
+        "The chapter on ranges ends in a grammar for people who write a parser."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Explains the reason behind the caret below version 1 (many authors break things in the middle number), without a project in which it matters."
+        ],
+        "actionableExamples": [
+          "Dozens of pairs such as a range and its two limits, and short calls such as satisfies and valid. They answer what a range means, not what npm installs."
+        ],
+        "followUpConfusion": [
+          "Answers what happens with prereleases, x in a version, two ranges joined by a space or by two bars, and missing numbers. Our page covers only the four forms that npm writes most often."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one line on prereleases: a normal range does not accept 2.0.0-beta.1, also when it reaches that far.",
+          "Add one line on 1.x and on two ranges joined by two bars, because both stand in many peerDependencies."
+        ]
+      }
+    },
+    {
+      "label": "Node.js Learn: An introduction to the npm package manager",
+      "url": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager",
+      "category": "tutorial_reference",
+      "selectionReason": "The introduction to npm that the Node.js project itself gives to beginners, with one part on updating and one on versions. It was opened and read in full on 2026-12-27.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "In three minutes it shows every everyday command, all flags of npm install with their short forms, and scripts, which our page does not explain. So actionableExamples stays a tie. But it says that npm update keeps to your constraints without showing what such a constraint looks like: neither the caret nor the tilde appears. It advises naming an exact version, so that the whole team has the same one. In our run, npm wrote a caret for exactly that command, and only the lockfile kept the version.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Say someone raises the range of deepmerge to `^4.0.0` by hand and commits only",
+          "A bot opens the pull requests.",
+          "This code joins the sizes that a shop has saved with the new ones:"
+        ],
+        "followUpConfusion": [
+          "Then only the packages in your own `package.json` stay at one version.",
+          "In a frontend app, the list does not decide what reaches the browser: the build takes whatever your code imports.",
+          "The caret never changes the first number that is not 0."
+        ]
+      },
+      "theirStrengths": [
+        "Lists the flags of npm install with their short forms and says what each one writes.",
+        "Explains optional dependencies and scripts, which our page leaves out.",
+        "Short enough to read before the first install."
+      ],
+      "theirGaps": [
+        "Explains neither the caret nor the tilde.",
+        "Does not mention the lockfile, npm ci, npm outdated or npm audit.",
+        "Says that dependencies are bundled with the app, which is not how a frontend bundle is made: the bundler follows the imports."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names two situations in a sentence each: a library that fits only one major version of another, and a bug in the newest release. Neither is carried through."
+        ],
+        "actionableExamples": [
+          "Commands for installing, updating and naming a version, a list of flags, and two package.json fragments with scripts. No output is shown."
+        ],
+        "followUpConfusion": [
+          "Answers what the flags do and what happens if an optional dependency fails to build. Leaves open which version npm picks and why two machines can differ."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add the short flag for --save-exact and one line on optionalDependencies, since the Node.js page lists the flags together."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

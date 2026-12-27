@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T11:32:31.429Z",
+  "generatedAt": "2026-12-27T11:59:37.598Z",
   "entries": [
     {
       "tech": "angular",
@@ -510,6 +510,12 @@
       "tech": "css",
       "kind": "coding",
       "id": "css-selectors-text-basics",
+      "file": "css/coding.json"
+    },
+    {
+      "tech": "css",
+      "kind": "coding",
+      "id": "css-style-given-page",
       "file": "css/coding.json"
     },
     {
@@ -1031,6 +1037,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-count-subarrays-substrings",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-count-vowels",
       "file": "javascript/coding.json"
     },
@@ -1140,6 +1152,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-deque-and-end-picking-game",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-digit-and-bit-warm-ups",
       "file": "javascript/coding.json"
     },
     {
@@ -1589,6 +1607,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-priority-queue-class",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-product-of-others-and-rotate",
       "file": "javascript/coding.json"
     },
@@ -1752,6 +1776,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-sleep",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-sort-by-frequency",
       "file": "javascript/coding.json"
     },
     {
@@ -2033,6 +2063,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "authentication-vs-authorization",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "chat-conversation-state-management",
       "file": "javascript/trivia.json"
     },
@@ -2057,13 +2093,31 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "http-content-types",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "http-path-vs-query-parameters",
       "file": "javascript/trivia.json"
     },
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "http-rest-api",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "http-status-codes",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "http-vs-https",
       "file": "javascript/trivia.json"
     },
     {
@@ -2291,6 +2345,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-hide-api-key-frontend",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-higher-order-function",
       "file": "javascript/trivia.json"
     },
@@ -2322,6 +2382,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-iteration-vs-recursion",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-jwt-vs-session-cookies",
       "file": "javascript/trivia.json"
     },
     {
@@ -2394,6 +2460,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-mutability-vs-immutability",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-npm-versions-and-lockfile",
       "file": "javascript/trivia.json"
     },
     {
@@ -2691,6 +2763,12 @@
       "file": "javascript/trivia.json"
     },
     {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-take-over-legacy-app",
+      "file": "javascript/trivia.json"
+    },
+    {
       "tech": "react",
       "kind": "coding",
       "id": "react-accordion-faq",
@@ -2915,6 +2993,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-finish-the-piano-guide",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-floor-plan-editor",
       "file": "react/coding.json"
     },
@@ -3023,6 +3107,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-logout-all-tabs",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-looping-image-carousel",
       "file": "react/coding.json"
     },
@@ -3089,6 +3179,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-points-into-formation",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-poll-percentages",
       "file": "react/coding.json"
     },
@@ -3144,6 +3240,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-snake-game",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-sortable-api-table",
       "file": "react/coding.json"
     },
     {
@@ -3257,6 +3359,12 @@
     {
       "tech": "react",
       "kind": "trivia",
+      "id": "react-19-whats-new",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
       "id": "react-code-splitting-module-federation",
       "file": "react/trivia.json"
     },
@@ -3264,6 +3372,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-component-library-theming",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-component-lifecycle",
       "file": "react/trivia.json"
     },
     {

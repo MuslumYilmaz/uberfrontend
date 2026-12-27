@@ -1,0 +1,174 @@
+/* Wrong: the cards lose their position so that the header stays in front, and with it the labels leave their cards. */
+/* Given: colors, text and spacing. Leave these rules as they are. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #25302d;
+  background: #ffffff;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+p {
+  max-width: 640px;
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.site-header,
+.site-main,
+.site-footer {
+  padding: 0 20px;
+}
+
+.site-header,
+.site-footer {
+  color: #ffffff;
+  background: #17403a;
+}
+
+/* Header and footer are 64px high, and everything in them is 40px high. */
+.site-header .inner,
+.site-footer .inner {
+  min-height: 64px;
+}
+
+.logo,
+.links a,
+.address,
+.contact {
+  display: inline-block;
+  height: 40px;
+  line-height: 40px;
+  white-space: nowrap;
+}
+
+.site-header a,
+.site-footer a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logo {
+  font-weight: 700;
+}
+
+.links a {
+  width: 56px;
+  text-align: right;
+}
+
+.contact {
+  width: 88px;
+  text-align: right;
+}
+
+.part {
+  padding: 24px 0;
+}
+
+.card {
+  position: relative;
+  padding: 20px;
+  border: 1px solid #c9d3cd;
+  background: #f3f6f1;
+}
+
+.tag {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 14px;
+  line-height: 28px;
+  color: #44524e;
+}
+
+.card p {
+  margin-bottom: 16px;
+}
+
+.card-link {
+  color: #17403a;
+  font-weight: 600;
+}
+
+/* Wrong: the cards are no longer the place that the labels start from. */
+.inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.site-header .inner,
+.site-footer .inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+}
+
+.card {
+  position: static;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card-link {
+  margin-top: auto;
+}
+
+a:focus-visible {
+  outline: 3px solid #dd6b20;
+  outline-offset: 2px;
+}
+
+html {
+  scroll-padding-top: 72px;
+}

@@ -1,0 +1,57 @@
+{
+  "id": "react-logout-all-tabs",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "b8a099af55f0fdd02c198ab55d4f99b6e61dec2b29a38668bc777fa338dc5464",
+  "pageHash": "a4f69b5fe4e55523f99ac505f1add49a7557b673f519c92372c4c240f99c9bdd",
+  "checksHash": "d8b6f35cb723f7f1d88a6ed31f1fbfc51fac7a6538061f79497acc2f0ff94a41",
+  "reviewedAt": "2026-12-27",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "The variant with the storage approach could not run in the review (a3-1): it imports src/BoatClubByStorage.tsx, a file that belongs to the solution and that the starter does not have. This approach passes all nine checks when its code stands in src/BoatClub.tsx.",
+    "A4": "Three wrong solutions pass. Two use a counter outside the component: one writes it into the storage (a4-4), one joins it to a timestamp in the signal (a4-10). The tabs of the preview share one page, and the check cannot tell these counters from stored ones. The third one writes a storage key that nobody reads and tells the other tabs through an event of the page (a4-11).",
+    "B4": "A message that goes away after eight seconds passes (a4-12). The check waits for 5.1 seconds, which finds a message that goes away after three or five seconds, and a check may take ten seconds in all. The storage key without a reader passes as well (a4-11)."
+  }
+}

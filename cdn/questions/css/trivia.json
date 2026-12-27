@@ -1362,7 +1362,8 @@
     "difficulty": "intermediate",
     "importance": 5,
     "companies": [
-      "walmart"
+      "walmart",
+      "ibm"
     ],
     "description": "`display: flex` makes an element a flex container and lays out its direct children along one main axis, a row by default. `justify-content` aligns items on that axis, `align-items` on the cross axis, and `flex` controls how they grow and shrink. Grandchildren do not become flex items, and items stay on one line until `flex-wrap: wrap` is set.",
     "answer": {
@@ -1843,7 +1844,8 @@
     "importance": 4,
     "companies": [
       "zalando",
-      "walmart"
+      "walmart",
+      "cisco"
     ],
     "description": "Making an element responsive means it adapts fluidly to different screen sizes, container widths, and user settings. Core techniques include fluid sizing, flexible media, modern layout systems (flexbox/grid), media and container queries, responsive typography, and intrinsic sizing utilities like aspect-ratio. Includes the media query breakpoint strategy, user-preference queries like prefers-reduced-motion and prefers-color-scheme, and the pitfalls of viewport-only thinking.",
     "answer": {
@@ -2410,7 +2412,8 @@
       "bytedance",
       "zalando",
       "spotify",
-      "shopee"
+      "shopee",
+      "cisco"
     ]
   },
   {

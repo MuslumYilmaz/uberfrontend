@@ -1,0 +1,162 @@
+{
+  "contentId": "http-content-types",
+  "tech": "javascript",
+  "query": "Content-Type header",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Content-Type header",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type",
+      "category": "canonical_docs",
+      "selectionReason": "The reference page for this header and the first result for the search phrase. The site could not be opened from the work machine, so the page was read only as far as search results quote it.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "MDN gives the exact rules: the two parameters, the length of a boundary, and one raw request or response each for scripts and styles, a form with a file, a plain form and a JSON API. It also names the form types that need no preflight, so followUpConfusion stays a tie. In what could be read, the developer who calls fetch is missing: which header goes out when nobody sets one, what a server does with JSON that has the wrong label, and where the mistake then shows up. Our page runs these cases and prints what arrives.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "That sounds like a problem with the response, but the cause is a missing header in the request.",
+          "The Network tab shows a normal 200, and the page has no styles."
+        ],
+        "actionableExamples": [
+          "The client reports the umbrella five times. Only the second call sets the header itself",
+          "In Node and in the browser, the value you pass as body decides"
+        ]
+      },
+      "theirStrengths": [
+        "States the syntax and both parameters exactly, down to the allowed length of a boundary.",
+        "Shows raw HTTP for assets, a multipart form, a plain form and a REST API that answers 201 with JSON."
+      ],
+      "theirGaps": [
+        "In what could be read, it does not say what fetch writes by itself for a string, a form or a file.",
+        "It does not follow a missing label to the error that a developer sees.",
+        "Its examples are raw HTTP, so there is nothing to run."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The cases are normal traffic: assets with the right type, two kinds of form, a JSON API. None of them goes wrong."
+        ],
+        "actionableExamples": [
+          "Four pairs of raw requests and responses, the multipart one with a boundary string."
+        ],
+        "followUpConfusion": [
+          "Says that enctype sets the type of a form, that a multipart body needs a boundary, and links to the pages on sniffing, Accept and CORS."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the page once it can be reached, compare its rules for the parameters with our three lines on the parts of the value, and add what is missing."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: REST API Interview Questions for Frontend Devs",
+      "url": "https://www.greatfrontend.com/blog/rest-api-interview-questions-for-frontend-devs",
+      "category": "interview_prep",
+      "selectionReason": "The closest page of the site: thirty questions for the same reader, among them Content-Type, Accept and FormData. No separate page on content types turned up. The site could not be opened from the work machine, so the page was read only as far as search results quote it.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The list starts from situations in a product, warns against setting the header for a FormData, and has a fetch helper that handles 204 and parses JSON only when the header says so. That is as close to daily work as our page, so realWorldUseCases stays a tie. The header is one of thirty topics there. Our page stays with it: it prints what a server receives for five bodies, and it answers what follows from a wrong type for scripts, styles and uploads.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "This small server prints the Content-Type and the body of every request",
+          "The first two bodies are the same, byte for byte."
+        ],
+        "followUpConfusion": [
+          "If a server cannot read the type of your body, the right status is 415. Express leaves the body unread instead.",
+          "An SVG can hold a script, which runs when somebody opens its address.",
+          "The response header X-Content-Type-Options: nosniff says: go by my label, and do not guess."
+        ]
+      },
+      "theirStrengths": [
+        "Written for the same reader, with short answers to thirty questions.",
+        "Its fetch helper skips an empty 204, checks the header before parsing and throws with status and body.",
+        "Says that JSON to another origin causes an OPTIONS request, in its article on debugging."
+      ],
+      "theirGaps": [
+        "In what could be read, no example shows the header that really goes out.",
+        "The search found nothing on 415 or 406 on the site.",
+        "What nosniff changes for scripts and stylesheets does not come up next to these questions."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Questions start from forms, uploads and a wrapper around fetch, which are normal tasks in a frontend job."
+        ],
+        "actionableExamples": [
+          "One helper for all requests. What a server receives from it is not printed."
+        ],
+        "followUpConfusion": [
+          "Explains Content-Type and Accept in one sentence each and names the FormData trap, but not the errors that a wrong type leads to."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one line on how a shared request helper should treat FormData, since their helper is closer to a real project than our single calls. The quiz of our page covers it so far."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "freeCodeCamp: What is the Correct Content-Type for JSON?",
+      "url": "https://www.freecodecamp.org/news/what-is-the-correct-content-type-for-json-request-header-mime-type-explained/",
+      "category": "tutorial_reference",
+      "selectionReason": "A well-known article on the most common question about this header, application/json or text/plain. The site could not be opened from the work machine, so the page was read only as far as search results quote it.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The article clears up one confusion completely: JSON has the type application/json, because IANA has registered it, although text/plain was common once. For that single question it is shorter than our page, so followUpConfusion stays a tie. It covers no forms, files or browser rules. Our page shows how JSON gets the label text/plain without anyone choosing it, and what happens to it on the server.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "fetch sees only a string, so JSON without the header goes out as text/plain.",
+          "HTML in place of JSON is usually an error page, a sign-in page or the start page of a single-page app."
+        ],
+        "actionableExamples": [
+          "Start node server.mjs, then run node client.mjs in a second terminal",
+          "So look at the header before you parse"
+        ]
+      },
+      "theirStrengths": [
+        "Gives the answer in one sentence and names IANA as the reason.",
+        "Says that both sides use the header, in the request and in the response."
+      ],
+      "theirGaps": [
+        "Covers JSON only: no form types, no files, no Accept.",
+        "Does not say that fetch labels a JSON string as text/plain, or what a server does with it."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The only case is a client that sends JSON to a server, or a server that answers with it."
+        ],
+        "actionableExamples": [
+          "Shows where the header is written. In what could be read, nothing is run or printed."
+        ],
+        "followUpConfusion": [
+          "Explains why text/plain is not the right type for JSON and that a client may guess when the header is missing."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Read the whole article once it can be opened, and check whether our section on application/json and text/plain gives its one-sentence answer as early as theirs."
+        ]
+      }
+    }
+  ]
+}

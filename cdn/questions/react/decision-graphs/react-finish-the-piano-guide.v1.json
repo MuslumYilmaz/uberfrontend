@@ -1,0 +1,133 @@
+{
+  "questionId": "react-finish-the-piano-guide",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState } from 'react';\nimport { PianoCard } from './PianoCard';\nimport { deleteReport, fetchOutOfTuneIds, fetchPianos, saveReport } from './server';\nimport type { Piano, PianoId, View } from './types';\nimport { ViewSwitch } from './ViewSwitch';\n\n/** What the message says while there is no guide to show. */\nconst stageTexts = { loading: 'Loading the pianos', failed: 'Could not load the guide.', ready: '' };\n\n// The guide. All of its state is in this component. The files around it show what they get and pass clicks on.\n\nexport function PianoGuide() {\n  const [stage, setStage] = useState<'loading' | 'failed' | 'ready'>('loading');\n  const [pianos, setPianos] = useState<readonly Piano[]>([]);\n  const [outOfTuneIds, setOutOfTuneIds] = useState<readonly PianoId[]>([]);\n  const [view, setView] = useState<View>('all');\n  const [message, setMessage] = useState('');\n  // The pianos with a change that the server has not answered yet.\n  const [savingIds, setSavingIds] = useState<readonly PianoId[]>([]);\n\n  useEffect(() => {\n    loadGuide();\n  }, []);\n\n  async function loadGuide(): Promise<void> {\n    setStage('loading');\n    const [pianosAnswer, reportsAnswer] = await Promise.all([fetchPianos(), fetchOutOfTuneIds()]);\n    if (pianosAnswer.status === 'failed' || reportsAnswer.status === 'failed') {\n      setStage('failed');\n      return;\n    }\n    setPianos(pianosAnswer.value);\n    setOutOfTuneIds(reportsAnswer.value);\n    setStage('ready');\n  }\n\n  function reportOutOfTune(id: PianoId): Promise<void> {\n    return report(id, true);\n  }\n\n  function reportTuned(id: PianoId): Promise<void> {\n    return report(id, false);\n  }\n\n  /** Both reports take the same steps: change the mark, ask the server, and change it back when that has failed. */\n  async function report(id: PianoId, outOfTune: boolean): Promise<void> {\n    if (savingIds.includes(id)) return;\n    setSavingIds((ids) => [...ids, id]);\n    setMessage('');\n    setMark(id, outOfTune);\n    const answer = outOfTune ? await saveReport(id) : await deleteReport(id);\n    setSavingIds((ids) => ids.filter((other) => other !== id));\n    if (answer.status === 'failed') {\n      setMark(id, !outOfTune);\n      const place = pianos.find((piano) => piano.id === id)?.place;\n      setMessage(outOfTune ? `Could not report ${place} as out of tune.` : `Could not report ${place} as tuned.`);\n    }\n  }\n\n  /** Changes one mark. All others stay as they are when React runs the update. */\n  function setMark(id: PianoId, on: boolean) {\n    setOutOfTuneIds((ids) => (on ? [...ids, id] : ids.filter((other) => other !== id)));\n  }\n\n  const shownPianos = pianosToShow(view, pianos, outOfTuneIds);\n\n  return (\n    <section className=\"guide\" aria-labelledby=\"guide-title\">\n      <header className=\"guide-header\">\n        <h1 id=\"guide-title\">Town pianos</h1>\n        {stage === 'ready' && <p className=\"count\">Out of tune: {countOutOfTune(pianos, outOfTuneIds)}</p>}\n      </header>\n      <ViewSwitch view={view} onChoose={setView} />\n      <p className=\"message\" role=\"status\">\n        {stageTexts[stage] || message}\n      </p>\n      {stage === 'failed' && (\n        <button type=\"button\" onClick={loadGuide}>\n          Try again\n        </button>\n      )}\n      {stage === 'ready' && shownPianos.length === 0 && (\n        <p className=\"empty\">{view === 'out-of-tune' ? 'Every piano is in tune.' : 'There is no piano to show.'}</p>\n      )}\n      {stage === 'ready' && (\n        <ul className=\"cards\">\n          {shownPianos.map((piano) => (\n            <li key={piano.id}>\n              <PianoCard\n                piano={piano}\n                outOfTune={outOfTuneIds.includes(piano.id)}\n                onOutOfTune={reportOutOfTune}\n                onTuned={reportTuned}\n              />\n            </li>\n          ))}\n        </ul>\n      )}\n    </section>\n  );\n}\n\nfunction pianosToShow(view: View, pianos: readonly Piano[], outOfTuneIds: readonly PianoId[]): readonly Piano[] {\n  return view === 'all' ? pianos : pianos.filter((piano) => outOfTuneIds.includes(piano.id));\n}\n\nfunction countOutOfTune(pianos: readonly Piano[], outOfTuneIds: readonly PianoId[]): number {\n  return pianosToShow('out-of-tune', pianos, outOfTuneIds).length;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-running-ids",
+          "title": "A list remembers which pianos have a request",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "const [savingIds, setSavingIds] = useState<readonly PianoId[]>([]);"
+          },
+          "why": "Each piano has one request at a time, and different pianos can have theirs together. The list is state, so a mark goes back and can be clicked again in the same drawing.",
+          "alternative": "A `Set` in a ref.",
+          "tradeoff": "It stops the second click too, and it saves a render. But it opens a moment before the page shows the undo. A click in between belongs to the old mark, and the page can end with a mark that the server has not saved."
+        },
+        {
+          "id": "n2-both-requests",
+          "title": "Both requests start together",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "const [pianosAnswer, reportsAnswer] = await Promise.all([fetchPianos(), fetchOutOfTuneIds()]);"
+          },
+          "why": "The page waits 0.4 seconds and not 0.6. The cards come with their marks, so no mark is off by mistake.",
+          "alternative": "Show the cards as soon as the pianos have arrived, and set the marks later.",
+          "tradeoff": "The cards come 0.2 seconds earlier. But until the second answer all marks are off, and a click in this time reports a piano that is reported already."
+        },
+        {
+          "id": "n3-status",
+          "title": "A failure is an answer, not an error",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "if (pianosAnswer.status === 'failed' || reportsAnswer.status === 'failed') {"
+          },
+          "why": "The functions of this server never reject, so the status is the only place that tells of a failure. Behind this `if`, TypeScript knows that both answers have a `value`.",
+          "alternative": "Put `try` and `catch` around the two requests.",
+          "tradeoff": "That is right for functions that reject, as `fetch` does without a network. Here the `catch` never runs, and a failed answer goes on as if it had a list."
+        },
+        {
+          "id": "n4-one-function",
+          "title": "Both reports share their steps",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 43,
+            "snippet": "function reportOutOfTune(id: PianoId): Promise<void> {\n    return report(id, true);\n  }\n\n  function reportTuned(id: PianoId): Promise<void> {\n    return report(id, false);\n  }"
+          },
+          "why": "Both need the same steps in the same order: the rule for fast clicks, the mark, the request, the undo. They are written once, so they stay the same.",
+          "alternative": "Write both functions out.",
+          "tradeoff": "Each one can then be read from top to bottom, without a parameter that says which report it is. With two short functions that is fine, as long as every correction goes into both."
+        },
+        {
+          "id": "n5-fast-clicks",
+          "title": "A second click ends here",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 48,
+            "snippet": "if (savingIds.includes(id)) return;\n    setSavingIds((ids) => [...ids, id]);"
+          },
+          "why": "Both functions come through this line, so it does not matter which one the card calls. The click ends before the mark, the message or the server has seen it.",
+          "alternative": "Ask only in `reportOutOfTune`, because the first click went there.",
+          "tradeoff": "Right after this click the mark is on, so the next click calls `reportTuned`. Nothing stops it there, and two requests for the same piano run at once."
+        },
+        {
+          "id": "n6-mark-first",
+          "title": "The mark does not wait for the server",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 51,
+            "snippet": "setMark(id, outOfTune);\n    const answer = outOfTune ? await saveReport(id) : await deleteReport(id);"
+          },
+          "why": "The page answers the click at once. The list in the answer is not used, because it is as old as the request.",
+          "alternative": "Wait for the answer, and put its list into the state.",
+          "tradeoff": "This needs no undo. But a click seems to do nothing for up to 2.5 seconds. When two changes overlap, the older list comes later and takes the newer mark back."
+        },
+        {
+          "id": "n7-undo-one",
+          "title": "The undo is for one mark",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "setMark(id, !outOfTune);"
+          },
+          "why": "One change has failed, so one mark goes back. The marks that were clicked in the meantime stay as they are.",
+          "alternative": "Remember `outOfTuneIds` before the change, and put this list back.",
+          "tradeoff": "This is the shortest undo, and it is right when only one change can run at a time. Here several can run, and the old list does not know the later clicks."
+        },
+        {
+          "id": "n8-newest-list",
+          "title": "React hands over the newest list",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "setOutOfTuneIds((ids) => (on ? [...ids, id] : ids.filter((other) => other !== id)));"
+          },
+          "why": "React calls this function with the list as it is now, also after an `await`. Both ways make a new array, so the frozen list from the server stays as it came.",
+          "alternative": "`setOutOfTuneIds([...outOfTuneIds, id])`.",
+          "tradeoff": "Right after a click this does the same and is easier to read. After the `await`, `outOfTuneIds` is still the list from the render of the click, and every later change is lost."
+        },
+        {
+          "id": "n9-order-of-the-guide",
+          "title": "The view goes through the pianos, not through the ids",
+          "anchor": {
+            "lineStart": 104,
+            "lineEnd": 104,
+            "snippet": "return view === 'all' ? pianos : pianos.filter((piano) => outOfTuneIds.includes(piano.id));"
+          },
+          "why": "The pianos come in the order of the guide, and `filter` keeps it. An id without a piano never becomes a card.",
+          "alternative": "Go through `outOfTuneIds`, and look up the piano for each id.",
+          "tradeoff": "That gives the order in which the pianos were reported, which is good for a list of the newest reports. Here the page wants the order of the guide, and for the id 4 there is no piano to find."
+        },
+        {
+          "id": "n10-number",
+          "title": "The number is the length of the view",
+          "anchor": {
+            "lineStart": 108,
+            "lineEnd": 108,
+            "snippet": "return pianosToShow('out-of-tune', pianos, outOfTuneIds).length;"
+          },
+          "why": "The header and the view get their answer from the same function, so they always agree.",
+          "alternative": "Keep the number in a state of its own, and count it up or down by 1.",
+          "tradeoff": "That saves one short pass over the pianos at each render. But every change, every undo and every load must correct the number too, and when one of them is forgotten, it stays wrong."
+        }
+      ]
+    }
+  }
+}

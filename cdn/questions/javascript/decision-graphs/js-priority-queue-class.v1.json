@@ -1,0 +1,235 @@
+{
+  "questionId": "js-priority-queue-class",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "class PriorityQueue {\n  // A binary heap in an array. The item at position p has its children at 2p + 1 and 2p + 2,\n  // and no child comes out before its parent.\n  #items = [];\n  #compare;\n\n  constructor(compare) {\n    this.#compare = compare;\n  }\n\n  get size() {\n    return this.#items.length;\n  }\n\n  peek() {\n    return this.#items[0];\n  }\n\n  push(item) {\n    this.#items.push(item);\n    let position = this.#items.length - 1;\n    while (position > 0) {\n      const parent = Math.floor((position - 1) / 2);\n      if (!this.#isBefore(position, parent)) {\n        return;\n      }\n      this.#swap(position, parent);\n      position = parent;\n    }\n  }\n\n  pop() {\n    const first = this.#items[0];\n    const last = this.#items.pop();\n    if (this.#items.length > 0) {\n      this.#items[0] = last;\n      this.#moveDown();\n    }\n    return first;\n  }\n\n  // Moves the top item down until neither of its children comes out before it.\n  #moveDown() {\n    let position = 0;\n    while (true) {\n      const left = 2 * position + 1;\n      const right = left + 1;\n      let next = position;\n      if (left < this.#items.length && this.#isBefore(left, next)) {\n        next = left;\n      }\n      if (right < this.#items.length && this.#isBefore(right, next)) {\n        next = right;\n      }\n      if (next === position) {\n        return;\n      }\n      this.#swap(position, next);\n      position = next;\n    }\n  }\n\n  #isBefore(a, b) {\n    return this.#compare(this.#items[a], this.#items[b]) < 0;\n  }\n\n  #swap(a, b) {\n    [this.#items[a], this.#items[b]] = [this.#items[b], this.#items[a]];\n  }\n}\n\nfunction tripStarts(backAt, trips, closing) {\n  const boats = new PriorityQueue((a, b) => a - b); // when each boat is back, the earliest first\n  for (const minute of backAt) {\n    boats.push(minute);\n  }\n\n  return trips.map((minutes) => {\n    const start = boats.peek() ?? Infinity; // Without a boat, no trip can end in time.\n    const end = start + minutes;\n    if (end > closing) {\n      return null; // The boat stays for the next visitor.\n    }\n    boats.pop();\n    boats.push(end);\n    return start;\n  });\n}\n\nfunction cheapestCrew(people, count) {\n  const rateOf = ({ skill, lowestFee }) => lowestFee / skill; // coins per skill point\n  const byRate = [...people].sort((a, b) => rateOf(a) - rateOf(b));\n\n  const crew = new PriorityQueue((a, b) => b - a); // skill points, the most first\n  let points = 0;\n  let lowest = null;\n  for (const person of byRate) {\n    crew.push(person.skill);\n    points += person.skill;\n    if (crew.size > count) {\n      points -= crew.pop();\n    }\n    if (crew.size === count) {\n      const total = points * rateOf(person);\n      if (lowest === null || total < lowest) {\n        lowest = total;\n      }\n    }\n  }\n  return lowest;\n}\n\nconst lakeTown = { PriorityQueue, tripStarts, cheapestCrew };\nexport default lakeTown;\n",
+      "nodes": [
+        {
+          "id": "d1-next-item-at-the-top",
+          "title": "Keep the next item at position 0",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "return this.#items[0];"
+          },
+          "why": "No child comes out before its parent, so no item can come out before the one at position 0. peek needs no search, however many items are waiting.",
+          "alternative": "Leave the items as they come in, and search for the next one at every pop.",
+          "tradeoff": "push is then one line. But every pop compares all waiting items, and 10,000 pops take tens of millions of comparisons."
+        },
+        {
+          "id": "d2-up-from-the-end",
+          "title": "Let a new item go up from the end",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "let position = this.#items.length - 1;"
+          },
+          "why": "The end of the array is the only place where a new item fits without moving others. On its way up it is compared only with the parents above it. With 10,000 items, these are at most 13.",
+          "alternative": "Put every new item at its sorted place in the array.",
+          "tradeoff": "The next item is ready then too. But all items behind the new one have to move, and that can be the whole array."
+        },
+        {
+          "id": "d3-is-anything-left",
+          "title": "Check whether an item is left",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "if (this.#items.length > 0) {"
+          },
+          "why": "When pop takes the only item, the last item is also the first one, and it must not go back into the array. An empty queue needs no check of its own, because both lines above give undefined.",
+          "alternative": "Start pop with one check: when there are fewer than two items, return this.#items.pop().",
+          "tradeoff": "It works the same way, and it is also one check. Which one is easier to read is a matter of style."
+        },
+        {
+          "id": "d4-fill-the-gap-with-the-last-item",
+          "title": "Fill the gap with the last item",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "this.#items[0] = last;"
+          },
+          "why": "The last item can leave its place without a gap in the array. After this line only one item can be in a wrong place, and it is at the top.",
+          "alternative": "Take the first item out with shift.",
+          "tradeoff": "shift moves every other item one place forward. They then have other parents, and an item can end up below one that comes out later."
+        },
+        {
+          "id": "d5-the-earlier-child-goes-up",
+          "title": "Let the earlier child go up",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "if (right < this.#items.length && this.#isBefore(right, next)) {"
+          },
+          "why": "At this point, next is the left child if that one comes out before the item. The right child is compared with next, so the earlier one of the two children goes up. It then also fits above the other child.",
+          "alternative": "Swap with the first child that comes out before the item.",
+          "tradeoff": "It saves a comparison. But the other child can come out even earlier, and it would then stand below a parent that comes out later."
+        },
+        {
+          "id": "d6-only-the-sign",
+          "title": "Read only the sign",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "return this.#compare(this.#items[a], this.#items[b]) < 0;"
+          },
+          "why": "compare can return -1, -20 or -0.5, and all of them mean the same. When two items are equal, it returns 0, and the two are not swapped.",
+          "alternative": "Compare the two items with <.",
+          "tradeoff": "No function is needed then. But the class would only work for items that < can compare, such as numbers and texts, and only in one direction."
+        },
+        {
+          "id": "d7-look-before-you-take",
+          "title": "Look at the first boat before you take it",
+          "anchor": {
+            "lineStart": 79,
+            "lineEnd": 79,
+            "snippet": "const start = boats.peek() ?? Infinity; // Without a boat, no trip can end in time."
+          },
+          "why": "No other boat is back earlier. So when a trip with this boat ends too late, no other boat can help, and one look is enough. In an empty queue, peek gives undefined, and Infinity makes every trip end too late.",
+          "alternative": "Take the first minute out with pop, and push it back when the visitor gets no boat.",
+          "tradeoff": "The result is the same. But when somebody forgets the second push, a boat is missing for everybody behind this visitor."
+        },
+        {
+          "id": "d8-back-with-a-new-minute",
+          "title": "Push the minute at which the trip ends",
+          "anchor": {
+            "lineStart": 85,
+            "lineEnd": 85,
+            "snippet": "boats.push(end);"
+          },
+          "why": "For the next visitors, only this minute counts. The queue finds the place among the other boats, with a few comparisons.",
+          "alternative": "Keep the minutes in a plain array, and search for the smallest one for every visitor.",
+          "tradeoff": "It needs no queue. But with 200,000 boats and 50,000 visitors, it looks at ten billion numbers."
+        },
+        {
+          "id": "d9-people-in-the-order-of-their-rates",
+          "title": "Go through the people by rate",
+          "anchor": {
+            "lineStart": 92,
+            "lineEnd": 92,
+            "snippet": "const byRate = [...people].sort((a, b) => rateOf(a) - rateOf(b));"
+          },
+          "why": "The rate of a crew is the highest rate that somebody in it asks for. In this order, everybody before the current person agrees to the current rate. The copy leaves the given list as it is.",
+          "alternative": "Try every crew and work out its rate.",
+          "tradeoff": "It is easy to understand and right for ten people. But 40 people already make more than 137 billion crews of 20."
+        },
+        {
+          "id": "d10-the-most-points-leave",
+          "title": "Send away the person with the most points",
+          "anchor": {
+            "lineStart": 101,
+            "lineEnd": 101,
+            "snippet": "points -= crew.pop();"
+          },
+          "why": "At a fixed rate, the total depends only on the skill points. Without the largest number, the total is as low as this rate allows.",
+          "alternative": "Find the largest number with a loop over the crew.",
+          "tradeoff": "It works without a queue. But for 70,000 people and a crew of 35,000, the loops take more than a billion steps."
+        },
+        {
+          "id": "d11-null-until-a-crew-is-complete",
+          "title": "Start with null",
+          "anchor": {
+            "lineStart": 105,
+            "lineEnd": 105,
+            "snippet": "if (lowest === null || total < lowest) {"
+          },
+          "why": "null means that no crew was complete so far. That is also the right result when there are too few people. A total of 0 is a normal total here.",
+          "alternative": "Start with Infinity.",
+          "tradeoff": "The condition gets shorter, but at the end Infinity has to be turned into null."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "class PriorityQueue {\n  // Always sorted. The item that comes out next stands at the end.\n  #items = [];\n  #compare;\n\n  constructor(compare) {\n    this.#compare = compare;\n  }\n\n  get size() {\n    return this.#items.length;\n  }\n\n  peek() {\n    return this.#items[this.#items.length - 1];\n  }\n\n  pop() {\n    return this.#items.pop();\n  }\n\n  push(item) {\n    // Find the first position whose item does not come out after the new one.\n    let low = 0;\n    let high = this.#items.length;\n    while (low < high) {\n      const middle = Math.floor((low + high) / 2);\n      if (this.#compare(item, this.#items[middle]) < 0) {\n        low = middle + 1;\n      } else {\n        high = middle;\n      }\n    }\n    this.#items.splice(low, 0, item);\n  }\n}\n\nfunction tripStarts(backAt, trips, closing) {\n  const boatsAt = Array(closing + 1).fill(0); // boatsAt[n]: how many boats are back at minute n\n  for (const minute of backAt) {\n    if (minute <= closing) {\n      boatsAt[minute] += 1;\n    }\n  }\n\n  let now = 0; // Nobody starts earlier than the visitor before them.\n  return trips.map((minutes) => {\n    while (now < closing && boatsAt[now] === 0) {\n      now += 1;\n    }\n    const end = now + minutes;\n    if (end > closing) {\n      return null;\n    }\n    boatsAt[now] -= 1;\n    boatsAt[end] += 1;\n    return now;\n  });\n}\n\nfunction cheapestCrew(people, count) {\n  if (people.length < count) {\n    return null;\n  }\n  const bySkill = people\n    .map(({ skill, lowestFee }) => ({ skill, rate: lowestFee / skill, inCrew: false, gone: false }))\n    .sort((a, b) => a.skill - b.skill);\n  const byRate = [...bySkill].sort((a, b) => b.rate - a.rate);\n\n  // The first crew: the people with the fewest skill points.\n  let points = 0;\n  for (const person of bySkill.slice(0, count)) {\n    person.inCrew = true;\n    points += person.skill;\n  }\n\n  let lowest = Infinity;\n  let next = count; // the position in bySkill of the next person who can join\n  for (const person of byRate) {\n    // Everybody with a higher rate is gone, so this rate is enough for the whole crew.\n    lowest = Math.min(lowest, points * person.rate);\n\n    // A lower rate is only possible without this person.\n    person.gone = true;\n    if (person.inCrew) {\n      while (next < bySkill.length && bySkill[next].gone) {\n        next += 1;\n      }\n      if (next === bySkill.length) {\n        break; // Nobody is left to take the place.\n      }\n      bySkill[next].inCrew = true;\n      points += bySkill[next].skill - person.skill;\n      next += 1;\n    }\n  }\n  return lowest;\n}\n\nconst lakeTown = { PriorityQueue, tripStarts, cheapestCrew };\nexport default lakeTown;\n",
+      "nodes": [
+        {
+          "id": "d1-next-item-at-the-end",
+          "title": "Keep the next item at the end",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "return this.#items.pop();"
+          },
+          "why": "An array can give away its last item without moving any other. So pop is one step and compares nothing.",
+          "alternative": "Sort the other way round and take the first item with shift.",
+          "tradeoff": "That is closer to how people picture a queue. But all other items have to move one place forward every time."
+        },
+        {
+          "id": "d2-halve-the-range",
+          "title": "Halve the range at every step",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "if (this.#compare(item, this.#items[middle]) < 0) {"
+          },
+          "why": "The array is sorted, so one comparison tells in which half the new item belongs. For 10,000 items, 14 comparisons are always enough.",
+          "alternative": "Go through the array until the place is found.",
+          "tradeoff": "The loop is shorter. But 10,000 pushes in mixed order then take about 25 million comparisons."
+        },
+        {
+          "id": "d3-splice-makes-room",
+          "title": "Let splice make room",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "this.#items.splice(low, 0, item);"
+          },
+          "why": "splice moves all items behind the place in one go, without a single call of compare. For a few thousand items that is very quick.",
+          "alternative": "Use a binary heap, as in approach 1.",
+          "tradeoff": "It takes more code. But a push then moves only a few items, also when hundreds of thousands are waiting."
+        },
+        {
+          "id": "d4-count-the-boats-of-a-minute",
+          "title": "Count the boats of every minute",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "boatsAt[minute] += 1;"
+          },
+          "why": "For a visitor, two boats that are back at the same minute are the same. It is enough to know how many of them there are.",
+          "alternative": "Put every boat into a queue, as in approach 1.",
+          "tradeoff": "That also works when closing time is billions of minutes away. But every visitor then costs some comparisons."
+        },
+        {
+          "id": "d5-only-forward",
+          "title": "Go only forward through the minutes",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "while (now < closing && boatsAt[now] === 0) {"
+          },
+          "why": "Nobody starts earlier than the visitor before them. So the search goes on where it stopped, and all visitors together need at most as many steps as there are minutes.",
+          "alternative": "Start the search at minute 0 for every visitor.",
+          "tradeoff": "It needs one variable less. But 50,000 visitors can then take billions of steps."
+        },
+        {
+          "id": "d6-one-position-is-enough",
+          "title": "Remember one position",
+          "anchor": {
+            "lineStart": 78,
+            "lineEnd": 78,
+            "snippet": "let next = count; // the position in bySkill of the next person who can join"
+          },
+          "why": "Everybody in front of this position is in the crew or already gone, and nobody comes back. The search never has to start again.",
+          "alternative": "Search from the start of the list every time.",
+          "tradeoff": "It needs one variable less. But for 70,000 people and a crew of 35,000, it can take more than a billion steps."
+        },
+        {
+          "id": "d7-the-highest-rate-goes",
+          "title": "Remove the person with the highest rate",
+          "anchor": {
+            "lineStart": 84,
+            "lineEnd": 84,
+            "snippet": "person.gone = true;"
+          },
+          "why": "With this person, the rate cannot be lower, and the crew already has the fewest skill points possible. Every cheaper crew works without them.",
+          "alternative": "Keep this person and try other people next to them.",
+          "tradeoff": "It only costs time, because every other crew at this rate has at least as many skill points."
+        }
+      ]
+    }
+  }
+}

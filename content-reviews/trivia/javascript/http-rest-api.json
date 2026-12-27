@@ -1,0 +1,164 @@
+{
+  "contentId": "http-rest-api",
+  "tech": "javascript",
+  "query": "what is a rest api",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN Glossary: REST",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/REST",
+      "category": "canonical_docs",
+      "selectionReason": "The definition that most readers trust first. The site could not be opened from the work machine, so the entry was judged by what search results quote from it.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "MDN gives a correct definition in a few sentences and is honest that the word RESTful is used loosely. Our page says the same in its last follow-up, so followUpConfusion stays a tie. A candidate who has to give an example needs more than a definition, though: our page has a spoken answer, six requests with their real answers, and a table for the question about their own project.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Take one screen, and for each request say why you chose the method and what your code did with the answer.",
+          "have one problem ready that you solved, such as a list that stayed old after a `PATCH`."
+        ],
+        "actionableExamples": [
+          "The client sends six requests and prints each one with its answer:",
+          "`PUT` replaced the whole box, so the label is gone, and nobody knows what is inside."
+        ]
+      },
+      "theirStrengths": [
+        "Defines REST as a group of design rules in a few sentences, with links to the words around it.",
+        "Says that many HTTP APIs are called RESTful although they do not follow all the rules, and tells beginners what to expect behind the name."
+      ],
+      "theirGaps": [
+        "No request, no answer and no code in the excerpts that could be read.",
+        "Does not name the methods or say what they promise.",
+        "Leaves the reader without an example to tell in an interview."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The only case is a document that is moved between client and server; there is no app and no situation in which a reader has to choose."
+        ],
+        "actionableExamples": [
+          "The excerpts hold definitions only. Nothing can be run or copied."
+        ],
+        "followUpConfusion": [
+          "Clears up the most common doubt, that REST and an HTTP API are not strictly the same, in one sentence, as our page does in its last follow-up."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the entry once the site can be reached, and link it from the follow-up about the rules if it explains the loose use of the word better than we do."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: REST API Interview Questions for Frontend Devs",
+      "url": "https://www.greatfrontend.com/blog/rest-api-interview-questions-for-frontend-devs",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader and the same interview. The site could not be opened from the work machine. The article was judged by search excerpts and by the notes on it in our review of the page about status codes, dated 2026-12-24.",
+      "verdicts": {
+        "realWorldUseCases": "theirs",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The article covers 30 questions and starts from product situations such as a profile form and a double click on a pay button. That is broader than our one app, so realWorldUseCases goes to them. Our page follows one box through all methods with output that a reader can reproduce, and it answers what the article leaves open in the excerpts: what the browser does before and after a request.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Install Express with `npm install express` and start `node server.mjs`, which prints nothing.",
+          "In this code, they differ in one point: what happens to a field that was not sent."
+        ],
+        "followUpConfusion": [
+          "But the list is another address, and its old copy stays.",
+          "If the server does not agree, your own request is never sent.",
+          "Only the data on the server counts here, not the response."
+        ]
+      },
+      "theirStrengths": [
+        "Thirty questions, from status codes over PUT and PATCH to idempotency keys, with sentences to say aloud.",
+        "Begins with product situations and says what the interface should show for each error.",
+        "Explains the difference between 200, 201 and 204 and why fetch does not reject for an HTTP error."
+      ],
+      "theirGaps": [
+        "No single example goes through all methods, as far as the excerpts and notes show.",
+        "Does not say that a form cannot send PUT or DELETE, or that a GET may go out before a click.",
+        "The excerpts say nothing on what stateless means."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Five product situations come first, among them a profile form with its states and a double click on a pay button."
+        ],
+        "actionableExamples": [
+          "A typed fetch helper for 204, JSON and text, and short addresses such as a product, an order and a profile, each for another question."
+        ],
+        "followUpConfusion": [
+          "Answers PUT against PATCH and what idempotent means, but the excerpts do not mention saved copies, early GET requests or hidden headers."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a second screen to the project section, such as a form that is saved twice by a double click, once the page has been live for a while and readers ask for more cases."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "restfulapi.net: What is REST?",
+      "url": "https://restfulapi.net/",
+      "category": "tutorial_reference",
+      "selectionReason": "A site about nothing but REST, and one of the first results for the search. It could not be opened from the work machine, so its start page and neighbouring pages were judged by search excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "theirs"
+      },
+      "winReason": "The site explains each rule of REST in depth, separates REST from HTTP, and shows with an order that can or cannot be cancelled why links belong in an answer. Our page has one paragraph on that, so followUpConfusion goes to them. It speaks to people who design an API. Our page speaks to the person who calls it from a browser: which requests go out early, what a form can send, and how to tell all of it on one screen of an own project.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "There is no `PUT`, because no screen replaces a whole box.",
+          "So put the box from the answer into your list, or load the list with"
+        ],
+        "actionableExamples": [
+          "The client sends six requests and prints each one with its answer:",
+          "In a second terminal, the first run of `node client.mjs` prints:"
+        ]
+      },
+      "theirStrengths": [
+        "Goes through all six rules, with pages of their own for stateless requests, caching and links.",
+        "Says clearly that using HTTP does not make an API RESTful, and shows an address that breaks the rules.",
+        "Shows what links in an answer are for: an open order can offer a way to cancel it, a shipped one does not."
+      ],
+      "theirGaps": [
+        "Speaks to API designers; the excerpts have no client code.",
+        "Does not say what the browser does with a method, a form or a saved copy.",
+        "No short answer that a candidate can say aloud, as far as the excerpts show."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Orders and their addresses serve as examples for rules, seen from the server."
+        ],
+        "actionableExamples": [
+          "Definitions of the methods and sample addresses. The excerpts show no request that a reader can run with its answer."
+        ],
+        "followUpConfusion": [
+          "Separate pages answer REST against HTTP, PUT against POST, the meaning of stateless and the use of links, each in more depth than our follow-ups."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add an answer with links to the example, so that a reader sees what strict REST looks like, since restfulapi.net shows it and our page only describes it."
+        ]
+      }
+    }
+  ]
+}

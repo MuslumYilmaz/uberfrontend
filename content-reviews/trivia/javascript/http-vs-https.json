@@ -1,0 +1,161 @@
+{
+  "contentId": "http-vs-https",
+  "tech": "javascript",
+  "query": "difference between http and https",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "Two searches on 2026-12-27 found no page on GreatFrontEnd that compares HTTP and HTTPS. They found one line on HTTPS in an article on web security, and an answer on security headers that explains HSTS. Both answer other questions."
+  },
+  "competitors": [
+    {
+      "label": "MDN: Transport Layer Security (TLS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security",
+      "category": "canonical_docs",
+      "selectionReason": "The reference page on what TLS adds to HTTP. MDN handles mixed content, secure contexts, HSTS and cookies on pages of their own, and those were looked at as well. The site could not be opened from the work machine, so all of them were read as excerpts in search results only, not in full.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "MDN is exact and goes deeper than our page on each single topic, with a guide on the settings of a server and a page on the public logs of certificates, so followUpConfusion stays a tie. A reader has to put the answer together from many pages, though. Our page gives an answer that takes half a minute, and it shows the same request over HTTP and over HTTPS from the place of someone in between, with code to run.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "You rarely see this on your own machine.",
+          "An address in your own network, such as `http://192.168.0.7:5173`, does not."
+        ],
+        "actionableExamples": [
+          "It copies every byte, and it changes the door code if it can find it.",
+          "A wrong code arrives, and `fetch` reports no error."
+        ]
+      },
+      "theirStrengths": [
+        "Names the three services of TLS (encryption, integrity, authentication) and says what each one is for.",
+        "Has a page of its own for mixed content, secure contexts, HSTS, certificate logs and the settings of a server.",
+        "States the exceptions exactly, such as Secure cookies on localhost and Safari."
+      ],
+      "theirGaps": [
+        "The topic is spread over many pages, and none of the excerpts gives a short answer to say aloud.",
+        "In the excerpts, nothing shows what someone in between reads over HTTP and over HTTPS."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts state rules for all websites, such as serving every page and file over HTTPS, without a situation from a project."
+        ],
+        "actionableExamples": [
+          "The excerpts show headers and settings, but no program that a reader can run to compare the two protocols."
+        ],
+        "followUpConfusion": [
+          "Covers mixed content, HSTS and its first visit, localhost and the Secure cookie in more depth than we do, each on its own page."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one line on Certificate Transparency, the public logs that show who issued a certificate for a domain, since MDN has a page on it and ours does not mention it."
+        ]
+      }
+    },
+    {
+      "label": "AWS: What is the difference between HTTP and HTTPS?",
+      "url": "https://aws.amazon.com/compare/the-difference-between-https-and-http/",
+      "category": "tutorial_reference",
+      "selectionReason": "It answers the same query and stands high in the results for it. The site was not opened, so the page was read as excerpts in search results only, not in full.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The AWS page explains why a company should switch: trust, search ranking, speed and certificates that no longer cost money. Our page leaves out search ranking and cost, so realWorldUseCases stays a tie. For an interview, the reader needs more than a table of ports. Our page says what each part of the handshake is for, what someone in between still sees, and what happens to a page in the browser.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Below it, in the same file, `fetch` asks for the parcel four times, always through the proxy:",
+          "It is the same server with the same trusted certificate, and still `fetch` refuses it."
+        ],
+        "followUpConfusion": [
+          "The IP address stays visible and can still give the site away.",
+          "TLS 1.3 cannot: there, the public key in the certificate is only for checking the signature."
+        ]
+      },
+      "theirStrengths": [
+        "Compares both protocols in one table with ports, versions and security.",
+        "Gives reasons for a business: trust, search ranking and speed.",
+        "Explains how a site gets a certificate and that it no longer has to cost money."
+      ],
+      "theirGaps": [
+        "In the excerpts, HTTPS has no limits: phishing, XSS and what stays visible do not come up.",
+        "The excerpts do not mention mixed content, secure contexts, HSTS or cookies."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names trust, search ranking, faster pages and the way to a certificate as reasons to switch."
+        ],
+        "actionableExamples": [
+          "The excerpts hold a table and text, no request, no answer and no code."
+        ],
+        "followUpConfusion": [
+          "Tells HTTP, HTTP/2, HTTP/3 and HTTPS apart, but the excerpts say nothing on what HTTPS does not protect."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one sentence on search ranking and on free certificates, since the AWS page names both as reasons to switch and our page does not."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "pasqualepillitteri.it: HTTP vs HTTPS in Tech Interviews",
+      "url": "https://pasqualepillitteri.it/en/news/1852/http-vs-https-tech-interview-tls-handshake",
+      "category": "interview_prep",
+      "selectionReason": "The closest page to ours: an article written for exactly this interview question. The site was not opened, so the page was read as excerpts in search results only, not in full.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The article covers the network side well: three properties, the handshake, the checks on a certificate, what SNI gives away, and further questions on speed and on certificates without a fee. So followUpConfusion stays a tie. It is not written for frontend work, though. Our page adds what a frontend interview asks next: blocked files, missing browser features, localhost and the phone, cookies and the first visit, all tried in a browser.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Look for `http://` in environment variables, in texts from a CMS and in old rows of the database.",
+          "If your HTTPS breaks, everyone who has seen the header is locked out until it works again."
+        ],
+        "actionableExamples": [
+          "This is the site and the proxy:",
+          "First make a key and a certificate for the name `localhost`:"
+        ]
+      },
+      "theirStrengths": [
+        "Shows how to go past \"it is encrypted\" with three properties and one term for each.",
+        "Explains SNI and the checks on a certificate, and says that phishing sites have certificates too.",
+        "Ends with further questions, such as an expired certificate and the speed of HTTPS."
+      ],
+      "theirGaps": [
+        "The excerpts do not mention mixed content, secure contexts, localhost or the Secure attribute of a cookie.",
+        "The only command in the excerpts checks the certificates of a finished site. Nothing shows the traffic itself."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts stay with the protocol. A page that breaks because a file or a feature is blocked does not come up."
+        ],
+        "actionableExamples": [
+          "One openssl command that prints the certificates of a server."
+        ],
+        "followUpConfusion": [
+          "Answers SNI and ECH, traffic size and time, an expired certificate, HSTS, HTTP/3 and speed."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one line on revoked certificates, since the article lists that check and our four questions leave it out."
+        ]
+      }
+    }
+  ]
+}

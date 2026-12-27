@@ -3475,6 +3475,9 @@
       "basics",
       "transformations"
     ],
+    "companies": [
+      "cisco"
+    ],
     "updatedAt": "2026-04-12",
     "seo": {
       "title": "What are pipes in Angular and when should you use them?",
@@ -4390,7 +4393,8 @@
     "difficulty": "intermediate",
     "importance": 5,
     "companies": [
-      "capital-one"
+      "capital-one",
+      "cisco"
     ],
     "description": "Angular routing is more than path-to-component mapping. The interview-ready explanation covers RouterOutlet, route trees, guards, lazy loading, and the production bugs you debug when navigation is misconfigured.",
     "answer": {

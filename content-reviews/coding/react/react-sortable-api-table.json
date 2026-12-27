@@ -1,0 +1,59 @@
+{
+  "id": "react-sortable-api-table",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "bfe0e3cff698bf04307188cf55754839df80ff523ac75c9d69e04eccf61e9b3f",
+  "pageHash": "01541c9f57acb97125de6920bc00b96790842f3a90a1b03e1f401f3f9f62ac9f",
+  "checksHash": "7550d255198238515ce0224f709fb3daa2ff14f8a2573a74ec041966ebf095ee",
+  "reviewedAt": "2026-12-27",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "Both solutions with a hyphen for a missing value pass all eight checks (a3-1, a3-6): the runner compares every kind of dash as a hyphen.",
+    "A4": "Three wrong solutions pass. One shows the text for an empty list until its first request starts (a4-3); that lasts for a moment only, and a check sees it in some runs but not in others. One counts only a status from 400 on as a failure (a4-8), and no answer of the given server has a status from 300 to 399. One folds only the two accents that the names of March need (a4-9). A comparison that tells accents apart fails the check for equal values.",
+    "A5": "The names with an accent are in the data of March only, and two of the accents decide the order there. A list of exactly these two passes (a4-9).",
+    "B4": "Both solutions with a hyphen pass (a3-1, a3-6). No answer of the given server has a status from 300 to 399, so the lower part of the rule about the status is not tested (a4-8).",
+    "C4": "The check for aria-sort also reads the text of the heading buttons; its name does not say so, but its hint does. The hint now names both rows that the check reads."
+  }
+}
