@@ -51,7 +51,7 @@
             "lineEnd": 20,
             "snippet": "if (cur === null || cur === undefined) {"
           },
-          "why": "This prevents runtime crashes when a middle level is missing.",
+          "why": "This prevents runtime crashes when a middle level is missing. The caller then gets the fallback, or `undefined` when none was given, not `null`.",
           "alternative": "Access cur[key] directly and rely on try/catch.",
           "tradeoff": "Extra guard check per step, but safer and clearer flow."
         },

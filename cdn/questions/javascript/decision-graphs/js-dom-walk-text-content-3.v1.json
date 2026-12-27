@@ -63,7 +63,7 @@
             "lineEnd": 83,
             "snippet": "if (child && child.nodeType === 1) visit(child);"
           },
-          "why": "This preserves the expected querySelectorAll output order.",
+          "why": "This preserves the expected querySelectorAll output order. Only element nodes are tested against the selector, because a text node has no tag or class to read.",
           "alternative": "Collect nodes first, then sort later.",
           "tradeoff": "Single pass is cleaner; sorting would add extra overhead."
         },

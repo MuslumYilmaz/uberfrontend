@@ -5172,7 +5172,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     questionId: 'js-array-prototype-map',
     priority: 110,
     matches: (snapshot) =>
-      anyFailingTestNameIncludes(snapshot, ['callbackFn is not a function', 'identity', 'square', 'preserves holes', 'thisArg', 'length snapshot']) ||
+      anyFailingTestNameIncludes(snapshot, ['callbackFn is not a function', 'identity', 'square', 'skips holes', 'thisArg', 'length snapshot']) ||
       snapshot.failCount >= 2,
     buildHint: (snapshot) => ({
       ruleId: 'js-array-prototype-map-spec',
@@ -5246,7 +5246,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 110,
     matches: (snapshot) =>
       anyFailingTestNameIncludes(snapshot, [
-        'filter even',
+        'filters even',
         'empty array',
         'thisarg',
         'sparse',

@@ -40,7 +40,7 @@
             "snippet": "if (!seen.has(item)) {"
           },
           "why": "This condition ensures duplicates are skipped and only first occurrences are kept.",
-          "alternative": "Use `filter` with `indexOf` checks.",
+          "alternative": "Use `filter` and check with `includes` what came before.",
           "tradeoff": "Linear-time behavior in practice, with explicit branching logic."
         }
       ]
@@ -89,7 +89,7 @@
     },
     "approach3": {
       "language": "javascript",
-      "code": "export default function unique(arr) {\n  return arr.filter((item, idx) => arr.indexOf(item) === idx);\n}\n",
+      "code": "export default function unique(arr) {\n  return arr.filter((item, idx) => !arr.slice(0, idx).includes(item));\n}\n",
       "nodes": [
         {
           "id": "d1-filter-first-occurrence-only",
@@ -97,23 +97,23 @@
           "anchor": {
             "lineStart": 2,
             "lineEnd": 2,
-            "snippet": "arr.filter((item, idx) => arr.indexOf(item) === idx)"
+            "snippet": "arr.filter((item, idx) => !arr.slice(0, idx).includes(item))"
           },
-          "why": "If current index matches first index of that value, it means this is the first copy.",
+          "why": "An item that is not in the part before it is the first copy of its value.",
           "alternative": "Use `Set`-based deduplication.",
           "tradeoff": "Easy conceptually, but less efficient on large arrays."
         },
         {
-          "id": "d2-indexof-check-inside-filter",
-          "title": "Use `indexOf` inside filter callback",
+          "id": "d2-includes-check-inside-filter",
+          "title": "Use `includes` inside the filter callback",
           "anchor": {
             "lineStart": 2,
             "lineEnd": 2,
-            "snippet": "arr.indexOf(item) === idx"
+            "snippet": "arr.slice(0, idx).includes(item)"
           },
-          "why": "`indexOf` returns the first position of each value, which lets us reject later duplicates.",
+          "why": "`includes` treats `NaN` as equal to itself, as `Set` does. `indexOf` never finds `NaN`, so `arr.indexOf(item) === idx` would drop it.",
           "alternative": "Track membership with `Set.has`.",
-          "tradeoff": "Simple pattern, but repeated `indexOf` calls increase runtime cost."
+          "tradeoff": "Simple pattern, but every item copies and scans what came before it."
         },
         {
           "id": "d3-keep-as-followup-approach",
@@ -121,7 +121,7 @@
           "anchor": {
             "lineStart": 2,
             "lineEnd": 2,
-            "snippet": "return arr.filter((item, idx) => arr.indexOf(item) === idx);"
+            "snippet": "return arr.filter((item, idx) => !arr.slice(0, idx).includes(item));"
           },
           "why": "It works well for small arrays and shows how deduplication can be expressed with array methods.",
           "alternative": "Prefer `new Set(arr)` for better scalability.",

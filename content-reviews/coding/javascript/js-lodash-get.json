@@ -1,0 +1,30 @@
+{
+  "id": "js-lodash-get",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "d35b1f4d248776a0cce66ba65985b8a3eadcb0efc60581f380895c5e411fc7ac",
+  "pageHash": "b3982378f1c5ba846a996a85845cc3c80e65737984665e1e629aa0c082eaf4c9",
+  "checksHash": "32d67b2214188a91088ce099bad9c0806a7d68b3dfdf5c58457375b2fed51f4e",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-lodash-get/wrong-in-operator-on-a-number.js passed the old TypeScript tests and fails the new ones. The page now says what an empty path returns, which the TypeScript tests check.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

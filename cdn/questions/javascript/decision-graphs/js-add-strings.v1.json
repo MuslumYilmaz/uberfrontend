@@ -51,7 +51,7 @@
             "lineEnd": 12,
             "snippet": "const sum = da + db + carry;"
           },
-          "why": "sum % 10 is the current digit, and floor(sum / 10) is the carry for the next step.",
+          "why": "sum % 10 is the current digit, and floor(sum / 10) is the carry for the next step. The carry is set anew at every step, also back to 0. A carry that only ever becomes 1 makes every later digit one too high.",
           "alternative": "Use string math helpers for every step.",
           "tradeoff": "Modulo/floor math is direct and keeps the code short."
         },

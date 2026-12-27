@@ -27,7 +27,7 @@
             "lineEnd": 5,
             "snippet": "if (node.nodeType === 3) {"
           },
-          "why": "Text nodes are the pieces we want, so we return their content immediately.",
+          "why": "Text nodes are the pieces we want, so we return their content immediately. The text is returned untouched. Trimming it would glue two words together when the space between them stands at the edge of a node.",
           "alternative": "Traverse every node first, then filter text later.",
           "tradeoff": "Simple and direct, but relies on remembering `nodeType === 3` means text."
         },

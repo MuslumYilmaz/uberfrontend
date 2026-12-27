@@ -39,7 +39,7 @@
             "lineEnd": 14,
             "snippet": "if (callbackFn.call(thisArg, val, i, arr)) {"
           },
-          "why": "This is the core filter rule: evaluate each present value and push only the ones that pass.",
+          "why": "This is the core filter rule: evaluate each present value and push only the ones that pass. The matches go into a new array. Moving them to the front of the original would change the caller's data.",
           "alternative": "Map values first, then remove non-matches in a second pass.",
           "tradeoff": "Single-pass and easy to read, while still supporting `thisArg`."
         }

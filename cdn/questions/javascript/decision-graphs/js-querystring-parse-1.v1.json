@@ -51,7 +51,7 @@
             "lineEnd": 23,
             "snippet": "const eq = part.indexOf('=');"
           },
-          "why": "Values can include =, so splitting once prevents accidental data loss.",
+          "why": "Values can include =, so splitting once prevents accidental data loss. Splitting also comes before decoding: an encoded `&` or `=` belongs to the value, and decoding first would end the pair there.",
           "alternative": "Use part.split('=') and assume only two parts.",
           "tradeoff": "A little more manual slicing, but correct handling of real-world values."
         },

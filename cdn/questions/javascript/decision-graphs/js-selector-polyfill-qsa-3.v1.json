@@ -63,7 +63,7 @@
             "lineEnd": 103,
             "snippet": "visit(node, ancestors);"
           },
-          "why": "The stack gives us parent context without needing parent pointers on each node.",
+          "why": "The stack gives us parent context without needing parent pointers on each node. Each node leaves the stack when its subtree is done; otherwise it would still count as an ancestor of the elements after it.",
           "alternative": "Add parentNode links everywhere before traversal.",
           "tradeoff": "Slight stack bookkeeping, but it stays DOM-less and interview friendly."
         },

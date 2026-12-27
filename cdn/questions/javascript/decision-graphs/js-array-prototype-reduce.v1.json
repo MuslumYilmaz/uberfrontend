@@ -39,7 +39,7 @@
             "lineEnd": 18,
             "snippet": "if (Object.prototype.hasOwnProperty.call(O, k)) {"
           },
-          "why": "Native `reduce` ignores holes in sparse arrays; this check preserves that behavior.",
+          "why": "Native `reduce` ignores holes in sparse arrays; this check preserves that behavior. The callback still gets the original index and the array as its third and fourth arguments, so a hole leaves a gap in the indexes it sees.",
           "alternative": "Iterate every numeric index and treat missing values as `undefined`.",
           "tradeoff": "Correct sparse-array semantics, with an extra property check on each step."
         }

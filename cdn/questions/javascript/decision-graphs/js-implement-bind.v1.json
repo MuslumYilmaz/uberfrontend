@@ -27,7 +27,7 @@
             "lineEnd": 8,
             "snippet": "const thisToUse = new.target ? this : thisArg;"
           },
-          "why": "new.target distinguishes `new boundFn()` from an ordinary call even when a caller supplies an object inheriting from boundFn.prototype.",
+          "why": "new.target distinguishes `new boundFn()` from an ordinary call even when a caller supplies an object inheriting from boundFn.prototype. With `new`, `thisArg` is ignored and the new instance is used. An object that the constructor returns still replaces that instance.",
           "alternative": "Check `this instanceof boundFn`, which produces a false constructor classification for such ordinary receivers.",
           "tradeoff": "Reliable detection for the documented classic-constructor subset without claiming full native bound-function semantics."
         },
