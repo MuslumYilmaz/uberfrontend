@@ -1054,7 +1054,13 @@
   }
 }
 
-/* Premium questions open to search sit in the directory with a quiet marker. */
+/* Premium questions carry a quiet marker, in the directory and behind the links of the topic cards. */
+.iq-topic-card__link--premium::after {
+  content: 'Premium';
+  font-weight: 600;
+}
+
+.iq-topic-card__link--premium::after,
 .iq-public-directory__premium {
   margin-left: var(--uf-space-2);
   font-size: 0.75rem;

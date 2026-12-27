@@ -20,6 +20,7 @@ import { PrepRoadmapComponent, type PrepRoadmapItem } from '../../shared/compone
 import { stripInlineMarkup } from '../../shared/ui/inline-code/inline-code.component';
 import { normalizeEditorialPlainText } from '../../core/utils/locked-preview.util';
 import { StripInlineMarkupPipe } from '../../shared/ui/inline-code/strip-inline-markup.pipe';
+import { HubPracticeLinkDirective } from './hub-practice-link.directive';
 
 type InterviewQuestionsLandingConfig = {
   keyword: string;
@@ -41,6 +42,7 @@ type QuestionSummaryRow = {
   difficulty: string;
   importance: number;
   priority: PrepPriority;
+  premium: boolean;
   description: string;
   link: any[];
 };
@@ -5409,7 +5411,7 @@ const DIFFICULTY_RANK: Record<string, number> = {
 
 @Component({
     selector: 'app-interview-questions-landing',
-    imports: [CommonModule, RouterModule, PrepRoadmapComponent, StripInlineMarkupPipe],
+    imports: [CommonModule, RouterModule, HubPracticeLinkDirective, PrepRoadmapComponent, StripInlineMarkupPipe],
     templateUrl: './interview-questions-landing.component.html',
     styleUrls: ['./interview-questions-landing.component.css']
 })
@@ -6293,7 +6295,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
   }
 
   questionAriaLabel(row: QuestionSummaryRow): string {
-    return `${this.questionCtaLabel(row)}: ${stripInlineMarkup(row.title)}`;
+    return `${this.questionCtaLabel(row)}: ${stripInlineMarkup(row.title)}${row.premium ? ' (Premium)' : ''}`;
   }
 
   viewAllTarget(kind: Kind): { route: any[]; queryParams?: Record<string, string | number | boolean> } {
@@ -6510,6 +6512,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
       difficulty: String(row.difficulty || 'intermediate'),
       importance,
       priority: this.priorityFromImportance(importance),
+      premium: row.access === 'premium',
       description: this.toShortDescription(row),
       link: ['/', row.tech, kind, row.id],
     };

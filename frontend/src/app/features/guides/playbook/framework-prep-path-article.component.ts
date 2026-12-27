@@ -8945,7 +8945,9 @@ function onInput(value) {
 	      padding: 7px 10px;
 	    }
 
-	    :host ::ng-deep fa-guide-shell .content :is(.rp-proof-cta--primary, .ap-proof-cta--primary, .vp-proof-cta--primary) {
+	    /* With the element and on hover too: as strong as the rule that colours every link of the text. */
+	    :host ::ng-deep fa-guide-shell .content a:is(.rp-proof-cta--primary, .ap-proof-cta--primary, .vp-proof-cta--primary),
+	    :host ::ng-deep fa-guide-shell .content a:is(.rp-proof-cta--primary, .ap-proof-cta--primary, .vp-proof-cta--primary):hover {
 	      color: var(--uf-bg);
 	      background: var(--uf-accent);
 	      border-color: color-mix(in srgb, var(--uf-accent) 84%, var(--uf-border-subtle));
