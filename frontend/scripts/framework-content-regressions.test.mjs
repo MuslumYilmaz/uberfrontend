@@ -6408,7 +6408,7 @@ const reactTiming = json('cdn/questions/react/trivia.json').find(
   (entry) => entry.id === 'react-useeffect-vs-uselayouteffect'
 );
 assert.ok(reactTiming);
-assert.equal(reactTiming.updatedAt, '2026-10-12');
+assert.equal(reactTiming.updatedAt, '2026-12-27');
 const reactTimingContract = JSON.stringify(reactTiming);
 assert.match(reactTimingContract, /generally run after paint for non-interaction updates/i);
 assert.match(reactTimingContract, /interaction-caused effect before paint/i);
@@ -6419,7 +6419,7 @@ const vueWatch = json('cdn/questions/vue/trivia.json').find(
   (entry) => entry.id === 'vue-watch-vs-watcheffect-differences-infinite-loops'
 );
 assert.ok(vueWatch);
-assert.equal(vueWatch.updatedAt, '2026-07-14');
+assert.equal(vueWatch.updatedAt, '2026-12-27');
 const vueWatchContract = JSON.stringify(vueWatch);
 assert.match(vueWatchContract, /watch\(count, \(\) =>/);
 assert.match(vueWatchContract, /direct synchronous.*watchEffect.*suppressed/i);

@@ -635,7 +635,7 @@
     "route": "/angular/coding/angular-contact-form-starter",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "Build a contact form using an Angular standalone component and reactive forms. ts` – the HTML and CSS are already set up.",
+    "summary": "Build a contact form using an Angular standalone component and reactive forms. You will work in `src/app/app.component.ts` and register `provideHttpClient()` in `src/main.ts` – the HTML and CSS are already set up.",
     "tags": [
       "forms",
       "http",
@@ -777,7 +777,7 @@
     "route": "/angular/debug/ng-debug-zoneless-shipment-board",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "The shipment board moved to zoneless change detection, and its list to OnPush, in the last release. Three reports came in since. \" Find the root cause of each report and fix all three.",
+    "summary": "The shipment board moved to zoneless change detection, and its list to OnPush, in the last release. Three reports came in since.",
     "tags": [
       "change-detection",
       "signals",
@@ -881,7 +881,7 @@
     "route": "/angular/trivia/angular-event-binding-dom-vs-output-change-detection",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": ") or custom events emitted by child components via @Output().",
+    "summary": "Angular event binding uses the (event) syntax to listen to either native DOM events (click, input, submit, keydown, etc.) or custom events emitted by child components via @Output().",
     "tags": [
       "angular",
       "events",
@@ -923,7 +923,7 @@
     "route": "/angular/trivia/angular-zonejs-change-detection",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "js explains why Angular notices async work without manual wiring: it patches timers, promises, events, and other async APIs, then tells Angular when to run change detection.",
+    "summary": "Zone.js explains why Angular notices async work without manual wiring: it patches timers, promises, events, and other async APIs, then tells Angular when to run change detection.",
     "tags": [
       "angular",
       "zonejs",
@@ -987,7 +987,7 @@
     "route": "/angular/trivia/angular-interpolation-vs-property-binding",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "]) sets real DOM properties (booleans/numbers/objects) and is the correct choice for element state (disabled, checked, value, src).",
+    "summary": "Interpolation `{{ }}` updates text and always produces a string, while property binding `[prop]` sets a DOM property or a component input and keeps the value's type.",
     "tags": [
       "angular",
       "templates",
@@ -997,7 +997,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/angular/trivia.json#angular-interpolation-vs-property-binding"
   },
@@ -1223,7 +1223,7 @@
     "route": "/angular/trivia/angular-prism-syntax-highlighting-ssr-hydration",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "Prism rewrites the DOM that hydration expects to find untouched. manual` before Prism's core loads, and weigh a brief flash of plain code against heavier pre-highlighted HTML. 0.",
+    "summary": "Prism rewrites the DOM that hydration expects to find untouched.",
     "tags": [
       "ssr",
       "hydration",
@@ -1500,7 +1500,7 @@
     "route": "/angular/trivia/angular-services",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "This question is about service responsibilities and boundary design in Angular apps: what belongs in services, why teams split logic out of components, and how provider scope changes behavior in production code.",
+    "summary": "An Angular service is a plain class that dependency injection creates and hands to the classes that ask for it.",
     "tags": [
       "angular",
       "services",
@@ -1510,7 +1510,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-14",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/angular/trivia.json#angular-services"
   },
@@ -1584,7 +1584,7 @@
     "route": "/angular/trivia/angular-lazy-loading",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "” The useful angle is production routing: initial bundle relief, preloading strategy, and the pitfalls of fragmenting features too aggressively.",
+    "summary": "Angular lazy loading is a route-boundary and bundle-trade-off decision, not just “load later.” The useful angle is production routing: initial bundle relief, preloading strategy, and the pitfalls of fragmenting features too aggressively.",
     "tags": [
       "angular",
       "routing",
@@ -1626,7 +1626,7 @@
     "route": "/angular/trivia/angular-vs-angularjs",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "x and modern Angular through real migration work: digest cycle versus component tree, $scope/controllers versus DI plus RxJS, and why this is a rewrite with production migration cost rather than a version upgrade.",
+    "summary": "AngularJS (version 1) is a discontinued framework built on controllers, `$scope` and the digest cycle, while Angular (2+) is a separate TypeScript framework built on components.",
     "tags": [
       "angular",
       "angularjs",
@@ -1636,7 +1636,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/angular/trivia.json#angular-vs-angularjs"
   },
@@ -1868,7 +1868,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-11",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-units-em-rem-percent-px"
   },
@@ -1995,7 +1995,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-make-element-responsive"
   },
@@ -2052,7 +2052,7 @@
     "route": "/css/trivia/css-z-index",
     "tech": "css",
     "difficulty": "intermediate",
-    "summary": "z-index bugs are usually stacking-context bugs. Explain layering, positioned elements, transforms or opacity, and why huge numbers fail when the wrong element owns the stacking context.",
+    "summary": "`z-index` sets which of two overlapping boxes is painted on top, but it only compares boxes in the same stacking context. It applies to positioned elements and flex or grid items.",
     "tags": [
       "css",
       "z-index",
@@ -2063,7 +2063,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-z-index"
   },
@@ -2161,7 +2161,7 @@
     "route": "/css/coding/css-theme-variables-dark-mode",
     "tech": "css",
     "difficulty": "intermediate",
-    "summary": "Create a themeable panel using CSS custom properties. theme-dark) override after the media query. :where() adds no specificity, so the two root selectors tie and later source order decides the winner.",
+    "summary": "Create a themeable panel using CSS custom properties.",
     "tags": [
       "css",
       "variables",
@@ -2204,7 +2204,7 @@
     "route": "/css/trivia/css-visibility-vs-display",
     "tech": "css",
     "difficulty": "intermediate",
-    "summary": "Compare the three ways to hide an element by what actually changes: display: none removes layout, focus, and accessibility exposure; visibility: hidden keeps the space and can transition; opacity: 0 keeps everything, including focus and screen-reader exposure.",
+    "summary": "`visibility: hidden` and `display: none` both hide an element from sight, keyboard focus and screen readers, but only `display: none` also removes its space from the layout.",
     "tags": [
       "css",
       "layout",
@@ -2214,7 +2214,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-visibility-vs-display"
   },
@@ -2315,7 +2315,7 @@
     "route": "/css/trivia/css-display-flex",
     "tech": "css",
     "difficulty": "intermediate",
-    "summary": "display:flex is a layout system, not a centering spell. Explain main vs cross axis, direct-child constraints, and common production bugs around shrinking, overflow, and unexpected stretching.",
+    "summary": "`display: flex` makes an element a flex container and lays out its direct children along one main axis, a row by default.",
     "tags": [
       "css",
       "layout",
@@ -2325,7 +2325,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-display-flex"
   },
@@ -2509,7 +2509,7 @@
     "route": "/css/trivia/css-cascade-order",
     "tech": "css",
     "difficulty": "intermediate",
-    "summary": "important hides the real problem instead of fixing it.",
+    "summary": "An override fails when another rule wins the cascade, which checks importance and origin first, then layers, then specificity, and source order last.",
     "tags": [
       "css",
       "cascade",
@@ -2523,7 +2523,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-cascade-order"
   },
@@ -2696,7 +2696,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-parsing-rendering"
   },
@@ -2877,7 +2877,7 @@
     "route": "/html/coding/html-basic-structure",
     "tech": "html",
     "difficulty": "easy",
-    "summary": "doctype html&gt;`, `&lt;html&gt;`, `&lt;head&gt;`, and `&lt;body&gt;`.",
+    "summary": "Build a valid HTML document skeleton with `&lt;!doctype html&gt;`, `&lt;html&gt;`, `&lt;head&gt;`, and `&lt;body&gt;`.",
     "tags": [
       "html",
       "basics",
@@ -3057,7 +3057,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-block-inline-elements"
   },
@@ -3141,7 +3141,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-href-attribute"
   },
@@ -3204,7 +3204,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-meta-tag"
   },
@@ -3225,7 +3225,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-img-alt-attribute"
   },
@@ -3383,7 +3383,7 @@
     "route": "/javascript/trivia/js-page-iframe-communication",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "parent. Beyond postMessage, they can use a MessageChannel, a BroadcastChannel, or the storage event that fires when the other side writes localStorage.",
+    "summary": "Same-origin windows can call each other directly through iframe.contentWindow and window.parent.",
     "tags": [
       "iframe",
       "embedding",
@@ -3439,7 +3439,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-add-strings"
   },
@@ -3495,7 +3495,7 @@
     "route": "/javascript/trivia/js-angular-vs-react-vs-vue",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Angular is a full framework, React a UI library and Vue a progressive framework.",
+    "summary": "Angular is a full framework, React a UI library and Vue a progressive framework. Angular ships its own router, forms and HTTP client, a React team chooses them itself, and Vue has an official router and store.",
     "tags": [
       "frameworks",
       "react",
@@ -3510,7 +3510,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-angular-vs-react-vs-vue"
   },
@@ -3657,7 +3657,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-big-o-notation"
   },
@@ -3668,7 +3668,7 @@
     "route": "/javascript/coding/js-binary-search-toolkit",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "sqrt or exponent operators. The arrays hold numbers, may hold a million elements and are not changed; a non-array, a target that is not a number, or an n that is not a non-negative safe integer throws a TypeError.",
+    "summary": "Three searches that halve the problem each step: binarySearch(sorted, target) returns the index of the first element equal to the target in an ascending array that may hold repeats, or -1; searchRotated(rotated, target) does the same for a sorted array of distinct numbers that was rotated at some pivot, such as [4, 5, 6, 7, 0, 1, 2], or not rotated at all; integerSqrt(n) returns the largest integer whose square is at most n, without Math.sqrt or exponent operators.",
     "tags": [
       "algorithms",
       "search",
@@ -3774,7 +3774,7 @@
     "route": "/javascript/coding/js-build-tree-from-flat-list",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "fields } records into a forest of nodes where every node carries a children array.",
+    "summary": "Implement buildTree(items): turn a flat list of { id, parentId, ...fields } records into a forest of nodes where every node carries a children array.",
     "tags": [
       "tree",
       "data-structures",
@@ -4036,7 +4036,7 @@
     "route": "/javascript/coding/js-color-contrast-ratio",
     "tech": "javascript",
     "difficulty": "easy",
-    "summary": "Implement contrastRatio(foreground, background): return the WCAG 2 contrast ratio between two hex colors (#rgb or #rrggbb), from 1 for identical colors up to 21 for black on white. 05.",
+    "summary": "Implement contrastRatio(foreground, background): return the WCAG 2 contrast ratio between two hex colors (#rgb or #rrggbb), from 1 for identical colors up to 21 for black on white.",
     "tags": [
       "accessibility",
       "color",
@@ -4116,7 +4116,7 @@
     "route": "/javascript/coding/js-currency-to-cents",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "56' into an integer number of cents by reading it one character at a time, with no String methods or parsing built-ins, and reject every malformed amount with an error type that says why.",
+    "summary": "Turn a dollar string such as '-$1,234.56' into an integer number of cents by reading it one character at a time, with no String methods or parsing built-ins, and reject every malformed amount with an error type that says why.",
     "tags": [
       "parsing",
       "strings",
@@ -4222,7 +4222,7 @@
     "route": "/javascript/coding/js-create-spy-function",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": ") to produce a callable spy that records every call (args + this) and optionally delegates to an implementation.",
+    "summary": "Implement createSpy(impl?) to produce a callable spy that records every call (args + this) and optionally delegates to an implementation.",
     "tags": [
       "testing",
       "functions",
@@ -4269,7 +4269,7 @@
     "route": "/javascript/coding/js-object-create",
     "tech": "javascript",
     "difficulty": "easy",
-    "summary": "Implement objectCreate(proto) to return a new object whose prototype is `proto`. create-like pattern and handle `null` prototypes safely. This tests understanding of prototypes and inheritance without mutating __proto__.",
+    "summary": "Implement objectCreate(proto) to return a new object whose prototype is `proto`. Use a temporary constructor function or Object.create-like pattern and handle `null` prototypes safely.",
     "tags": [
       "object-creation",
       "prototypes",
@@ -4290,7 +4290,7 @@
     "route": "/javascript/coding/js-currency-conversion-rates",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "8 euros. Write a RateGraph class that reads the list once and then converts any amount between two currencies, going against a rate with its inverse and chaining rates when no direct one exists.",
+    "summary": "You get a list of exchange rates such as ['USD', 'EUR', 0.8]: one US dollar buys 0.8 euros.",
     "tags": [
       "algorithms",
       "data-structures",
@@ -4320,7 +4320,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-curry-function"
   },
@@ -4351,7 +4351,7 @@
     "route": "/javascript/coding/js-get-by-path-1",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": ")` that safely reads a nested value from an object. This is extremely common in frontend screens (reading deep API responses, feature flags, form state) and shows up often in interviews. name\"`.",
+    "summary": "Implement `getByPath(obj, path, fallback?)` that safely reads a nested value from an object.",
     "tags": [
       "objects",
       "arrays",
@@ -4360,7 +4360,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-get-by-path-1"
   },
@@ -4380,7 +4380,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-set-by-path-2"
   },
@@ -4402,7 +4402,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-deep-clone-cycles-3"
   },
@@ -4615,7 +4615,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-dom-walk-text-content-1"
   },
@@ -4634,7 +4634,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-dom-walk-text-content-2"
   },
@@ -4654,7 +4654,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-dom-walk-text-content-3"
   },
@@ -4665,7 +4665,7 @@
     "route": "/javascript/trivia/js-xss-dom-sinks",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "hash or postMessage, dangerous DOM sinks, safe rendering patterns, URL validation, and defense in depth with CSP and Trusted Types.",
+    "summary": "Security-focused frontend interview guide to DOM XSS: attacker-controlled sources like location.hash or postMessage, dangerous DOM sinks, safe rendering patterns, URL validation, and defense in depth with CSP and Trusted Types.",
     "tags": [
       "javascript",
       "frontend-interview",
@@ -5212,7 +5212,7 @@
     "route": "/javascript/coding/js-flatten-object-keys",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "name': 'Ana' }. Arrays are opened too, with their indexes as keys.",
+    "summary": "Write flattenObject(obj), which turns a nested object into a single-level object whose keys are the paths to its values, joined with dots: { user: { name: 'Ana' } } becomes { 'user.name': 'Ana' }.",
     "tags": [
       "objects",
       "recursion",
@@ -5232,7 +5232,7 @@
     "route": "/javascript/coding/js-flatten-once",
     "tech": "javascript",
     "difficulty": "easy",
-    "summary": "flat(1). Use it to normalize API data; edge cases include sparse arrays and mixed types. Performance should stay linear, and tests should ensure order is preserved.",
+    "summary": "This should not deep-flatten; only the first nesting level is removed, matching Array.prototype.flat(1). Use it to normalize API data; edge cases include sparse arrays and mixed types.",
     "tags": [
       "arrays",
       "flatten",
@@ -5316,7 +5316,7 @@
     "route": "/javascript/coding/js-thousands-separator",
     "tech": "javascript",
     "difficulty": "easy",
-    "summary": "891'. NumberFormat are left out of this exercise. The tests check the result, not how you build it.",
+    "summary": "Write formatThousands(value, separator) to make long numbers readable: it puts the separator, a comma unless you pass another, between every group of three digits of the integer part, counted from the right, so 1234567.891 becomes '1,234,567.891'.",
     "tags": [
       "numbers",
       "strings",
@@ -5380,7 +5380,7 @@
     "route": "/javascript/trivia/js-garbage-collection-and-gc-pauses",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Explain JavaScript garbage collection with a production angle: memory pressure, allocation churn, GC pauses, and how to debug jank with Chrome DevTools Performance and Memory panels.",
+    "summary": "The garbage collector frees objects the program can no longer reach, and part of that work briefly stops the page, so frequent collections can cause jank.",
     "tags": [
       "memory",
       "garbage-collection",
@@ -5392,7 +5392,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-garbage-collection-and-gc-pauses"
   },
@@ -5444,7 +5444,7 @@
     "route": "/javascript/trivia/js-webpack-5-vs-4-and-vite",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "js polyfills. Vite changes the development model instead: it serves source files as native ES modules, pre-bundles only the dependencies, and bundles the app for production.",
+    "summary": "Webpack 5 kept webpack's bundle-first model and made builds faster and easier to cache: a persistent filesystem cache, deterministic ids for long-term caching, asset modules in place of file and URL loaders, Module Federation, deeper tree shaking, and no automatic Node.js polyfills.",
     "tags": [
       "build",
       "tooling",
@@ -5563,7 +5563,7 @@
     "route": "/javascript/trivia/js-prevent-form-submission",
     "tech": "javascript",
     "difficulty": "easy",
-    "summary": "Two ways. preventDefault(). Or never start it: a button with type=\"button\" does not submit, and the browser does not send a form with an invalid field. The first way also catches the Enter key. submit() gets past it.",
+    "summary": "Two ways. Cancel it: listen for the submit event on the form and call event.preventDefault(). Or never start it: a button with type=\"button\" does not submit, and the browser does not send a form with an invalid field.",
     "tags": [
       "forms",
       "events",
@@ -5705,7 +5705,7 @@
     "route": "/javascript/trivia/js-compare-two-objects",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Object comparison in JavaScript is a strategy decision: `===` checks identity, shallow checks fit flat data, and deep checks fit nested data. stringify breaks, and which edge cases need a real deep-equality helper.",
+    "summary": "Object comparison in JavaScript is a strategy decision: `===` checks identity, shallow checks fit flat data, and deep checks fit nested data.",
     "tags": [
       "objects",
       "equality",
@@ -5959,7 +5959,7 @@
     "route": "/javascript/coding/js-implement-instanceof",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "prototype`. Invalid ordinary constructor inputs throw TypeError. hasInstance` dispatch and bound-function internals are outside this exercise, so this is not a complete replacement for the operator.",
+    "summary": "Implement the ordinary prototype-chain core of `instanceof`: first require a callable right-hand side with an object/function prototype, then return false for a null or primitive left-hand side, and otherwise walk toward `Constructor.prototype`.",
     "tags": [
       "prototypes",
       "objects",
@@ -5990,7 +5990,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-array-prototype-filter"
   },
@@ -6010,7 +6010,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-array-prototype-map"
   },
@@ -6031,7 +6031,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-array-prototype-reduce"
   },
@@ -6062,7 +6062,7 @@
     "route": "/javascript/coding/js-implement-bind",
     "tech": "javascript",
     "difficulty": "hard",
-    "summary": "boundArgs)` exercise. It must bind `this` for ordinary calls, support partial application, and support `new` for classic function constructors whose prototype is an object. target`, not by inspecting the receiver.",
+    "summary": "Implement a deliberately scoped `myBind(fn, thisArg, ...boundArgs)` exercise.",
     "tags": [
       "this",
       "prototypes",
@@ -6073,7 +6073,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-11-11",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-implement-bind"
   },
@@ -6114,7 +6114,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-lodash-get"
   },
@@ -6184,7 +6184,7 @@
     "route": "/javascript/coding/js-implement-new",
     "tech": "javascript",
     "difficulty": "hard",
-    "summary": "args) with the language's construction primitive. target and native prototype fallback behavior, honor object or function return overrides, ignore primitive returns, and throw TypeError for nonconstructable targets.",
+    "summary": "Implement myNew(Constructor, ...args) with the language's construction primitive.",
     "tags": [
       "prototypes",
       "object-creation",
@@ -6193,7 +6193,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-07-14",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-implement-new"
   },
@@ -6313,7 +6313,7 @@
     "route": "/javascript/trivia/js-intl-datetime-timezone",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "DateTimeFormat solves the production bug of formatting across time zones and DST without unsafe manual offset math.",
+    "summary": "Intl.DateTimeFormat solves the production bug of formatting across time zones and DST without unsafe manual offset math.",
     "tags": [
       "javascript",
       "frontend-interview",
@@ -6626,7 +6626,7 @@
     "route": "/javascript/coding/js-measure-duration",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": ") to profile execution time. It should run a function, measure the duration using the provided clock, and return { result, durationMs }. It must support both sync and async functions (return a Promise in all cases).",
+    "summary": "Implement measure(fn, now?) to profile execution time. It should run a function, measure the duration using the provided clock, and return { result, durationMs }.",
     "tags": [
       "performance",
       "web-performance",
@@ -6657,7 +6657,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-median-of-array"
   },
@@ -6795,7 +6795,7 @@
     "route": "/javascript/trivia/js-mock-vs-stub-vs-spy",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Explain the difference between mocks, stubs, and spies in unit testing. Describe when to use each, how to avoid brittle tests, and how dependency injection helps testability. Include an async example and common pitfalls.",
+    "summary": "A stub returns data you choose, a spy records the calls to a function, and a mock is a stub that fails the test when an expected call does not happen.",
     "tags": [
       "testing",
       "best-practices",
@@ -6807,7 +6807,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-mock-vs-stub-vs-spy"
   },
@@ -6881,7 +6881,7 @@
     "route": "/javascript/coding/js-next-word-predictor",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Write buildPredictor(sentences), which learns from a list of training sentences and returns a predictor. predict(word) returns the word that most often came right after word in training, or null when no word ever did.",
+    "summary": "Write buildPredictor(sentences), which learns from a list of training sentences and returns a predictor.",
     "tags": [
       "strings",
       "hash-map",
@@ -7030,7 +7030,7 @@
     "route": "/javascript/trivia/http-path-vs-query-parameters",
     "tech": "javascript",
     "difficulty": "easy",
-    "summary": "The path says which one: /teas/42 is one tea, and an unknown id is a 404. kind=green&sort=price. It is normally optional, and no match means an empty list.",
+    "summary": "The path says which one: /teas/42 is one tea, and an unknown id is a 404. The query says which of many, and in what order: ?kind=green&sort=price. It is normally optional, and no match means an empty list.",
     "tags": [
       "http",
       "api-calls",
@@ -7148,7 +7148,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-07-14",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-poll-until"
   },
@@ -7297,7 +7297,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-11-11",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-promise-any"
   },
@@ -7350,7 +7350,7 @@
     "route": "/javascript/coding/js-querystring-parse-1",
     "tech": "javascript",
     "difficulty": "easy",
-    "summary": "Implement `parseQueryString(qs)` that converts a URL querystring into a plain object. This is very common in frontend work (filters, pagination, deep links) and shows up in interviews. `. 2) Pairs are separated by `&`.",
+    "summary": "Implement `parseQueryString(qs)` that converts a URL querystring into a plain object. This is very common in frontend work (filters, pagination, deep links) and shows up in interviews.",
     "tags": [
       "parsing",
       "string",
@@ -7359,7 +7359,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-querystring-parse-1"
   },
@@ -7379,7 +7379,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-querystring-stringify-2"
   },
@@ -7399,7 +7399,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-querystring-parse-3"
   },
@@ -7451,7 +7451,7 @@
     "route": "/javascript/trivia/js-array-polyfill-read-and-explain",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "call. map, filter and reduce change only what they build.",
+    "summary": "A forEach polyfill that follows the specification reads like a checklist: refuse null and undefined, wrap primitives with Object(this), read the length once with >>> 0, check the callback, skip holes with k in O and pass thisArg through callback.call.",
     "tags": [
       "polyfills",
       "array-methods",
@@ -7527,7 +7527,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-unique-array"
   },
@@ -7561,7 +7561,7 @@
     "route": "/javascript/coding/js-resolve-package-exports",
     "tech": "javascript",
     "difficulty": "hard",
-    "summary": "json fields like exports, module, and main. Support conditional exports (browser/import/require/default) and explain how bundlers resolve ESM vs CJS builds.",
+    "summary": "Implement resolvePackageEntry(pkg, options) to choose the correct entry file for a package based on package.json fields like exports, module, and main.",
     "tags": [
       "modules",
       "tooling",
@@ -7667,7 +7667,7 @@
     "route": "/javascript/coding/js-run-with-perf-budget",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": ") to time a sync or async function and report whether it stayed within a budget. \") in profiling sessions.",
+    "summary": "Implement runWithPerfBudget(fn, budgetMs, now?) to time a sync or async function and report whether it stayed within a budget.",
     "tags": [
       "performance",
       "web-performance",
@@ -7752,7 +7752,7 @@
     "route": "/javascript/coding/js-sanitize-href-url",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "\"> allowlist: explicit http, https, mailto, and tel URLs plus relative URLs that stay on a trusted origin.",
+    "summary": "Implement sanitizeHrefUrl(input) for an <a href=\"...\"> allowlist: explicit http, https, mailto, and tel URLs plus relative URLs that stay on a trusted origin.",
     "tags": [
       "security",
       "validation",
@@ -7764,7 +7764,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-07-14",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-sanitize-href-url"
   },
@@ -7805,7 +7805,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-selector-polyfill-matches-1"
   },
@@ -7825,7 +7825,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-selector-polyfill-closest-2"
   },
@@ -7846,7 +7846,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-selector-polyfill-qsa-3"
   },
@@ -7965,14 +7965,14 @@
     "route": "/javascript/trivia/js-queue-vs-stack",
     "tech": "javascript",
     "difficulty": "easy",
-    "summary": "Choose a stack when the newest item should leave first and a queue when work must stay FIFO. shift() O(n) trap early and compare naive queues with head-index or two-stack implementations.",
+    "summary": "Choose a stack when the newest item should leave first and a queue when work must stay FIFO.",
     "tags": [
       "algorithms",
       "arrays"
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-19",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-queue-vs-stack"
   },
@@ -8024,7 +8024,7 @@
     "route": "/javascript/coding/js-storage-ttl-cache",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": ") that returns { set, get, remove }. It should store JSON values with an optional TTL and automatically expire items when read. This mirrors real-world caching layers on top of localStorage/sessionStorage.",
+    "summary": "Implement createTtlStorage(storage, now?) that returns { set, get, remove }. It should store JSON values with an optional TTL and automatically expire items when read.",
     "tags": [
       "web-apis",
       "storage",
@@ -8076,7 +8076,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-streaming-ndjson-parser"
   },
@@ -8531,7 +8531,7 @@
     ],
     "access": "premium",
     "estimatedMinutes": 18,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-valid-anagram"
   },
@@ -8562,7 +8562,7 @@
     "route": "/javascript/coding/js-valid-sudoku",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "' for an empty cell, and returns true when no row, column or 3 × 3 box holds the same digit twice; empty cells are ignored and the board does not have to be solvable.",
+    "summary": "isValidSudoku(board) takes a 9 × 9 Sudoku board, rows of strings that each hold a digit from '1' to '9' or '.' for an empty cell, and returns true when no row, column or 3 × 3 box holds the same digit twice; empty cells are ignored and the board does not have to be solvable.",
     "tags": [
       "algorithms",
       "arrays",
@@ -8645,7 +8645,7 @@
     "route": "/javascript/trivia/js-web-workers-basics",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Explain what Web Workers are, how message passing works (structured clone + Transferables), and the key constraints (no DOM).",
+    "summary": "A Web Worker runs JavaScript in its own thread, so the page keeps scrolling and taking input while the worker does heavy work, such as parsing a large file.",
     "tags": [
       "web-apis",
       "web-workers",
@@ -8656,7 +8656,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-02-03",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-web-workers-basics"
   },
@@ -8743,7 +8743,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-cookie-options"
   },
@@ -8822,7 +8822,7 @@
     "route": "/javascript/trivia/js-http2-vs-http1-keep-alive",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "1 reuse a connection, but for one request at a time, so browsers open about six connections per host.",
+    "summary": "Keep-alive lets HTTP/1.1 reuse a connection, but for one request at a time, so browsers open about six connections per host.",
     "tags": [
       "http",
       "browser",
@@ -8868,7 +8868,7 @@
     "route": "/javascript/trivia/js-window-history-api",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "history gives a page its tab's session history: back(), forward() and go() move through the entries like the browser buttons, and pushState() and replaceState() add or rewrite same-origin entries with a state object and no page load.",
+    "summary": "window.history gives a page its tab's session history: back(), forward() and go() move through the entries like the browser buttons, and pushState() and replaceState() add or rewrite same-origin entries with a state object and no page load.",
     "tags": [
       "browser",
       "events",
@@ -9013,7 +9013,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-object-destructuring"
   },
@@ -9090,7 +9090,7 @@
     "route": "/javascript/trivia/js-bigint-data-type",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "MAX_SAFE_INTEGER.",
+    "summary": "BigInt is a JavaScript primitive for integers larger than Number.MAX_SAFE_INTEGER.",
     "tags": [
       "bigint",
       "numbers",
@@ -9208,7 +9208,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-cookie-sessionstorage-localstorage"
   },
@@ -9491,7 +9491,7 @@
     "route": "/javascript/trivia/js-xhr-withcredentials-fetch-credentials",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "withCredentials = true; with fetch, pass credentials: 'include'.",
+    "summary": "Set xhr.withCredentials = true; with fetch, pass credentials: 'include'.",
     "tags": [
       "cookies",
       "cors",
@@ -9517,7 +9517,7 @@
     "route": "/javascript/trivia/js-tree-shaking",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Debug a bundle that stays fat after importing one export: CommonJS dependencies, a missing sideEffects flag, barrel re-exports, and namespace imports all block elimination.",
+    "summary": "An unused import stays in the bundle when the bundler cannot prove that removing it is safe.",
     "tags": [
       "modules",
       "build",
@@ -9528,7 +9528,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-tree-shaking"
   },
@@ -9539,7 +9539,7 @@
     "route": "/javascript/trivia/js-mutability-vs-immutability",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Explain reference bugs the way interviewers probe them: objects and arrays are mutable, spread copies are shallow, const freezes the binding and not the value, and frameworks that compare by reference skip updates when you mutate in place.",
+    "summary": "Changing the copy mutates the original because the two share an object: `const next = state` copies only the reference, and a spread copy shares everything nested.",
     "tags": [
       "immutability",
       "state",
@@ -9549,7 +9549,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-mutability-vs-immutability"
   },
@@ -9587,7 +9587,7 @@
     "route": "/javascript/trivia/js-event-delegation",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "currentTarget, why stopPropagation hides the real bug, and how one delegated listener with closest() handles dynamic lists safely.",
+    "summary": "If a click handler seems to fire twice, the event has usually bubbled: after the clicked element, the click listeners of its ancestors run too.",
     "tags": [
       "event-delegation",
       "dom",
@@ -9598,7 +9598,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-event-delegation"
   },
@@ -9634,7 +9634,7 @@
     "route": "/javascript/trivia/js-spread-vs-rest-parameters",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Spread expands, rest gathers, and both are shallow.",
+    "summary": "A spread copy still shares nested objects because spread copies only one level: a nested object is copied as a reference, so the original and the copy point to the same one.",
     "tags": [
       "spread-operator",
       "rest-parameters",
@@ -9645,7 +9645,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-spread-vs-rest-parameters"
   },
@@ -9656,7 +9656,7 @@
     "route": "/javascript/trivia/js-why-eval-function-considered-dangerous",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Explain eval through the security pitfall lens: it turns data into code, creates same-origin execution risk, conflicts with CSP expectations, and makes production debugging or optimization much harder.",
+    "summary": "`eval()` is dangerous because it runs a string as code: user input that reaches it becomes script that can read the page and act as the signed-in user.",
     "tags": [
       "eval",
       "security",
@@ -9667,7 +9667,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-why-eval-function-considered-dangerous"
   },
@@ -9678,7 +9678,7 @@
     "route": "/javascript/trivia/js-this-keyword",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Debug the most common this failure: a method passed as a callback loses its receiver.",
+    "summary": "`this` is `undefined` because its value comes from the call, not the definition: a method used as a callback is called without its object, which gives `undefined` in strict mode and modules.",
     "tags": [
       "binding",
       "context",
@@ -9687,7 +9687,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-this-keyword"
   },
@@ -10029,7 +10029,7 @@
     "route": "/react/trivia/react-render-nothing-return-value",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Yes. In React 18+, a component may return undefined and React renders no DOM for that return. \" Use return null for intentional empty UI, and catch accidental missing returns with TypeScript and lint rules.",
+    "summary": "Yes. In React 18+, a component may return undefined and React renders no DOM for that return.",
     "tags": [
       "react",
       "rendering",
@@ -10133,7 +10133,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-conditional-rendering"
   },
@@ -10581,7 +10581,7 @@
     "route": "/react/trivia/react-functional-vs-class-components",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Functional components are plain functions with hooks for state and lifecycle. state and lifecycle methods. Modern React favors function components with hooks.",
+    "summary": "Functional components are plain functions with hooks for state and lifecycle. Class components use this.state and lifecycle methods. Modern React favors function components with hooks.",
     "tags": [
       "react",
       "components",
@@ -10591,7 +10591,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-functional-vs-class-components"
   },
@@ -10647,7 +10647,7 @@
     "route": "/react/trivia/react-higher-order-components",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain higher-order components as a legacy React reuse pattern, with focus on wrapper debugging, prop collisions, display names, typing friction, and when hooks are simpler.",
+    "summary": "A higher-order component is a function that takes a component and returns a new one with extra behavior, such as an access check.",
     "tags": [
       "react",
       "patterns",
@@ -10657,7 +10657,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-higher-order-components"
   },
@@ -10716,7 +10716,7 @@
     "route": "/react/trivia/react-lifting-state-up",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain lifting state up through sibling-sync bugs, duplicated local state drift, and the trade-off between a single source of truth, prop drilling, and over-lifting state too high.",
+    "summary": "You lift state up by moving it to the closest common parent of the components that need it, which passes down the value and a callback to change it.",
     "tags": [
       "react",
       "state",
@@ -10726,7 +10726,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-lifting-state-up"
   },
@@ -10737,7 +10737,7 @@
     "route": "/react/trivia/react-fragments-dom-and-reconciliation",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain what React fragments change in the real DOM (no extra wrapper node) and when they still count in React’s tree (a Fragment fiber).",
+    "summary": "A fragment adds no element to the DOM, and a plain one around an only child is invisible to reconciliation too, so adding or removing it keeps the state.",
     "tags": [
       "react",
       "fragments",
@@ -10747,7 +10747,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-fragments-dom-and-reconciliation"
   },
@@ -10780,7 +10780,7 @@
     "route": "/react/trivia/react-code-splitting-module-federation",
     "tech": "react",
     "difficulty": "hard",
-    "summary": "lazy with a Suspense boundary renders that chunk as a component, with a fallback while it loads.",
+    "summary": "Code splitting loads less JavaScript up front: a dynamic import() becomes a separate chunk that the browser fetches only when it is needed, and React.lazy with a Suspense boundary renders that chunk as a component, with a fallback while it loads.",
     "tags": [
       "react",
       "lazy-loading",
@@ -10870,7 +10870,7 @@
     "route": "/react/trivia/react-component-library-theming",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "secondary to colors, and a provider passes it down through React context. In Material UI each palette color carries main, light, dark and contrastText, and dark mode swaps the mapping, not the components.",
+    "summary": "Components in a themed library ask for color roles, not values: a theme object maps semantic tokens such as primary, error and text.secondary to colors, and a provider passes it down through React context.",
     "tags": [
       "react",
       "theming",
@@ -10918,7 +10918,7 @@
     "route": "/react/trivia/react-concurrent-rendering",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain concurrent rendering as React scheduling rather than parallelism, focusing on urgent vs non-urgent work, interruptible rendering, and the performance pitfalls it actually solves.",
+    "summary": "Concurrent rendering improves responsiveness, not raw speed: React can interrupt a low-priority render to handle typing or a click first.",
     "tags": [
       "react",
       "concurrent",
@@ -10928,7 +10928,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-concurrent-rendering"
   },
@@ -10939,7 +10939,7 @@
     "route": "/react/trivia/react-router-client-side-routing",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "React has no built-in router: a router library keeps the URL and the rendered tree in sync through the History API. html.",
+    "summary": "React has no built-in router: a router library keeps the URL and the rendered tree in sync through the History API.",
     "tags": [
       "react",
       "routing",
@@ -10962,7 +10962,7 @@
     "route": "/react/coding/react-image-slider",
     "tech": "react",
     "difficulty": "easy",
-    "summary": "Build a simple React image slider with previous/next buttons and dot navigation. g. \"Slide 1 of 3\"). Disable navigation buttons when you reach the start or end.",
+    "summary": "Build a simple React image slider with previous/next buttons and dot navigation. Show the current slide, its title, and the slide index (e.g. \"Slide 1 of 3\"). Disable navigation buttons when you reach the start or end.",
     "tags": [
       "react",
       "state",
@@ -11303,7 +11303,7 @@
     "route": "/react/coding/react-order-book-socket-feed",
     "tech": "react",
     "difficulty": "hard",
-    "summary": "Build an order book from a snapshot and a socket of deltas, recover from a lost message, and keep the screen calm through a burst. 2 seconds.",
+    "summary": "Build an order book from a snapshot and a socket of deltas, recover from a lost message, and keep the screen calm through a burst.",
     "tags": [
       "react",
       "real-time",
@@ -11777,7 +11777,7 @@
     "route": "/react/coding/react-progress-bar-thresholds",
     "tech": "react",
     "difficulty": "easy",
-    "summary": "Build a React progress bar for values 0–100 with +10%/−10% controls. , red &lt;34, orange 34–66, green &gt;66). Show the numeric percentage and keep the UI in sync with state.",
+    "summary": "Build a React progress bar for values 0–100 with +10%/−10% controls. Clamp progress to the valid range and change the bar color by thresholds (e.g., red &lt;34, orange 34–66, green &gt;66).",
     "tags": [
       "react",
       "state",
@@ -12170,7 +12170,7 @@
     "route": "/react/trivia/react-useeffect-vs-uselayouteffect",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain the one-frame flicker: useEffect gives no pre-paint guarantee (it generally runs after paint for non-interaction updates), so a layout correction made there can be visible for a frame, while useLayoutEffect runs after DOM mutations and blocks paint until synchronous updates finish.",
+    "summary": "The UI flickers because `useEffect` is not guaranteed to run before the browser paints, so a position corrected there can be wrong for one frame.",
     "tags": [
       "react",
       "hooks",
@@ -12180,7 +12180,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-useeffect-vs-uselayouteffect"
   },
@@ -12191,7 +12191,7 @@
     "route": "/react/trivia/react-useeffect-purpose",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain useEffect as React’s external sync point through cleanup, dependency discipline, stale-closure debugging, and the common mistake of putting pure derived logic into effects.",
+    "summary": "`useEffect()` syncs a component with something outside React, such as a subscription, a timer or a request, after the DOM is updated.",
     "tags": [
       "react",
       "hooks",
@@ -12201,7 +12201,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-useeffect-purpose"
   },
@@ -12212,7 +12212,7 @@
     "route": "/react/trivia/react-usememo-vs-usecallback",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "useMemo caches a computed value, useCallback a function reference.",
+    "summary": "`useMemo` caches a computed value and `useCallback` caches a function, and both return the cached one until a dependency changes.",
     "tags": [
       "react",
       "memoization",
@@ -12222,7 +12222,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-usememo-vs-usecallback"
   },
@@ -12233,7 +12233,7 @@
     "route": "/react/trivia/react-useref-vs-usestate",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "current, while setState schedules a render.",
+    "summary": "A ref change does not re-render because React does not watch refs, while a state setter tells React to render again.",
     "tags": [
       "react",
       "hooks",
@@ -12242,7 +12242,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-useref-vs-usestate"
   },
@@ -12343,7 +12343,7 @@
     "route": "/react/trivia/react-error-boundaries-what-they-solve",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree. Error Boundaries isolate render-time crashes only.",
+    "summary": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree.",
     "tags": [
       "react",
       "error-handling",
@@ -12352,7 +12352,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-error-boundaries-what-they-solve"
   },
@@ -12448,7 +12448,7 @@
     "route": "/react/trivia/react-fiber-scheduling",
     "tech": "react",
     "difficulty": "hard",
-    "summary": "Explain what a fiber is (one object per component with parent, child and sibling pointers, state, flags and lanes), why React replaced its recursive reconciler, how the work loop renders and yields, how lanes rank updates, and why the commit runs in one synchronous pass.",
+    "summary": "React Fiber is the reconciler: it keeps one object, a fiber, per component or DOM element and renders the most urgent updates first.",
     "tags": [
       "react",
       "rendering",
@@ -12458,7 +12458,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-11-19",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-fiber-scheduling"
   },
@@ -12469,7 +12469,7 @@
     "route": "/react/trivia/react-diffing-algorithm",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Reconciliation is how React decides, after a render, which parts of the previous tree to keep, update in place or replace; the diffing algorithm is the set of O(n) heuristics behind that decision.",
+    "summary": "Reconciliation is how React decides which parts of the previous tree to keep, update in place or replace; the diffing algorithm is the set of O(n) heuristics behind that decision.",
     "tags": [
       "react",
       "rendering",
@@ -12481,7 +12481,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-diffing-algorithm"
   },
@@ -12502,7 +12502,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-mixing-state-and-props-responsibilities"
   },
@@ -12513,7 +12513,7 @@
     "route": "/react/trivia/react-entry-point-createroot",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "js in the older Create React App. To add one React component to a page that a server renders, for example with JSP (Java) or Handlebars, you write a small entry file too.",
+    "summary": "The entry point is the file that starts React: src/main.jsx in Vite, src/index.js in the older Create React App.",
     "tags": [
       "react",
       "fundamentals",
@@ -12560,7 +12560,7 @@
     "route": "/react/trivia/react-function-treated-as-component-rules",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain what makes React treat a function as a component (element type), the JSX naming rule (Uppercase vs lowercase), what it must return, and the practical rules around calling it (don’t call directly if it uses Hooks).",
+    "summary": "React treats a function as a component when JSX uses it as a tag: its name needs a capital letter, and it must return something React can render, such as JSX or `null`.",
     "tags": [
       "react",
       "components",
@@ -12570,7 +12570,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-function-treated-as-component-rules"
   },
@@ -12581,7 +12581,7 @@
     "route": "/react/trivia/react-render-vs-commit-phase",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain what React does in the render phase (call components, compute and diff the next tree, possibly more than once or for nothing) and in the commit phase (apply DOM changes, attach refs, run layout effects synchronously, then passive effects), and where each piece of component code runs.",
+    "summary": "In the render phase React calls components and compares the new tree with the old one; in the commit phase it updates the DOM, sets refs and runs `useLayoutEffect` callbacks.",
     "tags": [
       "react",
       "rendering",
@@ -12591,7 +12591,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-11-19",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-render-vs-commit-phase"
   },
@@ -12670,7 +12670,7 @@
     "route": "/react/trivia/react-hooks-youve-used",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "A strong hooks answer is a decision matrix, not a hook inventory. Explain useState vs useReducer, useRef vs state, useEffect vs derived logic, and when memoization or concurrent hooks actually earn their complexity.",
+    "summary": "Each Hook has its own job: `useState` holds simple UI state, `useReducer` groups related updates, `useRef` keeps a value without causing renders, and `useEffect` syncs with something outside React.",
     "tags": [
       "react",
       "hooks",
@@ -12681,7 +12681,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-19",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-hooks-youve-used"
   },
@@ -12713,7 +12713,7 @@
     "route": "/react/trivia/react-pure-function-of-props-and-state",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain why React expects rendering to be a pure computation (UI = f(props, state, context)) and why side effects must be moved to effects/event handlers.",
+    "summary": "React expects pure components because it may repeat, pause or discard a render, so the same props, state and context must give the same output.",
     "tags": [
       "react",
       "state",
@@ -12723,7 +12723,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-pure-function-of-props-and-state"
   },
@@ -12734,7 +12734,7 @@
     "route": "/react/trivia/react-portals",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Portals render children into another DOM node while keeping them in the React tree, so synthetic events bubble to React parents and context flows through.",
+    "summary": "Events bubble to the parent because a portal moves only the DOM nodes: in the React tree the content is still a child, and React events follow that tree.",
     "tags": [
       "react",
       "portals",
@@ -12744,7 +12744,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-portals"
   },
@@ -12755,7 +12755,7 @@
     "route": "/react/trivia/react-why-hooks-have-rules",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain why React Hooks must be called unconditionally and in the same order, how React internally matches Hook calls to state slots, and what breaks when that order changes.",
+    "summary": "Hooks rely on call order: React throws when their number changes between renders, and mixes up values when only their order does.",
     "tags": [
       "react",
       "hooks",
@@ -12765,7 +12765,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-why-hooks-have-rules"
   },
@@ -12776,7 +12776,7 @@
     "route": "/react/trivia/react-context-performance-issues",
     "tech": "react",
     "difficulty": "hard",
-    "summary": "Explain why Context updates can trigger re-renders across many consumers (especially when the Provider value identity changes), common pitfalls (inline objects/functions), and practical fixes: memoizing Provider values, splitting contexts, narrowing provider scope, memoizing consumers, and using selector-based patterns when needed.",
+    "summary": "Context gets slow because each new Provider value re-renders every component that reads it, even if the part it uses did not change.",
     "tags": [
       "react",
       "context",
@@ -12786,7 +12786,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-context-performance-issues"
   },
@@ -12820,7 +12820,7 @@
     "route": "/react/trivia/react-why-batching-state-updates",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain React state batching through render performance, async boundaries, queued snapshots, and the common mental-model mistake that setters update state immediately.",
+    "summary": "React batches state updates so that several setter calls in one event cause one render, which saves work and avoids half-updated screens.",
     "tags": [
       "react",
       "state",
@@ -12829,7 +12829,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-why-batching-state-updates"
   },
@@ -12840,7 +12840,7 @@
     "route": "/react/trivia/react-one-way-data-flow",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain React one-way data flow through state ownership, multi-writer production bugs, debugging traceability, and why the model stays safer under reconciliation and concurrent rendering.",
+    "summary": "React uses one-way data flow so each piece of state has one owner: data goes down as props, and changes come up through callbacks.",
     "tags": [
       "react",
       "state",
@@ -12850,7 +12850,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-one-way-data-flow"
   },
@@ -12883,7 +12883,7 @@
     "route": "/react/trivia/react-why-event-delegation",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain how React’s event system works (SyntheticEvent + root-level listeners) and why delegation is used: fewer listeners, easier updates for dynamic trees, consistent cross-browser behavior, and better integration with React’s scheduling/batching.",
+    "summary": "React handles most events at the root container, not on every element, because a large tree would need thousands of listeners, added and removed as the UI changes.",
     "tags": [
       "react",
       "events",
@@ -12893,7 +12893,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-why-event-delegation"
   },
@@ -12925,7 +12925,7 @@
     "route": "/react/trivia/react-strictmode-double-invoke-effects",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Use this React StrictMode interview answer to explain why effects re-run in development, why event handlers stay single, and how cleanup prevents duplicate fetches or listeners.",
+    "summary": "`useEffect` runs twice because `StrictMode` tests it in development: React sets the effect up, cleans it up and sets it up again to expose a missing cleanup.",
     "tags": [
       "react",
       "effects",
@@ -12937,7 +12937,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-strictmode-double-invoke-effects"
   },
@@ -12948,7 +12948,7 @@
     "route": "/react/trivia/react-derived-state-anti-pattern",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain derived state as a single-source-of-truth problem, focusing on drift bugs, copied props, stale computed values, and the narrow cases where derived state is justified.",
+    "summary": "Derived state is an anti-pattern because it stores a value that props or other state already determine, and the copy goes stale when its source changes.",
     "tags": [
       "react",
       "state",
@@ -12958,7 +12958,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-derived-state-anti-pattern"
   },
@@ -12969,7 +12969,7 @@
     "route": "/react/trivia/react-usestate-purpose",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Explain what useState is for through the lens of render snapshots, immutable updates, functional setters, and the production bugs caused by stale reads or direct mutation.",
+    "summary": "`useState()` exists to give a function component a value that survives re-renders, together with a setter that schedules the next render.",
     "tags": [
       "react",
       "hooks",
@@ -12979,7 +12979,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-usestate-purpose"
   },
@@ -14009,7 +14009,7 @@
     "route": "/vue/coding/vue-contact-form-starter",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Build a contact form in a Vue 3 single file component using the Composition API. vue. The template and styles are already provided for you. com/posts, showing loading, success, and error states.",
+    "summary": "Build a contact form in a Vue 3 single file component using the Composition API. You will only work inside &lt;script setup&gt; in App.vue. The template and styles are already provided for you.",
     "tags": [
       "vue",
       "forms",
@@ -14030,7 +14030,7 @@
     "route": "/vue/trivia/vue-slots-default-named-scoped-slot-props",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain how Vue slots work (default, named, and scoped slots), what problem they solve, and how slot props allow a child component to pass data back to the parent’s template while still keeping one-way data flow.",
+    "summary": "Slots let a parent pass markup into a child: the default slot takes unnamed content, named slots fill fixed places, and scoped slots also hand the child's data to that markup.",
     "tags": [
       "vue",
       "components",
@@ -14041,7 +14041,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-slots-default-named-scoped-slot-props"
   },
@@ -14052,7 +14052,7 @@
     "route": "/vue/trivia/vue-v-show-vs-v-if-dom-lifecycle",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Compare v-show and v-if through DOM cost, lifecycle impact, preserved state, and the performance/debug trade-off between cheap toggles and true unmounting.",
+    "summary": "`v-if` adds and removes the element and mounts or unmounts the component in it, while `v-show` keeps it in the DOM and only toggles `display: none`.",
     "tags": [
       "vue",
       "v-if",
@@ -14063,7 +14063,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-v-show-vs-v-if-dom-lifecycle"
   },
@@ -14074,7 +14074,7 @@
     "route": "/vue/trivia/vue-v-bind-reactive-attributes",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain how v-bind (:) turns reactive state into DOM attribute/prop updates: template compilation into a render function, dependency tracking during render, scheduled component updates, and how the runtime patches attributes vs DOM properties (including class/style and boolean attrs).",
+    "summary": "`v-bind` (`:`) keeps an attribute or DOM property equal to an expression's value: Vue evaluates it on each render and writes only changed values.",
     "tags": [
       "vue",
       "directives",
@@ -14084,7 +14084,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-v-bind-reactive-attributes"
   },
@@ -14095,7 +14095,7 @@
     "route": "/vue/trivia/vue-v-if-component-creation-destruction",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain v-if as a structural mount/unmount decision, focusing on local-state resets, lifecycle cleanup, and the production pitfall of treating it like cheap visibility toggling.",
+    "summary": "When a `v-if` condition turns false, Vue unmounts the component and removes its DOM; when it turns true again, Vue creates a new instance.",
     "tags": [
       "vue",
       "directives",
@@ -14105,7 +14105,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-v-if-component-creation-destruction"
   },
@@ -14137,7 +14137,7 @@
     "route": "/vue/trivia/vue-array-methods-reactivity",
     "tech": "vue",
     "difficulty": "hard",
-    "summary": "set existed. Vue 3 sees index and length writes through a Proxy, yet still wraps search methods for raw values and length-changing methods to keep dependency tracking correct.",
+    "summary": "Vue 2 gives each reactive array a prototype whose seven mutation methods notify watchers, because its defineProperty getters never cover indices or length; that gap is why Vue.set existed.",
     "tags": [
       "vue",
       "reactivity",
@@ -14159,7 +14159,7 @@
     "route": "/vue/trivia/vue-reactive-interpolation-into-dom",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain what happens from a template expression like {{ count }} to a real DOM text node update: template compilation, dependency tracking during render, scheduling/batching, and DOM patching.",
+    "summary": "Vue turns `{{ count }}` into code in the component's render function; reading `count` there registers it as a dependency, so a later change rewrites that text in the DOM.",
     "tags": [
       "vue",
       "reactivity",
@@ -14169,7 +14169,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-reactive-interpolation-into-dom"
   },
@@ -14201,7 +14201,7 @@
     "route": "/vue/trivia/vue-virtual-dom-diffing",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain Vue virtual DOM diffing through keyed identity, patch flags, and the production debugging gap between efficient updates and reused nodes with the wrong identity.",
+    "summary": "Vue renders a component to a tree of plain objects, compares it with the previous tree, and changes only the parts of the real DOM that differ.",
     "tags": [
       "vue",
       "virtual-dom",
@@ -14211,7 +14211,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-virtual-dom-diffing"
   },
@@ -14314,7 +14314,7 @@
     "route": "/vue/trivia/vue-provide-inject-vs-prop-drilling-tradeoffs",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain how provide/inject works in Vue, what problem it solves (prop drilling), when it is appropriate to use, and the architectural trade-offs and pitfalls compared to explicit props and state management.",
+    "summary": "`provide`/`inject` fits values that deep components need but the ones in between do not, such as a theme, form context or plugin service.",
     "tags": [
       "vue",
       "dependency-injection",
@@ -14324,7 +14324,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-07",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-provide-inject-vs-prop-drilling-tradeoffs"
   },
@@ -14335,7 +14335,7 @@
     "route": "/vue/trivia/vue-ref-vs-reactive-difference-traps",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "” bugs.",
+    "summary": "`ref()` holds any value in its `value` property, while `reactive()` returns a Proxy of an object whose fields are read and changed directly.",
     "tags": [
       "vue",
       "composition-api",
@@ -14346,7 +14346,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-06-17",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-ref-vs-reactive-difference-traps"
   },
@@ -14731,7 +14731,7 @@
     "route": "/vue/coding/vue-star-rating",
     "tech": "vue",
     "difficulty": "easy",
-    "summary": "Create a reusable star rating widget in Vue 3 with a controlled rating value. max, update on click and with the arrow keys, and reflect the current rating visually. Keep the parent as the source of truth.",
+    "summary": "Create a reusable star rating widget in Vue 3 with a controlled rating value. Render stars from 1..max, update on click and with the arrow keys, and reflect the current rating visually.",
     "tags": [
       "vue",
       "components",
@@ -14794,7 +14794,7 @@
     "route": "/vue/trivia/vue-watch-vs-watcheffect-differences-infinite-loops",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain the difference between watch() and watchEffect() in Vue 3, when each runs, how dependency tracking works, why a watch callback can recurse by mutating its own source, and how watchEffect suppresses a direct synchronous self-trigger.",
+    "summary": "`watch()` runs a callback when a source it was given changes, while `watchEffect()` runs at once and again whenever a reactive value it read synchronously changes.",
     "tags": [
       "vue",
       "watch",
@@ -14804,7 +14804,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-07-14",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-watch-vs-watcheffect-differences-infinite-loops"
   },
@@ -14878,7 +14878,7 @@
     "route": "/vue/trivia/vue-composition-api",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain the Vue Composition API with an interview and production angle: why Vue introduced it, how setup(), ref(), and reactive() help group one feature in one place, and when migration trade-offs still favor the Options API.",
+    "summary": "The Composition API lets you write component logic as plain functions: `setup()` is the entry point, and `ref()` and `reactive()` create reactive state.",
     "tags": [
       "vue",
       "composition-api",
@@ -14888,7 +14888,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-composition-api"
   },
@@ -14921,7 +14921,7 @@
     "route": "/vue/trivia/vue-child-mutates-prop-directly",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "In Vue, props are meant to be read-only inputs from parent to child.",
+    "summary": "One-way data flow breaks: the parent owns the prop, so a change made in the child is blocked or later overwritten, and bugs are hard to trace.",
     "tags": [
       "vue",
       "props",
@@ -14931,7 +14931,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-child-mutates-prop-directly"
   },
@@ -14942,7 +14942,7 @@
     "route": "/vue/trivia/vue-nexttick-dom-update-queue",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain what nextTick() does in Vue, how Vue batches and schedules DOM updates asynchronously, why the DOM is not updated immediately after reactive state changes, and when you must wait for nextTick() to safely read layout or measure elements.",
+    "summary": "`nextTick()` returns a promise that resolves once Vue has applied pending state changes to the DOM, so code after `await nextTick()` measures the new layout.",
     "tags": [
       "vue",
       "timing",
@@ -14952,7 +14952,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-nexttick-dom-update-queue"
   },
@@ -14963,7 +14963,7 @@
     "route": "/vue/trivia/vue-methods-in-templates",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain how template method calls are executed during render, why they run again on every component re-render, the performance/correctness pitfalls (expensive work, unstable references, side effects), and when to prefer computed properties or precomputed data.",
+    "summary": "A method call in a template, such as `{{ format(count) }}`, is part of the render function, so it runs again on every render, even when `count` did not change.",
     "tags": [
       "vue",
       "templates",
@@ -14973,7 +14973,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-methods-in-templates"
   },
@@ -15007,7 +15007,7 @@
     "route": "/vue/trivia/vue-native-vs-component-events",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": ") and component events emitted with $emit/emit in Vue. native vs Vue 3 fallthrough/emits behavior. Explicit emits improve clarity; test propagation and accessibility of custom components.",
+    "summary": "The browser fires native events on real elements, and most bubble through the DOM; a component sends its own events with `emit()`, and only its direct parent receives them.",
     "tags": [
       "vue",
       "events",
@@ -15017,7 +15017,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-native-vs-component-events"
   },
@@ -15049,7 +15049,7 @@
     "route": "/vue/trivia/vuex-state-management",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain Vuex as centralized shared-state infrastructure for business data that crosses component or route boundaries.",
+    "summary": "Vuex keeps state that many components share, such as the user or the cart, in one central store with a fixed way to change it.",
     "tags": [
       "vue",
       "vuex",
@@ -15060,7 +15060,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-19",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vuex-state-management"
   },
@@ -15092,7 +15092,7 @@
     "route": "/vue/trivia/vue-router-navigation",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain Vue Router as navigation infrastructure: route matching, nested views, guards, and the production bugs that come from async navigation, auth checks, and scroll restoration.",
+    "summary": "Vue Router maps URL paths to components, so a single-page app can change its view, address and browser history without a reload.",
     "tags": [
       "vue",
       "router",
@@ -15103,7 +15103,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-router-navigation"
   },
@@ -15136,7 +15136,7 @@
     "route": "/vue/trivia/vue-v-for-keys",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain why :key is required/recommended in v-for, what Vue uses it for during virtual DOM diffing, and give concrete examples of bugs you can get when keys are missing or unstable (including why using the index as key is usually wrong).",
+    "summary": "A key tells Vue which item a row belongs to, so DOM nodes and component state follow their item through sorts, inserts and deletes.",
     "tags": [
       "vue",
       "lists",
@@ -15146,7 +15146,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-v-for-keys"
   },
@@ -15157,7 +15157,7 @@
     "route": "/vue/trivia/vue-v-for-keys-why-not-index",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain why keys are required in v-for, how Vue uses them during virtual DOM diffing, and what subtle but serious bugs happen when you use array index as a key (state reuse, wrong DOM nodes, broken animations, and input mix-ups).",
+    "summary": "Keys are how Vue recognizes an item between renders, but an array index is only a position and points to another item after an insert, delete or sort.",
     "tags": [
       "vue",
       "lists",
@@ -15168,7 +15168,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-v-for-keys-why-not-index"
   },
@@ -15179,7 +15179,7 @@
     "route": "/vue/trivia/vue-v-bind-v-on-fundamental-template-syntax",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain why Vue templates are basically HTML + data bindings + event bindings.",
+    "summary": "`v-bind` and `v-on` handle both directions of a Vue template: `:` passes state into attributes and props, and `@` runs code when a DOM or component event fires.",
     "tags": [
       "vue",
       "directives",
@@ -15189,7 +15189,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-v-bind-v-on-fundamental-template-syntax"
   },
@@ -15200,7 +15200,7 @@
     "route": "/vue/trivia/vue-destructuring-breaks-reactivity-torefs-toref",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain why destructuring or passing properties out of reactive state can break Vue reactivity, how Proxy tracking works, and when to use toRefs(), toRef(), prop getters, or ref() to avoid stale values.",
+    "summary": "Destructuring a `reactive()` object copies the current value into a plain variable, and later reads no longer go through the proxy that Vue tracks.",
     "tags": [
       "vue",
       "composition-api",
@@ -15211,7 +15211,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-06-17",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-destructuring-breaks-reactivity-torefs-toref"
   },
@@ -15244,7 +15244,7 @@
     "route": "/vue/trivia/vue-v-model-syntax-sugar-expansion",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain why v-model is considered syntax sugar in Vue: it's compiled into a prop binding + an event listener.",
+    "summary": "`v-model` is syntax sugar for two bindings you could write by hand: one passes the value down, the other assigns the new value on each update event.",
     "tags": [
       "vue",
       "v-model",
@@ -15254,7 +15254,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-v-model-syntax-sugar-expansion"
   },
@@ -15287,7 +15287,7 @@
     "route": "/vue/trivia/vue-why-declare-emits-type-safety-maintenance",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "Explain why Vue encourages declaring emitted events (emits option / defineEmits), what can go wrong when events are not declared (silent typos, confusing APIs, missing validation), and how emits declarations improve type safety, refactoring, and long-term maintainability—especially in Vue 3 + TypeScript.",
+    "summary": "Declaring `emits` makes a component's events a visible part of its API, and TypeScript can then check every event name and payload.",
     "tags": [
       "vue",
       "event-binding",
@@ -15297,7 +15297,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-why-declare-emits-type-safety-maintenance"
   },

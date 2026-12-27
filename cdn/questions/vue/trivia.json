@@ -443,7 +443,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 3,
-    "description": "Explain what happens from a template expression like {{ count }} to a real DOM text node update: template compilation, dependency tracking during render, scheduling/batching, and DOM patching. Mention how Vue handles refs in templates and why interpolation escapes HTML by default.",
+    "description": "Vue turns `{{ count }}` into code in the component's render function; reading `count` there registers it as a dependency, so a later change rewrites that text in the DOM. Vue batches several changes into one microtask update, so the next line of code still sees the old DOM. The value is escaped; raw HTML needs `v-html` and trusted content.",
     "answer": {
       "blocks": [
         {
@@ -524,7 +524,7 @@
       "rendering",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Vue Reactive Interpolation: From {{ }} to DOM Updates",
       "description": "Vue compiles template interpolation into render functions, tracks reactive dependencies, and patches only the DOM nodes whose values changed."
@@ -556,7 +556,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain how v-bind (:) turns reactive state into DOM attribute/prop updates: template compilation into a render function, dependency tracking during render, scheduled component updates, and how the runtime patches attributes vs DOM properties (including class/style and boolean attrs).",
+    "description": "`v-bind` (`:`) keeps an attribute or DOM property equal to an expression's value: Vue evaluates it on each render and writes only changed values. The steps are template compilation into a render function, dependency tracking during render, scheduled component updates, and a patch of that element. `value` and `checked` are set as DOM properties, and `disabled` is removed when `false`.",
     "answer": {
       "blocks": [
         {
@@ -677,7 +677,7 @@
       "reactivity",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "How v-bind Maps Vue Reactivity to DOM Attributes",
       "description": "v-bind maps reactive state to DOM attributes or properties, and Vue updates bindings as reactivity tracks source changes."
@@ -709,7 +709,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain v-if as a structural mount/unmount decision, focusing on local-state resets, lifecycle cleanup, and the production pitfall of treating it like cheap visibility toggling.",
+    "description": "When a `v-if` condition turns false, Vue unmounts the component and removes its DOM; when it turns true again, Vue creates a new instance. So `setup()` runs again each time, and local state, typed text and focus are lost. `v-show` keeps the instance alive for frequent toggles, and `<KeepAlive>` caches it when it must leave the DOM.",
     "answer": {
       "blocks": [
         {
@@ -837,7 +837,7 @@
       "lifecycle",
       "basics"
     ],
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Vue v-if: mount and unmount resets, lifecycle cleanup, toggle pitfalls",
       "description": "v-if destroys and recreates component instances. The real production question is when that reset behavior is useful and when it becomes a pitfall."
@@ -869,7 +869,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain why :key is required/recommended in v-for, what Vue uses it for during virtual DOM diffing, and give concrete examples of bugs you can get when keys are missing or unstable (including why using the index as key is usually wrong).",
+    "description": "A key tells Vue which item a row belongs to, so DOM nodes and component state follow their item through sorts, inserts and deletes. Without keys, Vue patches rows by position, so typed text or a checked box can end up on another item. An index key has the same effect; a random key rebuilds every row on each render.",
     "answer": {
       "blocks": [
         {
@@ -976,7 +976,7 @@
       "rendering",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why Are Stable Keys Required in Vue v-for Lists?",
       "description": "Keys in v-for give each item a stable identity, so Vue tracks the right node and patches updates without DOM mismatch bugs."
@@ -1008,7 +1008,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain why v-model is considered syntax sugar in Vue: it's compiled into a prop binding + an event listener. Show what it expands to for native form elements (text input, checkbox, select) and for custom components in Vue 3 (modelValue + update:modelValue). Include how v-model arguments (v-model:foo) and common modifiers (.trim, .number, .lazy) change the expansion. This is the under-the-hood answer interviewers use to debug custom component bindings.",
+    "description": "`v-model` is syntax sugar for two bindings you could write by hand: one passes the value down, the other assigns the new value on each update event. On a Vue 3 component it's compiled into a prop binding + an event listener: `:modelValue` and `@update:modelValue`. A text input behaves like `:value` with `@input`, a checkbox like `:checked` with `@change`.",
     "answer": {
       "blocks": [
         {
@@ -1132,7 +1132,7 @@
       "forms",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Vue v-model under the hood: expansion, modifiers, and pitfalls",
       "description": "See how v-model compiles to prop binding plus update events for native inputs and custom components, and where modifiers or emits contracts create common pitfalls."
@@ -1164,7 +1164,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Compare v-show and v-if through DOM cost, lifecycle impact, preserved state, and the performance/debug trade-off between cheap toggles and true unmounting.",
+    "description": "`v-if` adds and removes the element and mounts or unmounts the component in it, while `v-show` keeps it in the DOM and only toggles `display: none`. With `v-show`, toggling is cheap and state survives, but the hidden component still runs its watchers and updates. With `v-if`, state resets on every mount and nothing renders while it is off.",
     "answer": {
       "blocks": [
         {
@@ -1276,7 +1276,7 @@
       "performance",
       "lifecycle"
     ],
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "v-show vs v-if in Vue: lifecycle cost, preserved state, toggle speed",
       "description": "v-show keeps the instance mounted while v-if unmounts it. The practical decision is state preservation versus zero hidden work."
@@ -1448,7 +1448,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain how template method calls are executed during render, why they run again on every component re-render, the performance/correctness pitfalls (expensive work, unstable references, side effects), and when to prefer computed properties or precomputed data.",
+    "description": "A method call in a template, such as `{{ format(count) }}`, is part of the render function, so it runs again on every render, even when `count` did not change. The performance/correctness pitfalls (expensive work, unstable references, side effects) come from that repetition. Derived values belong in a `computed`, which caches its result until one of its dependencies changes.",
     "answer": {
       "blocks": [
         {
@@ -1540,7 +1540,7 @@
       "performance",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What Happens When You Call Methods in Vue Templates?",
       "description": "Methods called in Vue templates run on every render and are not cached. Vue tracks reactive changes, but these method calls execute each re-render."
@@ -1572,7 +1572,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain the difference between native DOM events (click/input/submit...) and component events emitted with $emit/emit in Vue. Cover what happens when you write @click on a real element vs on a component tag, how propagation differs (DOM bubbling vs parent-only emits), and the Vue 2 .native vs Vue 3 fallthrough/emits behavior. Explicit emits improve clarity; test propagation and accessibility of custom components.",
+    "description": "The browser fires native events on real elements, and most bubble through the DOM; a component sends its own events with `emit()`, and only its direct parent receives them. Explicit emits improve clarity: on a Vue 3 component tag, an undeclared `@click` falls through to the child's root element, while a declared one fires only when the child emits it.",
     "answer": {
       "blocks": [
         {
@@ -1718,7 +1718,7 @@
       "emits",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "How Do Native and Component Events Differ in Vue?",
       "description": "Native events come from DOM elements, while component events are emitted with $emit. Vue tracks listeners differently for DOM nodes and component emits."
@@ -2332,7 +2332,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain why Vue templates are basically HTML + data bindings + event bindings. Cover what v-bind and v-on compile to (VNode props + event listeners), how they connect reactivity to DOM updates, and why features like v-model build on them.",
+    "description": "`v-bind` and `v-on` handle both directions of a Vue template: `:` passes state into attributes and props, and `@` runs code when a DOM or component event fires. The handler usually changes state, and Vue then updates the bindings that read it. `v-model` is built from the same pair: on a component it compiles to `:modelValue` plus `@update:modelValue`.",
     "answer": {
       "blocks": [
         {
@@ -2440,7 +2440,7 @@
       "v-on",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why Are v-bind and v-on Fundamental in Vue Templates?",
       "description": "v-bind and v-on are fundamental because they map reactive state to DOM output and events back to updates, and Vue tracks that loop."
@@ -2472,7 +2472,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "In Vue, props are meant to be read-only inputs from parent to child. Explain what breaks (correctness + debugging) when a child component directly mutates a prop, including the nested object/array case, and show the correct patterns (emit updates / v-model).",
+    "description": "One-way data flow breaks: the parent owns the prop, so a change made in the child is blocked or later overwritten, and bugs are hard to trace. Vue warns about `props.count++` in development, but `props.user.name = 'x'` silently changes the parent's object, because both share one reference. The child should emit `update:count` and let the parent change its own state.",
     "answer": {
       "blocks": [
         {
@@ -2561,7 +2561,7 @@
       "components",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What Happens If a Child Mutates a Prop Directly in Vue?",
       "description": "If a child mutates a prop directly, parent renders can overwrite it and break one-way flow, while Vue tracks prop ownership to warn and enforce emits."
@@ -2986,7 +2986,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain Vue Router as navigation infrastructure: route matching, nested views, guards, and the production bugs that come from async navigation, auth checks, and scroll restoration.",
+    "description": "Vue Router maps URL paths to components, so a single-page app can change its view, address and browser history without a reload. `<router-link>` or `router.push()` starts a navigation, `<router-view>` renders the matched component, and a guard such as `beforeEach` can redirect first, for example to a login page. A guard that also redirects the login route causes a redirect loop.",
     "answer": {
       "blocks": [
         {
@@ -3092,7 +3092,7 @@
       "routes",
       "guards"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Vue Router Navigation: Guards, Async Routes, Debugging",
       "description": "Vue Router is more than router-link and router-view. The practical issues are auth guards, async navigation flow, params, and scroll/debug behavior."
@@ -3289,7 +3289,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain the Vue Composition API with an interview and production angle: why Vue introduced it, how setup(), ref(), and reactive() help group one feature in one place, and when migration trade-offs still favor the Options API.",
+    "description": "The Composition API lets you write component logic as plain functions: `setup()` is the entry point, and `ref()` and `reactive()` create reactive state. Vue added it because the Options API splits one feature across `data`, `methods` and `watch`; here it stays together and can move into a composable. Both styles work in one project, so small components need no rewrite.",
     "answer": {
       "blocks": [
         {
@@ -3381,7 +3381,7 @@
       "reactivity",
       "basics"
     ],
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Vue Composition API: organization, composables, migration trade-offs",
       "description": "Learn why Vue introduced the Composition API, how composables keep one feature together, and when migration trade-offs still favor the Options API."
@@ -3413,7 +3413,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 3,
-    "description": "Explain Vuex as centralized shared-state infrastructure for business data that crosses component or route boundaries. The valuable answer is deciding what belongs in the store, why predictable writes help debugging, and when Vuex becomes overkill in modern Vue.",
+    "description": "Vuex keeps state that many components share, such as the user or the cart, in one central store with a fixed way to change it. Writes go through mutations, and async work runs in actions that commit them, so DevTools can trace each change. Local UI state does not belong there, and in Vue 3 the recommended store is Pinia.",
     "answer": {
       "blocks": [
         {
@@ -3501,7 +3501,7 @@
       "mutations",
       "architecture"
     ],
-    "updatedAt": "2026-04-19",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "When Vuex is worth it: global vs local state and modern trade-offs",
       "description": "Explain Vuex through store-boundary decisions: what belongs in global state, why predictable writes help debugging, and when Vuex becomes overkill in modern Vue."
@@ -3533,7 +3533,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain Vue virtual DOM diffing through keyed identity, patch flags, and the production debugging gap between efficient updates and reused nodes with the wrong identity.",
+    "description": "Vue renders a component to a tree of plain objects, compares it with the previous tree, and changes only the parts of the real DOM that differ. The compiler marks dynamic parts of the template, so static ones are skipped. In lists, keys decide which nodes are reused; wrong keys can leave typed text or focus in the wrong row.",
     "answer": {
       "blocks": [
         {
@@ -3657,7 +3657,7 @@
       "performance",
       "rendering"
     ],
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Vue virtual DOM: diffing, keyed identity, and patch debugging",
       "description": "Vue diffing is fast when identity is stable. The practical debugging angle is keyed reuse, compiler patch flags, and why efficient updates can still go wrong."
@@ -3689,7 +3689,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain how Vue slots work (default, named, and scoped slots), what problem they solve, and how slot props allow a child component to pass data back to the parent’s template while still keeping one-way data flow.",
+    "description": "Slots let a parent pass markup into a child: the default slot takes unnamed content, named slots fill fixed places, and scoped slots also hand the child's data to that markup. The child writes `<slot :item=\"item\">` and the parent reads it with `#default=\"{ item }\"`. Data flow stays one-way, because the child exposes a value but never changes parent state.",
     "answer": {
       "blocks": [
         {
@@ -3804,7 +3804,7 @@
       "inputs-outputs",
       "slots"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What Are Default, Named, and Scoped Slots in Vue?",
       "description": "Default slots render unnamed content, named slots target specific outlets, and scoped slots pass child data to parents while Vue tracks slot dependencies."
@@ -3836,7 +3836,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain how provide/inject works in Vue, what problem it solves (prop drilling), when it is appropriate to use, and the architectural trade-offs and pitfalls compared to explicit props and state management.",
+    "description": "`provide`/`inject` fits values that deep components need but the ones in between do not, such as a theme, form context or plugin service. The cost is a hidden dependency: props no longer reveal what a component needs, so it is harder to reuse, test and refactor. Updates arrive only when the provided value is itself reactive, such as a `ref`.",
     "answer": {
       "blocks": [
         {
@@ -3961,7 +3961,7 @@
       "state-management",
       "architecture"
     ],
-    "updatedAt": "2026-10-07",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Vue provide/inject vs Prop Drilling: When to Use Each",
       "description": "Use props for explicit parent-child data, provide/inject for deep shared dependencies, and Pinia for app-wide state."
@@ -3993,7 +3993,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain why Vue encourages declaring emitted events (emits option / defineEmits), what can go wrong when events are not declared (silent typos, confusing APIs, missing validation), and how emits declarations improve type safety, refactoring, and long-term maintainability—especially in Vue 3 + TypeScript.",
+    "description": "Declaring `emits` makes a component's events a visible part of its API, and TypeScript can then check every event name and payload. Without it, nothing warns you: a misspelled event never reaches the parent, and a changed payload fails only at runtime. An undeclared `@click` on the component also falls through to its root element as a DOM listener.",
     "answer": {
       "blocks": [
         {
@@ -4093,7 +4093,7 @@
       "components",
       "best-practices"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why Should You Declare emits in Vue Components?",
       "description": "Declaring emits defines a component's event contract, and Vue tracks allowed events so typos and invalid payload usage are caught earlier."
@@ -4125,7 +4125,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain the real difference between ref() and reactive() in Vue 3’s Composition API, when each is the better choice (primitives vs objects, replacement vs mutation, destructuring, template unwrapping), and the most common traps that lead to “why isn’t this updating?” bugs.",
+    "description": "`ref()` holds any value in its `value` property, while `reactive()` returns a Proxy of an object whose fields are read and changed directly. `ref()` suits primitives and values you replace; `reactive()` suits objects you change in place. Common traps are destructuring a reactive object or reassigning its variable, which both cut the link, and forgetting `.value` in script code.",
     "answer": {
       "blocks": [
         {
@@ -4268,7 +4268,7 @@
       "primitives",
       "objects"
     ],
-    "updatedAt": "2026-06-17",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What Is the Difference Between ref and reactive in Vue?",
       "description": "ref wraps single values while reactive wraps object-like state, and Vue tracks their access patterns differently for updates and destructuring behavior."
@@ -4300,7 +4300,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain why destructuring or passing properties out of reactive state can break Vue reactivity, how Proxy tracking works, and when to use toRefs(), toRef(), prop getters, or ref() to avoid stale values.",
+    "description": "Destructuring a `reactive()` object copies the current value into a plain variable, and later reads no longer go through the proxy that Vue tracks. `toRefs(state)` returns linked refs for all fields, and `toRef(state, 'count')` does it for one. Props are an exception: since Vue 3.5, variables destructured directly from `defineProps()` stay reactive in that `<script setup>` block.",
     "answer": {
       "blocks": [
         {
@@ -4438,7 +4438,7 @@
       "state",
       "best-practices"
     ],
-    "updatedAt": "2026-06-17",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why Vue Destructuring Breaks Reactivity",
       "description": "Vue interview answer: fix stale reactive state with toRefs(), toRef(), prop getters, and composable-safe patterns."
@@ -4470,7 +4470,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain the difference between watch() and watchEffect() in Vue 3, when each runs, how dependency tracking works, why a watch callback can recurse by mutating its own source, and how watchEffect suppresses a direct synchronous self-trigger.",
+    "description": "`watch()` runs a callback when a source it was given changes, while `watchEffect()` runs at once and again whenever a reactive value it read synchronously changes. A `watch()` callback that changes its own source triggers itself again and can loop without end. Vue skips that direct self-trigger in `watchEffect()`, but two effects that change each other's values can still loop.",
     "answer": {
       "blocks": [
         {
@@ -4637,7 +4637,7 @@
       "reactivity",
       "performance"
     ],
-    "updatedAt": "2026-07-14",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "When should you use watch vs watchEffect in Vue?",
       "description": "Use watch for explicit sources and watchEffect for automatic tracking. A watch callback can recurse on its source; direct watchEffect self-triggers are suppressed."
@@ -4669,7 +4669,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain what nextTick() does in Vue, how Vue batches and schedules DOM updates asynchronously, why the DOM is not updated immediately after reactive state changes, and when you must wait for nextTick() to safely read layout or measure elements.",
+    "description": "`nextTick()` returns a promise that resolves once Vue has applied pending state changes to the DOM, so code after `await nextTick()` measures the new layout. Vue runs queued updates together in a microtask, so right after `open.value = true` the DOM is still old and a height read there is 0 or stale. No timer or animation frame is needed.",
     "answer": {
       "blocks": [
         {
@@ -4808,7 +4808,7 @@
       "performance",
       "reactivity"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What does nextTick do in Vue?",
       "description": "nextTick waits for Vue to flush pending DOM updates after reactive state changes. Use it before reading layout, refs, or element measurements."
@@ -4840,7 +4840,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain why keys are required in v-for, how Vue uses them during virtual DOM diffing, and what subtle but serious bugs happen when you use array index as a key (state reuse, wrong DOM nodes, broken animations, and input mix-ups).",
+    "description": "Keys are how Vue recognizes an item between renders, but an array index is only a position and points to another item after an insert, delete or sort. Vue then keeps existing nodes in place and passes them new data, so unbound input text, focus and component state end up on the wrong item. A stable id avoids this.",
     "seo": {
       "title": "Why should you not use array index as key in Vue v-for?",
       "description": "Using array index as key can make Vue reuse the wrong DOM nodes after list inserts or reorders. Use stable unique ids to keep state and inputs aligned."
@@ -4975,7 +4975,7 @@
       "structure",
       "keys"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "List Identity Check",
       "scenario": "A teammate renders a sortable list with `:key=\"index\"` because \"the rows are already in order, so index is simpler.\" It looks fine at first, but after someone inserts a new row at the top, text typed into one input suddenly appears under a different person. One teammate says, \"Vue's diffing is flaky when lists reorder.\" Another says, \"The real bug is that index describes position, not identity. Vue is reusing the wrong DOM nodes and component state because the keys shift when the list changes.\" Which explanation is better?",

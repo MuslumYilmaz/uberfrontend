@@ -151,7 +151,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain why React expects rendering to be a pure computation (UI = f(props, state, context)) and why side effects must be moved to effects/event handlers. Connect it to render vs commit, Concurrent Rendering, StrictMode double-invocation, memoization, and predictable reconciliation. Pure rendering improves predictability and testing, but side effects must live in effects/hooks. Test with StrictMode and rerenders.",
+    "description": "React expects pure components because it may repeat, pause or discard a render, so the same props, state and context must give the same output. A fetch or mutation in a component body can then run twice or for a screen that never appears. Pure rendering improves predictability and testing, but side effects must live in effects/hooks or event handlers.",
     "seo": {
       "title": "Why React Components Should Be Pure Functions of Props",
       "description": "React components should be pure because the same props and state must produce the same UI output without side effects during render."
@@ -261,7 +261,7 @@
       "rendering",
       "basics"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Render Purity Reality Check",
       "scenario": "In development with StrictMode, a profile page sends duplicate analytics pings. You discover the event call is inside the component body during render. What is the best fix?",
@@ -627,7 +627,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain what makes React treat a function as a component (element type), the JSX naming rule (Uppercase vs lowercase), what it must return, and the practical rules around calling it (don’t call directly if it uses Hooks). Include common runtime errors and gotchas. Uppercase naming and hook rules are common edge cases, so add tests for warnings and invalid returns.",
+    "description": "React treats a function as a component when JSX uses it as a tag: its name needs a capital letter, and it must return something React can render, such as JSX or `null`. Uppercase naming and hook rules are common edge cases: a lowercase tag becomes a DOM element, and calling `Counter()` directly adds its Hooks to the caller.",
     "answer": {
       "blocks": [
         {
@@ -744,7 +744,7 @@
       "jsx",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What makes a function a React component?",
       "description": "A function is treated as a React component when used as a JSX tag, follows component naming conventions, and returns renderable React output."
@@ -1336,7 +1336,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain React one-way data flow through state ownership, multi-writer production bugs, debugging traceability, and why the model stays safer under reconciliation and concurrent rendering.",
+    "description": "React uses one-way data flow so each piece of state has one owner: data goes down as props, and changes come up through callbacks. With one owner there are no competing copies, and every update can be traced to its source. A child that mutates an object from its props bypasses the setter, so the screen can stay stale.",
     "answer": {
       "blocks": [
         {
@@ -1450,7 +1450,7 @@
       "architecture",
       "basics"
     ],
-    "updatedAt": "2026-04-09",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "React one-way data flow: state ownership and multi-writer bugs",
       "description": "React one-way data flow keeps state ownership clear, prevents multi-writer bugs, and makes production debugging and concurrent rendering safer."
@@ -1652,7 +1652,7 @@
     "difficulty": "intermediate",
     "importance": 4,
     "companies": ["notion", "bloomberg"],
-    "description": "Explain what useState is for through the lens of render snapshots, immutable updates, functional setters, and the production bugs caused by stale reads or direct mutation.",
+    "description": "`useState()` exists to give a function component a value that survives re-renders, together with a setter that schedules the next render. The value is a snapshot of one render, so updates that build on each other need the form `setCount(c => c + 1)`. Mutating an object in place keeps its reference, so React can skip the render.",
     "answer": {
       "blocks": [
         {
@@ -1774,7 +1774,7 @@
       "basics",
       "components"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "useState in React: Snapshots, Rerenders, and Mistakes",
       "description": "useState stores local state, but the real production pitfalls are stale snapshots, mutated objects, and misunderstanding when setters take effect."
@@ -1786,7 +1786,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 3,
-    "description": "Explain how React’s event system works (SyntheticEvent + root-level listeners) and why delegation is used: fewer listeners, easier updates for dynamic trees, consistent cross-browser behavior, and better integration with React’s scheduling/batching. Mention the React 17+ change (listeners attached to the root container instead of document) and common trade-offs (native vs synthetic, non-bubbling events).",
+    "description": "React handles most events at the root container, not on every element, because a large tree would need thousands of listeners, added and removed as the UI changes. There it gives each event a priority and sends it up the component tree, even out of a portal. Before React 17 the listeners sat on `document`, where two versions could interfere.",
     "answer": {
       "blocks": [
         {
@@ -1903,7 +1903,7 @@
       "performance",
       "basics"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why does React use event delegation?",
       "description": "React uses event delegation by attaching a small set of root listeners and dispatching events to components through its event system."
@@ -2509,7 +2509,7 @@
     ],
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain useEffect as React’s external sync point through cleanup, dependency discipline, stale-closure debugging, and the common mistake of putting pure derived logic into effects.",
+    "description": "`useEffect()` syncs a component with something outside React, such as a subscription, a timer or a request, after the DOM is updated. It runs again when a dependency changes, its cleanup runs before that and on unmount, and a missing dependency leaves it with old values. A value that can be computed from props or state needs no effect.",
     "answer": {
       "blocks": [
         {
@@ -2713,7 +2713,7 @@
       "lifecycle",
       "basics"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "useEffect in React: Purpose, Cleanup, and Stale Closures",
       "description": "useEffect is for syncing with external systems. The real pitfalls are stale closures, missing cleanup, and accidentally using effects for pure render logic."
@@ -2725,7 +2725,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 3,
-    "description": "Explain what React fragments change in the real DOM (no extra wrapper node) and when they still count in React’s tree (a Fragment fiber). Connect this to reconciliation: identity/type matching, keys (especially keyed fragments in lists), and when adding or removing a fragment wrapper keeps state or loses it.",
+    "description": "A fragment adds no element to the DOM, and a plain one around an only child is invisible to reconciliation too, so adding or removing it keeps the state. With a `key`, next to siblings or inside another fragment, React tracks it, and the same change remounts the children. In lists, a keyed `React.Fragment` groups the elements of one item.",
     "answer": {
       "blocks": [
         {
@@ -2878,7 +2878,7 @@
       "rendering",
       "basics"
     ],
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What do React fragments do and when should you use them?",
       "description": "React fragments group children without adding extra DOM nodes, helping keep markup clean while preserving component structure."
@@ -2890,7 +2890,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Props are inputs a component receives from its parent and must not modify; state is data the component owns and updates itself. Explain what typically breaks when a component treats the same piece of data as both “props-owned” and “state-owned” (multiple sources of truth). Cover common symptoms (stale UI, input jumps, infinite loops, memo bugs) and the correct patterns (single source of truth, controlled vs uncontrolled, derived state). Confusing state vs props leads to bugs and re-render issues. Test with prop changes and derived state updates.",
+    "description": "Props are inputs a component receives from its parent and must not modify; state is data the component owns and updates itself. Copying a prop into state gives one value two owners, with common symptoms (stale UI, input jumps, infinite loops, memo bugs). The fix is one owner: the parent, or a local draft with a clear reset rule.",
     "answer": {
       "blocks": [
         {
@@ -3026,7 +3026,7 @@
     "companies": [
       "expedia"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Props vs State in React: Difference and Ownership Bugs",
       "description": "Props are inputs owned by the parent; state is memory owned by the component. The difference, and the stale UI, input jump and loop bugs when they mix."
@@ -3038,7 +3038,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain lifting state up through sibling-sync bugs, duplicated local state drift, and the trade-off between a single source of truth, prop drilling, and over-lifting state too high.",
+    "description": "You lift state up by moving it to the closest common parent of the components that need it, which passes down the value and a callback to change it. Siblings such as a slider and a number input then read one value and cannot drift apart. Lifting too high causes prop drilling and re-renders more of the tree than needed.",
     "answer": {
       "blocks": [
         {
@@ -3133,7 +3133,7 @@
       "lifting-state",
       "data-flow"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Lifting State Up in React: Sibling Sync and Trade-offs",
       "description": "Learn when to lift React state to a common parent, how it fixes sibling drift bugs, and when lifting too far creates prop drilling or rerender costs."
@@ -3170,7 +3170,7 @@
     ],
     "difficulty": "intermediate",
     "importance": 2,
-    "description": "Explain higher-order components as a legacy React reuse pattern, with focus on wrapper debugging, prop collisions, display names, typing friction, and when hooks are simpler.",
+    "description": "A higher-order component is a function that takes a component and returns a new one with extra behavior, such as an access check. It fits older code, class components and APIs such as Redux `connect()`, but a custom Hook is usually simpler in new code. Injected props can overwrite the caller's, and a wrapper created during render remounts every time.",
     "answer": {
       "blocks": [
         {
@@ -3335,7 +3335,7 @@
       "composition",
       "basics"
     ],
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Higher-order components in React: legacy reuse and prop collisions",
       "description": "HOCs still matter in legacy React and library APIs, but the practical angle is wrapper debugging, prop collisions, typing friction, and when hooks are simpler."
@@ -3377,7 +3377,7 @@
       "deel",
       "goldman-sachs"
     ],
-    "description": "useMemo caches a computed value, useCallback a function reference. Explain when they prevent real work, when the dependency comparison and retained memory cost more than they save, and the pitfalls (stale closures, non-memoized children) that make memoization a no-op.",
+    "description": "`useMemo` caches a computed value and `useCallback` caches a function, and both return the cached one until a dependency changes. They make a render slower when they save nothing, because both compare dependencies on every render and use memory. They pay off for slow calculations and for stable references that let a `React.memo` child or an effect skip work.",
     "seo": {
       "title": "useMemo vs useCallback: Difference, When to Use Each",
       "description": "useMemo caches a value, useCallback a function reference. See when they prevent re-renders, when the comparison cost exceeds the win, and the dependency pitfalls."
@@ -3461,7 +3461,7 @@
       "performance",
       "hooks"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Memo Hook Choice Root Cause Check",
       "scenario": "You wrapped SearchResults with React.memo. The filtered list is memoized with useMemo, but SearchResults still re-renders on every parent keystroke. Parent also passes onSelect={(id) => selectItem(id)} inline. What is the most likely root cause?",
@@ -3489,7 +3489,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Reconciliation is how React decides, after a render, which parts of the previous tree to keep, update in place or replace; the diffing algorithm is the set of O(n) heuristics behind that decision. Explain reconciliation through the remount bug: a changed element type, an unstable key, or a shifted position makes React discard a subtree and its state. Covers the Virtual DOM, the O(n) diffing heuristics, render vs commit, and the key mistakes behind form resets and wrong-row state.",
+    "description": "Reconciliation is how React decides which parts of the previous tree to keep, update in place or replace; the diffing algorithm is the set of O(n) heuristics behind that decision. If type and key match, a component keeps its state; otherwise React mounts a fresh one. With index keys, row state stays with the position when items are reordered.",
     "answer": {
       "blocks": [
         {
@@ -3643,7 +3643,7 @@
       "reconciliation",
       "virtual-dom"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "companies": [
       "apple",
       "revolut",
@@ -3791,7 +3791,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Portals render children into another DOM node while keeping them in the React tree, so synthetic events bubble to React parents and context flows through. Explain why that is the feature for modals and tooltips, the trap for outside-click logic, and the focus and accessibility work portals still need.",
+    "description": "Events bubble to the parent because a portal moves only the DOM nodes: in the React tree the content is still a child, and React events follow that tree. That lets a modal or tooltip escape clipping parents and still read context. An outside-click check that relies on DOM containment, however, treats a click in the portal as outside.",
     "answer": {
       "blocks": [
         {
@@ -3873,7 +3873,7 @@
       "overlays",
       "dom"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Portal Events Still Bubble: React Portals Explained",
       "description": "Portals render into another DOM node but stay in the React tree, so clicks bubble to React parents and context flows through. Modals, focus, and testing notes."
@@ -3905,7 +3905,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain concurrent rendering as React scheduling rather than parallelism, focusing on urgent vs non-urgent work, interruptible rendering, and the performance pitfalls it actually solves.",
+    "description": "Concurrent rendering improves responsiveness, not raw speed: React can interrupt a low-priority render to handle typing or a click first. An update gets low priority through `startTransition()` or `useDeferredValue()`, so a search box stays smooth while a large result list renders. It is scheduling on the main thread, not parallel rendering, so the total work does not shrink.",
     "answer": {
       "blocks": [
         {
@@ -3982,7 +3982,7 @@
       "performance",
       "basics"
     ],
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Concurrent rendering in React: scheduling and interruptible work",
       "description": "Concurrent rendering is about scheduling and interruptible work, not true parallelism. The key production question is when to split urgent and non-urgent updates."
@@ -4014,7 +4014,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Explain why React Hooks must be called unconditionally and in the same order, how React internally matches Hook calls to state slots, and what breaks when that order changes. Hooks rely on call order: React throws when their number changes between renders, and mixes up values when only their order does. Test with lint rules and ensure stable hook order.",
+    "description": "Hooks rely on call order: React throws when their number changes between renders, and mixes up values when only their order does. React does not track Hooks by name: it matches each call with the one at the same position in the previous render. A Hook in a condition or after an early return looks fine until that branch changes.",
     "answer": {
       "blocks": [
         {
@@ -4122,7 +4122,7 @@
       "binance",
       "bloomberg"
     ],
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why do React Hooks have rules?",
       "description": "Hooks have rules because React maps hook state by call order, so conditional or reordered calls break state and effect matching."
@@ -4292,7 +4292,7 @@
     ],
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain why a ref update never shows on screen: React does not watch .current, while setState schedules a render. Covers when state is the right tool (anything the UI shows), when refs are (DOM nodes, timers, latest values in stale closures), and the bug of storing render-driving data in a ref.",
+    "description": "A ref change does not re-render because React does not watch refs, while a state setter tells React to render again. State fits anything the screen shows; a ref fits values that only need to persist between renders, such as a DOM node or a timer id. Text rendered from a ref stays old until something else causes a render.",
     "answer": {
       "blocks": [
         {
@@ -4448,7 +4448,7 @@
       "state",
       "dom"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "useRef vs useState in React: Which One Re-renders?",
       "description": "useState re-renders on change, useRef persists a value silently. Learn why ref updates never show on screen, when that is the right tool, and the stale-closure fix."
@@ -4480,7 +4480,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain React state batching through render performance, async boundaries, queued snapshots, and the common mental-model mistake that setters update state immediately.",
+    "description": "React batches state updates so that several setter calls in one event cause one render, which saves work and avoids half-updated screens. Since React 18 this also covers timers, promises and native events, but `flushSync()` renders at once and two separate clicks render twice. Code in one handler reads one snapshot, so calling `setCount(count + 1)` twice adds only one.",
     "answer": {
       "blocks": [
         {
@@ -4606,7 +4606,7 @@
       "performance",
       "state-management"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "React State Batching: Why Updates Are Batched",
       "description": "React batches updates to reduce extra renders, but the practical angle is understanding async boundaries, queued snapshots, and why setters do not update immediately."
@@ -4638,7 +4638,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain derived state as a single-source-of-truth problem, focusing on drift bugs, copied props, stale computed values, and the narrow cases where derived state is justified.",
+    "description": "Derived state is an anti-pattern because it stores a value that props or other state already determine, and the copy goes stale when its source changes. The value can be computed during render, with `useMemo()` if that is slow. A copy is fine when it should not follow the source, such as a draft in an edit form.",
     "seo": {
       "title": "Derived State in React: Anti-Pattern, Drift, and Fixes",
       "description": "Derived state becomes a production pitfall when copied props or computed values drift out of sync. Use it only for narrow, justified cases."
@@ -4778,7 +4778,7 @@
       "state-management",
       "best-practices"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Derived State Drift Root Cause Check",
       "scenario": "A profile form copies user.name from props into local state once, then keeps both values around. After a refetch, the header shows the new name but the input still shows the old one. What is the most likely root cause?",
@@ -4810,7 +4810,7 @@
       "walmart",
       "bloomberg"
     ],
-    "description": "Explain why Context updates can trigger re-renders across many consumers (especially when the Provider value identity changes), common pitfalls (inline objects/functions), and practical fixes: memoizing Provider values, splitting contexts, narrowing provider scope, memoizing consumers, and using selector-based patterns when needed.",
+    "description": "Context gets slow because each new Provider value re-renders every component that reads it, even if the part it uses did not change. An inline object is new on every render, and wrapping the consumer in `memo()` does not stop this. The fixes are memoizing Provider values, splitting contexts, narrowing provider scope and, for fast-changing data, a store with selectors.",
     "answer": {
       "blocks": [
         {
@@ -4945,7 +4945,7 @@
       "memoization",
       "state-management"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why can React Context cause performance issues?",
       "description": "React Context can cause performance issues because all consumers re-render when provider value identity changes."
@@ -4981,7 +4981,7 @@
       "walmart",
       "visa"
     ],
-    "description": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree. Error Boundaries isolate render-time crashes only. Explain why errors in event handlers, async callbacks, server-side rendering, and the boundary itself slip past them, what to do for each case, and how fallback UI plus monitoring fit together.",
+    "description": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree. It does not catch errors in event handlers, timers or promise callbacks, in server rendering, or in the boundary itself. Those need `try`/`catch`, an error state or an error page from the framework.",
     "answer": {
       "blocks": [
         {
@@ -5102,7 +5102,7 @@
       "components",
       "best-practices"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "React Error Boundaries: What They Catch and Miss",
       "description": "An error boundary catches render, lifecycle and constructor errors below it and shows a fallback UI. It misses event handlers, async code, SSR and itself."
@@ -5134,7 +5134,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Use this React StrictMode interview answer to explain why effects re-run in development, why event handlers stay single, and how cleanup prevents duplicate fetches or listeners.",
+    "description": "`useEffect` runs twice because `StrictMode` tests it in development: React sets the effect up, cleans it up and sets it up again to expose a missing cleanup. Production skips this cycle, and event handlers are not doubled. If the second run leaves a duplicate listener or request, the effect needs a cleanup such as `removeEventListener()` or `controller.abort()`.",
     "answer": {
       "blocks": [
         {
@@ -5306,7 +5306,7 @@
       "devtools",
       "warnings"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "useEffect Runs Twice in StrictMode: Why and the Fix",
       "description": "StrictMode runs one extra setup and cleanup cycle in development only. Fix duplicate fetches, listeners and analytics with cleanup and AbortController; the interview answer comes last.",
@@ -5350,7 +5350,7 @@
     ],
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain the one-frame flicker: useEffect gives no pre-paint guarantee (it generally runs after paint for non-interaction updates), so a layout correction made there can be visible for a frame, while useLayoutEffect runs after DOM mutations and blocks paint until synchronous updates finish. Covers the timing guarantees, interaction-caused effects, and when each hook is right.",
+    "description": "The UI flickers because `useEffect` is not guaranteed to run before the browser paints, so a position corrected there can be wrong for one frame. `useLayoutEffect` runs after the DOM changes and holds the paint until its state updates are done. Because it delays the paint, it fits only measurements and visible corrections; everything else belongs in `useEffect`.",
     "answer": {
       "blocks": [
         {
@@ -5487,7 +5487,7 @@
       "performance",
       "dom"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "useEffect vs useLayoutEffect: When Each Runs",
       "description": "Explain the flicker: useEffect gives no pre-paint guarantee, useLayoutEffect blocks paint until layout reads and synchronous state updates finish. When each is right."
@@ -5528,7 +5528,7 @@
     ],
     "difficulty": "intermediate",
     "importance": 3,
-    "description": "A strong hooks answer is a decision matrix, not a hook inventory. Explain useState vs useReducer, useRef vs state, useEffect vs derived logic, and when memoization or concurrent hooks actually earn their complexity.",
+    "description": "Each Hook has its own job: `useState` holds simple UI state, `useReducer` groups related updates, `useRef` keeps a value without causing renders, and `useEffect` syncs with something outside React. `useMemo` and `useCallback` help only when they save real work. A value that can be computed from props or state needs no effect and no extra state.",
     "answer": {
       "blocks": [
         {
@@ -5628,7 +5628,7 @@
       "context",
       "performance"
     ],
-    "updatedAt": "2026-04-19",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "How to choose React Hooks: useState vs useReducer, useRef vs state",
       "description": "A strong React Hooks answer is a decision matrix, not a hook list. Learn when to use useState, useReducer, useEffect, useRef, memoization hooks, and transitions."
@@ -7037,12 +7037,12 @@
       "binance"
     ],
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-11-19",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "React Render Phase vs Commit Phase: What Runs Where",
       "description": "Render computes and diffs the next tree and can be thrown away; commit writes the DOM, attaches refs and runs layout effects. Where each hook runs and why."
     },
-    "description": "Explain what React does in the render phase (call components, compute and diff the next tree, possibly more than once or for nothing) and in the commit phase (apply DOM changes, attach refs, run layout effects synchronously, then passive effects), and where each piece of component code runs.",
+    "description": "In the render phase React calls components and compares the new tree with the old one; in the commit phase it updates the DOM, sets refs and runs `useLayoutEffect` callbacks. A render can repeat or never reach the screen, so a component body must not contain side effects. The commit is one synchronous pass, and `useEffect` callbacks run after it.",
     "answer": {
       "blocks": [
         {
@@ -7200,12 +7200,12 @@
       "binance"
     ],
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-11-19",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "React Fiber Explained: Fibers, Lanes and the Work Loop",
       "description": "A fiber is one unit of work per component. How the work loop walks fibers, which updates may yield, how lanes rank them, and why the commit never pauses."
     },
-    "description": "Explain what a fiber is (one object per component with parent, child and sibling pointers, state, flags and lanes), why React replaced its recursive reconciler, how the work loop renders and yields, how lanes rank updates, and why the commit runs in one synchronous pass.",
+    "description": "React Fiber is the reconciler: it keeps one object, a fiber, per component or DOM element and renders the most urgent updates first. Priorities are called lanes: clicks and typing render without a pause, while transitions yield about every 5 ms and restart for more urgent updates. React can pause only between fibers, so one slow component blocks the page.",
     "answer": {
       "blocks": [
         {

@@ -723,7 +723,7 @@
   {
     "id": "js-this-keyword",
     "title": "Why is this undefined in my callback? Detached methods, arrows, and bind",
-    "description": "Debug the most common this failure: a method passed as a callback loses its receiver. Covers call-site rules, arrow functions, bind, class-field arrows, and the module-level undefined case, with the trade-off of each fix.",
+    "description": "`this` is `undefined` because its value comes from the call, not the definition: a method used as a callback is called without its object, which gives `undefined` in strict mode and modules. DOM listeners and `setTimeout()` hide the bug, because they set `this` to the element or `window`. `bind()`, an arrow wrapper or a class-field arrow keeps the right object.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -859,7 +859,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why this Is undefined in a Callback: bind and Arrows",
       "description": "Debug lost this: a method passed as a callback loses its receiver. Call-site rules, arrow functions, bind, class fields, and the module-level undefined case."
@@ -1533,7 +1533,7 @@
   {
     "id": "js-event-delegation",
     "title": "Why does my click handler fire twice? Bubbling, capturing, and event delegation",
-    "description": "Debug nested click handlers the way interviewers probe them: the capture, target, and bubble phases, event.target vs event.currentTarget, why stopPropagation hides the real bug, and how one delegated listener with closest() handles dynamic lists safely.",
+    "description": "If a click handler seems to fire twice, the event has usually bubbled: after the clicked element, the click listeners of its ancestors run too. Delegation uses the same path: one listener on a stable parent serves all children, even those added later, and `closest()` finds the clicked one. `stopPropagation()` prevents the second run but can break delegation higher up.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -1715,7 +1715,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Click Handler Fires Twice: Bubbling and Delegation",
       "description": "Debug nested click handlers: capture, target, bubble order, target vs currentTarget, stopPropagation side effects, and delegation with closest() for dynamic lists."
@@ -2172,7 +2172,7 @@
   {
     "id": "js-why-eval-function-considered-dangerous",
     "title": "Why is the eval() function considered dangerous in JavaScript?",
-    "description": "Explain eval through the security pitfall lens: it turns data into code, creates same-origin execution risk, conflicts with CSP expectations, and makes production debugging or optimization much harder.",
+    "description": "`eval()` is dangerous because it runs a string as code: user input that reaches it becomes script that can read the page and act as the signed-in user. It also makes code harder to optimize and debug, and a strict Content Security Policy blocks it. `JSON.parse()`, bracket access or a map of functions can replace most uses.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -2315,7 +2315,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why eval() is dangerous: same-origin execution, CSP, safer options",
       "description": "Understand the real eval pitfall: untrusted data becomes code, CSP weakens, same-origin attack paths open up, and safer replacements are usually simpler."
@@ -5667,7 +5667,7 @@
   {
     "id": "js-spread-vs-rest-parameters",
     "title": "Why does the spread copy still share nested objects? Spread vs rest",
-    "description": "Spread expands, rest gathers, and both are shallow. Explain why a spread copy still mutates nested state, how rest parameters differ from arguments, the object and array forms, and the fixes interviewers expect (structuredClone, nested spread, immutable helpers).",
+    "description": "A spread copy still shares nested objects because spread copies only one level: a nested object is copied as a reference, so the original and the copy point to the same one. Spread expands, rest gathers, and both are shallow. `structuredClone()` or a spread at every nested level makes the copy independent.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -5798,7 +5798,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Spread Copies Share Nested Objects: Spread vs Rest",
       "description": "Spread expands, rest gathers, and both are shallow. See why a spread copy still mutates nested state, how rest parameters differ from arguments, and the fixes."
@@ -7540,7 +7540,7 @@
   {
     "id": "js-mutability-vs-immutability",
     "title": "Why does changing the copy mutate the original? References and Object.freeze",
-    "description": "Explain reference bugs the way interviewers probe them: objects and arrays are mutable, spread copies are shallow, const freezes the binding and not the value, and frameworks that compare by reference skip updates when you mutate in place. Immutable update patterns and Object.freeze included.",
+    "description": "Changing the copy mutates the original because the two share an object: `const next = state` copies only the reference, and a spread copy shares everything nested. An immutable update copies each level down to the change, so React or Angular OnPush sees a new reference and updates the screen. `const` only blocks reassignment; `Object.freeze()` protects only the top level.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -7688,7 +7688,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why Changing a Copy Mutates the Original in JS",
       "description": "Explain reference bugs: objects and arrays are mutable, spread copies are shallow, const does not freeze. Immutable updates, Object.freeze, and framework impact."
@@ -10249,7 +10249,7 @@
   {
     "id": "js-web-workers-basics",
     "title": "Web Workers: Off-Main-Thread JavaScript",
-    "description": "Explain what Web Workers are, how message passing works (structured clone + Transferables), and the key constraints (no DOM). Include a real scenario, trade-offs (startup + message overhead), and common pitfalls like leaks or copying huge payloads.",
+    "description": "A Web Worker runs JavaScript in its own thread, so the page keeps scrolling and taking input while the worker does heavy work, such as parsing a large file. It cannot touch the DOM; `postMessage()` copies data to and from it, or transfers an `ArrayBuffer` without a copy. For small tasks, startup and messages cost more than the worker saves.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -10348,7 +10348,7 @@
       "rereadPrompt": "Not quite. Web Workers are useful when CPU-heavy work would otherwise block the main thread. They can process data and send messages back, but they do not have DOM access, so rendering still belongs on the main UI thread."
     },
     "access": "free",
-    "updatedAt": "2026-02-03",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What are Web Workers in JavaScript?",
       "description": "Web Workers run JavaScript in background threads so CPU-heavy work does not block the main UI thread."
@@ -11415,7 +11415,7 @@
   {
     "id": "js-tree-shaking",
     "title": "Why didn't tree shaking remove my unused import? sideEffects and barrels",
-    "description": "Debug a bundle that stays fat after importing one export: CommonJS dependencies, a missing sideEffects flag, barrel re-exports, and namespace imports all block elimination. Shows how to verify with a bundle analyzer and which fix applies to each cause.",
+    "description": "An unused import stays in the bundle when the bundler cannot prove that removing it is safe. The usual blockers are a CommonJS package, a barrel file that re-exports modules with side effects, and a namespace import read with a dynamic key. `\"sideEffects\": false` in `package.json` promises that a package has no side effects, so unused modules can be dropped.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -11534,7 +11534,7 @@
       "rereadPrompt": "Not quite. Tree-shaking is not guaranteed just because a bundler exists. It relies on statically analyzable ESM graphs and accurate side-effect signals so unused exports can be removed safely. CommonJS, dynamic loading, and hidden side effects often block that optimization."
     },
     "access": "free",
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why Tree Shaking Kept Your Unused Import: Fixes",
       "description": "Debug a bundle that stays fat: CommonJS dependencies, missing sideEffects flags, barrel re-exports, and namespace imports block elimination. Verify with an analyzer."
@@ -11701,7 +11701,7 @@
   {
     "id": "js-mock-vs-stub-vs-spy",
     "title": "Mocks vs Stubs vs Spies (Test Doubles) in JavaScript",
-    "description": "Explain the difference between mocks, stubs, and spies in unit testing. Describe when to use each, how to avoid brittle tests, and how dependency injection helps testability. Include an async example and common pitfalls.",
+    "description": "A stub returns data you choose, a spy records the calls to a function, and a mock is a stub that fails the test when an expected call does not happen. Stubs suit inputs such as HTTP responses, spies suit checks at a boundary, and mocks suit only strict contracts, because many expectations make tests break on harmless refactors.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -11805,7 +11805,7 @@
       "rereadPrompt": "Not quite. The goal of test doubles is to isolate the unit at the right boundary. Stubs provide controlled inputs, spies verify interactions when those interactions are part of the contract, and heavy mocking of internal steps often makes tests fragile for little benefit."
     },
     "access": "free",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Mocks vs stubs vs spies: what is the difference?",
       "description": "Mocks verify interactions, stubs provide controlled responses, and spies observe calls while keeping original behavior or wrapping it."
@@ -11814,7 +11814,7 @@
   {
     "id": "js-garbage-collection-and-gc-pauses",
     "title": "Garbage Collection (GC) in JavaScript: Memory Pressure and Jank",
-    "description": "Explain JavaScript garbage collection with a production angle: memory pressure, allocation churn, GC pauses, and how to debug jank with Chrome DevTools Performance and Memory panels.",
+    "description": "The garbage collector frees objects the program can no longer reach, and part of that work briefly stops the page, so frequent collections can cause jank. Scroll handlers that create many short-lived objects trigger the collector more often. A leak is different: a listener, timer or unbounded cache still references the objects, and a heap snapshot shows which one.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -11940,7 +11940,7 @@
       "rereadPrompt": "Not quite. GC is automatic, but your code still controls how much memory gets allocated and what stays reachable. Repeated allocations and retention bugs increase GC pressure, so the practical workflow is to inspect both Performance traces and Memory snapshots, then reduce churn and remove stale references."
     },
     "access": "free",
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "JavaScript garbage collection: GC pauses, memory pressure, jank",
       "description": "Learn how JavaScript garbage collection works, why memory pressure creates GC pauses, and how to debug retained references or allocation churn in production."
@@ -16698,7 +16698,7 @@
   {
     "id": "js-angular-vs-react-vs-vue",
     "title": "Angular vs React vs Vue: how to compare frontend frameworks in an interview",
-    "description": "Angular is a full framework, React a UI library and Vue a progressive framework. Compare what each decides for you, how each updates the screen, where state lives and what each costs a team, then answer Angular or React with criteria and the cost of your pick.",
+    "description": "Angular is a full framework, React a UI library and Vue a progressive framework. Angular ships its own router, forms and HTTP client, a React team chooses them itself, and Vue has an official router and store. None fits every app: the choice depends on the app's lifetime, the team and the existing code, and each has a cost.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -16876,7 +16876,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-27",
     "publishedAt": "2026-12-12",
     "seo": {
       "title": "Angular vs React vs Vue: interview answer with criteria",

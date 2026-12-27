@@ -27,12 +27,12 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "how propagation differs (DOM bubbling vs parent-only emits)",
+          "Custom emits don’t bubble through DOM; only parent receives it",
           "Explicit emits improve clarity"
         ],
         "followUpConfusion": [
           "it does <em>not</em> automatically mean “listen to the internal DOM click”.",
-          "Vue 2 .native vs Vue 3 fallthrough/emits behavior."
+          "Relying on Vue 2 <code>.native</code> behavior in Vue 3."
         ]
       },
       "theirEvidence": {
@@ -113,7 +113,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "native DOM events (click/input/submit...) and component events emitted with $emit/emit"
+          "<strong>Component events</strong> are custom events emitted by a Vue component (<code>emit('eventName', payload)</code>) and received by the parent."
         ],
         "followUpConfusion": [
           "On a component tag, <code>@event</code> primarily means “listen for an emitted event”"

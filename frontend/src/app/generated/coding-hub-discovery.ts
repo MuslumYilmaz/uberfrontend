@@ -25,7 +25,7 @@ export const CODING_HUB_DEBUG_DISCOVERY = [
     "route": "/angular/debug/ng-debug-zoneless-shipment-board",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "The shipment board moved to zoneless change detection, and its list to OnPush, in the last release. Three reports came in since. \" Find the root cause of each report and fix all three.",
+    "summary": "The shipment board moved to zoneless change detection, and its list to OnPush, in the last release. Three reports came in since.",
     "access": "free"
   },
   {
