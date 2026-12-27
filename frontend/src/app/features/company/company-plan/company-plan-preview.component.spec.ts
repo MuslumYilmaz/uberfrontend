@@ -409,6 +409,16 @@ describe('CompanyPlanPreviewComponent', () => {
       expect(navigate).toHaveBeenCalledOnceWith(['/companies/plan']);
     });
 
+    it('says that opening the plan updates the one on the account, when it differs', () => {
+      const saved = { companies: [{ slug: 'elevenlabs' }], when: 'next-week', level: 'senior' } as const;
+      setup({ ...ELEVENLABS, when: 'later' }, { viewer: 'premium', saved });
+      expect(text('[data-testid="company-plan-cta-note"]')).toBe('This updates the ElevenLabs plan on your account. You have Premium, so your plan opens right away.');
+
+      TestBed.resetTestingModule();
+      setup(ELEVENLABS, { viewer: 'premium', saved });
+      expect(text('[data-testid="company-plan-cta-note"]')).toBe('You have Premium, so your plan opens right away.');
+    });
+
     it('starts on the plan itself, with no free warm-ups', () => {
       setup({ companies: 'walmart', when: 'next-week', level: 'senior' }, { viewer: 'premium' });
       // hoursText's shape: whole hours, then the minutes in five-minute steps.

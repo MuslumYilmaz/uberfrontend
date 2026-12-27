@@ -315,6 +315,16 @@ describe('CompanyPlanFormComponent', () => {
           expect(component.picked()).toEqual(['stripe']);
           expect(component.open()).toBeFalse();
         });
+
+        it(`takes no picked company's place when ${way} closes the picker with three`, () => {
+          setup();
+          openPicker();
+          for (const slug of ['elevenlabs', 'agoda', 'stripe']) click(`company-plan-option-${slug}`);
+          search('meta');
+          close();
+          expect(component.picked()).toEqual(['elevenlabs', 'agoda', 'stripe']);
+          expect(component.open()).toBeFalse();
+        });
       }
 
       it('we have not mapped is the answer too, unless a company is picked already', () => {
@@ -673,6 +683,38 @@ describe('CompanyPlanFormComponent', () => {
       click('company-plan-continue');
       finish();
       expect(plans.save).toHaveBeenCalledOnceWith(jasmine.objectContaining({ companies: [{ slug: 'google' }], when: 'next-week' }));
+    });
+
+    for (const [list, saves, what] of [
+      ['students', 0, 'leaves another round list on the account until the preview has warned about it'],
+      ['experienced', 1, 'takes the default list by its name for the default list'],
+    ] as const) {
+      it(what, () => {
+        setup({ saved: { companies: [{ slug: 'amazon', list }], level: 'junior', when: 'tomorrow' } });
+        openPicker();
+        click('company-plan-option-amazon');
+        click('company-plan-continue');
+        finish();
+        expect(plans.save).toHaveBeenCalledTimes(saves);
+        expect(navigate).toHaveBeenCalledTimes(1);
+      });
+    }
+
+    it('sends the marks of a picked company the form states nothing for along with the stated rounds', () => {
+      const passedRounds = ['agoda/main/recruiter', 'google/main/recruiter', 'meta/main/coding'];
+      setup({ saved: { companies: [{ slug: 'google' }, { slug: 'agoda' }], level: 'junior', when: 'tomorrow', passedRounds } });
+      openPicker();
+      click('company-plan-option-google');
+      click('company-plan-option-agoda');
+      click('company-plan-continue');
+      click('company-plan-when-next-week');
+      click('company-plan-level-mid');
+      click('company-plan-next-google-coding');
+      click('company-plan-see-plan');
+
+      const kept = ['google/main/recruiter', 'agoda/main/recruiter'];
+      expect(plans.save).toHaveBeenCalledOnceWith(jasmine.objectContaining({ passedRounds: kept }));
+      expect(navigate.calls.mostRecent().args[1].queryParams.passed).toBe(kept.join(','));
     });
 
     it('saves nothing for an unlisted company or no company, and still opens the preview', () => {

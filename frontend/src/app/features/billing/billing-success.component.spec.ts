@@ -1,7 +1,7 @@
 import { PLATFORM_ID, WritableSignal, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { Subject, of } from 'rxjs';
+import { Subject, of, throwError } from 'rxjs';
 import type { CompanyPlanAnswers } from '../../core/models/company-plan.model';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { AuthService } from '../../core/services/auth.service';
@@ -134,6 +134,21 @@ describe('BillingSuccessComponent', () => {
     expect(sessionStorage.getItem('fa:checkout:last_source')).toBeNull();
     expect(analyticsStub.track).not.toHaveBeenCalledWith('purchase', jasmine.anything());
     expect(analyticsStub.track).not.toHaveBeenCalledWith('checkout_completed', jasmine.anything());
+  }));
+
+  it('says that it retries only while the last check failed', fakeAsync(() => {
+    const waiting = of({ attempt: { attemptId: 'chk_success_123', state: 'awaiting_webhook' } as any, status: 200 });
+    const failed = throwError(() => new Error('offline'));
+    billingCheckoutStub.fetchAttemptStatus.and.returnValues(failed, waiting, failed);
+    fixture = TestBed.createComponent(BillingSuccessComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    tick();
+    expect(component.errorMessage()).toBe('Unable to verify payment yet. Retrying...');
+    tick(25);
+    expect([component.state(), component.errorMessage()]).toEqual(['syncing', null]);
+    tick(25);
+    expect([component.state(), component.errorMessage()]).toEqual(['timeout', null]);
   }));
 
   it('keeps checkout_verified but never emits a browser purchase event', fakeAsync(() => {

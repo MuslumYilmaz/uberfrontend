@@ -9,8 +9,8 @@ import { FaRotatingWordsComponent } from '../../../shared/ui/rotating-words/fa-r
 import { hasPremium, premiumEnded } from './company-plan-access';
 import { companyMatchesSearch, companyPlanSearchKey } from './company-plan-search';
 import { COMPANY_PLAN_WHEEL as WHEEL } from './company-plan-wheel';
-import { CompanyPlanData, CompanyPlanDataList, buildCompanyPlan, companyPlanDayOf, companyPlanDefaultList, companyPlanRoundKey } from './company-plan.engine';
-import { LEVEL_LABELS, WHEN_LABELS, planCompanyNames, previewQueryParams, samePlanCompanies } from './company-plan.format';
+import { CompanyPlanData, CompanyPlanDataList, buildCompanyPlan, companyPlanDayOf, companyPlanDefaultList, companyPlanLists, companyPlanRoundKey } from './company-plan.engine';
+import { LEVEL_LABELS, WHEN_LABELS, planCompanyNames, previewQueryParams } from './company-plan.format';
 import { CompanyPlanService } from './company-plan.service';
 
 const MAX_COMPANIES = 3;
@@ -430,7 +430,7 @@ export class CompanyPlanFormComponent {
   closePicker(returnFocus = true): void {
     if (!this.open()) return;
     const typed = Boolean(this.query().trim());
-    this.takeTyped();
+    this.takeTyped(true);
     this.open.set(false);
     this.search('');
     if (!this.chosen() && !typed) this.acceptWheel();
@@ -469,7 +469,7 @@ export class CompanyPlanFormComponent {
     this.markStarted();
     // The click also closes the picker, as any click outside it does.
     if (this.open() && this.typedFitsSeveral() && !this.chosen()) return;
-    this.takeTyped();
+    this.takeTyped(true);
     if (!this.chosen()) this.acceptWheel();
     this.search('');
     this.open.set(false);
@@ -554,10 +554,13 @@ export class CompanyPlanFormComponent {
     this.goTo(2);
   }
 
-  /** Text that names a company picks it; a name we have not mapped is the answer only when nothing is picked yet. */
-  private takeTyped(): void {
+  /**
+   * Text that names a company picks it; a name we have not mapped is the answer only when nothing is picked yet.
+   * Leaving the picker with three picks drops none of them for a name that was only typed.
+   */
+  private takeTyped(leaving = false): void {
     const company = this.typedCompany();
-    if (company?.selected) this.search('');
+    if (company?.selected || (leaving && this.picked().length >= MAX_COMPANIES)) this.search('');
     else if (company) this.pickCompany(company.slug);
     else if (this.notFound() && !this.picked().length) this.useCustom();
   }
@@ -583,8 +586,15 @@ export class CompanyPlanFormComponent {
       return company && list && list.id !== companyPlanDefaultList(company).id ? { slug, list: list.id } : { slug };
     });
     const lists = companies.flatMap((company) => (company.list ? [`${company.slug}:${company.list}`] : [])).join(',');
+    const saved = this.plans.saved();
     // Only a stated "next round" travels; starting from the first round states nothing, so an account keeps its own marks.
-    const passedRounds = this.step() === 4 ? this.passedRounds() : [];
+    // Stated rounds replace all of those, so the marks of a picked company without a statement travel with them.
+    const stated = this.step() === 4 ? this.passedRounds() : [];
+    const kept = stated.length ? saved?.passedRounds?.filter((key) => {
+      const [slug] = key.split('/');
+      return slugs.includes(slug) && !stated.some((own) => own.startsWith(`${slug}/`));
+    }) ?? [] : [];
+    const passedRounds = [...stated, ...kept];
     // A framework chosen on an earlier plan stays: the person's stack does not change with the company.
     const framework = this.plans.answers()?.framework;
     const answers: CompanyPlanAnswers = {
@@ -594,9 +604,10 @@ export class CompanyPlanFormComponent {
       ...(passedRounds.length ? { passedRounds } : {}),
       ...(framework ? { framework } : {}),
     };
-    // Other companies replace the plan on the account only from the preview, after the warning there.
-    const saved = this.plans.saved();
-    if (companies.length && (!saved || samePlanCompanies(saved, answers))) this.plans.save(answers).subscribe();
+    // The plan on the account takes a new date or level at once. Other companies or another round list change it only
+    // from the preview, which says so first.
+    const listsOf = (plan: Pick<CompanyPlanAnswers, 'companies'>) => companyPlanLists(this.data(), plan.companies).sort().join(',');
+    if (companies.length && (!saved || listsOf(saved) === listsOf(answers))) this.plans.save(answers).subscribe();
     void this.router.navigate(['/companies/preview'], {
       queryParams: {
         ...(companies.length ? { companies: slugs.join(',') } : {}),

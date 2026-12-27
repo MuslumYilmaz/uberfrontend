@@ -13,7 +13,7 @@ describe('LoginComponent analytics', () => {
   let router: Router;
 
   beforeEach(async () => {
-    auth = jasmine.createSpyObj<AuthService>('AuthService', ['login', 'oauthStart']);
+    auth = jasmine.createSpyObj<AuthService>('AuthService', ['login', 'oauthStart', 'isLoggedIn']);
     analytics = jasmine.createSpyObj<AnalyticsService>('AnalyticsService', ['track']);
     await TestBed.configureTestingModule({
       imports: [LoginComponent],
@@ -70,6 +70,9 @@ describe('LoginComponent analytics', () => {
     expect(noteFor('login-session-ended', { redirectTo: '/profile?tab=account' })).toBeUndefined();
     expect(noteFor('login-session-ended', { redirectTo: '/profile?tab=account', ended: '1' }))
       .toBe('Your session has ended. Sign in again to go back to where you were.');
+    // Back from the page they signed in for shows this address once more.
+    auth.isLoggedIn.and.returnValue(true);
+    expect(noteFor('login-session-ended', { redirectTo: '/profile?tab=account', ended: '1' })).toBeUndefined();
   });
 
   it('preserves source through password login and emits the standard login event', () => {

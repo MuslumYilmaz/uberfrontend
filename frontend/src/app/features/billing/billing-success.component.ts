@@ -197,6 +197,8 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
       .subscribe((result) => {
         tries += 1;
         this.attempts.set(tries);
+        // "Retrying..." stands only between a failed check and the next one.
+        if (result.status !== 0 || tries >= this.pollConfig.maxAttempts) this.errorMessage.set(null);
 
         if (attemptId) {
           this.handleAttemptPollingResult(result as CheckoutAttemptStatusResult, tries);

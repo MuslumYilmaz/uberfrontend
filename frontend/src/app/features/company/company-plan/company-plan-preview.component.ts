@@ -6,7 +6,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { isProActive } from '../../../core/utils/entitlements.util';
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
 import { InlineCodeComponent, stripInlineMarkup } from '../../../shared/ui/inline-code/inline-code.component';
-import { type CompanyPlan, type CompanyPlanData, type PlannedTask, companyPlanDefaultList } from './company-plan.engine';
+import { type CompanyPlan, type CompanyPlanData, type PlannedTask, companyPlanLists } from './company-plan.engine';
 import { COMPANY_SET_COUNTS, PREMIUM_QUESTION_COUNT } from './company-plan-sets';
 import {
   LEVEL_LABELS,
@@ -89,9 +89,7 @@ export function readPreviewRequest(params: ParamMap, data: CompanyPlanData, save
 
 /** Whether the plan on the account already holds these answers. Rounds count only when the answers state them. */
 function holdsAnswers(data: CompanyPlanData, saved: CompanyPlanAnswers, answers: CompanyPlanAnswers): boolean {
-  const lists = (plan: CompanyPlanAnswers) => plan.companies
-    .map(({ slug, list }) => `${slug}:${list ?? (data.companies[slug] ? companyPlanDefaultList(data.companies[slug]).id : '')}`)
-    .join(',');
+  const lists = (plan: CompanyPlanAnswers) => companyPlanLists(data, plan.companies).join(',');
   const rounds = (plan: CompanyPlanAnswers) => [...(plan.passedRounds ?? [])].sort().join(',');
   return lists(saved) === lists(answers)
     && saved.when === answers.when
@@ -323,13 +321,14 @@ export class CompanyPlanPreviewComponent {
     const plan = this.plan();
     if (!plan || plan.general) return '';
     if (this.replacing()) return `This replaces your ${this.replacing()} plan. Your solved tasks stay.`;
-    if (this.viewer() === 'premium') return 'You have Premium, so your plan opens right away.';
-    const note = planUnlockNote(openTaskCount(plan, this.unlockedTaskId()), plan.tasks.length);
+    const premium = this.viewer() === 'premium';
+    const note = premium ? 'You have Premium, so your plan opens right away.' : planUnlockNote(openTaskCount(plan, this.unlockedTaskId()), plan.tasks.length);
     const data = this.data();
     const saved = this.plans.saved();
     const request = this.request();
-    if (this.viewer() !== 'free' || !saved || !data || !request) return note;
-    return holdsAnswers(data, saved, request.answers) ? `Saved to your account. ${note}` : `This updates the ${this.names()} plan on your account. ${note}`;
+    if (this.viewer() === 'guest' || !saved || !data || !request) return note;
+    if (!holdsAnswers(data, saved, request.answers)) return `This updates the ${this.names()} plan on your account. ${note}`;
+    return premium ? note : `Saved to your account. ${note}`;
   });
 
   readonly pricingParams = computed(() => ({ src: planPricingSource(this.plan()?.companies[0]?.slug) }));
