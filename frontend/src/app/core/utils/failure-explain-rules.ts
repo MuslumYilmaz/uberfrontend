@@ -15165,7 +15165,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'js-number-warm-ups-log-speed',
       title: 'Count the steps of one answer',
-      why: buildProgressAwareWhy(snapshot, 'These checks record 150,000 factors and ask one question after each of them. In one game, the questions reach far back. In the other one, every second factor is a 0. The answers are checked too, so a fast but wrong product fails as well.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks record 150,000 factors and ask 150,000 questions. In one game, a question follows every factor, and many questions reach far back. In the other one, three of four factors are a 0, and all questions come at the end. The answers are checked too, so a fast but wrong product fails as well.'),
       actions: [
         'Count the steps of one call of productOfLast, with k = 10 and with k = 10,000. Do the same with 10 zeros and with 10,000 zeros in the log.',
         'Count the steps of record too. Does it change values that were stored earlier?',

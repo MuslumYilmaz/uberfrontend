@@ -1,5 +1,5 @@
 // Wrong: FactorLog stores for every turn the product from there to the last turn, and it writes a 0 into all of them whenever a 0 comes. With many zeros, that is thousands of writes for every second factor.
-// Fails: FactorLog takes less than a second when every second factor is a 0
+// Fails: FactorLog takes less than a second when three of four factors are a 0
 function findPair(numbers, target) {
   const firstPosition = new Map(); // number -> the position where it stood first
   for (let second = 0; second < numbers.length; second += 1) {
