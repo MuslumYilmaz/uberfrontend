@@ -315,6 +315,25 @@ describe('BillingSuccessComponent', () => {
     expect(element.textContent).toContain('could not safely match it to this account');
   }));
 
+  it('says the payment is not confirmed when the attempt is unknown', fakeAsync(() => {
+    const heading = () => fixture.nativeElement.querySelector('h1').textContent.trim();
+    billingCheckoutStub.fetchAttemptStatus.and.returnValue(of({ attempt: null, status: 404 }));
+
+    fixture = TestBed.createComponent(BillingSuccessComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    expect(heading()).toBe('Confirming your payment');
+    tick(0);
+    fixture.detectChanges();
+
+    expect(component.state()).toBe('error');
+    expect(heading()).toBe('Payment not confirmed');
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('We could not find this checkout attempt.');
+    expect(text).not.toContain('Payment received');
+    expect(text).not.toContain('This usually takes a few seconds');
+  }));
+
   it('preserves the success attempt as redirectTo when sign-in is required', fakeAsync(() => {
     sessionStorage.setItem('fa:checkout:intent:v1', JSON.stringify({
       version: 1,
@@ -339,6 +358,8 @@ describe('BillingSuccessComponent', () => {
     fixture.detectChanges();
 
     expect(component.state()).toBe('login-required');
+    expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toBe('Sign in to finish');
+    expect(fixture.nativeElement.textContent).not.toContain('Payment received');
     expect(component.loginRedirectTo()).toBe('/billing/success?attempt=chk_success_123');
     expect(sessionStorage.getItem('fa:checkout:intent:v1')).not.toBeNull();
 
@@ -396,7 +417,8 @@ describe('BillingSuccessComponent', () => {
 
     const text = (fixture.nativeElement as HTMLElement).textContent || '';
     expect(text).toContain('syncing access');
-    expect(text).not.toContain('Your session expired');
+    expect(text).not.toContain('Payment received');
+    expect(text).not.toContain('You are signed out');
     expect(fixture.nativeElement.querySelector('.timeout')).toBeNull();
     expect(fixture.nativeElement.querySelector('a[href*="/auth/login"]')).toBeNull();
   }));

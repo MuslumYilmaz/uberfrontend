@@ -10,6 +10,8 @@ export type CheckoutIntent = {
   campaignId?: string;
   returnUrl: string;
   createdAt: number;
+  /** The guest chose a way to sign in for this plan, so its checkout may open by itself once they are back. */
+  opensAfterSignIn?: true;
 };
 
 @Injectable({ providedIn: 'root' })
@@ -19,7 +21,7 @@ export class CheckoutIntentService {
   private static readonly TOKEN_PATTERN = /^[a-z0-9_-]{1,64}$/;
   private static readonly PLAN_IDS: PlanId[] = ['monthly', 'quarterly', 'annual', 'lifetime'];
 
-  save(input: Omit<CheckoutIntent, 'version' | 'createdAt'>): CheckoutIntent {
+  save(input: Omit<CheckoutIntent, 'version' | 'createdAt' | 'opensAfterSignIn'>): CheckoutIntent {
     const campaignId = this.normalizeToken(input.campaignId, '');
     const intent: CheckoutIntent = {
       version: 1,
@@ -30,13 +32,16 @@ export class CheckoutIntentService {
       returnUrl: sanitizeRedirectTarget(input.returnUrl, '/pricing'),
       createdAt: Date.now(),
     };
-
-    if (typeof window !== 'undefined') {
-      try {
-        sessionStorage.setItem(CheckoutIntentService.STORAGE_KEY, JSON.stringify(intent));
-      } catch { }
-    }
+    this.store(intent);
     return intent;
+  }
+
+  /** Allows one start without a press, for the sign-in that was chosen for this plan; every other start asks first. */
+  allowOpenAfterSignIn(allowed: boolean): void {
+    const intent = this.load();
+    if (!intent) return;
+    const { opensAfterSignIn: _, ...rest } = intent;
+    this.store(allowed ? { ...rest, opensAfterSignIn: true } : rest);
   }
 
   load(): CheckoutIntent | null {
@@ -70,6 +75,7 @@ export class CheckoutIntentService {
       ...(campaignId ? { campaignId } : {}),
       returnUrl: sanitizeRedirectTarget(parsed.returnUrl, '/pricing'),
       createdAt: parsed.createdAt,
+      ...(parsed.opensAfterSignIn === true ? { opensAfterSignIn: true } : {}),
     };
   }
 
@@ -77,6 +83,13 @@ export class CheckoutIntentService {
     if (typeof window === 'undefined') return;
     try {
       sessionStorage.removeItem(CheckoutIntentService.STORAGE_KEY);
+    } catch { }
+  }
+
+  private store(intent: CheckoutIntent): void {
+    if (typeof window === 'undefined') return;
+    try {
+      sessionStorage.setItem(CheckoutIntentService.STORAGE_KEY, JSON.stringify(intent));
     } catch { }
   }
 

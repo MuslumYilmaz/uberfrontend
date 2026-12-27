@@ -1,16 +1,17 @@
 <section class="billing-page" data-clarity-mask="true">
   <div class="billing-card">
     <p class="eyebrow">Billing</p>
-    <h1 data-testid="billing-success-title">
-      {{ state() === 'ready' ? 'Premium access is ready' : 'Payment received' }}
-    </h1>
-    <p class="lead">
-      {{ state() !== 'ready' ? 'Payment received, syncing access...' : hasPlan() ? 'Opening your ' + planLabel() + '.' : 'Your Premium library is unlocked.' }}
+    <h1 data-testid="billing-success-title">{{ title() }}</h1>
+    <p class="lead" *ngIf="state() === 'ready'">
+      {{ hasPlan() ? 'Opening your ' + planLabel() + '.' : 'Your Premium library is unlocked.' }}
     </p>
-    <p class="muted" *ngIf="state() !== 'ready'">
-      This usually takes a few seconds.<ng-container *ngIf="state() === 'syncing' && hasPlan()">
-        Your {{ planLabel() }} is saved and opens as soon as access is ready.</ng-container>
-    </p>
+    <ng-container *ngIf="state() === 'syncing'">
+      <p class="lead">Checking the payment and syncing access...</p>
+      <p class="muted">
+        This usually takes a few seconds.<ng-container *ngIf="hasPlan()">
+          Your {{ planLabel() }} is saved and opens as soon as access is ready.</ng-container>
+      </p>
+    </ng-container>
     <p class="muted" *ngIf="attemptId()" data-testid="billing-attempt-id">
       Support reference: {{ attemptId() }}
     </p>
@@ -62,7 +63,7 @@
     </div>
 
     <div class="timeout" *ngIf="state() === 'login-required'">
-      <p>Your session expired. Please sign in to finish activation.</p>
+      <p>You are signed out. Sign in to check this payment and finish activation.</p>
       <p class="muted">We’ll resume syncing once you’re logged in.</p>
       <a class="btn" [routerLink]="['/auth/login']" [queryParams]="{ redirectTo: loginRedirectTo() }">Sign in</a>
       <button class="link" type="button" (click)="startPolling()">Retry after login</button>

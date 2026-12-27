@@ -495,7 +495,7 @@ export const routes: Routes = [
           ),
         data: {
           seo: {
-            title: 'Payment received',
+            title: 'Payment status',
             description: 'Confirming your subscription status.',
             robots: 'noindex,nofollow',
           },

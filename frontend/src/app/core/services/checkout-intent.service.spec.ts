@@ -49,6 +49,20 @@ describe('CheckoutIntentService', () => {
     expect(stored).not.toContain('discountCode');
   });
 
+  it('allows an automatic start only between the chosen sign-in and that start', () => {
+    service.allowOpenAfterSignIn(true);
+    expect(service.load()).withContext('nothing saved').toBeNull();
+
+    const saved = service.save({ planId: 'annual', src: 'pricing', surface: 'pricing_page', returnUrl: '/pricing' });
+    expect(service.load()?.opensAfterSignIn).toBeUndefined();
+
+    service.allowOpenAfterSignIn(true);
+    expect(service.load()).toEqual({ ...saved, opensAfterSignIn: true });
+
+    service.allowOpenAfterSignIn(false);
+    expect(service.load()).toEqual(saved);
+  });
+
   it('rejects stale or unsafe stored values', () => {
     sessionStorage.setItem('fa:checkout:intent:v1', JSON.stringify({
       version: 1,
