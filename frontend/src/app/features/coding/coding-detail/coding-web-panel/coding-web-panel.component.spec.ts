@@ -354,6 +354,77 @@ describe('CodingWebPanelComponent attempt feedback', () => {
     expect(component.previewScheme()).toBe('system');
   });
 
+  describe('scripts in the page', () => {
+    /** The first `count` messages of this page's preview to the page around it, in a frame with the real one's sandbox. */
+    async function previewMessages(html: string, count: number): Promise<unknown[]> {
+      (component as any).htmlCode.set(html);
+      const frame = document.createElement('iframe');
+      frame.setAttribute('sandbox', 'allow-scripts');
+      frame.srcdoc = component.previewDocRaw();
+      const messages: unknown[] = [];
+      const listen = (event: MessageEvent) => {
+        if (event.source === frame.contentWindow) messages.push(event.data);
+      };
+      window.addEventListener('message', listen);
+      try {
+        const loaded = new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
+        document.body.append(frame);
+        await loaded;
+        // The frame may live in another process, so what it says can arrive after its load event.
+        const end = performance.now() + (count ? 3000 : 50);
+        while (messages.length < Math.max(count, 1) && performance.now() < end) {
+          await new Promise((resolve) => setTimeout(resolve, 5));
+        }
+        return messages;
+      } finally {
+        window.removeEventListener('message', listen);
+        frame.remove();
+      }
+    }
+
+    /** Inline handlers do run in the preview, so a page can use itself once it has loaded. */
+    const afterLoad = (code: string) => `<img alt="" src="data:," onerror="window.onload = () => { ${code} }">`;
+
+    it('never run in the preview, however their tags are written, while its own script does', async () => {
+      const run = `parent.postMessage('a script of the page ran', '*')`;
+      const link = '<a target="_blank" href="https://example.com/">Open</a>'
+        + afterLoad(`document.querySelector('a').click();`);
+      const opened = [{ type: 'UF_OPEN_EXTERNAL', url: 'https://example.com/' }];
+
+      for (const [script, messages] of [
+        [`<script>${run}</script>`, opened],
+        [`<script>${run}</script foo="bar">`, opened],
+        [`<script>${run}</script\t\n bar>`, opened],
+        [`<scr<script></script>ipt>${run}</script>`, opened],
+        // The browser reads the rest of the page, the preview's script too, as the text of a script that never ends.
+        [`<script>${run}`, []],
+      ] as const) {
+        expect(await previewMessages(link + script, messages.length)).withContext(script).toEqual([...messages]);
+      }
+    });
+
+    it('still tell the preview what the solution says on a submit', async () => {
+      component.question = {
+        ...question,
+        webSolutionHtml: `<form></form><script>
+          if (!form.checkValidity()) status.textContent = 'Fix the highlighted fields.';
+          else status.textContent = 'Looks good';
+        </script>`,
+      };
+
+      expect(await previewMessages(
+        '<form><input required><button>Send</button><p id="status"></p></form>'
+        + afterLoad(`
+          for (const text of ['', 'Ada']) {
+            document.querySelector('input').value = text;
+            document.querySelector('button').click();
+            parent.postMessage(document.querySelector('#status').textContent, '*');
+          }`),
+        2,
+      )).toEqual(['Fix the highlighted fields.', 'Looks good']);
+    });
+  });
+
   describe('own code under a loaded solution', () => {
     const own = { html: '<main>Mine</main>', css: 'main { color: red; }' };
     const task: any = {
