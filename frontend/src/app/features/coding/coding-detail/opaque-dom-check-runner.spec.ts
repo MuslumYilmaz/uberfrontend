@@ -2198,6 +2198,37 @@ export default function App() {
       expect(await run).toEqual([{ name: 'Light', passed: true }]);
     });
 
+    it('keeps the rules inside a media query when the frame gets its size late', async () => {
+      const page = `<!doctype html><html><head><style>
+          a:focus-visible { outline: 2px solid rgb(37 99 235); }
+          .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          @media (min-width: 1024px) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+          .card { height: 80px; }
+        </style></head><body><a href="#gallery">Gallery</a>
+        <div class="gallery" id="gallery">${'<div class="card"></div>'.repeat(8)}</div></body></html>`;
+      // Each frame is laid out some time after its page was parsed, as a busy page does it. Without the layout before the
+      // first change of a style sheet, about every third frame lost its media queries.
+      const append = document.body.appendChild.bind(document.body);
+      let frames = 0;
+      spyOn(document.body, 'appendChild').and.callFake(((frame: HTMLIFrameElement) => {
+        const { width, height } = frame.style;
+        Object.assign(frame.style, { width: '0px', height: '0px' });
+        window.setTimeout(() => Object.assign(frame.style, { width, height }), 20 + frames * 5);
+        frames += 1;
+        return append(frame);
+      }) as typeof document.body.appendChild);
+      const checks = Array.from({ length: 12 }, (_, index) => ({
+        id: `wide-${index}`,
+        name: `Wide ${index}`,
+        steps: [{ type: 'expectLayout', selector: '.card', columns: 4, rows: 2 }],
+      }));
+
+      const results = await runner.runFramework(page, checks as any, staticRun);
+
+      expect(frames).toBe(checks.length);
+      expect(results).toEqual(checks.map(({ name }) => ({ name, passed: true })));
+    });
+
     it('sets :hover, :focus-visible and :focus-within styles through the hover and focus steps', async () => {
       const page = `<!doctype html><html><head><style>
           .lift { transition: transform 200ms; }

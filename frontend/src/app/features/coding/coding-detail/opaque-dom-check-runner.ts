@@ -2311,6 +2311,9 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       nativeSetTimeout(start, 16);
       return;
     }
+    // Chrome loses every rule inside `@media` for good when a style sheet changes after a frame got its size and before
+    // its next layout (seen in 159), and emulateMedia and emulateStates change the sheets right away. So lay it out first.
+    if (config.sized) document.documentElement.getBoundingClientRect();
     started = true;
     sendLifecycle('render-ready');
     void (config.kind === 'framework' ? runFramework() : runWeb());
