@@ -1,7 +1,7 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PreviewBuilderService } from '../services/preview-builder.service';
-import { SandboxedPreviewHost } from './preview-host.testing';
+import { LOAD_UNTIL_THE_NEXT_BUILD, SandboxedPreviewHost } from './preview-host.testing';
 import { makeVueRenderPayload } from './vue-preview-builder';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -61,15 +61,16 @@ describe('Vue preview host', () => {
   it('lets a build that is still loading its modules give way to the next one, which alone mounts and reports', async () => {
     // Files changed one after another, as a solution loaded file by file: the first build is still importing when the
     // second arrives. Its modules must finish loading, and it must neither mount over the second build nor report for it.
-    const files = (word: string, reportLater = '') => ({
+    const files = (word: string, reportLater = '', suffix = '') => ({
       'src/App.vue': `<template><p class="word">{{ text }}</p></template>\n<script setup lang="ts">\n`
         + `import { onMounted } from 'vue';\nimport { text } from './text';\nparent.postMessage({ type: 'created', word: '${word}' }, '*');\n`
         + `onMounted(() => { ${reportLater} });\n</script>\n`,
       'src/text.ts': `import { suffix } from './suffix';\nexport const text = '${word}' + suffix;\n`
         + `parent.postMessage({ type: 'loaded', word: '${word}' }, '*');\n`,
-      'src/suffix.ts': "export const suffix = '!';\n",
+      'src/suffix.ts': `${suffix}\nexport const suffix = '!';\n`,
     });
-    const first = host.send(makeVueRenderPayload(files('first')));
+    const first = host.send(makeVueRenderPayload(files('first', '', LOAD_UNTIL_THE_NEXT_BUILD)));
+    await host.waitFor((message) => message.type === 'loading');
     const second = await host.render(files('second',
       `setTimeout(() => { ${probe('later', "text: document.getElementById('app').textContent")} }, 250);`));
     const later = await host.waitFor((message) => message.type === 'later');
@@ -131,6 +132,17 @@ describe('Vue preview host', () => {
     expect(fixed.lifecycle['state']).toBe('render-ready');
     expect(await host.waitFor((message) => message.type === 'after'))
       .toEqual({ type: 'after', overlay: 'none', root: '<p class="fixed">fixed</p>' });
+  });
+
+  it('stops a loop that never ends, names its file, and renders the next build', async () => {
+    const files = (condition: string) => app('<p>{{ digits(120) }}</p>',
+      `const digits = (value: number) => { let count = 0; while (${condition}) { value = Math.floor(value / 10); count += 1; } return count; };`);
+
+    const endless = await host.render(files('value >= 0'));
+
+    expect(endless.lifecycle['state']).toBe('runtime-error');
+    expect(endless.lifecycle['error']).toContain('Stopped a loop that ran for more than 1 second without ending (src/App.vue)');
+    expect((await host.render(files('value > 0'))).lifecycle['state']).toBe('render-ready');
   });
 
   it('gives each build empty storage', async () => {

@@ -27,7 +27,7 @@
             "lineEnd": 14,
             "snippet": "Promise.resolve(item).then("
           },
-          "why": "Promise.any is first-success wins, so we should stop waiting once one value fulfills.",
+          "why": "Promise.any is first-success wins, so we should stop waiting once one value fulfills. Every input gets its handlers in the same pass. Awaiting the inputs one after the other would leave a later rejection unhandled.",
           "alternative": "Wait for every promise to settle before deciding.",
           "tradeoff": "Fast success path, but pending tasks may continue running in background."
         },

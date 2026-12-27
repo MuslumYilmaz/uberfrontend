@@ -1,0 +1,133 @@
+{
+  "questionId": "react-sortable-api-table",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState } from 'react';\nimport type { Pond } from './server';\n\ninterface PondTableProps {\n  /** Where the list of ponds comes from, such as /api/ponds?month=march. */\n  url: string;\n}\n\ntype PondColumn = 'name' | 'countedBy' | 'depth' | 'frogs';\n\nconst columns: { key: PondColumn; heading: string }[] = [\n  { key: 'name', heading: 'Pond' },\n  { key: 'countedBy', heading: 'Counted by' },\n  { key: 'depth', heading: 'Depth (cm)' },\n  { key: 'frogs', heading: 'Frogs' },\n];\n\n/** What the last request has brought so far. */\ntype PondList = { status: 'loading' } | { status: 'failed' } | { status: 'loaded'; ponds: Pond[] };\n\n/** The words are the values of aria-sort. */\ninterface PondOrder {\n  column: PondColumn;\n  direction: 'ascending' | 'descending';\n}\n\nexport function PondTable({ url }: PondTableProps) {\n  const [list, setList] = useState<PondList>({ status: 'loading' });\n  const [attempt, setAttempt] = useState(1);\n  const [order, setOrder] = useState<PondOrder | null>(null);\n\n  useEffect(() => {\n    const controller = new AbortController();\n\n    async function load() {\n      setList({ status: 'loading' });\n      try {\n        const response = await fetch(url, { signal: controller.signal });\n        if (!response.ok) throw new Error(`The server sent the status ${response.status}.`);\n        const ponds: Pond[] = await response.json();\n        if (!controller.signal.aborted) setList({ status: 'loaded', ponds });\n      } catch {\n        if (!controller.signal.aborted) setList({ status: 'failed' });\n      }\n    }\n\n    load();\n    return () => controller.abort();\n  }, [url, attempt]);\n\n  function sortBy(column: PondColumn) {\n    const turnRound = order?.column === column && order.direction === 'ascending';\n    setOrder({ column, direction: turnRound ? 'descending' : 'ascending' });\n  }\n\n  if (list.status === 'loading') return <p>Loading ponds</p>;\n\n  if (list.status === 'failed') {\n    return (\n      <>\n        <p>The ponds did not load.</p>\n        <button type=\"button\" onClick={() => setAttempt(attempt + 1)}>\n          Try again\n        </button>\n      </>\n    );\n  }\n\n  if (list.ponds.length === 0) return <p>No ponds to show.</p>;\n\n  return (\n    <table>\n      <thead>\n        <tr>\n          {columns.map(({ key, heading }) => (\n            <th key={key} scope=\"col\" aria-sort={order?.column === key ? order.direction : undefined}>\n              <button type=\"button\" onClick={() => sortBy(key)}>\n                {heading}\n              </button>\n            </th>\n          ))}\n        </tr>\n      </thead>\n      <tbody>\n        {inOrder(list.ponds, order).map((pond) => (\n          <tr key={pond.id}>\n            {columns.map(({ key }) => (\n              <td key={key}>{pond[key] ?? '–'}</td>\n            ))}\n          </tr>\n        ))}\n      </tbody>\n    </table>\n  );\n}\n\n/** Returns the ponds as the table shows them. The given list stays as the server sent it. */\nfunction inOrder(ponds: Pond[], order: PondOrder | null): Pond[] {\n  if (!order) return ponds;\n  const { column, direction } = order;\n  const sign = direction === 'ascending' ? 1 : -1;\n\n  return [...ponds].sort((pondA, pondB) => {\n    const a = pondA[column];\n    const b = pondB[column];\n    // The sign must not reach the missing values, because they stay at the end in both directions.\n    if (a === null || b === null) return Number(a === null) - Number(b === null);\n    return sign * compareValues(a, b);\n  });\n}\n\n/** With the sensitivity base, A, a and Á are the same letter. */\nconst alphabet = new Intl.Collator('en', { sensitivity: 'base' });\n\nfunction compareValues(a: string | number, b: string | number): number {\n  if (typeof a === 'number' && typeof b === 'number') return a - b;\n  return alphabet.compare(String(a), String(b));\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-value",
+          "title": "The state of the request is one value",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "type PondList = { status: 'loading' } | { status: 'failed' } | { status: 'loaded'; ponds: Pond[] };"
+          },
+          "why": "The three cases exclude each other, and only `loaded` has ponds. TypeScript refuses a line that reads `list.ponds` while the page is still loading.",
+          "alternative": "Three states: `ponds`, `isLoading` and `hasFailed`.",
+          "tradeoff": "Each of them is easy to read on its own. But every step has to set all three, and when one is forgotten, the error stands beside `Loading ponds`."
+        },
+        {
+          "id": "n2-order",
+          "title": "The state holds the order, and not the sorted rows",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "const [order, setOrder] = useState<PondOrder | null>(null);"
+          },
+          "why": "The rows follow from the ponds and the order, so every render works them out. `null` stands for the order of the answer.",
+          "alternative": "Sort the rows when a heading is pressed, and keep them in the state.",
+          "tradeoff": "Then a render for another reason sorts nothing. But the order of the answer is lost with the first press, and equal rows stand in the order of the last column. To keep it, every row needs a number for its place."
+        },
+        {
+          "id": "n3-status",
+          "title": "A bad status is a failure",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "if (!response.ok) throw new Error(`The server sent the status ${response.status}.`);"
+          },
+          "why": "The promise of `fetch` does not reject for the status 503 or 429. After this line, a bad status and a missing answer end in the same `catch`, and the error is written once.",
+          "alternative": "Look at the list only, and show the error when it is empty.",
+          "tradeoff": "This works for May, because the body beside the 503 is an empty list. But July has no ponds and a good status, and it would show the error too."
+        },
+        {
+          "id": "n4-abort",
+          "title": "A request that we stopped has not failed",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 43,
+            "snippet": "if (!controller.signal.aborted) setList({ status: 'failed' });"
+          },
+          "why": "When the reader chooses another month, the cleanup stops the request, and its promise rejects. The server has done nothing wrong, so the `catch` asks the signal first.",
+          "alternative": "Let the request run, and set a variable `ignore` in the cleanup.",
+          "tradeoff": "This needs no `AbortController`, and it works with every function that returns a promise. But the browser still loads an answer that nobody reads."
+        },
+        {
+          "id": "n5-attempt",
+          "title": "`Try again` is a number",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "}, [url, attempt]);"
+          },
+          "why": "Every press makes a new number, so the effect runs again and starts the request in the same way as the first one, with the same cleanup.",
+          "alternative": "Take `load` out of the effect, and call it from the button too.",
+          "tradeoff": "Then the button shows what it does. But nothing stops the request of the button when the table leaves the page, because the cleanup of the effect does not know it."
+        },
+        {
+          "id": "n6-press",
+          "title": "One question for every press",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 53,
+            "snippet": "const turnRound = order?.column === column && order.direction === 'ascending';\n    setOrder({ column, direction: turnRound ? 'descending' : 'ascending' });"
+          },
+          "why": "Only a column that has its smallest value first turns round. The first press, the third press and a press on another heading all lead to `ascending`.",
+          "alternative": "Remember the last direction of each column.",
+          "tradeoff": "A reader who comes back to a column finds it as they left it. But the first press on a heading then does not always do the same, and this page asks for the smallest value first."
+        },
+        {
+          "id": "n7-aria-sort",
+          "title": "The mark is on the heading",
+          "anchor": {
+            "lineStart": 76,
+            "lineEnd": 76,
+            "snippet": "<th key={key} scope=\"col\" aria-sort={order?.column === key ? order.direction : undefined}>"
+          },
+          "why": "`aria-sort` is made for the heading of a column or a row. The state already holds its words, and for `undefined` React leaves the attribute out. So one heading has it, and the styles can draw the arrow from it.",
+          "alternative": "Put the direction into the text of the button, such as `Frogs, smallest first`.",
+          "tradeoff": "Every screen reader reads this text, also one that ignores `aria-sort`. But the name of the button then changes with every press, and it has to be translated."
+        },
+        {
+          "id": "n8-copy",
+          "title": "Sort a copy of the answer",
+          "anchor": {
+            "lineStart": 103,
+            "lineEnd": 103,
+            "snippet": "return [...ponds].sort((pondA, pondB) => {"
+          },
+          "why": "`sort` changes the array that it is called on, and this one is in the state. The copy starts from the order of the answer every time, and `sort` leaves equal rows in this order.",
+          "alternative": "`ponds.toSorted(…)`, which returns a new array.",
+          "tradeoff": "The name says what happens, and no copy is needed. But TypeScript knows it only from the library `ES2023` on, and this project says `ES2020`."
+        },
+        {
+          "id": "n9-missing",
+          "title": "Missing values come before the sign",
+          "anchor": {
+            "lineStart": 107,
+            "lineEnd": 107,
+            "snippet": "if (a === null || b === null) return Number(a === null) - Number(b === null);"
+          },
+          "why": "This line does not know the direction, so a missing value goes to the end in both. Two missing values give 0, and their rows stay in the order of the answer.",
+          "alternative": "Use a number in the place of `null`, such as `Infinity`.",
+          "tradeoff": "The comparison then needs no case for `null`. But the sign turns `Infinity` round too, so these rows stand first after the second press. And for a text there is no such value."
+        },
+        {
+          "id": "n10-letters",
+          "title": "Compare the letters without case and accents",
+          "anchor": {
+            "lineStart": 113,
+            "lineEnd": 113,
+            "snippet": "const alphabet = new Intl.Collator('en', { sensitivity: 'base' });"
+          },
+          "why": "With `base`, the comparison returns 0 for `Aloïs` and `alois`, so the rows stay in the order of the answer. The collator is made once, outside the component, and used for every pair.",
+          "alternative": "`a.localeCompare(b, 'en', { sensitivity: 'base' })` where the texts are compared.",
+          "tradeoff": "That is one line less, and the order is the same. For a long table it can be slower, because the options are read again for every pair."
+        }
+      ]
+    }
+  }
+}

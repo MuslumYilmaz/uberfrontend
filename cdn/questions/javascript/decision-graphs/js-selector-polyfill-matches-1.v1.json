@@ -27,7 +27,7 @@
             "lineEnd": 10,
             "snippet": "if (!node || typeof selector !== 'string') return false;"
           },
-          "why": "Early guards keep the matcher predictable and avoid downstream errors.",
+          "why": "Early guards keep the matcher predictable and avoid downstream errors. An empty selector is invalid too: it names no tag and no class, so without the guard nothing would rule the node out.",
           "alternative": "Let invalid values flow into parsing logic.",
           "tradeoff": "Extra guard lines, but simpler behavior."
         },

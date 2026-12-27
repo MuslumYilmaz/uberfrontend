@@ -1,0 +1,30 @@
+{
+  "id": "js-median-of-array",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "0f577597b14d0edfa0308d9036437235fc57e870bef5aa6d53866bf6193ca0aa",
+  "pageHash": "b5f96d15b17a611b2011adfc1ab4d6a27d621e86663fc1e9db94739ead58e684",
+  "checksHash": "7e34ef2b4630b95d353c5dc95358cd9c5d369f37909b257c7f3504da96552fd0",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-median-of-array/wrong-quickselect-loses-duplicates.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

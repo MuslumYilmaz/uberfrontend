@@ -155,6 +155,18 @@ const publicCopyCases = [
     expected: 'First React against the clock, then answers without notes, then the design of a page',
   },
   {
+    path: '/companies/american-express/preview',
+    expected: 'What to practise first',
+  },
+  {
+    path: '/companies/ibm/preview',
+    expected: 'What to practise for IBM, in this order',
+  },
+  {
+    path: '/companies/cisco/preview',
+    expected: 'What candidates say after a no, and after offers for other jobs',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

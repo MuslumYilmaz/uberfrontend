@@ -254,6 +254,13 @@ export class DashboardComponent {
     );
   });
   readonly dailyChallenge = computed(() => this.gamificationState()?.dailyChallenge ?? null);
+  /** Today's item exists and is not done yet. */
+  readonly dailyChallengeOpen = computed(() => {
+    const daily = this.dailyChallenge();
+    return this.authService.isLoggedIn() && !!daily && !daily.completed && daily.available !== false;
+  });
+  /** Solving it today completes the day; an item solved on another day is only marked. */
+  readonly dailyChallengeSolved = computed(() => this.progress.solvedIds().includes(this.dailyChallenge()?.questionId ?? ''));
   readonly weeklyGoal = computed(() => this.gamificationState()?.weeklyGoal ?? null);
   readonly prepLoop = computed(() => this.gamificationState()?.prepLoop ?? null);
   readonly prepCoverageGaps = computed<DashboardCoverageGap[]>(() => this.prepLoop()?.coverageGaps ?? []);

@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { buildMockUser, installAuthMock } from './auth-mocks';
 import { environment } from '../src/environments/environment';
@@ -45,84 +46,89 @@ const WAYS_IN = [
   { name: 'email sign-in', testId: 'login-required-email-login' },
 ] as const;
 
+/** Backend, provider and Lemon.js stand-ins for one visitor; `flow` records what the page asked for. */
+async function mockCheckoutFlow(page: Page, token: string) {
+  const user = buildMockUser({ _id: token, username: 'account_step', email: 'account-step@example.com' });
+  const flow = { user, checkoutStart: null as Record<string, unknown> | null, verificationRequested: false };
+  await installAuthMock(page, {
+    token,
+    user,
+    validLogin: { emailOrUsername: user.email, password: 'secret123' },
+  });
+  // The real signup answers with verificationEmailRequired and the page asks for that email before it returns.
+  await page.route('**/api/auth/signup', async (route) => {
+    if (route.request().method() !== 'POST') return route.fallback();
+    await page.context().addCookies([{ name: 'access_token', value: encodeURIComponent(token), url: appOrigin }]);
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ token, user, accountCreated: true, verificationEmailRequired: true }),
+    });
+  });
+  await page.route('**/api/auth/email-verification/request', async (route) => {
+    flow.verificationRequested = true;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true, purpose: 'verify_email', expiresAt: new Date(Date.now() + 3_600_000).toISOString() }),
+    });
+  });
+  await page.route(/\/api\/billing\/checkout\/config(?:\?.*)?$/, (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify(SPRINT_OVERLAY_CONFIG),
+  }));
+  await page.route('**/api/billing/checkout/start', async (route) => {
+    flow.checkoutStart = route.request().postDataJSON() as Record<string, unknown>;
+    const attemptId = 'chk_e2e_account_step';
+    const checkoutUrl = new URL(quarterlyUrl);
+    checkoutUrl.searchParams.set('checkout[custom_data][fa_checkout_attempt_id]', attemptId);
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        attemptId,
+        provider: 'lemonsqueezy',
+        planId: 'quarterly',
+        mode: 'test',
+        checkoutUrl: checkoutUrl.toString(),
+        successUrl: `${appOrigin}/billing/success?attempt=${attemptId}`,
+        cancelUrl: `${appOrigin}/billing/cancel?attempt=${attemptId}`,
+        reused: false,
+        offerVersion: 'interview_sprint_v3',
+        checkoutSurface: 'overlay',
+      }),
+    });
+  });
+  await page.route(/\/api\/billing\/checkout\/attempts\/[^/?]+\/client-state(?:\?.*)?$/, (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ attemptId: 'chk_e2e_account_step', state: 'awaiting_webhook', entitlementActive: false }),
+  }));
+  await page.route(/lemonsqueezy\.com/, (route) => route.abort());
+  // Lemon.js stand-in: the overlay records the URL it was asked to open, on every document of the flow.
+  await page.addInitScript(() => {
+    const win = window as any;
+    win.__lastOpenedUrl = '';
+    win.createLemonSqueezy = () => undefined;
+    win.LemonSqueezy = {
+      Setup: () => undefined,
+      Url: {
+        Open: (url: string) => { win.__lastOpenedUrl = url; },
+        Close: () => undefined,
+      },
+    };
+  });
+  return flow;
+}
+
 test.describe('pricing account step', () => {
   test.skip(!quarterlyUrl, 'needs a configured Lemon Squeezy checkout URL for the quarterly plan');
 
   for (const way of WAYS_IN) {
     test(`a guest who picks Quarterly and continues with ${way.name} is back on pricing with that checkout open`, async ({ page }) => {
-      const token = `e2e-account-step-${way.testId}`;
-      const user = buildMockUser({ _id: token, username: 'account_step', email: 'account-step@example.com' });
-      await installAuthMock(page, {
-        token,
-        user,
-        validLogin: { emailOrUsername: user.email, password: 'secret123' },
-      });
-      // The real signup answers with verificationEmailRequired and the page asks for that email before it returns.
-      let verificationRequested = false;
-      await page.route('**/api/auth/signup', async (route) => {
-        if (route.request().method() !== 'POST') return route.fallback();
-        await page.context().addCookies([{ name: 'access_token', value: encodeURIComponent(token), url: appOrigin }]);
-        await route.fulfill({
-          status: 201,
-          contentType: 'application/json',
-          body: JSON.stringify({ token, user, accountCreated: true, verificationEmailRequired: true }),
-        });
-      });
-      await page.route('**/api/auth/email-verification/request', async (route) => {
-        verificationRequested = true;
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify({ ok: true, purpose: 'verify_email', expiresAt: new Date(Date.now() + 3_600_000).toISOString() }),
-        });
-      });
-      await page.route(/\/api\/billing\/checkout\/config(?:\?.*)?$/, (route) => route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify(SPRINT_OVERLAY_CONFIG),
-      }));
-      let checkoutStart: Record<string, unknown> | null = null;
-      await page.route('**/api/billing/checkout/start', async (route) => {
-        checkoutStart = route.request().postDataJSON() as Record<string, unknown>;
-        const attemptId = 'chk_e2e_account_step';
-        const checkoutUrl = new URL(quarterlyUrl);
-        checkoutUrl.searchParams.set('checkout[custom_data][fa_checkout_attempt_id]', attemptId);
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify({
-            attemptId,
-            provider: 'lemonsqueezy',
-            planId: 'quarterly',
-            mode: 'test',
-            checkoutUrl: checkoutUrl.toString(),
-            successUrl: `${appOrigin}/billing/success?attempt=${attemptId}`,
-            cancelUrl: `${appOrigin}/billing/cancel?attempt=${attemptId}`,
-            reused: false,
-            offerVersion: 'interview_sprint_v3',
-            checkoutSurface: 'overlay',
-          }),
-        });
-      });
-      await page.route(/\/api\/billing\/checkout\/attempts\/[^/?]+\/client-state(?:\?.*)?$/, (route) => route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ attemptId: 'chk_e2e_account_step', state: 'awaiting_webhook', entitlementActive: false }),
-      }));
-      await page.route(/lemonsqueezy\.com/, (route) => route.abort());
-      // Lemon.js stand-in: the overlay records the URL it was asked to open, on every document of the flow.
-      await page.addInitScript(() => {
-        const win = window as any;
-        win.__lastOpenedUrl = '';
-        win.createLemonSqueezy = () => undefined;
-        win.LemonSqueezy = {
-          Setup: () => undefined,
-          Url: {
-            Open: (url: string) => { win.__lastOpenedUrl = url; },
-            Close: () => undefined,
-          },
-        };
-      });
+      const flow = await mockCheckoutFlow(page, `e2e-account-step-${way.testId}`);
+      const { user } = flow;
 
       await page.goto('/pricing');
       await page.getByTestId('pricing-cta-quarterly').click();
@@ -148,8 +154,33 @@ test.describe('pricing account step', () => {
 
       await expect(page).toHaveURL(/\/pricing$/);
       await expect.poll(() => page.evaluate(() => window.__lastOpenedUrl || '')).toContain(quarterlyUrl);
-      expect(checkoutStart).toMatchObject({ planId: 'quarterly', checkoutSurface: 'overlay' });
-      expect(verificationRequested).toBe(way.testId === 'login-required-email-signup');
+      expect(flow.checkoutStart).toMatchObject({ planId: 'quarterly', checkoutSurface: 'overlay' });
+      expect(flow.verificationRequested).toBe(way.testId === 'login-required-email-signup');
     });
   }
+
+  test('a guest who closes the account step and signs in later is asked before checkout opens', async ({ page }) => {
+    const flow = await mockCheckoutFlow(page, 'e2e-account-step-later');
+
+    await page.goto('/pricing');
+    await page.getByTestId('pricing-cta-quarterly').click();
+    await expect(page.getByTestId('login-required-title')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('login-required-title')).toBeHidden();
+
+    await page.goto('/auth/login?redirectTo=%2Fpricing');
+    await page.getByTestId('login-email').fill(flow.user.email);
+    await page.getByTestId('login-password').fill('secret123');
+    await page.getByTestId('login-submit').click();
+
+    await expect(page).toHaveURL(/\/pricing$/);
+    const waiting = page.getByTestId('checkout-continuation');
+    await expect(waiting).toContainText('Continue with Quarterly');
+    expect(flow.checkoutStart).toBeNull();
+    expect(await page.evaluate(() => window.__lastOpenedUrl || '')).toBe('');
+
+    await waiting.getByRole('button', { name: 'Continue to checkout' }).click();
+    await expect.poll(() => page.evaluate(() => window.__lastOpenedUrl || '')).toContain(quarterlyUrl);
+    expect(flow.checkoutStart).toMatchObject({ planId: 'quarterly', checkoutSurface: 'overlay' });
+  });
 });

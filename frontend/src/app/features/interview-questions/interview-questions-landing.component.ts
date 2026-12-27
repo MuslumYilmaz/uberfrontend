@@ -20,6 +20,7 @@ import { PrepRoadmapComponent, type PrepRoadmapItem } from '../../shared/compone
 import { stripInlineMarkup } from '../../shared/ui/inline-code/inline-code.component';
 import { normalizeEditorialPlainText } from '../../core/utils/locked-preview.util';
 import { StripInlineMarkupPipe } from '../../shared/ui/inline-code/strip-inline-markup.pipe';
+import { HubPracticeLinkDirective } from './hub-practice-link.directive';
 
 type InterviewQuestionsLandingConfig = {
   keyword: string;
@@ -41,6 +42,7 @@ type QuestionSummaryRow = {
   difficulty: string;
   importance: number;
   priority: PrepPriority;
+  premium: boolean;
   description: string;
   link: any[];
 };
@@ -2207,7 +2209,7 @@ const JAVASCRIPT_MISTAKE_ITEMS: JavaScriptSupportItem[] = [
   },
   {
     title: 'Using JSON clone as a universal deep clone',
-    detail: 'JSON cloning drops undefined, functions, Symbols, prototypes, Dates, Maps, Sets, BigInt, and cycles. Name the trade-off before using it.',
+    detail: 'JSON cloning drops undefined, functions, and Symbols, turns a Date into a string and a Map or Set into an empty object, loses prototypes, and throws on BigInt and cycles. Name the trade-off before using it.',
   },
   {
     title: 'Fixing XSS with partial string filters',
@@ -4578,7 +4580,7 @@ const CSS_LAYOUT_QUESTIONS: CssFocusedQuestionItem[] = [
   },
   {
     q: 'How should overlays handle stacking contexts?',
-    a: 'Overlays should be placed in a predictable layer with clear stacking context ownership. A transformed or opaque parent can trap an overlay below other page regions. Moving the overlay to a root layer is often cleaner than increasing z-index values indefinitely.',
+    a: 'Overlays should be placed in a predictable layer with clear stacking context ownership. A transformed or partly transparent parent can trap an overlay below other page regions. Moving the overlay to a root layer is often cleaner than increasing z-index values indefinitely.',
     route: ['/css', 'trivia', 'css-z-index'],
     cta: 'Review stacking behavior',
     level: 'advanced',
@@ -5409,7 +5411,7 @@ const DIFFICULTY_RANK: Record<string, number> = {
 
 @Component({
     selector: 'app-interview-questions-landing',
-    imports: [CommonModule, RouterModule, PrepRoadmapComponent, StripInlineMarkupPipe],
+    imports: [CommonModule, RouterModule, HubPracticeLinkDirective, PrepRoadmapComponent, StripInlineMarkupPipe],
     templateUrl: './interview-questions-landing.component.html',
     styleUrls: ['./interview-questions-landing.component.css']
 })
@@ -5671,7 +5673,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const view = this.document.defaultView;
     if (view) {
-      view.history.replaceState(null, '', `${view.location.pathname}${view.location.search}#${targetId}`);
+      view.history.replaceState(view.history.state, '', `${view.location.pathname}${view.location.search}#${targetId}`);
     }
   }
 
@@ -6293,7 +6295,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
   }
 
   questionAriaLabel(row: QuestionSummaryRow): string {
-    return `${this.questionCtaLabel(row)}: ${stripInlineMarkup(row.title)}`;
+    return `${this.questionCtaLabel(row)}: ${stripInlineMarkup(row.title)}${row.premium ? ' (Premium)' : ''}`;
   }
 
   viewAllTarget(kind: Kind): { route: any[]; queryParams?: Record<string, string | number | boolean> } {
@@ -6510,6 +6512,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
       difficulty: String(row.difficulty || 'intermediate'),
       importance,
       priority: this.priorityFromImportance(importance),
+      premium: row.access === 'premium',
       description: this.toShortDescription(row),
       link: ['/', row.tech, kind, row.id],
     };

@@ -1,0 +1,30 @@
+{
+  "id": "js-curry-function",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "a07aea9e9940975fad7815f6e721237619418d3407bb779910cb0e5e9ed65060",
+  "pageHash": "9da9cd5e4eeb85bbae973e7a8b6b52f9052b34c7aa8b6dfb3d6f3981f424e25d",
+  "checksHash": "719467e5ea9e538ae269dca9c666f001950a961aa5f8e3c68e4ee1b3c2d73993",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-curry-function/wrong-one-argument-per-later-call.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

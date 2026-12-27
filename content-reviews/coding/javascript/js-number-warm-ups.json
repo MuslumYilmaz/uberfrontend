@@ -3,56 +3,28 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "9d3818bbc59ddad020149d52151c0177954c443338b1147dd9b3139f01d14705",
+  "hash": "a12025ea6da3347cf51a7900df3c2552397a48fd7da54cebe2623f5d3745e720",
   "pageHash": "2c1fc820e51b9ee67088cb98d086f8e9c9c9246031a5b2623140c36512c535ad",
-  "checksHash": "f8b9cfd8eea8e3a0d978ed7d4667748396335eebfbbaeb2b3b37cb3e2259cdba",
-  "reviewedAt": "2026-12-26",
-  "mode": "full",
-  "result": "pass",
+  "checksHash": "2a24862380df5daab8a37b92abc3fddfeba5cb8b01fa6a7446319d8966d44c0d",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Only the second timed check of FactorLog changed: 150,000 factors, three of four of them a 0, and then 150,000 questions. The page already asks for this ('for few or many zeros'). The old game let two slow solutions through on a machine two to three times as fast as the one it was measured on, and CI has such machines. The new one stops both at five times that speed. The eight right alternatives need 31 to 73 ms.",
+  "result": "skipped",
   "rules": {
-    "A1": "pass",
-    "A2": "pass",
-    "A3": "review",
-    "A4": "review",
-    "A5": "pass",
-    "B1": "pass",
-    "B2": "pass",
-    "B3": "pass",
-    "B4": "pass",
-    "B5": "pass",
-    "C1": "pass",
-    "C2": "pass",
-    "C3": "review",
-    "C4": "review",
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
     "C5": "not-run"
-  },
-  "solvers": {
-    "count": 3,
-    "passedAllChecks": 3,
-    "reused": true
-  },
-  "variants": {
-    "A3": {
-      "count": 4,
-      "passedAllChecks": 3
-    },
-    "A4": {
-      "count": 4,
-      "passedAllChecks": 0
-    }
-  },
-  "models": {
-    "solvers": [
-      "sonnet",
-      "sonnet",
-      "haiku"
-    ],
-    "reviewer": "sonnet"
-  },
-  "accepted": {
-    "A3": "All wrong variants fail, one of them in other checks than the one written for it (a4-7). Eight fair solutions play the long game of FactorLog in 2 to 97 ms, so the limit of one second leaves much room. One correct block search with slow inner loops (a3-1) needs about 1.6 seconds and misses the limit that the page states. Both hints for findPair were corrected after the review.",
-    "A4": "All wrong variants fail, one of them in other checks than the one written for it (a4-7). Eight fair solutions play the long game of FactorLog in 2 to 97 ms, so the limit of one second leaves much room. One correct block search with slow inner loops (a3-1) needs about 1.6 seconds and misses the limit that the page states. Both hints for findPair were corrected after the review.",
-    "C3": "All wrong variants fail, one of them in other checks than the one written for it (a4-7). Eight fair solutions play the long game of FactorLog in 2 to 97 ms, so the limit of one second leaves much room. One correct block search with slow inner loops (a3-1) needs about 1.6 seconds and misses the limit that the page states. Both hints for findPair were corrected after the review.",
-    "C4": "All wrong variants fail, one of them in other checks than the one written for it (a4-7). Eight fair solutions play the long game of FactorLog in 2 to 97 ms, so the limit of one second leaves much room. One correct block search with slow inner loops (a3-1) needs about 1.6 seconds and misses the limit that the page states. Both hints for findPair were corrected after the review."
   }
 }

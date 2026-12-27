@@ -1,0 +1,160 @@
+{
+  "contentId": "js-jwt-vs-session-cookies",
+  "tech": "javascript",
+  "query": "jwt vs session",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Session management",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Session_management",
+      "category": "canonical_docs",
+      "selectionReason": "The page of MDN on this very choice, which it calls centralized and decentralized session management. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "MDN explains why a signed token is hard to revoke, describes three kinds of timeout and lists the events after which a session should end, so followUpConfusion stays a tie. The excerpts show no code and no request, though. Our page follows one person from sign-in to sign-out with the addresses and headers that a frontend developer sees, lets the reader change a token and watch the check fail, and says what a second tab does.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Tara signs out in one tab.",
+          "With a session, its next request already counts as Sara's."
+        ],
+        "actionableExamples": [
+          "This makes and checks a token in Node, without any package:",
+          "asks nobody, no database and no other server."
+        ]
+      },
+      "theirStrengths": [
+        "Names the two models and says that the one with the state on the server is the most common.",
+        "Describes the idle, the absolute and the renewal timeout, and says that the server has to enforce them.",
+        "Lists events after which a session should end, such as a new password or a recovered account."
+      ],
+      "theirGaps": [
+        "The excerpts hold no token that a reader can make or check.",
+        "They do not say what a second tab shows after a sign-out, or what happens when two tabs renew at once."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of server, client and token in general. The excerpts name no app and no person."
+        ],
+        "actionableExamples": [
+          "Definitions and rules, no code in the excerpts."
+        ],
+        "followUpConfusion": [
+          "Answers why a token is hard to revoke, what short access tokens and refresh tokens do about it, and which timeouts there are."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a recovered account to the events that end every session, since MDN lists such events and our page names a sign-out, a blocked account, a new role and a new password."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: How can you implement secure authentication and authorization in JavaScript applications?",
+      "url": "https://www.greatfrontend.com/questions/quiz/how-can-you-implement-secure-authentication-and-authorization-in-javascript-applications",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. The question is wider, but its answer weighs session cookies against tokens and shows code for both. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It has code that a team can take over: an Express route that sets a session cookie, library calls that sign and check a token with a fixed algorithm, issuer and audience, and a check of roles. So actionableExamples stays a tie. The excerpts do not follow a user through expiry and sign-out. Our page shows why a copy of a token goes on working, what a refresh token changes, and how two tabs get in each other's way.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "But until 9:10, every copy of the old one still works.",
+          "The second one looks like a thief, and a strict server ends the sign-in for both."
+        ],
+        "followUpConfusion": [
+          "A session can have this gap too: when signing out only deletes the cookie in the browser",
+          "Then it needs the protection of a cookie, and signing out stays hard."
+        ]
+      },
+      "theirStrengths": [
+        "Recommends a narrow session cookie for browser apps and shows how to set it in Express.",
+        "Checks a token with a library and names the algorithm, the issuer and the audience it expects.",
+        "Adds a check of roles, and warns that the owner of a document has to be checked too."
+      ],
+      "theirGaps": [
+        "The excerpts show no sign-out and do not say how long a copied token goes on working.",
+        "They do not renew a token in the client and do not mention several tabs."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of browser apps and APIs in general. The excerpts describe no situation in which one of the ways goes wrong."
+        ],
+        "actionableExamples": [
+          "A cookie with a random id that lasts 30 minutes, sign and verify calls with RS256, issuer and audience, and a middleware for roles."
+        ],
+        "followUpConfusion": [
+          "Says that tokens bring work with keys, claims, revocation and rotation. The excerpts do not show that work."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add the library call that names the algorithm, the issuer and the audience, since GreatFrontEnd shows it and our page only describes it."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Auth0: Session tokens vs. JWTs: Key trade-offs",
+      "url": "https://auth0.com/intro-to-iam/session-tokens-vs-jwts",
+      "category": "tutorial_reference",
+      "selectionReason": "Its title is closest to the search words, and it was the first page of a known sign-in service in the results. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It lists the kinds of app that suit each way, from server-rendered pages to phone apps and groups of services, and its list is longer than ours. So realWorldUseCases stays a tie. The excerpts compare in lists and in a table, and show neither a token nor a request. On our page, the reader sees the text of a token, breaks it, and gets an answer to the questions that come next, such as a stolen token or a sign-out on every device.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "prints:",
+          "The old signature does not fit this text, and without the key nobody can make a new one."
+        ],
+        "followUpConfusion": [
+          "On the server, delete all of Tara's session records, or all of Tara's refresh tokens.",
+          "An access token can also be a random text (an opaque token) that the API looks up at the sign-in server."
+        ]
+      },
+      "theirStrengths": [
+        "Starts from the question where the state lives, and compares both ways point by point.",
+        "Says for which kinds of app each way fits, and that quick revocation speaks for sessions."
+      ],
+      "theirGaps": [
+        "The excerpts show no token that a reader can make, read or break.",
+        "They do not say which attack belongs to a cookie and which to a header."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Server-rendered pages, central sign-out and quick revocation for sessions; several APIs, phone apps and small services for tokens."
+        ],
+        "actionableExamples": [
+          "Lists and a table for the decision, no code in the excerpts."
+        ],
+        "followUpConfusion": [
+          "Says that tokens need a careful design for expiry, revocation and checking, and leaves the design to other pages."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one line on a page that the server renders, since Auth0 names more kinds of app than our page does."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "js-selector-polyfill-closest-2",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "7ce99a45e835e30d0b6e0ac097ee7b78b698249df0a008fa985c9c2a9fef71aa",
+  "pageHash": "80483e8e1181821f6a7bd874c238abbdcf97df1097de010e66dc106d27aa618f",
+  "checksHash": "ba3a87b90048b5024be19ea0ade80c2cfc947590ae5ea4c65b0021951212222a",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-selector-polyfill-closest-2/wrong-undefined-when-not-found.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

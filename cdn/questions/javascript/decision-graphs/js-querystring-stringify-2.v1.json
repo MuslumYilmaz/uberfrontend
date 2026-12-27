@@ -39,7 +39,7 @@
             "lineEnd": 24,
             "snippet": "if (value === undefined) continue;"
           },
-          "why": "Undefined usually means “do not include this key” in query strings.",
+          "why": "Undefined usually means “do not include this key” in query strings. Only undefined is left out. An empty string is a value, so its key stays and becomes `key=`.",
           "alternative": "Serialize undefined as an empty value.",
           "tradeoff": "Cleaner URLs, but undefined cannot be represented explicitly."
         },

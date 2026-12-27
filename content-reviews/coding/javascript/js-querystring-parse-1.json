@@ -1,0 +1,30 @@
+{
+  "id": "js-querystring-parse-1",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "4eb8b978a19416bb32ebc57d1f28778ae1e3defb856c4e07ef3e7778f658ed40",
+  "pageHash": "5f6604df4d9c5e5f3123a3b54834ec5d238a94d88037d5ba09c769b0a0d64605",
+  "checksHash": "97ae4e2c6300bd6d29c1966fd40c0dd4e42b7ac4daf8cd16dfd9b8ce955e4398",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-querystring-parse-1/wrong-decodes-before-split.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

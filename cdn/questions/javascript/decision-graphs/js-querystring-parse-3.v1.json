@@ -63,7 +63,7 @@
             "lineEnd": 83,
             "snippet": "const eq = part.indexOf('=');"
           },
-          "why": "Values may contain =, so splitting once keeps the full value intact.",
+          "why": "Values may contain =, so splitting once keeps the full value intact. A leading `?` is cut off before the string is split into pairs; otherwise it would become part of the first key.",
           "alternative": "Use part.split('=') and join the rest back.",
           "tradeoff": "Slicing is a bit manual, but behavior is predictable."
         },

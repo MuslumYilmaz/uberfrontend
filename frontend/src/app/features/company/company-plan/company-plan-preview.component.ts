@@ -6,7 +6,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { isProActive } from '../../../core/utils/entitlements.util';
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
 import { InlineCodeComponent, stripInlineMarkup } from '../../../shared/ui/inline-code/inline-code.component';
-import type { CompanyPlan, CompanyPlanData, PlannedTask } from './company-plan.engine';
+import { type CompanyPlan, type CompanyPlanData, type PlannedTask, companyPlanLists } from './company-plan.engine';
 import { COMPANY_SET_COUNTS, PREMIUM_QUESTION_COUNT } from './company-plan-sets';
 import {
   LEVEL_LABELS,
@@ -25,6 +25,7 @@ import {
   planUnlockNote,
   practiceState,
   previewQueryParams,
+  samePlanCompanies,
   taskGroups,
   whyLine,
   whyLineFor,
@@ -84,6 +85,17 @@ export function readPreviewRequest(params: ParamMap, data: CompanyPlanData, save
     },
     custom: companies.length ? '' : (params.get('custom') ?? '').trim().slice(0, MAX_CUSTOM_LENGTH),
   };
+}
+
+/** Whether the plan on the account already holds these answers. Rounds count only when the answers state them. */
+function holdsAnswers(data: CompanyPlanData, saved: CompanyPlanAnswers, answers: CompanyPlanAnswers): boolean {
+  const lists = (plan: CompanyPlanAnswers) => companyPlanLists(data, plan.companies).join(',');
+  const rounds = (plan: CompanyPlanAnswers) => [...(plan.passedRounds ?? [])].sort().join(',');
+  return lists(saved) === lists(answers)
+    && saved.when === answers.when
+    && saved.level === answers.level
+    && saved.framework === answers.framework
+    && (!answers.passedRounds || rounds(saved) === rounds(answers));
 }
 
 @Component({
@@ -265,9 +277,7 @@ export class CompanyPlanPreviewComponent {
     const saved = this.plans.saved();
     const request = this.request();
     if (!data || !saved || !request) return '';
-    const same = (list: CompanyPlanAnswers) => JSON.stringify(list.companies.map((company) => company.slug).sort());
-    if (same(saved) === same(request.answers)) return '';
-    return planCompanyNames(data, saved);
+    return samePlanCompanies(saved, request.answers) ? '' : planCompanyNames(data, saved);
   });
 
   readonly facts = computed(() => {
@@ -311,9 +321,14 @@ export class CompanyPlanPreviewComponent {
     const plan = this.plan();
     if (!plan || plan.general) return '';
     if (this.replacing()) return `This replaces your ${this.replacing()} plan. Your solved tasks stay.`;
-    if (this.viewer() === 'premium') return 'You have Premium, so your plan opens right away.';
-    const note = planUnlockNote(openTaskCount(plan, this.unlockedTaskId()), plan.tasks.length);
-    return this.viewer() === 'free' && this.plans.saved() ? `Saved to your account. ${note}` : note;
+    const premium = this.viewer() === 'premium';
+    const note = premium ? 'You have Premium, so your plan opens right away.' : planUnlockNote(openTaskCount(plan, this.unlockedTaskId()), plan.tasks.length);
+    const data = this.data();
+    const saved = this.plans.saved();
+    const request = this.request();
+    if (this.viewer() === 'guest' || !saved || !data || !request) return note;
+    if (!holdsAnswers(data, saved, request.answers)) return `This updates the ${this.names()} plan on your account. ${note}`;
+    return premium ? note : `Saved to your account. ${note}`;
   });
 
   readonly pricingParams = computed(() => ({ src: planPricingSource(this.plan()?.companies[0]?.slug) }));

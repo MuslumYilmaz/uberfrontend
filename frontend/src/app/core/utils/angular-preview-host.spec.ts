@@ -2,7 +2,7 @@ import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PreviewBuilderService } from '../services/preview-builder.service';
 import { makeAngularRenderPayload } from './angular-preview-builder';
-import { SandboxedPreviewHost } from './preview-host.testing';
+import { LOAD_UNTIL_THE_NEXT_BUILD, SandboxedPreviewHost } from './preview-host.testing';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -148,7 +148,7 @@ describe('Angular preview host', () => {
   it('lets a build that is still loading its modules give way to the next one, whose main.ts alone runs', async () => {
     // Sent one after the other, as a solution loaded file by file: the first build is still importing its modules when
     // the second arrives. Its modules load, but its main.ts must not run, start an app or report.
-    const files = (word: string) => ({
+    const files = (word: string, label = '') => ({
       'src/main.ts': [
         "import { bootstrapApplication } from '@angular/platform-browser';",
         "import { AppComponent } from './app/app.component';",
@@ -162,19 +162,15 @@ describe('Angular preview host', () => {
         `@Component({ selector: 'app-root', name: label + '${word}' })`,
         'export class AppComponent {}',
       ].join('\n'),
-      'src/app/label.ts': "export const label = 'build ';",
+      'src/app/label.ts': `${label}\nexport const label = 'build ';`,
     });
-    const first = host.send(makeAngularRenderPayload(files('first')));
+    const first = host.send(makeAngularRenderPayload(files('first', LOAD_UNTIL_THE_NEXT_BUILD)));
+    await host.waitFor((message) => message.type === 'loading');
     const second = await host.render(files('second'));
+    await host.waitFor((message) => message.type === 'loaded' && message['word'] === 'first');
     await sleep(200);
 
     expect(second.lifecycle['state']).toBe('render-ready');
-    // Whether the first build's modules finish loading depends on how far its import got before the second arrived
-    // (under load, in the full suite and in CI, it is dropped before they start). The invariant is what never happens:
-    // its main.ts running, its app starting, or a report in its name.
-    const loaded = host.of('loaded').map((message) => message['word']);
-    expect(loaded).toContain('second');
-    expect(loaded.every((word) => word === 'first' || word === 'second')).toBeTrue();
     expect(host.of('main ran').map((message) => message['word'])).toEqual(['second']);
     expect(host.of('bootstrap').map((message) => message['name'])).toEqual(['build second']);
     expect(host.lifecycleOf(first)).toEqual([]);
@@ -226,6 +222,22 @@ describe('Angular preview host', () => {
     expect(broken.lifecycle['error']).toContain('src/app/app.component.ts');
     expect(fixed.lifecycle['state']).toBe('render-ready');
     expect(host.of('bootstrap').map((message) => message['name'])).toEqual(['fixed']);
+  });
+
+  it('stops a loop that never ends, names its file and line, and starts the next build', async () => {
+    const files = (condition: string) => ({
+      ...app('digits'),
+      'src/app/digits.ts': `export function digits(value: number) {\n  while (${condition}) value = Math.floor(value / 10);\n  return value;\n}`,
+      'src/main.ts': MAIN.replace('bootstrapApplication(AppComponent)', 'digits(120);\nbootstrapApplication(AppComponent)')
+        .replace("import { AppComponent }", "import { digits } from './app/digits';\nimport { AppComponent }"),
+    });
+
+    const endless = await host.render(files('value >= 0'));
+
+    expect(endless.lifecycle['state']).toBe('runtime-error');
+    expect(endless.lifecycle['error'])
+      .toContain('Stopped a loop that ran for more than 1 second without ending (src/app/digits.ts:2)');
+    expect((await host.render(files('value > 0'))).lifecycle['state']).toBe('render-ready');
   });
 
   it('starts nothing when the workspace has no app to start', async () => {

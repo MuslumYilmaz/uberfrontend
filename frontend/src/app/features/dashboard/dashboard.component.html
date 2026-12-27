@@ -392,7 +392,9 @@
           <span class="meta-chip">{{ daily.tech | titlecase }}</span>
           <span class="meta-chip">{{ daily.difficulty | titlecase }}</span>
           <ng-container *ngIf="shouldShowStreak(); else streakHidden">
-            <span class="meta-chip">{{ daily.streak.current }} day streak</span>
+            <span class="meta-chip" data-testid="dashboard-daily-streak">
+              Daily challenge streak: {{ daily.streak.current }} {{ daily.streak.current === 1 ? 'day' : 'days' }}
+            </span>
           </ng-container>
           <ng-template #streakHidden>
             <span class="meta-chip">Streak hidden in settings</span>
@@ -404,14 +406,15 @@
         <div class="widget-actions widget-actions--challenge">
           <a
             faButton
-            variant="ghost"
+            [variant]="dailyChallengeOpen() && !dailyChallengeSolved() ? 'primary' : 'ghost'"
             [routerLink]="daily.route"
+            data-testid="dashboard-daily-start"
             (click)="trackDailyChallengeOpened(daily.questionId, daily.dayKey)"
           >
             Start practice
           </a>
           <button
-            *ngIf="auth.isLoggedIn() && !daily.completed && daily.available !== false"
+            *ngIf="dailyChallengeOpen() && dailyChallengeSolved()"
             faButton
             variant="primary"
             type="button"
@@ -512,13 +515,13 @@
 
       <div class="snapshot-strip">
         <article faCard class="snapshot-card">
-          <div class="snapshot-card__label">Streak</div>
+          <div class="snapshot-card__label">Practice streak</div>
           <div class="snapshot-card__value" *ngIf="shouldShowStreak(); else streakSnapshotFallback">{{ streakCurrent() }}d</div>
           <ng-template #streakSnapshotFallback>
             <div class="snapshot-card__value">Hidden</div>
           </ng-template>
           <div class="snapshot-card__sub">
-            {{ shouldShowStreak() ? 'Current streak' : 'Turn it back on in practice settings' }}
+            {{ shouldShowStreak() ? 'Days in a row with a solved item' : 'Turn it back on in practice settings' }}
           </div>
         </article>
 

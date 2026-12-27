@@ -67,19 +67,38 @@ function extractSummary(value) {
   return '';
 }
 
+// A sentence ends at a '.', '!' or '?' before a space or the end. One inside inline code (`ref.value`), inside a word
+// (1.x, package.json) or in an abbreviation does not end it.
+function splitSentences(text) {
+  const sentences = [];
+  let start = 0;
+  let inCode = false;
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === '`') inCode = !inCode;
+    if (inCode || !'.!?'.includes(text[i])) continue;
+    if (i + 1 < text.length && text[i + 1] !== ' ') continue;
+    if (/\b(?:e\.g|i\.e|vs|etc)\.$/i.test(text.slice(start, i + 1)) && /^ [^A-Z]/.test(text.slice(i + 1))) continue;
+    sentences.push(text.slice(start, i + 1).trim());
+    start = i + 1;
+  }
+  const rest = text.slice(start).trim();
+  if (rest) sentences.push(rest);
+  return sentences;
+}
+
 function shortSummary(value) {
   const summary = extractSummary(value);
   if (!summary) return '';
   if (summary.length <= 220) return summary;
 
-  const sentences = summary.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [];
+  const sentences = splitSentences(summary);
   let selected = '';
   for (const sentence of sentences) {
-    const candidate = [selected, sentence.trim()].filter(Boolean).join(' ');
+    const candidate = [selected, sentence].filter(Boolean).join(' ');
     if (candidate.length > 220) break;
     selected = candidate;
   }
-  return selected || sentences[0]?.trim() || summary;
+  return selected || sentences[0];
 }
 
 const premiumPreviewCatalog = readJson(PREMIUM_PREVIEW_CATALOG_PATH);

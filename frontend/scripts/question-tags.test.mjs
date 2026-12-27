@@ -163,7 +163,7 @@ async function assertEditorialCorrections(errors) {
 
   const reactTiming = await readQuestion("react", "trivia", "react-useeffect-vs-uselayouteffect");
   const reactContract = JSON.stringify(reactTiming || {});
-  if (!reactTiming || reactTiming.updatedAt !== "2026-10-12") {
+  if (!reactTiming || reactTiming.updatedAt !== "2026-12-27") {
     errors.push("react/trivia.json: react-useeffect-vs-uselayouteffect: missing current correction date");
   }
   if (!/generally run after paint for non-interaction updates/i.test(reactContract)
@@ -177,7 +177,7 @@ async function assertEditorialCorrections(errors) {
 
   const vueWatch = await readQuestion("vue", "trivia", "vue-watch-vs-watcheffect-differences-infinite-loops");
   const vueContract = JSON.stringify(vueWatch || {});
-  if (!vueWatch || vueWatch.updatedAt !== "2026-07-14") {
+  if (!vueWatch || vueWatch.updatedAt !== "2026-12-27") {
     errors.push("vue/trivia.json: watch-vs-watchEffect: missing current correction date");
   }
   if (!vueContract.includes("watch(count, () =>")

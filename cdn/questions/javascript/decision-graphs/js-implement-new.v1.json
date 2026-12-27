@@ -16,7 +16,7 @@
             "snippet": "Reflect.construct(Constructor, args)"
           },
           "why": "Reflect.construct performs [[Construct]], including classes, bound targets, new.target, prototype fallback, return overrides, and constructability errors.",
-          "alternative": "Approximate classic function construction with Object.create plus apply.",
+          "alternative": "Approximate classic function construction with Object.create plus apply. This loses new.target, and it throws when the constructor's prototype is a primitive such as a number.",
           "tradeoff": "The concise solution teaches the correct primitive; the internal construction steps are delegated to the runtime."
         }
       ]

@@ -1,5 +1,5 @@
 // Wrong: goes back over the zeros too, so one answer about all factors costs a step for each of them.
-// Fails: FactorLog takes less than a second when every second factor is a 0
+// Fails: FactorLog takes less than a second when three of four factors are a 0
 function findPair(numbers, target) {
   const firstAt = new Map();
   for (let i = 0; i < numbers.length; i++) {

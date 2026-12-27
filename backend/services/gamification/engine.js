@@ -103,15 +103,20 @@ function applyChallengeStreak(previous, completionDayKey) {
   };
 }
 
-function readActiveActivityStreakCurrent(streak, todayDayKey) {
-  const rawCurrent = Math.max(0, Number(streak?.current) || 0);
-  const lastActiveDayKey = streak?.lastActiveDayKey || streak?.lastActiveUTCDate || null;
-  const diff = dayDiffByKey(lastActiveDayKey, todayDayKey);
-
+function activeStreakCurrent(current, lastDayKey, todayDayKey) {
+  const diff = dayDiffByKey(lastDayKey, todayDayKey);
   if (!Number.isFinite(diff)) return 0;
   // If at least one full day was missed, the active streak is broken for today.
   if (diff > 1) return 0;
-  return rawCurrent;
+  return Math.max(0, Number(current) || 0);
+}
+
+function readActiveActivityStreakCurrent(streak, todayDayKey) {
+  return activeStreakCurrent(streak?.current, streak?.lastActiveDayKey || streak?.lastActiveUTCDate, todayDayKey);
+}
+
+function readActiveChallengeStreakCurrent(streak, todayDayKey) {
+  return activeStreakCurrent(streak?.current, streak?.lastCompletedLocalDate, todayDayKey);
 }
 
 module.exports = {
@@ -125,4 +130,5 @@ module.exports = {
   readDailyChallengeTech,
   applyChallengeStreak,
   readActiveActivityStreakCurrent,
+  readActiveChallengeStreakCurrent,
 };

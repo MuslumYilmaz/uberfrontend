@@ -389,6 +389,7 @@ type FaqItem = {
 
     .chapter-grid {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 10px;
       margin-top: 10px;
     }
@@ -409,12 +410,6 @@ type FaqItem = {
     .body {
       flex: 1;
       min-width: 0;
-    }
-
-    .chapter-card .sub {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .mins,
@@ -470,10 +465,6 @@ type FaqItem = {
 
       .chapter-card {
         align-items: flex-start;
-      }
-
-      .chapter-card .sub {
-        white-space: normal;
       }
     }
   `],

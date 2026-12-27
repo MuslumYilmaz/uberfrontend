@@ -11,8 +11,10 @@ const catalog = JSON.parse(
   fs.readFileSync(path.join(repoRoot, 'cdn/questions/javascript/coding.json'), 'utf8'),
 );
 
-// Every reference solution passes every test of its task, in JavaScript and in TypeScript.
+// Every reference solution passes every test of its task, in JavaScript and in TypeScript. A TypeScript suite with
+// fewer tests than the JavaScript one would let a wrong solution pass in one language only.
 const totals = { js: 0, ts: 0 };
+const jsTests = new Map();
 for (const language of ['js', 'ts']) {
   for (const question of catalog) {
     try {
@@ -28,6 +30,8 @@ for (const language of ['js', 'ts']) {
         failed.map((result) => `${result.fullName}: ${result.error?.message ?? result.error}`).join('; '),
       );
       totals[language] += results.length;
+      if (language === 'js') jsTests.set(question.id, results.length);
+      else assert.ok(results.length >= jsTests.get(question.id), `${results.length} tests, but ${jsTests.get(question.id)} in JavaScript`);
     } catch (error) {
       error.message = `${question.id}/${language}: ${error.message}`;
       throw error;

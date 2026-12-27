@@ -1,8 +1,8 @@
 // app.component.ts
 import { CommonModule, ViewportScroller, isPlatformBrowser } from '@angular/common';
-import { Component, NgZone, OnDestroy, OnInit, PLATFORM_ID, afterNextRender, computed, inject, signal, DOCUMENT } from '@angular/core';
+import { Component, ElementRef, Injector, NgZone, OnDestroy, OnInit, PLATFORM_ID, afterNextRender, computed, inject, signal, DOCUMENT } from '@angular/core';
 import { NavigationEnd, Router, RouterModule, RouterOutlet } from '@angular/router';
-import { filter } from 'rxjs';
+import { filter, take } from 'rxjs';
 import { BugReportService } from './core/services/bug-report.service';
 import { DailyService } from './core/services/daily.service';
 import { PremiumGateService } from './core/services/premium-gate.service';
@@ -11,8 +11,11 @@ import { ConversionContextService } from './core/services/conversion-context.ser
 import { TelemetryBootstrapService } from './core/services/telemetry-bootstrap.service';
 import { AppUiStylesService } from './core/services/app-ui-styles.service';
 import { AppSidebarDrawerService } from './core/services/app-sidebar-drawer.service';
+import { EarlyInputService } from './core/services/early-input.service';
+import { ScrollReturnService } from './core/services/scroll-return.service';
 import { AuthService } from './core/services/auth.service';
 import { isMarketingPath, normalizePathname } from './core/utils/marketing-route.util';
+import { isModifiedClick, nameThePage, sectionOf } from './core/utils/section-link.util';
 import { hasPracticeBar, shellRendersSiteFooter } from './core/content/site-footer';
 import { AppSidebarComponent } from './features/app-sidebar/app-sidebar.component';
 import { BugReportDialogComponent } from './shared/components/bug-report-dialog/bug-report-dialog.component';
@@ -114,7 +117,16 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly sidebarReady = signal(false);
 
   constructor() {
-    afterNextRender(() => this.sidebarReady.set(true));
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const injector = inject(Injector);
+    const earlyInput = inject(EarlyInputService);
+    // The header answers from the first render on, the page itself once its own code has loaded.
+    afterNextRender(() => {
+      this.sidebarReady.set(true);
+      earlyInput.handOver(host.querySelector('app-header, app-marketing-header'));
+    });
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd), take(1))
+      .subscribe(() => afterNextRender(() => earlyInput.finish(this.doc.documentElement), { injector }));
   }
 
   // --- SITE FOOTER on public pages ---
@@ -127,6 +139,9 @@ export class AppComponent implements OnInit, OnDestroy {
   // --- daily set + rollover ---
   private daily = inject(DailyService);
   private midnightTimer?: number;
+
+  private readonly scrollReturn = inject(ScrollReturnService);
+  private stopScrollReturn?: () => void;
 
   ngOnInit() {
     this.router.events
@@ -151,13 +166,19 @@ export class AppComponent implements OnInit, OnDestroy {
     this.scheduleToNextMidnight();
     document.addEventListener('visibilitychange', this.onVisibility);
     this.viewportScroller.setOffset([0, ANCHOR_SCROLL_OFFSET_PX]);
+    this.stopScrollReturn = this.scrollReturn.start();
+    document.addEventListener('pointerdown', this.onLinkReached, { capture: true, passive: true });
+    document.addEventListener('focusin', this.onLinkReached);
     document.addEventListener('click', this.onHashLinkClick);
   }
 
   ngOnDestroy() {
     if (!this.isBrowser) return;
     if (this.midnightTimer) window.clearTimeout(this.midnightTimer);
+    this.stopScrollReturn?.();
     document.removeEventListener('visibilitychange', this.onVisibility);
+    document.removeEventListener('pointerdown', this.onLinkReached, { capture: true });
+    document.removeEventListener('focusin', this.onLinkReached);
     document.removeEventListener('click', this.onHashLinkClick);
   }
 
@@ -168,21 +189,25 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   };
 
-  /**
-   * <base href="/"> resolves a plain href="#id" to the home page. Same-page links go through the router instead,
-   * which keeps the reader on the page and runs anchor scrolling.
-   */
-  private onHashLinkClick = (event: MouseEvent) => {
-    if (event.defaultPrevented || event.button !== 0) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  // initialUrl, not router.url: until the first navigation ends router.url is still '/', the page a bare "#id" opens.
+  private readonly pagePath = () => this.initialUrl().split(/[?#]/)[0] || '/';
+
+  /** A bare "#id" gets its page before the reader opens it in a new tab or copies it. */
+  private onLinkReached = (event: Event) => {
     const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
-    const fragment = link?.getAttribute('href')?.slice(1);
+    if (link) nameThePage(link, this.pagePath());
+  };
+
+  /** Same-page links go through the router, which keeps the reader on the page and runs anchor scrolling. */
+  private onHashLinkClick = (event: MouseEvent) => {
+    if (event.defaultPrevented || isModifiedClick(event)) return;
+    const fragment = sectionOf(event.target instanceof Element ? event.target.closest('a[href]') : null, this.pagePath());
     if (!fragment) return;
     event.preventDefault();
-    // initialUrl, not router.url: until the first navigation ends router.url is still '/', the page the bug sent readers to.
     const target = this.router.parseUrl(this.initialUrl());
     target.fragment = fragment;
-    void this.router.navigateByUrl(target);
+    // While a page starts, the router changes the address but does not scroll yet.
+    void this.router.navigateByUrl(target).then(() => this.viewportScroller.scrollToAnchor(fragment));
   };
 
   private scheduleToNextMidnight() {

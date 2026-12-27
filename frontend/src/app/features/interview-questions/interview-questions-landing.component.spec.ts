@@ -7,6 +7,7 @@ import { routes } from '../../app.routes';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { QuestionService } from '../../core/services/question.service';
 import { SeoService } from '../../core/services/seo.service';
+import { PREMIUM_QUESTION_ROUTES } from '../../generated/premium-question-routes';
 import { PUBLIC_QUESTION_NAVIGATION } from '../../generated/public-question-navigation';
 import { InterviewQuestionsLandingComponent } from './interview-questions-landing.component';
 
@@ -858,6 +859,25 @@ describe('InterviewQuestionsLandingComponent', () => {
     });
   }
 
+  it('says which tasks need Premium, on the cards and behind the links of the topic cards', () => {
+    routeStub.snapshot.data.interviewQuestionsList.coding[0].access = 'premium';
+    const fixture = TestBed.createComponent(InterviewQuestionsLandingComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const card = (id: string) => host.querySelector<HTMLAnchorElement>(`a.iq-item[href="/react/coding/${id}"]`)!;
+
+    expect(card('react-counter').textContent).toContain('Premium');
+    expect(card('react-counter').getAttribute('aria-label')).toContain('(Premium)');
+    expect(card('react-tabs').textContent).not.toContain('Premium');
+
+    const links = Array.from(host.querySelectorAll<HTMLAnchorElement>('a.iq-topic-card__link[href]'));
+    const marked = links.filter((link) => link.classList.contains('iq-topic-card__link--premium'));
+    expect(marked.length).toBeGreaterThan(0);
+    expect(marked.length).toBeLessThan(links.length);
+    expect(marked.every((link) => PREMIUM_QUESTION_ROUTES.includes(link.pathname))).toBeTrue();
+    expect(links.filter((link) => PREMIUM_QUESTION_ROUTES.includes(link.pathname)).length).toBe(marked.length);
+  });
+
   it('renders the prep roadmap instead of route cards and limits each preview list to six items', async () => {
     const fixture = TestBed.createComponent(InterviewQuestionsLandingComponent);
     fixture.detectChanges();
@@ -1639,7 +1659,7 @@ describe('InterviewQuestionsLandingComponent', () => {
 
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
     expect(replaceState).toHaveBeenCalledWith(
-      null,
+      window.history.state,
       '',
       `${window.location.pathname}${window.location.search}#iq-javascript-output-title`,
     );
@@ -1676,7 +1696,7 @@ describe('InterviewQuestionsLandingComponent', () => {
 
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
     expect(replaceState).toHaveBeenCalledWith(
-      null,
+      window.history.state,
       '',
       `${window.location.pathname}${window.location.search}#iq-angular-testing-title`,
     );
@@ -1700,7 +1720,7 @@ describe('InterviewQuestionsLandingComponent', () => {
 
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
     expect(replaceState).toHaveBeenCalledWith(
-      null,
+      window.history.state,
       '',
       `${window.location.pathname}${window.location.search}#iq-react-scenarios-title`,
     );
@@ -1737,7 +1757,7 @@ describe('InterviewQuestionsLandingComponent', () => {
 
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
     expect(replaceState).toHaveBeenCalledWith(
-      null,
+      window.history.state,
       '',
       `${window.location.pathname}${window.location.search}#iq-vue-scenarios-title`,
     );

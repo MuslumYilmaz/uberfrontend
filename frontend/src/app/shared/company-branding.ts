@@ -283,6 +283,24 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'Goldman Sachs',
     monogram: 'G',
   },
+  // Simple Icons 16.36.0 has no IBM mark, so IBM keeps its monogram.
+  ibm: {
+    slug: 'ibm',
+    label: 'IBM',
+    monogram: 'I',
+  },
+  'american-express': {
+    slug: 'american-express',
+    label: 'American Express',
+    logoUrl: `${COMPANY_LOGO_BASE}/american-express.svg`,
+    monogram: 'A',
+  },
+  cisco: {
+    slug: 'cisco',
+    label: 'Cisco',
+    logoUrl: `${COMPANY_LOGO_BASE}/cisco.svg`,
+    monogram: 'C',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

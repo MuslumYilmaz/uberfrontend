@@ -24,6 +24,7 @@ import { MasterySidePanelComponent } from './components/mastery-side-panel.compo
 
 type ItemTypeFilter = 'all' | MasteryItemType;
 type TargetQuery = { tech: Tech; kind: QuestionKind; query: string };
+type PracticeItem = { tech: Tech; kind: QuestionKind; id: string };
 
 @Component({
     selector: 'app-mastery-path-page',
@@ -248,10 +249,11 @@ type TargetQuery = { tech: Tech; kind: QuestionKind; query: string };
 
         <div class="hero__actions" *ngIf="masteryPath.availability === 'active'">
           <a
-            *ngIf="resumeItem() as resume"
+            *ngIf="resumeLink() as resume"
             class="hero__resume"
-            [routerLink]="resume.target?.route"
-            [queryParams]="resume.target?.queryParams">
+            [routerLink]="resume.route"
+            [queryParams]="resume.queryParams"
+            [state]="resume.state">
             Resume: {{ resume.title }}
           </a>
 
@@ -472,6 +474,32 @@ export class MasteryPathPageComponent implements OnDestroy {
     return null;
   });
 
+  /** Opens the question of the next open item, as its row does: the item's own phrase is no search of the library. */
+  readonly resumeLink = computed(() => {
+    const item = this.resumeItem();
+    if (!item) return null;
+
+    const question = this.questionOf(item);
+    if (question) {
+      const session = this.sessionFrom(question, item.moduleId);
+      return {
+        title: item.title,
+        route: ['/', question.tech, question.kind, question.id],
+        queryParams: undefined,
+        state: { session, returnToUrl: this.router.url, returnLabel: 'Back to mastery track', sessionSource: 'mastery' },
+      };
+    }
+
+    // Until the lists have loaded: the library, on the item's technology and kind.
+    const search = this.parseTargetQuery(item.target);
+    return {
+      title: item.title,
+      route: item.target?.route,
+      queryParams: search ? { tech: search.tech, kind: search.kind } : item.target?.queryParams,
+      state: undefined,
+    };
+  });
+
   constructor() {
     this.sub = this.route.data
       .pipe(
@@ -571,6 +599,23 @@ export class MasteryPathPageComponent implements OnDestroy {
 
   resetProgress(): void {
     this.progress.resetActive();
+  }
+
+  private questionOf(item: MasteryItem): PracticeItem | null {
+    const id = this.targetQuestionMapSig().get(item.id);
+    const target = this.parseTargetQuery(item.target);
+    return id && target ? { tech: target.tech, kind: target.kind, id } : null;
+  }
+
+  /** The questions of the module, each once, so a reader can go on to the next one. */
+  private sessionFrom(question: PracticeItem, moduleId: string): { items: PracticeItem[]; index: number } {
+    const items: PracticeItem[] = [];
+    const isSame = (a: PracticeItem) => (b: PracticeItem) => a.tech === b.tech && a.kind === b.kind && a.id === b.id;
+    for (const item of this.path()?.items ?? []) {
+      const next = item.moduleId === moduleId ? this.questionOf(item) : null;
+      if (next && !items.some(isSame(next))) items.push(next);
+    }
+    return { items, index: items.findIndex(isSame(question)) };
   }
 
   private async refreshTargetQuestionMap(path: MasteryPath | null): Promise<void> {

@@ -112,7 +112,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "Connect it to render vs commit, Concurrent Rendering, StrictMode double-invocation, memoization, and predictable reconciliation."
+          "A product card renders purely from props and local state, while data fetching happens in effects."
         ],
         "followUpConfusion": [
           "Side effects belong in event handlers (user actions) or effects"

@@ -1,0 +1,133 @@
+{
+  "questionId": "react-points-into-formation",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState } from 'react';\nimport { drones, shapes, TICK_MS, type Cell } from './show';\n\n/** One step from `from` towards `to`. When there is nothing left to go, it stays where it is. */\nfunction closer(from: number, to: number): number {\n  return from + Math.sign(to - from);\n}\n\n/** Where the drones are one tick later. */\nexport function nextCells(cells: readonly Cell[], places: readonly Cell[]): Cell[] {\n  return cells.map((cell, i) => ({\n    column: closer(cell.column, places[i].column),\n    row: closer(cell.row, places[i].row),\n  }));\n}\n\nexport function countInPlace(cells: readonly Cell[], places: readonly Cell[]): number {\n  return cells.filter((cell, i) => cell.column === places[i].column && cell.row === places[i].row).length;\n}\n\nexport function DroneShow() {\n  const [cells, setCells] = useState<readonly Cell[]>(() => drones.map((drone) => drone.start));\n  const [shapeIndex, setShapeIndex] = useState(0);\n  // What the last click asked for. A flight also ends by itself, and that follows from the cells.\n  const [mode, setMode] = useState<'ready' | 'flying' | 'paused'>('ready');\n\n  const { places } = shapes[shapeIndex];\n  const inPlace = countInPlace(cells, places);\n  const isComplete = inPlace === drones.length;\n  const isFlying = mode === 'flying' && !isComplete;\n\n  useEffect(() => {\n    if (!isFlying) return;\n    const timer = setInterval(() => setCells((current) => nextCells(current, places)), TICK_MS);\n    return () => clearInterval(timer);\n  }, [isFlying, places]);\n\n  function flyToNextShape() {\n    setShapeIndex((shapeIndex + 1) % shapes.length);\n    setMode('flying');\n  }\n\n  return (\n    <section className=\"show\">\n      <div className=\"sky\" role=\"img\" aria-label=\"Eight drones over the lake\">\n        {drones.map(({ letter }, i) => {\n          const { column, row } = cells[i];\n          return (\n            <span\n              key={letter}\n              className=\"drone\"\n              data-cell={`${column},${row}`}\n              style={{ translate: `${(column - 1) * 100}% ${(row - 1) * 100}%` }}\n            >\n              {letter}\n            </span>\n          );\n        })}\n      </div>\n      <p className=\"status\" role=\"status\">\n        {isComplete ? `All ${drones.length} drones are in place` : `${inPlace} of ${drones.length} drones in place`}\n      </p>\n      <div className=\"controls\">\n        <button type=\"button\" disabled={isComplete} onClick={() => setMode(isFlying ? 'paused' : 'flying')}>\n          {isFlying ? 'Pause' : mode === 'paused' && !isComplete ? 'Resume' : 'Start'}\n        </button>\n        <button type=\"button\" onClick={flyToNextShape}>\n          Next shape\n        </button>\n      </div>\n    </section>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-closer",
+          "title": "One line for all directions",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "return from + Math.sign(to - from);"
+          },
+          "why": "`Math.sign` gives 1, -1 or 0, so the same line moves a drone to the right, to the left, up and down. With 0 the number stays, and so does a drone that is in its place.",
+          "alternative": "Three cases with `if`: one more, one less, or the same number.",
+          "tradeoff": "Everybody can read them at once. But the third case is the one that people leave out, and then a drone swings around its place for ever."
+        },
+        {
+          "id": "n2-new-list",
+          "title": "A new list for every tick",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 14,
+            "snippet": "return cells.map((cell, i) => ({\n  column: closer(cell.column, places[i].column),\n  row: closer(cell.row, places[i].row),\n}));"
+          },
+          "why": "The function only reads what it gets, and it returns new cells. React sees a new list and draws it. A test can call the function with a few cells and compare the result.",
+          "alternative": "Write the new numbers into the old cells.",
+          "tradeoff": "That makes no new objects. But the given cells are frozen, and React does not draw a list again that it already has."
+        },
+        {
+          "id": "n3-worked-out",
+          "title": "The end of the flight is worked out",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 30,
+            "snippet": "const inPlace = countInPlace(cells, places);\nconst isComplete = inPlace === drones.length;\nconst isFlying = mode === 'flying' && !isComplete;"
+          },
+          "why": "These three values follow from the cells, the shape and the last click. They are right at every render, and no click has to set them back.",
+          "alternative": "Keep the count and the end of the flight in the state, and set both with every tick.",
+          "tradeoff": "The render then has nothing to count. But the same fact stands in two places, and a new shape can count as finished although no drone has moved yet."
+        },
+        {
+          "id": "n4-only-in-flight",
+          "title": "No timer without a flight",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "if (!isFlying) return;"
+          },
+          "why": "Before the start, while the show is paused and after the last arrival there is nothing to do, so there is no timer. One condition covers all three.",
+          "alternative": "Let one interval run all the time, and move the drones only while they fly.",
+          "tradeoff": "Nothing has to be started or stopped. But the timer wakes the page four times a second for nothing, and the first step after a click can come too early."
+        },
+        {
+          "id": "n5-newest-cells",
+          "title": "React hands the newest cells to the timer",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "const timer = setInterval(() => setCells((current) => nextCells(current, places)), TICK_MS);"
+          },
+          "why": "The callback of the interval belongs to the render in which the flight began. The function inside `setCells` gets the cells as they are now, so every tick builds on the one before it.",
+          "alternative": "Use `cells` from the component, and add it to the dependencies of the effect.",
+          "tradeoff": "This works too, but then every step ends the interval and starts a new one. When the dependency is forgotten, the drones stop after their first step."
+        },
+        {
+          "id": "n6-cleanup",
+          "title": "One place that stops the timer",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "return () => clearInterval(timer);"
+          },
+          "why": "React calls this function before the effect runs again and when it removes the show from the page. So a pause, the last arrival, a new shape and the end of the show all stop the timer here.",
+          "alternative": "Keep the timer in a ref, and clear it in the click handlers.",
+          "tradeoff": "The handlers then say when the timer stops. But the last arrival and the removal of the show are not clicks. They need an effect all the same, and one forgotten place leaves a second timer."
+        },
+        {
+          "id": "n7-dependencies",
+          "title": "Two reasons for a new timer",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "}, [isFlying, places]);"
+          },
+          "why": "The interval has to begin again when a flight begins, and when the drones get other places. The cells are not in the list, so a step does not touch the timer.",
+          "alternative": "Keep the places in a ref, and leave the interval alone when the shape changes.",
+          "tradeoff": "A click on `Next shape` then does not delay the next step. But the ref has to be kept up to date, and that is one more thing to explain."
+        },
+        {
+          "id": "n8-new-goal",
+          "title": "The next shape changes the goal, not the cells",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 40,
+            "snippet": "setShapeIndex((shapeIndex + 1) % shapes.length);\nsetMode('flying');"
+          },
+          "why": "The drones fly on from where they are, because nobody touches their cells. The same two lines work before the start, in flight, during a pause and after the end.",
+          "alternative": "Ask for the mode first, and write a case for each of the four situations.",
+          "tradeoff": "The reader sees every situation. But all four cases do the same, so there are more lines in which one can be wrong."
+        },
+        {
+          "id": "n9-translate",
+          "title": "The place in the sky is a part of the size",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "style={{ translate: `${(column - 1) * 100}% ${(row - 1) * 100}%` }}"
+          },
+          "why": "A drone is as large as one cell, so 100% is always one cell, on a phone and on a wide screen. The browser can slide the drone without working out the layout of the page again.",
+          "alternative": "Make the sky a CSS grid, and set `gridColumn` and `gridRow`.",
+          "tradeoff": "The numbers fit without a calculation. But the given styles lay a drone over the sky, so it then also needs `position: relative` and a width and height of 100%. And a transition does not work between two grid cells: the drone does not glide, it only changes its place."
+        },
+        {
+          "id": "n10-status",
+          "title": "A line that is read out",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "<p className=\"status\" role=\"status\">"
+          },
+          "why": "A screen reader notices a change inside this element and reads the whole line as soon as it has finished its sentence.",
+          "alternative": "`aria-live=\"polite\"` on the paragraph.",
+          "tradeoff": "It is heard in the same way when the line is one piece of text. Otherwise it also needs `aria-atomic=\"true\"`, or only the changed number is read out. The role brings this along."
+        }
+      ]
+    }
+  }
+}

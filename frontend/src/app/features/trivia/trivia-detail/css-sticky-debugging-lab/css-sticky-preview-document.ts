@@ -288,7 +288,8 @@ function cssStickyChildBridge(
             || (targetStyle.alignSelf === 'auto' && parentStyle.alignItems === 'stretch'))
           && beforeRect.height >= containingRect.height - 2;
         const ownerMismatch = Boolean(expectedOwner && scrollOwner !== expectedOwner);
-        const runwayNeeded = Math.min(maxScroll, Math.max(96, beforeRect.height * 1.5));
+        // Room for the whole scroll of this check: on a narrow preview the text wraps, and a short boundary gets taller.
+        const runwayNeeded = Math.min(maxScroll, Math.max(96, beforeRect.height * 1.5, secondProbe));
 
         let suspectAncestorIndex: number | null = null;
         const measuredFinding = classify({

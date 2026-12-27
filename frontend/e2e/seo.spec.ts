@@ -412,6 +412,15 @@ test('seo: llms.txt is served with public discovery links only', async ({ page }
   expect(text).toContain(
     '[Expedia frontend interview questions](https://frontendatlas.com/companies/expedia/preview)',
   );
+  expect(text).toContain(
+    '[American Express frontend interview questions](https://frontendatlas.com/companies/american-express/preview)',
+  );
+  expect(text).toContain(
+    '[IBM frontend interview questions](https://frontendatlas.com/companies/ibm/preview)',
+  );
+  expect(text).toContain(
+    '[Cisco frontend interview questions](https://frontendatlas.com/companies/cisco/preview)',
+  );
 
   ['/dashboard', '/profile', '/admin', '/auth/', '/billing'].forEach((path) => {
     expect(text).not.toContain(path);

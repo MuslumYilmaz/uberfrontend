@@ -386,7 +386,8 @@
 .checkout-continuation h2{margin:3px 0 5px;font-size:22px;letter-spacing:-.015em}
 .checkout-continuation p{margin:0;max-width:66ch}
 .checkout-continuation__actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.checkout-notice{display:flex;align-items:center;justify-content:space-between;gap:14px}
+/* The buttons above it can be more than a screen away: the notice stays at the bottom edge until its own place shows. */
+.checkout-notice{position:sticky;bottom:16px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .checkout-notice p{margin:0;color:var(--uf-text-secondary);font-weight:600;line-height:1.45}
 .pr-card{background:var(--uf-surface);border:1px solid var(--uf-border-subtle);border-radius:var(--uf-card-radius);padding:16px;position:relative;box-shadow:var(--uf-card-shadow);display:flex;flex-direction:column;gap:10px}
 /* Room for a badge that wraps to two lines on narrow cards; every card keeps the same title line. */
@@ -685,7 +686,6 @@
 }
 .status.in-progress{background:color-mix(in srgb,var(--uf-text-secondary) 10%,transparent);color:color-mix(in srgb,var(--uf-text-primary) 90%,transparent);border:1px solid color-mix(in srgb,var(--uf-border-subtle) 70%,var(--uf-accent) 30%)}
 .status.planned{background:color-mix(in srgb,var(--uf-text-secondary) 6%,transparent);color:color-mix(in srgb,var(--uf-text-secondary) 90%,transparent);border:1px dashed var(--uf-border-subtle)}
-.pr-footnote{margin-top:12px;text-align:left}
 
 .pr-section-title{
   margin: 28px 0 14px;
@@ -736,7 +736,7 @@
   line-height: 1.45;
 }
 
-.pr-faq{ margin-top: 22px; }
+.pr-faq{ margin-top: 22px; scroll-margin-top: calc(var(--app-safe-top, 56px) + 16px); }
 
 .faq-list{
   display: grid;

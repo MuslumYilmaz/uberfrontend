@@ -1,7 +1,7 @@
 import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { defer, of } from 'rxjs';
 import { AnalyticsService } from '../../../core/services/analytics.service';
 import { AppUiStylesService } from '../../../core/services/app-ui-styles.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -246,6 +246,7 @@ describe('MarketingHeaderComponent', () => {
     expect(menuPanel(fixture).contains(mobileMenu)).toBeTrue();
     expect(mobilePrimaryLabels).toEqual(['Interview Questions']);
     expect(mobileUtilityLabels).toEqual(['Pricing', 'Log in']);
+    expect(mobileMenu.querySelector('[data-testid="marketing-header-mobile-logout"]')).toBeNull();
     expect(menuPanel(fixture).querySelectorAll('[role="tab"]').length).toBeGreaterThan(1);
     expect(analytics.track).toHaveBeenCalledWith(
       'header_top_nav_clicked',
@@ -268,6 +269,7 @@ describe('MarketingHeaderComponent', () => {
     expect(host.querySelector('[data-testid="marketing-header-mobile-auth-pending"]')).toBeTruthy();
     expect(host.querySelector('[data-testid="marketing-header-mobile-utility-link"]')).toBeNull();
     expect(host.querySelector('[data-testid="marketing-header-mobile-cta"]')).toBeNull();
+    expect(host.querySelector('[data-testid="marketing-header-mobile-logout"]')).toBeNull();
     expect(mobileAuth.getAttribute('aria-busy')).toBe('true');
 
     authUiState.set('signed_out');
@@ -278,6 +280,29 @@ describe('MarketingHeaderComponent', () => {
       .map((link) => (link.textContent || '').trim())).toEqual(['Pricing', 'Log in']);
     expect((host.querySelector('[data-testid="marketing-header-mobile-cta"]')?.textContent || '').trim()).toBe('Create free account');
     expect(mobileAuth.hasAttribute('aria-busy')).toBeFalse();
+  });
+
+  it('logs out from the mobile menu, which closes although the home page is already open', async () => {
+    const fixture = await createComponent({ isLoggedIn: true });
+    const host = fixture.nativeElement as HTMLElement;
+    let requests = 0;
+    (TestBed.inject(AuthService).logout as unknown as jasmine.Spy).and.returnValue(defer(() => {
+      requests += 1;
+      return of(void 0);
+    }));
+    (host.querySelector('[data-testid="marketing-header-mobile-menu-button"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    const account = host.querySelector('.famh-mobile-auth') as HTMLElement;
+    const logout = host.querySelector('[data-testid="marketing-header-mobile-logout"]') as HTMLButtonElement;
+    expect((logout.textContent || '').trim()).toBe('Log out');
+    expect(account.lastElementChild).toBe(logout);
+    logout.click();
+    fixture.detectChanges();
+
+    expect(requests).toBe(1);
+    expect(host.querySelector('[data-testid="marketing-header-mobile-menu"]')).toBeNull();
+    expect(TestBed.inject(Router).url).toBe('/');
   });
 
   it('keeps the question hub, Essential 60, and coding active states separate', async () => {

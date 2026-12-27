@@ -1,5 +1,5 @@
 // Wrong: FactorLog stores the turns of all zeros and looks through them for every answer. Only the last one matters, and with many zeros the search gets slow.
-// Fails: FactorLog takes less than a second when every second factor is a 0
+// Fails: FactorLog takes less than a second when three of four factors are a 0
 function findPair(numbers, target) {
   const firstPosition = new Map(); // number -> the position where it stood first
   for (let second = 0; second < numbers.length; second += 1) {

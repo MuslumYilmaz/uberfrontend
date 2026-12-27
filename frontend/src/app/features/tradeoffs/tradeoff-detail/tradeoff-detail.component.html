@@ -273,7 +273,8 @@
     [body]="loginPromptBody"
     [signupLabel]="loginPromptSignupLabel"
     [loginLabel]="loginPromptLoginLabel"
-    [redirectTo]="router.url || '/'">
+    [redirectTo]="router.url || '/'"
+    (authChosen)="rememberGuestSave()">
   </app-login-required-dialog>
 
   <ng-template #lockedView>

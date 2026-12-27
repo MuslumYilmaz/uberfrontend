@@ -23,15 +23,18 @@ export function frameworkCheckCoverage(question: CoverageSource): FrameworkCheck
 /**
  * What a task's checks find elements by, CSS selectors and `by` locators alike, in the order the checks first use
  * them. The task page shows them, so markup that works but names its elements differently is not failed for a
- * contract no one stated.
+ * contract no one stated. A selector with a class that the check itself sets (`addClass`) is left out: it names an
+ * element for the check's own next steps, and no markup has to match it.
  */
 export function checkSelectors(tests: readonly FrameworkTest[] | null | undefined): string[] {
   const seen = new Set<string>();
   for (const test of tests ?? []) {
-    for (const step of test?.steps ?? []) {
+    const steps = test?.steps ?? [];
+    const ownClasses = steps.filter((step) => step?.type === 'addClass').map((step) => new RegExp(`\\.${step.className}(?![\\w-])`));
+    for (const step of steps) {
       for (const part of [step, step?.among, step?.than]) {
         const target = part?.by ? describeLocator(part.by) : String(part?.selector ?? '').trim();
-        if (target) seen.add(target);
+        if (target && !ownClasses.some((name) => name.test(target))) seen.add(target);
       }
     }
   }

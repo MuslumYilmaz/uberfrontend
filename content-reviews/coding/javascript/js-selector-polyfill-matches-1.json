@@ -1,0 +1,30 @@
+{
+  "id": "js-selector-polyfill-matches-1",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "e8d153750b16f0ebb44320181d37005fd9bee436b4fcc36cdae3d8a7a80793d1",
+  "pageHash": "25f82d5b8a86aff49ef462b9cc9a4c320a02210f856fb4652cb98fc70effb6cb",
+  "checksHash": "6ec5b4122420d4de588f28c064b6dd6fe9bdd0c16454e543bdad063c1f36c903",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-selector-polyfill-matches-1/wrong-empty-selector-matches.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

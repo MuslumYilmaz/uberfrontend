@@ -134,13 +134,21 @@ export class AppSidebarComponent implements OnInit, OnDestroy {
     this.drawerState.close();
   }
 
+  /** Phones and tablets have no account menu in the header, so the drawer carries the log-out. */
+  logout() {
+    this.auth.logout().subscribe();
+    this.closeDrawer();
+    this.router.navigate(['/']);
+  }
+
   ngOnInit(): void {
     this.applyDefaultOpen(this.router.url);
     this.navSub = this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e) => {
         this.applyDefaultOpen(e.urlAfterRedirects || e.url);
-        this.closeDrawer();
+        // The first one only confirms the page that shows already; a drawer opened while its code loaded stays open.
+        if (e.id !== 1) this.closeDrawer();
       });
   }
 

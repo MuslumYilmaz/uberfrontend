@@ -4,6 +4,10 @@
     <div class="auth-card">
       <h1 class="auth-title">Sign in to your account</h1>
 
+      <p class="auth-plan-note" role="status" *ngIf="sessionEnded && !auth.isLoggedIn()" data-testid="login-session-ended">
+        Your session has ended. Sign in again to go back to where you were.
+      </p>
+
       <!-- The plan the person built as a guest is what the account keeps; it is saved on the way back. -->
       <p class="auth-plan-note" *ngIf="planName" data-testid="login-plan-note">
         Your {{ planName }} plan will be saved to your account.
@@ -26,7 +30,7 @@
         <span class="line"></span>
       </div>
 
-      <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <form method="post" [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
         <label class="field">
           <span>Email or username</span>
           <input id="login-email" name="username" data-testid="login-email" formControlName="email" type="text"

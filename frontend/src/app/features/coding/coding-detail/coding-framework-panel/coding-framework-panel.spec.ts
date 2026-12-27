@@ -7,6 +7,7 @@ import { CodeStorageService } from '../../../../core/services/code-storage.servi
 import { PreviewBuilderService } from '../../../../core/services/preview-builder.service';
 import { PREVIEW_HOST_MODE } from '../../../../core/utils/preview-host-protocol';
 import { userVisibleFailures } from '../../../../core/utils/user-visible-failure-reporter';
+import { draftIndexKey } from '../../../../core/utils/versioned-drafts.util';
 import { CodingFrameworkPanelComponent } from './coding-framework-panel';
 
 describe('CodingFrameworkPanelComponent', () => {
@@ -194,6 +195,163 @@ describe('CodingFrameworkPanelComponent', () => {
       { allowEmpty: true },
     );
     expect(codeStore.setFrameworkBundleAsync).not.toHaveBeenCalled();
+  });
+
+  describe('own files under a loaded solution', () => {
+    const app = (text: string) => `export default function App() { return <div>${text}</div>; }`;
+    const starters = { 'src/App.tsx': app('Starter'), 'src/App.css': '.starter { color: white; }' };
+    const solution = {
+      'src/App.tsx': app('Solution'),
+      'src/App.css': '.solution { color: lime; }',
+      'src/Row.tsx': 'export const Row = () => null;',
+    };
+    const id = 'spec-react-own-files';
+    const olderKey = `${id}@spec-older`;
+    let opened: CodingFrameworkPanelComponent[] = [];
+    let latestKey = '';
+
+    /** The panel as a fresh page load has it: its own storage service, so only what was stored is there. */
+    async function openTask(): Promise<CodingFrameworkPanelComponent> {
+      const panel = TestBed.runInInjectionContext(() => new CodingFrameworkPanelComponent(
+        new CodeStorageService(), {} as any, TestBed.inject(DomSanitizer), TestBed.inject(NgZone), previewBuilder,
+      ));
+      opened.push(panel);
+      spyOn(panel as any, 'scheduleRebuild').and.stub();
+      panel.tech = 'react' as any;
+      (panel as any).previewHostModes = { react: 'reload', vue: 'reload', angular: 'reload' };
+      panel.question = { id, tags: ['react'] } as any;
+      panel.starterFilesOverride = starters;
+      panel.solutionFilesMap = solution;
+      panel.initFromQuestion();
+      await until(() => Object.keys(panel.filesMap()).length > 0);
+      latestKey = (panel as any).storageKey(panel.question);
+      return panel;
+    }
+
+    /** Leaves the task and waits for the saves it started. */
+    async function leaveTask(panel: CodingFrameworkPanelComponent): Promise<void> {
+      panel.ngOnDestroy();
+      await Promise.all((panel as any).codeStore.bundleOpQueue.values());
+    }
+
+    async function clearDrafts(): Promise<void> {
+      const storage = new CodeStorageService();
+      if (latestKey) await storage.clearFrameworkAsync('react', latestKey);
+      await storage.clearFrameworkAsync('react', olderKey);
+      localStorage.removeItem(draftIndexKey(id));
+    }
+
+    beforeEach(clearDrafts);
+    afterEach(async () => {
+      opened.forEach((panel) => panel.ngOnDestroy());
+      opened = [];
+      await clearDrafts();
+    });
+
+    it('come back from the banner after the solution was edited and the page reloaded', async () => {
+      const first = await openTask();
+      first.onFrameworkCodeChange(app('Mine'));
+      first.applySolutionFiles();
+      first.onFrameworkCodeChange(app('Solution, edited'));
+      expect(first.canRevertToUserCode()).toBeTrue();
+      await leaveTask(first);
+
+      const second = await openTask();
+      // The whole solution is the draft now, with the file the starter did not have.
+      expect(second.filesMap()).toEqual({ ...solution, 'src/App.tsx': app('Solution, edited') });
+      await until(() => second.showRestoreBanner());
+      expect(second.canRevertToUserCode()).toBeTrue();
+      second.onFrameworkCodeChange(app('Edited once more'));
+      second.revertToUserCodeFromBanner();
+      expect(second.filesMap()).toEqual({ ...starters, 'src/App.tsx': app('Mine') });
+      await leaveTask(second);
+
+      const third = await openTask();
+      expect(third.filesMap()).toEqual({ ...starters, 'src/App.tsx': app('Mine') });
+      expect(third.canRevertToUserCode()).toBeFalse();
+    });
+
+    it('stay the draft while a solution is only looked at', async () => {
+      const first = await openTask();
+      first.onFrameworkCodeChange(app('Mine'));
+      first.applySolutionFiles();
+      await leaveTask(first);
+
+      const second = await openTask();
+      expect(second.filesMap()).toEqual({ ...starters, 'src/App.tsx': app('Mine') });
+      expect(second.canRevertToUserCode()).toBeFalse();
+    });
+
+    it('come back after the edited solution that a second solution replaced, one step at a time', async () => {
+      const first = await openTask();
+      first.onFrameworkCodeChange(app('Mine'));
+      first.applySolutionFiles();
+      first.onFrameworkCodeChange(app('An hour of work on the solution'));
+      first.dismissRestoreBanner();
+      await leaveTask(first);
+
+      const second = await openTask();
+      second.applySolutionFiles();
+      second.onFrameworkCodeChange(app('Solution again, edited'));
+      await leaveTask(second);
+
+      const third = await openTask();
+      third.revertToUserCodeFromBanner();
+      expect(third.editorContent()).toBe(app('An hour of work on the solution'));
+      expect(third.showRestoreBanner()).toBeTrue();
+      third.revertToUserCodeFromBanner();
+      expect(third.filesMap()).toEqual({ ...starters, 'src/App.tsx': app('Mine') });
+      expect(third.showRestoreBanner()).toBeFalse();
+    });
+
+    it('go with a reset', async () => {
+      const first = await openTask();
+      first.onFrameworkCodeChange(app('Mine'));
+      first.applySolutionFiles();
+      first.onFrameworkCodeChange(app('Solution, edited'));
+      await first.resetToStarter();
+      expect(first.canRevertToUserCode()).toBeFalse();
+      await leaveTask(first);
+
+      const second = await openTask();
+      expect(second.filesMap()).toEqual(starters);
+      expect(second.canRevertToUserCode()).toBeFalse();
+    });
+
+    it('stay with their own draft while an older one is open, and go when the older one is copied over it', async () => {
+      const storage = new CodeStorageService();
+      await storage.initFrameworkAsync(olderKey, 'react', starters, 'src/App.tsx');
+      await storage.saveFrameworkFileAsync(olderKey, 'react', 'src/App.tsx', app('Older draft'), { force: true });
+      const panel = await openTask();
+      panel.onFrameworkCodeChange(app('Mine'));
+      panel.applySolutionFiles();
+      panel.onFrameworkCodeChange(app('Solution, edited'));
+
+      await panel.openOlderDraft('spec-older');
+      expect(panel.editorContent()).toBe(app('Older draft'));
+      expect(panel.canRevertToUserCode()).toBeFalse();
+
+      panel.backToLatestDraft();
+      await until(() => panel.editorContent() === app('Solution, edited'));
+      expect(panel.canRevertToUserCode()).toBeTrue();
+
+      await panel.copyDraftIntoLatest('spec-older');
+      await until(() => panel.editorContent() === app('Older draft'));
+      expect(panel.canRevertToUserCode()).toBeFalse();
+    });
+
+    it('can still be asked for when the solution was loaded before the first preview was ready', async () => {
+      const firstPreview = deferred<string>();
+      previewBuilder.build.and.returnValue(firstPreview.promise);
+      const panel = await openTask();
+      panel.applySolutionFiles();
+      firstPreview.resolve('<!doctype html><html><body>starter</body></html>');
+      await flushMicrotasks();
+
+      expect(panel.editorContent()).toBe(app('Solution'));
+      expect(panel.viewingSolution()).toBeTrue();
+      expect(panel.showRestoreBanner()).toBeTrue();
+    });
   });
 
   it('persists an intentionally emptied framework file', fakeAsync(() => {
@@ -1242,4 +1400,9 @@ async function flushMicrotasks(count = 10): Promise<void> {
   for (let i = 0; i < count; i += 1) {
     await Promise.resolve();
   }
+}
+
+/** Waits for work that goes through IndexedDB. The suite's own time limit ends a wait that never comes true. */
+async function until(condition: () => boolean): Promise<void> {
+  while (!condition()) await new Promise((resolve) => setTimeout(resolve, 5));
 }

@@ -62,6 +62,21 @@ describe('LoginRequiredDialogComponent', () => {
     });
   });
 
+  it('tells its page when an account was chosen, before leaving, and not when it was closed', () => {
+    const order: string[] = [];
+    component.authChosen.subscribe(() => order.push('chosen'));
+    (router.navigate as jasmine.Spy).and.callFake(async () => { order.push('left'); return true; });
+    auth.oauthStart.and.callFake(() => { order.push('left'); });
+
+    component.onVisibleChange(false);
+    expect(order).toEqual([]);
+
+    component.choose('sign_up');
+    component.choose('login');
+    component.chooseOAuth('google');
+    expect(order).toEqual(['chosen', 'left', 'chosen', 'left', 'chosen', 'left']);
+  });
+
   it('offers direct provider and email actions only when the v2 input is enabled', () => {
     fixture.componentRef.setInput('directAuthActions', true);
     fixture.componentRef.setInput('context', 'pricing_checkout');

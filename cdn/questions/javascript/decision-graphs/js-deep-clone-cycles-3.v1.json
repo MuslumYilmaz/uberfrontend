@@ -63,7 +63,7 @@
             "lineEnd": 10,
             "snippet": "seen.set(v, out);"
           },
-          "why": "This prevents infinite recursion for self-references like obj.self = obj.",
+          "why": "This prevents infinite recursion for self-references like obj.self = obj. The clone's `self` then points to the clone, not back to the original.",
           "alternative": "Set cache after child cloning finishes.",
           "tradeoff": "Order is subtle, but this is the safe way for cyclic graphs."
         },

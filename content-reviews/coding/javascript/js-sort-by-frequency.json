@@ -1,0 +1,56 @@
+{
+  "id": "js-sort-by-frequency",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "1727d57e7c8a2015de438f4697e46fd00ac4a3fa8ebda8bdfdf3653098a200fb",
+  "pageHash": "6cd8786eca3435432877305aedc99ba8f2fd6246e49e6b4f17013a41ad19f5ae",
+  "checksHash": "0971ed15ceae5a287e0e9da27ee3fa3d6e34f46958a9287f36f8de2b7092b139",
+  "reviewedAt": "2026-12-27",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 12,
+      "passedAllChecks": 12
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Two wrong solutions pass. One keeps its last result for each array and compares the joined text, so it misses a change of the number 7 to the string '7' in the same place (a4-19). The other one puts '__' in front of every value that is not a string, so the string '__7' counts as the number 7 (a4-20). No list of test strings could hold every such prefix.",
+    "C3": "The speed checks use the real clock. The page asks for a tenth of a second for 50,000 items, and a check fails only above half a second. With four busy loops beside four test runs, 60 runs of right answers had no failed test. The check for the unchanged array stops at a shorter length on a slow computer; it is weaker there, but never wrong."
+  }
+}

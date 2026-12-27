@@ -198,6 +198,16 @@
             >
               {{ ctaLabel() }}
             </a>
+
+            <button
+              *ngIf="isAuthenticatedUi()"
+              type="button"
+              class="famh-mobile-link famh-mobile-logout"
+              data-testid="marketing-header-mobile-logout"
+              (click)="logout()"
+            >
+              Log out
+            </button>
           </div>
         </div>
       </div>

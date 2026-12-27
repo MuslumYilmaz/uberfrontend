@@ -645,7 +645,8 @@
     "type": "coding",
     "technology": "css",
     "companies": ["xai",
-      "gitlab"
+      "gitlab",
+      "ibm"
     ],
     "sources": [
       {
@@ -3357,6 +3358,1642 @@
     "seo": {
       "title": "Center a Div of Unknown Size: CSS Interview Exercise",
       "description": "Practice CSS centering: put boxes of any size in the middle, across and down, with a long text that wraps and a box that is taller than its container."
+    }
+  },
+  {
+    "id": "css-style-given-page",
+    "title": "CSS Coding Test: Style a Given Page to Meet Eight Conditions",
+    "type": "coding",
+    "technology": "css",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 30,
+    "tags": [
+      "css",
+      "layout",
+      "responsive",
+      "flexbox",
+      "grid",
+      "positioning",
+      "focus"
+    ],
+    "companies": [
+      "ibm"
+    ],
+    "description": {
+      "summary": "As in a CSS coding test, the page is given, and a list says what your CSS has to do. The page belongs to Second Spin, a repair cafe: a header with three links, three cards, two lists and a footer. Write the CSS until the page meets all eight conditions. The HTML does not change.",
+      "specs": {
+        "practice": [
+          "Turning written conditions into CSS",
+          "A header that stays in view",
+          "Columns that depend on the width of the window",
+          "Checking a page as its visitors use it"
+        ],
+        "requirements": [
+          "Write CSS only, below the given rules. The HTML stays as it is. Your rules may overwrite a given one.",
+          "Condition 1, width: every `.inner` is 960px wide, or as wide as a smaller window allows, and stands in the middle. The given 20px on the left and on the right stay free. The boxes `.site-header` and `.site-footer` reach both edges of the window.",
+          "Condition 2, header and footer: each of them is 64px high, with everything on one line. The given boxes on this line are 40px high, so 12px stay free above and below them. `Second Spin` and the address start at the left end of `.inner`. `Rules` and `Contact` end at its right end. The links keep their given widths, and the space between them is up to you. This is true in every window that is 400px wide or wider.",
+          "Condition 3, scrolling: the header stays at the top edge of the window while the page scrolls, and nothing covers it. When the page is not scrolled, the first heading is 24px below the header, as given. The labels, such as `Table 1`, stay in the corners of their cards, every link can still be clicked, and nothing is too wide for a window of 375px.",
+          "Condition 4, wide windows: when the window is 720px wide or wider, the three cards stand beside each other and start at the same height. They are equally wide, with 24px of space between them, and together they fill the width of `.inner`.",
+          "Condition 5, card links: when the cards stand beside each other, their links start at the same height, below the longest text. This stays true when somebody makes a text longer or shorter, and no text is cut off.",
+          "Condition 6, narrow windows: when the window is narrower than 720px, the cards stand one below the other, with 16px of space between them. Each card is as wide as `.inner`.",
+          "Condition 7, keyboard: every link on the page gets a solid outline in `#dd6b20` when it has the keyboard focus, 3px wide, with 2px of space between it and the link. Nothing cuts the outline off. Without the focus, a link has no outline, not even a transparent one. How a link looks under the mouse is up to you.",
+          "Condition 8, jumps: a click on a link in the header goes to its part of the page immediately, without smooth scrolling. The whole heading of this part is then visible below the header. The space above the headings stays as it is, before and after the click."
+        ],
+        "expectedBehaviorIntro": "When you are done:",
+        "expectedBehavior": [
+          "In a wide window, `Second Spin`, the headings, the first card and the address start on one vertical line.",
+          "Make the window narrower than 720px: three columns turn into one.",
+          "Scroll down: the cards disappear behind the header, and the header does not move.",
+          "Press Tab again and again: the outline goes from link to link.",
+          "Click `Dates`: you can read the heading `When we open`."
+        ],
+        "implementationNotes": [
+          "The checks measure the boxes in windows that are 375, 400, 718, 720, 970, 1100 and 1280 pixels wide. Any CSS that gives the right result passes.",
+          "There is one check for each condition, and one more for the conditions 1 and 4 in a window that is 970 pixels wide. The last check measures the finished page once more, in a window that is 1100 pixels wide.",
+          "The checks also change some texts, to see whether your rules still work.",
+          "Let the window scroll, not a box inside the page. Give `html` no margin, because the checks measure from its corner.",
+          "Set no `overflow` on the boxes around the links in the header and in the footer. The checks take every such box for one that cuts the outline off.",
+          "Do not write the focus style with `&` inside another rule. The checks cannot see it there."
+        ],
+        "commonMistakes": [
+          "Looking at the page only before it scrolls. Scroll slowly from the start to the end, and watch the header.",
+          "Using a number that fits the texts of today or one window. The next text is longer, and the next window is narrower or wider.",
+          "Reading a limit carelessly. A window that is exactly 720px wide already counts as wide."
+        ],
+        "interviewExplanation": "Read all conditions before you write the first rule, and start with the ones that give the page its shape: width, header, cards. After each rule, look again at the conditions that you have already met, because a new rule can break an old one. Say which condition took you the longest, and how you noticed the mistake.",
+        "testingChecklist": [
+          "Drag the line between the editors and the preview until the preview is wider than 720px, and then back.",
+          "Put a much longer text into one card for a moment. The three links still start at the same height.",
+          "Click `Tables`, `Dates` and `Rules`. After each click, compare the heading with the lower edge of the header.",
+          "Click into the green header and press Tab until you reach `Contact`. Look at all four sides of each outline. In Safari, press Option and Tab together."
+        ]
+      },
+      "arguments": [
+        {
+          "name": ".inner",
+          "type": "box",
+          "desc": "Holds the content of the header, of the main part and of the footer."
+        },
+        {
+          "name": ".cards",
+          "type": "container",
+          "desc": "Holds the three cards."
+        },
+        {
+          "name": ".card-link",
+          "type": "link",
+          "desc": "The last element of each card."
+        },
+        {
+          "name": ".part",
+          "type": "section",
+          "desc": "A part of the page. The links in the header go to the parts that have an `id`."
+        }
+      ],
+      "returns": {
+        "type": "style",
+        "desc": "CSS with which the given page meets all eight conditions."
+      },
+      "examples": [
+        "All numbers here are for windows without a scroll bar. A scroll bar of 15px takes 15px away from the page.",
+        "Window 1280px wide: every `.inner` starts 160px from the left edge and is 960px wide. Each card is 304px wide.",
+        "Window 970px wide: every `.inner` is 930px wide, because 20px stay free on each side. Each card is 294px wide.",
+        "Window 720px wide: three cards, each about 211px wide, with 24px of space between them.",
+        "Window 718px wide: one column. Each card is 678px wide, with 16px of space below the first two.",
+        "Window 400px wide: `Rules` and `Contact` both end 20px from the right edge."
+      ]
+    },
+    "web": {
+      "starterHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Second Spin repair cafe</title>\n</head>\n<body id=\"start\">\n  <header class=\"site-header\">\n    <div class=\"inner\">\n      <a class=\"logo\" href=\"#start\">Second Spin</a>\n      <nav class=\"links\" aria-label=\"On this page\">\n        <a href=\"#tables\">Tables</a>\n        <a href=\"#dates\">Dates</a>\n        <a href=\"#rules\">Rules</a>\n      </nav>\n    </div>\n  </header>\n\n  <main class=\"site-main\">\n    <div class=\"inner\">\n      <section class=\"part\">\n        <h1>Bring it broken, take it home working</h1>\n        <p>Second Spin is the repair cafe in the old tram depot. Our helpers know about wheels, wires and thread. You hold the screwdriver, and they show you where it goes.</p>\n      </section>\n\n      <section class=\"part\" id=\"tables\">\n        <h2>Three repair tables</h2>\n        <div class=\"cards\">\n          <article class=\"card\">\n            <span class=\"tag\">Table 1</span>\n            <h3>Bikes</h3>\n            <p>Flat tires, loose chains and brakes that squeak.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a bike</a>\n          </article>\n          <article class=\"card\">\n            <span class=\"tag\">Table 2</span>\n            <h3>Lamps</h3>\n            <p>We look at the plug, the cable and the switch first, because the bulb is almost never the problem. Bring the bulb too. Then you can see your lamp shine before you carry it home.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a lamp</a>\n          </article>\n          <article class=\"card\">\n            <span class=\"tag\">Table 3</span>\n            <h3>Clothes</h3>\n            <p>Zippers, buttons and torn pockets. We have two sewing machines and thread in forty colors.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a jacket</a>\n          </article>\n        </div>\n      </section>\n\n      <section class=\"part\" id=\"dates\">\n        <h2>When we open</h2>\n        <ul>\n          <li>First Saturday of the month: bikes and lamps, 10:00 to 14:00.</li>\n          <li>Third Saturday of the month: all three tables, 10:00 to 16:00.</li>\n          <li>August: closed, because the depot gets a new roof.</li>\n        </ul>\n      </section>\n\n      <section class=\"part\" id=\"rules\">\n        <h2>House rules</h2>\n        <ul>\n          <li>Repairs are free. If you liked the help, put something into the box at the door.</li>\n          <li>You stay and work along. You cannot leave a thing here and pick it up later.</li>\n          <li>One thing per visit, so that everyone gets a turn before we close.</li>\n          <li>Sometimes a part is missing. We write its name down for you, and you bring it next time.</li>\n          <li>No microwave ovens and no engines. They are dangerous even when they are switched off.</li>\n          <li>Coffee is ready at ten. The cake depends on who baked the day before.</li>\n        </ul>\n      </section>\n    </div>\n  </main>\n\n  <footer class=\"site-footer\">\n    <div class=\"inner\">\n      <p class=\"address\">Depot, Weaver Street 8</p>\n      <a class=\"contact\" href=\"mailto:hello@second-spin.example\">Contact</a>\n    </div>\n  </footer>\n</body>\n</html>\n",
+      "starterCss": "/* Given: colors, text and spacing. Leave these rules as they are. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #25302d;\n  background: #ffffff;\n}\n\nh1 {\n  margin: 0 0 12px;\n  font-size: 32px;\n  line-height: 40px;\n}\n\nh2 {\n  margin: 0 0 16px;\n  font-size: 24px;\n  line-height: 32px;\n}\n\nh3 {\n  margin: 0 0 8px;\n  font-size: 20px;\n  line-height: 28px;\n}\n\np {\n  max-width: 640px;\n  margin: 0;\n}\n\nul {\n  margin: 0;\n  padding-left: 20px;\n}\n\nli {\n  margin-bottom: 8px;\n}\n\n.site-header,\n.site-main,\n.site-footer {\n  padding: 0 20px;\n}\n\n.site-header,\n.site-footer {\n  color: #ffffff;\n  background: #17403a;\n}\n\n/* Header and footer are 64px high, and everything in them is 40px high. */\n.site-header .inner,\n.site-footer .inner {\n  min-height: 64px;\n}\n\n.logo,\n.links a,\n.address,\n.contact {\n  display: inline-block;\n  height: 40px;\n  line-height: 40px;\n  white-space: nowrap;\n}\n\n.site-header a,\n.site-footer a {\n  color: #ffffff;\n  text-decoration: none;\n}\n\n.logo {\n  font-weight: 700;\n}\n\n.links a {\n  width: 56px;\n  text-align: right;\n}\n\n.contact {\n  width: 88px;\n  text-align: right;\n}\n\n.part {\n  padding: 24px 0;\n}\n\n.card {\n  position: relative;\n  padding: 20px;\n  border: 1px solid #c9d3cd;\n  background: #f3f6f1;\n}\n\n.tag {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  font-size: 14px;\n  line-height: 28px;\n  color: #44524e;\n}\n\n.card p {\n  margin-bottom: 16px;\n}\n\n.card-link {\n  color: #17403a;\n  font-weight: 600;\n}\n\n/* TODO condition 1, width: at most 960px, in the middle of the window. */\n\n/* TODO condition 2, header and footer: everything on one line, from the left end to the right end. */\n\n/* TODO condition 3, scrolling: the header stays at the top edge of the window. */\n\n/* TODO condition 4, wide windows: three equal cards beside each other. */\n\n/* TODO condition 5, card links: at the same height. */\n\n/* TODO condition 6, narrow windows: the cards one below the other. */\n\n/* TODO condition 7, keyboard: an outline around the link that has the focus. */\n\n/* TODO condition 8, jumps: the whole heading visible below the header. */\n"
+    },
+    "decisionGraphAsset": "assets/questions/css/decision-graphs/css-style-given-page.v1.json",
+    "solutionBlock": {
+      "overview": "Each condition needs only a few lines. A limit and auto margins set the width, flexbox puts the items of the header and of the footer on one line each, and a grid makes the columns. Three conditions are easy to miss, because the page looks finished without them: 3, 5 and 8. Look at them again with a page that is scrolled, with a longer text in one card, and with a click on `Dates`.\n\nIn condition 3, the cards are painted over the header while you scroll, unless the header has a `z-index` of 1 or more. In condition 5, the links only start at the same height when the free space of each card goes above its link. And in condition 8, a jump scrolls a part to the top edge of the window, where the header covers its heading, so the browser has to stop at least 64px earlier.\n\n### Where each condition goes wrong\n- **Condition 1.** With `width: 960px` the page is too wide for every smaller window. A limit on `.site-header` cuts off the green background, so the limit belongs on `.inner`.\n- **Condition 2.** Without `align-items: center`, everything sticks to the top of the 64px. With 12px of padding around the given 64px, the header gets 88px high. A left margin in px that pushes the links to the right end is only right for one window. With `flex: 1` on the address, `Contact` stops too early in a wide window, because a given rule limits every `p` to 640px.\n- **Condition 3.** `position: sticky` does nothing without `top`. `position: fixed` covers the start of the page until something keeps 64px free.\n- **Conditions 4 and 6.** `min-width: 720px` and `max-width: 720px` both include 720px, but at 720px the three columns have to be there. `width < 720px` is the opposite of `min-width: 720px`, `max-width: 720px` is not.\n- **Condition 5.** A height or a `min-height` for the texts works until somebody writes a longer one.\n- **Condition 7.** `:hover` does not help people who use the keyboard. The color matters too: this orange has a contrast of more than 3 to 1 on the white page, on the light cards and on the green header.\n- **Condition 8.** `scroll-padding-top` belongs on `html`, because the window scrolls. On `body` it does nothing. `scroll-margin-top` belongs on the element that the link points to. Here this is the part, and not the heading in it.",
+      "approaches": [
+        {
+          "title": "Approach 1: flexbox for the lines, a grid for the cards, a sticky header",
+          "decisionGraphKey": "approach1",
+          "prose": "1. `max-width: 960px` is a limit, so a smaller window still gets a smaller page. `margin: 0 auto` shares the rest of the window left and right.\n2. The header and the footer hold two items each. `justify-content: space-between` puts all free space between them, and `align-items: center` puts both in the middle of the 64px.\n3. A sticky header keeps its place in the page, so it covers nothing at the start. It stops at `top: 0`. The cards have `position: relative`. When two positioned boxes have no `z-index`, the later one is painted over the earlier one, so the header needs `z-index: 1`.\n4. One column is the basis. The media query adds two more, from exactly 720px on.\n5. The grid makes all cards of a row equally high. Each card is a flex column, and `margin-top: auto` takes all free space above the link, so the link stands at the lower end of its card. `align-items: flex-start` keeps the link as wide as its text.\n6. `:focus-visible` matches when the browser thinks that the visitor needs to see the focus, for example after the Tab key.\n7. A click on `Dates` scrolls the part `#dates` to the top edge of the window. With `scroll-padding-top: 72px` on `html`, the browser stops 72px earlier. 64px of them are for the header. The other 8px are for the outline, because the Tab key scrolls too, and without them the header could cover the upper side of an outline.",
+          "codeHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Second Spin repair cafe</title>\n</head>\n<body id=\"start\">\n  <header class=\"site-header\">\n    <div class=\"inner\">\n      <a class=\"logo\" href=\"#start\">Second Spin</a>\n      <nav class=\"links\" aria-label=\"On this page\">\n        <a href=\"#tables\">Tables</a>\n        <a href=\"#dates\">Dates</a>\n        <a href=\"#rules\">Rules</a>\n      </nav>\n    </div>\n  </header>\n\n  <main class=\"site-main\">\n    <div class=\"inner\">\n      <section class=\"part\">\n        <h1>Bring it broken, take it home working</h1>\n        <p>Second Spin is the repair cafe in the old tram depot. Our helpers know about wheels, wires and thread. You hold the screwdriver, and they show you where it goes.</p>\n      </section>\n\n      <section class=\"part\" id=\"tables\">\n        <h2>Three repair tables</h2>\n        <div class=\"cards\">\n          <article class=\"card\">\n            <span class=\"tag\">Table 1</span>\n            <h3>Bikes</h3>\n            <p>Flat tires, loose chains and brakes that squeak.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a bike</a>\n          </article>\n          <article class=\"card\">\n            <span class=\"tag\">Table 2</span>\n            <h3>Lamps</h3>\n            <p>We look at the plug, the cable and the switch first, because the bulb is almost never the problem. Bring the bulb too. Then you can see your lamp shine before you carry it home.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a lamp</a>\n          </article>\n          <article class=\"card\">\n            <span class=\"tag\">Table 3</span>\n            <h3>Clothes</h3>\n            <p>Zippers, buttons and torn pockets. We have two sewing machines and thread in forty colors.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a jacket</a>\n          </article>\n        </div>\n      </section>\n\n      <section class=\"part\" id=\"dates\">\n        <h2>When we open</h2>\n        <ul>\n          <li>First Saturday of the month: bikes and lamps, 10:00 to 14:00.</li>\n          <li>Third Saturday of the month: all three tables, 10:00 to 16:00.</li>\n          <li>August: closed, because the depot gets a new roof.</li>\n        </ul>\n      </section>\n\n      <section class=\"part\" id=\"rules\">\n        <h2>House rules</h2>\n        <ul>\n          <li>Repairs are free. If you liked the help, put something into the box at the door.</li>\n          <li>You stay and work along. You cannot leave a thing here and pick it up later.</li>\n          <li>One thing per visit, so that everyone gets a turn before we close.</li>\n          <li>Sometimes a part is missing. We write its name down for you, and you bring it next time.</li>\n          <li>No microwave ovens and no engines. They are dangerous even when they are switched off.</li>\n          <li>Coffee is ready at ten. The cake depends on who baked the day before.</li>\n        </ul>\n      </section>\n    </div>\n  </main>\n\n  <footer class=\"site-footer\">\n    <div class=\"inner\">\n      <p class=\"address\">Depot, Weaver Street 8</p>\n      <a class=\"contact\" href=\"mailto:hello@second-spin.example\">Contact</a>\n    </div>\n  </footer>\n</body>\n</html>\n",
+          "codeCss": "/* Given: colors, text and spacing. Leave these rules as they are. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #25302d;\n  background: #ffffff;\n}\n\nh1 {\n  margin: 0 0 12px;\n  font-size: 32px;\n  line-height: 40px;\n}\n\nh2 {\n  margin: 0 0 16px;\n  font-size: 24px;\n  line-height: 32px;\n}\n\nh3 {\n  margin: 0 0 8px;\n  font-size: 20px;\n  line-height: 28px;\n}\n\np {\n  max-width: 640px;\n  margin: 0;\n}\n\nul {\n  margin: 0;\n  padding-left: 20px;\n}\n\nli {\n  margin-bottom: 8px;\n}\n\n.site-header,\n.site-main,\n.site-footer {\n  padding: 0 20px;\n}\n\n.site-header,\n.site-footer {\n  color: #ffffff;\n  background: #17403a;\n}\n\n/* Header and footer are 64px high, and everything in them is 40px high. */\n.site-header .inner,\n.site-footer .inner {\n  min-height: 64px;\n}\n\n.logo,\n.links a,\n.address,\n.contact {\n  display: inline-block;\n  height: 40px;\n  line-height: 40px;\n  white-space: nowrap;\n}\n\n.site-header a,\n.site-footer a {\n  color: #ffffff;\n  text-decoration: none;\n}\n\n.logo {\n  font-weight: 700;\n}\n\n.links a {\n  width: 56px;\n  text-align: right;\n}\n\n.contact {\n  width: 88px;\n  text-align: right;\n}\n\n.part {\n  padding: 24px 0;\n}\n\n.card {\n  position: relative;\n  padding: 20px;\n  border: 1px solid #c9d3cd;\n  background: #f3f6f1;\n}\n\n.tag {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  font-size: 14px;\n  line-height: 28px;\n  color: #44524e;\n}\n\n.card p {\n  margin-bottom: 16px;\n}\n\n.card-link {\n  color: #17403a;\n  font-weight: 600;\n}\n\n/* Condition 1: a limit, so smaller windows get a smaller page. The auto margins share the rest of the window. */\n.inner {\n  max-width: 960px;\n  margin: 0 auto;\n}\n\n/* Condition 2: all free space goes between the two items, and both stand in the middle of the 64px. */\n.site-header .inner,\n.site-footer .inner {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n/* Condition 3: the header keeps its place in the page and stops at the top edge. The z-index puts it in front of the cards. */\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n}\n\n/* Condition 6: one column is the basis. */\n.cards {\n  display: grid;\n  gap: 16px;\n}\n\n/* Condition 4: three equal columns, from exactly 720px on. */\n@media (min-width: 720px) {\n  .cards {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 24px;\n  }\n}\n\n/* Condition 5: the cards of a row are equally high. The auto margin takes the free space above the link. */\n.card {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n}\n\n.card-link {\n  margin-top: auto;\n}\n\n/* Condition 7: one rule for every link on the page. */\na:focus-visible {\n  outline: 3px solid #dd6b20;\n  outline-offset: 2px;\n}\n\n/* Condition 8: the browser stops 72px earlier when it scrolls to something: 64px for the header and 8px for the outline of a link with the focus. */\nhtml {\n  scroll-padding-top: 72px;\n}\n"
+        },
+        {
+          "title": "Approach 2: a fixed header, and rows that all cards share",
+          "prose": "Every condition has other tools too. Some of them change what you have to watch:\n1. `position: fixed` takes the header out of the page. The page would start under it, so `padding-top: 64px` on `body` keeps its place free. Now the height of the header stands in two rules, and in a third one for the jumps. In return, the header does not leave with its parent. A sticky header only stays as long as its parent is in view.\n2. Each card covers three rows of the outer grid, and with `subgrid` its heading, its text and its link use these rows. The row of the texts is as high as the longest text, so all links start at the same height. When one heading needs two lines, the texts still start at the same height. In approach 1 they do not. All current browsers know `subgrid`, but only since 2023.\n3. `scroll-margin-top` belongs to the element that the browser scrolls to, so every part can have its own number. But the browser also scrolls when the Tab key moves the focus. Without the rule for `.card-link`, a link with the focus can stay behind the header. `scroll-padding-top` covers all of this with one rule, also for parts that somebody adds later.\n4. `min(100%, 960px)`, the columns `1fr auto` and `width >= 720px` say the same as the rules of approach 1.",
+          "codeHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Second Spin repair cafe</title>\n</head>\n<body id=\"start\">\n  <header class=\"site-header\">\n    <div class=\"inner\">\n      <a class=\"logo\" href=\"#start\">Second Spin</a>\n      <nav class=\"links\" aria-label=\"On this page\">\n        <a href=\"#tables\">Tables</a>\n        <a href=\"#dates\">Dates</a>\n        <a href=\"#rules\">Rules</a>\n      </nav>\n    </div>\n  </header>\n\n  <main class=\"site-main\">\n    <div class=\"inner\">\n      <section class=\"part\">\n        <h1>Bring it broken, take it home working</h1>\n        <p>Second Spin is the repair cafe in the old tram depot. Our helpers know about wheels, wires and thread. You hold the screwdriver, and they show you where it goes.</p>\n      </section>\n\n      <section class=\"part\" id=\"tables\">\n        <h2>Three repair tables</h2>\n        <div class=\"cards\">\n          <article class=\"card\">\n            <span class=\"tag\">Table 1</span>\n            <h3>Bikes</h3>\n            <p>Flat tires, loose chains and brakes that squeak.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a bike</a>\n          </article>\n          <article class=\"card\">\n            <span class=\"tag\">Table 2</span>\n            <h3>Lamps</h3>\n            <p>We look at the plug, the cable and the switch first, because the bulb is almost never the problem. Bring the bulb too. Then you can see your lamp shine before you carry it home.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a lamp</a>\n          </article>\n          <article class=\"card\">\n            <span class=\"tag\">Table 3</span>\n            <h3>Clothes</h3>\n            <p>Zippers, buttons and torn pockets. We have two sewing machines and thread in forty colors.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a jacket</a>\n          </article>\n        </div>\n      </section>\n\n      <section class=\"part\" id=\"dates\">\n        <h2>When we open</h2>\n        <ul>\n          <li>First Saturday of the month: bikes and lamps, 10:00 to 14:00.</li>\n          <li>Third Saturday of the month: all three tables, 10:00 to 16:00.</li>\n          <li>August: closed, because the depot gets a new roof.</li>\n        </ul>\n      </section>\n\n      <section class=\"part\" id=\"rules\">\n        <h2>House rules</h2>\n        <ul>\n          <li>Repairs are free. If you liked the help, put something into the box at the door.</li>\n          <li>You stay and work along. You cannot leave a thing here and pick it up later.</li>\n          <li>One thing per visit, so that everyone gets a turn before we close.</li>\n          <li>Sometimes a part is missing. We write its name down for you, and you bring it next time.</li>\n          <li>No microwave ovens and no engines. They are dangerous even when they are switched off.</li>\n          <li>Coffee is ready at ten. The cake depends on who baked the day before.</li>\n        </ul>\n      </section>\n    </div>\n  </main>\n\n  <footer class=\"site-footer\">\n    <div class=\"inner\">\n      <p class=\"address\">Depot, Weaver Street 8</p>\n      <a class=\"contact\" href=\"mailto:hello@second-spin.example\">Contact</a>\n    </div>\n  </footer>\n</body>\n</html>\n",
+          "codeCss": "/* Given: colors, text and spacing. Leave these rules as they are. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #25302d;\n  background: #ffffff;\n}\n\nh1 {\n  margin: 0 0 12px;\n  font-size: 32px;\n  line-height: 40px;\n}\n\nh2 {\n  margin: 0 0 16px;\n  font-size: 24px;\n  line-height: 32px;\n}\n\nh3 {\n  margin: 0 0 8px;\n  font-size: 20px;\n  line-height: 28px;\n}\n\np {\n  max-width: 640px;\n  margin: 0;\n}\n\nul {\n  margin: 0;\n  padding-left: 20px;\n}\n\nli {\n  margin-bottom: 8px;\n}\n\n.site-header,\n.site-main,\n.site-footer {\n  padding: 0 20px;\n}\n\n.site-header,\n.site-footer {\n  color: #ffffff;\n  background: #17403a;\n}\n\n/* Header and footer are 64px high, and everything in them is 40px high. */\n.site-header .inner,\n.site-footer .inner {\n  min-height: 64px;\n}\n\n.logo,\n.links a,\n.address,\n.contact {\n  display: inline-block;\n  height: 40px;\n  line-height: 40px;\n  white-space: nowrap;\n}\n\n.site-header a,\n.site-footer a {\n  color: #ffffff;\n  text-decoration: none;\n}\n\n.logo {\n  font-weight: 700;\n}\n\n.links a {\n  width: 56px;\n  text-align: right;\n}\n\n.contact {\n  width: 88px;\n  text-align: right;\n}\n\n.part {\n  padding: 24px 0;\n}\n\n.card {\n  position: relative;\n  padding: 20px;\n  border: 1px solid #c9d3cd;\n  background: #f3f6f1;\n}\n\n.tag {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  font-size: 14px;\n  line-height: 28px;\n  color: #44524e;\n}\n\n.card p {\n  margin-bottom: 16px;\n}\n\n.card-link {\n  color: #17403a;\n  font-weight: 600;\n}\n\n/* Condition 1: the smaller of the two widths counts. */\n.inner {\n  width: min(100%, 960px);\n  margin-inline: auto;\n}\n\n/* Condition 2: the first column takes the free space, the second one is as wide as its content. The name of the cafe gets no wider than its text. */\n.site-header .inner,\n.site-footer .inner {\n  display: grid;\n  grid-template-columns: 1fr auto;\n  align-items: center;\n  justify-items: start;\n}\n\n/* Condition 3: a fixed header has no place in the page any more, so the padding keeps 64px free for it. */\n.site-header {\n  position: fixed;\n  inset: 0 0 auto;\n  z-index: 1;\n}\n\nbody {\n  padding-top: 64px;\n}\n\n/* Condition 6: one column is the basis. */\n.cards {\n  display: grid;\n  gap: 16px;\n}\n\n/* Conditions 4 and 5: three columns, and three rows that all cards share, for the headings, the texts and the links. */\n@media (width >= 720px) {\n  .cards {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 0 24px;\n  }\n\n  .card {\n    display: grid;\n    grid-row: span 3;\n    grid-template-rows: subgrid;\n    justify-items: start;\n  }\n}\n\n/* Condition 7: one rule for every link on the page. */\na:focus-visible {\n  outline: 3px solid #dd6b20;\n  outline-offset: 2px;\n}\n\n/* Condition 8: every part asks for 64px of space above it when the browser scrolls to it. The Tab key scrolls too, so the links in the cards ask for the 64px and for the room of their outline. */\n.part {\n  scroll-margin-top: 64px;\n}\n\n.card-link {\n  scroll-margin-top: 72px;\n}\n"
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "`height: 100%` on `html` and `body` makes the body only as high as the window. The sticky header then leaves together with the body, as soon as you have scrolled by about one window height.",
+          "`overflow: hidden` or `overflow: auto` on a box around a sticky element makes it stick to this box, and no longer to the window. `body` alone is an exception, because the browser passes its `overflow` on to the window. With `html, body { overflow-x: hidden }`, the header scrolls away.",
+          "A `transform` or a `filter` on `body` makes a fixed header scroll away with the page.",
+          "Grids and flex columns stretch a link to the full width. Then the empty space beside the text reacts to a click too, and the outline runs across it. `justify-items: start` or `align-items: flex-start` keeps the link as wide as its text.",
+          "`flex: 1 1 auto` starts from the length of the texts, so the three cards do not get the same width. `flex: 1` starts from 0.",
+          "More `padding-top` on the parts also moves the headings out from under the header, but it leaves big gaps on the page."
+        ],
+        "edgeCases": [
+          "A long word, such as a web address, makes a column of `1fr` wider than the other two. `minmax(0, 1fr)` keeps them equal, and with `overflow-wrap: anywhere` the word can break.",
+          "When little content follows the last part, the browser cannot scroll this part up to the header. Its heading is visible, but further down.",
+          "When the header gets higher, for example because its links need two lines, 64px is no longer right for the jumps. Keep the number in one custom property, and use it in all rules that need it.",
+          "A window can be 719.2px wide when the screen is scaled. `max-width: 719px` does not match there, and `min-width: 720px` does not either. `width < 720px` has no such gap."
+        ],
+        "techniques": [
+          "Auto margins take the free space in their direction. Left and right they center a box, and above the last item of a flex column they push it down.",
+          "A media query with `min-width` includes the number itself.",
+          "`scroll-padding` belongs to the box that scrolls, and `scroll-margin` to the element that it scrolls to."
+        ]
+      },
+      "followUp": [
+        "How do you add smooth scrolling? Set `scroll-behavior: smooth` on `html`, inside `@media (prefers-reduced-motion: no-preference)`. Visitors who have asked their system for less motion then still jump at once.",
+        "What happens with a fourth card? In approach 1, the grid puts it into a second row, 24px below the first one, because `gap` counts in both directions. In approach 2, the space between the rows is 0, so the second row of cards needs a margin above it.",
+        "Can the cards change their number of columns without a media query? Yes, with `repeat(auto-fit, minmax(240px, 1fr))`. The grid then adds a column as soon as there is room for it. This does not meet conditions 4 and 6: in a window of 720px there is only room for two such columns.",
+        "Why `:focus-visible` and not `:focus`? `:focus` also matches when somebody uses the mouse. On this page the outline then flashes up with every click on a link, and a button would even keep it. With `:focus-visible`, the browser decides, and a click on a link or a button shows no outline.",
+        "How would you check such conditions in a project? With a browser test that opens the page at a few widths and compares boxes. For condition 5, `getBoundingClientRect().top` has to be the same for the three links. Then the test makes one text longer and compares again."
+      ],
+      "relatedLinks": [
+        {
+          "title": "Review why position: sticky can fail",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-position-sticky-not-working"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Review how z-index works",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-z-index"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Review when to use grid and when flexbox",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-grid-vs-flexbox"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Practice a navbar with flexbox",
+          "route": [
+            "/",
+            "css",
+            "coding",
+            "css-flexbox-navbar"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Practice a card gallery with grid",
+          "route": [
+            "/",
+            "css",
+            "coding",
+            "css-grid-card-gallery"
+          ],
+          "label": "CSS"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN: position",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position"
+        },
+        {
+          "title": "MDN: scroll-padding-top",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-top"
+        },
+        {
+          "title": "MDN: scroll-margin-top",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-top"
+        },
+        {
+          "title": "MDN: :focus-visible",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible"
+        },
+        {
+          "title": "MDN: subgrid",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid"
+        }
+      ]
+    },
+    "webSolutionHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Second Spin repair cafe</title>\n</head>\n<body id=\"start\">\n  <header class=\"site-header\">\n    <div class=\"inner\">\n      <a class=\"logo\" href=\"#start\">Second Spin</a>\n      <nav class=\"links\" aria-label=\"On this page\">\n        <a href=\"#tables\">Tables</a>\n        <a href=\"#dates\">Dates</a>\n        <a href=\"#rules\">Rules</a>\n      </nav>\n    </div>\n  </header>\n\n  <main class=\"site-main\">\n    <div class=\"inner\">\n      <section class=\"part\">\n        <h1>Bring it broken, take it home working</h1>\n        <p>Second Spin is the repair cafe in the old tram depot. Our helpers know about wheels, wires and thread. You hold the screwdriver, and they show you where it goes.</p>\n      </section>\n\n      <section class=\"part\" id=\"tables\">\n        <h2>Three repair tables</h2>\n        <div class=\"cards\">\n          <article class=\"card\">\n            <span class=\"tag\">Table 1</span>\n            <h3>Bikes</h3>\n            <p>Flat tires, loose chains and brakes that squeak.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a bike</a>\n          </article>\n          <article class=\"card\">\n            <span class=\"tag\">Table 2</span>\n            <h3>Lamps</h3>\n            <p>We look at the plug, the cable and the switch first, because the bulb is almost never the problem. Bring the bulb too. Then you can see your lamp shine before you carry it home.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a lamp</a>\n          </article>\n          <article class=\"card\">\n            <span class=\"tag\">Table 3</span>\n            <h3>Clothes</h3>\n            <p>Zippers, buttons and torn pockets. We have two sewing machines and thread in forty colors.</p>\n            <a class=\"card-link\" href=\"#dates\">Fix a jacket</a>\n          </article>\n        </div>\n      </section>\n\n      <section class=\"part\" id=\"dates\">\n        <h2>When we open</h2>\n        <ul>\n          <li>First Saturday of the month: bikes and lamps, 10:00 to 14:00.</li>\n          <li>Third Saturday of the month: all three tables, 10:00 to 16:00.</li>\n          <li>August: closed, because the depot gets a new roof.</li>\n        </ul>\n      </section>\n\n      <section class=\"part\" id=\"rules\">\n        <h2>House rules</h2>\n        <ul>\n          <li>Repairs are free. If you liked the help, put something into the box at the door.</li>\n          <li>You stay and work along. You cannot leave a thing here and pick it up later.</li>\n          <li>One thing per visit, so that everyone gets a turn before we close.</li>\n          <li>Sometimes a part is missing. We write its name down for you, and you bring it next time.</li>\n          <li>No microwave ovens and no engines. They are dangerous even when they are switched off.</li>\n          <li>Coffee is ready at ten. The cake depends on who baked the day before.</li>\n        </ul>\n      </section>\n    </div>\n  </main>\n\n  <footer class=\"site-footer\">\n    <div class=\"inner\">\n      <p class=\"address\">Depot, Weaver Street 8</p>\n      <a class=\"contact\" href=\"mailto:hello@second-spin.example\">Contact</a>\n    </div>\n  </footer>\n</body>\n</html>\n",
+    "webSolutionCss": "/* Given: colors, text and spacing. Leave these rules as they are. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #25302d;\n  background: #ffffff;\n}\n\nh1 {\n  margin: 0 0 12px;\n  font-size: 32px;\n  line-height: 40px;\n}\n\nh2 {\n  margin: 0 0 16px;\n  font-size: 24px;\n  line-height: 32px;\n}\n\nh3 {\n  margin: 0 0 8px;\n  font-size: 20px;\n  line-height: 28px;\n}\n\np {\n  max-width: 640px;\n  margin: 0;\n}\n\nul {\n  margin: 0;\n  padding-left: 20px;\n}\n\nli {\n  margin-bottom: 8px;\n}\n\n.site-header,\n.site-main,\n.site-footer {\n  padding: 0 20px;\n}\n\n.site-header,\n.site-footer {\n  color: #ffffff;\n  background: #17403a;\n}\n\n/* Header and footer are 64px high, and everything in them is 40px high. */\n.site-header .inner,\n.site-footer .inner {\n  min-height: 64px;\n}\n\n.logo,\n.links a,\n.address,\n.contact {\n  display: inline-block;\n  height: 40px;\n  line-height: 40px;\n  white-space: nowrap;\n}\n\n.site-header a,\n.site-footer a {\n  color: #ffffff;\n  text-decoration: none;\n}\n\n.logo {\n  font-weight: 700;\n}\n\n.links a {\n  width: 56px;\n  text-align: right;\n}\n\n.contact {\n  width: 88px;\n  text-align: right;\n}\n\n.part {\n  padding: 24px 0;\n}\n\n.card {\n  position: relative;\n  padding: 20px;\n  border: 1px solid #c9d3cd;\n  background: #f3f6f1;\n}\n\n.tag {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  font-size: 14px;\n  line-height: 28px;\n  color: #44524e;\n}\n\n.card p {\n  margin-bottom: 16px;\n}\n\n.card-link {\n  color: #17403a;\n  font-weight: 600;\n}\n\n/* Condition 1: a limit, so smaller windows get a smaller page. The auto margins share the rest of the window. */\n.inner {\n  max-width: 960px;\n  margin: 0 auto;\n}\n\n/* Condition 2: all free space goes between the two items, and both stand in the middle of the 64px. */\n.site-header .inner,\n.site-footer .inner {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n/* Condition 3: the header keeps its place in the page and stops at the top edge. The z-index puts it in front of the cards. */\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n}\n\n/* Condition 6: one column is the basis. */\n.cards {\n  display: grid;\n  gap: 16px;\n}\n\n/* Condition 4: three equal columns, from exactly 720px on. */\n@media (min-width: 720px) {\n  .cards {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 24px;\n  }\n}\n\n/* Condition 5: the cards of a row are equally high. The auto margin takes the free space above the link. */\n.card {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n}\n\n.card-link {\n  margin-top: auto;\n}\n\n/* Condition 7: one rule for every link on the page. */\na:focus-visible {\n  outline: 3px solid #dd6b20;\n  outline-offset: 2px;\n}\n\n/* Condition 8: the browser stops 72px earlier when it scrolls to something: 64px for the header and 8px for the outline of a link with the focus. */\nhtml {\n  scroll-padding-top: 72px;\n}\n",
+    "frameworkTests": [
+      {
+        "id": "content-width",
+        "name": "Condition 1: at 1280 px, the content is 960 px wide and in the middle of the window",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".site-header .inner",
+            "than": {
+              "selector": "html"
+            },
+            "width": 960
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-header .inner",
+            "axis": "x"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-main .inner",
+            "than": {
+              "selector": "html"
+            },
+            "width": 960
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-main .inner",
+            "axis": "x"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-footer .inner",
+            "than": {
+              "selector": "html"
+            },
+            "width": 960
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-footer .inner",
+            "axis": "x"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-header",
+            "than": {
+              "selector": "html"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-header",
+            "axis": "x"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-footer",
+            "than": {
+              "selector": "html"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-footer",
+            "axis": "x"
+          }
+        ]
+      },
+      {
+        "id": "one-line-bars",
+        "name": "Condition 2: at 400 px, header and footer are 64 px high, with everything on one line from the left end to the right end",
+        "viewport": {
+          "width": 400,
+          "height": 4000
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".site-header",
+            "than": {
+              "selector": "html"
+            },
+            "height": 64
+          },
+          {
+            "type": "expectBox",
+            "selector": ".logo",
+            "than": {
+              "selector": ".site-header"
+            },
+            "left": 20,
+            "top": 12
+          },
+          {
+            "type": "expectBox",
+            "selector": ".links a:nth-child(1)",
+            "than": {
+              "selector": ".site-header"
+            },
+            "top": 12,
+            "width": 56
+          },
+          {
+            "type": "expectBox",
+            "selector": ".links a:nth-child(2)",
+            "than": {
+              "selector": ".site-header"
+            },
+            "top": 12,
+            "width": 56
+          },
+          {
+            "type": "expectBox",
+            "selector": ".links a:nth-child(3)",
+            "than": {
+              "selector": ".site-header"
+            },
+            "left": 324,
+            "top": 12,
+            "width": 56
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".links a:nth-child(1)",
+            "than": {
+              "selector": ".logo"
+            },
+            "side": "right",
+            "atLeast": 0
+          },
+          {
+            "type": "setText",
+            "selector": ".logo",
+            "text": "Spin"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".links a:nth-child(3)",
+            "than": {
+              "selector": ".site-header"
+            },
+            "left": 324,
+            "top": 12,
+            "width": 56
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-footer",
+            "than": {
+              "selector": "html"
+            },
+            "height": 64
+          },
+          {
+            "type": "expectBox",
+            "selector": ".address",
+            "than": {
+              "selector": ".site-footer"
+            },
+            "left": 20,
+            "top": 12
+          },
+          {
+            "type": "expectBox",
+            "selector": ".contact",
+            "than": {
+              "selector": ".site-footer"
+            },
+            "left": 292,
+            "top": 12,
+            "width": 88
+          },
+          {
+            "type": "setText",
+            "selector": ".address",
+            "text": "Depot"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".contact",
+            "than": {
+              "selector": ".site-footer"
+            },
+            "left": 292,
+            "top": 12,
+            "width": 88
+          }
+        ]
+      },
+      {
+        "id": "header-stays",
+        "name": "Condition 3: at 375 px, the header stays at the top edge while the page scrolls, and nothing covers it",
+        "viewport": {
+          "width": 375,
+          "height": 600
+        },
+        "steps": [
+          {
+            "type": "expectStyle",
+            "selector": "html",
+            "property": "overflow-y",
+            "anyOf": [
+              "hidden",
+              "clip"
+            ],
+            "expected": false
+          },
+          {
+            "type": "expectStyle",
+            "selector": "body",
+            "property": "overflow-y",
+            "anyOf": [
+              "hidden",
+              "clip"
+            ],
+            "expected": false
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-main .inner",
+            "axis": "x"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-header",
+            "than": {
+              "selector": "html"
+            },
+            "left": 0,
+            "top": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "h1",
+            "than": {
+              "selector": ".site-header"
+            },
+            "side": "below",
+            "gap": 24
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .tag",
+            "than": {
+              "selector": ".card:nth-child(1)"
+            },
+            "top": 21
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .tag",
+            "than": {
+              "selector": ".card:nth-child(2)"
+            },
+            "top": 21
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .tag",
+            "than": {
+              "selector": ".card:nth-child(3)"
+            },
+            "top": 21
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(1) .tag",
+            "than": {
+              "selector": ".card:nth-child(1)"
+            },
+            "corner": "top-right",
+            "gap": 22
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(2) .tag",
+            "than": {
+              "selector": ".card:nth-child(2)"
+            },
+            "corner": "top-right",
+            "gap": 22
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(3) .tag",
+            "than": {
+              "selector": ".card:nth-child(3)"
+            },
+            "corner": "top-right",
+            "gap": 22
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".logo"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".links a:nth-child(1)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".links a:nth-child(2)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".links a:nth-child(3)"
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 300
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 10,
+            "top": 12
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 480
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-header",
+            "than": {
+              "selector": "html"
+            },
+            "left": 0,
+            "top": 480
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-header",
+            "axis": "x"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 40,
+            "top": 8
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 40,
+            "top": 56
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 640
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-header",
+            "than": {
+              "selector": "html"
+            },
+            "left": 0,
+            "top": 640
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-header",
+            "axis": "x"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 40,
+            "top": 8
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 40,
+            "top": 56
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 800
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-header",
+            "than": {
+              "selector": "html"
+            },
+            "left": 0,
+            "top": 800
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".site-header",
+            "axis": "x"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 40,
+            "top": 8
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 40,
+            "top": 56
+          },
+          {
+            "type": "setText",
+            "selector": "h1",
+            "text": "Repair cafe"
+          },
+          {
+            "type": "setText",
+            "selector": "h1 + p",
+            "text": "Come by."
+          },
+          {
+            "type": "setText",
+            "selector": ".card:nth-child(1) p",
+            "text": "Brakes."
+          },
+          {
+            "type": "setText",
+            "selector": ".card:nth-child(2) p",
+            "text": "Plugs."
+          },
+          {
+            "type": "setText",
+            "selector": ".card:nth-child(3) p",
+            "text": "Zippers."
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 263
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 300,
+            "top": 32
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 337
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 60,
+            "top": 32
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 100000
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".site-header",
+            "than": {
+              "selector": ".site-footer"
+            },
+            "side": "above",
+            "atLeast": 0,
+            "atMost": 500
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".contact"
+          }
+        ]
+      },
+      {
+        "id": "three-cards",
+        "name": "Condition 4: at 720 px, three equally wide cards stand beside each other, 24 px apart",
+        "viewport": {
+          "width": 720,
+          "height": 4000
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 0,
+            "width": 210.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 234.67,
+            "width": 210.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 469.33,
+            "width": 210.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2)",
+            "than": {
+              "selector": ".card:nth-child(1)"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3)",
+            "than": {
+              "selector": ".card:nth-child(1)"
+            },
+            "top": 0
+          }
+        ]
+      },
+      {
+        "id": "cards-fit",
+        "name": "Conditions 1 and 4: at 970 px, the three cards leave 20 px free on the left and on the right",
+        "viewport": {
+          "width": 970,
+          "height": 4000
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1)",
+            "than": {
+              "selector": "html"
+            },
+            "left": 20,
+            "width": 294
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3)",
+            "than": {
+              "selector": "html"
+            },
+            "left": 656,
+            "width": 294
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          }
+        ]
+      },
+      {
+        "id": "card-links",
+        "name": "Condition 5: at 720 px, the links of the three cards start at the same height, below the texts, also when a text changes",
+        "viewport": {
+          "width": 720,
+          "height": 4000
+        },
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".card > p + .card-link:last-child",
+            "count": 3
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) p"
+            },
+            "side": "below",
+            "atLeast": 0
+          },
+          {
+            "type": "setText",
+            "selector": ".card:nth-child(2) p",
+            "text": "We look at the plug, the cable and the switch first."
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "setText",
+            "selector": ".card:nth-child(1) p",
+            "text": "Flat tires, loose chains and brakes that squeak. We have pumps, patches and a stand that holds your bike while you work on it. If you need a new part, write down what is printed on the old one. The shop two doors down sells most of them, and it is open until noon. Rust is no problem, and neither is a bike that has stood in a cellar for ten years. Only bring it dry, because the floor of the depot is made of wood. If the frame itself is broken, we cannot help. Then we show you which parts of the bike are still worth keeping. Children's bikes are welcome too, and most of them are ready within an hour. Bring the key of the lock, and take bags and baskets off before you come. If a wheel is bent, we try to get it round again, but this takes time and a quiet corner. For bikes with a battery, we look at the brakes, the lights and the tires, and we leave the motor alone. When you are done, ride two rounds in the yard before you go home. Something always rattles on the first round. Oil the chain at home after every rainy week, and wipe it dry afterwards. If you have tools that you no longer need, leave them with us. Somebody will use them next month."
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) p"
+            },
+            "side": "below",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) h3"
+            },
+            "side": "below",
+            "atLeast": 800
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#dates h2",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "below",
+            "atLeast": 48
+          }
+        ]
+      },
+      {
+        "id": "one-column",
+        "name": "Condition 6: at 718 px, the cards stand one below the other, 16 px apart",
+        "viewport": {
+          "width": 718,
+          "height": 4000
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 0,
+            "width": 678
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 0,
+            "width": 678
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(2)",
+            "than": {
+              "selector": ".card:nth-child(1)"
+            },
+            "side": "below",
+            "gap": 16
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 0,
+            "width": 678
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(3)",
+            "than": {
+              "selector": ".card:nth-child(2)"
+            },
+            "side": "below",
+            "gap": 16
+          }
+        ]
+      },
+      {
+        "id": "focus-outline",
+        "name": "Condition 7: at 375 px, the link that has the keyboard focus gets the outline, and no other link has one",
+        "viewport": {
+          "width": 375,
+          "height": 600
+        },
+        "steps": [
+          {
+            "type": "expectStyle",
+            "selector": ".site-header .inner",
+            "property": "overflow-x",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links",
+            "property": "overflow-x",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".site-footer .inner",
+            "property": "overflow-x",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".site-header .inner",
+            "property": "overflow-y",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links",
+            "property": "overflow-y",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".site-footer .inner",
+            "property": "overflow-y",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".logo",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(1)",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(2)",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(3)",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".contact",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "focus",
+            "selector": ".logo"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".logo",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".logo",
+            "property": "outline-width",
+            "atLeast": 2.2,
+            "atMost": 3
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".logo",
+            "property": "outline-color",
+            "value": "rgb(221, 107, 32)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".logo",
+            "property": "outline-offset",
+            "atLeast": 1.1,
+            "atMost": 2
+          },
+          {
+            "type": "focus",
+            "selector": ".links a:nth-child(1)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".logo",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(1)",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(1)",
+            "property": "outline-width",
+            "atLeast": 2.2,
+            "atMost": 3
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(1)",
+            "property": "outline-color",
+            "value": "rgb(221, 107, 32)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(1)",
+            "property": "outline-offset",
+            "atLeast": 1.1,
+            "atMost": 2
+          },
+          {
+            "type": "focus",
+            "selector": ".links a:nth-child(2)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(1)",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(2)",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(2)",
+            "property": "outline-width",
+            "atLeast": 2.2,
+            "atMost": 3
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(2)",
+            "property": "outline-color",
+            "value": "rgb(221, 107, 32)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(2)",
+            "property": "outline-offset",
+            "atLeast": 1.1,
+            "atMost": 2
+          },
+          {
+            "type": "focus",
+            "selector": ".links a:nth-child(3)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(2)",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(3)",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(3)",
+            "property": "outline-width",
+            "atLeast": 2.2,
+            "atMost": 3
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(3)",
+            "property": "outline-color",
+            "value": "rgb(221, 107, 32)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(3)",
+            "property": "outline-offset",
+            "atLeast": 1.1,
+            "atMost": 2
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(1) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(3)",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "outline-width",
+            "atLeast": 2.2,
+            "atMost": 3
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "outline-color",
+            "value": "rgb(221, 107, 32)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "outline-offset",
+            "atLeast": 1.1,
+            "atMost": 2
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(2) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "outline-width",
+            "atLeast": 2.2,
+            "atMost": 3
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "outline-color",
+            "value": "rgb(221, 107, 32)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "outline-offset",
+            "atLeast": 1.1,
+            "atMost": 2
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(3) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "outline-width",
+            "atLeast": 2.2,
+            "atMost": 3
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "outline-color",
+            "value": "rgb(221, 107, 32)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "outline-offset",
+            "atLeast": 1.1,
+            "atMost": 2
+          },
+          {
+            "type": "focus",
+            "selector": ".contact"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "outline-style",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".contact",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".contact",
+            "property": "outline-width",
+            "atLeast": 2.2,
+            "atMost": 3
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".contact",
+            "property": "outline-color",
+            "value": "rgb(221, 107, 32)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".contact",
+            "property": "outline-offset",
+            "atLeast": 1.1,
+            "atMost": 2
+          }
+        ]
+      },
+      {
+        "id": "jumps",
+        "name": "Condition 8: at 375 px, a click on a link in the header shows the whole heading of its part below the header",
+        "viewport": {
+          "width": 375,
+          "height": 400
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "steps": [
+          {
+            "type": "expectPlaced",
+            "selector": "#tables h2",
+            "than": {
+              "selector": ".part:nth-child(1) p"
+            },
+            "side": "below",
+            "gap": 48
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#dates h2",
+            "than": {
+              "selector": ".cards"
+            },
+            "side": "below",
+            "gap": 48
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#rules h2",
+            "than": {
+              "selector": "#dates ul"
+            },
+            "side": "below",
+            "gap": 56
+          },
+          {
+            "type": "click",
+            "selector": ".links a[href=\"#rules\"]"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#rules h2",
+            "than": {
+              "selector": ".site-header"
+            },
+            "side": "below",
+            "atLeast": 0,
+            "atMost": 300
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#rules h2",
+            "than": {
+              "selector": "#dates ul"
+            },
+            "side": "below",
+            "gap": 56
+          },
+          {
+            "type": "click",
+            "selector": ".links a[href=\"#tables\"]"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#tables h2",
+            "than": {
+              "selector": ".site-header"
+            },
+            "side": "below",
+            "atLeast": 0,
+            "atMost": 300
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#tables h2",
+            "than": {
+              "selector": ".part:nth-child(1) p"
+            },
+            "side": "below",
+            "gap": 48
+          },
+          {
+            "type": "click",
+            "selector": ".links a[href=\"#dates\"]"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#dates h2",
+            "than": {
+              "selector": ".site-header"
+            },
+            "side": "below",
+            "atLeast": 0,
+            "atMost": 300
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#dates h2",
+            "than": {
+              "selector": ".cards"
+            },
+            "side": "below",
+            "gap": 48
+          }
+        ]
+      },
+      {
+        "id": "wide-window",
+        "name": "All together: at 1100 px, header, footer, cards, outline and jumps still meet their conditions",
+        "viewport": {
+          "width": 1100,
+          "height": 600
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".site-header",
+            "than": {
+              "selector": "html"
+            },
+            "height": 64
+          },
+          {
+            "type": "expectBox",
+            "selector": ".logo",
+            "than": {
+              "selector": ".site-header .inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".links a:nth-child(3)",
+            "than": {
+              "selector": ".site-header .inner"
+            },
+            "left": 904
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-footer",
+            "than": {
+              "selector": "html"
+            },
+            "height": 64
+          },
+          {
+            "type": "expectBox",
+            "selector": ".address",
+            "than": {
+              "selector": ".site-footer .inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".contact",
+            "than": {
+              "selector": ".site-footer .inner"
+            },
+            "left": 872
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 0,
+            "width": 304
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 328,
+            "width": 304
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3)",
+            "than": {
+              "selector": ".site-main .inner"
+            },
+            "left": 656,
+            "width": 304
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 400
+          },
+          {
+            "type": "expectBox",
+            "selector": ".site-header",
+            "than": {
+              "selector": "html"
+            },
+            "left": 0,
+            "top": 400
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".site-header",
+            "left": 200,
+            "top": 32
+          },
+          {
+            "type": "click",
+            "selector": ".links a[href=\"#tables\"]"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#tables h2",
+            "than": {
+              "selector": ".site-header"
+            },
+            "side": "below",
+            "atLeast": 0,
+            "atMost": 500
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 10,
+            "top": 12
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 10,
+            "top": 12
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 10,
+            "top": 12
+          },
+          {
+            "type": "focus",
+            "selector": ".contact"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".contact",
+            "property": "outline-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".links a:nth-child(1)",
+            "property": "outline-style",
+            "value": "none"
+          }
+        ]
+      }
+    ],
+    "access": "free",
+    "updatedAt": "2026-12-27",
+    "seo": {
+      "title": "CSS Coding Test: Style a Given HTML Page (8 Conditions)",
+      "description": "Practice for a CSS coding test: the HTML page is given, and your CSS has to meet eight conditions, from a header that stays in view to three equal cards."
     }
   }
 ]

@@ -1,0 +1,259 @@
+{
+  "questionId": "js-count-subarrays-substrings",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function groupsWithRoundZoom(lenses) {\n  let groups = 0;\n  let lastEven = -1; // the last place with an even number, -1 when there is none yet\n  let lastFive = -1; // the last place with a multiple of 5\n  for (let end = 0; end < lenses.length; end += 1) {\n    if (lenses[end] % 2 === 0) lastEven = end;\n    if (lenses[end] % 5 === 0) lastFive = end;\n    // A group that ends here has a round zoom when it reaches back to both places.\n    groups += Math.min(lastEven, lastFive) + 1;\n  }\n  return groups;\n}\n\nfunction partsWithoutThirdVisit(walk) {\n  const visits = new Map(); // room -> how often it comes in the part from start to end\n  let parts = 0;\n  let start = 0; // the longest part without a third visit that ends here starts here\n  for (let end = 0; end < walk.length; end += 1) {\n    const room = walk[end];\n    visits.set(room, (visits.get(room) ?? 0) + 1);\n    while (visits.get(room) > 2) {\n      const first = walk[start];\n      visits.set(first, visits.get(first) - 1);\n      start += 1;\n    }\n    parts += end - start + 1;\n  }\n  return parts;\n}\n\nfunction fairCuts(boxes) {\n  const total = boxes.reduce((sum, photos) => sum + photos, 0);\n  let cuts = 0;\n  let first = 0; // the photos of the first helper\n  // There is no cut behind the last box, so it is left out here.\n  for (let position = 0; position < boxes.length - 1; position += 1) {\n    first += boxes[position];\n    const second = total - first;\n    if (first <= 2 * second && second <= 2 * first) cuts += 1;\n  }\n  return cuts;\n}\n\nconst museum = { groupsWithRoundZoom, partsWithoutThirdVisit, fairCuts };\nexport default museum;\n",
+      "nodes": [
+        {
+          "id": "d1-places-begin-at-minus-1",
+          "title": "Begin in front of the row",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "let lastEven = -1; // the last place with an even number, -1 when there is none yet"
+          },
+          "why": "Place 0 is the first lens, so 0 cannot mean that nothing was found yet. With -1, the smaller place plus 1 is 0, and no group is counted.",
+          "alternative": "Begin with undefined and check for it before you count.",
+          "tradeoff": "It says clearly that nothing was found yet, but it needs one more condition, and a check such as if (lastEven) is wrong for place 0."
+        },
+        {
+          "id": "d2-two-and-five",
+          "title": "Look for 2 and 5, not for 10",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (lenses[end] % 2 === 0) lastEven = end;"
+          },
+          "why": "10 is 2 times 5, and both are prime numbers. So a product is a multiple of 10 exactly when one of its numbers is even and one is a multiple of 5. No product is needed, however long the group is.",
+          "alternative": "Multiply the numbers of a group and check the product with % 10.",
+          "tradeoff": "It follows the rule word by word, but a product above Number.MAX_SAFE_INTEGER is not exact any more, and then the check gives wrong answers."
+        },
+        {
+          "id": "d3-a-check-of-its-own",
+          "title": "Give the 5 a check of its own",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "if (lenses[end] % 5 === 0) lastFive = end;"
+          },
+          "why": "A lens such as 20 or 150 is even, and it is a multiple of 5 too. Then both places have to move to it.",
+          "alternative": "Write else if for the second check.",
+          "tradeoff": "It saves a check for every even number, but a lens with the number 10 then never counts as a multiple of 5."
+        },
+        {
+          "id": "d4-count-all-starts",
+          "title": "Count all starts at once",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "groups += Math.min(lastEven, lastFive) + 1;"
+          },
+          "why": "A group with a round zoom that ends here has to reach back to both places. So it starts at the smaller place or at any place in front of it. Counted from 0, that is the smaller place plus 1.",
+          "alternative": "Go through these starts in a loop and add 1 for each.",
+          "tradeoff": "It shows each single group, but in a long row with many such groups this loop is as slow as trying all groups."
+        },
+        {
+          "id": "d5-visits-inside-the-part",
+          "title": "Count the visits inside the part",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "const visits = new Map(); // room -> how often it comes in the part from start to end"
+          },
+          "why": "The only question is how often the new room comes in the part from start to end. The Map answers it in one look, and small and capital letters are different keys without any extra work.",
+          "alternative": "Keep the part as a text and count the room in it after every step.",
+          "tradeoff": "It needs no Map, but every step then reads the whole part. With 52 rooms, that can be 104 letters."
+        },
+        {
+          "id": "d6-until-one-visit-is-gone",
+          "title": "Shorten the part until one visit is gone",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "while (visits.get(room) > 2) {"
+          },
+          "why": "Before this step no room was there three times, so only the new one can be. Rooms leave on the left, one after the other, until one of its visits is gone.",
+          "alternative": "Remember the positions of the visits and jump behind the oldest of the three at once.",
+          "tradeoff": "It needs no inner loop, but you have to keep positions for every room, and the start must not go back."
+        },
+        {
+          "id": "d7-count-what-ends-here",
+          "title": "Count the parts that end here",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "parts += end - start + 1;"
+          },
+          "why": "Every part has exactly one last letter, so none is missed and none is counted twice. When the longest part has no third visit, the shorter ones that end here have none either.",
+          "alternative": "Count the parts that begin at each position.",
+          "tradeoff": "It gives the same number, but then you need a second position that runs ahead to the first third visit."
+        },
+        {
+          "id": "d8-one-sum-for-both-sides",
+          "title": "Get the second side from the total",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "const second = total - first;"
+          },
+          "why": "A box in front of the cut is missing behind it. With the total, one running sum gives both sides at every cut.",
+          "alternative": "Add up the boxes on both sides for every cut.",
+          "tradeoff": "It needs no total, but for 100,000 boxes it is about 10 billion additions."
+        },
+        {
+          "id": "d9-no-cut-behind-the-last-box",
+          "title": "Stop in front of the last box",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "for (let position = 0; position < boxes.length - 1; position += 1) {"
+          },
+          "why": "Every step of the loop stands for the cut behind one box. Behind the last box there is nothing left for the second helper, so this is not a cut.",
+          "alternative": "Go through all boxes and leave out the last one with a condition.",
+          "tradeoff": "The loop looks like most other loops, but the condition is easy to forget, and the mistake shows only when all boxes are empty."
+        },
+        {
+          "id": "d10-compare-both-ways",
+          "title": "Compare both ways and do not divide",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "if (first <= 2 * second && second <= 2 * first) cuts += 1;"
+          },
+          "why": "Either helper can be the one with too many photos. Two times a whole number is a whole number again, so nothing has to be rounded.",
+          "alternative": "Divide the larger side by the smaller one and compare the result with 2.",
+          "tradeoff": "It needs only one comparison, but two helpers without photos give 0 / 0, which is NaN. NaN <= 2 is false, so this fair cut is not counted."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function groupsWithRoundZoom(lenses) {\n  let groups = 0;\n  let ending = Array(10).fill(0); // last digit of a zoom -> how many groups with it end at the lens read last\n  for (const lens of lenses) {\n    const next = Array(10).fill(0);\n    next[lens % 10] = 1; // the lens alone is one group\n    for (let digit = 0; digit < 10; digit += 1) {\n      next[(digit * lens) % 10] += ending[digit];\n    }\n    ending = next;\n    groups += ending[0];\n  }\n  return groups;\n}\n\nfunction partsWithoutThirdVisit(walk) {\n  const lastTwo = new Map(); // room -> the last two positions where the visitor entered it\n  let parts = 0;\n  let start = 0; // the longest part without a third visit that ends here starts here\n  for (let end = 0; end < walk.length; end += 1) {\n    const room = walk[end];\n    const [older, newer] = lastTwo.get(room) ?? [-1, -1]; // -1 stands for a visit that did not happen\n    start = Math.max(start, older + 1);\n    lastTwo.set(room, [newer, end]);\n    parts += end - start + 1;\n  }\n  return parts;\n}\n\nfunction fairCuts(boxes) {\n  if (boxes.length < 2) return 0;\n  const total = boxes.reduce((sum, photos) => sum + photos, 0);\n  // A cut is fair when each helper gets at least a third of all photos.\n  let from = 1; // the first helper needs at least this many boxes\n  let first = boxes[0];\n  while (3 * first < total) {\n    first += boxes[from];\n    from += 1;\n  }\n  let to = boxes.length - 1; // the first helper can take at most this many boxes\n  let second = boxes[to];\n  while (3 * second < total) {\n    to -= 1;\n    second += boxes[to];\n  }\n  return to - from + 1;\n}\n\nconst museum = { groupsWithRoundZoom, partsWithoutThirdVisit, fairCuts };\nexport default museum;\n",
+      "nodes": [
+        {
+          "id": "d1-counts-not-groups",
+          "title": "Keep ten counts, not groups",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "let ending = Array(10).fill(0); // last digit of a zoom -> how many groups with it end at the lens read last"
+          },
+          "why": "To go on, you only have to know how many groups end at the lens read last, and with which last digit. Which lenses they have does not matter any more.",
+          "alternative": "Keep a list with one digit for every group that ends here.",
+          "tradeoff": "It is closer to the rule, but the list gets one entry longer with every lens, and a long row gets slow."
+        },
+        {
+          "id": "d2-a-new-array",
+          "title": "Write the new counts into a new array",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "const next = Array(10).fill(0);"
+          },
+          "why": "Every old count has to move exactly once. With two arrays, the old counts stay as they are until all of them have moved.",
+          "alternative": "Change the ten counts in place.",
+          "tradeoff": "It saves the second array, but a count can then move twice. For multiples of 10 the result happens to be right, for multiples of 4 it is wrong."
+        },
+        {
+          "id": "d3-the-lens-alone",
+          "title": "Let every lens start a group",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "next[lens % 10] = 1; // the lens alone is one group"
+          },
+          "why": "A single lens is a group too. All other counts of the new array are still 0, so this one can be set to 1, and the longer groups are added afterwards.",
+          "alternative": "Count one more group with the last digit 1 in the old array, and move it like all others.",
+          "tradeoff": "It handles all groups in the same way, but a reader has to understand a group without any lens."
+        },
+        {
+          "id": "d4-move-a-whole-count",
+          "title": "Move each count in one step",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "next[(digit * lens) % 10] += ending[digit];"
+          },
+          "why": "The last digit of a product depends only on the last digits of its numbers. So all groups with the same digit get the same new digit, no matter whether it is one group or thousands.",
+          "alternative": "Keep the exact zoom of a group as a BigInt.",
+          "tradeoff": "It needs no thought about digits, but the zoom of a long group has thousands of digits, and every step with it takes longer."
+        },
+        {
+          "id": "d5-last-two-positions",
+          "title": "Remember the last two visits",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const lastTwo = new Map(); // room -> the last two positions where the visitor entered it"
+          },
+          "why": "When a room comes again, the older of its last two visits has to be left out. With its position, the new start is known at once, without a second loop.",
+          "alternative": "Count the visits in the part and remove rooms from the left one by one.",
+          "tradeoff": "It keeps only one number for each room, but it needs a loop inside the loop."
+        },
+        {
+          "id": "d6-never-back",
+          "title": "Never move the start back",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "start = Math.max(start, older + 1);"
+          },
+          "why": "The older visit can lie in front of the current part. Then it does not matter for this part, and start has to stay where it is.",
+          "alternative": "Write start = older + 1 whenever there is an older visit.",
+          "tradeoff": "It is right as long as only one room comes three times. With two of them, it can count a part that has a room three times, as in deeded."
+        },
+        {
+          "id": "d7-no-place-to-cut",
+          "title": "Answer 0 when there is no place to cut",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "if (boxes.length < 2) return 0;"
+          },
+          "why": "Without this line, an empty list would give -1. The rules ask for 0, and for a single box as well, so one line says both.",
+          "alternative": "Return Math.max(0, to - from + 1) at the end.",
+          "tradeoff": "It is just as short, but a reader has to find out for which list the number would be below 0."
+        },
+        {
+          "id": "d8-a-third-for-each",
+          "title": "Ask for a third of all photos",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "while (3 * first < total) {"
+          },
+          "why": "When one helper gets less than a third, the other gets more than twice as many. From cut to cut, the first helper never gets less, so the search can stop at the first cut that is enough.",
+          "alternative": "Compare the two sides at every cut.",
+          "tradeoff": "It needs no thought about thirds, but it also looks at every cut in the middle."
+        },
+        {
+          "id": "d9-from-the-right-end",
+          "title": "Look for the last fair cut from the right",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "while (3 * second < total) {"
+          },
+          "why": "From the right end, the second helper never gets less from step to step. So this is the same search as for the first helper, only the other way round.",
+          "alternative": "Go on to the right from the first fair cut until a cut is not fair any more.",
+          "tradeoff": "It needs only one direction, but it walks through all fair cuts, and it has to notice when there is none."
+        },
+        {
+          "id": "d10-all-cuts-between",
+          "title": "Count the cuts without looking at them",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "return to - from + 1;"
+          },
+          "why": "No box has fewer than 0 photos, so every cut between two fair cuts is fair too. When there is no fair cut, to is 1 smaller than from, and the result is 0.",
+          "alternative": "Go through the cuts between the two ends in a loop and add 1 for each.",
+          "tradeoff": "It shows each cut, but it takes more steps for a number that one subtraction gives."
+        }
+      ]
+    }
+  }
+}

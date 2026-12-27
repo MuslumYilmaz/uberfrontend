@@ -14,6 +14,7 @@ import { SeoService } from '../../../core/services/seo.service';
 import { isPremiumRoute } from '../../../core/utils/premium-route.util';
 import { BillingCheckoutService, type RegionalPricing } from '../../../core/services/billing-checkout.service';
 import { formatPlanDollars, premiumPlanPrices } from '../../../core/utils/plan-price.util';
+import { isModifiedClick, sectionOf } from '../../../core/utils/section-link.util';
 import { PRERENDER_PLAN_DETAILS } from '../../../generated/pricing-defaults';
 import { hasPremium } from '../company-plan/company-plan-access';
 import { cleanCompanyPlanAnswers } from '../company-plan/company-plan-draft';
@@ -920,8 +921,9 @@ export class CompanyPreviewComponent implements OnInit {
     const anchor = (event.target as Element | null)?.closest?.('a');
     const href = anchor?.getAttribute('href');
     if (!anchor || !href) return;
-    if (href.startsWith('#')) {
-      this.jumpTo(event, href.slice(1));
+    const section = sectionOf(anchor, `/companies/${this.slug}/preview`);
+    if (section) {
+      this.jumpTo(event, section);
       return;
     }
     let target: URL;
@@ -946,9 +948,8 @@ export class CompanyPreviewComponent implements OnInit {
    * As in that navigation, a question that waits behind "Show all" shows before the scroll.
    */
   private jumpTo(event: Event, id: string): void {
-    const mouse = event as MouseEvent;
-    if (mouse.defaultPrevented || mouse.button > 0 || mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey) return;
-    if (!id || !document.getElementById(id)) return;
+    if (event.defaultPrevented || isModifiedClick(event)) return;
+    if (!document.getElementById(id)) return;
     event.preventDefault();
     this.tocJumped = this.toc.some((item) => item.id === id) ? id : null;
     history.replaceState(history.state, '', `${location.pathname}${location.search}#${encodeURIComponent(id)}`);

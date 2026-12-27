@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -59,6 +59,8 @@ export class IncidentDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly seo = inject(SeoService);
   private readonly activity = inject(ActivityService);
   readonly auth = inject(AuthService);
@@ -159,7 +161,7 @@ export class IncidentDetailComponent {
 
   startIncident(): void {
     this.feedbackAnnouncement.set('');
-    this.activeStepIndex.set(1);
+    this.openStep(1);
     this.persistSession();
   }
 
@@ -170,7 +172,7 @@ export class IncidentDetailComponent {
       this.enterDebrief();
       return;
     }
-    this.activeStepIndex.set(index);
+    this.openStep(index);
     this.persistSession();
   }
 
@@ -178,7 +180,7 @@ export class IncidentDetailComponent {
     const current = this.activeStepIndex();
     const next = current <= 0 ? 0 : current - 1;
     this.feedbackAnnouncement.set('');
-    this.activeStepIndex.set(next);
+    this.openStep(next);
     this.persistSession();
   }
 
@@ -198,7 +200,7 @@ export class IncidentDetailComponent {
     }
 
     this.feedbackAnnouncement.set('');
-    this.activeStepIndex.set(current + 1);
+    this.openStep(current + 1);
     this.persistSession();
   }
 
@@ -209,7 +211,7 @@ export class IncidentDetailComponent {
     this.submittedStageIds.set([]);
     this.stageResults.set({});
     this.feedbackAnnouncement.set('');
-    this.activeStepIndex.set(0);
+    this.openStep(0);
     this.progress.clearSession(incident.meta.id);
     this.progress.markStarted(incident.meta.id);
   }
@@ -565,7 +567,7 @@ export class IncidentDetailComponent {
         });
     }
     this.feedbackAnnouncement.set('');
-    this.activeStepIndex.set(this.debriefStepIndex());
+    this.openStep(this.debriefStepIndex());
     this.persistSession();
   }
 
@@ -577,6 +579,18 @@ export class IncidentDetailComponent {
       answers: this.answers(),
       submittedStageIds: this.submittedStageIds(),
     });
+  }
+
+  /** The buttons sit below the card, so the card that replaces it can start outside the window. */
+  private openStep(index: number): void {
+    this.activeStepIndex.set(index);
+    afterNextRender(() => {
+      const card = this.host.nativeElement.querySelector<HTMLElement>('.incident-stage-card:not([hidden])');
+      if (!card) return;
+      const top = card.getBoundingClientRect().top;
+      const underHeader = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+      if (top < underHeader || top > window.innerHeight / 2) card.scrollIntoView({ block: 'start' });
+    }, { injector: this.injector });
   }
 
   private scrollToFeedback(stageId: string): void {

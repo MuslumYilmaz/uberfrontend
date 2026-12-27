@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, computed, signal, DestroyRef, Injector } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, DestroyRef, Injector } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { DialogModule } from 'primeng/dialog';
 import { FaDialogFocusDirective } from '../../../shared/ui/dialog/fa-dialog-focus.directive';
 import {
@@ -11,10 +11,11 @@ import {
   DashboardProgress,
 } from '../../../core/models/gamification.model';
 import { AuthService, User } from '../../../core/services/auth.service';
+import { AuthSessionAuthorityService } from '../../../core/services/auth-session-authority.service';
 import { GamificationService } from '../../../core/services/gamification.service';
 import { UserProgressService } from '../../../core/services/user-progress.service';
 import { SolvedQuestion, SolvedQuestionsService } from '../../../core/services/solved-questions.service';
-import { take } from 'rxjs';
+import { filter, take } from 'rxjs';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { environment } from '../../../../environments/environment';
 import { getManageSubscriptionErrorMessage } from '../../../core/utils/billing-ux.util';
@@ -295,9 +296,27 @@ type ProfileShelfBadge = DashboardAchievement & {
         <section *ngIf="tab() === 'account'" class="panel">
           <div class="account-card">
             <h4>Name</h4>
-            <p class="desc">Shown on your profile. Max 32 characters.</p>
-            <input [(ngModel)]="form.username" maxlength="32" />
+            <p class="desc" id="profile-name-hint">
+              Shown on your profile. When you sign in with a password, you can use this name in place of your email. 3 to 32 characters.
+            </p>
+            <input
+              [(ngModel)]="form.username"
+              (ngModelChange)="nameMessage.set(null)"
+              maxlength="32"
+              aria-label="Name"
+              aria-describedby="profile-name-hint"
+              [attr.aria-invalid]="nameMessage()?.failed ? 'true' : null"
+              data-testid="profile-name"
+            />
             <div class="helper">{{ form.username.length || 0 }}/32</div>
+            <p
+              *ngIf="nameMessage() as message"
+              [class]="message.failed ? 'field-error' : 'field-success'"
+              [attr.role]="message.failed ? 'alert' : 'status'"
+              data-testid="profile-name-message"
+            >
+              {{ message.text }}
+            </p>
             <button class="btn-save" [disabled]="saving() || !dirty()" (click)="save()">Save changes</button>
           </div>
 
@@ -552,6 +571,7 @@ export class ProfileComponent implements OnInit {
   solved = signal<SolvedQuestion[]>([]);
   solvedLoading = signal(false);
   saving = signal(false);
+  nameMessage = signal<{ text: string; failed: boolean } | null>(null);
   emailVerificationLoading = signal(false);
   emailVerificationMessage = signal<string | null>(null);
   emailVerificationError = signal<string | null>(null);
@@ -574,10 +594,22 @@ export class ProfileComponent implements OnInit {
     private solvedSvc: SolvedQuestionsService,
     private progress: UserProgressService,
     private route: ActivatedRoute,
+    private router: Router,
     private gamification: GamificationService,
     private destroyRef: DestroyRef,
     private injector: Injector
   ) { }
+
+  /** Only a signed-in reader has a profile. When the session ends here, the sign-in page brings them back to this tab. */
+  private readonly leaveWhenSignedOut = inject(AuthSessionAuthorityService).events$
+    .pipe(filter((event) => event.type !== 'login'), takeUntilDestroyed())
+    .subscribe((event) => void this.router.navigate(['/auth/login'], {
+      queryParams: {
+        redirectTo: `/profile?tab=${this.tab()}`,
+        ...(event.type === 'session_expired' ? { ended: 1 } : {}),
+      },
+      replaceUrl: true,
+    }));
 
   ngOnInit(): void {
     this.route.queryParamMap
@@ -902,17 +934,27 @@ export class ProfileComponent implements OnInit {
   save() {
     const u = this.user();
     if (!u || !this.dirty()) return;
+    const username = this.form.username.trim();
+    if (username.length < 3) {
+      this.nameMessage.set({ text: 'Use at least 3 characters.', failed: true });
+      return;
+    }
+    this.nameMessage.set(null);
     this.saving.set(true);
     this.auth
-      .updateProfile(u._id, {
-        username: this.form.username,
-      })
+      .updateProfile(u._id, { username })
       .subscribe({
         next: (updated) => {
-          this.resetForm(updated);
+          // An email that waits in its own field stays there.
+          this.form.username = updated.username;
           this.saving.set(false);
+          this.nameMessage.set({ text: 'Saved.', failed: false });
         },
-        error: () => this.saving.set(false),
+        error: (error) => {
+          this.saving.set(false);
+          const refusal = error?.status === 400 || error?.status === 409 ? error?.error?.error : null;
+          this.nameMessage.set({ text: refusal || 'Your name could not be saved. Please try again.', failed: true });
+        },
       });
   }
 

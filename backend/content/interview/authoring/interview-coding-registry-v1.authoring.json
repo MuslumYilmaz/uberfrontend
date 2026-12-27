@@ -9,7 +9,7 @@
     "approvedBy": "project-owner",
     "approvedAt": "2026-08-24",
     "registryVersion": "1.1.0",
-    "registryContentHash": "b4f4d28d7f25723010b1bc02d7ea012ed0cf312092cddb3a3e5fc3c7312760ff",
+    "registryContentHash": "b7853ecd2fc34885b8c3918c4d909eb4a6fc3f80d6dd1b07f578d487685010e2",
     "selectionDefinitionHash": "95ae46b01019649017306384cd4928315a33ccb8d77c50f48306b2ecb5bc4c3e",
     "notes": [
       "Project owner approved coding registry v1.1.0 for editorial-gold production use after the release-readiness audit.",
@@ -41,12 +41,13 @@
       "2026-11-12 source-pin maintenance: registryContentHash refreshed after the React todo summary dropped its stock focus line, approved by the project owner. The line named hooks and a props flow the task does not use (useEffect, one-way props/state flow), and with Linux fonts it pushed the requirements below the first screen of a 1280x720 laptop. The requirements, expected behavior, starter, checks and official solution are unchanged. The question hash is re-pinned; the variant prompts, graded fields, rubrics, time limits and revisions are unchanged. Pin maintenance under registry version 1.1.0, not a new release.",
       "2026-11-14 source-pin maintenance: registryContentHash refreshed after react-debounced-search lost its Spotify company tag and its Spotify source in the company guide fixes of 2026-11-13 (step 9 of the redesign the project owner approved): that source says the Spotify round was framework-free, so the React task no longer counts as Spotify practice. Its requirements, expected behavior, starter, checks and solution are unchanged; this is not a new approval of the task.",
       "2026-11-24 source-pin maintenance: registryContentHash refreshed after js-take-latest and js-fetch-json-timeout dropped a sandbox workaround from their official solutions and test helpers: `toAbortError` now sets `err.name = 'AbortError'` directly instead of wrapping it in try/catch with an Object.defineProperty fallback, because the code sandbox no longer turns inherited built-in properties read-only. Both questions also moved updatedAt to 2026-11-24. Requirements, expected behavior, starters, test names and assertions are unchanged; this is not a new approval of the tasks.",
-      "2026-11-24 source-pin maintenance: registryContentHash refreshed after js-fetch-json-timeout's description named the two rejections its tests already assert: a non-OK response rejects with `Error('HTTP <status>')` (the test expects `HTTP 404`) and a timeout rejects with an `AbortError` whose message is `Timeout`. The summary, the returns text and one new example changed; starters, tests, the official solution and the expected behavior are unchanged; this is not a new approval of the task."
+      "2026-11-24 source-pin maintenance: registryContentHash refreshed after js-fetch-json-timeout's description named the two rejections its tests already assert: a non-OK response rejects with `Error('HTTP <status>')` (the test expects `HTTP 404`) and a timeout rejects with an `AbortError` whose message is `Timeout`. The summary, the returns text and one new example changed; starters, tests, the official solution and the expected behavior are unchanged; this is not a new approval of the task.",
+      "2026-12-27 source-pin maintenance: registryContentHash refreshed after two JavaScript tasks changed. js-unique-array: the third approach of its Solution tab uses filter() with includes() instead of indexOf(), because indexOf never finds NaN and lost it, and its prose and pitfalls say so. js-streaming-ndjson-parser: its TypeScript tests now make every check its JavaScript tests make. Both moved updatedAt to 2026-12-27. Prompts, starters, JavaScript tests and expected behavior are unchanged; this is not a new approval of the tasks."
     ]
   },
-  "definitionHash": "0f6f8d0e7f18e411aa1371cee9c8351f67542a8df17e122fc7d46d41202ef70e",
+  "definitionHash": "439e78e54e9bff549d2e97422cb254c5772123c7137992c3814402b4d259e7ea",
   "reviewBatch": {
-    "reviewedDefinitionHash": "0f6f8d0e7f18e411aa1371cee9c8351f67542a8df17e122fc7d46d41202ef70e",
+    "reviewedDefinitionHash": "439e78e54e9bff549d2e97422cb254c5772123c7137992c3814402b4d259e7ea",
     "reviewedAt": "2026-08-24",
     "technical": {
       "reviewer": "codex-interview-coding-technical-v1",
@@ -84,7 +85,8 @@
         "2026-11-12 source-pin maintenance review: react-todo-list changed only its summary, which lost its last sentence; see the finalApproval note of the same date. Its requirements, expected behavior, starter asset, frameworkTests and solution are byte-identical.",
         "2026-11-14 source-pin maintenance review: react-debounced-search changed only its companies (spotify removed), its sources (the Spotify source removed) and updatedAt; see the finalApproval note of the same date. Its requirements, expected behavior, starter, checks and solution are byte-identical.",
         "2026-11-24 source-pin maintenance review: js-take-latest and js-fetch-json-timeout changed one line of `toAbortError` in the official solution and in the test helper (JavaScript and TypeScript each) plus updatedAt; see the finalApproval note of the same date. Every test name and assertion is byte-identical, and both official solutions pass their tests in the Node harness, which now hardens built-ins the way the sandbox worker does.",
-        "2026-11-24 source-pin maintenance review: js-fetch-json-timeout's summary, returns text and examples now state the rejections its tests assert (`HTTP 404`, and an `AbortError` with message `Timeout`); see the finalApproval note of the same date. starterCode, starterCodeTs, tests and testsTs are byte-identical."
+        "2026-11-24 source-pin maintenance review: js-fetch-json-timeout's summary, returns text and examples now state the rejections its tests assert (`HTTP 404`, and an `AbortError` with message `Timeout`); see the finalApproval note of the same date. starterCode, starterCodeTs, tests and testsTs are byte-identical.",
+        "2026-12-27 source-pin maintenance review: js-unique-array changed only the code, title and prose of its third solution approach, two pitfalls and updatedAt; js-streaming-ndjson-parser changed only testsTs and updatedAt; see the finalApproval note of the same date. description, starterCode, starterCodeTs and tests of both tasks are byte-identical, the official solutions pass both test suites, and a wrong streaming parser that the old TypeScript tests accepted now fails."
       ]
     },
     "editorial": {
@@ -589,7 +591,7 @@
       "level": "junior",
       "catalog": "javascript",
       "sourceQuestionId": "js-unique-array",
-      "expectedQuestionHash": "5d9bfcf37cd819a3b0576a3f96db07dc4e477981b91ecd22fe12455db110e848",
+      "expectedQuestionHash": "fd013ffd3b35b73ec6c02dca65ead1d8b97433e4a4a271f31d4d2520b4122924",
       "timeLimitSeconds": 1500,
       "roundLimit": 1,
       "runner": "javascript",
@@ -854,7 +856,7 @@
       "level": "senior",
       "catalog": "javascript",
       "sourceQuestionId": "js-streaming-ndjson-parser",
-      "expectedQuestionHash": "5de26a24bd05abffde641a8fc858ee8181cec6f464e25907a32b72f465afbc78",
+      "expectedQuestionHash": "065d5a8a70f816f8f3cd50f99115330e9c4155756ca97bdf54fd16734ae695eb",
       "timeLimitSeconds": 2700,
       "roundLimit": 1,
       "runner": "javascript",

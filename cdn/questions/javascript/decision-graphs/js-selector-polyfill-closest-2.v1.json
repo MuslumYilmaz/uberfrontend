@@ -75,7 +75,7 @@
             "lineEnd": 39,
             "snippet": "if (matchesSimple(cur, selector)) return cur;"
           },
-          "why": "This mirrors native closest semantics: include the starting node if it matches.",
+          "why": "This mirrors native closest semantics: include the starting node if it matches. When no ancestor matches, the result is `null`, as with the native method, and not `undefined`.",
           "alternative": "Start from parentNode and skip self.",
           "tradeoff": "One extra match check, but correct expected behavior."
         }

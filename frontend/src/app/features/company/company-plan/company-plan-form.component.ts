@@ -7,9 +7,9 @@ import { CompanyLogoMarkComponent } from '../../../shared/components/company-log
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
 import { FaRotatingWordsComponent } from '../../../shared/ui/rotating-words/fa-rotating-words.component';
 import { hasPremium, premiumEnded } from './company-plan-access';
-import { companyMatchesSearch } from './company-plan-search';
+import { companyMatchesSearch, companyPlanSearchKey } from './company-plan-search';
 import { COMPANY_PLAN_WHEEL as WHEEL } from './company-plan-wheel';
-import { CompanyPlanData, CompanyPlanDataList, buildCompanyPlan, companyPlanDayOf, companyPlanDefaultList, companyPlanRoundKey } from './company-plan.engine';
+import { CompanyPlanData, CompanyPlanDataList, buildCompanyPlan, companyPlanDayOf, companyPlanDefaultList, companyPlanLists, companyPlanRoundKey } from './company-plan.engine';
 import { LEVEL_LABELS, WHEN_LABELS, planCompanyNames, previewQueryParams } from './company-plan.format';
 import { CompanyPlanService } from './company-plan.service';
 
@@ -160,6 +160,19 @@ export class CompanyPlanFormComponent {
   });
 
   readonly notFound = computed(() => Boolean(this.query().trim()) && this.options().length === 0);
+
+  /** The company the typed text names: the one with exactly that name, or the only match. */
+  private readonly typedCompany = computed(() => {
+    const key = companyPlanSearchKey(this.query());
+    if (!key) return null;
+    const options = this.options();
+    const exact = options.find((option) => [option.name, ...option.aliases].some((name) => companyPlanSearchKey(name) === key));
+    return exact ?? (options.length === 1 ? options[0] : null);
+  });
+
+  private readonly typedFitsSeveral = computed(() => Boolean(this.query().trim()) && !this.typedCompany() && !this.notFound());
+  /** Someone went on with text that fits several companies, so the picker asks for a pick. */
+  readonly askForPick = signal(false);
 
   readonly whenQuestion = computed(() => (this.picked().length > 1 ? 'When is your first interview?' : 'When is your interview?'));
 
@@ -386,17 +399,41 @@ export class CompanyPlanFormComponent {
       this.closePicker();
       return;
     }
-    this.query.set('');
+    this.search('');
     this.open.set(true);
     afterNextRender(() => this.searchInput()?.nativeElement.focus(), { injector: this.injector });
   }
 
-  /** Closing without a pick accepts the company the sentence was showing. */
+  search(text: string): void {
+    this.query.set(text);
+    this.askForPick.set(false);
+  }
+
+  /** Enter takes the typed company and leaves the picker open for the next one, as a click on it does. */
+  searchEntered(event: Event): void {
+    // Closing moves the focus to the slot button, and the same key press would open the picker again there.
+    event.preventDefault();
+    if (this.typedFitsSeveral()) this.askForPick.set(true);
+    else if (this.query().trim()) this.takeTyped();
+    else this.closePicker();
+  }
+
+  done(): void {
+    if (this.typedFitsSeveral() && !this.chosen()) this.askForPick.set(true);
+    else this.closePicker();
+  }
+
+  /**
+   * Closing takes the company in the search field; with nothing typed and no pick it accepts the one the sentence was
+   * showing. Text that fits several companies names none, so the sentence goes on without an answer.
+   */
   closePicker(returnFocus = true): void {
     if (!this.open()) return;
+    const typed = Boolean(this.query().trim());
+    this.takeTyped(true);
     this.open.set(false);
-    this.query.set('');
-    if (!this.chosen()) this.acceptWheel();
+    this.search('');
+    if (!this.chosen() && !typed) this.acceptWheel();
     if (returnFocus) this.slotButton()?.nativeElement.focus();
   }
 
@@ -413,7 +450,7 @@ export class CompanyPlanFormComponent {
     this.picked.set(next);
     this.custom.set('');
     this.chosen.set(true);
-    this.query.set('');
+    this.search('');
   }
 
   useCustom(): void {
@@ -423,13 +460,18 @@ export class CompanyPlanFormComponent {
     this.custom.set(custom);
     this.picked.set([]);
     this.chosen.set(true);
-    this.query.set('');
+    this.search('');
     this.open.set(false);
+    this.slotButton()?.nativeElement.focus();
   }
 
   continueFromCompany(): void {
     this.markStarted();
+    // The click also closes the picker, as any click outside it does.
+    if (this.open() && this.typedFitsSeveral() && !this.chosen()) return;
+    this.takeTyped(true);
     if (!this.chosen()) this.acceptWheel();
+    this.search('');
     this.open.set(false);
     this.goTo(2);
   }
@@ -439,6 +481,7 @@ export class CompanyPlanFormComponent {
     this.picked.set([]);
     this.custom.set('');
     this.chosen.set(true);
+    this.search('');
     this.open.set(false);
     this.goTo(2);
   }
@@ -511,6 +554,17 @@ export class CompanyPlanFormComponent {
     this.goTo(2);
   }
 
+  /**
+   * Text that names a company picks it; a name we have not mapped is the answer only when nothing is picked yet.
+   * Leaving the picker with three picks drops none of them for a name that was only typed.
+   */
+  private takeTyped(leaving = false): void {
+    const company = this.typedCompany();
+    if (company?.selected || (leaving && this.picked().length >= MAX_COMPANIES)) this.search('');
+    else if (company) this.pickCompany(company.slug);
+    else if (this.notFound() && !this.picked().length) this.useCustom();
+  }
+
   private acceptWheel(): void {
     this.picked.set([WHEEL[this.wheelIndex()].slug]);
     this.chosen.set(true);
@@ -532,8 +586,15 @@ export class CompanyPlanFormComponent {
       return company && list && list.id !== companyPlanDefaultList(company).id ? { slug, list: list.id } : { slug };
     });
     const lists = companies.flatMap((company) => (company.list ? [`${company.slug}:${company.list}`] : [])).join(',');
+    const saved = this.plans.saved();
     // Only a stated "next round" travels; starting from the first round states nothing, so an account keeps its own marks.
-    const passedRounds = this.step() === 4 ? this.passedRounds() : [];
+    // Stated rounds replace all of those, so the marks of a picked company without a statement travel with them.
+    const stated = this.step() === 4 ? this.passedRounds() : [];
+    const kept = stated.length ? saved?.passedRounds?.filter((key) => {
+      const [slug] = key.split('/');
+      return slugs.includes(slug) && !stated.some((own) => own.startsWith(`${slug}/`));
+    }) ?? [] : [];
+    const passedRounds = [...stated, ...kept];
     // A framework chosen on an earlier plan stays: the person's stack does not change with the company.
     const framework = this.plans.answers()?.framework;
     const answers: CompanyPlanAnswers = {
@@ -543,8 +604,10 @@ export class CompanyPlanFormComponent {
       ...(passedRounds.length ? { passedRounds } : {}),
       ...(framework ? { framework } : {}),
     };
-    // A plan already on the account is replaced only from the preview, after the warning there.
-    if (companies.length && !this.plans.saved()) this.plans.save(answers).subscribe();
+    // The plan on the account takes a new date or level at once. Other companies or another round list change it only
+    // from the preview, which says so first.
+    const listsOf = (plan: Pick<CompanyPlanAnswers, 'companies'>) => companyPlanLists(this.data(), plan.companies).sort().join(',');
+    if (companies.length && (!saved || listsOf(saved) === listsOf(answers))) this.plans.save(answers).subscribe();
     void this.router.navigate(['/companies/preview'], {
       queryParams: {
         ...(companies.length ? { companies: slugs.join(',') } : {}),

@@ -295,6 +295,26 @@ describe('AuthService', () => {
     expect(authority.hasSessionHint()).toBeTrue();
   });
 
+  it('takes only the profile from the answer of a saved profile, not the access it lacks', async () => {
+    const premium: User = { ...sampleUser, accessTierEffective: 'premium', effectiveProActive: true, studentDiscountEligible: true };
+    service.user.set(premium);
+    const saving = firstValueFrom(service.updateProfile('user-1', { username: 'new-name' }));
+    // The stored record: Premium that comes from older fields is worked out by /me alone.
+    httpMock.expectOne((request) => request.method === 'PUT' && request.url.endsWith('/users/user-1'))
+      .flush({ ...sampleUser, username: 'new-name', bio: 'Hi' });
+    expect((await saving).username).toBe('new-name');
+    expect(service.user()).toEqual(jasmine.objectContaining({
+      username: 'new-name', bio: 'Hi', accessTierEffective: 'premium', effectiveProActive: true, studentDiscountEligible: true,
+    }));
+
+    // A sign-out while it was on the way stands.
+    const late = firstValueFrom(service.updateProfile('user-1', { username: 'late-name' }));
+    service.user.set(null);
+    httpMock.expectOne((request) => request.method === 'PUT').flush({ ...sampleUser, username: 'late-name' });
+    await late;
+    expect(service.user()).toBeNull();
+  });
+
   it('requests an email verification without mutating the current user optimistically', async () => {
     service.user.set(sampleUser);
     const result = firstValueFrom(service.requestEmailVerification('new@example.com'));
