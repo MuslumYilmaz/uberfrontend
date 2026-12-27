@@ -826,7 +826,7 @@
     "technology": "angular",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Each job of `AppModule` moves to its own place: app-wide providers to `bootstrapApplication()` with an `ApplicationConfig`, the components, directives and pipes of a template to that component's `imports`, and the services of one feature to the `providers` of its route. A service that was app-wide has to stay there: providing it on a route creates a second instance.",
+    "description": "Each job of `AppModule` moves to its own place: app-wide providers to `bootstrapApplication()` with an `ApplicationConfig`, the components, directives and pipes of a template to that component's `imports`, and the services of one feature to the `providers` of its route. A service that was app-wide stays app-wide: providing it on a route creates a second instance.",
     "answer": {
       "blocks": [
         {
