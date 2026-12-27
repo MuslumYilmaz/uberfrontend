@@ -269,6 +269,93 @@ describe('CompanyPlanFormComponent', () => {
       expect(component.open()).toBeFalse();
     });
 
+    describe('a typed company', () => {
+      const enter = () => {
+        host.querySelector('#company-plan-search')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        fixture.detectChanges();
+      };
+      const done = () => {
+        host.querySelector<HTMLElement>('.plan-picker__done')?.click();
+        fixture.detectChanges();
+      };
+      const typed = (text: string) => {
+        setup();
+        openPicker();
+        search(text);
+      };
+
+      it('is the answer on Enter, and the picker stays open for the next one', () => {
+        typed('elevenlabs');
+        enter();
+        expect(component.picked()).toEqual(['elevenlabs']);
+        expect(component.open()).toBeTrue();
+        expect(component.query()).toBe('');
+
+        search('facebook');
+        enter();
+        expect(component.picked()).toEqual(['elevenlabs', 'meta']);
+        // The same name again must not take the company out, as a second click on it does.
+        search('meta');
+        enter();
+        expect(component.picked()).toEqual(['elevenlabs', 'meta']);
+        enter();
+        expect(component.open()).toBeFalse();
+      });
+
+      const ways: Record<string, () => void> = {
+        Done: done,
+        Escape: () => host.querySelector('.plan-slot')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })),
+        'a click outside': () => document.body.click(),
+        Continue: () => click('company-plan-continue'),
+      };
+      for (const [way, close] of Object.entries(ways)) {
+        it(`is the answer when ${way} closes the picker`, () => {
+          typed('strip');
+          close();
+          expect(component.picked()).toEqual(['stripe']);
+          expect(component.open()).toBeFalse();
+        });
+      }
+
+      it('we have not mapped is the answer too, unless a company is picked already', () => {
+        typed('Vercel');
+        done();
+        expect(component.custom()).toBe('Vercel');
+        expect(plans.trackUnlistedCompany).toHaveBeenCalledOnceWith('Vercel');
+
+        openPicker();
+        click('company-plan-option-google');
+        search('Linear');
+        done();
+        expect(component.picked()).toEqual(['google']);
+        expect(component.custom()).toBe('');
+      });
+
+      it('asks for a pick when several match, and takes none of them by itself', () => {
+        typed('a');
+        expect(host.querySelector('[data-testid="company-plan-ask"]')).toBeNull();
+        done();
+        expect(component.open()).toBeTrue();
+        expect(host.querySelector('[data-testid="company-plan-ask"]')?.textContent).toContain('More than one company matches');
+        search('ag');
+        expect(host.querySelector('[data-testid="company-plan-ask"]')).toBeNull();
+        search('a');
+        document.body.click();
+        fixture.detectChanges();
+        expect(component.open()).toBeFalse();
+        expect(component.chosen()).toBeFalse();
+      });
+
+      it('is forgotten by someone who goes on with no company', () => {
+        typed('elevenlabs');
+        click('company-plan-no-company');
+        component.back();
+        fixture.detectChanges();
+        click('company-plan-continue');
+        expect(component.picked()).toEqual([]);
+      });
+    });
+
     it('lets someone go on with no company', () => {
       setup();
       click('company-plan-no-company');
@@ -577,6 +664,15 @@ describe('CompanyPlanFormComponent', () => {
       finish();
       expect(plans.save).not.toHaveBeenCalled();
       expect(navigate).toHaveBeenCalledTimes(1);
+    });
+
+    it('saves new answers for the companies the plan on the account already has', () => {
+      setup({ saved: { companies: [{ slug: 'google' }], level: 'junior', when: 'tomorrow' } });
+      openPicker();
+      click('company-plan-option-google');
+      click('company-plan-continue');
+      finish();
+      expect(plans.save).toHaveBeenCalledOnceWith(jasmine.objectContaining({ companies: [{ slug: 'google' }], when: 'next-week' }));
     });
 
     it('saves nothing for an unlisted company or no company, and still opens the preview', () => {

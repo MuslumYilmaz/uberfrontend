@@ -367,6 +367,23 @@ describe('CompanyPlanPreviewComponent', () => {
       expect(testId('company-plan-save-link')).toBeNull();
     });
 
+    it('does not call answers saved that the account does not have', () => {
+      const saved = { companies: [{ slug: 'elevenlabs' }], when: 'next-week', level: 'senior' } as const;
+      const note = (params: Record<string, string>, plan: object) => {
+        TestBed.resetTestingModule();
+        setup(params, { viewer: 'free', saved: { ...saved, ...plan } as CompanyPlanAnswers });
+        return text('[data-testid="company-plan-cta-note"]').split('.')[0];
+      };
+      expect(note({ ...ELEVENLABS, when: 'later' }, {})).toBe('This updates the ElevenLabs plan on your account');
+      expect(note({ ...ELEVENLABS, level: 'mid' }, {})).toBe('This updates the ElevenLabs plan on your account');
+      expect(note({ ...ELEVENLABS, framework: 'vue' }, {})).toBe('This updates the ElevenLabs plan on your account');
+      expect(note({ companies: 'agoda', lists: 'agoda:gurgaon', when: 'next-week', level: 'senior' }, { companies: [{ slug: 'agoda' }] })).toBe('This updates the Agoda plan on your account');
+      // The default list by name is the default list, and marks on the account are no difference unless the answers state rounds.
+      expect(note({ companies: 'agoda', lists: 'agoda:bangkok', when: 'next-week', level: 'senior' }, { companies: [{ slug: 'agoda' }] })).toBe('Saved to your account');
+      expect(note({ companies: 'amazon', when: 'next-week', level: 'senior' }, { companies: [{ slug: 'amazon' }], passedRounds: ['amazon/experienced/phone-screen'] })).toBe('Saved to your account');
+      expect(note({ companies: 'amazon', when: 'next-week', level: 'senior', passed: 'amazon/experienced/online-assessment' }, { companies: [{ slug: 'amazon' }] })).toBe('This updates the Amazon plan on your account');
+    });
+
     it('warns before replacing another plan and writes nothing until the click', () => {
       setup(ELEVENLABS, { viewer: 'free', saved: { companies: [{ slug: 'agoda' }], when: 'later', level: 'mid' } });
       expect(text('[data-testid="company-plan-cta-note"]')).toBe('This replaces your Agoda plan. Your solved tasks stay.');

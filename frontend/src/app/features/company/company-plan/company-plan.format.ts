@@ -221,6 +221,12 @@ export function taskGroups(plan: CompanyPlan): ReadonlyMap<string, string> {
   return groups;
 }
 
+/** Whether two answers are about the same companies, so the second updates the first instead of replacing it. */
+export function samePlanCompanies(a: Pick<CompanyPlanAnswers, 'companies'>, b: Pick<CompanyPlanAnswers, 'companies'>): boolean {
+  const slugs = (answers: Pick<CompanyPlanAnswers, 'companies'>) => answers.companies.map((company) => company.slug).sort().join(',');
+  return slugs(a) === slugs(b);
+}
+
 /** The preview address for these answers, for a plan that is not the one on the account. */
 export function previewQueryParams(answers: CompanyPlanAnswers): Record<string, string> {
   const lists = answers.companies.flatMap((company) => (company.list ? [`${company.slug}:${company.list}`] : [])).join(',');
