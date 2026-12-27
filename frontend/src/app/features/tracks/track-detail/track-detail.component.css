@@ -310,9 +310,10 @@
 
 .list-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 4px 12px;
   color: var(--fa-text-muted);
   font-weight: 600;
   margin-bottom: 6px;

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { TRACKS, TrackConfig } from '../track.data';
+import { TRACKS, TrackConfig, trackScoredItems } from '../track.data';
 import { FaCardComponent } from '../../../shared/ui/card/fa-card.component';
 import { AuthService } from '../../../core/services/auth.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -164,7 +164,7 @@ export class TrackListComponent implements OnInit {
       ctaLabel: 'Open 7-day preview',
       toneClass: 'hero-plan--crash',
       metrics: [
-        { value: String(this.crashTrack.featured.length), label: 'questions', progressOf: this.crashTrack.featured.map((ref) => ref.id) },
+        { value: String(this.crashTrack.featured.length), label: 'questions', progressOf: trackScoredItems(this.crashTrack.featured).map((ref) => ref.id) },
         { value: 'Day 1', label: 'ready' },
         { value: String(this.systemDesignCount(this.crashTrack)), label: 'system design' },
         { value: '45 min', label: 'per day' },
@@ -196,7 +196,7 @@ export class TrackListComponent implements OnInit {
       ctaLabel: 'Open 30-day preview',
       toneClass: 'hero-plan--foundations',
       metrics: [
-        { value: String(this.foundationsTrack.featured.length), label: 'questions', progressOf: this.foundationsTrack.featured.map((ref) => ref.id) },
+        { value: String(this.foundationsTrack.featured.length), label: 'questions', progressOf: trackScoredItems(this.foundationsTrack.featured).map((ref) => ref.id) },
         { value: 'Day 1', label: 'ready' },
         { value: String(this.systemDesignCount(this.foundationsTrack)), label: 'system design' },
         { value: '30-45 min', label: 'per day' },

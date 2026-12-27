@@ -19,6 +19,7 @@ import {
   TrackConfig,
   TrackQuestionKind,
   TrackQuestionRef,
+  trackScoredItems,
 } from '../track.data';
 import { FaChipComponent } from '../../../shared/ui/chip/fa-chip.component';
 import { CodingFilterPanelComponent } from '../../filters/coding-filter-panel/coding-filter-panel';
@@ -77,14 +78,14 @@ const SECTIONED_TRACK_LAYOUTS: Readonly<Record<string, SectionedTrackLayout>> = 
     bucketCount: 7,
     labelPrefix: 'Day',
     boardLabel: '7-day crash board',
-    boardNote: 'Sectioned daily plan, all days unlocked.',
+    boardNote: 'Sectioned daily plan, all days unlocked. System design prompts are not scored.',
     summaryTail: 'sprint',
   },
   [FOUNDATIONS_TRACK_SLUG]: {
     bucketCount: 5,
     labelPrefix: 'Week',
     boardLabel: '30-day foundations board',
-    boardNote: 'Sectioned weekly plan, all weeks unlocked.',
+    boardNote: 'Sectioned weekly plan, all weeks unlocked. System design prompts are not scored.',
     summaryTail: 'plan',
   },
 };
@@ -496,19 +497,24 @@ export class TrackDetailComponent implements OnInit, OnDestroy {
     return this.toPracticeItems(items).length > 0;
   }
 
-  trackSolvedCount(items: TrackItem[]): number {
-    return items.reduce((count, item) => (this.isSolved(item.id) ? count + 1 : count), 0);
+  scoredCount(items: TrackItem[]): number {
+    return trackScoredItems(items).length;
   }
 
-  trackCompletionPercent(items: TrackItem[]): number {
-    if (!items.length) return 0;
-    return Math.round((this.trackSolvedCount(items) / items.length) * 100);
+  solvedCount(items: TrackItem[]): number {
+    return trackScoredItems(items).filter((item) => this.isSolved(item.id)).length;
+  }
+
+  completionPercent(items: TrackItem[]): number {
+    const scored = this.scoredCount(items);
+    return scored ? Math.round((this.solvedCount(items) / scored) * 100) : 0;
   }
 
   sectionedResumeLabel(items: TrackItem[]): string {
     const target = this.nextSectionedTarget(items);
     if (!target) return 'Start practice';
-    return this.preview(target.title, 44);
+    const title = this.preview(target.title, 44);
+    return `${this.isSolved(target.id) ? 'Review' : 'Resume'}: ${title}`;
   }
 
   resumeSectionedTrack(items: TrackItem[]): void {
@@ -620,18 +626,9 @@ export class TrackDetailComponent implements OnInit, OnDestroy {
     return 10;
   }
 
-  sectionSolvedCount(items: TrackItem[]): number {
-    return items.reduce((count, item) => (this.isSolved(item.id) ? count + 1 : count), 0);
-  }
-
-  sectionCompletionPercent(items: TrackItem[]): number {
-    if (!items.length) return 0;
-    return Math.round((this.sectionSolvedCount(items) / items.length) * 100);
-  }
-
   private nextSectionedTarget(items: TrackItem[]): TrackItem | null {
-    if (!items.length) return null;
-    return items.find((item) => !this.isSolved(item.id)) ?? items[0];
+    const scored = trackScoredItems(items);
+    return scored.find((item) => !this.isSolved(item.id)) ?? scored[0] ?? items[0] ?? null;
   }
 
   linkFor(item: TrackItem): any[] {
