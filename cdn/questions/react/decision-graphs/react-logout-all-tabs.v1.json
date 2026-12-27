@@ -1,0 +1,121 @@
+{
+  "questionId": "react-logout-all-tabs",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState } from 'react';\nimport type { BrowserTab } from './browser';\nimport { LoginScreen, MyBoats } from './screens';\nimport { currentMember, logIn, logOut, type Member } from './server';\n\n/** What the tab shows: the boats of a member, or the login screen, with a message when another tab was the reason. */\ninterface View {\n  member: Member | null;\n  message?: string;\n}\n\n/** The club's app in one tab. `tab` stands for the window of this tab. */\nexport function BoatClub({ tab }: { tab: BrowserTab }) {\n  const [view, setView] = useState<View>(() => ({ member: currentMember() }));\n  const channelRef = useRef<BroadcastChannel | null>(null);\n\n  useEffect(() => {\n    const channel = new tab.BroadcastChannel('club-session');\n    channel.onmessage = (event) => {\n      if (event.data !== 'logged-out') return;\n      // The session is over already. This tab only shows it: it does not ask the server, and it sends nothing.\n      setView((current) => (current.member ? { member: null, message: 'You logged out in another tab.' } : current));\n    };\n    channelRef.current = channel;\n    return () => channel.close();\n  }, [tab]);\n\n  function handleLogOut() {\n    logOut();\n    setView({ member: null });\n    // This reaches the other tabs only, because a channel does not get what it has sent itself.\n    channelRef.current?.postMessage('logged-out');\n  }\n\n  if (view.member) return <MyBoats member={view.member} onLogOut={handleLogOut} />;\n  return <LoginScreen message={view.message} onLogIn={() => setView({ member: logIn() })} />;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-view",
+          "title": "The screen and its message are one value",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 10,
+            "snippet": "interface View {\n  member: Member | null;\n  message?: string;\n}"
+          },
+          "why": "The message belongs to one way of coming to the login screen. Every change writes the whole value, so no old message stays when something else happens.",
+          "alternative": "Keep two states, `member` and `message`.",
+          "tradeoff": "Two states are easier to read on their own. But only a tab that shows the boats may get the message, and the setter of `message` does not see the member. So the handler needs a way to see it, such as a ref, or an effect that runs again after every login and logout."
+        },
+        {
+          "id": "n2-start",
+          "title": "A tab starts with what the server says",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "const [view, setView] = useState<View>(() => ({ member: currentMember() }));"
+          },
+          "why": "A tab that is opened after a logout has heard nothing of it. It asks who is logged in, and `null` is the login screen without a message. React calls the function only for the first render.",
+          "alternative": "Read from `localStorage` whether there was a logout.",
+          "tradeoff": "The storage answers at once. A real server needs some time, so the tab needs a third screen until the answer is in. But the storage can be wrong: the session may have run out on the server, or a new one may have started."
+        },
+        {
+          "id": "n3-ref",
+          "title": "The click finds the channel in a ref",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "const channelRef = useRef<BroadcastChannel | null>(null);"
+          },
+          "why": "The effect opens the channel, and the click needs the same one later. The page does not show it, so a change of it needs no new render.",
+          "alternative": "Open a channel at every click, post on it and close it.",
+          "tradeoff": "Then there is no ref. But the channel that listens belongs to the same tab, and it gets the signal too, so the tab with the click hears itself. This does no harm only as long as the tab goes to the login screen before the signal comes in."
+        },
+        {
+          "id": "n4-open",
+          "title": "The channel is opened in an effect",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "const channel = new tab.BroadcastChannel('club-session');"
+          },
+          "why": "The effect runs when the app is on the page, and its cleanup belongs to it. A render can run more often than that, and React may throw it away, so a channel that is opened there can stay open with nobody to close it.",
+          "alternative": "Open the channel while rendering, or in the first value of a state.",
+          "tradeoff": "A channel in the state is opened only once. In development, Strict Mode runs the cleanup at the start. The channel is closed from then on, and the click throws an error. The effect leaves one small gap: between the first render and the effect the tab does not listen yet. Here nobody can click in this time. When a real server is asked who is logged in, open the channel first and ask then. Otherwise a logout can fall between the two."
+        },
+        {
+          "id": "n5-word",
+          "title": "The handler looks at what was sent",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "if (event.data !== 'logged-out') return;"
+          },
+          "why": "All tabs of the site can post on this channel. A tab that was opened after an update may send something that this one does not know, and that must not log anybody out.",
+          "alternative": "Treat everything on this channel as a logout.",
+          "tradeoff": "That is one line less, and it is right as long as there is only one signal. A second one, such as a changed language, would log out every tab that still runs the old code."
+        },
+        {
+          "id": "n6-told",
+          "title": "A tab that is told changes only its screen",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "setView((current) => (current.member ? { member: null, message: 'You logged out in another tab.' } : current));"
+          },
+          "why": "The session is over already. If the tab called `handleLogOut`, it would ask the server again and send the signal on, and the tabs would answer each other. `current` is what the tab shows now, and the login screen stays as it is.",
+          "alternative": "Write `view.member` in place of `current.member`.",
+          "tradeoff": "The effect runs only once for a tab, so `view` would be the one of the first render. With `view` in the dependency list of the effect it would be right, but then every login and every logout closes the channel and opens a new one, and a signal in between can be lost."
+        },
+        {
+          "id": "n7-close",
+          "title": "The cleanup closes the channel",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "return () => channel.close();"
+          },
+          "why": "React takes the component away while the real tab stays open, for example on another page of the app. An open channel would go on listening for a screen that is gone.",
+          "alternative": "Leave the channel open, because the browser closes it with the tab.",
+          "tradeoff": "For a component that lives as long as the tab this does no harm in production. In development, Strict Mode runs the effect twice, and then the tab with the click gets its own signal on the other channel."
+        },
+        {
+          "id": "n8-own-tab",
+          "title": "The tab with the click changes itself",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "setView({ member: null });"
+          },
+          "why": "Its own signal does not come back to it. So it goes to the login screen here, and without a message, because the member has clicked in this tab.",
+          "alternative": "Add a second listener inside the tab, so that both ways end in one handler.",
+          "tradeoff": "One handler for all tabs sounds tidy. But it has to know where the click was, because the tab with the click shows no message. So it needs a case for each of the two again."
+        },
+        {
+          "id": "n9-post",
+          "title": "One word is enough for the others",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "channelRef.current?.postMessage('logged-out');"
+          },
+          "why": "Every tab knows what it shows and what it has to do. The server was asked before this line, so a tab that looks there now finds no session. The `?.` is for TypeScript: the ref is empty until the effect has run, and a click comes later.",
+          "alternative": "Send an id of the tab as well, so that a tab can skip its own signal.",
+          "tradeoff": "A tab that sends on a second channel hears itself and could use the id. But every real tab loads the file for itself. A counter in the file or `useId` then gives all of them the same id, and each tab skips the signals of the others. With one channel for each tab, nobody needs an id."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "questionId": "css-style-given-page",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "code": "/* Given: colors, text and spacing. Leave these rules as they are. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #25302d;\n  background: #ffffff;\n}\n\nh1 {\n  margin: 0 0 12px;\n  font-size: 32px;\n  line-height: 40px;\n}\n\nh2 {\n  margin: 0 0 16px;\n  font-size: 24px;\n  line-height: 32px;\n}\n\nh3 {\n  margin: 0 0 8px;\n  font-size: 20px;\n  line-height: 28px;\n}\n\np {\n  max-width: 640px;\n  margin: 0;\n}\n\nul {\n  margin: 0;\n  padding-left: 20px;\n}\n\nli {\n  margin-bottom: 8px;\n}\n\n.site-header,\n.site-main,\n.site-footer {\n  padding: 0 20px;\n}\n\n.site-header,\n.site-footer {\n  color: #ffffff;\n  background: #17403a;\n}\n\n/* Header and footer are 64px high, and everything in them is 40px high. */\n.site-header .inner,\n.site-footer .inner {\n  min-height: 64px;\n}\n\n.logo,\n.links a,\n.address,\n.contact {\n  display: inline-block;\n  height: 40px;\n  line-height: 40px;\n  white-space: nowrap;\n}\n\n.site-header a,\n.site-footer a {\n  color: #ffffff;\n  text-decoration: none;\n}\n\n.logo {\n  font-weight: 700;\n}\n\n.links a {\n  width: 56px;\n  text-align: right;\n}\n\n.contact {\n  width: 88px;\n  text-align: right;\n}\n\n.part {\n  padding: 24px 0;\n}\n\n.card {\n  position: relative;\n  padding: 20px;\n  border: 1px solid #c9d3cd;\n  background: #f3f6f1;\n}\n\n.tag {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  font-size: 14px;\n  line-height: 28px;\n  color: #44524e;\n}\n\n.card p {\n  margin-bottom: 16px;\n}\n\n.card-link {\n  color: #17403a;\n  font-weight: 600;\n}\n\n/* Condition 1: a limit, so smaller windows get a smaller page. The auto margins share the rest of the window. */\n.inner {\n  max-width: 960px;\n  margin: 0 auto;\n}\n\n/* Condition 2: all free space goes between the two items, and both stand in the middle of the 64px. */\n.site-header .inner,\n.site-footer .inner {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n/* Condition 3: the header keeps its place in the page and stops at the top edge. The z-index puts it in front of the cards. */\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n}\n\n/* Condition 6: one column is the basis. */\n.cards {\n  display: grid;\n  gap: 16px;\n}\n\n/* Condition 4: three equal columns, from exactly 720px on. */\n@media (min-width: 720px) {\n  .cards {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 24px;\n  }\n}\n\n/* Condition 5: the cards of a row are equally high. The auto margin takes the free space above the link. */\n.card {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n}\n\n.card-link {\n  margin-top: auto;\n}\n\n/* Condition 7: one rule for every link on the page. */\na:focus-visible {\n  outline: 3px solid #dd6b20;\n  outline-offset: 2px;\n}\n\n/* Condition 8: the browser stops 72px earlier when it scrolls to something: 64px for the header and 8px for the outline of a link with the focus. */\nhtml {\n  scroll-padding-top: 72px;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-limit",
+          "title": "Limit the inner boxes, not the outer ones",
+          "anchor": {
+            "lineStart": 124,
+            "lineEnd": 124,
+            "snippet": "max-width: 960px;"
+          },
+          "why": "A limit is right for every window. In a small window the box takes the width it gets, and in a large one it stops at 960px. The auto margins below it share the rest of the window.",
+          "alternative": "Limit the header, the main part and the footer themselves.",
+          "tradeoff": "It saves no rule, and the green background then ends before the edges of a wide window."
+        },
+        {
+          "id": "d2-ends",
+          "title": "Put the free space between the two items",
+          "anchor": {
+            "lineStart": 132,
+            "lineEnd": 132,
+            "snippet": "justify-content: space-between;"
+          },
+          "why": "The header and the footer have exactly two items each. All free space goes between them, so one starts at the left end and the other ends at the right end, however long their texts are.",
+          "alternative": "Give the item on the right `margin-left: auto`.",
+          "tradeoff": "It looks the same, and it still works when a third item comes in. But the item on the right has another class in each of the two, so you have to name both."
+        },
+        {
+          "id": "d3-sticky",
+          "title": "Leave the header in the page with sticky",
+          "anchor": {
+            "lineStart": 138,
+            "lineEnd": 138,
+            "snippet": "position: sticky;"
+          },
+          "why": "The header stands at its normal place until this place would leave the window. It never covers the start of the page, and nothing has to keep room for it.",
+          "alternative": "Take it out of the page with `position: fixed`.",
+          "tradeoff": "A fixed header does not leave when its parent ends. In return, the body needs 64px of padding, and this number has to change together with the height of the header."
+        },
+        {
+          "id": "d4-front",
+          "title": "Bring the header in front of the cards",
+          "anchor": {
+            "lineStart": 140,
+            "lineEnd": 140,
+            "snippet": "z-index: 1;"
+          },
+          "why": "The cards have a `position` too, because their labels need it. Positioned boxes without a `z-index` are painted in the order of the HTML, so the cards would cover the header.",
+          "alternative": "Remove `position: relative` from the cards.",
+          "tradeoff": "The given rules have to stay, and the labels `Table 1` to `Table 3` would leave their cards."
+        },
+        {
+          "id": "d5-query",
+          "title": "Start with one column and add two from 720px on",
+          "anchor": {
+            "lineStart": 150,
+            "lineEnd": 150,
+            "snippet": "@media (min-width: 720px) {"
+          },
+          "why": "`min-width: 720px` includes a window of exactly 720px. The rules above it are for one column, so narrow windows need no query of their own.",
+          "alternative": "Start with three columns, and go back to one with `@media (width < 720px)`.",
+          "tradeoff": "Both are right. `max-width: 720px` is not, because it also includes 720px, and with it such a window gets one column."
+        },
+        {
+          "id": "d6-equal",
+          "title": "Three equal shares",
+          "anchor": {
+            "lineStart": 152,
+            "lineEnd": 152,
+            "snippet": "grid-template-columns: repeat(3, minmax(0, 1fr));"
+          },
+          "why": "The grid takes the two gaps away first and divides the rest by three, so there is nothing to calculate. The 0 lets a column get narrower than its longest word.",
+          "alternative": "Write `repeat(3, 1fr)`, or `display: flex` with `flex: 1` on the cards.",
+          "tradeoff": "With the texts of today, all three look the same. With a long web address in one card, this card gets wider than the other two."
+        },
+        {
+          "id": "d7-link",
+          "title": "Send the free space above the link",
+          "anchor": {
+            "lineStart": 165,
+            "lineEnd": 165,
+            "snippet": "margin-top: auto;"
+          },
+          "why": "The cards of a row are equally high, and each one is a flex column. The auto margin takes everything that is free in the card, so the link stands at its lower end.",
+          "alternative": "Let the paragraph take the free space with `flex: 1`, or share the rows between the cards, as in approach 2.",
+          "tradeoff": "None of them needs a number. The auto margin and `flex: 1` only work while the cards are equally high, so `align-items: start` on the grid breaks both."
+        },
+        {
+          "id": "d8-focus",
+          "title": "Show the outline when the focus matters",
+          "anchor": {
+            "lineStart": 169,
+            "lineEnd": 169,
+            "snippet": "a:focus-visible {"
+          },
+          "why": "The browser decides when a visitor needs to see the focus, for example after the Tab key. The selector `a` covers every link, also those that somebody adds later.",
+          "alternative": "Use `a:focus`.",
+          "tradeoff": "`:focus` also matches when somebody uses the mouse, so the outline flashes up with every click on a link."
+        },
+        {
+          "id": "d9-jump",
+          "title": "Tell the window that its upper end is taken",
+          "anchor": {
+            "lineStart": 176,
+            "lineEnd": 176,
+            "snippet": "scroll-padding-top: 72px;"
+          },
+          "why": "Whenever the browser scrolls to something, it now stops 72px earlier, and no box on the page moves. 64px are for the header, and 8px for the outline of a link that gets the focus.",
+          "alternative": "Give the parts `scroll-margin-top: 64px`.",
+          "tradeoff": "This is the better place when the parts need different distances. But everything that the browser scrolls to needs the rule, also a link in a card that gets the focus with the Tab key."
+        }
+      ]
+    }
+  }
+}

@@ -28,6 +28,7 @@ const CHECKED_DEC_12 = '2026-12-12';
 const CHECKED_DEC_15 = '2026-12-15';
 const CHECKED_DEC_24 = '2026-12-24';
 const CHECKED_DEC_25 = '2026-12-25';
+const CHECKED_DEC_27 = '2026-12-27';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -845,6 +846,102 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://careers.expediagroup.com/emergingtalent-prephub-sde/',
       covers: 'For graduates and interns: the two final interviews, with the rules on cameras and AI tools.',
       checkedAt: CHECKED_DEC_25,
+    },
+  ],
+  'american-express': [
+    {
+      label: 'AI usage guidance for candidates',
+      url: 'https://www.americanexpress.com/en-us/careers/ai-guidelines/',
+      covers: 'What AI may do in your research, your resume, your interviews and your coding tests, and what you may not do with devices.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Careers at American Express',
+      url: 'https://www.americanexpress.com/en-us/careers/',
+      covers: 'The eight values of the company, its career areas and its benefits.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Student programs around the world',
+      url: 'https://www.americanexpress.com/en-us/careers/student-programs/global-students-page.html',
+      covers: 'The steps and dates for interns, graduates and apprentices in each country.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Technology careers',
+      url: 'https://www.americanexpress.com/en-us/careers/career-areas/technology/',
+      covers: 'The technology teams, and the skills each one lists. The one with software engineering names code review and unit testing, among others.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Recruitment fraud warning',
+      url: 'https://www.americanexpress.com/en-us/careers/recruitment-fraud/',
+      covers: 'Which two email senders are genuine, and what the company does not ask for, such as money.',
+      checkedAt: CHECKED_DEC_27,
+    },
+  ],
+  ibm: [
+    {
+      label: 'Your Journey to IBM',
+      url: 'https://www.ibm.com/careers/blog/ibm-hiring-process-details',
+      covers: 'The hiring steps, test links, earlier results, AI in assessments, and live coding.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Application Steps & Tips',
+      url: 'https://www.ibm.com/careers/application-process',
+      covers: 'The kinds of assessments, several applications, behavioural questions, and what you may use AI for.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'IBM Assessment FAQ',
+      url: 'https://www.ibm.com/careers/blog/assessment-faq',
+      covers: 'Seven days for a test, practice runs, and the assessments in which you choose between two statements.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Entry Level Developer: The Secrets to Becoming a Successful Candidate',
+      url: 'https://www.ibm.com/careers/blog/entry-level-developer-the-secrets-to-becoming-a-successful-candidate',
+      covers: 'The usual rounds for entry-level developers, advice for the technical interview, and what to say when you do not know.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Jobs in Software Engineering',
+      url: 'https://www.ibm.com/careers/software-engineering',
+      covers: 'The software roles that IBM lists, Front End Developer among them.',
+      checkedAt: CHECKED_DEC_27,
+    },
+  ],
+  cisco: [
+    {
+      label: 'How we hire',
+      url: 'https://careers.cisco.com/global/en/how-we-hire',
+      covers: 'The steps from application to offer, how long they take, and the tests that some jobs need.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Generative AI for candidates',
+      url: 'https://careers.cisco.com/global/en/genai-practices',
+      covers: 'Good and poor uses of AI tools in applications, tests and interviews. Updated in November 2025.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Entry-level careers',
+      url: 'https://careers.cisco.com/global/en/entry-level-careers',
+      covers: 'Jobs for students and graduates, and which kinds of interviews they have.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Code with Cisco, India',
+      url: 'https://careers.cisco.com/global/en/india/etr/code-with-cisco',
+      covers: 'A coding contest for students in India, with its test and its interviews.',
+      checkedAt: CHECKED_DEC_27,
+    },
+    {
+      label: 'Cisco blog: job searching and interviewing',
+      url: 'https://blogs.cisco.com/security/the-more-you-know-job-searching-interviewing',
+      covers: 'Recruiters on the number of interviews, live coding, and how to tell a story. From April 2022.',
+      checkedAt: CHECKED_DEC_27,
     },
   ],
 };

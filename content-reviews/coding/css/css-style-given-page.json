@@ -1,0 +1,58 @@
+{
+  "id": "css-style-given-page",
+  "tech": "css",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "bfa27ca91ddba967bb7a0e89ad0f00451f8573db2aadeeac9ba517dd7e6c5bb9",
+  "pageHash": "2dcab169e26ab966986ef357490be7d3fae41d32fb9d42ce739fac3976bc48c0",
+  "checksHash": "1d1011eecd8d13c66669adbcaaa8bf89b0c789be27b63e173014cc37c8445686",
+  "reviewedAt": "2026-12-27",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Two of the three variants are wrong, and nobody would write them for this page: one has a column width in pixels for each window that is measured (a4-3), and one cuts a text off after 40 lines (a4-4). The third one is right by the page (a4-5): no condition says how far a link with the focus has to be from the header. From earlier reviews, two wrong stylesheets still pass: 100vw, which is wrong only where a scroll bar takes room (a4-9), and three columns from 719px on (a4-20). The check for the narrow page runs at 718px on purpose, because a frame of 719px is up to 719.3px wide on a scaled screen, and right stylesheets with max-width: 719px would fail there.",
+    "A5": "The page names every width that the checks use. Three column widths in pixels that fit exactly these windows pass (a4-3).",
+    "B4": "A longer text is tested on the first card only, the labels at 375px, and the space between cards that stand one below the other at 718px. One rule sets each of them for all cards. The note about overflow names every box around the links, and the check reads the three boxes that can cut off an outline here. No condition is about a link with the focus under the header.",
+    "C4": "After this review, the hint for the focus also says that the check reads the overflow of the boxes around the links. The hints of this task are in failure-explain-rules.ts."
+  }
+}

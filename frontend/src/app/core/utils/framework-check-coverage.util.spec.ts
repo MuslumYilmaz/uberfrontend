@@ -29,6 +29,20 @@ describe('checkSelectors', () => {
     expect(checkSelectors(undefined)).toEqual([]);
   });
 
+  it('leaves out the selectors that need a class the check sets itself', () => {
+    const marks: FrameworkTest = {
+      id: 'marks',
+      name: 'marks',
+      steps: [
+        { type: 'addClass', selector: '.log li:last-child', className: 'heart' },
+        { type: 'expectText', selector: '.heart + li', text: '3 of 8' },
+        { type: 'expectText', selector: '.heart-rate', text: '80' },
+      ],
+    };
+
+    expect(checkSelectors([marks, check(['.heart'])])).toEqual(['.log li:last-child', '.heart-rate', '.heart']);
+  });
+
   it('names role, label and text locators as the task page shows them, once each, next to the selectors', () => {
     const locators: FrameworkTest = {
       id: 'locators',

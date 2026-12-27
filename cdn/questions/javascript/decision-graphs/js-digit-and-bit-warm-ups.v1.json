@@ -1,0 +1,247 @@
+{
+  "questionId": "js-digit-and-bit-warm-ups",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function singleLamps(lamps) {\n  const rows = lamps.toString(2).split('0'); // '1011100101' gives '1', '111', '', '1' and '1'\n  return rows.filter((row) => row === '1').length;\n}\n\nconst MAGNETS = [12, 5, 11, 11, 9, 11, 12, 7, 13, 12]; // for the digits 0 to 9\n\nfunction digitToTakeDown(boardNumber, magnets) {\n  let best = null;\n  let fewest = Infinity;\n  for (const digit of String(boardNumber)) {\n    const has = MAGNETS[Number(digit)];\n    if (has >= magnets && has < fewest) {\n      best = Number(digit);\n      fewest = has;\n    }\n  }\n  return best;\n}\n\nfunction wiresToRemove(size) {\n  let largest = 1;\n  for (let elevens = 1; elevens <= size; elevens *= 11) {\n    let cable = elevens;\n    while (cable * 2 <= size) {\n      cable *= 2;\n    }\n    largest = Math.max(largest, cable);\n  }\n  return size - largest;\n}\n\nconst onWheels = (value) => ((value % 100) + 100) % 100; // 148 gives 48, and -7 gives 93\n\nfunction counterShows(start, steps) {\n  let shown = onWheels(start);\n  for (const step of steps) {\n    const next = step[0] === 'x' ? shown * Number(step.slice(1)) : shown + Number(step);\n    shown = onWheels(next);\n  }\n  return shown;\n}\n\nconst stageCrew = { singleLamps, digitToTakeDown, wiresToRemove, counterShows };\nexport default stageCrew;\n",
+      "nodes": [
+        {
+          "id": "d1-write-the-number-in-binary",
+          "title": "Write the number in binary",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const rows = lamps.toString(2).split('0'); // '1011100101' gives '1', '111', '', '1' and '1'"
+          },
+          "why": "As text, the number shows every lamp as one character, also when there are 53 of them. Each 0 is a dark lamp, so the pieces between the zeros hold the lit lamps that stand side by side.",
+          "alternative": "Test one lamp after the other with & and >>.",
+          "tradeoff": "These operators are made for bits, but on a plain number they keep only the last 32 of them."
+        },
+        {
+          "id": "d2-count-the-short-pieces",
+          "title": "Count the pieces with one lamp",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "return rows.filter((row) => row === '1').length;"
+          },
+          "why": "A lamp without a lit neighbour is a piece of its own. This is also true at the two ends of the line, so they need no special case. For the number 0 all pieces are empty, and the result is 0.",
+          "alternative": "Search for the lamps with match(/(?<!1)1(?!1)/g).",
+          "tradeoff": "It names the rule in one pattern, but the two signs for the neighbours are hard to read, and without a hit the result is null."
+        },
+        {
+          "id": "d3-a-table-for-the-digits",
+          "title": "Put the magnets in a table",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "const MAGNETS = [12, 5, 11, 11, 9, 11, 12, 7, 13, 12]; // for the digits 0 to 9"
+          },
+          "why": "The table stands in one place and can be compared with the page at a glance. The digits are 0 to 9, so an array fits, and the digit is the index.",
+          "alternative": "Write a switch with a case for every digit.",
+          "tradeoff": "Digits with the same number of magnets can share a result. But the numbers are then spread over many lines and are harder to compare with the page."
+        },
+        {
+          "id": "d4-work-on-text",
+          "title": "Read the number as text",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "for (const digit of String(boardNumber)) {"
+          },
+          "why": "String leaves a string as it is and turns a number into its digits. The zeros at the front stay, and one loop is enough for both kinds of argument.",
+          "alternative": "Take the digits off with % 10 and a division.",
+          "tradeoff": "It works for numbers without any text. But it starts at the right end, and a loop with while (number > 0) never runs for the number 0. A string has to become a number first, which drops the zeros at the front and rounds a long number."
+        },
+        {
+          "id": "d5-let-only-a-better-digit-win",
+          "title": "Let only a better digit win",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "if (has >= magnets && has < fewest) {"
+          },
+          "why": "A digit counts only when it has enough magnets, and it replaces the best one only when it has fewer. So the first of several digits with the same number of magnets stays, and that is the one farthest to the left.",
+          "alternative": "Sort the digits by their magnets and take the first one with enough.",
+          "tradeoff": "The code follows the rule on the page, and sort leaves digits with the same number in their order. But it needs a list of all digits and sorts all of them to get a single one."
+        },
+        {
+          "id": "d6-make-the-sizes",
+          "title": "Make the sizes that fit",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "for (let elevens = 1; elevens <= size; elevens *= 11) {"
+          },
+          "why": "A cable can be split down to single wires when its size is a product of 2s and 11s. There are only a few hundred such products up to 5,000,000,000,000,000, so it is much faster to make them than to look for them.",
+          "alternative": "Take out one wire after the other and test each size.",
+          "tradeoff": "It follows the text of the task word by word and is right for small cables. For a large one it can need more than 270,000,000,000,000 tests."
+        },
+        {
+          "id": "d7-double-while-it-fits",
+          "title": "Double as long as it fits",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "while (cable * 2 <= size) {"
+          },
+          "why": "The number of 11s is fixed inside the loop, so the last size that fits is the best one for it.",
+          "alternative": "Take the number of 2s from Math.log2 without a loop.",
+          "tradeoff": "It needs one calculation, but the logarithm is rounded. Just below a large power of 2 the result is one too large."
+        },
+        {
+          "id": "d8-compare-all-rounds",
+          "title": "Compare all rounds",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "largest = Math.max(largest, cable);"
+          },
+          "why": "More 11s can lead to a smaller size: for 130 wires, 128 is closer than 121. So the best size of every round is compared.",
+          "alternative": "Take as many 11s as possible and stop there.",
+          "tradeoff": "The two loops then stand one after the other, but the result is right only for some sizes."
+        },
+        {
+          "id": "d9-bring-it-onto-the-wheels",
+          "title": "Bring any number to 0 to 99",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "const onWheels = (value) => ((value % 100) + 100) % 100; // 148 gives 48, and -7 gives 93"
+          },
+          "why": "The first remainder lies between -99 and 99. Adding 100 makes it positive, and the second remainder takes the 100 away again where it was not needed.",
+          "alternative": "Add 100 only when the remainder is negative.",
+          "tradeoff": "It is easy to read, but it needs a variable and a condition. For -200 the remainder is -0, which is not below 0 and stays -0."
+        },
+        {
+          "id": "d10-let-number-read-the-sign",
+          "title": "Let Number read the sign",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "const next = step[0] === 'x' ? shown * Number(step.slice(1)) : shown + Number(step);"
+          },
+          "why": "Number('+7') is 7 and Number('-3') is -3, so one addition is right for both signs. Only an x is not part of a number, so it has to be cut off.",
+          "alternative": "Write a switch with a case for each of the three signs.",
+          "tradeoff": "It names every kind of step, and a fourth kind is easy to add. But it takes more lines, and the sign has to be cut off every time."
+        },
+        {
+          "id": "d11-keep-what-the-wheels-show",
+          "title": "Keep only what the wheels show",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "shown = onWheels(next);"
+          },
+          "why": "Two counters that show the same number also show the same number after the next step. So the rest of the counter can be dropped after every step, and the numbers stay small and exact.",
+          "alternative": "Keep the full counter and take the last two digits at the end.",
+          "tradeoff": "It is the most direct way and right for a short list. After a few multiplications the counter can be rounded, and the last digits are the first to be wrong."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function singleLamps(lamps) {\n  const line = BigInt(lamps);\n  let single = line & ~(line << 1n) & ~(line >> 1n); // lit, and dark on both sides\n  let count = 0;\n  while (single > 0n) {\n    single &= single - 1n; // switches off the lit lamp that is farthest to the right\n    count += 1;\n  }\n  return count;\n}\n\n// The digits with the same number of magnets, from the fewest to the most.\nconst GROUPS = [[5, /1/], [7, /7/], [9, /4/], [11, /[235]/], [12, /[069]/], [13, /8/]];\n\nfunction digitToTakeDown(boardNumber, magnets) {\n  const text = String(boardNumber);\n  for (const [has, digits] of GROUPS) {\n    const hit = text.match(digits); // the digit of this group that is farthest to the left\n    if (hit && has >= magnets) {\n      return Number(hit[0]);\n    }\n  }\n  return null;\n}\n\nfunction wiresToRemove(size) {\n  const cables = new Set([1]);\n  for (const cable of cables) { // the loop also reaches the sizes that are added on the way\n    for (const larger of [cable * 2, cable * 11]) {\n      if (larger <= size) {\n        cables.add(larger);\n      }\n    }\n  }\n  return size - Math.max(...cables);\n}\n\nfunction counterShows(start, steps) {\n  let factor = 1; // the steps that are done so far turn a counter c into factor * c + sum\n  let sum = 0;\n  for (let i = steps.length - 1; i >= 0 && factor !== 0; i -= 1) {\n    if (steps[i][0] === 'x') {\n      factor = (factor * Number(steps[i].slice(1))) % 100;\n    } else {\n      sum = (sum + factor * Number(steps[i])) % 100;\n    }\n  }\n  const rest = (factor * start + sum) % 100; // from -99 to 99\n  return (rest + 100) % 100;\n}\n\nconst stageCrew = { singleLamps, digitToTakeDown, wiresToRemove, counterShows };\nexport default stageCrew;\n",
+      "nodes": [
+        {
+          "id": "d1-a-bigint-for-53-lamps",
+          "title": "Turn the number into a BigInt",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const line = BigInt(lamps);"
+          },
+          "why": "The operators &, << and >> work on all digits of a BigInt. The number is at most Number.MAX_SAFE_INTEGER, so nothing is lost on the way.",
+          "alternative": "Use the operators on the number itself.",
+          "tradeoff": "It is right as long as the number has at most 31 binary digits. Above that, the result can be wrong."
+        },
+        {
+          "id": "d2-compare-moved-copies",
+          "title": "Compare the line with moved copies",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "let single = line & ~(line << 1n) & ~(line >> 1n); // lit, and dark on both sides"
+          },
+          "why": "After a move by one place, every lamp stands where its neighbour was. One line of code looks at both neighbours of all lamps at once, and outside the line everything is dark.",
+          "alternative": "Go through the places one by one and test both neighbours.",
+          "tradeoff": "It is easier to explain, but the two ends of the line need care, and there are three tests for every place."
+        },
+        {
+          "id": "d3-switch-off-one-lamp",
+          "title": "Switch off one lamp per round",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "single &= single - 1n; // switches off the lit lamp that is farthest to the right"
+          },
+          "why": "single - 1n changes the last lit lamp and the dark ones behind it. & keeps only what is lit in both numbers, so exactly this lamp goes dark.",
+          "alternative": "Look at every place and move the line by one each time.",
+          "tradeoff": "It needs no trick, but it always takes one round for every place, also for the dark ones."
+        },
+        {
+          "id": "d4-sort-the-groups-by-magnets",
+          "title": "Sort the groups by magnets",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "const GROUPS = [[5, /1/], [7, /7/], [9, /4/], [11, /[235]/], [12, /[069]/], [13, /8/]];"
+          },
+          "why": "The order of the list is the order of the search. The first group that has enough magnets and occurs in the number has the fewest, so no two digits have to be compared.",
+          "alternative": "Use a table with one entry per digit and compare the digits of the number.",
+          "tradeoff": "It does not have to be sorted by magnets, and a change concerns one entry. But the loop has to remember the best digit and has to decide between digits with the same number."
+        },
+        {
+          "id": "d5-take-the-first-hit",
+          "title": "Take the first hit",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "const hit = text.match(digits); // the digit of this group that is farthest to the left"
+          },
+          "why": "Without the g flag, match returns the first hit in the text. That is the digit farthest to the left, and the hit also tells which digit of the group it is.",
+          "alternative": "Search for each digit of the group with indexOf and compare the places.",
+          "tradeoff": "It needs no regular expression. But a digit that does not occur has the place -1, which looks like the smallest one."
+        },
+        {
+          "id": "d6-a-set-that-grows",
+          "title": "Let the Set grow while it is read",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "for (const cable of cables) { // the loop also reaches the sizes that are added on the way"
+          },
+          "why": "for...of over a Set also visits the values that are added during the loop. The sizes that still have to be used wait in the same Set, and none is in it twice.",
+          "alternative": "Keep a separate list of the sizes that are still open.",
+          "tradeoff": "It shows the idea more openly, but there are two collections to keep in step."
+        },
+        {
+          "id": "d7-start-at-the-last-step",
+          "title": "Start at the last step",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "for (let i = steps.length - 1; i >= 0 && factor !== 0; i -= 1) {"
+          },
+          "why": "From the end, the loop can stop early. When factor is 0, the counter before this step no longer has a part in the result.",
+          "alternative": "Go from the first step to the last and keep the number on the wheels.",
+          "tradeoff": "It always reads the whole list, but it follows the order of the steps and needs no second thought."
+        },
+        {
+          "id": "d8-add-with-the-later-factors",
+          "title": "Add with the later factors",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "sum = (sum + factor * Number(steps[i])) % 100;"
+          },
+          "why": "Every multiplication that comes later also multiplies the number that is added here. All these factors are already in factor.",
+          "alternative": "Add the number itself.",
+          "tradeoff": "It is shorter, but it can be wrong when an 'x' step comes later in the list."
+        }
+      ]
+    }
+  }
+}

@@ -27,6 +27,9 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   deel: 'Reported by 12 candidates, in 2022, 2023, 2024 and 2025',
   'goldman-sachs': 'Reported by 15 candidates, in 2020, 2021, 2022, 2024 and 2025',
   expedia: 'Reported once, in 2026',
+  'american-express': 'Reported once, in 2025',
+  ibm: 'Reported by 4 candidates, in 2024, 2025 and 2026',
+  cisco: 'Reported once, in 2024',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -1706,6 +1709,90 @@ const AUTHORED_GUIDE_CASES = [
       'https://www.teamblind.com/post/outside-prospective-how-did-it-go-qxualmqh',
   },
   {
+    label: 'American Express',
+    path: '/companies/american-express/preview',
+    title: 'American Express Frontend Interview Questions: 30 Reported',
+    description:
+      'Amex frontend interview: small React builds, React and Java in the same interview, web app scenarios, and 30 reported questions.',
+    h1: 'American Express Frontend Interview Questions',
+    kicker: 'American Express frontend prep guide',
+    headings: [
+      'What to practise first',
+      'How much we could read, and from whom',
+      'questions candidates reported',
+      'A 7-day American Express frontend interview preparation plan',
+      'Common American Express frontend interview preparation questions',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who had an interview at American Express',
+    resources: [
+      '/javascript/trivia/js-event-loop-nested-microtask-output',
+      '/react/trivia/react-strictmode-double-invoke-effects',
+      '/javascript/trivia/http-status-codes',
+      '/react/coding/react-sortable-api-table',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/6373050/amex-engineer-ii-by-anonymous_user-z0qs/',
+  },
+  {
+    label: 'IBM',
+    path: '/companies/ibm/preview',
+    title: 'IBM Frontend Interview Questions: 24 Reported + Prep Guide',
+    description:
+      'IBM frontend interview: a HackerRank test with a page to style and a coding task, then JavaScript and React or Angular. 24 reported questions.',
+    h1: 'IBM Frontend Interview Questions',
+    kicker: 'IBM frontend prep guide',
+    headings: [
+      'What to practise for IBM, in this order',
+      'Where these questions come from',
+      'questions candidates reported',
+      'A 7-day IBM frontend interview preparation plan',
+      'Common questions about the IBM frontend interview',
+      'Free practice for the test and the interviews',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who took tests and interviews at IBM',
+    resources: [
+      '/css/coding/css-style-given-page',
+      '/css/coding/css-flexbox-navbar',
+      '/javascript/trivia/js-event-loop',
+      '/react/coding/react-fetch-list-states',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/4103014/ibm-oa-front-end-by-anonymous_user-iagq/',
+  },
+  {
+    label: 'Cisco',
+    path: '/companies/cisco/preview',
+    title: 'Cisco Frontend Interview Questions: 36 Reported + Prep Guide',
+    description:
+      'Cisco frontend interview: 36 reported questions, the online test with a React app, the Angular round, pairing at Meraki, answer guides and a 7-day plan.',
+    h1: 'Cisco Frontend Interview Questions',
+    kicker: 'Cisco frontend prep guide',
+    headings: [
+      'What candidates say after a no, and after offers for other jobs',
+      'How far you can trust these accounts',
+      'questions candidates reported',
+      'A 7-day Cisco frontend interview preparation plan',
+      'Common Cisco frontend interview preparation questions',
+      'Free practice for a Cisco frontend interview',
+      'How this guide was made',
+    ],
+    trustFragment: 'Candidates reported these questions after interviews at Cisco, Meraki or ThousandEyes',
+    resources: [
+      '/react/coding/react-finish-the-piano-guide',
+      '/react/coding/react-sortable-api-table',
+      '/react/coding/react-dice-roller',
+      '/javascript/trivia/js-what-happens-when-you-type-a-url',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/7787135/frontendangular-developer-interview-ques-fdi4/',
+  },
+  {
     label: 'Notion',
     path: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',
@@ -2386,6 +2473,10 @@ test.describe('seo-ssr', () => {
         // Browser view initialization sets the active ToC entry after Angular has
         // attached the article's routerLink handlers to the prerendered content.
         await expect(page.locator('fa-guide-shell .toc a.active')).toHaveCount(1);
+      }
+      if (entry.path === '/coding') {
+        // Before the list hydrates, these links are plain anchors, so a click would load the next page from the server.
+        await page.waitForFunction(() => document.querySelector('app-coding-list')?.hasAttribute('ngh') === false);
       }
 
       for (const width of [360, 390, 834, 1366, 1440]) {
@@ -4595,6 +4686,33 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-rest-and-graphql-list',
     },
     {
+      path: '/companies/american-express/preview',
+      heading: 'American Express frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="american-express-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/6373050/amex-engineer-ii-by-anonymous_user-z0qs/',
+      practicePath: '/react/coding/react-fetch-list-states',
+    },
+    {
+      path: '/companies/ibm/preview',
+      heading: 'IBM frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="ibm-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/4103014/ibm-oa-front-end-by-anonymous_user-iagq/',
+      practicePath: '/css/coding/css-style-given-page',
+    },
+    {
+      path: '/companies/cisco/preview',
+      heading: 'Cisco frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="cisco-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/7787135/frontendangular-developer-interview-ques-fdi4/',
+      practicePath: '/react/coding/react-finish-the-piano-guide',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4607,7 +4725,7 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'intuit',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
     'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
     'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando',
   ];

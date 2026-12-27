@@ -1,0 +1,56 @@
+{
+  "id": "js-priority-queue-class",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "c4dbb6973e1796b90890cefba88137da3f68460e36725fa74f148aebb1642294",
+  "pageHash": "611520f0bd03e2326f01aeca4f406eb1e963e42e2997cd0a129ae84550efe5c0",
+  "checksHash": "cd3ffccae618c282a10f7ecac59a683b5032031bf1b101cb94a9271aaab60e3d",
+  "reviewedAt": "2026-12-27",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 14,
+      "passedAllChecks": 14
+    },
+    "A4": {
+      "count": 14,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three variants that move a part of a sorted typed array for every trip pass (a4-15, a4-27, a4-28). With the reviewer's own inputs, they need up to 350 ms here for 200,000 boats and 50,000 visitors. The page allows half a second, so they are inside the limit. Kept wrong solutions that move a list and are slow for every order fail the speed checks.",
+    "C3": "The speed checks use the real clock, because the page gives the limit as a time. A run that is a little above a limit of 250 ms is measured once more. A run above 500 ms is not, because the page stops a test after about 1.5 seconds. With four busy loops beside four test runs, 40 runs of right answers had no failed test."
+  }
+}

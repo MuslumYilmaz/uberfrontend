@@ -443,7 +443,8 @@
       "visa",
       "deel",
       "goldman-sachs",
-      "expedia"
+      "expedia",
+      "american-express"
     ],
     "seo": {
       "title": "Functional vs class components in React: what is the difference?",
@@ -1096,7 +1097,8 @@
     "companies": [
       "netflix",
       "notion",
-      "deel"
+      "deel",
+      "american-express"
     ]
   },
   {
@@ -1449,6 +1451,9 @@
       "props",
       "architecture",
       "basics"
+    ],
+    "companies": [
+      "ibm"
     ],
     "updatedAt": "2026-12-27",
     "seo": {
@@ -3024,7 +3029,8 @@
       "basics"
     ],
     "companies": [
-      "expedia"
+      "expedia",
+      "american-express"
     ],
     "updatedAt": "2026-12-27",
     "seo": {
@@ -3132,6 +3138,9 @@
       "props",
       "lifting-state",
       "data-flow"
+    ],
+    "companies": [
+      "american-express"
     ],
     "updatedAt": "2026-12-27",
     "seo": {
@@ -3375,7 +3384,8 @@
       "airwallex",
       "coinbase",
       "deel",
-      "goldman-sachs"
+      "goldman-sachs",
+      "ibm"
     ],
     "description": "`useMemo` caches a computed value and `useCallback` caches a function, and both return the cached one until a dependency changes. They make a render slower when they save nothing, because both compare dependencies on every render and use memory. They pay off for slow calculations and for stable references that let a `React.memo` child or an effect skip work.",
     "seo": {
@@ -3650,7 +3660,9 @@
       "walmart",
       "shopee",
       "deel",
-      "goldman-sachs"
+      "goldman-sachs",
+      "ibm",
+      "american-express"
     ],
     "seo": {
       "title": "React Reconciliation: How the Diffing Algorithm Works",
@@ -3758,6 +3770,10 @@
       "render-props",
       "hoc",
       "basics"
+    ],
+    "companies": [
+      "ibm",
+      "cisco"
     ],
     "updatedAt": "2026-01-30",
     "seo": {
@@ -5346,7 +5362,8 @@
     "title": "useEffect vs useLayoutEffect: why the UI flickers on first paint",
     "technology": "react",
     "companies": [
-      "bytedance"
+      "bytedance",
+      "american-express"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -5524,7 +5541,8 @@
       "notion",
       "bloomberg",
       "goldman-sachs",
-      "expedia"
+      "expedia",
+      "american-express"
     ],
     "difficulty": "intermediate",
     "importance": 3,
@@ -5770,7 +5788,10 @@
       "bloomberg",
       "doordash",
       "visa",
-      "deel"
+      "deel",
+      "ibm",
+      "american-express",
+      "cisco"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -6101,7 +6122,8 @@
     "title": "How do you code split a React app, and when do you need module federation instead?",
     "technology": "react",
     "companies": [
-      "walmart"
+      "walmart",
+      "ibm"
     ],
     "difficulty": "hard",
     "importance": 4,
@@ -8337,6 +8359,546 @@
       "readerPromise": "You can say how index.html, the entry file and App work together, and describe step by step how one React component gets onto a page from JSP or Handlebars.",
       "uniqueAngle": "Two calls answer both questions, and the example, a Handlebars page with React buttons and an old script, was run in Chromium with React 19.3.1 and 18.3.1.",
       "factCheckedAt": "2026-12-25",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "react-component-lifecycle",
+    "title": "React component lifecycle: mounting, updating and unmounting, in classes and with Hooks",
+    "description": "A React component is mounted, updated and unmounted. You start work after mounting, respond to changes after an update, and stop the work at the end. Classes have a method for each step. Functions have useEffect with its cleanup.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "lifecycle",
+      "components",
+      "classes",
+      "hooks",
+      "effects",
+      "rendering",
+      "timers"
+    ],
+    "importance": 5,
+    "companies": [
+      "ibm",
+      "american-express",
+      "cisco"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n**The React component lifecycle has three phases.** A component is mounted when React puts it on the page. It is updated when its state, its parent or a context makes it render again. It is unmounted when React removes it.\n\n**In a class,** `componentDidMount` starts work such as a request, a timer or a subscription. `componentDidUpdate` responds to a change, such as a new prop. `componentWillUnmount` stops the work.\n\n**In a function,** there are no lifecycle methods. You write one `useEffect` per job: the effect starts the work, the function it returns stops it, and its dependency list says when to stop and start again. Rendering itself only calculates what to show."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>The three lifecycle phases, step by step</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Phase",
+            "Class component",
+            "Function component"
+          ],
+          "rows": [
+            [
+              "**Mount**",
+              "1. `constructor`<br>2. `getDerivedStateFromProps`<br>3. `render`<br>4. React puts the elements on the page<br>5. `componentDidMount`",
+              "1. The function runs. `useState` sets the first state<br>2. React puts the elements on the page<br>3. `useLayoutEffect`<br>4. The browser can paint now<br>5. `useEffect`"
+            ],
+            [
+              "**Update**",
+              "1. `getDerivedStateFromProps`<br>2. `shouldComponentUpdate`<br>3. `render`<br>4. `getSnapshotBeforeUpdate`<br>5. React changes the page where the result differs<br>6. `componentDidUpdate`",
+              "1. The function runs<br>2. React changes the page where the result differs<br>3. Cleanup of the old `useLayoutEffect`, then the new one<br>4. The browser can paint now<br>5. Cleanup of the old `useEffect`, then the new one"
+            ],
+            [
+              "**Unmount**",
+              "1. `componentWillUnmount`<br>2. React removes the elements",
+              "1. Cleanup of `useLayoutEffect`<br>2. React removes the elements<br>3. Cleanup of `useEffect`"
+            ]
+          ],
+          "caption": "The order for one component. React calls only the methods that you wrote.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- In an update, an effect runs again only if a value in its dependency list has changed. Without a list, it runs after every render.\n- In a class, the steps up to `render` are [the render phase](/react/trivia/react-render-vs-commit-phase), and the steps after it are the commit phase. In a function component, the render phase is the function itself. React may repeat the render phase or throw its result away. So it must only calculate.\n- React unmounts a component when its parent no longer returns it, or returns another component, another `key` or another element around it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What you do in each phase</strong>\n\n- **While rendering: calculate.** Set the first state in the constructor or in `useState`, read props and state, return JSX. No request, no timer and no subscription here.\n- **After mounting: start.** `componentDidMount` or an effect is the place for a request, a timer, a subscription or a listener on `window`. In a new app, a framework or a data library often sends the request for you. A library that needs the element, such as a map, starts here too. You can also measure the element now. In a function, measure in `useLayoutEffect`.\n- **After an update: respond to the change.** A new prop does not mount the component again. So `componentDidUpdate(prevProps, prevState)` compares, for example the old id with the new one. If they differ, cancel the old request and load again. Without the cancel, [a late response](/javascript/trivia/js-async-race-conditions) for the old id can replace the new data. An effect compares for you, with its list, and its cleanup is the place to cancel.\n- **At the end: stop.** End everything you have started, in `componentWillUnmount` or in the cleanup: clear the timer, end the subscription, remove the listener, cancel the request.\n\nWrite start and stop as a pair. It must also work when React runs the pair several times."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a screen with changing notices</strong>\n\nA screen at the entrance of a swimming pool shows one notice at a time. A timer moves on to the next one. The staff can change how many seconds a notice stays. The logs are there only to show the order. First as a class:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// NoticeScreen.jsx\nimport { Component } from 'react';\n\nconst notices = [\n  'Lane 3 is closed today',\n  'Water aerobics at 6 pm',\n  'Lost: one blue towel',\n];\n\nexport class NoticeScreen extends Component {\n  constructor(props) {\n    super(props);\n    console.log('constructor');\n    this.state = { index: 0 };\n  }\n\n  componentDidMount() {\n    console.log('componentDidMount');\n    this.startTimer();\n  }\n\n  componentDidUpdate(prevProps) {\n    console.log('componentDidUpdate');\n    if (prevProps.seconds !== this.props.seconds) {\n      this.stopTimer();\n      this.startTimer();\n    }\n  }\n\n  componentWillUnmount() {\n    console.log('componentWillUnmount');\n    this.stopTimer();\n  }\n\n  startTimer() {\n    console.log(`timer on, ${this.props.seconds} s`);\n    this.timer = setInterval(() => {\n      this.setState((old) => ({ index: (old.index + 1) % notices.length }));\n    }, this.props.seconds * 1000);\n  }\n\n  stopTimer() {\n    console.log('timer off');\n    clearInterval(this.timer);\n  }\n\n  render() {\n    console.log(`render: ${notices[this.state.index]}`);\n    return <p>{notices[this.state.index]}</p>;\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The same screen as a function. Without the log, `useState(0)` is enough:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// NoticeScreen.jsx, as a function\nimport { useEffect, useState } from 'react';\n\nconst notices = [\n  'Lane 3 is closed today',\n  'Water aerobics at 6 pm',\n  'Lost: one blue towel',\n];\n\nexport function NoticeScreen({ seconds }) {\n  const [index, setIndex] = useState(() => {\n    console.log('first state');\n    return 0;\n  });\n\n  useEffect(() => {\n    console.log('effect');\n    console.log(`timer on, ${seconds} s`);\n    const timer = setInterval(() => {\n      setIndex((old) => (old + 1) % notices.length);\n    }, seconds * 1000);\n\n    return () => {\n      console.log('cleanup');\n      console.log('timer off');\n      clearInterval(timer);\n    };\n  }, [seconds]);\n\n  console.log(`render: ${notices[index]}`);\n  return <p>{notices[index]}</p>;\n}"
+        },
+        {
+          "type": "text",
+          "text": "In an app, a parent component mounts, updates and unmounts the screen. Here three calls do it:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// main.jsx: the three phases in three calls\nimport { createRoot } from 'react-dom/client';\nimport { NoticeScreen } from './NoticeScreen.jsx';\n\nconst root = createRoot(document.getElementById('screen'));\n\n// Mount\nroot.render(<NoticeScreen seconds={5} />);\n\n// Update after 7 seconds: a new prop\nsetTimeout(() => root.render(<NoticeScreen seconds={3} />), 7000);\n\n// Unmount after 9 seconds\nsetTimeout(() => root.unmount(), 9000);"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-file-code'></i> <strong>What the two versions print</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What happens",
+            "The class prints",
+            "The function prints"
+          ],
+          "rows": [
+            [
+              "**Mount,** 5 seconds per notice",
+              "`constructor`<br>`render: Lane 3 is closed today`<br>`componentDidMount`<br>`timer on, 5 s`",
+              "`first state`<br>`render: Lane 3 is closed today`<br>`effect`<br>`timer on, 5 s`"
+            ],
+            [
+              "**First update, after 5 seconds:** the timer changes the state",
+              "`render: Water aerobics at 6 pm`<br>`componentDidUpdate`",
+              "`render: Water aerobics at 6 pm`"
+            ],
+            [
+              "**Second update, after 7 seconds:** the staff choose 3 seconds",
+              "`render: Water aerobics at 6 pm`<br>`componentDidUpdate`<br>`timer off`<br>`timer on, 3 s`",
+              "`render: Water aerobics at 6 pm`<br>`cleanup`<br>`timer off`<br>`effect`<br>`timer on, 3 s`"
+            ],
+            [
+              "**Unmount, after 9 seconds**",
+              "`componentWillUnmount`<br>`timer off`",
+              "`cleanup`<br>`timer off`"
+            ]
+          ],
+          "caption": "The console with React 19.3.1, without Strict Mode.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **Mount.** The constructor and the function inside `useState` run only here.\n- **First update.** The page shows a new notice. `componentDidUpdate` runs, compares and does nothing. The effect does not run, because `seconds` is the same.\n- **Second update.** The notice is the same, so React changes nothing on the page. But the timer must restart. The class compares and restarts it by hand. In the function, the list `[seconds]` does this.\n- **Unmount.** Both versions clear the timer. Without this step, it runs on.\n\nWith `<StrictMode>` around the app, a development build prints more. The constructor, `render` and the whole function run twice. Right after mounting, the timer is also started, stopped and started again, in both versions. This [extra run](/react/trivia/react-strictmode-double-invoke-effects) tests whether your stop works."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>Is componentDidMount the same as useEffect with []?</strong>\n\nAlmost. But know the differences:\n\n- **Time.** `componentDidMount` runs before the browser paints. `useEffect` can run before or after the paint. If the effect then sets a state, users can see the page without this change for a moment. When that matters, for example because you measure an element, use [`useLayoutEffect`](/react/trivia/react-useeffect-vs-uselayouteffect). It always runs before the paint.\n- **Values.** `this.props` gives the newest props, even inside an old timer. An effect and its cleanup keep [the values of their own render](/react/trivia/react-stale-state-closures).\n- **Elements at the end.** During `componentWillUnmount`, the elements are still on the page. When the cleanup of `useEffect` runs, they are gone, and a ref to them is `null`.\n- **Suspense.** It can hide a mounted component to show its fallback again. Then `componentWillUnmount` runs, and later `componentDidMount` runs again. An effect with `[]` is not stopped.\n\nStrict Mode makes no difference here: in development, it runs `componentDidMount` twice as well.\n\nSo do not translate a class method by method. An effect has a small life of its own. When a value in its list changes, React runs the cleanup and then the effect again, while the component stays mounted. Unlike `componentDidUpdate`, an effect also runs after the first render. Ask what it [keeps up to date](/react/trivia/react-useeffect-purpose): in the example, the timer follows `seconds`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-repeat'></i> <strong>What starts an update, and when the page changes</strong>\n\nMost updates start in one of three ways:\n\n1. **The state changes,** through `setState` in a class, or `useState` or `useReducer` in a function. In a class, `setState` with the same value counts too.\n2. **The parent renders again.** New props arrive this way. But a child that this parent creates [renders even if its props are the same](/react/trivia/react-rerender-decision-and-render).\n3. **A context** that the component reads, such as the theme, gets a new value.\n\nA class can also force an update with `forceUpdate()`, which you rarely need. An object that you change in place, a ref or a normal variable starts nothing.\n\nTo skip the second case, wrap a function in `React.memo`, or let a class extend `PureComponent`. Both compare the props first, and `PureComponent` also the state. Neither of them stops a new context value. A new object counts as changed, even with the same content, here and in the list of an effect.\n\nAn update does not mean that the page changes. React renders, compares the new result with the last one and writes only the differences. In the example, the second update writes nothing."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>The lifecycle methods you need less often</strong>\n\n- **`shouldComponentUpdate(nextProps, nextState)`:** return `false`, and React skips `render` and the steps after it. A new context value and `forceUpdate` still render.\n- **`static getDerivedStateFromProps(props, state)`:** runs before every `render` and returns changes for the state, or `null`. Most of the time, you can [calculate the value while rendering](/react/trivia/react-derived-state-anti-pattern) and need no state for it.\n- **`getSnapshotBeforeUpdate(prevProps, prevState)`:** a last look at the old page, for example at the scroll position. `componentDidUpdate` gets the result as its third argument. There is no Hook for this.\n- **`static getDerivedStateFromError` and `componentDidCatch`:** an [error boundary](/react/trivia/react-error-boundaries-what-they-solve) uses them when a component below throws an error while rendering, in a lifecycle method or in an effect. There is no Hook for these either."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock-rotate-left'></i> <strong>The old methods with \"Will\" in their names</strong>\n\n`componentWillMount`, `componentWillReceiveProps` and `componentWillUpdate` run before `render`. Today their names start with `UNSAFE_`, for example `UNSAFE_componentWillMount`. The reason: React can start a render and throw it away, so these methods can run several times for one change on the page.\n\nReact 19.3.1 still calls the names without the prefix, and a development build prints a warning. Do not write any of them in new code. Set the first state in the constructor, start work in `componentDidMount`, and follow props in `componentDidUpdate`.\n\n`componentWillUnmount` does not belong to this group. It is the right place to stop your work."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **A request while rendering.** You put the response into the state, React renders again, and the next request goes out. This never ends, because every response is a new object. Send the request after mounting.\n- **No cleanup.** The timer runs on after the component is gone. Since React 18, there is no warning. Open and close the screen three times, and three timers run: [a memory leak](/javascript/trivia/js-memory-leaks-common-sources).\n- **A loop of updates.** An effect sets a state to a new value on every run. If this state is in its list, or if there is no list, every run starts the next one. This never ends, and only a development build reports it. The same mistake in `componentDidUpdate` stops with the error `Maximum update depth exceeded` (#185 in production). Set the state under a condition, or calculate the value while rendering.\n- **An empty list that hides a value.** The effect uses `seconds`, but its list is `[]`. Then the timer keeps its first speed. List every value from inside the component that the effect reads. Set functions such as `setIndex` never change and may stay out. The ESLint rule `react-hooks/exhaustive-deps` finds the missing ones.\n- **A new `key`.** With another `key`, React unmounts the old component and mounts a new one. The state is lost. This helps when you want a fresh start, but `key={Math.random()}` does it on every render. So does a component function that is written inside another component."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Which mounts first, the parent or the child?\"** The parent renders first, but `componentDidMount` and effects run in the child first. So the parent can already use the elements of its children there. When both are unmounted, the parent comes first, with `componentWillUnmount` and with the cleanups.\n\n**\"Does componentWillUnmount run when the user closes the tab?\"** No, and a reload does not run it either. Save important data earlier. The last event you can count on is `visibilitychange`, when the page gets hidden.\n\n**\"Can componentDidMount be async?\"** Yes, but React does not wait for it, and an error boundary does not catch its error. So catch it yourself. The function that you give to `useEffect` cannot be `async`: React expects a cleanup or nothing, and an async function returns a promise. Write the async function inside the effect and call it there.\n\n**\"Which steps run on the server?\"** The constructor, `getDerivedStateFromProps` and `render`, or the function with `useState`. `componentDidMount` and effects run only in the browser. There is no `window` during [server rendering](/react/trivia/react-ssr-hydration), so code that needs it belongs in `componentDidMount`, an effect or an event handler.\n\n**\"Can the cleanup run although the component stays?\"** Yes, each time a value in the list changes. Also when `<Activity mode=\"hidden\">`, new in React 19.2, hides a part of the page and keeps its state. Then React runs all cleanups and `componentWillUnmount`, and starts everything again when the part is shown.\n\n**\"Would you still write a class today?\"** Hardly ever. New code uses [Hooks](/react/trivia/react-hooks-youve-used). An error boundary still needs a class, and so does `getSnapshotBeforeUpdate`. Existing classes can stay, because [both kinds work together](/react/trivia/react-functional-vs-class-components)."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-27",
+    "publishedAt": "2026-12-27",
+    "seo": {
+      "title": "React Component Lifecycle: Phases, Methods and Hooks",
+      "description": "What React runs when a component mounts, updates and unmounts, in classes and with Hooks, what belongs in each phase, and the log of a real example."
+    },
+    "incidentCard": {
+      "title": "The Temperature of the Wrong Pool",
+      "scenario": "A class component shows the water temperature of one pool. It loads the value in componentDidMount. In the menu above it, the user picks another pool. The URL and the name of the pool change at once, but the temperature stays the old one. After a reload it is correct. What is the cause?",
+      "options": [
+        {
+          "id": "prop-change-is-an-update",
+          "label": "The new pool arrives as a changed prop. That is an update, so componentDidMount does not run again. componentDidUpdate can compare the pools, cancel the old request and load."
+        },
+        {
+          "id": "old-request-wins",
+          "label": "componentWillUnmount does not cancel the first request. Its answer comes late and replaces the temperature that was loaded for the new pool."
+        },
+        {
+          "id": "react-keeps-the-text",
+          "label": "React has loaded the new value but keeps the old text on the page. A call of forceUpdate after the change makes React write the text again."
+        }
+      ],
+      "correctOptionId": "prop-change-is-an-update",
+      "rereadPrompt": "Not quite. The old temperature stays, so the component was never unmounted. Nobody asked for the new one, so a render shows the old one again. Ask in which phase a changed prop arrives. Reread What you do in each phase."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what React does when a component appears, changes and goes away, and whether you stop what you have started.",
+      "tests": [
+        "Which method or effect runs in each phase, and in which order",
+        "What belongs in the mount method and what in the unmount method, shown in code",
+        "Where an effect differs from the class methods: time, cleanup, and the values it sees"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/react-component-lifecycle.md",
+      "competitorReview": "content-reviews/trivia/react/react-component-lifecycle.json",
+      "primaryKeyword": "react component lifecycle",
+      "searchIntent": "A frontend candidate wants to go through the lifecycle of a React component, say what to do in each phase, and show it in code, for classes and for function components.",
+      "readerPromise": "You can name the three phases in order, show which code starts and which code stops the work, and say where an effect differs from the class methods.",
+      "uniqueAngle": "One small component is written as a class and as a function and logs every step, and the page prints both logs from a real run with React 19.3.1 side by side.",
+      "factCheckedAt": "2026-12-27",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "react-19-whats-new",
+    "title": "What's New in React 19?",
+    "description": "React 19 added Actions: you give an async function to a form or to useTransition. React tracks whether it is still running, passes on its errors and, in a form, resets the fields. Three new hooks build on that. The new use function reads a promise or a context, and ref is a normal prop. Old APIs such as ReactDOM.render and string refs are gone.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "hooks",
+      "forms",
+      "async",
+      "transition",
+      "error-handling",
+      "context",
+      "metadata",
+      "hydration",
+      "migration"
+    ],
+    "importance": 4,
+    "companies": [
+      "american-express"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nReact 19 came out in December 2024.\n\n- **The main change is Actions.** You give an async function to a form or to `useTransition`. React tracks whether it is still running, passes errors to the [error boundary](/react/trivia/react-error-boundaries-what-they-solve) and, in a form, resets the fields. The hooks `useActionState`, `useFormStatus` and `useOptimistic` belong to it.\n- **Components need less code.** `use` reads a promise or a context, `ref` is a normal prop, and a component can render its own `<title>`.\n- **Old APIs are gone,** for example `ReactDOM.render` and string refs.\n- **The React Compiler is not part of it.** It is a build tool with its own version.\n\nThen name one change that you have used yourself, and what it replaced. If they mean the newest version, that is 19.3 from September 2026. It added `<ViewTransition>` for animations."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What changes in your daily work</strong>\n\nIn [React 18](/react/trivia/react-18-whats-new), a transition marked an update as not urgent. In React 19, it can also run an async function and wait for it. React calls a function that runs in a transition an **Action**. It needs no framework and no special server."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "New",
+            "What it does",
+            "Watch out"
+          ],
+          "rows": [
+            [
+              "`startTransition` takes an async function",
+              "`isPending` from `useTransition` stays `true` until the function has finished",
+              "After an `await`, a state change needs its own `startTransition`. Without it, the change shows before the function has finished"
+            ],
+            [
+              "`<form action={save}>`",
+              "React calls `save` with the form data, without a page load. A button can have its own function in `formAction`",
+              "When `save` ends without an error, React resets the [uncontrolled](/react/trivia/react-controlled-vs-uncontrolled) fields. If `onSubmit` calls `preventDefault()`, `save` does not run"
+            ],
+            [
+              "`useActionState(save, start)`",
+              "Returns the last result of `save`, a function that runs it, and `isPending`. Several calls run one after the other",
+              "Outside an Action, call that function inside `startTransition`. Older articles call the hook `useFormState`"
+            ],
+            [
+              "`useFormStatus()` from `react-dom`",
+              "Tells a component inside a form whether the form is sending",
+              "The form needs an Action"
+            ],
+            [
+              "`useOptimistic(value, change)`",
+              "Returns the value to show, and a function that changes it while the Action runs. After that, you get the real `value` again",
+              "Outside an Action, the change disappears again at once"
+            ]
+          ],
+          "caption": "Forms and requests.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What",
+            "Before",
+            "In React 19"
+          ],
+          "rows": [
+            [
+              "`ref`",
+              "A function component needed [`forwardRef`](/react/trivia/react-useimperativehandle-forwardref)",
+              "A normal prop: `function Field({ ref })`. `forwardRef` still works"
+            ],
+            [
+              "A function as `ref`",
+              "When the element was removed, React called it again with `null`",
+              "It can return a cleanup function, like an effect"
+            ],
+            [
+              "Context",
+              "`<Theme.Provider value=\"dark\">`",
+              "`<Theme value=\"dark\">`. The old form still works"
+            ],
+            [
+              "`<title>`, `<meta>` and `<link>`",
+              "An effect or a library changed the `<head>`",
+              "Any component can render them. React moves them into the `<head>`"
+            ],
+            [
+              "Stylesheets",
+              "You put the link into the HTML page",
+              "`<link rel=\"stylesheet\" href=\"map.css\" precedence=\"default\" />` in the component that needs it. React loads the file once, and `<Suspense>` waits for it"
+            ],
+            [
+              "A mismatch in [hydration](/react/trivia/react-ssr-hydration)",
+              "Several messages for one difference",
+              "In development, one message with both texts and their place"
+            ]
+          ],
+          "caption": "Components and the page around them.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Also new: React logs each error only once, custom elements (web components) can get objects as properties, `useDeferredValue` takes a start value, and `preload` from `react-dom` loads fonts and scripts early."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: the same form before and after</strong>\n\nFriends share a packing list for a trip. It starts with Tent and Stove. `addItem(name)` sends an item to the server and gives back the whole new list, or throws an error with a text for the user."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// Before: React 18\nimport { useState } from 'react';\nimport { addItem } from './api.js';\n\nexport function PackingList({ startItems }) {\n  const [items, setItems] = useState(startItems);\n  const [error, setError] = useState('');\n  const [sending, setSending] = useState(false);\n\n  async function handleSubmit(event) {\n    event.preventDefault();\n    const form = event.currentTarget;\n    setSending(true);\n    setError('');\n    try {\n      setItems(await addItem(new FormData(form).get('item')));\n      form.reset();\n    } catch (problem) {\n      setError(problem.message);\n    }\n    setSending(false);\n  }\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <ul>\n        {items.map((item) => (\n          <li key={item.id}>{item.name}</li>\n        ))}\n      </ul>\n      <label>\n        Item\n        <input name=\"item\" required readOnly={sending} />\n      </label>\n      <button disabled={sending}>Add</button>\n      <p role=\"alert\">{error}</p>\n    </form>\n  );\n}"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// After: React 19\nimport { useActionState, useOptimistic } from 'react';\nimport { addItem } from './api.js';\n\n// Gets its last result and the form data, returns the next result\nasync function saveItem(previous, formData) {\n  const name = formData.get('item');\n  try {\n    return { items: await addItem(name), typed: '', error: '' };\n  } catch (problem) {\n    return { ...previous, typed: name, error: problem.message };\n  }\n}\n\nexport function PackingList({ startItems }) {\n  const start = { items: startItems, typed: '', error: '' };\n  const [result, send, sending] = useActionState(saveItem, start);\n  // showNow(name) runs this function with the items and the name.\n  // Its result is on the page until saveItem has finished.\n  const [shown, showNow] = useOptimistic(result.items, (items, name) => [\n    ...items,\n    { id: 'new', name: `${name} (not saved yet)` },\n  ]);\n\n  function add(formData) {\n    showNow(formData.get('item'));\n    send(formData); // runs saveItem\n  }\n\n  return (\n    <form action={add}>\n      <ul>\n        {shown.map((item) => (\n          <li key={item.id}>{item.name}</li>\n        ))}\n      </ul>\n      <label>\n        Item\n        <input\n          name=\"item\"\n          required\n          readOnly={sending}\n          defaultValue={result.typed}\n        />\n      </label>\n      <button disabled={sending}>Add</button>\n      {/* result changes only at the end, so hide the old error until then */}\n      <p role=\"alert\">{!sending && result.error}</p>\n    </form>\n  );\n}"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Step",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "You send Torch",
+              "The button and the field are locked. The field still says Torch. The list does not change yet",
+              "The same, but the list shows \"Torch (not saved yet)\" at once"
+            ],
+            [
+              "The server has saved it",
+              "Torch appears in the list. The field is empty. The button and the field are free again",
+              "The list says Torch without \"(not saved yet)\". The rest is the same"
+            ],
+            [
+              "You send Stove, which is on the list already",
+              "The same as with Torch",
+              "The same as with Torch: the list also shows \"Stove (not saved yet)\""
+            ],
+            [
+              "The server refuses it",
+              "The error text appears. The field still says Stove. The button and the field are free again",
+              "\"Stove (not saved yet)\" disappears. The rest is the same"
+            ]
+          ],
+          "caption": "What the screen shows. The server needs a second for each answer.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **What React does for you now:** it stops the page load, tells you when the request is running, removes the early item when the answer is there, and resets the field. Only the early item needs `useOptimistic`. Without it, `<form action={send}>` is enough. The old form still works in React 19.\n- **Why the field still says Stove:** after every form Action that does not throw, React resets the form, also when the Action returns an error text. Each field goes back to its `defaultValue`, or becomes empty. So the Action returns `typed`, and that is the `defaultValue`. A `<select>` goes back to its start value, unless you also give it a new `key`.\n- **Why the field is locked while sending:** the reset would delete what someone types in the meantime.\n- **To stop the reset,** leave `action` out. In `onSubmit`, call `event.preventDefault()` and then `startTransition(() => send(formData))`.\n\nIf the button is a component of its own, it can ask the form around it:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { useFormStatus } from 'react-dom';\n\n// Works in every form with an Action, without a prop\nexport function SubmitButton({ children }) {\n  const { pending } = useFormStatus();\n  return <button disabled={pending}>{children}</button>;\n}"
+        },
+        {
+          "type": "text",
+          "text": "For practice, rewrite [this login form for React 18](/react/coding/react-login-form) with `useActionState` in a project of your own."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hourglass-half'></i> <strong>The use API: read a promise or a context</strong>\n\n`use` reads a promise that already exists. Until the promise is done, React shows the fallback of the nearest `<Suspense>`, here \"Loading\". If it fails, React shows the nearest error boundary, so put one around it in a real app."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { Suspense, use, useState } from 'react';\nimport { fetchWeather } from './api.js';\n\nfunction Weather({ report }) {\n  // Not done yet? React stops here and renders Weather again later\n  const { text } = use(report);\n  return <p>{text}</p>;\n}\n\nexport function Trip() {\n  const [report, setReport] = useState(null);\n\n  return (\n    <>\n      {/* The request starts in the click, not while React renders */}\n      <button onClick={() => setReport(fetchWeather())}>Show weather</button>\n      {report && (\n        <Suspense fallback={<p>Loading</p>}>\n          <Weather report={report} />\n        </Suspense>\n      )}\n    </>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **Every render must get the same promise.** Create it in an event handler, in a Server Component or in a router loader, which runs before the page renders. Or let a data library keep it. `useMemo` inside `Weather` is not enough. A component that waits in its first render keeps nothing, so the next try would make a new promise.\n- **It has fewer rules than a hook.** You may call it in an `if`, in a loop or after an early `return`, but only in a component or a hook, and not inside `try`.\n- **It reads a context too:** `use(Theme)` works like `useContext(Theme)`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-server'></i> <strong>Server Components and Server Functions</strong>\n\nServer Components run on a server or during the build, and the browser gets their result, not their code. This is not the same as [server-side rendering](/react/trivia/react-ssr-hydration), where the browser still gets the code of every component.\n\nServer Functions, marked with `'use server'`, run on the server when the browser calls them. As the `action` of a form, they are called Server Actions. Anyone can call them from outside, so each one must check the user and the data itself.\n\nBoth are stable since React 19, but they need a framework or build tool that supports them, such as Next.js. Install patch versions quickly. One from December 2025 closed a hole that let strangers run code on the server."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>What was removed</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Old code",
+            "In React 19",
+            "Write instead"
+          ],
+          "rows": [
+            [
+              "`ReactDOM.render`, `hydrate`, `unmountComponentAtNode`",
+              "Error: `ReactDOM.render is not a function`",
+              "[`createRoot`](/react/trivia/react-entry-point-createroot), `hydrateRoot`, `root.unmount()`"
+            ],
+            [
+              "`propTypes`",
+              "**Ignored, without a message,** also in a class",
+              "TypeScript"
+            ],
+            [
+              "`defaultProps` of a function component",
+              "**Ignored, without a message,** in the new JSX transform. The prop is `undefined`. `createElement` and classes still use them",
+              "`function Badge({ color = 'green' })`"
+            ],
+            [
+              "String refs such as `ref=\"field\"`",
+              "An error while rendering",
+              "`useRef`, or `createRef` in a class"
+            ],
+            [
+              "Context from before 16.3: `contextTypes`, `getChildContext`",
+              "The value is missing. Only a development build logs an error",
+              "`createContext`"
+            ],
+            [
+              "`findDOMNode`, `createFactory`",
+              "An error: not a function",
+              "A ref, or JSX"
+            ]
+          ],
+          "caption": "The rows in bold are silent, even in development.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>The React Compiler is a separate tool</strong>\n\nAn upgrade to React 19 does not turn it on. The compiler is a build plugin with its own version: 1.0 came out in October 2025 and also works with React 17 and 18. It adds to your components what you would otherwise write by hand with `useMemo`, `useCallback` and `memo`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock-rotate-left'></i> <strong>What 19.1, 19.2 and 19.3 added</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version",
+            "Date",
+            "New"
+          ],
+          "rows": [
+            [
+              "19.1",
+              "March 2025",
+              "`captureOwnerStack()` names the components that created the current one. Only in development"
+            ],
+            [
+              "19.2",
+              "October 2025",
+              "`<Activity mode=\"hidden\">` hides a part of the page, cleans up its effects and keeps its state. `useEffectEvent` lets an effect read the newest props and state without running again"
+            ],
+            [
+              "19.3",
+              "September 2026",
+              "`<ViewTransition>` animates elements that appear, disappear or move in a transition. A `<Fragment>` can take a `ref`"
+            ]
+          ],
+          "caption": "The newest version on 27 December 2026 is 19.3.1. The command npm view react version prints the current one.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **\"React 19 makes every app faster.\"** It does not save a render by itself. A click that renders 100 rows again in 18 does the same in 19. `memo` or the compiler stops that.\n- **Calling `use(load(id))` while rendering,** often in a loop over ids. Every render makes a new promise, so the page stays at \"Loading\" and sends one request after the other. React usually does not warn you. Start all requests in the click, and loop over the promises: `promises.map((promise) => use(promise))`.\n- **Calling `useFormStatus` in the component that renders the `<form>`.** `pending` stays `false` there, because the hook only looks at a form above the component.\n- **Running the function from `useActionState` in `onClick` or `onSubmit` without `startTransition`.** `isPending` stays `false`, and the nearest `<Suspense>` shows its fallback until the Action has ended. Without a `<Suspense>`, other clicks change nothing in the meantime. A development build logs an error."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"What happens when an Action throws?\"** The nearest [error boundary](/react/trivia/react-error-boundaries-what-they-solve) takes the place of the form. With `useActionState`, it must be above the component that calls the hook. Without a boundary, the whole app disappears from the page. So return the errors that you expect and throw the rest. `saveItem` is simpler: it returns them all.\n\n**\"When would you not use `useOptimistic`?\"** When the server often says no, or when a wrong screen does harm: a payment, the last free seat. There, show that you are waiting.\n\n**\"Do you still need `useMemo` and `useCallback`?\"** React 19 alone does not replace [them](/react/trivia/react-usememo-vs-usecallback). With the compiler, you rarely write them by hand. One reason to still do it: an effect needs a value that stays the same.\n\n**\"Does `use` replace `useEffect`?\"** Only for reading data, and only if something keeps the promise. Subscriptions, timers and listeners need a cleanup, so they stay in an effect.\n\n**\"How do you move an app from 18 to 19?\"** First to 18.3. It works like 18.2 and warns about most of the removed code, but not about `propTypes`, so search for them. Then turn on the [new JSX transform](/react/trivia/react-jsx-transform-and-why-not-required) and check that your libraries support 19. React offers codemods, scripts that rewrite old code for you. In TypeScript, `useRef()` now needs a start value. A very large app can [run two versions](/react/trivia/react-17-whats-new) on one page for a while."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nReact 19 takes over the routine around a request: waiting, errors, the reset and the early result. `ref`, context and `<title>` need less code."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-27",
+    "publishedAt": "2026-12-27",
+    "seo": {
+      "title": "What's New in React 19? Features and Interview Answer",
+      "description": "React 19 added Actions, useActionState, useOptimistic and use. See one form before and after, what was removed, and what 19.1 to 19.3 brought."
+    },
+    "incidentCard": {
+      "title": "The Booking Form That Forgets",
+      "scenario": "A museum moved its booking form for school classes from onSubmit to a form action with useActionState. When a day is full, the Action returns an error text, and the page shows it. But the school, the date and the name of the teacher are gone, so people type everything again. Which of these repairs works?",
+      "options": [
+        {
+          "id": "return-typed-values",
+          "label": "Return the typed values together with the error text, and give them to the fields as defaultValue. React then fills them in again."
+        },
+        {
+          "id": "throw-the-error",
+          "label": "Throw the error instead of returning a text. React resets the fields only when an Action ends without an error, so they stay as they are."
+        },
+        {
+          "id": "prevent-default",
+          "label": "Keep the Action and add an onSubmit handler that only calls event.preventDefault(). The browser then no longer empties the fields."
+        }
+      ],
+      "correctOptionId": "return-typed-values",
+      "rereadPrompt": "Not quite. It is React, not the browser, that resets the fields after every form Action that does not throw. A thrown error puts the error boundary in place of the form. After preventDefault(), React does not run the Action at all. Reread Example: the same form before and after."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you follow the tool you work with, and whether you can say what a new API replaces instead of only naming it.",
+      "tests": [
+        "What an Action is, and what useActionState, useFormStatus and useOptimistic take over in a form",
+        "Where the limits are: use needs a promise that stays the same, React also resets a form after a returned error, and an upgrade alone saves no render",
+        "What React 19 removed, what 19.1 to 19.3 added, and why the React Compiler is a separate topic"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/react-19-whats-new.md",
+      "competitorReview": "content-reviews/trivia/react/react-19-whats-new.json",
+      "primaryKeyword": "what's new in react 19",
+      "searchIntent": "A frontend candidate wants to know what React 19 added, changed and removed, what the later 19.x versions brought, and how to say it in an interview.",
+      "readerPromise": "You can say in half a minute what React 19 changed, explain Actions with one form before and after, and tell what was removed, what came with 19.1 to 19.3 and what is a separate tool.",
+      "uniqueAngle": "One form in the style of React 18 and of React 19, with what the screen shows at each step, and every row about removed code was run in Chromium with React 18.3.1 and 19.3.1.",
+      "factCheckedAt": "2026-12-27",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

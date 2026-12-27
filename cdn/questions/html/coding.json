@@ -752,7 +752,8 @@
     "difficulty": "intermediate",
     "importance": 5,
     "companies": [
-      "crowdstrike"
+      "crowdstrike",
+      "ibm"
     ],
     "sources": [
       {
