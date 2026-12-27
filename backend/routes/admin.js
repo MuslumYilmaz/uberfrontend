@@ -232,12 +232,13 @@ router.put('/users/:id', async (req, res) => {
 
         const filter = { _id: req.params.id };
         if (WHOLE_FIELDS.some((key) => key in update)) {
-            const read = new Date(requestBody.updatedAt);
-            // No version matches no record.
-            filter.updatedAt = Number.isNaN(read.getTime()) ? new Date(0) : read;
+            // No version, or something else than the text of a date, matches no record.
+            const read = typeof requestBody.updatedAt === 'string' ? Date.parse(requestBody.updatedAt) : NaN;
+            filter.updatedAt = new Date(read || 0);
         }
 
-        const user = await User.findOneAndUpdate(filter, update, {
+        // $set: what the page sends is a value of these fields, never an instruction to the database.
+        const user = await User.findOneAndUpdate(filter, { $set: update }, {
             returnDocument: 'after',
             runValidators: true,
             context: 'query',
