@@ -98,6 +98,17 @@ describe('the item of the day', () => {
     expect(await DailyChallengeCompletion.countDocuments({ userId: user._id })).toBe(1);
   });
 
+  test('gets its streak with the next solve when only the day was stored', async () => {
+    const user = await User.create({ email: 'daily-half@example.com', username: 'daily_half_user', passwordHash: 'hash' });
+    const { questionId, kind, tech, dayKey } = await getOrCreateDailyChallenge({ user });
+    await DailyChallengeCompletion.create({ userId: user._id, dayKey, questionId });
+
+    const solved = await solve(user, { kind, tech, itemId: questionId });
+    expect(solved.body.dailyChallenge).toEqual(expect.objectContaining({ completed: true, dayKey, streakIncremented: true }));
+    expect((await solve(user, { kind, tech, itemId: questionId })).body.dailyChallenge).toBeUndefined();
+    expect((await User.findById(user._id).lean()).stats.challengeStreak).toMatchObject({ current: 1, longest: 1 });
+  });
+
   test('keeps the solve when the day cannot be completed with it', async () => {
     const user = await User.create({ email: 'daily-fails@example.com', username: 'daily_fails_user', passwordHash: 'hash' });
     const { questionId, kind, tech } = await getOrCreateDailyChallenge({ user });

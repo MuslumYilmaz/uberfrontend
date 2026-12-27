@@ -76,6 +76,30 @@ describe('cv-linter engine', () => {
     expect(runReport(renamed).scores).toEqual(runReport(STRONG_CV).scores);
   });
 
+  test.each([
+    ['Key Skills:', '- Led testing'],
+    ['Tools and Technologies:', 'Frontend Engineer | Globex'],
+    ['Career Highlights', '- Led testing'],
+  ])('"%s" inside a job is a label of that job, and the jobs after it still count', (label, before) => {
+    const twoJobs = STRONG_CV.replace('\n\nProjects\n', `
+Frontend Engineer | Globex | Mar 2018 - Dec 2020
+- Migrated 60 screens to TypeScript, which reduced production errors by 25%.
+
+Projects
+`);
+    const labeled = twoJobs.replace(before, `${label}\nTypeScript, Jest\n${before}`);
+    expect(labeled).toContain(`${label}\n`);
+    const jobBullets = (text) => buildCvContext(text, { roleId: 'senior_frontend_angular' }).experienceBulletCount;
+    expect(jobBullets(twoJobs)).toBe(6);
+    expect(jobBullets(labeled)).toBe(6);
+    expect(runReport(labeled).scores.overall).toBeGreaterThanOrEqual(runReport(twoJobs).scores.overall);
+  });
+
+  test.each(['\u00a0', '\u2009', '\u202f'])('reads headings and phone numbers written with the space %j', (space) => {
+    const typeset = STRONG_CV.replace('\nExperience\n', `\nWork${space}Experience\n`).replace('+1 555-123-4567', `+90${space}532${space}123${space}45${space}67`);
+    expect(runReport(typeset).scores).toEqual(runReport(STRONG_CV).scores);
+  });
+
   test('a line that only mentions a section is not its heading', () => {
     const { sectionDetection } = buildCvContext([
       'Work with designers and engineers', 'Skills: React, Vue', 'Software Engineering Internship',

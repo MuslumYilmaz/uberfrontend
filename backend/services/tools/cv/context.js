@@ -66,6 +66,8 @@ const BULLET_START_RE = /^([•●◦▪‣\-*]|\d+[.)])\s+(.+)$/;
 // like "Jan 2021 - Present".
 const BULLET_TOKEN_GLOBAL_RE = /(?:^|\s)([•●◦▪‣]|\d+[.)]|\*)\s+/g;
 const MIDLINE_BULLET_SYMBOL_RE = /.+\s[•●◦▪‣]\s+\S/;
+// The dates of a job: "2018 - 2020", "Mar 2018 – Present", "03/2018 to 12/2020".
+const JOB_DATES_RE = /\b(?:19|20)\d{2}\s*(?:[-–—]|to)\s*(?:[a-z]{3,9}\.?\s+|\d{1,2}[/.])?(?:(?:19|20)\d{2}|present|current|now|today)\b/i;
 
 const EMAIL_RE = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
 const DIGIT_RUN_RE = /\+?\(?\d(?:[ ()./-]{0,2}\d){6,}/g;
@@ -132,9 +134,9 @@ const STACK_RULES = [
 
 function normalizeCvText(rawText) {
   return String(rawText || '')
-    .replace(/\u00a0/g, ' ')
     .replace(/\r\n?/g, '\n')
-    .replace(/[ \t]+/g, ' ')
+    // Also the narrow and no-break spaces that word processors write.
+    .replace(/[^\S\n]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
@@ -166,6 +168,12 @@ function firstWord(value) {
     .split(/\s+/)[0]
     ?.toLowerCase()
     .replace(/[^a-z]/g, '') || '';
+}
+
+/** What only a job has: its dates, or a bullet that says what was done. */
+function isJobLine(line) {
+  const bullet = line.match(BULLET_START_RE);
+  return bullet ? ACTION_VERBS.has(firstWord(bullet[2])) : JOB_DATES_RE.test(line);
 }
 
 function isCapsHeavyLine(line) {
@@ -449,6 +457,7 @@ function buildCvContext(rawText, options = {}) {
   };
 
   let currentSection = 'other';
+  let sectionBefore = 'other';
   const sectionBlockCounter = {
     experience: 0,
     education: 0,
@@ -486,6 +495,7 @@ function buildCvContext(rawText, options = {}) {
     if (heading) {
       explicitSectionHeadings[heading] = true;
       sectionsPresent[heading] = true;
+      if (heading !== currentSection) sectionBefore = currentSection;
       currentSection = heading;
       sectionBlockCounter[heading] += 1;
       lineEntries.push({
@@ -498,6 +508,11 @@ function buildCvContext(rawText, options = {}) {
         isHeading: true,
       });
       continue;
+    }
+
+    // "Key Skills:" or "Career Highlights" can also be a label inside a job. What a job has after it is experience again.
+    if (sectionBefore === 'experience' && ['skills', 'summary'].includes(currentSection) && isJobLine(line)) {
+      currentSection = 'experience';
     }
 
     const region = assignRegion(currentSection, line, rankedNonEmpty);
