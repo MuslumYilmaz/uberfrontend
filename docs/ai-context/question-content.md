@@ -15,6 +15,7 @@ Load this for shipped question identity, gamification semantics, and versioned d
 - Progress summaries count current catalog items only, but historical XP is not rewritten when content leaves the catalog.
 - Difficulty for XP is snapped at first logical completion and later catalog edits must not rewrite that history.
 - Guest solves are not canonical progress writes.
+- A concept entry's `description` is printed as its "Interview quick answer" and on library cards: write the answer in two to four sentences, not the task or a teaser.
 - Drafts are versioned as `baseKey@contentVersion`; older drafts are preserved and surfaced rather than overwritten.
 
 ## Path triggers

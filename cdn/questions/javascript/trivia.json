@@ -2936,7 +2936,7 @@
   {
     "id": "js-truthy-falsy-pass-by-value-reference-strict-equality-use-case",
     "title": "Truthy/falsy, pass-by-value vs reference, and strict equality: practical use case",
-    "description": "This page is about a common production bug combo: falsy defaults overwrite valid values, loose equality coerces unexpectedly, and shared mutation leaks state back to the caller. Strong answers separate those failures while showing one integrated helper bug.",
+    "description": "These are three separate bugs that often meet in one helper. `value || 3` replaces a valid `0`, `false` or `''`, so use `??` when only `null` and `undefined` should get the default. `'0' == 0` is true because `==` converts types, so convert first and compare with `===`. An object argument is shared with the caller, so copy it before you change it.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -3034,7 +3034,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "JavaScript bug combo: falsy defaults, == coercion, and shared mutation",
       "description": "Learn one real JavaScript helper bug that mixes truthy/falsy defaults, loose equality, and shared object mutation, plus how to debug each failure separately."
@@ -9490,7 +9490,7 @@
     ],
     "difficulty": "intermediate",
     "importance": 3,
-    "description": "Deep dive on AI UX design for frontend interviews: uncertainty handling, streaming states, trust and safety cues, retries, cancellation, and robust interaction patterns for LLM-powered features.",
+    "description": "Model answers take a varying time, arrive in pieces, can be wrong and can fail halfway. So treat one answer as a state machine: submitting, streaming, done, error or canceled. Show the text while it streams, let people stop, retry and edit, ignore pieces that belong to an older prompt, and show sources, so that nobody has to trust the text blindly.",
     "type": "trivia",
     "tags": [
       "javascript",
@@ -9650,7 +9650,7 @@
       "rereadPrompt": "Not quite. Good AI UX is not just about aesthetics. The frontend should model explicit states, show progress or partial output when possible, and give the user clear recovery actions like stop, retry, or edit and resubmit."
     },
     "access": "free",
-    "updatedAt": "2026-02-16",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "What are common AI UX challenges in frontend apps?",
       "description": "Common AI UX challenges include latency, uncertainty, streaming states, trust, and graceful handling of errors or refusals."

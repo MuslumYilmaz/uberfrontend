@@ -570,7 +570,7 @@
     "route": "/angular/trivia/angular-appmodule-standalone-changes",
     "tech": "angular",
     "difficulty": "intermediate",
-    "summary": "This question is about standalone migration execution: what moved from AppModule into bootstrapApplication or ApplicationConfig, component imports, and route providers, plus the provider-scope and route-wiring bugs teams hit during real migrations.",
+    "summary": "Each job of `AppModule` moves to its own place: app-wide providers to `bootstrapApplication()` with an `ApplicationConfig`, the components, directives and pipes of a template to that component's `imports`, and the services of one feature to the `providers` of its route.",
     "tags": [
       "angular",
       "modules",
@@ -580,7 +580,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-12",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/angular/trivia.json#angular-appmodule-standalone-changes"
   },
@@ -2006,7 +2006,7 @@
     "route": "/css/trivia/css-hardware-acceleration",
     "tech": "css",
     "difficulty": "hard",
-    "summary": "Practice a CSS hardware acceleration interview answer: explain compositor layers, transform vs top/left, DevTools animation debugging, and will-change pitfalls.",
+    "summary": "An animation is cheap when a frame needs only compositing.",
     "tags": [
       "css",
       "performance",
@@ -2016,7 +2016,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-06-16",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-hardware-acceleration"
   },
@@ -3110,7 +3110,7 @@
     "route": "/html/trivia/html-dom",
     "tech": "html",
     "difficulty": "easy",
-    "summary": "Understand the DOM as the browser's in-memory tree, how DOM mutations trigger real render work, and what to debug when selectors, timing, or frequent updates go wrong.",
+    "summary": "The DOM is the tree of objects that the browser builds from the HTML and keeps in memory.",
     "tags": [
       "dom",
       "html",
@@ -3120,7 +3120,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-dom"
   },
@@ -3471,7 +3471,7 @@
     "route": "/javascript/trivia/ai-ux-integration-challenges",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Deep dive on AI UX design for frontend interviews: uncertainty handling, streaming states, trust and safety cues, retries, cancellation, and robust interaction patterns for LLM-powered features.",
+    "summary": "Model answers take a varying time, arrive in pieces, can be wrong and can fail halfway. So treat one answer as a state machine: submitting, streaming, done, error or canceled.",
     "tags": [
       "javascript",
       "state-management",
@@ -3484,7 +3484,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-02-16",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#ai-ux-integration-challenges"
   },
@@ -8429,7 +8429,7 @@
     "route": "/javascript/trivia/js-truthy-falsy-pass-by-value-reference-strict-equality-use-case",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "This page is about a common production bug combo: falsy defaults overwrite valid values, loose equality coerces unexpectedly, and shared mutation leaks state back to the caller.",
+    "summary": "These are three separate bugs that often meet in one helper. `value || 3` replaces a valid `0`, `false` or `''`, so use `??` when only `null` and `undefined` should get the default.",
     "tags": [
       "truthy-falsy",
       "strict-equality",
@@ -8440,7 +8440,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-truthy-falsy-pass-by-value-reference-strict-equality-use-case"
   },
@@ -14857,7 +14857,7 @@
     "route": "/vue/trivia/vue-lifecycle-hooks",
     "tech": "vue",
     "difficulty": "intermediate",
-    "summary": "This question is about lifecycle timing and side-effect placement in Vue components.",
+    "summary": "Lifecycle hooks are functions that Vue calls at fixed moments in a component's life.",
     "tags": [
       "vue",
       "lifecycle",
@@ -14867,7 +14867,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-lifecycle-hooks"
   },

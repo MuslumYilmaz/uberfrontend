@@ -2018,7 +2018,7 @@
     "companies": [
       "gitlab"
     ],
-    "description": "This question is about lifecycle timing and side-effect placement in Vue components. Strong answers map real tasks like fetches, DOM reads, and cleanup to the right hook and explain why hook choice affects correctness, not just style.",
+    "description": "Lifecycle hooks are functions that Vue calls at fixed moments in a component's life. Use `onMounted` for work that needs the DOM, `onUpdated` or `nextTick()` to read the DOM after a change, and `onBeforeUnmount` or `onUnmounted` to stop timers, listeners and observers. Work that needs only reactive state can run in `setup()` itself, or in `created` in the Options API.",
     "answer": {
       "blocks": [
         {
@@ -2169,7 +2169,7 @@
       "components",
       "basics"
     ],
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Vue lifecycle hooks: DOM timing, cleanup, and hook-choice debugging",
       "description": "Learn when to use created, mounted, updated, and unmounted in Vue, how DOM timing changes hook choice, and where cleanup belongs."

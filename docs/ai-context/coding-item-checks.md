@@ -48,7 +48,7 @@ Run from `frontend/` unless noted.
 
 ### JavaScript (`cdn/questions/javascript/coding.json`)
 Fields: `starterCode`, `starterCodeTs`, `tests`, `testsTs` and `solutionBlock.approaches[].codeJs|codeTs`. The test code is visible to visitors on the Test cases tab, so blind solvers get it too.
-- **A1:** `node scripts/catalog-solution-execution.test.mjs` runs `approaches[0]` in JS and TS against `tests` and `testsTs`. It does not run the other approaches (35 items have more than one). The review command runs every approach of the item it reviews. For a guard that CI also runs, add the others as `// Right:` fixtures.
+- **A1:** `node scripts/catalog-solution-execution.test.mjs` runs `approaches[0]` in JS and TS against `tests` and `testsTs`. It also fails when `testsTs` has fewer tests than `tests`. It does not run the other approaches (35 items have more than one). The review command runs every approach of the item it reviews. For a guard that CI also runs, add the others as `// Right:` fixtures.
 - **A2:** the same script checks starters only for single-file debug tasks. For a coding task, run its starter by hand, or add it as a `// Wrong:` fixture whose `// Fails:` lines name every test.
 - **A3, A4:** add fixtures under `scripts/coding-negative-fixtures/<id>/`.
   - A right solution starts with `// Right: <why>` and must pass both suites.

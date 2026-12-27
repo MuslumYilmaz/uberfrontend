@@ -826,7 +826,7 @@
     "technology": "angular",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "This question is about standalone migration execution: what moved from AppModule into bootstrapApplication or ApplicationConfig, component imports, and route providers, plus the provider-scope and route-wiring bugs teams hit during real migrations.",
+    "description": "Each job of `AppModule` moves to its own place: app-wide providers to `bootstrapApplication()` with an `ApplicationConfig`, the components, directives and pipes of a template to that component's `imports`, and the services of one feature to the `providers` of its route. A service that was app-wide has to stay there: providing it on a route creates a second instance.",
     "answer": {
       "blocks": [
         {
@@ -1072,7 +1072,7 @@
       "migration",
       "basics"
     ],
-    "updatedAt": "2026-04-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Standalone Angular migration: replace AppModule, avoid scope bugs",
       "description": "Explain standalone migration through real AppModule replacement work: bootstrapApplication, ApplicationConfig, component imports, route providers, and the DI-scope pitfalls that break features."

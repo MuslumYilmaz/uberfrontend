@@ -2,7 +2,7 @@
   {
     "id": "html-dom",
     "title": "What is the DOM?",
-    "description": "Understand the DOM as the browser's in-memory tree, how DOM mutations trigger real render work, and what to debug when selectors, timing, or frequent updates go wrong.",
+    "description": "The DOM is the tree of objects that the browser builds from the HTML and keeps in memory. JavaScript reads and changes that tree, for example with `document.querySelector()`, and the screen shows the tree, not the original HTML text. A change can cost layout and paint work, and a script that runs before an element is parsed does not find it.",
     "seo": {
       "title": "DOM explained: browser tree, mutations, and debugging real updates",
       "description": "Learn the DOM as the browser's in-memory node tree, how JavaScript mutations affect rendering, and which DOM timing or performance bugs show up in production."
@@ -102,7 +102,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "DOM Tree Mental Model Check",
       "scenario": "A teammate says, \"The DOM is basically just the raw HTML file sitting in the browser. JavaScript mostly searches that text and swaps pieces out.\" Another teammate says, \"Not really. The browser parses the HTML into an in-memory tree of nodes, and JavaScript works with that object model to read or change the page.\" Which explanation is better?",

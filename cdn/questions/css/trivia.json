@@ -2660,7 +2660,7 @@
     "technology": "css",
     "difficulty": "hard",
     "importance": 3,
-    "description": "Practice a CSS hardware acceleration interview answer: explain compositor layers, transform vs top/left, DevTools animation debugging, and will-change pitfalls.",
+    "description": "An animation is cheap when a frame needs only compositing. With `transform` or `opacity` the browser can keep the element on its own layer and move or fade it on the compositor thread, without new layout or paint, even while JavaScript is busy. Animating `top`, `left`, `width` or `height` brings layout back in every frame, and too many layers from `will-change` cost memory.",
     "answer": {
       "blocks": [
         {
@@ -2759,7 +2759,7 @@
       "rendering",
       "basics"
     ],
-    "updatedAt": "2026-06-16",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "CSS Hardware Acceleration: Interview Answer",
       "description": "Practice a concise CSS animation performance answer: compositor layers, transform vs top/left, will-change risks, DevTools, and dropped frames."
