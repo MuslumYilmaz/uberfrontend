@@ -924,6 +924,31 @@ describe('POST /api/activity/complete', () => {
         expect(reloaded?.prefs?.defaultTech).toBe('javascript');
     });
 
+    test('profile name keeps the sign-up floor, is trimmed, and says when it is taken', async () => {
+        await User.init();
+        const [user] = await User.create([
+            { email: 'rename@example.com', username: 'rename_me', passwordHash: 'hash' },
+            { email: 'rename-other@example.com', username: 'taken_name', passwordHash: 'hash' },
+        ]);
+        const rename = (username) => request(app)
+            .put(`/api/users/${user._id}`)
+            .set('Authorization', authHeader(user._id))
+            .send({ username });
+        const stored = async () => (await User.findById(user._id).lean()).username;
+
+        for (const username of ['', '   ', 'ab', 'x'.repeat(33), null, { $ne: '' }]) {
+            const refused = await rename(username);
+            expect([refused.status, refused.body.code]).toEqual([400, 'USERNAME_LENGTH']);
+        }
+        const taken = await rename(' taken_name ');
+        expect([taken.status, taken.body]).toEqual([409, { code: 'USERNAME_TAKEN', error: 'This name is already taken.' }]);
+        expect(await stored()).toBe('rename_me');
+
+        const saved = await rename('  new_name ');
+        expect([saved.status, saved.body.username]).toEqual([200, 'new_name']);
+        expect(await stored()).toBe('new_name');
+    });
+
     test('admin route enforces schema validators on update', async () => {
         // requireAuth reads the role from the stored user, not from the token, so
         // the caller must be an admin in the database to reach the route at all.

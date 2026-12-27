@@ -135,20 +135,31 @@ test.describe('production/SSR private admin shell', () => {
     'Run against the built SSR/prerender output with PLAYWRIGHT_WEB_SERVER=1 PLAYWRIGHT_SSR=1.',
   );
 
-  test('raw /admin/users serves a private-safe shell without user content', async ({ request }) => {
-    const response = await request.get(ADMIN_ROUTE);
-    expect(response.status()).toBe(200);
-    const html = await response.text();
-    const robotsMeta = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i)?.[0];
+  // Everyone gets this HTML before the app knows who is reading: no content of the page, and no claim that the reader
+  // is signed out.
+  for (const [route, title, component] of [
+    [ADMIN_ROUTE, 'Admin • Users', 'app-admin-users'],
+    ['/profile', 'Profile', 'app-profile'],
+  ]) {
+    test(`raw ${route} serves a private-safe shell without user content or a sign-in form`, async ({ request }) => {
+      const response = await request.get(route);
+      expect(response.status()).toBe(200);
+      const html = await response.text();
+      const robotsMeta = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i)?.[0];
 
-    expect(html).toMatch(/<app-root(?:\s|>)/);
-    expect(robotsMeta).toBeTruthy();
-    expect(robotsMeta).toMatch(/\bcontent=["']noindex,nofollow["']/i);
-    expect(html).not.toMatch(/<app-marketing-header(?:\s|>)/);
-    expect(html).not.toMatch(/<app-header(?:\s|>)/);
-    expect(html).not.toMatch(/<app-admin-users(?:\s|>)/);
-    expect(html).not.toContain('admin@example.com');
-  });
+      expect(html).toMatch(/<app-root(?:\s|>)/);
+      expect(html).toContain(`<title>${title}</title>`);
+      expect(robotsMeta).toBeTruthy();
+      expect(robotsMeta).toMatch(/\bcontent=["']noindex,nofollow["']/i);
+      expect(html).toMatch(/<app-private-page-loading(?:\s|>)/);
+      expect(html).not.toMatch(/<app-marketing-header(?:\s|>)/);
+      expect(html.match(/<app-header(?:\s|>)/g)).toHaveLength(1);
+      expect(html).toContain('data-testid="header-auth-pending"');
+      expect(html).not.toMatch(new RegExp(`<${component}(?:\\s|>)`));
+      expect(html).not.toMatch(/<app-login(?:\s|>)|data-testid="login-page"/);
+      expect(html).not.toContain('admin@example.com');
+    });
+  }
 
   test('admin direct load and reload keep exactly one responsive header', async ({ page, baseURL }) => {
     const requestedPaths = await installAdminUsersMocks(page, baseURL!);

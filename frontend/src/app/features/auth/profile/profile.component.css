@@ -705,7 +705,7 @@
 }
 .field-error {
   margin: 2px 0 0;
-  color: color-mix(in srgb, var(--uf-status-danger-border) 76%, var(--uf-text-primary));
+  color: var(--uf-status-danger);
   font-size: 12px;
 }
 .field-success {
