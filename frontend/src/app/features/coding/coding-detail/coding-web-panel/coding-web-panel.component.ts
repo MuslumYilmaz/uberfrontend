@@ -27,7 +27,7 @@ import { editorKeys } from '../../../../core/utils/editor-keys.util';
 import { classifyFailureCategory } from '../../../../core/utils/error-taxonomy.util';
 import { createFailureSignature, normalizeErrorLine, stableHash } from '../../../../core/utils/failure-signature.util';
 import type { FrameworkCheckCoverage } from '../../../../core/utils/framework-check-coverage.util';
-import { afterOpeningTag } from '../../../../core/utils/html-tags.util';
+import { afterOpeningTag, scriptTexts, withoutScripts } from '../../../../core/utils/html-tags.util';
 import { rewritePreferenceMedia } from '../../../../core/utils/preference-media.util';
 import {
   dismissUpdateBanner,
@@ -1334,7 +1334,8 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
 
   // ---------- helpers ----------
   private buildWebPreviewDoc(userHtml: string, css: string): string {
-    const html = this.stripScriptTags((userHtml || '').trim());
+    // The page's own scripts do not run beside the preview's. The frame's sandbox is what keeps code away from the site.
+    const html = withoutScripts((userHtml || '').trim());
     const cssBlock = (css || '').trim();
     const isFullDoc = /<!doctype\s+html/i.test(html) || /<html[\s>]/i.test(html);
 
@@ -1356,14 +1357,6 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
   body { margin:16px; font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; }
   ${cssBlock}
 </style></head><body>${html}</body></html>`);
-  }
-
-  private stripScriptTags(html: string): string {
-    // Basic safety: don't execute user-provided <script> tags inside the preview iframe.
-    // (We still inject our own small bridge script for link handling.)
-    return (html || '')
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
-      .replace(/<script\b[^>]*\/\s*>/gi, '');
   }
 
   private getPreviewFormMessages(): { valid: string | null; invalid: string | null } {
@@ -1388,11 +1381,7 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
       return empty;
     }
 
-    const scripts: string[] = [];
-    const scriptRe = /<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi;
-    let sm: RegExpExecArray | null;
-    while ((sm = scriptRe.exec(html))) scripts.push(String(sm[1] ?? ''));
-    const js = scripts.join('\n');
+    const js = scriptTexts(html).join('\n');
 
     type Assign = { name: string; value: string };
     const assigns: Assign[] = [];
@@ -1426,8 +1415,10 @@ export class CodingWebPanelComponent implements OnChanges, AfterViewInit, OnDest
     const safeJsString = (v: string | null) =>
       v ? JSON.stringify(v).replace(/<\/script>/gi, '<\\/script>') : 'null';
 
+    // In a page whose <script> is never closed, this tag is the next line of that script. `<script type=` is not valid
+    // JavaScript, so nothing of it runs; a bare `<script>` can pass as "less than script, greater than".
     const bridge = `
-<script>
+<script type="text/javascript">
 (() => {
 	  const MSG_INVALID = ${safeJsString(msgs.invalid)};
 	  const MSG_VALID = ${safeJsString(msgs.valid)};
