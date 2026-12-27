@@ -27,7 +27,7 @@
             "lineEnd": 16,
             "snippet": "ENCODED_ASCII_CONTROLS.test(value)"
           },
-          "why": "These forms are unnecessary for the documented href contract and can hide parser-sensitive input.",
+          "why": "These forms are unnecessary for the documented href contract and can hide parser-sensitive input. `//evil.com` has no scheme and looks like a path, but the browser opens it on another host.",
           "alternative": "Decode, repair, and revalidate them.",
           "tradeoff": "Some unusual paths are rejected in exchange for an unambiguous policy."
         },

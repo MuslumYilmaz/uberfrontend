@@ -109,10 +109,12 @@ test.describe('routing and access critical paths', () => {
 
   test('dashboard daily complete updates status and focus-areas CTA navigates', async ({ page }) => {
     const token = `e2e-token-dashboard-${Date.now()}`;
+    // Only an item that is solved already can be marked; any other one is started from the card.
     const user = buildMockUser({
       _id: 'e2e-dashboard-user',
       username: 'dashboard_user',
       email: 'dashboard@example.com',
+      solvedQuestionIds: ['mock-daily-challenge'],
     });
 
     await installAuthMock(page, {

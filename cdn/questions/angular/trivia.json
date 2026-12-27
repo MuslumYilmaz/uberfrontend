@@ -154,7 +154,7 @@
     "technology": "angular",
     "difficulty": "intermediate",
     "importance": 3,
-    "description": "Compare AngularJS 1.x and modern Angular through real migration work: digest cycle versus component tree, $scope/controllers versus DI plus RxJS, and why this is a rewrite with production migration cost rather than a version upgrade.",
+    "description": "AngularJS (version 1) is a discontinued framework built on controllers, `$scope` and the digest cycle, while Angular (2+) is a separate TypeScript framework built on components. Moving an app over is a rewrite, not a version upgrade: controllers become components and services, and routing, forms and async code change too. `ngUpgrade` can run both side by side during the move.",
     "answer": {
       "blocks": [
         {
@@ -308,7 +308,7 @@
       "history",
       "basics"
     ],
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Angular vs AngularJS migrations: rewrite cost and digest cycle",
       "description": "Explain Angular vs AngularJS through the production migration lens: digest cycle vs component tree, controllers and $scope vs DI plus RxJS, and why upgrades are really rewrites."
@@ -826,7 +826,7 @@
     "technology": "angular",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "This question is about standalone migration execution: what moved from AppModule into bootstrapApplication or ApplicationConfig, component imports, and route providers, plus the provider-scope and route-wiring bugs teams hit during real migrations.",
+    "description": "Each job of `AppModule` moves to its own place: app-wide providers to `bootstrapApplication()` with an `ApplicationConfig`, the components, directives and pipes of a template to that component's `imports`, and the services of one feature to the `providers` of its route. A service that was app-wide stays app-wide: providing it on a route creates a second instance.",
     "answer": {
       "blocks": [
         {
@@ -1072,7 +1072,7 @@
       "migration",
       "basics"
     ],
-    "updatedAt": "2026-04-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Standalone Angular migration: replace AppModule, avoid scope bugs",
       "description": "Explain standalone migration through real AppModule replacement work: bootstrapApplication, ApplicationConfig, component imports, route providers, and the DI-scope pitfalls that break features."
@@ -1539,7 +1539,7 @@
     "technology": "angular",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain the practical difference: interpolation ({{ }}) writes strings into text nodes (and can do string attribute interpolation), while property binding ([...]) sets real DOM properties (booleans/numbers/objects) and is the correct choice for element state (disabled, checked, value, src). Include the common interview trap: interpolation in boolean-ish attributes can produce wrong behavior. Property binding avoids string coercion edge cases; test boolean attributes and template performance.",
+    "description": "Interpolation `{{ }}` updates text and always produces a string, while property binding `[prop]` sets a DOM property or a component input and keeps the value's type. With `disabled=\"{{ isSaving }}\"`, the value `false` becomes the string `\"false\"`, which is truthy, so the button stays disabled. `[disabled]=\"isSaving\"` passes the real boolean.",
     "answer": {
       "blocks": [
         {
@@ -1688,7 +1688,7 @@
       "interpolation",
       "basics"
     ],
-    "updatedAt": "2026-04-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Interpolation vs property binding in Angular: what's different?",
       "description": "Interpolation writes text content as strings, while property binding sets real DOM or directive properties with expression results."
@@ -2659,7 +2659,7 @@
     "technology": "angular",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "This question is about service responsibilities and boundary design in Angular apps: what belongs in services, why teams split logic out of components, and how provider scope changes behavior in production code. Reference DI only as much as needed to explain lifetime/sharing. Keep DI internals and token/provider mechanics in the dedicated dependency-injection question.",
+    "description": "An Angular service is a plain class that dependency injection creates and hands to the classes that ask for it. `providedIn: 'root'` gives the app one instance, while a component's `providers` create one per component instance, for state that must reset with it. Teams move HTTP calls, caching and shared logic there, so components stay small and tests stay simple.",
     "answer": {
       "blocks": [
         {
@@ -2855,7 +2855,7 @@
       "basics"
     ],
     "publishedAt": "2026-04-10",
-    "updatedAt": "2026-10-14",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Angular services: DI scope, boundaries, and when to use one",
       "description": "Use services for shared logic, HTTP, caching, and orchestration; learn provider scope, component-vs-service boundaries, and common architecture mistakes."

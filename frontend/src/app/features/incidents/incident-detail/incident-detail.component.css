@@ -329,6 +329,7 @@
   border: 1px solid color-mix(in srgb, var(--uf-border-subtle) 78%, transparent);
   background: color-mix(in srgb, var(--uf-surface) 95%, black);
   box-shadow: 0 16px 36px color-mix(in srgb, black 18%, transparent);
+  scroll-margin-top: calc(var(--app-safe-top, 56px) + 12px);
 }
 
 .incident-stage-card--overview {

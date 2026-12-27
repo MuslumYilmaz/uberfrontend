@@ -259,6 +259,7 @@ import { RouterModule } from '@angular/router';
     /* The global stylesheet arrives after first paint; matching its type values here keeps the page from reflowing. */
     h1, h2, h3 { line-height: 1.3; letter-spacing: 0.01em; }
     p, li { font-size: 14px; line-height: 1.58; }
+    section[id] { scroll-margin-top: 80px; }
 
     :host { display: block; background: radial-gradient(circle at 16% 20%, color-mix(in srgb, var(--uf-accent) 10%, transparent), transparent 38%), var(--uf-bg); }
     /* Layout */

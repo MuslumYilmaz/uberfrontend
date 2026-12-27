@@ -262,7 +262,8 @@ export class CompanyPlanPageComponent {
     if (!plan?.formatPractice.length) return null;
     return {
       title: `Format practice in ${joinNames([...new Set(plan.companies.map((company) => frameworkLabel(company.framework)))])}`,
-      body: `Not reported at ${this.names()}. Same format as the coding rounds above.`,
+      // No claim about reports: the guide can list one of these tasks as reported.
+      body: 'Extra tasks we picked for their format: the same kind of coding as in the rounds above.',
       tasks: plan.formatPractice.flatMap((task) => this.views().get(task.id) ?? []),
     };
   });

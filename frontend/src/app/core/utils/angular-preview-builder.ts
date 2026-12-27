@@ -10,6 +10,7 @@ import { faSignalJitTransformer } from './angular-signal-jit-transform';
 import { ANGULAR_PREVIEW_VERSION } from './angular-preview-version';
 import { VENDOR_PATHS, scriptSafeStringLiteral, vendorScriptTag } from './vendor-inline';
 import { PREVIEW_CSP, makePreviewHostHtml } from './preview-host-kernel';
+import { PREVIEW_LOOP_GUARD, faTsLoopGuard } from './preview-loop-guard';
 import { previewScopeScript } from './preview-scope';
 
 const ZONE_JS_VERSION = '0.16.3';
@@ -102,6 +103,7 @@ const esc = (s: string) => String(s || '').replace(/<\/script>/g, '<\\/script>')
 
 const TS = `
 var faSignalJitTransformer = (${faSignalJitTransformer.toString()});
+var guardLoops = (${faTsLoopGuard.toString()});
 function compileTS(src, filename){
   const clean = String(src||'')
     .replace(/\\r\\n?/g, '\\n')
@@ -128,7 +130,7 @@ function compileTS(src, filename){
       fileName: filename,
       reportDiagnostics:true,
       // input(), model(), output() and signal queries get the decorators the JIT compiler reads.
-      transformers: { before: [faSignalJitTransformer(ts)] }
+      transformers: { before: [faSignalJitTransformer(ts), guardLoops(ts, filename)] }
     });
     const diagnostics = (out && out.diagnostics) || [];
     if (diagnostics.length) {
@@ -156,8 +158,8 @@ function compileTS(src, filename){
 `;
 
 /**
- * The Angular preview's runtime: the network stub, the form bridge, the error overlay, the TypeScript compiler, and
- * start(), which compiles one build's files into ES modules, imports src/main.ts and waits for the app to paint. A
+ * The Angular preview's runtime: the network stub, the loop guard, the form bridge, the error overlay, the TypeScript
+ * compiler, and start(), which compiles one build's files into ES modules, imports src/main.ts and waits for the app to paint. A
  * one-shot document ('document': every check, and the reload mode) also counts its timers here, loads zone.js and
  * Angular, and starts the build it carries; a persistent host ('host') loads them once and registers an adapter that
  * starts each build the workspace sends (preview-host-kernel.ts).
@@ -211,6 +213,7 @@ function angularRuntimeScript(mode: 'document' | 'host', payload?: AngularRender
 (function(){
   // Strip common network APIs inside the sandboxed preview (keep navigator for libs)
   ['fetch','XMLHttpRequest','WebSocket','EventSource'].forEach(function(k){ try { (self)[k] = undefined; } catch (e) {} });
+  ${PREVIEW_LOOP_GUARD}
   // Prevent native form submission inside sandboxed iframes (no allow-forms),
   // while still allowing frameworks to handle submit events.
   (function(){

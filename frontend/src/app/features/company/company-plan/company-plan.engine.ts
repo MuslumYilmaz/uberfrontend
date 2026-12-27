@@ -231,6 +231,14 @@ export function companyPlanDefaultList(company: CompanyPlanDataCompany): Company
   return company.variants.find((list) => list.default) ?? company.variants[0];
 }
 
+/** Each company with the list its plan uses, "agoda:gurgaon". One that names no list uses its default. */
+export function companyPlanLists(data: CompanyPlanData | null, companies: readonly { readonly slug: string; readonly list?: string }[]): string[] {
+  return companies.map(({ slug, list }) => {
+    const company = data?.companies[slug];
+    return `${slug}:${list ?? (company ? companyPlanDefaultList(company).id : '')}`;
+  });
+}
+
 const isRunnable = (task: CompanyPlanDataTask) => task.kind === 'coding' || task.kind === 'debug' || task.kind === 'system-design';
 const whyOf = (row: CompanyPlanDataRow | null, task: CompanyPlanDataTask): CompanyPlanWhy => {
   if (task.kind === 'rehearsal') {

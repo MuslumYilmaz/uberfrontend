@@ -71,7 +71,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "This is the under-the-hood answer interviewers use to debug custom component bindings."
+          "People call <code>v-model</code> “smart sugar” because it chooses the correct DOM property and event per form control."
         ],
         "followUpConfusion": [
           "For components, <code>v-model</code> becomes a normal prop + a normal emitted event.",

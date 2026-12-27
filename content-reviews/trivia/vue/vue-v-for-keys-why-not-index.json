@@ -71,7 +71,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "When you click the button, <strong>the text you typed appears to move to a different row</strong>. Vue reused DOM nodes by position, not by identity."
+          "Vue reused DOM nodes by position, not by identity."
         ],
         "followUpConfusion": [
           "Keys are how Vue <strong>identifies which virtual DOM node corresponds to which real DOM node</strong> across renders."
@@ -115,7 +115,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "When you click the button, <strong>the text you typed appears to move to a different row</strong>. Vue reused DOM nodes by position, not by identity."
+          "Vue reused DOM nodes by position, not by identity."
         ],
         "followUpConfusion": [
           "The <code>key</code> is the <strong>only identity signal</strong> you give to the diffing algorithm."

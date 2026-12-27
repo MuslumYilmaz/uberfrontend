@@ -203,7 +203,7 @@
           },
           "why": "When a 0 is among the last k turns, the latest one is among them too. One number is enough, however many zeros there were.",
           "alternative": "Store the turns of all zeros.",
-          "tradeoff": "It gives the same answers, but the older turns are never needed."
+          "tradeoff": "It gives the same answers, but the older turns are never needed. When most factors are a 0, a search through all of them takes far too long for one answer."
         }
       ]
     }

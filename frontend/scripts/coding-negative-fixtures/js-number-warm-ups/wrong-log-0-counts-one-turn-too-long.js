@@ -8,7 +8,7 @@
 // Fails: returns exact products up to Number.MAX_SAFE_INTEGER
 // Fails: agrees with a loop over the last k factors in a long game
 // Fails: FactorLog takes less than a second for 150,000 factors and 150,000 answers
-// Fails: FactorLog takes less than a second when every second factor is a 0
+// Fails: FactorLog takes less than a second when three of four factors are a 0
 function findPair(numbers, target) {
   const firstPosition = new Map(); // number -> the position where it stood first
   for (let second = 0; second < numbers.length; second += 1) {

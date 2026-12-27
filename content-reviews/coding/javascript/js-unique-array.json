@@ -1,0 +1,30 @@
+{
+  "id": "js-unique-array",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "9159ca324ab997f05da902a51e056558093dbe00210d08c8da3a17884f900994",
+  "pageHash": "5af3bb4e5363bdf98416afc90660cc501d284fa232258f280a596e5b3fbd983e",
+  "checksHash": "cf67d75d72e7d00bc114cc0082b41fe1bcb2c91c8c35fdec256353a2abc42294",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "The third approach lost NaN and failed the task's own test (A1). It now passes in JS and TS; the old form is kept as coding-negative-fixtures/js-unique-array/wrong-index-of-loses-nan.js and the page's second and third approaches as right alternatives.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

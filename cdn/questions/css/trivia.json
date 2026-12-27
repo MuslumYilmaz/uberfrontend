@@ -1364,7 +1364,7 @@
     "companies": [
       "walmart"
     ],
-    "description": "display:flex is a layout system, not a centering spell. Explain main vs cross axis, direct-child constraints, and common production bugs around shrinking, overflow, and unexpected stretching.",
+    "description": "`display: flex` makes an element a flex container and lays out its direct children along one main axis, a row by default. `justify-content` aligns items on that axis, `align-items` on the cross axis, and `flex` controls how they grow and shrink. Grandchildren do not become flex items, and items stay on one line until `flex-wrap: wrap` is set.",
     "answer": {
       "blocks": [
         {
@@ -1456,7 +1456,7 @@
       "display",
       "basics"
     ],
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "display:flex in production: axis model, child constraints, pitfalls",
       "description": "Flexbox is powerful, but the common mistakes are misunderstanding axes, direct-child behavior, shrinking, and overflow under real content."
@@ -1491,7 +1491,7 @@
     "companies": [
       "walmart"
     ],
-    "description": "z-index bugs are usually stacking-context bugs. Explain layering, positioned elements, transforms or opacity, and why huge numbers fail when the wrong element owns the stacking context.",
+    "description": "`z-index` sets which of two overlapping boxes is painted on top, but it only compares boxes in the same stacking context. It applies to positioned elements and flex or grid items. A positioned parent with a `z-index`, or any parent with `transform` or `opacity` below 1, starts a new context, and no number can lift a child out of it.",
     "answer": {
       "blocks": [
         {
@@ -1577,7 +1577,7 @@
       "layering",
       "layout"
     ],
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "CSS z-index debugging: stacking contexts and why bigger numbers fail",
       "description": "z-index only works inside the right stacking context. The real debug skill is spotting which ancestor created the layer boundary."
@@ -1609,7 +1609,7 @@
     "technology": "css",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Compare the three ways to hide an element by what actually changes: display: none removes layout, focus, and accessibility exposure; visibility: hidden keeps the space and can transition; opacity: 0 keeps everything, including focus and screen-reader exposure. Pick by layout, focus, and assistive technology, not by looks.",
+    "description": "`visibility: hidden` and `display: none` both hide an element from sight, keyboard focus and screen readers, but only `display: none` also removes its space from the layout. `visibility` can be transitioned together with `opacity`, which makes it useful for a fade. `opacity: 0` alone leaves the element focusable and exposed to screen readers, a bug for a hidden menu.",
     "answer": {
       "blocks": [
         {
@@ -1688,7 +1688,7 @@
       "display",
       "basics"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "visibility hidden vs display none: Layout and A11y",
       "description": "Compare visibility: hidden, display: none, and opacity: 0 by layout space, focus order, screen readers, transitions, and when each is the right way to hide."
@@ -2014,8 +2014,8 @@
             ],
             [
               "resolution",
-              "@media (min-resolution: 300dpi)",
-              "Targets high-resolution (Retina) displays."
+              "@media (min-resolution: 2dppx)",
+              "Targets high-resolution (Retina) displays, with at least 2 device pixels per CSS pixel."
             ]
           ],
           "caption": "Common media query conditions"
@@ -2052,7 +2052,7 @@
       "basics",
       "media-queries"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "How do you make an element responsive in CSS?",
       "description": "Make an element responsive with fluid units, flexible layouts, and min/max constraints so it adapts across different screen sizes."
@@ -2143,7 +2143,7 @@
         },
         {
           "type": "text",
-          "text": "<strong>Nested compounding trap</strong><br>If the parent card bumps its font size from <code>1rem</code> to <code>1.25rem</code>, any child spacing defined in <code>em</code> can grow twice in practice: once because the parent text got larger, and again because the child's own <code>em</code>-based padding is tied to that larger local font size. That surprises teams who expected only text to grow."
+          "text": "<strong>Nested compounding trap</strong><br><code>em</code> font sizes multiply at every level. With <code>.item { font-size: 1.25em; }</code>, an item inside another item gets <code>1.25 × 1.25 = 1.5625</code> times the text size outside them, and its <code>em</code> padding grows with it. Spacing also follows a change further up: when the parent card goes from <code>1rem</code> to <code>1.25rem</code>, child padding set in <code>em</code> grows by the same 25% as the text. That surprises teams who expected only text to grow."
         },
         {
           "type": "text",
@@ -2172,7 +2172,7 @@
       "typography",
       "basics"
     ],
-    "updatedAt": "2026-04-11",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "em vs rem vs percent vs px: what is the difference?",
       "description": "Compare rem, em, percent, and px with concrete layout examples, the nested em compounding pitfall, and the key difference between parent-relative percent sizing and root-relative rem sizing."
@@ -2204,7 +2204,7 @@
     "technology": "css",
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Debug a rule that refuses to win the way interviewers probe it: cascade order (importance, origin, layers, specificity, source order), how selector specificity is scored, why an id beats any number of classes, and when !important hides the real problem instead of fixing it.",
+    "description": "An override fails when another rule wins the cascade, which checks importance and origin first, then layers, then specificity, and source order last. A later rule can therefore lose: within one layer, a single `#id` beats any number of classes, and an inline style beats both. `!important` beats every normal rule, but the next override then needs it too.",
     "answer": {
       "blocks": [
         {
@@ -2379,7 +2379,7 @@
       "id",
       "class"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Why Your CSS Override Doesn't Apply: Specificity",
       "description": "Debug a CSS rule that refuses to win: cascade order, selector specificity scoring, id vs class weight, layers, inline styles, and when !important hides the bug."
@@ -2660,7 +2660,7 @@
     "technology": "css",
     "difficulty": "hard",
     "importance": 3,
-    "description": "Practice a CSS hardware acceleration interview answer: explain compositor layers, transform vs top/left, DevTools animation debugging, and will-change pitfalls.",
+    "description": "An animation is cheap when a frame needs only compositing. With `transform` or `opacity` the browser can keep the element on its own layer and move or fade it on the compositor thread, without new layout or paint, even while JavaScript is busy. Animating `top`, `left`, `width` or `height` brings layout back in every frame, and too many layers from `will-change` cost memory.",
     "answer": {
       "blocks": [
         {
@@ -2759,7 +2759,7 @@
       "rendering",
       "basics"
     ],
-    "updatedAt": "2026-06-16",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "CSS Hardware Acceleration: Interview Answer",
       "description": "Practice a concise CSS animation performance answer: compositor layers, transform vs top/left, will-change risks, DevTools, and dropped frames."

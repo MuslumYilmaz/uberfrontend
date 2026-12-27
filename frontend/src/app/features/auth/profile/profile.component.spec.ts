@@ -1,9 +1,10 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { BehaviorSubject, of } from 'rxjs';
+import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
+import { BehaviorSubject, of, throwError } from 'rxjs';
 import { DashboardGamificationResponse } from '../../../core/models/gamification.model';
 import { AuthService } from '../../../core/services/auth.service';
+import { AuthSessionAuthorityService } from '../../../core/services/auth-session-authority.service';
 import { GamificationService } from '../../../core/services/gamification.service';
 import { SolvedQuestionsService } from '../../../core/services/solved-questions.service';
 import { UserProgressService } from '../../../core/services/user-progress.service';
@@ -196,6 +197,67 @@ describe('ProfileComponent', () => {
     nextFixture.detectChanges();
     return nextFixture;
   }
+
+  function openAccountTab() {
+    queryParamMap$.next(convertToParamMap({ tab: 'account' }));
+    fixture = createComponent();
+    const host = fixture.nativeElement as HTMLElement;
+    const input = host.querySelector<HTMLInputElement>('[data-testid="profile-name"]')!;
+    return {
+      type: (name: string) => { input.value = name; input.dispatchEvent(new Event('input')); fixture.detectChanges(); },
+      save: () => { host.querySelector<HTMLButtonElement>('.account-card .btn-save')!.click(); fixture.detectChanges(); },
+      message: () => {
+        const line = host.querySelector('[data-testid="profile-name-message"]');
+        return line && [line.getAttribute('role'), line.textContent!.trim()];
+      },
+    };
+  }
+
+  it('says what became of a new name, and never prints the text of a server failure', () => {
+    const { type, save, message } = openAccountTab();
+    expect(message()).toBeNull();
+
+    type('  ab ');
+    save();
+    expect(authStub.updateProfile).not.toHaveBeenCalled();
+    expect(message()).toEqual(['alert', 'Use at least 3 characters.']);
+
+    authStub.updateProfile.and.returnValue(throwError(() => ({ status: 409, error: { code: 'USERNAME_TAKEN', error: 'This name is already taken.' } })));
+    type('taken_name');
+    expect(message()).toBeNull();
+    save();
+    expect(message()).toEqual(['alert', 'This name is already taken.']);
+
+    authStub.updateProfile.and.returnValue(throwError(() => ({ status: 500, error: { error: 'E11000 duplicate key error collection' } })));
+    save();
+    expect(message()).toEqual(['alert', 'Your name could not be saved. Please try again.']);
+
+    authStub.updateProfile.and.callFake((_id: string, data: any) => of({ ...userSig(), ...data }));
+    fixture.componentInstance.form.email = 'waiting@example.com';
+    type('new_name ');
+    save();
+    expect(authStub.updateProfile).toHaveBeenCalledWith('user-1', { username: 'new_name' });
+    expect(message()).toEqual(['status', 'Saved.']);
+    expect(fixture.componentInstance.form).toEqual({ username: 'new_name', email: 'waiting@example.com' });
+  });
+
+  it('leaves for the sign-in page when the session ends, with the way back to the open tab', () => {
+    const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    const authority = TestBed.inject(AuthSessionAuthorityService);
+    fixture = createComponent();
+    fixture.componentInstance.tab.set('billing');
+
+    authority.commitAuthenticated();
+    expect(navigate).not.toHaveBeenCalled();
+    authority.forceSignOut('session_expired', { broadcast: false });
+    expect(navigate).toHaveBeenCalledOnceWith(['/auth/login'], { queryParams: { redirectTo: '/profile?tab=billing', ended: 1 }, replaceUrl: true });
+    authority.forceSignOut('logout', { broadcast: false });
+    expect(navigate.calls.mostRecent().args[1]?.queryParams).toEqual({ redirectTo: '/profile?tab=billing' });
+
+    fixture.destroy();
+    authority.forceSignOut('logout', { broadcast: false });
+    expect(navigate).toHaveBeenCalledTimes(2);
+  });
 
   it('links to the company plan only for someone who has one', () => {
     fixture = createComponent();

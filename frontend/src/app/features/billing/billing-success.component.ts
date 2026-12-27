@@ -17,6 +17,18 @@ import { isProActive } from '../../core/utils/entitlements.util';
 import { sanitizeRedirectTarget } from '../../core/utils/redirect.util';
 import { CheckoutIntentService } from '../../core/services/checkout-intent.service';
 
+type BillingSuccessState = 'syncing' | 'ready' | 'timeout' | 'error' | 'login-required' | 'pending-user-match';
+
+/** Checkout sends buyers here, but old links, another account and failed payments end here too. */
+const TITLES: Record<BillingSuccessState, string> = {
+  syncing: 'Confirming your payment',
+  ready: 'Premium access is ready',
+  timeout: 'Still confirming your payment',
+  error: 'Payment not confirmed',
+  'login-required': 'Sign in to finish',
+  'pending-user-match': 'Payment received',
+};
+
 @Component({
     selector: 'app-billing-success',
     imports: [CommonModule, RouterModule],
@@ -28,7 +40,8 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
   private static readonly CHECKOUT_SOURCE_KEY = 'fa:checkout:last_source';
   private static readonly ACCOUNT_REFRESH_TIMEOUT_MS = 8000;
 
-  state = signal<'syncing' | 'ready' | 'timeout' | 'error' | 'login-required' | 'pending-user-match'>('syncing');
+  state = signal<BillingSuccessState>('syncing');
+  readonly title = computed(() => TITLES[this.state()]);
   errorMessage = signal<string | null>(null);
   attempts = signal(0);
   attemptId = signal<string | null>(null);
@@ -85,7 +98,7 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
     // This page is prerendered, with no visitor and no session. A check run there ends in
     // login-required, and that markup lands in the static HTML. Hydration removes unclaimed
     // server markup only once the app is stable, so a buyer whose session was fine could see
-    // "Your session expired" beside "Premium access is ready". The server render stays on
+    // "You are signed out" beside "Premium access is ready". The server render stays on
     // the neutral syncing state; every check runs in the browser.
     if (!this.isBrowser) return;
 
@@ -184,6 +197,8 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
       .subscribe((result) => {
         tries += 1;
         this.attempts.set(tries);
+        // "Retrying..." stands only between a failed check and the next one.
+        if (result.status !== 0 || tries >= this.pollConfig.maxAttempts) this.errorMessage.set(null);
 
         if (attemptId) {
           this.handleAttemptPollingResult(result as CheckoutAttemptStatusResult, tries);
@@ -228,9 +243,7 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
 
       if (result.attempt.state === 'failed' || result.attempt.state === 'expired') {
         this.state.set('error');
-        this.errorMessage.set(
-          result.attempt.lastErrorMessage || 'We could not confirm this payment automatically. Please contact support.'
-        );
+        this.errorMessage.set(result.attempt.lastErrorMessage || null);
         this.pollSub?.unsubscribe();
         return;
       }

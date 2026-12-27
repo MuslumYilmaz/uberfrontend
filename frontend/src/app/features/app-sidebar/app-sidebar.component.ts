@@ -147,7 +147,8 @@ export class AppSidebarComponent implements OnInit, OnDestroy {
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e) => {
         this.applyDefaultOpen(e.urlAfterRedirects || e.url);
-        this.closeDrawer();
+        // The first one only confirms the page that shows already; a drawer opened while its code loaded stays open.
+        if (e.id !== 1) this.closeDrawer();
       });
   }
 

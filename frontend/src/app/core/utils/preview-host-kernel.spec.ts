@@ -243,13 +243,32 @@ describe('preview host kernel', () => {
   it('ignores a report from a build that is no longer the latest', async () => {
     await host.open();
     // The first build reports nothing yet; the second one makes the first report late, then reports itself.
-    const first = host.send({ manualReady: true, script: 'window.__FIRST = window.__CONTEXT;' });
+    const first = host.send({
+      manualReady: true,
+      script: "window.__FIRST = window.__CONTEXT; parent.postMessage({ type: 'first ran' }, '*');",
+    });
+    await host.waitFor((message) => message.type === 'first ran');
     const { token: second } = await host.render({ script: "window.__FIRST.notify('render-ready');" });
     await sleep(100);
 
     const lifecycles = host.of('FA_PREVIEW_LIFECYCLE');
     expect(lifecycles.filter((message) => message.token === first)).toEqual([]);
     expect(lifecycles.filter((message) => message.token === second).map((message) => message['state'])).toEqual(['render-ready']);
+  });
+
+  it('renders only the newest of the builds that queued up while the last one kept the frame busy', async () => {
+    await host.open();
+    const ran = (build: string) => `parent.postMessage({ type: 'ran', build: '${build}' }, '*');`;
+    const busy = host.send({ script: `const end = performance.now() + 400; while (performance.now() < end) {} ${ran('busy')}` });
+    await sleep(100);
+    host.send({ script: ran('stale') });
+    host.send({ script: ran('staler') });
+
+    const { token: newest, lifecycle } = await host.render({ script: ran('newest') });
+
+    expect(lifecycle['state']).toBe('render-ready');
+    expect(host.of('ran').map((message) => message['build'])).toEqual(['busy', 'newest']);
+    expect(host.of('FA_PREVIEW_LIFECYCLE').map((message) => message.token)).toEqual([busy, newest]);
   });
 
   it('tags each build\'s console with that build\'s token', async () => {

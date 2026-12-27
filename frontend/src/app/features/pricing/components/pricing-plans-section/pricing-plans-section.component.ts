@@ -446,9 +446,9 @@ const STUDENT_PRICE_MULTIPLIER = 0.6;
         </button>
       </div>
 
-      <p class="tiny muted pr-footnote" *ngIf="ctaMode === 'checkout' && paymentsConfigReady && !paymentsEnabled && !isProUser()">
-        Checkout is temporarily unavailable. Please try again shortly.
-      </p>
+      <div class="checkout-notice" *ngIf="ctaMode === 'checkout' && paymentsConfigReady && !paymentsEnabled && !isProUser()">
+        <p>Checkout is temporarily unavailable. Please try again shortly.</p>
+      </div>
 
       <!-- The pricing page projects its counted table here, under the checkout notices so a notice stays next to the
            buttons that raised it. The counts ship with that page only; the compact homepage section projects nothing. -->
@@ -528,7 +528,8 @@ const STUDENT_PRICE_MULTIPLIER = 0.6;
         [accountStep]="loginAccountStep"
         [signupLabel]="loginRequiredSignupLabel"
         [loginLabel]="loginRequiredLoginLabel"
-        [redirectTo]="loginRedirectTo">
+        [redirectTo]="loginRedirectTo"
+        (authChosen)="openCheckoutAfterSignIn()">
       </app-login-required-dialog>
   `
 })
@@ -1291,12 +1292,15 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
       || !this.paymentsConfigReady
       || !this.paymentsEnabled
       || this.autoContinueAttempted
+      || this.variant !== 'full'
     ) return;
     const intent = this.checkoutIntent.load();
     const user = this.auth.user();
-    if (!intent || !user || isProActive(user) || !this.isCheckoutAvailable(intent.planId)) return;
+    // Without a sign-in chosen in the account step, the plan waits in the "Continue where you left off" box.
+    if (!intent?.opensAfterSignIn || !user || isProActive(user) || !this.isCheckoutAvailable(intent.planId)) return;
 
     this.pendingCheckoutIntent = intent;
+    this.checkoutIntent.allowOpenAfterSignIn(false);
     this.autoContinueAttempted = true;
     this.autoContinuingPendingCheckout = true;
     Promise.resolve()
@@ -1351,12 +1355,13 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
     });
   }
 
-  private setCheckoutNotice(message: string, persistent = false) {
+  /** A reason why nothing opened stays until the next press; only the note on an opened checkout goes by itself. */
+  private setCheckoutNotice(message: string, goesByItself = false) {
     this.checkoutNotice = message;
     if (this.checkoutNoticeTimer && typeof window !== 'undefined') {
       window.clearTimeout(this.checkoutNoticeTimer);
     }
-    if (typeof window === 'undefined' || persistent) return;
+    if (typeof window === 'undefined' || !goesByItself) return;
     this.checkoutNoticeTimer = window.setTimeout(() => {
       this.checkoutNotice = null;
       this.checkoutNoticeTimer = undefined;
@@ -1577,6 +1582,8 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
     // button state. A second click must never replace the persisted intent
     // while the first plan is creating/opening its checkout.
     if (this.checkoutLoading !== null) return;
+    this.checkoutNotice = null;
+    this.retryCheckout = null;
     const source = this.normalizedSource();
     const surface = this.normalizedSurface();
     const campaignId = this.requestedCampaignId();
@@ -1635,8 +1642,8 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
 
   /**
    * The account step names the plan and what this visitor pays today (the regional price where one applies), says why
-   * the account comes first, and repeats the purchase terms. Back on /pricing after any sign-in, the saved intent opens
-   * an overlay checkout by itself; a new-tab checkout needs a click there, so that surface promises less.
+   * the account comes first, and repeats the purchase terms. Back on /pricing after a sign-in chosen there, the saved
+   * intent opens an overlay checkout by itself; a new-tab checkout needs a click there, so that surface promises less.
    */
   private accountStepFor(planId: PlanId): AuthPromptAccountStep & { title: string; body: string } {
     const plan = this.plans.find((item) => item.id === planId);
@@ -1651,6 +1658,10 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
       reason: 'Why an account first: your Premium access, saved plan and solved tasks attach to it.',
       assurance: `14-day refund on your first purchase, no usage test. Secure checkout by Polar. ${this.taxTrustCopy()}.`,
     };
+  }
+
+  openCheckoutAfterSignIn(): void {
+    this.checkoutIntent.allowOpenAfterSignIn(true);
   }
 
   canShowPendingCheckoutIntent(): boolean {
@@ -1749,7 +1760,6 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
         } else {
           this.setCheckoutNotice('Checkout is unavailable right now. Please try again in a moment.');
         }
-        this.pendingCheckoutIntent = this.checkoutIntent.load();
         return;
       }
 
@@ -1768,7 +1778,6 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
         };
         this.setCheckoutNotice(
           'Your browser blocked the checkout tab. Continue safely in this tab, or allow popups and try again.',
-          true,
         );
         return;
       }
@@ -1782,8 +1791,7 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
         const sameTabProvider = result.provider === 'lemonsqueezy' || result.provider === 'polar';
         if (!sameTabProvider || !isCheckoutUrlForProvider(result.provider, result.url)) {
           this.trackCheckoutLaunchFailed(planId, result.provider, 'invalid_same_tab_url', source, surface);
-          this.setCheckoutNotice('Checkout could not open safely. Please try again in a moment.', true);
-          this.pendingCheckoutIntent = this.checkoutIntent.load();
+          this.setCheckoutNotice('Checkout could not open safely. Please try again in a moment.');
           return;
         }
         this.trackCheckoutOpened(
@@ -1832,7 +1840,7 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
       this.pendingCheckoutIntent = null;
 
       const launchNotice = getCheckoutLaunchNotice(result.mode, result.reused);
-      if (launchNotice) this.setCheckoutNotice(launchNotice);
+      if (launchNotice) this.setCheckoutNotice(launchNotice, true);
     } finally {
       if (this.checkoutLoading === planId) this.checkoutLoading = null;
     }

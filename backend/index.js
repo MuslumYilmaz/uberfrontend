@@ -380,6 +380,14 @@ app.put('/api/users/:id', requireAuth, async (req, res) => {
             if (k in req.body) update[k] = req.body[k];
         }
 
+        // The name also signs its owner in, so it keeps the floor of the sign-up form.
+        if ('username' in update) {
+            update.username = typeof update.username === 'string' ? update.username.trim() : '';
+            if (update.username.length < 3 || update.username.length > 32) {
+                return res.status(400).json({ code: 'USERNAME_LENGTH', error: 'Use 3 to 32 characters.' });
+            }
+        }
+
         // Allow admins to set accessTier manually
         if (req.auth.role === 'admin' && typeof req.body.accessTier === 'string') {
             const tier = req.body.accessTier;
@@ -397,7 +405,15 @@ app.put('/api/users/:id', requireAuth, async (req, res) => {
         if (!user) return res.status(404).json({ message: 'User not found' });
         res.json(safeUserResponse(user));
     } catch (e) {
-        res.status(500).json({ error: e.message });
+        // username is the only unique field in the whitelist above.
+        if (e?.code === 11000) {
+            return res.status(409).json({ code: 'USERNAME_TAKEN', error: 'This name is already taken.' });
+        }
+        if (e?.name === 'ValidationError' || e?.name === 'CastError') {
+            return res.status(400).json({ code: 'PROFILE_INVALID', error: 'This value cannot be saved.' });
+        }
+        console.error('Profile update failed:', e);
+        res.status(500).json({ error: 'Your profile could not be saved. Please try again.' });
     }
 });
 

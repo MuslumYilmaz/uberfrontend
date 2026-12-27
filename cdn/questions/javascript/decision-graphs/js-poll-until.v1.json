@@ -39,7 +39,7 @@
             "lineEnd": 54,
             "snippet": "if (settled) return;"
           },
-          "why": "Abort or timeout may win while check is pending; the resumed attempt must observe that before resolving or scheduling.",
+          "why": "Abort or timeout may win while check is pending; the resumed attempt must observe that before resolving or scheduling. A falsy result is not an answer yet: it schedules the next check, until a truthy value, the deadline or an abort ends the polling.",
           "alternative": "Let the in-flight attempt finish and enqueue one more timer.",
           "tradeoff": "Repeated guards are deliberate protection against async races."
         }

@@ -21,6 +21,8 @@ export class LoginComponent implements OnInit {
   submitted = false;
   redirectTo = '/dashboard';
   redirectToPresent = false;
+  /** The page they were on sent them here because the session ended. */
+  readonly sessionEnded = this.route.snapshot.queryParamMap.has('ended');
   /** The company plan the person came from, named so the page says what the account keeps. */
   planName: string | null = null;
   analyticsSource = 'direct';

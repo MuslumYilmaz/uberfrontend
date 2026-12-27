@@ -95,6 +95,21 @@ test.describe('CSS position sticky debugging lab', () => {
     await expectNoSeriousAxeViolations(page);
   });
 
+  for (const width of [390, 1366]) {
+    test(`names the short boundary when the badge has no travel room at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await loadDeferredLab(page);
+      await page.getByTestId('sticky-case-no-travel-room').click();
+      await page.getByTestId('sticky-run-inspection').click();
+      const finding = page.getByTestId('sticky-inspection-finding');
+      await expect(finding).toContainText('no containing block runway');
+
+      await page.getByTestId('sticky-apply-fix').click();
+      await page.getByTestId('sticky-run-inspection').click();
+      await expect(finding).toContainText('working');
+    });
+  }
+
   test('loads Monaco only after explicit activation and preserves a safe opaque preview', async ({ page }) => {
     const monacoRequests: string[] = [];
     page.on('request', (request) => {

@@ -67,7 +67,11 @@
                 autocomplete="off"
                 placeholder="Try Stripe or Vercel"
                 [value]="query()"
-                (input)="query.set($any($event.target).value)" />
+                (input)="search($any($event.target).value)"
+                (keydown.enter)="searchEntered($event)" />
+              @if (askForPick()) {
+                <p class="plan-picker__ask" role="status" data-testid="company-plan-ask">More than one company matches. Pick yours from the list.</p>
+              }
 
               <div class="plan-picker__options">
                 @for (option of options(); track option.slug) {
@@ -99,7 +103,7 @@
                 </button>
               }
 
-              <button faButton type="button" variant="neutral" class="plan-picker__done" (click)="closePicker()">Done</button>
+              <button faButton type="button" variant="neutral" class="plan-picker__done" (click)="done()">Done</button>
             </div>
           }
         </div>

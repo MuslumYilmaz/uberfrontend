@@ -25,6 +25,16 @@ type FailureSnapshot = {
   };
 };
 
+/** What the run says about the code as a whole, before any check of the task counts. */
+type CodeState = {
+  /** The code is still the starter. */
+  codeIsStarter?: boolean;
+  /** The code could not be loaded, so no test ran. */
+  codeDidNotLoad?: boolean;
+  /** The tests import what the code exports by default, and there is no such export. */
+  noDefaultExport?: boolean;
+};
+
 type QuestionHintRule = {
   ruleId: string;
   questionId: string;
@@ -61,6 +71,29 @@ const DEFAULT_FALLBACK_HINT: FailureHint = {
     'Fix one failure at a time and re-run quickly.',
   ],
   confidence: 0.55,
+};
+
+const NO_DEFAULT_EXPORT_HINT: FailureHint = {
+  ruleId: 'no-default-export',
+  title: 'The tests cannot find your function',
+  why: 'They import what your code exports by default, and there is no `export default` in it.',
+  actions: [
+    'Write `export default` in front of the function or class the task asks for, as the starter has it.',
+    'Run the tests again before you change anything else. What fails then is about the task.',
+  ],
+  confidence: 0.97,
+};
+
+const NOTHING_BACK_HINT: FailureHint = {
+  ruleId: 'nothing-back',
+  title: 'The tests get nothing back from your code',
+  why: 'They stop at `undefined`, or at something that is not a function, before they reach the rules of the task.',
+  actions: [
+    'Return the result from the function itself. A `return` inside a callback does not return from the function around it.',
+    'If the task asks for a function, or for an object with methods, return exactly that, with the names the tests use.',
+    'If the name in the message is one of your own, print its value right before that line.',
+  ],
+  confidence: 0.9,
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -3812,6 +3845,22 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     }),
   },
   {
+    ruleId: 'js-debounce-args-lost',
+    questionId: 'js-debounce',
+    priority: 140,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['expected [undefined]']),
+    buildHint: () => ({
+      ruleId: 'js-debounce-args-lost',
+      title: 'The value of the call does not reach `fn`',
+      why: 'The timer calls `fn`, but without the arguments that the test passed to the wrapper, so the test sees `undefined`.',
+      actions: [
+        'Take the arguments in the wrapper you return, for example with `...args`.',
+        'Pass them on when the timer fires. `fn.apply(this, args)` passes on the `this` of the call too.',
+      ],
+      confidence: 0.95,
+    }),
+  },
+  {
     ruleId: 'js-debounce-reset',
     questionId: 'js-debounce',
     priority: 120,
@@ -4455,9 +4504,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     ruleId: 'js-shallow-clone-invalid-root-guard',
     questionId: 'js-shallow-clone',
     priority: 140,
-    matches: (snapshot) =>
-      anyFailingTestNameIncludes(snapshot, ['throws typeerror for null and primitives']) ||
-      anyFailingErrorIncludes(snapshot, ['typeerror']),
+    matches: (snapshot) => anyFailingTestNameIncludes(snapshot, ['throws typeerror for null and primitives']),
     buildHint: (snapshot) => ({
       ruleId: 'js-shallow-clone-invalid-root-guard',
       title: 'Guard null and primitive root values first',
@@ -5125,7 +5172,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     questionId: 'js-array-prototype-map',
     priority: 110,
     matches: (snapshot) =>
-      anyFailingTestNameIncludes(snapshot, ['callbackFn is not a function', 'identity', 'square', 'preserves holes', 'thisArg', 'length snapshot']) ||
+      anyFailingTestNameIncludes(snapshot, ['callbackFn is not a function', 'identity', 'square', 'skips holes', 'thisArg', 'length snapshot']) ||
       snapshot.failCount >= 2,
     buildHint: (snapshot) => ({
       ruleId: 'js-array-prototype-map-spec',
@@ -5199,7 +5246,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 110,
     matches: (snapshot) =>
       anyFailingTestNameIncludes(snapshot, [
-        'filter even',
+        'filters even',
         'empty array',
         'thisarg',
         'sparse',
@@ -15118,7 +15165,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'js-number-warm-ups-log-speed',
       title: 'Count the steps of one answer',
-      why: buildProgressAwareWhy(snapshot, 'These checks record 150,000 factors and ask one question after each of them. In one game, the questions reach far back. In the other one, every second factor is a 0. The answers are checked too, so a fast but wrong product fails as well.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks record 150,000 factors and ask 150,000 questions. In one game, a question follows every factor, and many questions reach far back. In the other one, three of four factors are a 0, and all questions come at the end. The answers are checked too, so a fast but wrong product fails as well.'),
       actions: [
         'Count the steps of one call of productOfLast, with k = 10 and with k = 10,000. Do the same with 10 zeros and with 10,000 zeros in the log.',
         'Count the steps of record too. Does it change values that were stored earlier?',
@@ -15432,13 +15479,40 @@ function buildSnapshot(input: {
   };
 }
 
-function findQuestionHint(snapshot: FailureSnapshot): FailureHint | null {
-  if (!snapshot.questionId) return null;
-  const matches = QUESTION_HINT_RULES
+/** The rules of the task that fit the run, highest priority first. */
+function matchingQuestionRules(snapshot: FailureSnapshot): QuestionHintRule[] {
+  if (!snapshot.questionId) return [];
+  return QUESTION_HINT_RULES
     .filter((rule) => rule.questionId === snapshot.questionId && rule.matches(snapshot))
     .sort((a, b) => b.priority - a.priority);
-  if (!matches.length) return null;
-  return matches[0].buildHint(snapshot);
+}
+
+/** The rule fits because of what the errors say, not only because of which checks failed. */
+function readsTheErrors(rule: QuestionHintRule, snapshot: FailureSnapshot): boolean {
+  return !rule.matches({
+    ...snapshot,
+    category: 'unknown',
+    errorLine: '',
+    failedTests: snapshot.failedTests.map(({ name }) => ({ name, errorLine: '' })),
+  });
+}
+
+/** The test got undefined where the code should have given it something. The wording differs from browser to browser. */
+const GOT_UNDEFINED = /(?:expected|resolved with) undefined\b/i;
+const NOTHING_TO_USE = /is not (?:a function|a constructor|iterable|an object)|(?:of|is|convert) undefined\b/i;
+
+/**
+ * The hint for a run that says nothing about the task yet: the code did not load, or half of the tests or more got
+ * nothing back from it. They fail together then, and the hint of any one of them would explain a rule that nothing has
+ * tried.
+ */
+function findCodeHint(snapshot: FailureSnapshot, code: CodeState): FailureHint | null {
+  if (code.codeDidNotLoad) return HINT_BY_CATEGORY.get(snapshot.category) ?? null;
+  const gotUndefined = snapshot.failedTests.filter((test) => GOT_UNDEFINED.test(test.errorLine)).length;
+  const gotNothing = snapshot.failedTests
+    .filter((test) => GOT_UNDEFINED.test(test.errorLine) || NOTHING_TO_USE.test(test.errorLine)).length;
+  if (gotNothing < 2 || gotNothing < snapshot.totalCount / 2) return null;
+  return gotUndefined === gotNothing ? HINT_BY_CATEGORY.get('missing-return') ?? null : NOTHING_BACK_HINT;
 }
 
 export function buildFailureHint(input: {
@@ -15456,15 +15530,19 @@ export function buildFailureHint(input: {
     firstFailName?: string;
     signature?: string;
   };
-}): FailureHint {
+} & CodeState): FailureHint {
   const snapshot = buildSnapshot(input);
-  const questionHint = findQuestionHint(snapshot);
-  if (questionHint) return questionHint;
+  const rules = matchingQuestionRules(snapshot);
 
-  const category = snapshot.category || classifyFailureCategory(snapshot.errorLine);
-  const mapped = HINT_BY_CATEGORY.get(category);
-  if (mapped) return mapped;
-  return FALLBACK_HINT;
+  // The starter fails every check on purpose; the task's own first step is the hint for it.
+  if (!input.codeIsStarter) {
+    if (input.noDefaultExport && snapshot.category !== 'syntax-error') return NO_DEFAULT_EXPORT_HINT;
+    const codeHint = findCodeHint(snapshot, input);
+    if (codeHint) return rules.find((rule) => readsTheErrors(rule, snapshot))?.buildHint(snapshot) ?? codeHint;
+  }
+
+  if (rules.length) return rules[0].buildHint(snapshot);
+  return HINT_BY_CATEGORY.get(snapshot.category) ?? FALLBACK_HINT;
 }
 
 

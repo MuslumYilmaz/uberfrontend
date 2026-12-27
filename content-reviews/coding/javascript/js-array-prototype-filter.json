@@ -1,0 +1,30 @@
+{
+  "id": "js-array-prototype-filter",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "200f86bc9ea1ef18587d854840db42d1f7f654b9e5826a46d7902894de5ca8e1",
+  "pageHash": "d02f76b34279365c73b83d5846bc035f32792e2146f6c8dbc2a40cbf196e65f6",
+  "checksHash": "0014591484c1b3994bfed92c90fe366cb66252003b4379c437e1ae0525a2bd35",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-array-prototype-filter/wrong-filters-in-place.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

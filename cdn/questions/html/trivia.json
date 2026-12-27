@@ -2,7 +2,7 @@
   {
     "id": "html-dom",
     "title": "What is the DOM?",
-    "description": "Understand the DOM as the browser's in-memory tree, how DOM mutations trigger real render work, and what to debug when selectors, timing, or frequent updates go wrong.",
+    "description": "The DOM is the tree of objects that the browser builds from the HTML and keeps in memory. JavaScript reads and changes that tree, for example with `document.querySelector()`, and the screen shows the tree, not the original HTML text. A change can cost layout and paint work, and a script that runs before an element is parsed does not find it.",
     "seo": {
       "title": "DOM explained: browser tree, mutations, and debugging real updates",
       "description": "Learn the DOM as the browser's in-memory node tree, how JavaScript mutations affect rendering, and which DOM timing or performance bugs show up in production."
@@ -102,7 +102,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "DOM Tree Mental Model Check",
       "scenario": "A teammate says, \"The DOM is basically just the raw HTML file sitting in the browser. JavaScript mostly searches that text and swaps pieces out.\" Another teammate says, \"Not really. The browser parses the HTML into an in-memory tree of nodes, and JavaScript works with that object model to read or change the page.\" Which explanation is better?",
@@ -720,7 +720,16 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-universal-access'></i> <strong>Accessibility Importance</strong>\n\nThe alt attribute is a cornerstone of **web accessibility (a11y)**. Screen readers — used by visually impaired users — read the alt text aloud, helping them navigate and understand the page. Without it, users may miss critical information, especially for images conveying meaning, such as charts, infographics, or buttons.\n\nExample:\n``<code>html\n&lt;img src=\"search-icon.png\" alt=\"Search button\"&gt;\n</code>``\nIf the image is used as a button, the alt text communicates its purpose clearly to assistive technologies."
+          "text": "<i class='fa-solid fa-universal-access'></i> <strong>Accessibility Importance</strong>\n\nThe alt attribute is a cornerstone of **web accessibility (a11y)**. Screen readers — used by visually impaired users — read the alt text aloud, helping them navigate and understand the page. Without it, users may miss critical information, especially for images conveying meaning, such as charts, infographics, or buttons.\n\nExample:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<button type=\"submit\">\n  <img src=\"search-icon.png\" alt=\"Search\">\n</button>"
+        },
+        {
+          "type": "text",
+          "text": "The image is all the button contains, so its alt text becomes the name that assistive technologies announce for the button."
         },
         {
           "type": "text",
@@ -728,11 +737,29 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-magnifying-glass-chart'></i> <strong>SEO Benefits</strong>\n\nSearch engines cannot “see” images — they rely on **alt text** to understand their content. Descriptive alt attributes help search engines index images correctly, improving visibility in **Google Image Search** and enhancing overall page SEO.\n\nFor instance:\n``<code>html\n&lt;img src=\"organic-tea.jpg\" alt=\"Cup of organic green tea on wooden table\"&gt;\n</code>``\nThis helps search engines associate your image with queries related to organic tea, potentially increasing site traffic."
+          "text": "<i class='fa-solid fa-magnifying-glass-chart'></i> <strong>SEO Benefits</strong>\n\nSearch engines cannot “see” images — they rely on **alt text** to understand their content. Descriptive alt attributes help search engines index images correctly, improving visibility in **Google Image Search** and enhancing overall page SEO.\n\nFor instance:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<img src=\"organic-tea.jpg\" alt=\"Cup of organic green tea on wooden table\">"
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>When to Leave alt Empty</strong>\n\nIf an image is **purely decorative** (e.g., background shapes or design icons that convey no essential information), the alt attribute can be left empty but must still be present:\n``<code>html\n&lt;img src=\"decorative-line.png\" alt=\"\"&gt;\n</code>``\nThis tells screen readers to skip the image entirely, improving the experience for assistive users."
+          "text": "This helps search engines associate your image with queries related to organic tea, potentially increasing site traffic."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>When to Leave alt Empty</strong>\n\nIf an image is **purely decorative** (e.g., background shapes or design icons that convey no essential information), the alt attribute can be left empty but must still be present:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<img src=\"decorative-line.png\" alt=\"\">"
+        },
+        {
+          "type": "text",
+          "text": "This tells screen readers to skip the image entirely, improving the experience for assistive users."
         },
         {
           "type": "text",
@@ -754,7 +781,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Alt Text Purpose Check",
       "scenario": "A teammate leaves product images without `alt` text and says, \"That is mostly an SEO bonus. If the image fails to load, users can still refresh the page, so it is not a real accessibility issue.\" Another teammate says, \"That misses the point. `alt` text gives screen reader users a text alternative, shows useful fallback if the image fails, and should be written based on what the image contributes to the page. Decorative images can use an empty alt instead.\" Which explanation is better?",
@@ -959,7 +986,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "<strong>Block-Level Elements</strong>\n\nBlock-level elements are used to structure the main layout of a webpage. Each block-level element starts on a new line and stretches horizontally as far as it can. They can contain other block-level and inline elements. Common examples include <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;article&gt;</code>.\n\nThey naturally create vertical spacing and are commonly used to divide a page into logical sections like headers, footers, sidebars, and content areas."
+          "text": "<strong>Block-Level Elements</strong>\n\nBlock-level elements are used to structure the main layout of a webpage. Each block-level element starts on a new line and stretches horizontally as far as it can. Most of them can contain other block-level and inline elements. Common examples include <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;article&gt;</code>.\n\nThey naturally create vertical spacing and are commonly used to divide a page into logical sections like headers, footers, sidebars, and content areas.\n\nThe exception to know is <code>&lt;p&gt;</code>: it holds only text and inline elements, so the browser closes the paragraph as soon as a <code>&lt;div&gt;</code> starts inside it."
         },
         {
           "type": "text",
@@ -980,8 +1007,8 @@
             ],
             [
               "Can contain",
-              "Inline and other block-level elements",
-              "Only text and other inline elements"
+              "Inline and other block-level elements, except `p`, which takes only inline content",
+              "Text and other inline elements; `a` can also wrap blocks"
             ],
             [
               "Common Examples",
@@ -991,7 +1018,7 @@
             [
               "CSS Behavior",
               "Can use width, height, margin, and padding freely",
-              "Width and height usually ignored; padding/margin apply horizontally only"
+              "Width and height are ignored, except on replaced elements such as `img`. Left and right margin and padding move the text beside it; top and bottom padding is painted but does not move the lines, and top and bottom margin does nothing"
             ]
           ],
           "caption": "Comparison between block-level and inline elements."
@@ -1019,7 +1046,7 @@
       "basics",
       "elements"
     ],
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Layout Flow Check",
       "scenario": "A teammate wraps a whole card layout in inline elements and says, \"Inline versus block is mostly old-school browser trivia now. If the content shows up, the default display type does not really matter.\" Another teammate says, \"It still matters. Block elements start new lines and are meant for page structure, while inline elements stay in the text flow and are better for small text-level content. Picking the wrong one can create layout and nesting problems.\" Which explanation is better?",
@@ -1218,11 +1245,25 @@
         },
         {
           "type": "text",
-          "text": "<strong>Absolute vs. Relative URLs</strong>\n\nThe `href` value can be **absolute** or **relative**:\n\n- **Absolute URL:** Points to an external website with the full address.\n``<code>html\n&lt;a href=\"https://developer.mozilla.org/\"&gt;MDN&lt;/a&gt;\n</code>``\n\n- **Relative URL:** Points to a resource relative to the current page’s location.\n``<code>html\n&lt;a href=\"/coding\"&gt;Coding Practice&lt;/a&gt;\n</code>``"
+          "text": "<strong>Absolute vs. Relative URLs</strong>\n\nThe `href` value can be **absolute** or **relative**:\n\n- **Absolute URL:** The full address with its scheme, which a link to another website needs.\n- **Relative URL:** Points to a resource relative to the current page’s location, or to the root of the site when it starts with `/`."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!-- Absolute URL -->\n<a href=\"https://developer.mozilla.org/\">MDN</a>\n\n<!-- Relative URL -->\n<a href=\"/coding\">Coding Practice</a>"
         },
         {
           "type": "text",
-          "text": "<strong>Anchor Links (In-Page Navigation)</strong>\n\nYou can also use the `href` attribute to link to specific sections of the same page by using **fragment identifiers**:\n\n``<code>html\n&lt;a href=\"#contact\"&gt;Go to Contact Section&lt;/a&gt;\n...\n&lt;h2 id=\"contact\"&gt;Contact Us&lt;/h2&gt;\n</code>``\n\nThis is often used for smooth scrolling or table-of-contents navigation."
+          "text": "<strong>Anchor Links (In-Page Navigation)</strong>\n\nYou can also use the `href` attribute to link to specific sections of the same page by using **fragment identifiers**:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<a href=\"#contact\">Go to Contact Section</a>\n...\n<h2 id=\"contact\">Contact Us</h2>"
+        },
+        {
+          "type": "text",
+          "text": "This is often used for smooth scrolling or table-of-contents navigation."
         },
         {
           "type": "text",
@@ -1235,7 +1276,12 @@
         },
         {
           "type": "text",
-          "text": "<strong>Other Common Uses</strong>\n\n- **Email links:** Opens the user’s default email client.\n  ``<code>html\n  &lt;a href=\"mailto:support@example.com\"&gt;Contact Support&lt;/a&gt;\n  </code>``\n- **Phone links:** Opens a phone dialer on mobile devices.\n  ``<code>html\n  &lt;a href=\"tel:+123456789\"&gt;Call Us&lt;/a&gt;\n  </code>``\n- **Download links:** When combined with the `download` attribute, triggers file downloads.\n  ``<code>html\n  &lt;a href=\"files/report.pdf\" download&gt;Download Report&lt;/a&gt;\n  </code>``"
+          "text": "<strong>Other Common Uses</strong>\n\n- **Email links:** Opens the user’s default email client.\n- **Phone links:** Opens a phone dialer on mobile devices.\n- **Download links:** When combined with the `download` attribute, triggers file downloads."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!-- Email link -->\n<a href=\"mailto:support@example.com\">Contact Support</a>\n\n<!-- Phone link -->\n<a href=\"tel:+123456789\">Call Us</a>\n\n<!-- Download link -->\n<a href=\"files/report.pdf\" download>Download Report</a>"
         },
         {
           "type": "text",
@@ -1260,7 +1306,7 @@
       "basics",
       "anchor"
     ],
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Destination Wiring Check",
       "scenario": "A teammate says, \"The anchor tag already tells the browser this is a link. The `href` value is optional detail, so we can add click handlers later and still consider it a proper hyperlink.\" Another teammate says, \"That misses the core role of `href`. It is the destination reference that tells the browser where the link or resource points. Without it, you lose the real navigation target and a lot of expected browser behavior.\" Which explanation is better?",
@@ -1378,11 +1424,29 @@
         },
         {
           "type": "text",
-          "text": "<strong>Performance and Mobile Optimization</strong>\n\nMeta tags such as the viewport tag are vital for modern responsive design. Without a proper viewport definition, a page may render incorrectly on mobile devices. For instance:\n\n``<code>html\n&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;\n</code>``\n\nThis ensures the layout scales correctly across different devices."
+          "text": "<strong>Performance and Mobile Optimization</strong>\n\nMeta tags such as the viewport tag are vital for modern responsive design. Without a proper viewport definition, a page may render incorrectly on mobile devices. For instance:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
         },
         {
           "type": "text",
-          "text": "<strong>HTTP Equivalents</strong>\n\nSome <code>&lt;meta&gt;</code> tags simulate HTTP headers, allowing developers to modify browser behavior directly from the HTML. For example:\n\n``<code>html\n&lt;meta http-equiv=\"refresh\" content=\"5; url=https://example.com\"&gt;\n</code>``\nThis redirects the user to a new page after 5 seconds."
+          "text": "This ensures the layout scales correctly across different devices."
+        },
+        {
+          "type": "text",
+          "text": "<strong>HTTP Equivalents</strong>\n\nSome <code>&lt;meta&gt;</code> tags simulate HTTP headers, allowing developers to modify browser behavior directly from the HTML. For example:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<meta http-equiv=\"refresh\" content=\"5; url=https://example.com\">"
+        },
+        {
+          "type": "text",
+          "text": "This redirects the user to a new page after 5 seconds."
         },
         {
           "type": "text",
@@ -1407,7 +1471,7 @@
       "seo",
       "basics"
     ],
-    "updatedAt": "2026-04-12",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Metadata Role Check",
       "scenario": "A teammate says, \"Meta tags are mostly optional SEO extras. If the visible page content looks fine, things like charset, viewport, and description are not a big concern.\" Another teammate says, \"That is too narrow. Meta tags help browsers render text correctly, make pages responsive on mobile, and give search engines and social platforms useful metadata about the page.\" Which explanation is better?",
@@ -3058,7 +3122,7 @@
         },
         {
           "type": "text",
-          "text": "<strong>Key Behavior Notes</strong><br><ul><li>Scripts (&lt;script&gt;) can block HTML parsing unless marked <code>async</code> or <code>defer</code>.</li><li>External CSS blocks rendering until it’s downloaded and parsed.</li><li>Images are fetched asynchronously, but layout space is reserved immediately.</li></ul>"
+          "text": "<strong>Key Behavior Notes</strong><br><ul><li>Scripts (&lt;script&gt;) can block HTML parsing unless marked <code>async</code> or <code>defer</code>.</li><li>External CSS blocks rendering until it’s downloaded and parsed.</li><li>Images are fetched without stopping the parser. Their space is reserved only when their size is known, from <code>width</code> and <code>height</code> attributes or CSS; otherwise the content below jumps when they load.</li></ul>"
         },
         {
           "type": "text",
@@ -3088,7 +3152,7 @@
       "performance",
       "scripts"
     ],
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Render Blocking Check",
       "scenario": "A teammate says, \"The browser downloads the whole HTML file first, then parses everything at the end. Scripts in the head are fine because rendering only starts after all images finish loading anyway.\" Another teammate says, \"Browsers parse HTML as it arrives, building the DOM top to bottom. Synchronous scripts can pause parsing, CSS can block rendering, and the browser builds the DOM, CSSOM, and render tree before layout and paint.\" Which explanation is better?",

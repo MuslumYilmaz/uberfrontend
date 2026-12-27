@@ -1669,15 +1669,13 @@ pre.line-numbers .line-numbers-rows { left: 16px; opacity: .55; border-right: 1p
     overflow-x: auto;
   }
   .table {
-    width: max-content;
-    min-width: max(100%, 560px);
     table-layout: auto;
   }
+  /* Cells wrap between words and keep room for a few of them; a table with more columns than fit scrolls sideways. */
   .table thead th,
   .table tbody td {
     padding: 8px 9px;
-    min-width: 12rem;
-    white-space: nowrap;
+    min-width: 9rem;
     word-break: normal;
     overflow-wrap: normal;
   }

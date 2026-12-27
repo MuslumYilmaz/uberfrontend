@@ -219,37 +219,21 @@ export class CodeStorageService {
     })();
   }
 
-  resetJsBoth(
-    qidRaw: string | number,
-    starters?: { js?: string; ts?: string }
-  ): void {
-    void this.resetJsBothAsync(qidRaw, starters);
-  }
-
-  async resetJsBothAsync(
-    qidRaw: string | number,
-    starters?: { js?: string; ts?: string }
-  ): Promise<void> {
+  /** Puts `starter` in place of the draft of one language; the draft of the other one stays. */
+  async resetJsLangAsync(qidRaw: string | number, lang: JsLang, starter: string): Promise<void> {
     const qid = String(qidRaw);
     const key = V2_JS_BUNDLE(qid);
     await this.enqueueBundleOp(key, async () => {
       const now = new Date().toISOString();
-
       const cur = (await this.readStored(getJsStore(), this.jsBundleCache, key)) || { version: 'v2', updatedAt: now } as JsBundleV2;
 
-      const jsBaseline = starters?.js ?? cur.js?.baseline ?? '';
-      const tsBaseline = starters?.ts ?? cur.ts?.baseline ?? '';
-
-      const next: JsBundleV2 = {
+      await this.saveBundlePrimary(qid, {
         ...cur,
-        js: { code: jsBaseline, baseline: jsBaseline, updatedAt: now },
-        ts: { code: tsBaseline, baseline: tsBaseline, updatedAt: now },
+        [lang]: { code: starter, baseline: starter, updatedAt: now },
+        lastLang: lang,
         version: 'v2',
         updatedAt: now,
-        lastLang: cur.lastLang ?? 'js',
-      };
-
-      await this.saveBundlePrimary(qid, next);
+      });
     });
   }
 

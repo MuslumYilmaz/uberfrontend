@@ -48,7 +48,7 @@ Run from `frontend/` unless noted.
 
 ### JavaScript (`cdn/questions/javascript/coding.json`)
 Fields: `starterCode`, `starterCodeTs`, `tests`, `testsTs` and `solutionBlock.approaches[].codeJs|codeTs`. The test code is visible to visitors on the Test cases tab, so blind solvers get it too.
-- **A1:** `node scripts/catalog-solution-execution.test.mjs` runs `approaches[0]` in JS and TS against `tests` and `testsTs`. It does not run the other approaches (35 items have more than one). The review command runs every approach of the item it reviews. For a guard that CI also runs, add the others as `// Right:` fixtures.
+- **A1:** `node scripts/catalog-solution-execution.test.mjs` runs `approaches[0]` in JS and TS against `tests` and `testsTs`. It also fails when `testsTs` has fewer tests than `tests`. It does not run the other approaches (35 items have more than one). The review command runs every approach of the item it reviews. For a guard that CI also runs, add the others as `// Right:` fixtures.
 - **A2:** the same script checks starters only for single-file debug tasks. For a coding task, run its starter by hand, or add it as a `// Wrong:` fixture whose `// Fails:` lines name every test.
 - **A3, A4:** add fixtures under `scripts/coding-negative-fixtures/<id>/`.
   - A right solution starts with `// Right: <why>` and must pass both suites.
@@ -97,6 +97,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - Anything mounted in an effect needs a `waitForCount` first.
   - Given code that resets state in a mount effect wipes what the first step typed. Use the set-state-during-render pattern instead.
 - **No `requestAnimationFrame`** guarantee in the frame. Ask for timers.
+- **Loops.** A loop that runs for 1 s without giving the page a turn throws an error that names its line, in the preview and in the checks (`src/app/core/utils/preview-loop-guard.ts`). Given code and solutions have to stay well below that.
 - **Scrolling.** A scroll box needs a CSS `min-width`, or it has no scrollable overflow in a 1 px frame. The `scroll` step sets `top`/`left` and dispatches `scroll` itself.
 - **Scroll bars** take 15 to 17 px on Windows, on Linux and on a Mac with a mouse, and none in our headless runs, which hide them. A React or Vue preview always scrolls a little (`body` is 100% high and has 16 px of margin), so everything as wide as the page is narrower there.
   - Do not give such a width in pixels: compare with another element (`expectBox` with `left: 0`, then `expectCentered` with `axis: 'x'`), or let a `max-width` decide in a wider `viewport`. A check that wanted 408 px in a 440 px window failed every solution on Windows, ours too (12-25).
@@ -145,6 +146,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
 - **Hints and explain rules.** `src/app/core/utils/failure-explain-rules.ts` needs a specific and a default rule per item.
   - Needles match check names as case-insensitive substrings, so a renamed check silently disables its hint.
   - Gate specific rules on progress, so the starter's all-fail run shows the default.
+  - A run that says nothing about the task yet (no `export default`, code that did not load, half of the tests or more got nothing back) shows a general hint instead (`findCodeHint`), unless a rule of the task fits because of what the error says. So do not give a rule a needle that any error has, such as `typeerror`.
   - Validate with `node scripts/validate-coding-assist-sync.mjs --staged-files <file listing the paths>`.
 - **Registries.** Run `npm run lint:questions` (regenerates registries and metadata), then `npm run lint:questions:check`. If `validate-question-identities` reports a new id, run `node scripts/update-question-id-manifest.mjs`. Then `node scripts/gen-data-version.mjs`, and commit `cdn/data-version.json`.
 - **Premium.** `premiumPreview` has exactly `summary`, `learningOutcomes` and `unlockDescription`.

@@ -312,6 +312,49 @@ describe('CodingJsPanelComponent', () => {
     expect(runner.lastArgs?.testCode).toContain('fallback');
   });
 
+  describe('the hint after a red run', () => {
+    const starterCode = 'export default function clamp(value, lower, upper) {\n  // TODO\n}\n';
+    const bothFail = (error: string) => ({
+      results: ['within range', 'below lower'].map((name) => ({ name, passed: false, error })),
+    });
+    const cases: Array<{ what: string; code: string; out: any; hint: string }> = [
+      {
+        what: 'the untouched starter', code: `${starterCode}\n`, hint: 'js-number-clamp-range',
+        out: bothFail('Error: Expected undefined to be 3'),
+      },
+      {
+        what: 'code without a return', code: 'export default function clamp() { 3; }', hint: 'missing-return',
+        out: bothFail('Error: Expected undefined to be 3'),
+      },
+      {
+        what: 'code without a default export', code: 'function clamp() { return 3; }', hint: 'no-default-export',
+        out: bothFail('TypeError: clamp is not a function'),
+      },
+      {
+        what: 'code that does not parse', code: 'export default function clamp( { return 3; }', hint: 'syntax-error',
+        out: { results: [], error: "SyntaxError: Unexpected token '{'" },
+      },
+      {
+        what: 'a wrong bound', code: 'export default function clamp() { return 4; }', hint: 'js-number-clamp-range',
+        out: bothFail('Error: Expected 4 to be 3'),
+      },
+    ];
+    for (const { what, code, out, hint } of cases) {
+      it(`fits ${what}`, async () => {
+        const component = TestBed.runInInjectionContext(() => new CodingJsPanelComponent({} as any));
+        (component as any).loadRunner = async () => ({ runWithTests: async () => ({ entries: [], ...out }) });
+        component.question = { id: 'js-number-clamp', starterCode, tests: '' } as any;
+        component.disablePersistence = true;
+        component.editorContent.set(code);
+        component.testCode.set("import clamp from './clamp';\ntest('within range', () => expect(clamp(3, 0, 5)).toBe(3));");
+
+        await component.runTests();
+
+        expect(component.explainHint()?.ruleId).toBe(hint);
+      });
+    }
+  });
+
   for (const phase of ['editor flush', 'runner load', 'runner result'] as const) {
     it(`discards a test run destroyed during ${phase} without publishing results or attempt insights`, async () => {
       const flush = deferred<void>();
@@ -1115,8 +1158,7 @@ describe('CodingJsPanelComponent', () => {
 
   it('resets to starter state when no solution draft snapshot exists', async () => {
     const codeStoreStub = {
-      resetJsBothAsync: jasmine.createSpy('resetJsBothAsync').and.resolveTo(undefined),
-      saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
+      resetJsLangAsync: jasmine.createSpy('resetJsLangAsync').and.resolveTo(undefined),
     };
 
     const component = TestBed.runInInjectionContext(
@@ -1143,8 +1185,8 @@ describe('CodingJsPanelComponent', () => {
     expect(component.canRevertToUserCode()).toBeFalse();
     expect(component.restoredFromStorage()).toBeFalse();
     expect(component.restoreDismissed()).toBeTrue();
-    expect(codeStoreStub.resetJsBothAsync).toHaveBeenCalled();
-    expect(codeStoreStub.saveJsAsync).toHaveBeenCalled();
+    expect(component.editorContent()).toBe('export default function noop() {}');
+    expect(codeStoreStub.resetJsLangAsync).toHaveBeenCalledOnceWith(jasmine.any(String), 'js', 'export default function noop() {}');
   });
 
   it('keeps rationale highlights visible when code is canonical even if viewingSolution is false', () => {
@@ -1760,7 +1802,7 @@ describe('CodingJsPanelComponent', () => {
       getJsForLangAsync: jasmine.createSpy('getJsForLangAsync').and.resolveTo(''),
       saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
       setLastLangAsync: jasmine.createSpy('setLastLangAsync').and.resolveTo(undefined),
-      resetJsBothAsync: jasmine.createSpy('resetJsBothAsync').and.resolveTo(undefined),
+      resetJsLangAsync: jasmine.createSpy('resetJsLangAsync').and.resolveTo(undefined),
     };
   }
 
@@ -2003,6 +2045,52 @@ describe('CodingJsPanelComponent', () => {
       await panel.revertToUserCodeFromBanner();
       expect(panel.editorContent()).toBe(own);
       expect(showsBanner(panel)).toBeFalse();
+      panel.ngOnDestroy();
+    });
+
+    it('stays in the language that is not on screen when the other one goes back to its starter', async () => {
+      const ownTs = 'export default function f(): string { return "mine in TypeScript"; }';
+      const ownTests = "test('mine', () => {});";
+      const panel = await openTask();
+      type(panel, own);
+      await panel.setLanguage('ts');
+      type(panel, ownTs);
+      panel['_hydrating'] = false;
+      panel.onTestsChange(ownTests);
+      await panel.setLanguage('js');
+      await panel.resetToDefault();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', question.starterCode]);
+      panel.ngOnDestroy();
+
+      const again = await openTask();
+      expect([again.jsLang(), again.editorContent()]).toEqual(['ts', ownTs]);
+      expect(again.testCode()).toBe(ownTests);
+      await again.setLanguage('js');
+      expect(again.editorContent()).toBe(question.starterCode);
+      again.ngOnDestroy();
+      clearTestsDraft(storageKey);
+    });
+
+    it('can go back to its starter too after the other language did', async () => {
+      const ownTs = 'export default function f(): string { return "mine in TypeScript"; }';
+      const before = await openTask();
+      type(before, own);
+      await before.setLanguage('ts');
+      type(before, ownTs);
+      await before.setLanguage('js');
+      before.ngOnDestroy();
+
+      const panel = await openTask();
+      expect([panel.jsLang(), showsBanner(panel)]).toEqual(['js', true]);
+      await panel.resetToDefault();
+      expect(showsBanner(panel)).toBeFalse();
+      await panel.setLanguage('ts');
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([ownTs, true]);
+      await panel.resetToDefault();
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([question.starterCodeTs, false]);
+      // Both are at their starter now: there is nothing left to offer.
+      await panel.setLanguage('js');
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([question.starterCode, false]);
       panel.ngOnDestroy();
     });
 

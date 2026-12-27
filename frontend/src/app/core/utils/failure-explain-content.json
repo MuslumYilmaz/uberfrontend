@@ -32,12 +32,12 @@
       "category": "wrong-function-call",
       "hint": {
         "ruleId": "wrong-function-call",
-        "title": "A non-function value is being called",
-        "why": "A variable expected to be callable is not a function at runtime.",
+        "title": "Something your code calls is not a function",
+        "why": "The error message names it.",
         "actions": [
-          "Verify import/export names and default vs named exports.",
-          "Check variable shadowing that may overwrite the function reference.",
-          "Confirm callback arguments are functions before invoking."
+          "Find that name in your code and print it right before the call. Is it `undefined`, or a value of another kind?",
+          "Check the spelling, and that no variable or parameter has the same name as the function you mean.",
+          "If a test passes it in, check what that test passes."
         ],
         "confidence": 0.88
       }

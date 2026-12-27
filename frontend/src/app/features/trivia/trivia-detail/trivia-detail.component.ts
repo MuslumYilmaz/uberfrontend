@@ -2829,10 +2829,11 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
       )
       .join('');
 
-    // Restore protected literal tag mentions after all markdown/html transforms.
-    inlineCodeTokens.forEach((codeHtml, i) => {
-      html = html.replace(new RegExp(`__INLINE_CODE_${i}__`, 'g'), codeHtml);
-    });
+    // Restore protected literal tag mentions after all markdown/html transforms. The last one first: code inside code
+    // was protected earlier, so its token sits in a later one.
+    for (let i = inlineCodeTokens.length - 1; i >= 0; i -= 1) {
+      html = html.replace(new RegExp(`__INLINE_CODE_${i}__`, 'g'), () => inlineCodeTokens[i]);
+    }
     literalTagTokens.forEach((literalHtml, i) => {
       html = html.replace(new RegExp(`__LIT_TAG_${i}__`, 'g'), literalHtml);
     });

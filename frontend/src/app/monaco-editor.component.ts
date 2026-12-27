@@ -175,6 +175,7 @@ export class MonacoEditorComponent implements AfterViewInit, OnChanges, OnDestro
         // Keep it disabled by default; callers can still opt back in through
         // `options` once Monaco fixes the lifecycle regression.
         occurrencesHighlight: 'off',
+        acceptSuggestionOnEnter: this.acceptSuggestionOnEnter(langNorm),
         ...langDefaults,
         ...this.options,
         // Past its end the editor hands the wheel back, so the demo on the home page cannot trap the scroll.
@@ -304,6 +305,7 @@ export class MonacoEditorComponent implements AfterViewInit, OnChanges, OnDestro
     if (changes['language'] && !changes['language'].isFirstChange()) {
       const langNorm = this.normalizeLanguage(this.language);
       this.createOrSwapModel(langNorm, this.code ?? '');   // ✅ swap model by extension
+      this.editor?.updateOptions({ acceptSuggestionOnEnter: this.acceptSuggestionOnEnter(langNorm) });
     }
 
     if (changes['theme'] && !changes['theme'].isFirstChange()) {
@@ -912,6 +914,15 @@ export class MonacoEditorComponent implements AfterViewInit, OnChanges, OnDestro
     MonacoEditorComponent.loaderPromise = loaderPromise;
     win.__faMonacoLoaderPromise = loaderPromise;
     return loaderPromise;
+  }
+
+  /**
+   * In TypeScript and JavaScript, Enter takes a suggestion only when that changes the text. After a closing JSX tag the
+   * list still offers the tag that was just typed, and taking it swallowed the new line.
+   */
+  private acceptSuggestionOnEnter(langNorm: string): 'on' | 'smart' | 'off' {
+    return this.options?.acceptSuggestionOnEnter
+      ?? (langNorm === 'typescript' || langNorm === 'javascript' ? 'smart' : 'on');
   }
 
   private getLanguageDefaultOptions(langNorm: string): any {

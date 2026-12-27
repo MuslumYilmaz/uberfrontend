@@ -70,7 +70,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "Include common runtime errors and gotchas."
+          "Using a lowercase name so React treats it as a DOM tag."
         ],
         "followUpConfusion": [
           "it’s capitalized in JSX, and it returns a valid React node."

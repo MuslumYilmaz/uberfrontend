@@ -457,6 +457,36 @@ describe('MonacoEditorComponent loader failure handling', () => {
     expect(removed).toEqual(['file:///src/app/types.ts', 'file:///src/app/snake.component.ts']);
   });
 
+  it('lets Enter take a suggestion in TypeScript only when that changes the text, and follows a file switch', async () => {
+    const fakeMonaco = makeFakeMonaco();
+    (window as any).monaco = fakeMonaco.api;
+    (window as any).require = jasmine.createSpy('require').and.callFake((_deps: string[], ok: () => void) => {
+      ok();
+    });
+    (window as any).require.config = jasmine.createSpy('config');
+
+    const fixture = createComponent();
+    fixture.componentRef.setInput('language', 'typescript');
+    fixture.componentRef.setInput('modelKey', 'src/App.tsx');
+    fixture.detectChanges();
+    await settle();
+    expect(fakeMonaco.api.editor.create.calls.mostRecent().args[1].acceptSuggestionOnEnter).toBe('smart');
+
+    const onEnter = () => fakeMonaco.editor.updateOptions.calls.allArgs()
+      .map(([options]: [any]) => options.acceptSuggestionOnEnter)
+      .filter((value: string | undefined) => value !== undefined)
+      .at(-1);
+    fixture.componentRef.setInput('language', 'css');
+    fixture.componentRef.setInput('modelKey', 'src/App.css');
+    fixture.detectChanges();
+    expect(onEnter()).toBe('on');
+
+    fixture.componentRef.setInput('language', 'javascript');
+    fixture.componentRef.setInput('modelKey', 'src/App.js');
+    fixture.detectChanges();
+    expect(onEnter()).toBe('smart');
+  });
+
   it('attaches a replacement model before disposing the previous model', () => {
     const fakeMonaco = makeFakeMonaco();
     const order: string[] = [];

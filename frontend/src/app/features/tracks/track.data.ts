@@ -44,6 +44,11 @@ export const TRACK_LOOKUP = new Map<TrackSlug, TrackConfig>(
   TRACKS.map((t) => [t.slug, t]),
 );
 
+/** What a track's score and Resume run over: a system design prompt is read, and nothing marks it as done. */
+export function trackScoredItems<T extends Pick<TrackQuestionRef, 'kind'>>(items: readonly T[]): T[] {
+  return items.filter((item) => item.kind !== 'system-design');
+}
+
 export function trackQuestionRefKey(ref: TrackQuestionRef): string {
   return `${String(ref.tech || 'none').toLowerCase()}::${ref.kind}::${ref.id}`;
 }

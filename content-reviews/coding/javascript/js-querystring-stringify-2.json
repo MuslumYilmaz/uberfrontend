@@ -1,0 +1,30 @@
+{
+  "id": "js-querystring-stringify-2",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "cbfd86737336667e9bb2241a8babb9aac1450a98bb2ce1641435c1bd05b20b7e",
+  "pageHash": "e89f1f6f2304edc6111c965d534cd824af2f084a545f0a763a17445e97a5498a",
+  "checksHash": "06158be0a9975df7aaa34b6814d7ee79054c50d792201904d5e8d2e7b559b44f",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-querystring-stringify-2/wrong-skips-empty-strings.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

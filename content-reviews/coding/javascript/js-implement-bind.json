@@ -1,0 +1,30 @@
+{
+  "id": "js-implement-bind",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "fdc1681fdf8c449f240916e52633ddd1ac3fef6bec78824c61a5347340faed79",
+  "pageHash": "9153c7c7c30f3c30ae2ed2d371a750709221219175ba63799f0541f941c79683",
+  "checksHash": "5498bad1f9a05eaeab0e8aa107f486eac1cb69e75a0e71a99a8fe30b4fd0f07f",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

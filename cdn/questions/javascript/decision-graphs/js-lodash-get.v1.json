@@ -17,7 +17,7 @@
           },
           "why": "If there is no path to walk, the most natural result is the object itself.",
           "alternative": "Return `defaultValue` for empty path input.",
-          "tradeoff": "More lodash-like behavior, but callers must know this edge case."
+          "tradeoff": "Easy to state, but lodash itself returns the default for an empty path, so callers must know this edge case."
         },
         {
           "id": "d2-support-array-or-string-path",
@@ -51,7 +51,7 @@
             "lineEnd": 10,
             "snippet": "if (cur == null || !(key in Object(cur))) return defaultValue;"
           },
-          "why": "Avoids runtime errors and returns fallback as soon as a segment is missing.",
+          "why": "Avoids runtime errors and returns fallback as soon as a segment is missing. The walk can reach a number or a string, where a plain `in` check throws, so the value goes through `Object()` first.",
           "alternative": "Use try/catch around direct nested property access.",
           "tradeoff": "Clear control flow, with a tiny check cost per segment."
         },

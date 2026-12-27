@@ -17,6 +17,7 @@ import {
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AnalyticsService } from '../../../core/services/analytics.service';
+import { isModifiedClick } from '../../../core/utils/section-link.util';
 
 type TocItem = { id: string; text: string; level: 2 | 3 };
 type LeftNav = {
@@ -748,7 +749,7 @@ const GUIDE_SCROLL_THRESHOLDS = [25, 50, 75, 100];
                [href]="'#'+it.id"
                [class.active]="activeId()===it.id"
                [class.l2]="it.level===2" [class.l3]="it.level===3"
-               (click)="smoothScroll($event, it.id); closeNearestDetails($event)">{{ it.text }}</a>
+               (click)="smoothScroll($event, it.id)">{{ it.text }}</a>
           </div>
         </details>
       </div>
@@ -852,6 +853,7 @@ export class GuideShellComponent implements AfterViewInit, OnDestroy {
       this.enhanceCodeBlocks(el);
       this.enhanceTables(el);
       this.buildRanges();
+      this.openNamedSection();
     }, { injector: this.injector });
 
     this.guidePath = this.readGuidePathMeta();
@@ -1009,13 +1011,21 @@ export class GuideShellComponent implements AfterViewInit, OnDestroy {
   }
 
   smoothScroll(ev: Event, id: string) {
-    if (!this.isBrowser) return;
+    if (!this.isBrowser || isModifiedClick(ev)) return;
     ev.preventDefault();
+    // The phone's list closes first: it stands above the text and moves every heading up when it goes.
+    this.closeNearestDetails(ev);
     this.activeId.set(id); // immediate feedback
     const t = document.getElementById(id);
     if (!t) return;
     const y = t.getBoundingClientRect().top + window.scrollY - (this.headerOffset() - 2);
     window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  /** An address that names a section opens there: its host drew the article anew and started it at the top. */
+  private openNamedSection(): void {
+    const section = this.headingEls.find((heading) => `#${heading.id}` === window.location.hash);
+    if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - this.headerOffset(), behavior: 'instant' });
   }
 
   private readGuidePathMeta(): GuidePathMeta | null {

@@ -128,7 +128,8 @@ export class MarketingHeaderComponent {
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
         this.currentUrl.set(event.urlAfterRedirects || event.url);
-        this.closeMenu();
+        // The first one only confirms the page that shows already; a menu opened while its code loaded stays open.
+        if (event.id !== 1) this.closeMenu();
       });
   }
 

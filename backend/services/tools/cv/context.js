@@ -4,39 +4,34 @@ const { getRolePack, normalizeRoleId } = require('./keyword-packs');
 const { analyzeExtractionQuality } = require('./linter/analyzers/extraction-quality');
 const { computeKeywordCoverage } = require('./linter/analyzers/keywords');
 
-const SECTION_HEADING_MAP = Object.freeze({
+// Names of one section, as CVs write them. A heading may join two ("Education & Certifications").
+const SECTION_NAMES = Object.freeze({
   experience: [
-    /^(professional\s+)?experience:?$/i,
-    /^work(\s+experience)?[:]?$/i,
-    /^employment(\s+history)?[:]?$/i,
-    /^career(\s+history)?[:]?$/i,
+    /^((professional|work|relevant|related|industry|employment|career|job|technical|engineering|development|software|web|front[- ]?end|internship|selected|additional|other|recent|previous) ){0,3}experiences?$/i,
+    /^(work|employment|career|job|professional) (history|background)$/i,
+    /^(work|employment|career|professional career|internships)$/i,
   ],
   education: [
-    /^education:?$/i,
-    /^academic(\s+background)?[:]?$/i,
-    /^certifications?[:]?$/i,
+    /^(formal )?education$/i,
+    /^(academics?|(academic|educational) (background|history|qualifications?))$/i,
+    /^(professional )?(certifications?|certificates)$/i,
   ],
   skills: [
-    /^skills:?$/i,
-    /^technical skills:?$/i,
-    /^core skills:?$/i,
-    /^tech stack:?$/i,
-    /^technologies:?$/i,
-    /^core competencies:?$/i,
+    /^((technical|tech|core|key|professional|relevant|main|programming|development|front[- ]?end|hard|soft|additional|other) ){0,2}(skills?|skill ?sets?|competenc(y|ies)|proficienc(y|ies)|expertise)$/i,
+    /^(tech|technical|technology) stack$/i,
+    /^(technologies|areas? of expertise|skills summary|programming languages)$/i,
   ],
   projects: [
-    /^projects?[:]?$/i,
-    /^selected projects?[:]?$/i,
-    /^project highlights:?$/i,
+    /^((selected|personal|side|key|notable|featured|recent|relevant|academic|technical|client|freelance|open[- ]source) ){0,2}projects?$/i,
+    /^(project (highlights|experience)|open[- ]source( (work|contributions?))?)$/i,
   ],
   summary: [
-    /^summary:?$/i,
-    /^profile:?$/i,
-    /^about:?$/i,
-    /^professional summary:?$/i,
-    /^objective:?$/i,
+    /^((professional|executive|career|personal) )?(summary|profile|objective)$/i,
+    /^(about|about me|personal statement|(professional|career) overview|career highlights|summary of qualifications)$/i,
   ],
 });
+// Words that only accompany a section's name: "Skills & Tools", "Education and Training".
+const HEADING_COMPANION_RE = /^(tools|frameworks|libraries|platforms|languages|knowledge|abilities|strengths|interests|training|courses|coursework|awards|honou?rs|achievements|accomplishments|licen[cs]es|qualifications|publications|leadership|volunteering)$/i;
 
 const SKILLS_LABEL_ALIAS_RE = /^(languages?|technologies|frameworks?|tools?)\s*:\s*\S+/i;
 const CONTACT_LINE_RE = /\b(?:@|linkedin\.com|github\.com|https?:\/\/|\+?\d[\d().\s-]{6,})\b/i;
@@ -71,9 +66,13 @@ const BULLET_START_RE = /^([•●◦▪‣\-*]|\d+[.)])\s+(.+)$/;
 // like "Jan 2021 - Present".
 const BULLET_TOKEN_GLOBAL_RE = /(?:^|\s)([•●◦▪‣]|\d+[.)]|\*)\s+/g;
 const MIDLINE_BULLET_SYMBOL_RE = /.+\s[•●◦▪‣]\s+\S/;
+// The dates of a job: "2018 - 2020", "Mar 2018 – Present", "03/2018 to 12/2020".
+const JOB_DATES_RE = /\b(?:19|20)\d{2}\s*(?:[-–—]|to)\s*(?:[a-z]{3,9}\.?\s+|\d{1,2}[/.])?(?:(?:19|20)\d{2}|present|current|now|today)\b/i;
 
 const EMAIL_RE = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
-const PHONE_RE = /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)?\d{3}[\s.-]?\d{4}\b/;
+const DIGIT_RUN_RE = /\+?\(?\d(?:[ ()./-]{0,2}\d){6,}/g;
+const YEARS_RE = /^(?:\d{1,2}[ ./-]){0,2}(?:19|20)\d{2}[ ./-]{1,2}(?:\d{1,2}[ ./-]){0,2}(?:19|20)\d{2}(?!\d)/;
+const LOCAL_PHONE_RE = /^\d{3,4}[ .-]?\d{4}$/;
 const LINKEDIN_RE = /\blinkedin\.com\/[^\s)]+/i;
 
 const DATE_PATTERN_MAP = Object.freeze({
@@ -135,9 +134,9 @@ const STACK_RULES = [
 
 function normalizeCvText(rawText) {
   return String(rawText || '')
-    .replace(/\u00a0/g, ' ')
     .replace(/\r\n?/g, '\n')
-    .replace(/[ \t]+/g, ' ')
+    // Also the narrow and no-break spaces that word processors write.
+    .replace(/[^\S\n]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
@@ -146,10 +145,20 @@ function detectSectionHeading(line) {
   const trimmed = String(line || '').trim();
   if (!trimmed || trimmed.length > 72) return null;
 
-  for (const [section, patterns] of Object.entries(SECTION_HEADING_MAP)) {
-    if (patterns.some((regex) => regex.test(trimmed))) return section;
-  }
-  return null;
+  const names = trimmed.replace(/\s*:$/, '').split(/\s*[&/+]\s*|\s+and\s+/i);
+  const sections = names.map((name) => Object.keys(SECTION_NAMES)
+    .find((section) => SECTION_NAMES[section].some((regex) => regex.test(name))));
+  if (names.some((name, index) => !sections[index] && !HEADING_COMPANION_RE.test(name))) return null;
+  return sections.find(Boolean) || null;
+}
+
+/**
+ * Countries group their digits differently ("+90 532 123 45 67", "612 345 678", "(415) 555-1234"), so the number of
+ * digits decides. Fewer than 9 need a country code or the grouping of a local number; years in a row are no number.
+ */
+function hasPhoneNumber(text) {
+  return (text.match(DIGIT_RUN_RE) || []).some((run) => !YEARS_RE.test(run)
+    && (run.startsWith('+') || run.replace(/\D/g, '').length >= 9 || LOCAL_PHONE_RE.test(run)));
 }
 
 function firstWord(value) {
@@ -159,6 +168,12 @@ function firstWord(value) {
     .split(/\s+/)[0]
     ?.toLowerCase()
     .replace(/[^a-z]/g, '') || '';
+}
+
+/** What only a job has: its dates, or a bullet that says what was done. */
+function isJobLine(line) {
+  const bullet = line.match(BULLET_START_RE);
+  return bullet ? ACTION_VERBS.has(firstWord(bullet[2])) : JOB_DATES_RE.test(line);
 }
 
 function isCapsHeavyLine(line) {
@@ -442,6 +457,7 @@ function buildCvContext(rawText, options = {}) {
   };
 
   let currentSection = 'other';
+  let sectionBefore = 'other';
   const sectionBlockCounter = {
     experience: 0,
     education: 0,
@@ -479,6 +495,7 @@ function buildCvContext(rawText, options = {}) {
     if (heading) {
       explicitSectionHeadings[heading] = true;
       sectionsPresent[heading] = true;
+      if (heading !== currentSection) sectionBefore = currentSection;
       currentSection = heading;
       sectionBlockCounter[heading] += 1;
       lineEntries.push({
@@ -491,6 +508,11 @@ function buildCvContext(rawText, options = {}) {
         isHeading: true,
       });
       continue;
+    }
+
+    // "Key Skills:" or "Career Highlights" can also be a label inside a job. What a job has after it is experience again.
+    if (sectionBefore === 'experience' && ['skills', 'summary'].includes(currentSection) && isJobLine(line)) {
+      currentSection = 'experience';
     }
 
     const region = assignRegion(currentSection, line, rankedNonEmpty);
@@ -651,7 +673,7 @@ function buildCvContext(rawText, options = {}) {
   const stackContradictions = buildStackContradictions(lineEntriesForCoverage);
   const extractionQuality = analyzeExtractionQuality(lineEntries, mergedBulletLines);
   const sectionCount = Object.values(sectionsPresent).filter(Boolean).length;
-  const hasContactSignal = EMAIL_RE.test(normalizedText) || PHONE_RE.test(normalizedText) || LINKEDIN_RE.test(normalizedText);
+  const hasContactSignal = EMAIL_RE.test(normalizedText) || hasPhoneNumber(normalizedText) || LINKEDIN_RE.test(normalizedText);
   const cvSignalScore = (
     (hasContactSignal ? 2 : 0)
     + (sectionCount >= 2 ? 2 : 0)
@@ -693,7 +715,7 @@ function buildCvContext(rawText, options = {}) {
     },
     contact: {
       hasEmail: EMAIL_RE.test(normalizedText),
-      hasPhone: PHONE_RE.test(normalizedText),
+      hasPhone: hasPhoneNumber(normalizedText),
       hasLinkedIn: LINKEDIN_RE.test(normalizedText),
     },
     bulletCount,

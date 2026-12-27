@@ -455,6 +455,8 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
   // --- restore banner state ---
   restoredFromStorage = signal(false);
   restoreDismissed = signal(false);
+  /** Draft and language that kept its own code while the other language went back to its starter. */
+  private keptBesideReset = '';
   /** What loaded solutions replaced, oldest first within a language. */
   private beforeSolution = signal<JsDraftCode[]>([]);
   /** The last solution loaded in each language, as it came: as long as it is there, the editor holds nothing own. */
@@ -578,16 +580,22 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     this.endHydrationSoon();
   }
 
+  /** Puts the open language back to its starter code and tests. What the other language holds stays as it is. */
   async resetToDefault(): Promise<void> {
     const q = this.question;
     if (!q) return;
+    const lang = this.jsLang();
+    const currentStarter = this.startersForBoth(q)[lang];
     this.cancelPendingPersist();
+    const inOtherLang = (item: JsDraftCode) => item.lang !== lang;
+    const keptElsewhere = this.beforeSolution().filter(inOtherLang);
+    const loadedElsewhere = this.loadedSolution.filter(inOtherLang);
     this.clearSolutionDraftSnapshot();
+    this.beforeSolution.set(keptElsewhere);
+    this.loadedSolution = loadedElsewhere;
+    this.persistSolutionDraftSnapshot();
     if (this.disablePersistence) {
-      const { js: starterJs, ts: starterTs } = this.startersForBoth(q);
-      this.volatileBuffers = { js: starterJs, ts: starterTs };
-      const lang = this.jsLang();
-      const currentStarter = (lang === 'ts') ? starterTs : starterJs;
+      this.volatileBuffers[lang] = currentStarter;
       this.editorContent.set(currentStarter);
       this.testCode.set(this.pickTests(q as any, lang));
       this.restoredFromStorage.set(false);
@@ -603,33 +611,24 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     const storageKey = this.storageKeyFor(q);
     if (!storageKey) return;
 
-    const lang = this.jsLang();
-    const { js: starterJs, ts: starterTs } = this.startersForBoth(q);
-
-    // 1) Persist fresh baselines + code for BOTH languages in LS and IDB
-    await this.codeStore.resetJsBothAsync(storageKey, { js: starterJs, ts: starterTs });
-
-    // 2) Hydrate editor with the active language's starter
-    const currentStarter = (lang === 'ts') ? starterTs : starterJs;
+    await this.codeStore.resetJsLangAsync(storageKey, lang, currentStarter);
     this.editorContent.set(currentStarter);
 
-    // 3) Ensure per-lang record exists and last write wins (bypass guards)
-    await this.codeStore.saveJsAsync(storageKey, currentStarter, lang, { force: true });
-
-    // 3b) Edited tests go back to the canonical ones for both languages
+    // Edited tests go back to the canonical ones
     this.cancelPendingTestsPersist();
-    clearTestsDraft(storageKey);
+    clearTestsDraft(storageKey, lang);
     this.testCode.set(this.pickTests(q as any, lang));
 
-    // 4) Banner & UI state
+    // Banner & UI state
     this.restoredFromStorage.set(false); // no user divergence after a clean reset
     this.restoreDismissed.set(true);     // hide the banner immediately
+    this.keptBesideReset = `${storageKey} ${lang === 'ts' ? 'js' : 'ts'}`;
     this.exitSolutionMode();
 
-    // 5) Notify parent listeners
+    // Notify parent listeners
     this.codeChange.emit({ lang, code: currentStarter });
 
-    // 6) Optional: clear local test/console state for a clean slate
+    // Clear local test/console state for a clean slate
     this.hasRunTests.set(false);
     this.testResults.set([]);
     this.consoleEntries.set([]);
@@ -1709,9 +1708,10 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     this.editorContent.set(nextCode);
     this.testCode.set(nextTests);
 
-    // Restore banners as they were
-    this.restoredFromStorage.set(bannerWasRestored);
-    this.restoreDismissed.set(bannerWasDismissed);
+    // Restore banners as they were. The reset of the other language hid the one that this code still needs.
+    const stillOwn = this.keptBesideReset === `${storageKey} ${next}` && nextCode !== (next === 'ts' ? starterTs : starterJs);
+    this.restoredFromStorage.set(bannerWasRestored || stillOwn);
+    this.restoreDismissed.set(bannerWasDismissed && !stillOwn);
 
     // Reset local UI state
     this.topTab.set('code');
@@ -1837,6 +1837,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
   async runTests(options: { suite?: JsTestSuite } = {}) {
     const q = this.question; if (!q || this.destroyed || this.locked) return;
     let rawUserSnapshot = this.editorContent();
+    let codeDidNotLoad = false;
     const suite = options.suite ?? 'editor';
 
     const runId = ++this._runSeq;
@@ -1876,6 +1877,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
         this.consoleEntries.set(this.sanitizeLogs(out?.entries));
         const sandboxResults = out?.results || [];
         if (sandboxResults.length === 0 && (out?.timedOut || !!out?.error)) {
+          codeDidNotLoad = true;
           this.testResults.set([this.buildSandboxFailureResult(out)]);
         } else {
           this.testResults.set(sandboxResults);
@@ -1896,7 +1898,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
       this.solvedChange.emit(passing);
       this.testResultsChange.emit(this.testResults());
       this.consoleEntriesChange.emit(this.consoleEntries());
-      this.processAssistAfterRun(q, rawUserSnapshot, this.testResults());
+      this.processAssistAfterRun(q, rawUserSnapshot, this.testResults(), codeDidNotLoad);
       this.subTab.set('tests');
       if (!passing) this.growResultsForFailure();
     } finally {
@@ -1928,7 +1930,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
       || normalized.includes('execution blocked');
   }
 
-  private processAssistAfterRun(question: Question, rawUserCode: string, results: TestResult[]): void {
+  private processAssistAfterRun(question: Question, rawUserCode: string, results: TestResult[], codeDidNotLoad = false): void {
     if (!this.attemptInsights) return;
 
     const totalCount = results.length;
@@ -2002,8 +2004,13 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     this.lastTrackedStuckLevel = stuck.level;
 
     if (firstFail && this.assistFlags.explainFailure && !this.interviewModeEnabled()) {
+      const starter = this.startersForBoth(question)[this.jsLang()];
+      const exportsByDefault = (code: string) => /\bexport\s+default\b/.test(code);
       const rawHint = buildFailureHint({
         questionId: question.id,
+        codeIsStarter: rawUserCode.trim() === starter.trim(),
+        codeDidNotLoad,
+        noDefaultExport: exportsByDefault(starter) && !exportsByDefault(rawUserCode),
         errorLine: normalizedError,
         firstFailName: firstFail.name,
         category,

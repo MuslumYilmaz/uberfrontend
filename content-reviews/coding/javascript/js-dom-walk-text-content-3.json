@@ -1,0 +1,30 @@
+{
+  "id": "js-dom-walk-text-content-3",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "2dd6720982f3d1177316f3fc335ec40965715a9f1f7f08b5f7547730aff83cdf",
+  "pageHash": "929636ba831c80cc30246f1fa80b298b88ca905aa122f8f2e0b7e53e6912bbcb",
+  "checksHash": "a589755b89918cf242de6b925df0768883af0b1ba99a5a39ac15f67e6aa9465c",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-dom-walk-text-content-3/wrong-text-nodes-throw.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

@@ -93,6 +93,29 @@ describe('React preview host', () => {
       .toEqual({ type: 'after', overlay: 'none', root: '<p class="fixed">fixed</p>' });
   });
 
+  it('stops a loop that never ends, names its file and line, and renders the next build', async () => {
+    const files = (condition: string) => ({
+      'src/App.tsx': "import { digits } from './digits';\nexport default function App() {\n  return <p>{digits(120)}</p>;\n}",
+      'src/digits.ts': [
+        'export function digits(value: number) {',
+        '  let count = 0;',
+        `  while (${condition}) { value = Math.floor(value / 10); count += 1; }`,
+        '  return count;',
+        '}',
+      ].join('\n'),
+    });
+    const started = performance.now();
+
+    const endless = await host.render(files('value >= 0'));
+
+    expect(endless.lifecycle['state']).toBe('runtime-error');
+    expect(endless.lifecycle['error']).toContain('Stopped a loop that ran for more than 1 second without ending (digits.ts:3)');
+    // React renders a failed tree a second time; that try must not wait for the limit again.
+    expect(performance.now() - started).toBeLessThan(1_900);
+
+    expect((await host.render(files('value > 0'))).lifecycle['state']).toBe('render-ready');
+  });
+
   it('swaps the build\'s stylesheet and drops a portal the last build left in the body', async () => {
     await host.render({
       ...app('ReactDOM.createPortal(<div className="modal">modal</div>, document.body)'),

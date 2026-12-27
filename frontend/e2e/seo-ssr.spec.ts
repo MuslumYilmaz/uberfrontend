@@ -4827,9 +4827,182 @@ test.describe('seo-ssr', () => {
     expect(targetTop, 'the target is at the top of the viewport, not just somewhere inside it').toBeLessThan(200);
 
     await page.goto('/legal/privacy', { waitUntil: 'networkidle' });
-    await page.locator('a[href="#cookies"]').first().click();
+    await page.locator('a[href$="#cookies"]').first().click();
     await expect(page).toHaveURL(/\/legal\/privacy#cookies$/);
     expect(await page.evaluate(() => window.scrollY), 'privacy scrolled to its section').toBeGreaterThan(0);
+  });
+
+  test('section links name their page in the prerendered HTML, so they never open the home page', async ({ request }) => {
+    // <base href="/"> resolves a bare "#id" to the home page: before the app answers clicks, in a new tab, in a copied link.
+    for (const path of ['/legal/privacy', '/changelog', '/system-design', '/guides/interview-blueprint/intro', '/companies/netflix/preview']) {
+      const html = await readRawHtml(request, path);
+      expect(html, `${path} has no bare section link`).not.toMatch(/<a\b[^>]*\shref="#/);
+      expect(html, `${path} links to its own sections`).toContain(`href="${path}#`);
+    }
+  });
+
+  test('Back returns to the row a reader opened, on a long list and in an opened one', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    for (const { path, open, row } of [
+      { path: '/coding', open: null, row: '[data-testid^="question-card-"]' },
+      { path: '/companies/netflix/preview', open: '.cq__more', row: 'app-company-question-list a[href*="/coding/"], app-company-question-list a[href*="/trivia/"]' },
+    ]) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      if (open) await page.locator(open).first().click();
+      const rows = page.locator(row).locator('visible=true');
+      const link = open ? rows.last() : rows.nth(40);
+      await link.scrollIntoViewIfNeeded();
+      const left = await page.evaluate(() => window.scrollY);
+      expect(left, `${path} was scrolled`).toBeGreaterThan(1000);
+      await link.click();
+      await expect(page).not.toHaveURL(new RegExp(`${path}$`));
+      await expect.poll(() => page.evaluate(() => window.scrollY), `${path}: the opened page starts at its top`).toBe(0);
+
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - left), `${path}: back at the row`).toBeLessThan(5);
+      await expect(link).toBeInViewport();
+    }
+  });
+
+  test('Back returns to a row that was opened while the list was still starting', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    // Opens the row the moment the router has turned the browser's own scroll restoration off. No row answers by then,
+    // so the browser follows the link itself and Back loads the list anew.
+    await page.addInitScript(() => {
+      const own = Object.getOwnPropertyDescriptor(History.prototype, 'scrollRestoration')!;
+      Object.defineProperty(History.prototype, 'scrollRestoration', {
+        ...own,
+        set(mode: ScrollRestoration) {
+          own.set!.call(this, mode);
+          if (mode !== 'manual' || sessionStorage.getItem('left')) return;
+          const row = document.querySelectorAll<HTMLElement>('[data-testid^="question-card-"]')[40];
+          row.scrollIntoView({ block: 'center', behavior: 'instant' });
+          sessionStorage.setItem('left', String(window.scrollY));
+          row.click();
+        },
+      });
+    });
+    await page.goto('/coding', { waitUntil: 'commit' });
+    await expect(page).not.toHaveURL(/\/coding$/);
+    await page.waitForLoadState('load');
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/coding$/);
+    const left = await page.evaluate(() => Number(sessionStorage.getItem('left')));
+    expect(left).toBeGreaterThan(1000);
+    await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - left), 'back at the row').toBeLessThan(5);
+  });
+
+  test('Back opens a page from before a reload at its top, not at the place of another page', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto('/incidents', { waitUntil: 'networkidle' });
+    const incident = page.locator('main a[href^="/incidents/"]').locator('visible=true').first();
+    await incident.click();
+    await expect(page).toHaveURL(/\/incidents\/[^/]+$/);
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.mouse.wheel(0, 900);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/incidents$/);
+    await expect(incident).toBeInViewport();
+    // A place that is kept would be held while the list loads.
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test('a page whose own code does not arrive keeps its address, so a reload opens it and not the home page', async ({ browser }) => {
+    // A context of its own: the lost file is a browser error, which fails a test on the shared page.
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    let lost = 0;
+    await page.route(/\/chunk-[^/]*\.js/, async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      if (!body.includes('coding-list-page')) return route.fulfill({ response, body });
+      lost += 1;
+      return route.abort('internetdisconnected');
+    });
+    const address = fullUrl('/coding?tech=react');
+    await page.goto(address, { waitUntil: 'commit' });
+    await expect.poll(() => lost, 'the code of the list was lost').toBeGreaterThan(0);
+    await page.waitForTimeout(500);
+    expect(page.url()).toBe(address);
+
+    await page.unrouteAll();
+    await page.reload();
+    await expect(page.getByTestId('coding-list-page')).toBeVisible();
+    expect(page.url()).toBe(address);
+    await context.close();
+  });
+
+  test('what a reader does before the app runs is kept: a menu opens, a search filters, a section stays open, a form is sent once and never through the address', async ({ browser }) => {
+    test.setTimeout(90_000);
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const logins: string[] = [];
+    await context.route('**/api/**', (route) => {
+      const sent = route.request();
+      if (sent.method() === 'POST' && sent.url().includes('/auth/login')) logins.push(sent.postData() ?? '');
+      return route.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"Invalid credentials"}' });
+    });
+    /** Shows a prerendered page and holds the app's own scripts back until `run` is called, as a slow connection does. */
+    const show = async (path: string) => {
+      const page = await context.newPage();
+      let run!: () => void;
+      const started = new Promise<void>((resolve) => { run = resolve; });
+      await page.route(/\/(?:main|polyfills|chunk)-[^/]*\.js/, async (route) => {
+        await started;
+        await route.continue().catch(() => undefined);
+      });
+      await page.goto(fullUrl(path), { waitUntil: 'commit' });
+      await expect(page.locator('h1')).toBeAttached();
+      return { page, run };
+    };
+
+    const library = await show('/coding');
+    const menu = library.page.getByTestId('header-mobile-menu-button');
+    // Tapped again because nothing happened: it still opens, once.
+    await menu.tap();
+    await library.page.waitForTimeout(400);
+    await menu.tap();
+    library.run();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await library.page.close();
+
+    const search = await show('/coding');
+    await search.page.getByTestId('coding-list-search').fill('debounce');
+    search.run();
+    const cards = search.page.locator('[data-testid^="question-card-"]');
+    await expect.poll(() => cards.count(), 'the list is filtered').toBeLessThan(40);
+    await expect(cards.first()).toContainText(/debounc/i);
+    await expect(search.page.getByTestId('coding-list-search')).toHaveValue('debounce');
+    await search.page.close();
+
+    const answer = await show('/system-design/notification-toast-system');
+    const section = answer.page.locator('details.sd-section').nth(1);
+    await section.locator(':scope > summary').tap();
+    await expect(section).toHaveAttribute('open', '');
+    answer.run();
+    await answer.page.waitForFunction(() => (window as any).__faEarlyInput.live.includes(document.documentElement));
+    await answer.page.waitForTimeout(300);
+    await expect(section, 'hydration closes it, the reader opened it').toHaveAttribute('open', '');
+    await answer.page.close();
+
+    const login = await show('/auth/login');
+    await login.page.getByTestId('login-email').fill('reader@example.test');
+    await login.page.getByTestId('login-password').fill('not-a-real-password');
+    await login.page.getByTestId('login-password').press('Enter');
+    await login.page.waitForTimeout(300);
+    expect(login.page.url(), 'the browser did not send the form itself').toBe(fullUrl('/auth/login'));
+    expect(logins).toEqual([]);
+    login.run();
+    await expect.poll(() => logins.length, 'the app sends it').toBe(1);
+    expect(logins[0]).toContain('reader@example.test');
+    expect(login.page.url()).toBe(fullUrl('/auth/login'));
+    await login.page.waitForTimeout(500);
+    expect(logins, 'and sends it once').toHaveLength(1);
+    await context.close();
   });
 
   test('a direct load of /system-design opens at the top', async ({ page, request }) => {

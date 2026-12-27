@@ -14,16 +14,16 @@
               <h1 class="fa-track-header__title fa-page-title">{{ t.title }}</h1>
               <p class="fa-track-header__subtitle fa-body">{{ t.subtitle }}</p>
               <div class="fa-track-header__progress-line">
-                <span>{{ trackSolvedCount(questions) }}/{{ questions.length }} complete</span>
-                <span>{{ trackCompletionPercent(questions) }}/100 track score</span>
+                <span>{{ solvedCount(questions) }}/{{ scoredCount(questions) }} complete</span>
+                <span>{{ completionPercent(questions) }}/100 track score</span>
                 <span>{{ t.durationLabel }} · {{ questions.length }} questions</span>
               </div>
-              <div class="fa-track-header__bar" [style.--progress]="trackCompletionPercent(questions) + '%'">
+              <div class="fa-track-header__bar" [style.--progress]="completionPercent(questions) + '%'">
                 <span></span>
               </div>
               <div class="fa-track-header__actions">
                 <button type="button" class="fa-track-header__action fa-track-header__action--primary" (click)="resumeSectionedTrack(questions)">
-                  Resume: {{ sectionedResumeLabel(questions) }}
+                  {{ sectionedResumeLabel(questions) }}
                 </button>
                 <button type="button" class="fa-track-header__action" (click)="startPractice(questions)">
                   Start from beginning
@@ -200,8 +200,8 @@
                   <span class="crash-day-section__meta">{{ section.visibleCount }}/{{ section.totalCount }} shown</span>
                 </div>
                 <p class="crash-day-section__summary">{{ sectionSummary(section.label, t) }}</p>
-                <div class="crash-day-section__progress">{{ sectionSolvedCount(section.items) }}/{{ section.items.length }} complete</div>
-                <div class="crash-day-section__bar" [style.--progress]="sectionCompletionPercent(section.items) + '%'">
+                <div class="crash-day-section__progress">{{ solvedCount(section.items) }}/{{ scoredCount(section.items) }} complete</div>
+                <div class="crash-day-section__bar" [style.--progress]="completionPercent(section.items) + '%'">
                   <span></span>
                 </div>
               </header>

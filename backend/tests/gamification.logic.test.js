@@ -3,6 +3,7 @@
 const {
   applyChallengeStreak,
   readActiveActivityStreakCurrent,
+  readActiveChallengeStreakCurrent,
 } = require('../services/gamification/engine');
 const { weekBoundsFromDayKey, dayDiffByKey } = require('../services/gamification/timezone');
 const {
@@ -52,6 +53,12 @@ describe('gamification logic', () => {
     );
 
     expect(active).toBe(4);
+  });
+
+  test('challenge streak shows 0 after a missed day, before the next completion starts it again', () => {
+    const shown = (lastCompletedLocalDate) => readActiveChallengeStreakCurrent({ current: 5, longest: 7, lastCompletedLocalDate }, '2026-02-09');
+    expect(['2026-02-09', '2026-02-08', '2026-02-07', null].map(shown)).toEqual([5, 5, 0, 0]);
+    expect(readActiveChallengeStreakCurrent(undefined, '2026-02-09')).toBe(0);
   });
 
   test('week bounds use monday to sunday', () => {
