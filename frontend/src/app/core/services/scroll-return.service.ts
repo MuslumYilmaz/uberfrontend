@@ -1,6 +1,6 @@
 import { ViewportScroller } from '@angular/common';
 import { DOCUMENT, Injectable, NgZone, inject } from '@angular/core';
-import { NavigationEnd, NavigationStart, Router, Scroll } from '@angular/router';
+import { NavigationEnd, NavigationError, NavigationStart, Router, Scroll } from '@angular/router';
 
 /** How long a page may take to reach the height it had when the reader left it. */
 const SETTLE_MS = 4000;
@@ -38,6 +38,10 @@ export class ScrollReturnService {
         this.known = event.restoredState?.['visit'] === this.visit;
       } else if (event instanceof NavigationEnd) {
         view?.history.replaceState({ ...view.history.state, visit: this.visit }, '');
+      } else if (event instanceof NavigationError && !this.router.navigated) {
+        // When the first navigation fails, the router writes "/" into the address. A lost connection does that, and in
+        // Firefox a link followed before the page's code is there: a reload or Back would then open the home page.
+        view?.history.replaceState(view.history.state, '', event.url);
       } else if (event instanceof Scroll && event.position) {
         // Only Back and Forward carry a position.
         if (this.known) this.hold(event.position[1]);

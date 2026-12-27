@@ -1,11 +1,12 @@
 import { ViewportScroller } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
-import { Event as RouterEvent, NavigationEnd, NavigationStart, Router, Scroll } from '@angular/router';
+import { Event as RouterEvent, NavigationEnd, NavigationError, NavigationStart, Router, Scroll } from '@angular/router';
 import { Subject } from 'rxjs';
 import { ScrollReturnService } from './scroll-return.service';
 
 describe('ScrollReturnService', () => {
   let events: Subject<RouterEvent>;
+  let router: { events: Subject<RouterEvent>; navigated: boolean };
   let page: HTMLElement;
   let scrollTo: jasmine.Spy;
   let stop: () => void;
@@ -33,7 +34,8 @@ describe('ScrollReturnService', () => {
   beforeEach(() => {
     stateBefore = history.state;
     events = new Subject<RouterEvent>();
-    TestBed.configureTestingModule({ providers: [{ provide: Router, useValue: { events } }] });
+    router = { events, navigated: false };
+    TestBed.configureTestingModule({ providers: [{ provide: Router, useValue: router }] });
     page = document.createElement('div');
     page.className = 'fa-app-root';
     page.style.height = '100px';
@@ -75,6 +77,18 @@ describe('ScrollReturnService', () => {
 
   it('keeps what else a history entry carries', () => {
     expect(visit()).toEqual(jasmine.objectContaining({ navigationId: 3, filters: 'react' }));
+  });
+
+  it('puts the address back when the first navigation fails, and only then', () => {
+    const replace = spyOn(history, 'replaceState');
+    events.next(new NavigationError(1, '/coding?tech=react', new Error('lost connection')));
+    expect(replace).toHaveBeenCalledOnceWith(history.state, '', '/coding?tech=react');
+
+    // Later the router returns to the address of the page that is still open, which is right.
+    replace.calls.reset();
+    router.navigated = true;
+    events.next(new NavigationError(2, '/pricing', new Error('lost connection')));
+    expect(replace).not.toHaveBeenCalled();
   });
 
   it('leaves the page to the reader as soon as they move it', async () => {

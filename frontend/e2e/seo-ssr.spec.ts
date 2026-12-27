@@ -4912,6 +4912,31 @@ test.describe('seo-ssr', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 
+  test('a page whose own code does not arrive keeps its address, so a reload opens it and not the home page', async ({ browser }) => {
+    // A context of its own: the lost file is a browser error, which fails a test on the shared page.
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    let lost = 0;
+    await page.route(/\/chunk-[^/]*\.js/, async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      if (!body.includes('coding-list-page')) return route.fulfill({ response, body });
+      lost += 1;
+      return route.abort('internetdisconnected');
+    });
+    const address = fullUrl('/coding?tech=react');
+    await page.goto(address, { waitUntil: 'commit' });
+    await expect.poll(() => lost, 'the code of the list was lost').toBeGreaterThan(0);
+    await page.waitForTimeout(500);
+    expect(page.url()).toBe(address);
+
+    await page.unrouteAll();
+    await page.reload();
+    await expect(page.getByTestId('coding-list-page')).toBeVisible();
+    expect(page.url()).toBe(address);
+    await context.close();
+  });
+
   test('what a reader does before the app runs is kept: a menu opens, a search filters, a section stays open, a form is sent once and never through the address', async ({ browser }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
