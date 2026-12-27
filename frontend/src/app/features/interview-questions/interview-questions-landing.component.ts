@@ -2209,7 +2209,7 @@ const JAVASCRIPT_MISTAKE_ITEMS: JavaScriptSupportItem[] = [
   },
   {
     title: 'Using JSON clone as a universal deep clone',
-    detail: 'JSON cloning drops undefined, functions, Symbols, prototypes, Dates, Maps, Sets, BigInt, and cycles. Name the trade-off before using it.',
+    detail: 'JSON cloning drops undefined, functions, and Symbols, turns a Date into a string and a Map or Set into an empty object, loses prototypes, and throws on BigInt and cycles. Name the trade-off before using it.',
   },
   {
     title: 'Fixing XSS with partial string filters',
@@ -4580,7 +4580,7 @@ const CSS_LAYOUT_QUESTIONS: CssFocusedQuestionItem[] = [
   },
   {
     q: 'How should overlays handle stacking contexts?',
-    a: 'Overlays should be placed in a predictable layer with clear stacking context ownership. A transformed or opaque parent can trap an overlay below other page regions. Moving the overlay to a root layer is often cleaner than increasing z-index values indefinitely.',
+    a: 'Overlays should be placed in a predictable layer with clear stacking context ownership. A transformed or partly transparent parent can trap an overlay below other page regions. Moving the overlay to a root layer is often cleaner than increasing z-index values indefinitely.',
     route: ['/css', 'trivia', 'css-z-index'],
     cta: 'Review stacking behavior',
     level: 'advanced',

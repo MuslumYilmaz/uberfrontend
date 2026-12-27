@@ -380,7 +380,7 @@
         {
           "type": "code",
           "language": "jsx",
-          "code": "// Functional component (Hooks)\nimport React from 'react';\n\nexport function Counter() {\n  const [count, setCount] = React.useState(0);\n\n  // effect: run after commit; cleanup on unmount\n  React.useEffect(() => {\n    document.title = `Count: ${count}`;\n\n    const id = setInterval(() => {\n      // functional update avoids stale reads\n      setCount((c) => c + 1);\n    }, 1000);\n\n    return () => clearInterval(id);\n  }, []);\n\n  return (\n    <button onClick={() => setCount((c) => c + 1)}>\n      Count: {count}\n    </button>\n  );\n}\n\n// Class component equivalent\nexport class CounterClass extends React.Component {\n  state = { count: 0 };\n  _id = null;\n\n  componentDidMount() {\n    document.title = `Count: ${this.state.count}`;\n    this._id = setInterval(() => {\n      this.setState((s) => ({ count: s.count + 1 }));\n    }, 1000);\n  }\n\n  componentDidUpdate() {\n    document.title = `Count: ${this.state.count}`;\n  }\n\n  componentWillUnmount() {\n    clearInterval(this._id);\n  }\n\n  render() {\n    return (\n      <button onClick={() => this.setState((s) => ({ count: s.count + 1 }))}>\n        Count: {this.state.count}\n      </button>\n    );\n  }\n}\n"
+          "code": "// Functional component (Hooks)\nimport React from 'react';\n\nexport function Counter() {\n  const [count, setCount] = React.useState(0);\n\n  // runs after the mount and after every change of count\n  React.useEffect(() => {\n    document.title = `Count: ${count}`;\n  }, [count]);\n\n  // runs once after the mount; its cleanup runs on unmount\n  React.useEffect(() => {\n    const id = setInterval(() => {\n      // functional update avoids stale reads\n      setCount((c) => c + 1);\n    }, 1000);\n\n    return () => clearInterval(id);\n  }, []);\n\n  return (\n    <button onClick={() => setCount((c) => c + 1)}>\n      Count: {count}\n    </button>\n  );\n}\n\n// Class component equivalent\nexport class CounterClass extends React.Component {\n  state = { count: 0 };\n  _id = null;\n\n  componentDidMount() {\n    document.title = `Count: ${this.state.count}`;\n    this._id = setInterval(() => {\n      this.setState((s) => ({ count: s.count + 1 }));\n    }, 1000);\n  }\n\n  componentDidUpdate() {\n    document.title = `Count: ${this.state.count}`;\n  }\n\n  componentWillUnmount() {\n    clearInterval(this._id);\n  }\n\n  render() {\n    return (\n      <button onClick={() => this.setState((s) => ({ count: s.count + 1 }))}>\n        Count: {this.state.count}\n      </button>\n    );\n  }\n}\n"
         },
         {
           "type": "text",
@@ -436,7 +436,7 @@
       "classes",
       "lifecycle"
     ],
-    "updatedAt": "2026-01-31",
+    "updatedAt": "2026-12-27",
     "companies": [
       "apple",
       "zalando",
@@ -2390,7 +2390,7 @@
             ],
             [
               "Arrow function with braces but no return",
-              "Component returns <code>undefined</code> → “Nothing was returned from render”",
+              "Component returns <code>undefined</code>: since React 18 it renders nothing, without an error (React 17 threw “Nothing was returned from render”)",
               "Use <code>() => ( ... )</code> or add <code>return</code>"
             ],
             [
@@ -2489,7 +2489,7 @@
       "jsx",
       "best-practices"
     ],
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Conditional Rendering in React: Patterns and Pitfalls",
       "description": "React conditional rendering uses if statements, ternaries, or && to show different UI based on state and props."
@@ -3394,7 +3394,7 @@
         },
         {
           "type": "text",
-          "text": "<strong>Overview</strong><br><br><code>useMemo()</code> and <code>useCallback()</code> help improve performance by caching results or function references between re-renders. React components re-render when their props or state change, and these hooks prevent expensive re-computations or re-creations that could slow the app down."
+          "text": "<strong>Overview</strong><br><br><code>useMemo()</code> and <code>useCallback()</code> help improve performance by caching results or function references between re-renders. React components re-render when their state or a context they read changes, or when their parent re-renders, and these hooks prevent expensive re-computations or re-creations that could slow the app down."
         },
         {
           "type": "list",

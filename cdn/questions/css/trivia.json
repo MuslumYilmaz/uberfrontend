@@ -2014,8 +2014,8 @@
             ],
             [
               "resolution",
-              "@media (min-resolution: 300dpi)",
-              "Targets high-resolution (Retina) displays."
+              "@media (min-resolution: 2dppx)",
+              "Targets high-resolution (Retina) displays, with at least 2 device pixels per CSS pixel."
             ]
           ],
           "caption": "Common media query conditions"
@@ -2052,7 +2052,7 @@
       "basics",
       "media-queries"
     ],
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "How do you make an element responsive in CSS?",
       "description": "Make an element responsive with fluid units, flexible layouts, and min/max constraints so it adapts across different screen sizes."
@@ -2143,7 +2143,7 @@
         },
         {
           "type": "text",
-          "text": "<strong>Nested compounding trap</strong><br>If the parent card bumps its font size from <code>1rem</code> to <code>1.25rem</code>, any child spacing defined in <code>em</code> can grow twice in practice: once because the parent text got larger, and again because the child's own <code>em</code>-based padding is tied to that larger local font size. That surprises teams who expected only text to grow."
+          "text": "<strong>Nested compounding trap</strong><br><code>em</code> font sizes multiply at every level. With <code>.item { font-size: 1.25em; }</code>, an item inside another item gets <code>1.25 × 1.25 = 1.5625</code> times the text size outside them, and its <code>em</code> padding grows with it. Spacing also follows a change further up: when the parent card goes from <code>1rem</code> to <code>1.25rem</code>, child padding set in <code>em</code> grows by the same 25% as the text. That surprises teams who expected only text to grow."
         },
         {
           "type": "text",
@@ -2172,7 +2172,7 @@
       "typography",
       "basics"
     ],
-    "updatedAt": "2026-04-11",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "em vs rem vs percent vs px: what is the difference?",
       "description": "Compare rem, em, percent, and px with concrete layout examples, the nested em compounding pitfall, and the key difference between parent-relative percent sizing and root-relative rem sizing."

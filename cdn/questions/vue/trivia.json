@@ -4923,7 +4923,7 @@
               "DOM stays in place, only data changes → state mismatch"
             ],
             [
-              "Edit inputs in a list",
+              "Type into inputs without <code>v-model</code>",
               "Each input keeps its own value",
               "Values appear to jump to other rows"
             ]
@@ -4937,11 +4937,11 @@
         {
           "type": "code",
           "language": "html",
-          "code": "<div v-for=\"(user, i) in users\" :key=\"i\">\n  <input v-model=\"user.name\" />\n</div>\n\n<button @click=\"users.unshift({ name: '' })\">Add to top</button>"
+          "code": "<div v-for=\"(user, i) in users\" :key=\"i\">\n  {{ user.name }} <input placeholder=\"Note\" />\n</div>\n\n<button @click=\"users.unshift({ name: 'Zoe' })\">Add to top</button>"
         },
         {
           "type": "text",
-          "text": "When you click the button, <strong>the text you typed appears to move to a different row</strong>. Vue reused DOM nodes by position, not by identity."
+          "text": "Type a note next to the first user, then click the button: <strong>the text you typed now stands next to Zoe</strong>, the new first user. Vue reused DOM nodes by position, not by identity.<br><br>An input with <code>v-model=\"user.name\"</code> hides the problem, because Vue writes the value of each row from the data. Focus, unbound fields and the state of child components still end up on the wrong row."
         },
         {
           "type": "text",

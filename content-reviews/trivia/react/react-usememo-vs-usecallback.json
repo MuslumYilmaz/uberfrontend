@@ -116,7 +116,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "React components re-render when their props or state change, and these hooks prevent expensive re-computations or re-creations that could slow the app down."
+          "React components re-render when their state or a context they read changes, or when their parent re-renders, and these hooks prevent expensive re-computations or re-creations that could slow the app down."
         ],
         "followUpConfusion": [
           "Both hooks should be used selectively. Overusing them can make code complex without significant performance gain."

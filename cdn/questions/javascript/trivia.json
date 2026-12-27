@@ -3717,7 +3717,7 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Cookies</strong>\n\n- Can be read by both the browser and the server.\n- Often used for authentication tokens or session IDs.\n- Sent automatically with requests to matching domains.\n\n```javascript\ndocument.cookie = 'theme=dark; expires=Fri, 31 Dec 2025 23:59:59 GMT; path=/';\n```"
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Cookies</strong>\n\n- Can be read by both the browser and the server.\n- Often used for authentication tokens or session IDs.\n- Sent automatically with requests to matching domains.\n\n```javascript\n// max-age is in seconds: this cookie lives for one year\ndocument.cookie = 'theme=dark; max-age=31536000; path=/';\n```"
         },
         {
           "type": "text",
@@ -3746,7 +3746,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "localStorage vs sessionStorage vs Cookies: Differences",
       "description": "The difference between localStorage, sessionStorage and cookies: who can read them, how long they live, size limits, and which one to use for auth."
@@ -3874,7 +3874,7 @@
         {
           "type": "code",
           "language": "http",
-          "code": "Set-Cookie: theme=dark; Max-Age=2592000; Path=/; SameSite=Lax\nSet-Cookie: promo=on; Expires=Wed, 31 Dec 2026 23:59:59 GMT; Path=/"
+          "code": "Set-Cookie: theme=dark; Max-Age=2592000; Path=/; SameSite=Lax\nSet-Cookie: promo=on; Expires=Tue, 31 Dec 2030 23:59:59 GMT; Path=/"
         },
         {
           "type": "text",
@@ -3993,7 +3993,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Cookie options for auth: SameSite, Secure, HttpOnly, host-only scope",
       "description": "Learn how cookie attributes affect auth hardening, host-only vs Domain scope, cross-site widgets, SameSite defaults, and server-side Set-Cookie decisions."
@@ -5562,7 +5562,7 @@
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Without destructuring\nconst user = { name: 'Alice', age: 25, city: 'Paris' };\nconst name = user.name;\nconst age = user.age;\n\n// With destructuring\nconst { name, age } = user;\n\nconsole.log(name); // 'Alice'\nconsole.log(age);  // 25"
+          "code": "const user = { name: 'Alice', age: 25, city: 'Paris' };\n\n// Without destructuring\nconst userName = user.name;\nconst userAge = user.age;\n\n// With destructuring\nconst { name, age } = user;\n\nconsole.log(name); // 'Alice'\nconsole.log(age);  // 25"
         },
         {
           "type": "text",
@@ -5638,7 +5638,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "JavaScript object destructuring: defaults, renaming, and mistakes",
       "description": "Learn how destructuring works, where nested access and defaults break down, and which common mistakes cause production bugs."
@@ -9812,8 +9812,8 @@
           "text": "<strong>First implementation decision</strong><br><br>If the most recent item should come out first, use stack semantics. If work must leave in submission order, use queue semantics. After that, decide whether a tiny demo can live with plain array methods or whether a real queue needs a head index or two-stack design to keep dequeue cheap.<br><br><strong>Implementation trap</strong><br>A queue written as <code>items.push(v)</code> plus <code>items.shift()</code> is easy to explain, but it is usually the wrong default once the queue grows or runs in a hot path."
         },
         {
-          "type": "table",
-          "title": "Order and dequeue cost",
+          "type": "list",
+          "caption": "Order and dequeue cost",
           "columns": [
             "Structure",
             "Order",
@@ -9890,7 +9890,7 @@
       "rereadPrompt": "Not quite. The key decision is access order: a queue is FIFO, so it matches job processing in submission order. For larger workloads, avoid paying `shift()` reindexing cost on every dequeue and use a head index or two-stack queue instead."
     },
     "access": "free",
-    "updatedAt": "2026-04-19",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Stack vs queue in JavaScript: what is the difference?",
       "description": "Choose a stack when the latest item should leave first. Choose a queue when order must stay FIFO, and avoid Array.shift() for larger JavaScript queues."
@@ -9928,8 +9928,8 @@
           "text": "<strong>Rules of thumb</strong><br><br>\n- Sequential steps add: O(n) + O(n) -> O(n).\n- Nested loops multiply: O(n) * O(n) -> O(n^2).\n- Drop constants/lower-order terms: O(3n + 10) -> O(n).\n- Log base does not matter in Big-O."
         },
         {
-          "type": "table",
-          "title": "Common time complexities",
+          "type": "list",
+          "caption": "Common time complexities",
           "columns": [
             "Big-O",
             "Name",
@@ -10017,7 +10017,7 @@
       "rereadPrompt": "Not quite. Big-O is about how work grows with input size, not just how fast the code feels on a small sample. Nested loops over the same collection often mean quadratic behavior, which is exactly why performance collapses as the dataset grows."
     },
     "access": "free",
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-27",
     "seo": {
       "title": "Big O in JavaScript interviews: scaling trade-offs, hidden costs",
       "description": "Learn Big O through the performance-decision lens: how growth rate shapes scalability, where hidden constants still matter, and which common complexity mistakes confuse interviews."

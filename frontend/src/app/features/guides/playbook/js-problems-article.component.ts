@@ -561,6 +561,9 @@ return function debounced(this: unknown, ...args: unknown[]) &#123;
       <pre><code>const results = new Array(inputs.length);
 let settled = 0;
 
+// Without inputs nothing below would ever resolve the promise.
+if (inputs.length === 0) resolve(results);
+
 inputs.forEach((input, index) =&gt; &#123;
   Promise.resolve(input).then((value) =&gt; &#123;
     results[index] = value;

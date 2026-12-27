@@ -1587,7 +1587,7 @@ function onInput(value) {
             'Why is index as key risky?',
           ],
           answerSkeleton: [
-            'A component re-renders when its props, state, or context change; React builds a new tree and reconciles against the previous one.',
+            'A component re-renders when its state or a context it reads changes, or when its parent re-renders, even with the same props; React builds a new tree and reconciles against the previous one.',
             'Keys preserve element identity across renders; incorrect keys can cause wrong reuse and state leakage between items.',
           ],
           traps: [
@@ -2735,7 +2735,7 @@ function onInput(value) {
           {
             id: 'react-faq-rerender-keys',
             q: 'What React rendering and performance topics matter most?',
-            a: 'Focus on rerender triggers, reconciliation, keys, Context fan-out, memoization trade-offs, and profiling language. Components rerender when props, state, or consumed context change, but DOM work still depends on reconciliation. Keys define identity across renders; unstable keys can move state to the wrong row. <strong>Practical rule:</strong> if order can change, use stable IDs and test reorder/insert/delete explicitly. <strong>Where to practice in FrontendAtlas:</strong> <code>/react/trivia/react-keys-in-lists</code>, <code>/react/trivia/react-component-rerendering</code>, <code>/react/coding/react-transfer-list</code>.',
+            a: 'Focus on rerender triggers, reconciliation, keys, Context fan-out, memoization trade-offs, and profiling language. Components rerender when their state or a consumed context changes, or when their parent rerenders, but DOM work still depends on reconciliation. Keys define identity across renders; unstable keys can move state to the wrong row. <strong>Practical rule:</strong> if order can change, use stable IDs and test reorder/insert/delete explicitly. <strong>Where to practice in FrontendAtlas:</strong> <code>/react/trivia/react-keys-in-lists</code>, <code>/react/trivia/react-component-rerendering</code>, <code>/react/coding/react-transfer-list</code>.',
           },
           {
             id: 'react-faq-memoization',
