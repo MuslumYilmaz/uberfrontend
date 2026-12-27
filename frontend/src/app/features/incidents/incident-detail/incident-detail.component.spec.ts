@@ -603,6 +603,7 @@ describe('IncidentDetailComponent', () => {
       .find((button) => (button.textContent || '').includes('Begin simulator')) as HTMLButtonElement;
     startButton.click();
     fixture.detectChanges();
+    scrollSpy.calls.reset(); // opening the first question may scroll to it
 
     const option = fixture.nativeElement.querySelector('[data-testid="incident-option-root-cause-correct"]') as HTMLButtonElement;
     option.click();
@@ -625,6 +626,32 @@ describe('IncidentDetailComponent', () => {
     expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
     const scrolledElement = scrollSpy.calls.mostRecent().object as HTMLElement;
     expect(scrolledElement.getAttribute('data-testid')).toBe('incident-feedback-root-cause');
+  });
+
+  it('brings a newly opened step into view only when it starts outside the window', async () => {
+    routeData$.next({ incidentDetail: resolvedDetail });
+    const scrolled: string[] = [];
+    spyOn(HTMLElement.prototype, 'scrollIntoView').and.callFake(function (this: HTMLElement) {
+      scrolled.push(this.getAttribute('data-testid') ?? '');
+    });
+    let top = 0;
+    spyOn(HTMLElement.prototype, 'getBoundingClientRect').and.callFake(() => new DOMRect(0, top, 300, 400));
+
+    const fixture = TestBed.createComponent(IncidentDetailComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(scrolled).withContext('opening the page').toEqual([]);
+
+    top = -900; // read to the end of the overview, then pressed the button under it
+    fixture.componentInstance.startIncident();
+    fixture.detectChanges();
+    expect(scrolled).toEqual(['incident-stage-root-cause']);
+
+    top = 120;
+    fixture.componentInstance.previousStep();
+    fixture.detectChanges();
+    expect(scrolled).withContext('the card is already in view').toEqual(['incident-stage-root-cause']);
   });
 
   it('publishes LearningResource schema through seo tags', async () => {

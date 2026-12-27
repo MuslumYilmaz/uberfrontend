@@ -736,11 +736,15 @@
 }
 
 .sd-table table {
-  min-width: max(100%, 640px);
-  max-width: none;
-  width: max-content;
+  width: 100%;
   border-collapse: collapse;
   table-layout: auto;
+}
+
+/* Cells wrap and keep room for a few words; a table with more columns than fit scrolls sideways. */
+.sd-table th,
+.sd-table td {
+  min-width: 9rem;
 }
 
 .sd-table th {
@@ -1289,16 +1293,6 @@
   }
   .sd-column{
     flex-basis: auto;
-  }
-  .sd-table table{
-    min-width: max(100%, 720px);
-  }
-  .sd-table th,
-  .sd-table td{
-    min-width: 12rem;
-    white-space: nowrap;
-    overflow-wrap: normal;
-    word-break: normal;
   }
   .sd-code{
     min-width: 0;

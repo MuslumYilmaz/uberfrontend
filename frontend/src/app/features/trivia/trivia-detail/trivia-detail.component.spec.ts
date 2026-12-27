@@ -521,6 +521,11 @@ describe('TriviaDetailComponent', () => {
         .toBe('<p>Keep <code class="inline-code">&lt;h1&gt;</code> single and <code class="inline-code">**bold**</code> literal.</p>');
     });
 
+    it('shows code inside code instead of the name it keeps for it', () => {
+      expect(md('Example: `<code>&lt;img alt=""&gt;</code>`'))
+        .toBe('<p>Example: <code class="inline-code"><code>&lt;img alt=""&gt;</code></code></p>');
+    });
+
     it('treats <br> before a word as a line break and a named <br> as text', () => {
       expect(md('<strong>Model</strong><br><br>For a typical run')).toBe('<p><strong>Model</strong><br><br>For a typical run</p>');
       expect(md('Use the <br> tag sparingly')).toBe('<p>Use the <code class="inline-code">&lt;br&gt;</code> tag sparingly</p>');
