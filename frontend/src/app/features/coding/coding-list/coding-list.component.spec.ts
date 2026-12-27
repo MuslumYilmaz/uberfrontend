@@ -942,6 +942,14 @@ describe('CodingListComponent', () => {
       });
     });
 
+    it('leave a bare /coding without filters alone: navigating to the same address would scroll it to the top', async () => {
+      const none = { ...left, searchTerm: '', diffs: [], impTiers: [], selectedTags: [], selectedTech: null, selectedKind: 'coding' };
+      let navigate!: jasmine.Spy;
+      await createComponent({ queryParams: {}, savedState: { tech: none }, beforeCreate: () => { navigate = spyOnNavigate(); } });
+
+      expect(navigate).not.toHaveBeenCalled();
+    });
+
     it('come back whole with the address the list had, such as after a reload', async () => {
       const fixture = await createComponent({
         queryParams: { tech: 'javascript', kind: 'trivia', q: 'primitives references', diff: 'hard', imp: 'low' },

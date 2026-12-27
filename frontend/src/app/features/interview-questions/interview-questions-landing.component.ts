@@ -5671,7 +5671,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const view = this.document.defaultView;
     if (view) {
-      view.history.replaceState(null, '', `${view.location.pathname}${view.location.search}#${targetId}`);
+      view.history.replaceState(view.history.state, '', `${view.location.pathname}${view.location.search}#${targetId}`);
     }
   }
 

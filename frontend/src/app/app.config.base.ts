@@ -31,9 +31,10 @@ export const appConfig: ApplicationConfig = {
         onSameUrlNavigation: 'ignore',
         paramsInheritanceStrategy: 'always',
       }),
-      // Smooth scrolling and position restoration
+      // Back and Forward return to the place the reader left (ScrollReturnService waits for lists that load late);
+      // every other navigation starts at the top.
       withInMemoryScrolling({
-        scrollPositionRestoration: 'top',
+        scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
       }),
     ),

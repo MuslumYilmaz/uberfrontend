@@ -1887,12 +1887,16 @@ export class CodingListComponent implements OnInit, OnDestroy {
           imp: imps.length ? imps.join(',') : null,
           access: this.freeOnly$.value ? 'free' : null,
         };
-        this.router.navigate([], {
-          relativeTo: this.route,
-          queryParams,
-          queryParamsHandling: 'merge',
-          replaceUrl: true,
-        });
+        // Without filters it is the address already. The router scrolls to the top for that too, so Back to a bare
+        // /coding would lose the reader's place.
+        if (Object.values(queryParams).some((value) => value !== null)) {
+          this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams,
+            queryParamsHandling: 'merge',
+            replaceUrl: true,
+          });
+        }
       }
     }
 
@@ -2321,7 +2325,8 @@ export class CodingListComponent implements OnInit, OnDestroy {
     }
 
     const qs = url.searchParams.toString();
-    this.location.replaceState(`${url.pathname}${qs ? `?${qs}` : ''}${url.hash}`);
+    // With the entry's state: without it the router cannot bring the reader back to this place in the list.
+    this.location.replaceState(`${url.pathname}${qs ? `?${qs}` : ''}${url.hash}`, '', this.location.getState());
   }
 
   tabsQueryParams(): Record<string, any> {

@@ -1679,7 +1679,7 @@ export const APP_ROUTER_PROVIDERS = [
       paramsInheritanceStrategy: 'always',
     }),
     withInMemoryScrolling({
-      scrollPositionRestoration: 'top',
+      scrollPositionRestoration: 'enabled',
       anchorScrolling: 'enabled',      // 👈 enable fragment scrolling
     }),
   ),

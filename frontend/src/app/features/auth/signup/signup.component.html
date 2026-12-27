@@ -43,7 +43,7 @@
         <span class="line"></span>
       </div>
 
-      <form *ngIf="!accountCreated" [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <form *ngIf="!accountCreated" method="post" [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
         <label class="field">
           <span>Email</span>
           <input id="signup-email" name="email" data-testid="signup-email" formControlName="email" type="email"

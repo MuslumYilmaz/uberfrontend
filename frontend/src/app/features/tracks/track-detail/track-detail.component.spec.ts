@@ -13,7 +13,7 @@ describe('TrackDetailComponent SEO', () => {
     questions.getById.and.returnValue(of(null));
     questions.loadSystemDesign.and.returnValue(of([]));
     const seo = jasmine.createSpyObj('SeoService', ['updateTags']);
-    const location = jasmine.createSpyObj('Location', ['path', 'replaceState']);
+    const location = jasmine.createSpyObj('Location', ['path', 'replaceState', 'getState']);
     const trackState = jasmine.createSpyObj('TrackDetailStateService', ['get', 'set']);
     const progress = jasmine.createSpyObj('UserProgressService', ['isSolved']);
 

@@ -6,6 +6,7 @@ import { PUBLIC_EDITORIAL_BYLINE, publicEditorialAuthorSchema, publicEditorialEd
 import { EssentialQuestionsResolved, EssentialResolvedItem, EssentialSection, EssentialTier } from '../../core/models/essential-questions.model';
 import { isQuestionLockedForTier } from '../../core/models/question.model';
 import { AuthService } from '../../core/services/auth.service';
+import { keepWithHistoryEntry } from '../../core/utils/history-entry.util';
 import { SeoMeta, SeoService } from '../../core/services/seo.service';
 import { UserProgressService } from '../../core/services/user-progress.service';
 import {
@@ -203,7 +204,12 @@ export class EssentialQuestionsComponent implements OnInit {
     private readonly progress: UserProgressService,
     private readonly seo: SeoService,
     private readonly router: Router,
-  ) {}
+  ) {
+    keepWithHistoryEntry('essentialFilters', () => ({ section: this.section(), tier: this.tier() }), (saved) => {
+      this.section.set(this.sectionOptions.find((option) => option.key === saved.section)?.key ?? 'all');
+      this.tier.set(this.tierOptions.find((option) => option.key === saved.tier)?.key ?? 'all');
+    });
+  }
 
   ngOnInit(): void {
     const resolved = this.route.snapshot.data['essentialQuestions'] as EssentialQuestionsResolved | undefined;

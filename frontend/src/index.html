@@ -25,6 +25,34 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon-logo.png" />
   <link rel="icon" type="image/svg+xml" href="assets/images/frontend-atlas-logo.svg" />
   <script src="assets/deployment-config.js"></script>
+  <script>
+    // Keeps what is typed and pressed until the app runs (EarlyInputService). A form must not send itself before that:
+    // its fields would end up in the address.
+    (function () {
+      var early = window.__faEarlyInput = { fields: [], press: null, live: [], stop: stop };
+      function waits(node) { return !early.live.some(function (part) { return part.contains(node); }); }
+      function onInput(event) {
+        var field = event.target;
+        if (!waits(field)) return;
+        early.fields = early.fields.filter(function (entry) { return entry.field !== field; });
+        early.fields.push({ field: field, value: field.value, checked: field.checked });
+      }
+      function onClick(event) {
+        var target = event.target;
+        early.press = waits(target) && !target.closest('a[href]') && target.closest('button,[role=button],[role=tab]')
+          ? { target: target, at: Date.now() } : null;
+      }
+      function onSubmit(event) { if (waits(event.target)) event.preventDefault(); }
+      function stop() {
+        document.removeEventListener('input', onInput, true);
+        document.removeEventListener('click', onClick, true);
+        document.removeEventListener('submit', onSubmit, true);
+      }
+      document.addEventListener('input', onInput, true);
+      document.addEventListener('click', onClick, true);
+      document.addEventListener('submit', onSubmit, true);
+    })();
+  </script>
 
 </head>
 

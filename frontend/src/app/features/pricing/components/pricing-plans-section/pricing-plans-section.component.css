@@ -736,7 +736,7 @@
   line-height: 1.45;
 }
 
-.pr-faq{ margin-top: 22px; }
+.pr-faq{ margin-top: 22px; scroll-margin-top: calc(var(--app-safe-top, 56px) + 16px); }
 
 .faq-list{
   display: grid;

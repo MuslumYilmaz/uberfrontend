@@ -451,7 +451,7 @@ export class TrackDetailComponent implements OnInit, OnDestroy {
     setOrDelete('sort', sort === 'diff-asc' ? null : sort);
 
     const qs = url.searchParams.toString();
-    this.location.replaceState(`${url.pathname}${qs ? `?${qs}` : ''}${url.hash}`);
+    this.replaceAddress(`${url.pathname}${qs ? `?${qs}` : ''}${url.hash}`);
     this.persistFilters();
   }
 
@@ -459,7 +459,12 @@ export class TrackDetailComponent implements OnInit, OnDestroy {
     const url = new URL(window.location.href);
     ['q', 'kind', 'tech', 'diff', 'imp', 'sort'].forEach((key) => url.searchParams.delete(key));
     const qs = url.searchParams.toString();
-    this.location.replaceState(`${url.pathname}${qs ? `?${qs}` : ''}${url.hash}`);
+    this.replaceAddress(`${url.pathname}${qs ? `?${qs}` : ''}${url.hash}`);
+  }
+
+  /** Keeps the entry's state: without it the router cannot bring the reader back to this place in the track. */
+  private replaceAddress(path: string): void {
+    this.location.replaceState(path, '', this.location.getState());
   }
 
   startPractice(items: TrackItem[]): void {

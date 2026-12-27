@@ -489,7 +489,7 @@
   display: grid;
   gap: 16px;
   padding: 18px;
-  scroll-margin-top: 16px;
+  scroll-margin-top: calc(var(--app-safe-top, 56px) + 16px);
 }
 
 .sd-bank__head {

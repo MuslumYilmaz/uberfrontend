@@ -179,6 +179,25 @@ describe('AppComponent', () => {
         expect(navigate).not.toHaveBeenCalled();
       });
 
+      it('that name their page stay on it, and links to a section of another page leave', () => {
+        link.setAttribute('href', '/#target-section');
+        expect(click().defaultPrevented).toBeTrue();
+        expect(TestBed.inject(Router).serializeUrl(navigate.calls.mostRecent().args[0])).toBe('/#target-section');
+
+        navigate.calls.reset();
+        link.setAttribute('href', '/pricing#faq');
+        click();
+        expect(navigate).not.toHaveBeenCalled();
+      });
+
+      it('get the path of the page before a reader opens them in a new tab or copies them', () => {
+        for (const reach of [new MouseEvent('pointerdown', { bubbles: true, button: 2 }), new FocusEvent('focusin', { bubbles: true })]) {
+          link.setAttribute('href', '#target-section');
+          link.dispatchEvent(reach);
+          expect(link.getAttribute('href')).withContext(reach.type).toBe('/#target-section');
+        }
+      });
+
       it('stop listening when the shell is destroyed', () => {
         fixture.destroy();
         click();

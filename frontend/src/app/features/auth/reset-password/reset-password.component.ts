@@ -29,7 +29,7 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
             This reset link is missing or no longer available.
           </p>
 
-          <form *ngIf="token && !success" [formGroup]="form" (ngSubmit)="submit()" class="recovery-form" novalidate>
+          <form *ngIf="token && !success" method="post" [formGroup]="form" (ngSubmit)="submit()" class="recovery-form" novalidate>
             <label class="recovery-field" for="reset-password-password">New password</label>
             <input
               id="reset-password-password"

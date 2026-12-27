@@ -6,6 +6,7 @@ import { IncidentListItem, IncidentTech } from '../../core/models/incident.model
 import { IncidentListResolved } from '../../core/resolvers/incident.resolver';
 import { IncidentProgressService } from '../../core/services/incident-progress.service';
 import { SeoService } from '../../core/services/seo.service';
+import { keepWithHistoryEntry } from '../../core/utils/history-entry.util';
 import { InlineCodeComponent } from '../../shared/ui/inline-code/inline-code.component';
 
 type IncidentFilterValue = 'all' | IncidentTech;
@@ -98,6 +99,10 @@ export class IncidentListComponent {
 
   constructor() {
     this.publishSeo();
+    keepWithHistoryEntry('incidentFilters', () => ({ search: this.searchTerm(), tech: this.techFilter() }), (saved) => {
+      if (typeof saved.search === 'string') this.searchTerm.set(saved.search);
+      this.techFilter.set(this.techFilters().find((option) => option.value === saved.tech)?.value ?? 'all');
+    });
   }
 
   setSearchTerm(value: string): void {

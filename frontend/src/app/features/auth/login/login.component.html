@@ -26,7 +26,7 @@
         <span class="line"></span>
       </div>
 
-      <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <form method="post" [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
         <label class="field">
           <span>Email or username</span>
           <input id="login-email" name="username" data-testid="login-email" formControlName="email" type="text"
