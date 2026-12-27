@@ -1,9 +1,9 @@
 import { DOCUMENT, Injectable, NgZone, inject } from '@angular/core';
 
-/** What the script in index.html keeps from the moment the page shows until the app runs. */
+/** What `assets/early-input.js` keeps from the moment the page shows until the app runs. */
 export type EarlyInput = {
-  /** The fields a reader changed, with what they entered. */
-  fields: { field: HTMLElement; value: string; checked?: boolean }[];
+  /** The fields a reader changed, with what they entered, and the sections (`details`) they opened or closed. */
+  fields: { field: HTMLElement; value?: string; checked?: boolean; open?: boolean }[];
   /** The button pressed last: one that is pressed again because nothing happened is still pressed once. */
   press: { target: Element; at: number } | null;
   /** The parts of the page that already answer by themselves. */
@@ -16,7 +16,8 @@ const PRESS_LIFETIME_MS = 10_000;
 
 /**
  * Hands over what a reader did on a prerendered page before the app ran, which on a slow phone takes seconds: the text
- * they typed, which hydration empties, and the last button they pressed. Links need no help, the browser follows them.
+ * they typed, which hydration empties, the sections they opened, which it closes, and the last button they pressed.
+ * Links need no help, the browser follows them.
  *
  * Angular's own event replay is not used. It repeats every press, so a menu tapped twice opens and closes; it waits for
  * all requests to end; handlers that call preventDefault() throw in it; and the first download has no room for it.
@@ -40,11 +41,18 @@ export class EarlyInputService {
 
     // After the render that called this: each event below brings its own.
     this.zone.runOutsideAngular(() => setTimeout(() => {
-      fields.forEach(({ field, value, checked }) => {
+      fields.forEach(({ field, value, checked, open }) => {
+        if (open !== undefined) {
+          const section = field as HTMLDetailsElement;
+          // A change tells the app by itself; a section that stands as the reader left it does not.
+          if (section.open === open) section.dispatchEvent(new Event('toggle'));
+          else section.open = open;
+          return;
+        }
         const input = field as HTMLInputElement;
         const toggle = input.type === 'checkbox' || input.type === 'radio';
         if (toggle) input.checked = checked === true;
-        else input.value = value;
+        else input.value = value ?? '';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         if (toggle || field.tagName === 'SELECT') input.dispatchEvent(new Event('change', { bubbles: true }));
       });

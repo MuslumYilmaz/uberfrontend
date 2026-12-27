@@ -59,6 +59,19 @@ describe('ScrollReturnService', () => {
     expect(scrollTo).not.toHaveBeenCalled();
   });
 
+  it('gives the browser its own restoration back while another document is open', () => {
+    const before = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    window.dispatchEvent(new PageTransitionEvent('pagehide'));
+    expect(history.scrollRestoration).toBe('auto');
+    // A first show is no return.
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }));
+    expect(history.scrollRestoration).toBe('auto');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    expect(history.scrollRestoration).toBe('manual');
+    history.scrollRestoration = before;
+  });
+
   it('leaves new visits and returns to the top alone', async () => {
     arrive(null);
     await grow();

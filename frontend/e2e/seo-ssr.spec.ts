@@ -4865,7 +4865,36 @@ test.describe('seo-ssr', () => {
     }
   });
 
-  test('what a reader does before the app runs is kept: a menu opens, a search filters, a form is sent once and never through the address', async ({ browser }) => {
+  test('Back returns to a row that was opened while the list was still starting', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    // Opens the row the moment the router has turned the browser's own scroll restoration off. No row answers by then,
+    // so the browser follows the link itself and Back loads the list anew.
+    await page.addInitScript(() => {
+      const own = Object.getOwnPropertyDescriptor(History.prototype, 'scrollRestoration')!;
+      Object.defineProperty(History.prototype, 'scrollRestoration', {
+        ...own,
+        set(mode: ScrollRestoration) {
+          own.set!.call(this, mode);
+          if (mode !== 'manual' || sessionStorage.getItem('left')) return;
+          const row = document.querySelectorAll<HTMLElement>('[data-testid^="question-card-"]')[40];
+          row.scrollIntoView({ block: 'center', behavior: 'instant' });
+          sessionStorage.setItem('left', String(window.scrollY));
+          row.click();
+        },
+      });
+    });
+    await page.goto('/coding', { waitUntil: 'commit' });
+    await expect(page).not.toHaveURL(/\/coding$/);
+    await page.waitForLoadState('load');
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/coding$/);
+    const left = await page.evaluate(() => Number(sessionStorage.getItem('left')));
+    expect(left).toBeGreaterThan(1000);
+    await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - left), 'back at the row').toBeLessThan(5);
+  });
+
+  test('what a reader does before the app runs is kept: a menu opens, a search filters, a section stays open, a form is sent once and never through the address', async ({ browser }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const logins: string[] = [];
@@ -4906,6 +4935,16 @@ test.describe('seo-ssr', () => {
     await expect(cards.first()).toContainText(/debounc/i);
     await expect(search.page.getByTestId('coding-list-search')).toHaveValue('debounce');
     await search.page.close();
+
+    const answer = await show('/system-design/notification-toast-system');
+    const section = answer.page.locator('details.sd-section').nth(1);
+    await section.locator(':scope > summary').tap();
+    await expect(section).toHaveAttribute('open', '');
+    answer.run();
+    await answer.page.waitForFunction(() => (window as any).__faEarlyInput.live.includes(document.documentElement));
+    await answer.page.waitForTimeout(300);
+    await expect(section, 'hydration closes it, the reader opened it').toHaveAttribute('open', '');
+    await answer.page.close();
 
     const login = await show('/auth/login');
     await login.page.getByTestId('login-email').fill('reader@example.test');

@@ -7,7 +7,7 @@ describe('EarlyInputService', () => {
   let early: EarlyInput;
   let events: string[];
 
-  /** The service reads what the script in index.html kept when it is created. */
+  /** The service reads what `assets/early-input.js` kept when it is created. */
   function createService(): EarlyInputService {
     page.__faEarlyInput = early;
     return TestBed.inject(EarlyInputService);
@@ -50,6 +50,21 @@ describe('EarlyInputService', () => {
     expect(find<HTMLInputElement>('.easy').checked).toBeTrue();
     expect(find<HTMLSelectElement>('select').value).toBe('b');
     expect(events).toEqual(['input search', 'input easy', 'change easy', 'input select', 'change select']);
+  });
+
+  it('leaves the sections as the reader left them, and tells the app about each', async () => {
+    find('main').innerHTML = '<details class="closed-again"></details><details class="kept" open></details>';
+    host.addEventListener('toggle', (event) => events.push(`toggle ${(event.target as HTMLElement).className}`), true);
+    early.fields = [{ field: find('.closed-again'), open: true }, { field: find('.kept'), open: true }];
+    await settle();
+    events.length = 0;
+    createService().handOver(find('main'));
+    await settle();
+    await settle();
+
+    expect(find<HTMLDetailsElement>('.closed-again').open).toBeTrue();
+    expect(find<HTMLDetailsElement>('.kept').open).toBeTrue();
+    expect(events.sort()).toEqual(['toggle closed-again', 'toggle kept']);
   });
 
   it('enters the text before it presses the button, so a form is sent with what was typed', async () => {
