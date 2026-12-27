@@ -2061,7 +2061,7 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-points-into-formation', premium: true, fixture: 'react-points-into-formation-last-arrival-not-read-out.tsx', file: 'src/DroneShow.tsx', fails: ['drone-show-status'] },
   { framework: 'react', id: 'react-points-into-formation', premium: true, fixture: 'react-points-into-formation-tick-on-its-way-comes-after-pause.tsx', file: 'src/DroneShow.tsx', fails: ['drone-show-pause'] },
   { framework: 'react', id: 'react-points-into-formation', premium: true, fixture: 'react-points-into-formation-status-line-is-replaced.tsx', file: 'src/DroneShow.tsx', fails: ['drone-show-status'] },
-  { framework: 'react', id: 'react-points-into-formation', fixture: 'react-points-into-formation-last-sentence-in-a-new-line.tsx', file: 'src/DroneShow.tsx', fails: ['drone-show-status'] },
+  { framework: 'react', id: 'react-points-into-formation', premium: true, fixture: 'react-points-into-formation-last-sentence-in-a-new-line.tsx', file: 'src/DroneShow.tsx', fails: ['drone-show-status'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();
