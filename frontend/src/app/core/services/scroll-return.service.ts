@@ -1,6 +1,6 @@
 import { ViewportScroller } from '@angular/common';
 import { DOCUMENT, Injectable, NgZone, inject } from '@angular/core';
-import { NavigationStart, Router, Scroll } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router, Scroll } from '@angular/router';
 
 /** How long a page may take to reach the height it had when the reader left it. */
 const SETTLE_MS = 4000;
@@ -13,7 +13,9 @@ const READER_INPUT = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
  * This holds the position while the page grows, until the reader moves it, leaves, or the time is up.
  *
  * A page that is left for another document (a reload, a payment, a row pressed before the app answers) gets the
- * browser's own restoration back, which the router turns off.
+ * browser's own restoration back, which the router turns off. The router remembers a position under the number of a
+ * navigation, and counts from 1 again in each document, so an entry from before a reload has the number of another
+ * page: it opens at its top, or at its section.
  */
 @Injectable({ providedIn: 'root' })
 export class ScrollReturnService {
@@ -22,15 +24,27 @@ export class ScrollReturnService {
   private readonly doc = inject(DOCUMENT);
   private readonly scroller = inject(ViewportScroller);
   private release: (() => void) | null = null;
+  /** Marks the history entries that this document makes. */
+  private readonly visit = Math.random();
+  /** Whether Back or Forward opens such an entry. */
+  private known = false;
 
   /** Starts listening. Returns the function that stops it. */
   start(): () => void {
-    const events = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationStart) this.letGo();
-      // Only Back and Forward carry a position.
-      else if (event instanceof Scroll && event.position) this.hold(event.position[1]);
-    });
     const view = this.doc.defaultView;
+    const events = this.router.events.subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        this.letGo();
+        this.known = event.restoredState?.['visit'] === this.visit;
+      } else if (event instanceof NavigationEnd) {
+        view?.history.replaceState({ ...view.history.state, visit: this.visit }, '');
+      } else if (event instanceof Scroll && event.position) {
+        // Only Back and Forward carry a position.
+        if (this.known) this.hold(event.position[1]);
+        // The router scrolls right after this event.
+        else queueMicrotask(() => this.toTop(event.anchor));
+      }
+    });
     const onLeave = () => this.scroller.setHistoryScrollRestoration('auto');
     // The browser may bring the page back as it was, with the app still running.
     const onReturn = (event: PageTransitionEvent) => {
@@ -49,6 +63,11 @@ export class ScrollReturnService {
   private letGo(): void {
     this.release?.();
     this.release = null;
+  }
+
+  private toTop(section: string | null): void {
+    if (section) this.scroller.scrollToAnchor(section);
+    else this.scroller.scrollToPosition([0, 0], { behavior: 'instant' });
   }
 
   private hold(top: number): void {

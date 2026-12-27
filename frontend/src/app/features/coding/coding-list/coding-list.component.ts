@@ -2373,19 +2373,23 @@ export class CodingListComponent implements OnInit, OnDestroy {
     this.selectedCategory$.next(next);
     this.debug('toggleCategory', { key, next });
 
+    if (next === 'system') {
+      this.selectedKind$.next('coding');
+    }
+
     if (this.source === 'global-coding') {
+      // The address as it stands: the router does not know the filters in it (see `replaceQueryParams`) and would drop
+      // them. Back from a task then finds an address that is not the one of this list.
+      const kind = this.selectedKind$.value;
       this.router.navigate([], {
         relativeTo: this.route,
         queryParams: {
+          ...(this.isBrowser ? Object.fromEntries(new URL(window.location.href).searchParams) : {}),
           view: 'formats',
-          category: next ?? null
+          category: next,
+          kind: kind === 'coding' ? null : kind,
         },
-        queryParamsHandling: 'merge',
       });
-    }
-
-    if (next === 'system') {
-      this.selectedKind$.next('coding');
     }
 
     this.saveFiltersTo(this.getActiveViewKey());

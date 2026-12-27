@@ -28,6 +28,17 @@ describe('coding list search', () => {
     expect(rank({ title: 'No Such Luck', description: 'A question.' }, '__no_such_question__')).toBe(-1);
   });
 
+  it('takes a single letter as a word of its own, unless it is the start of one still being typed', () => {
+    const linear = { title: 'Two Sum', description: 'Solve it in O(n) time.' };
+    const names = { title: 'Order the Names', description: 'Highest first.' };
+    expect(rank(linear, 'O(n)')).toBe(1);
+    expect(rank(linear, 'n sum')).toBe(2);
+    expect(rank(names, 'O(n)')).toBe(-1);
+    expect(rank(names, 'o names')).toBe(-1);
+    expect(rank({ title: 'Connect Four' }, 'C++')).toBe(-1);
+    expect(rank({ title: 'Connect Four' }, 'four c')).toBe(0);
+  });
+
   it('keeps matching signs as typed, and an empty search matches every task', () => {
     expect(rank({ title: 'Equality', description: 'Compare with === here.' }, '===')).toBe(1);
     expect(rank({ title: 'Equality', description: 'Compare values.' }, '===')).toBe(-1);

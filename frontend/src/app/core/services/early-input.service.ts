@@ -39,8 +39,9 @@ export class EarlyInputService {
     if (press) early.press = null;
     if (!fields.length && !press) return;
 
-    // After the render that called this: each event below brings its own.
-    this.zone.runOutsideAngular(() => setTimeout(() => {
+    // After the render that called this: each event below brings its own. But before the reader's next key, which the
+    // text below would write over.
+    this.zone.runOutsideAngular(() => queueMicrotask(() => {
       fields.forEach(({ field, value, checked, open }) => {
         if (open !== undefined) {
           const section = field as HTMLDetailsElement;

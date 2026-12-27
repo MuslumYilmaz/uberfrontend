@@ -4894,6 +4894,24 @@ test.describe('seo-ssr', () => {
     await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - left), 'back at the row').toBeLessThan(5);
   });
 
+  test('Back opens a page from before a reload at its top, not at the place of another page', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto('/incidents', { waitUntil: 'networkidle' });
+    const incident = page.locator('main a[href^="/incidents/"]').locator('visible=true').first();
+    await incident.click();
+    await expect(page).toHaveURL(/\/incidents\/[^/]+$/);
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.mouse.wheel(0, 900);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/incidents$/);
+    await expect(incident).toBeInViewport();
+    // A place that is kept would be held while the list loads.
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test('what a reader does before the app runs is kept: a menu opens, a search filters, a section stays open, a form is sent once and never through the address', async ({ browser }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

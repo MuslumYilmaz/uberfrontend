@@ -2071,6 +2071,29 @@ describe('CodingJsPanelComponent', () => {
       clearTestsDraft(storageKey);
     });
 
+    it('can go back to its starter too after the other language did', async () => {
+      const ownTs = 'export default function f(): string { return "mine in TypeScript"; }';
+      const before = await openTask();
+      type(before, own);
+      await before.setLanguage('ts');
+      type(before, ownTs);
+      await before.setLanguage('js');
+      before.ngOnDestroy();
+
+      const panel = await openTask();
+      expect([panel.jsLang(), showsBanner(panel)]).toEqual(['js', true]);
+      await panel.resetToDefault();
+      expect(showsBanner(panel)).toBeFalse();
+      await panel.setLanguage('ts');
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([ownTs, true]);
+      await panel.resetToDefault();
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([question.starterCodeTs, false]);
+      // Both are at their starter now: there is nothing left to offer.
+      await panel.setLanguage('js');
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([question.starterCode, false]);
+      panel.ngOnDestroy();
+    });
+
     for (const from of ['the banner of the latest draft', 'the older draft']) {
       it(`stays under a TypeScript solution when older JavaScript is copied from ${from}`, async () => {
         const older = 'export default function f() { return "older draft"; }';

@@ -52,6 +52,15 @@ describe('EarlyInputService', () => {
     expect(events).toEqual(['input search', 'input easy', 'change easy', 'input select', 'change select']);
   });
 
+  it('gives the text back before the next key can come, which would be written over', async () => {
+    early.fields = [{ field: find('.search'), value: 'deb' }];
+    createService().handOver(find('main'));
+    // A key press is a task of its own: nothing but microtasks may lie in between.
+    await Promise.resolve();
+
+    expect(find<HTMLInputElement>('.search').value).toBe('deb');
+  });
+
   it('leaves the sections as the reader left them, and tells the app about each', async () => {
     find('main').innerHTML = '<details class="closed-again"></details><details class="kept" open></details>';
     host.addEventListener('toggle', (event) => events.push(`toggle ${(event.target as HTMLElement).className}`), true);

@@ -455,6 +455,8 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
   // --- restore banner state ---
   restoredFromStorage = signal(false);
   restoreDismissed = signal(false);
+  /** Draft and language that kept its own code while the other language went back to its starter. */
+  private keptBesideReset = '';
   /** What loaded solutions replaced, oldest first within a language. */
   private beforeSolution = signal<JsDraftCode[]>([]);
   /** The last solution loaded in each language, as it came: as long as it is there, the editor holds nothing own. */
@@ -620,6 +622,7 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     // Banner & UI state
     this.restoredFromStorage.set(false); // no user divergence after a clean reset
     this.restoreDismissed.set(true);     // hide the banner immediately
+    this.keptBesideReset = `${storageKey} ${lang === 'ts' ? 'js' : 'ts'}`;
     this.exitSolutionMode();
 
     // Notify parent listeners
@@ -1705,9 +1708,10 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
     this.editorContent.set(nextCode);
     this.testCode.set(nextTests);
 
-    // Restore banners as they were
-    this.restoredFromStorage.set(bannerWasRestored);
-    this.restoreDismissed.set(bannerWasDismissed);
+    // Restore banners as they were. The reset of the other language hid the one that this code still needs.
+    const stillOwn = this.keptBesideReset === `${storageKey} ${next}` && nextCode !== (next === 'ts' ? starterTs : starterJs);
+    this.restoredFromStorage.set(bannerWasRestored || stillOwn);
+    this.restoreDismissed.set(bannerWasDismissed && !stillOwn);
 
     // Reset local UI state
     this.topTab.set('code');

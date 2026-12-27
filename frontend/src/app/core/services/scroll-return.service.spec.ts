@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { Event as RouterEvent, NavigationEnd, NavigationStart, Router, Scroll } from '@angular/router';
 import { Subject } from 'rxjs';
@@ -8,8 +9,21 @@ describe('ScrollReturnService', () => {
   let page: HTMLElement;
   let scrollTo: jasmine.Spy;
   let stop: () => void;
+  let stateBefore: unknown;
 
-  const arrive = (position: [number, number] | null) => events.next(new Scroll(new NavigationEnd(3, '/coding', '/coding'), position, null));
+  /** Opens a page in this document, and returns the state of its history entry. */
+  const visit = () => {
+    history.replaceState({ navigationId: 3, filters: 'react' }, '');
+    events.next(new NavigationEnd(3, '/coding', '/coding'));
+    return history.state;
+  };
+  /** Back or Forward to an entry, as the router reports it: with the position it has under the entry's number. */
+  const arrive = (position: [number, number] | null, { state = visit(), anchor = null as string | null } = {}) => {
+    const end = new NavigationEnd(5, '/coding', '/coding');
+    events.next(new NavigationStart(5, '/coding', 'popstate', state));
+    events.next(end);
+    events.next(new Scroll(end, position, anchor));
+  };
   /** Lets the page grow, as it does when a list loads its rows, and waits until the browser reports it. */
   const grow = async () => {
     page.style.height = `${page.offsetHeight + 500}px`;
@@ -17,6 +31,7 @@ describe('ScrollReturnService', () => {
   };
 
   beforeEach(() => {
+    stateBefore = history.state;
     events = new Subject<RouterEvent>();
     TestBed.configureTestingModule({ providers: [{ provide: Router, useValue: { events } }] });
     page = document.createElement('div');
@@ -30,6 +45,7 @@ describe('ScrollReturnService', () => {
   afterEach(() => {
     stop();
     page.remove();
+    history.replaceState(stateBefore, '');
   });
 
   it('returns to the place the reader left once the page is tall enough', async () => {
@@ -37,6 +53,28 @@ describe('ScrollReturnService', () => {
     await grow();
 
     expect(scrollTo).toHaveBeenCalledWith({ top: 600, behavior: 'instant' });
+  });
+
+  it('opens a page from before a reload at its top or section: the router gives its number to another page now', async () => {
+    const scroller = TestBed.inject(ViewportScroller);
+    const toAnchor = spyOn(scroller, 'scrollToAnchor');
+    for (const state of [{ navigationId: 3 }, { ...visit(), visit: 0.5 }, null]) {
+      scrollTo.calls.reset();
+      arrive([0, 600], { state });
+      // The router's own scroll follows this event in the same task.
+      window.scrollTo({ top: 600 });
+      await grow();
+      expect(scrollTo.calls.mostRecent().args[0] as unknown).toEqual({ top: 0, left: 0, behavior: 'instant' });
+    }
+    expect(toAnchor).not.toHaveBeenCalled();
+
+    arrive([0, 600], { state: { navigationId: 3 }, anchor: 'rounds' });
+    await grow();
+    expect(toAnchor).toHaveBeenCalledOnceWith('rounds');
+  });
+
+  it('keeps what else a history entry carries', () => {
+    expect(visit()).toEqual(jasmine.objectContaining({ navigationId: 3, filters: 'react' }));
   });
 
   it('leaves the page to the reader as soon as they move it', async () => {
