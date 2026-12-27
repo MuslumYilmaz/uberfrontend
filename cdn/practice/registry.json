@@ -1810,6 +1810,29 @@
     "assetRef": "questions/css/coding.json#css-center-div-unknown-size"
   },
   {
+    "id": "css-style-given-page",
+    "family": "question",
+    "title": "CSS Coding Test: Style a Given Page to Meet Eight Conditions",
+    "route": "/css/coding/css-style-given-page",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "As in a CSS coding test, the page is given, and a list says what your CSS has to do. The page belongs to Second Spin, a repair cafe: a header with three links, three cards, two lists and a footer.",
+    "tags": [
+      "css",
+      "layout",
+      "responsive",
+      "flexbox",
+      "grid",
+      "positioning",
+      "focus"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/coding.json#css-style-given-page"
+  },
+  {
     "id": "css-font-family",
     "family": "question",
     "title": "CSS font stacks: how font-family fallbacks work and fail",
@@ -4131,6 +4154,28 @@
     "assetRef": "questions/javascript/coding.json#js-currency-to-cents"
   },
   {
+    "id": "js-count-subarrays-substrings",
+    "family": "question",
+    "title": "Count Subarrays, Substrings, and Fair Cuts",
+    "route": "/javascript/coding/js-count-subarrays-substrings",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write three JavaScript functions for a science museum.",
+    "tags": [
+      "algorithms",
+      "counting",
+      "arrays",
+      "strings",
+      "numbers",
+      "hash-map"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-count-subarrays-substrings"
+  },
+  {
     "id": "js-count-vowels",
     "family": "question",
     "title": "Count Vowels",
@@ -4597,6 +4642,26 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-matrix-diagonals-and-most-ones"
+  },
+  {
+    "id": "js-digit-and-bit-warm-ups",
+    "family": "question",
+    "title": "Digit and Bit Warm-Ups: Single Lamps, Best Digit, Wires to Remove, Two Wheels",
+    "route": "/javascript/coding/js-digit-and-bit-warm-ups",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write four short JavaScript functions for the stage crew of a theatre.",
+    "tags": [
+      "algorithms",
+      "math",
+      "numbers",
+      "strings"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-digit-and-bit-warm-ups"
   },
   {
     "id": "js-dom-walk-text-content-1",
@@ -5484,6 +5549,30 @@
     "assetRef": "questions/javascript/coding.json#js-highest-average-per-name"
   },
   {
+    "id": "js-npm-versions-and-lockfile",
+    "family": "question",
+    "title": "How do npm versions work: ^, ~ and the lockfile?",
+    "route": "/javascript/trivia/js-npm-versions-and-lockfile",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "package.json says which versions you accept: ^1.4.2 takes newer versions below 2.0.0, ~1.4.2 only new patches, and ^0.4.2 stops before 0.5.0. The lockfile, package-lock.json, has the exact versions you use.",
+    "tags": [
+      "tooling",
+      "build",
+      "modules",
+      "security",
+      "maintainability",
+      "best-practices",
+      "testing",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-npm-versions-and-lockfile"
+  },
+  {
     "id": "js-check-data-type-with-typeof",
     "family": "question",
     "title": "How do you check the data type of a variable in JavaScript?",
@@ -5530,6 +5619,33 @@
     "updatedAt": "2026-02-16",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-current-trends"
+  },
+  {
+    "id": "js-hide-api-key-frontend",
+    "family": "question",
+    "title": "How do you hide an API key in a frontend app?",
+    "route": "/javascript/trivia/js-hide-api-key-frontend",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "You cannot hide a key in code that runs in the browser: an environment variable that the page can read is in the bundle, and the Network tab shows every request.",
+    "tags": [
+      "security",
+      "api-calls",
+      "http",
+      "fetch",
+      "headers",
+      "proxy",
+      "bff",
+      "build",
+      "rate-limiting",
+      "authentication",
+      "spa"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-hide-api-key-frontend"
   },
   {
     "id": "web-performance-optimize-load-time",
@@ -6355,6 +6471,32 @@
     "updatedAt": "2026-02-16",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-memory-leaks-common-sources"
+  },
+  {
+    "id": "js-jwt-vs-session-cookies",
+    "family": "question",
+    "title": "JWT vs session cookies: how does each one keep a user signed in?",
+    "route": "/javascript/trivia/js-jwt-vs-session-cookies",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "With a session, the server remembers who is signed in, and the browser holds only a random id in a cookie.",
+    "tags": [
+      "authentication",
+      "security",
+      "cookies",
+      "http",
+      "headers",
+      "api-calls",
+      "browser",
+      "storage",
+      "xss",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-jwt-vs-session-cookies"
   },
   {
     "id": "js-k-diff-pairs-and-longest-run",
@@ -7261,6 +7403,27 @@
     "assetRef": "questions/javascript/coding.json#js-primes-and-multiplication"
   },
   {
+    "id": "js-priority-queue-class",
+    "family": "question",
+    "title": "Priority Queue Class in JavaScript, and Two More Tasks",
+    "route": "/javascript/coding/js-priority-queue-class",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write a priority queue class in JavaScript that works for items of any kind.",
+    "tags": [
+      "data-structures",
+      "classes",
+      "algorithms",
+      "sorting",
+      "performance"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-priority-queue-class"
+  },
+  {
     "id": "js-product-of-others-and-rotate",
     "family": "question",
     "title": "Product of the Other Elements and Array Rotation",
@@ -7939,6 +8102,28 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-sleep"
+  },
+  {
+    "id": "js-sort-by-frequency",
+    "family": "question",
+    "title": "Sort an Array by How Often Each Item Occurs",
+    "route": "/javascript/coding/js-sort-by-frequency",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "The lost property office of a small railway types in every item that was found on its trains, one after the other: `'glove'`, `'umbrella'`, `'glove'`. At the end of the month it wants to see what people lose most often.",
+    "tags": [
+      "arrays",
+      "sorting",
+      "hash-map",
+      "counting",
+      "frequency",
+      "edge-cases"
+    ],
+    "access": "free",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-sort-by-frequency"
   },
   {
     "id": "js-array-sort",
@@ -8933,6 +9118,33 @@
     "assetRef": "questions/javascript/trivia.json#js-higher-order-function"
   },
   {
+    "id": "http-rest-api",
+    "family": "question",
+    "title": "What is a REST API? Explained for frontend developers",
+    "route": "/javascript/trivia/http-rest-api",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A REST API lets a program work with data through plain HTTP requests. Each thing has an address, such as /boxes/3.",
+    "tags": [
+      "http",
+      "api-calls",
+      "web-apis",
+      "fetch",
+      "caching",
+      "cors",
+      "headers",
+      "error-handling",
+      "graphql",
+      "architecture",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#http-rest-api"
+  },
+  {
     "id": "js-currying",
     "family": "question",
     "title": "What is currying in JavaScript?",
@@ -9105,6 +9317,33 @@
     "assetRef": "questions/javascript/trivia.json#js-bigint-data-type"
   },
   {
+    "id": "http-content-types",
+    "family": "question",
+    "title": "What is the Content-Type header, and which content types does a frontend developer meet?",
+    "route": "/javascript/trivia/http-content-types",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "The Content-Type header says what kind of data the body of a request or response holds, so the other side knows how to read it. Whoever sends the body sets it.",
+    "tags": [
+      "http",
+      "headers",
+      "fetch",
+      "api-calls",
+      "forms",
+      "upload",
+      "cors",
+      "preflight",
+      "security",
+      "web-apis",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#http-content-types"
+  },
+  {
     "id": "js-equality-vs-strict-equality",
     "family": "question",
     "title": "What is the difference between == and === in JavaScript?",
@@ -9146,6 +9385,33 @@
     "assetRef": "questions/javascript/trivia.json#js-null-undefined-undeclared"
   },
   {
+    "id": "authentication-vs-authorization",
+    "family": "question",
+    "title": "What is the difference between authentication and authorization?",
+    "route": "/javascript/trivia/authentication-vs-authorization",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Authentication checks who you are. When it fails, the server answers 401, and signing in helps. Authorization checks what you may do. When it fails, the server answers 403, and signing in again usually does not help.",
+    "tags": [
+      "authentication",
+      "security",
+      "http",
+      "api-calls",
+      "fetch",
+      "error-handling",
+      "routing",
+      "guards",
+      "cookies",
+      "spa",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#authentication-vs-authorization"
+  },
+  {
     "id": "js-call-apply-bind",
     "family": "question",
     "title": "What is the difference between call(), apply(), and bind() in JavaScript?",
@@ -9164,6 +9430,31 @@
     "updatedAt": "2026-02-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-call-apply-bind"
+  },
+  {
+    "id": "http-vs-https",
+    "family": "question",
+    "title": "What is the difference between HTTP and HTTPS?",
+    "route": "/javascript/trivia/http-vs-https",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "HTTPS is HTTP inside an encrypted TLS connection. It protects the data on its way between browser and server, not the site itself.",
+    "tags": [
+      "http",
+      "security",
+      "browser",
+      "headers",
+      "cookies",
+      "web-apis",
+      "fetch",
+      "debugging",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#http-vs-https"
   },
   {
     "id": "js-iteration-vs-recursion",
@@ -9779,6 +10070,34 @@
     "assetRef": "questions/javascript/coding.json#js-includes-and-array-callbacks"
   },
   {
+    "id": "web-take-over-legacy-app",
+    "family": "question",
+    "title": "You take over a legacy frontend app: what do you do first?",
+    "route": "/javascript/trivia/web-take-over-legacy-app",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "First find out what must never break. Run the app and ask who uses it.",
+    "tags": [
+      "refactoring",
+      "maintainability",
+      "migration",
+      "testing",
+      "e2e",
+      "tooling",
+      "build",
+      "security",
+      "callbacks",
+      "async-await",
+      "react",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-take-over-legacy-app"
+  },
+  {
     "id": "js-axios-vs-ajax-fetch-xhr",
     "family": "question",
     "title": "You used Axios: how does it differ from Ajax?",
@@ -10362,6 +10681,32 @@
     "assetRef": "questions/react/coding.json#react-files-table-select-all"
   },
   {
+    "id": "react-points-into-formation",
+    "family": "question",
+    "title": "Drone Show: Move Points Into a Shape, One Tick at a Time",
+    "route": "/react/coding/react-points-into-formation",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a drone show in React and TypeScript: draw eight lights on a grid, move all of them one step closer to a shape with every tick, stop when the last one has arrived, and add buttons that pause the flight and start the next shape.",
+    "tags": [
+      "react",
+      "typescript",
+      "timers",
+      "effects",
+      "state",
+      "immutability",
+      "animation",
+      "grid",
+      "event-handlers",
+      "accessibility"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-points-into-formation"
+  },
+  {
     "id": "react-event-log-design-spec",
     "family": "question",
     "title": "Event Log from a Design Spec",
@@ -10478,6 +10823,33 @@
     "updatedAt": "2026-10-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-file-explorer"
+  },
+  {
+    "id": "react-finish-the-piano-guide",
+    "family": "question",
+    "title": "Finish a React + TypeScript App: Five Empty Functions",
+    "route": "/react/coding/react-finish-the-piano-guide",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Town Pianos is a small guide to the pianos that anybody may play, for example in the ferry hall, at a tram stop and on the library steps. Each piano has a mark.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "async",
+      "api-calls",
+      "concurrency",
+      "derived-state",
+      "immutability",
+      "error-handling",
+      "loading-states",
+      "lists"
+    ],
+    "access": "free",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-finish-the-piano-guide"
   },
   {
     "id": "react-floor-plan-editor",
@@ -11410,6 +11782,30 @@
     "assetRef": "questions/react/coding.json#react-chessboard-click-highlight"
   },
   {
+    "id": "react-component-lifecycle",
+    "family": "question",
+    "title": "React component lifecycle: mounting, updating and unmounting, in classes and with Hooks",
+    "route": "/react/trivia/react-component-lifecycle",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A React component is mounted, updated and unmounted. You start work after mounting, respond to changes after an update, and stop the work at the end. Classes have a method for each step.",
+    "tags": [
+      "react",
+      "lifecycle",
+      "components",
+      "classes",
+      "hooks",
+      "effects",
+      "rendering",
+      "timers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-component-lifecycle"
+  },
+  {
     "id": "react-countdown-timer",
     "family": "question",
     "title": "React Countdown Timer (Start, Pause, Reset)",
@@ -11836,6 +12232,34 @@
     "assetRef": "questions/react/coding.json#react-snake-game"
   },
   {
+    "id": "react-sortable-api-table",
+    "family": "question",
+    "title": "React Sortable Table: Load Rows from an API and Sort by Any Column",
+    "route": "/react/coding/react-sortable-api-table",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Every spring, volunteers count the frogs in the ponds of a small town. Write the table for their page in React and TypeScript.",
+    "tags": [
+      "react",
+      "typescript",
+      "tables",
+      "sorting",
+      "fetch",
+      "api-calls",
+      "loading-states",
+      "error-handling",
+      "effects",
+      "derived-state",
+      "accessibility",
+      "intl"
+    ],
+    "access": "free",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-sortable-api-table"
+  },
+  {
     "id": "react-star-rating",
     "family": "question",
     "title": "React Star Rating Widget",
@@ -11918,6 +12342,30 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-transfer-list"
+  },
+  {
+    "id": "react-logout-all-tabs",
+    "family": "question",
+    "title": "React: Log Out in Every Open Tab",
+    "route": "/react/coding/react-logout-all-tabs",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Reedbank Rowing Club has a small web app that shows its members the boats they have booked. Many members keep it open in several tabs.",
+    "tags": [
+      "react",
+      "typescript",
+      "authentication",
+      "effects",
+      "state",
+      "web-apis",
+      "local-storage",
+      "events"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-logout-all-tabs"
   },
   {
     "id": "react-file-upload-dropzone-progress",
@@ -12640,6 +13088,32 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-18-whats-new"
+  },
+  {
+    "id": "react-19-whats-new",
+    "family": "question",
+    "title": "What's New in React 19?",
+    "route": "/react/trivia/react-19-whats-new",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "React 19 added Actions: you give an async function to a form or to useTransition. React tracks whether it is still running, passes on its errors and, in a form, resets the fields. Three new hooks build on that.",
+    "tags": [
+      "react",
+      "hooks",
+      "forms",
+      "async",
+      "transition",
+      "error-handling",
+      "context",
+      "metadata",
+      "hydration",
+      "migration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-27",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-19-whats-new"
   },
   {
     "id": "react-state-management-redux",

@@ -35,6 +35,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     aliases: ['AWS'],
     evidence: 'The official assessment is in JavaScript and the table names no framework. Reported UI widgets are tagged in React, Angular and Vue only because the catalog has all three.',
   },
+  'american-express': {
+    framework: 'react',
+    aliases: ['Amex', 'AmEx', 'American Express Company'],
+    evidence: 'React is the only frontend framework in the table and in the reported questions. Java can come up in the same interview.',
+  },
   anduril: {
     framework: 'react',
     evidence: 'A React file explorer in two accounts, and onsites usually have one round in React.',
@@ -73,6 +78,12 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     mixed: true,
     evidence: "The technical hour was a React project, an Angular form or the candidate's framework, and one posting names Angular.",
+  },
+  cisco: {
+    framework: 'react',
+    mixed: true,
+    aliases: ['Cisco Systems', 'Meraki', 'ThousandEyes', 'Cisco Meraki'],
+    evidence: 'Five of the six apps in the online tests were in React, and the sixth was in Angular or React. Two page builds, in 2023 and 2026, were in Angular.',
   },
   cloudflare: {
     framework: 'react',
@@ -124,6 +135,12 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
   google: {
     framework: 'javascript',
     evidence: 'Screens are JavaScript or algorithm coding, and the table names no framework.',
+  },
+  ibm: {
+    framework: 'react',
+    mixed: true,
+    aliases: ['International Business Machines', 'IBM Consulting', 'IBM Software'],
+    evidence: 'Seven of the nine framework interviews since 2022 were about React, one was about Angular, and in Milan it could be either.',
   },
   intuit: {
     framework: 'react',
