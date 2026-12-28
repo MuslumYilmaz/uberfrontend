@@ -116,7 +116,7 @@ describe('SeoTitleStrategy resolved detail ownership', () => {
                 const detail = tradeoffMeta(id || '');
                 return {
                   battle: { meta: detail },
-                  seo: buildTradeoffSeoMeta(detail, (value) => seo.buildCanonicalUrl(value)),
+                  seo: buildTradeoffSeoMeta(detail, (value) => seo.buildCanonicalUrl(value), () => undefined),
                 };
               },
             },

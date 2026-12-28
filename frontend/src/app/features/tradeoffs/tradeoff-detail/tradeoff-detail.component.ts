@@ -22,6 +22,7 @@ import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component
 import { LoginRequiredDialogComponent } from '../../../shared/components/login-required-dialog/login-required-dialog.component';
 import { frameworkFromTech, freeChallengeForFramework } from '../../../core/utils/onboarding-personalization.util';
 import { isProActive } from '../../../core/utils/entitlements.util';
+import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
 import { buildTradeoffSeoMeta } from '../../../core/utils/tradeoff-seo.util';
 import { InlineCodeComponent } from '../../../shared/ui/inline-code/inline-code.component';
 
@@ -269,7 +270,7 @@ export class TradeoffDetailComponent {
 
   private updateSeo(scenario: TradeoffBattleScenario): void {
     this.seo.updateTags(
-      buildTradeoffSeoMeta(scenario.meta, (value) => this.seo.buildCanonicalUrl(value)),
+      buildTradeoffSeoMeta(scenario.meta, (value) => this.seo.buildCanonicalUrl(value), seoContentDateModified),
     );
   }
 }

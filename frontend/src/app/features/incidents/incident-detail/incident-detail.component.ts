@@ -28,6 +28,7 @@ import { ActivityService } from '../../../core/services/activity.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { BugReportService } from '../../../core/services/bug-report.service';
 import { buildIncidentSeoMeta, incidentTechLabel } from '../../../core/utils/incident-seo.util';
+import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
 import { buildLockedPreviewForIncident, LockedPreviewData } from '../../../core/utils/locked-preview.util';
 import { LockedPreviewComponent } from '../../../shared/components/locked-preview/locked-preview.component';
 import { frameworkFromTech, freeChallengeForFramework } from '../../../core/utils/onboarding-personalization.util';
@@ -540,7 +541,7 @@ export class IncidentDetailComponent {
 
   private updateSeo(scenario: IncidentScenario): void {
     this.seo.updateTags(
-      buildIncidentSeoMeta(scenario, (value) => this.seo.buildCanonicalUrl(value)),
+      buildIncidentSeoMeta(scenario, (value) => this.seo.buildCanonicalUrl(value), seoContentDateModified),
     );
   }
 

@@ -41,7 +41,6 @@ import {
   systemGuideDetailResolver,
 } from './core/resolvers/guide-detail.resolver';
 import { masteryPathResolver } from './core/resolvers/mastery-path.resolver';
-import { PlaybookIndexComponent } from './features/guides/playbook/playbook-index/playbook-index.component';
 import { interviewAccessGuard } from './features/interview-mode/interview-access.guard';
 
 /** Only match allowed techs at the first URL segment */
@@ -820,7 +819,10 @@ export const routes: Routes = [
 
       {
         path: 'interview-blueprint',
-        component: PlaybookIndexComponent,
+        loadComponent: () =>
+          import('./features/guides/playbook/playbook-index/playbook-index.component').then(
+            (m) => m.PlaybookIndexComponent,
+          ),
         data: {
           seo: {
             title: 'Frontend Interview Playbook Hub',

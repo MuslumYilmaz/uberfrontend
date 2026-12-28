@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, convertToParamMap } from '@angular/router';
 import { firstValueFrom, Observable, of, throwError } from 'rxjs';
+import { SEO_CONTENT_DATES } from '../../generated/seo-content-dates';
 import { TradeoffBattleScenario } from '../models/tradeoff-battle.model';
 import { SeoService } from '../services/seo.service';
 import { TradeoffBattleService } from '../services/tradeoff-battle.service';
@@ -88,6 +89,20 @@ describe('tradeoffBattleDetailResolver', () => {
     );
     expect(result.seo.description).toContain('Practice this react tradeoff interview question.');
     expect(result.seo.canonical).toBe('/tradeoffs/context-vs-zustand-vs-redux');
+  });
+
+  it('puts the day of the page into its structured data', async () => {
+    // Any battle with a published day: a battle whose content waits for a commit has none.
+    const [route, day] = Object.entries(SEO_CONTENT_DATES).find(([path]) => path.startsWith('/tradeoffs/')) ?? ['', ''];
+    const meta = { ...scenario.meta, id: route.split('/').pop() ?? '' };
+    tradeoffs.loadIndex.and.returnValue(of([meta]));
+    tradeoffs.loadScenario.and.returnValue(of({ ...scenario, meta }));
+
+    const { seo } = await resolve(meta.id);
+    const graph = Array.isArray(seo.jsonLd) ? seo.jsonLd : [];
+
+    expect(route).toBeTruthy();
+    expect(graph.find((entry) => entry['@type'] === 'LearningResource')?.['dateModified']).toBe(`${day}T00:00:00.000Z`);
   });
 
   it('returns a noindex SEO payload when loading the detail fails', async () => {

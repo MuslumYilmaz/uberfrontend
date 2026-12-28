@@ -19,7 +19,7 @@ describe('tradeoff-seo.util', () => {
       access: 'free',
       estimatedMinutes: 14,
       updatedAt: '2026-10-01',
-    }, buildCanonicalUrl);
+    }, buildCanonicalUrl, seoContentDateModified);
 
     expect(seo.title).toBe(
       'Context vs Zustand vs Redux for a growing React dashboard',
@@ -54,7 +54,7 @@ describe('tradeoff-seo.util', () => {
         title: 'Zustand vs Redux Toolkit vs Context API: React Tradeoff Question',
         description: 'Zustand, Redux Toolkit or Context + useReducer for a React dashboard? Decision matrix and a defensible answer.',
       },
-    }, buildCanonicalUrl);
+    }, buildCanonicalUrl, seoContentDateModified);
 
     expect(seo.title).toBe('Zustand vs Redux Toolkit vs Context API: React Tradeoff Question');
     expect(seo.description).toBe(

@@ -1,4 +1,4 @@
-import { seoContentDateModified } from './seo-content-date.util';
+import { SeoContentDateLookup } from './seo-content-date-loader';
 import { SeoMeta } from '../services/seo.service';
 import { IncidentScenario } from '../models/incident.model';
 import { publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../content/public-editorial-facts';
@@ -36,12 +36,13 @@ export function incidentTechLabel(tech: string): string {
 export function buildIncidentSeoMeta(
   scenario: IncidentScenario,
   buildCanonicalUrl: (value: string) => string,
+  contentDate: SeoContentDateLookup,
 ): SeoMeta {
   const meta = scenario.meta;
   const techLabel = incidentTechLabel(meta.tech);
   const canonicalPath = `/incidents/${meta.id}`;
   const canonicalUrl = buildCanonicalUrl(canonicalPath);
-  const dateModified = seoContentDateModified(canonicalUrl);
+  const dateModified = contentDate(canonicalUrl);
   const incidentsHubUrl = buildCanonicalUrl('/incidents');
   const imageUrl = buildCanonicalUrl('/assets/images/frontend-atlas-logo.png');
   const detailDescription = `Practice this ${techLabel.toLowerCase()} debugging interview question. ${meta.summary} Work through the root cause, the first debug steps, the best fix, and the regression guard.`;
