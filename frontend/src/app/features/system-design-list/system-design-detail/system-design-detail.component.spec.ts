@@ -1,5 +1,6 @@
 import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
@@ -12,6 +13,7 @@ import { QuestionService } from '../../../core/services/question.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { SEO_SUPPRESS_TOKEN } from '../../../core/services/seo-context';
 import { SystemDesignDetailComponent } from './system-design-detail.component';
+import { ToastStoryComponent } from './toast-story/toast-story.component';
 
 describe('SystemDesignDetailComponent', () => {
   let bugReport: jasmine.SpyObj<BugReportService>;
@@ -1197,6 +1199,71 @@ describe('SystemDesignDetailComponent', () => {
     expect(host.textContent).toContain('Sign in to check mock availability');
     expect(host.textContent).not.toContain('Practice this exact case');
     expect(interviewAvailability.resolve).not.toHaveBeenCalled();
+  });
+
+  describe('animated story of the toast guide', () => {
+    const waysIn = (host: HTMLElement) => Array.from(
+      host.querySelectorAll<HTMLElement>('[data-testid^="toast-story"]'),
+      (element) => element.dataset['testid'],
+    );
+
+    it('stands on the toast guide only, with a way in from each section that it shows', () => {
+      const fixture = TestBed.createComponent(SystemDesignDetailComponent);
+      const component = fixture.componentInstance as any;
+      component.applyResolvedQuestion(toastRadioQuestion());
+      fixture.detectChanges();
+      expect(waysIn(fixture.nativeElement)).toEqual([
+        'toast-story', 'toast-story-open', 'toast-story-link-R', 'toast-story-link-A',
+      ]);
+
+      component.applyResolvedQuestion({ ...toastRadioQuestion(), id: 'dashboard-widgets-draggable-resizable' });
+      fixture.detectChanges();
+      expect(waysIn(fixture.nativeElement)).toEqual([]);
+      fixture.destroy();
+    });
+
+    it('stays away while the answer could not load', () => {
+      const fixture = TestBed.createComponent(SystemDesignDetailComponent);
+      fixture.componentInstance.q.set({ ...toastRadioQuestion(), contentLoadState: 'error' });
+      fixture.detectChanges();
+      expect(waysIn(fixture.nativeElement)).toEqual([]);
+      fixture.destroy();
+    });
+
+    it('stays out of the embedded preview', () => {
+      TestBed.overrideProvider(SEO_SUPPRESS_TOKEN, { useValue: true });
+      const fixture = TestBed.createComponent(SystemDesignDetailComponent);
+      (fixture.componentInstance as any).applyResolvedQuestion(toastRadioQuestion());
+      fixture.detectChanges();
+      expect(waysIn(fixture.nativeElement)).toEqual([]);
+      fixture.destroy();
+    });
+
+    it('opens the scene of the section that was pressed, reports the visit, and goes on to the written answer', () => {
+      const fixture = TestBed.createComponent(SystemDesignDetailComponent);
+      const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+      (fixture.componentInstance as any).applyResolvedQuestion(toastRadioQuestion());
+      fixture.detectChanges();
+      const story: ToastStoryComponent = fixture.debugElement.query(By.directive(ToastStoryComponent)).componentInstance;
+      const open = spyOn(story, 'open');
+
+      const link = fixture.nativeElement.querySelector('[data-testid="toast-story-link-A"]') as HTMLButtonElement;
+      link.click();
+      expect(open).toHaveBeenCalledOnceWith(jasmine.objectContaining({ button: link }), 'A');
+
+      story.opened.emit({ section: 'A' });
+      story.opened.emit({ section: null });
+      story.closed.emit({ furthestScene: 9 });
+      expect(trackCalls('system_design_story_opened').map(([, params]) => params)).toEqual([
+        jasmine.objectContaining({ question_id: 'notification-toast-system', source: 'section', section_key: 'A' }),
+        jasmine.objectContaining({ question_id: 'notification-toast-system', source: 'band', section_key: null }),
+      ]);
+      expect(trackCalls('system_design_story_closed')[0][1]).toEqual(jasmine.objectContaining({ furthest_scene: 9 }));
+
+      story.readAnswer.emit();
+      expect(navigate).toHaveBeenCalledWith([], jasmine.objectContaining({ fragment: 'answer' }));
+      fixture.destroy();
+    });
   });
 
   describe('question sources', () => {

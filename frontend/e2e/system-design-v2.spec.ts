@@ -144,6 +144,15 @@ async function openAllRadioSections(page: Page): Promise<void> {
   await expect(page.locator('details.sd-section[open]')).toHaveCount(5);
 }
 
+/** Opens the story of the toast guide from its small scene, and returns the place of the page behind it. */
+async function openToastStory(page: Page): Promise<number> {
+  const open = page.getByTestId('toast-story-open');
+  await open.scrollIntoViewIfNeeded();
+  await open.click();
+  await expect(page.getByTestId('toast-story-dialog')).toBeVisible();
+  return page.evaluate(() => window.scrollY);
+}
+
 async function expectNoSeriousAxeViolations(page: Page, include: string): Promise<void> {
   const results = await new AxeBuilder({ page })
     .include(include)
@@ -464,6 +473,70 @@ test.describe('System Design V2 acceptance', () => {
     await expect(page.locator('details.sd-section[open]')).toHaveCount(1);
     await expect(sections.first()).toHaveAttribute('open', '');
   });
+
+  test('the toast story opens over the guide, and Back, Escape and Forward keep the place of the page', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto(TOAST_PATH);
+    const story = page.getByTestId('toast-story-dialog');
+    const open = page.getByTestId('toast-story-open');
+    const place = await openToastStory(page);
+    expect(place).toBeGreaterThan(0);
+    await expect(page).toHaveURL(new RegExp(`${TOAST_PATH}$`));
+
+    for (const close of [() => page.goBack(), () => page.keyboard.press('Escape')]) {
+      await close();
+      await expect(story).toBeHidden();
+      await expect(open).toBeFocused();
+      expect(await page.evaluate(() => window.scrollY)).toBe(place);
+
+      await page.goForward();
+      await expect(story).toBeVisible();
+      expect(await page.evaluate(() => window.scrollY)).toBe(place);
+    }
+  });
+
+  test('a section of the toast guide plays its own scene, and the story leads on to the written answer', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto(TOAST_PATH);
+    const story = page.getByTestId('toast-story-dialog');
+    const link = page.getByTestId('toast-story-link-R');
+    await link.click();
+    await expect(page.getByTestId('toast-story-place')).toHaveText('Scene 3 of 10');
+    await page.keyboard.press('Escape');
+    await expect(story).toBeHidden();
+    await expect(link).toBeFocused();
+
+    await openToastStory(page);
+    await story.evaluate((dialog) => dialog.scrollTo(0, dialog.scrollHeight));
+    await page.getByRole('button', { name: 'Read the full answer' }).click();
+    await expect(story).toBeHidden();
+    await expect(page).toHaveURL(new RegExp(`${TOAST_PATH}#answer$`));
+    await expect(page.locator('#sec-R > summary')).toBeFocused();
+    await expect(page.locator('#sec-R > summary')).toBeInViewport();
+  });
+
+  for (const viewport of [{ width: 390, height: 664 }, { width: 750, height: 340 }]) {
+    test(`the toaster of the toast story works on a ${viewport.width}x${viewport.height} phone`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(TOAST_PATH);
+      await openToastStory(page);
+      const story = page.getByTestId('toast-story-dialog');
+      await story.evaluate((dialog) => dialog.scrollTo(0, dialog.scrollHeight));
+
+      const send = page.getByRole('button', { name: 'Send a toast', exact: true });
+      await send.click();
+      await send.click();
+      // It comes up in the lowest place, right above the toaster, and still has room for its buttons.
+      await page.getByRole('button', { name: 'Send one that waits' }).click();
+      const waiting = page.locator('.toast', { hasText: 'Edit conflict' }).last();
+      await waiting.getByRole('button', { name: 'Undo' }).click();
+      await expect(page.locator('.toast', { hasText: 'Edit undone' }).last()).toBeVisible();
+
+      const width = await story.evaluate((dialog) => [dialog.scrollWidth, dialog.clientWidth]);
+      expect(width[0], 'the story must not scroll sideways').toBeLessThanOrEqual(width[1]);
+      await expectNoSeriousAxeViolations(page, '[data-testid="toast-story-dialog"]');
+    });
+  }
 
   test('mobile diagrams scroll inside a focused viewport and expose their text alternative on demand', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });

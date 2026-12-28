@@ -316,6 +316,14 @@
                 </p>
             </section>
 
+            <app-toast-story
+                *ngIf="showToastStory()"
+                [title]="title()"
+                (opened)="trackStoryOpened($event.section)"
+                (closed)="trackStoryClosed($event.furthestScene)"
+                (readAnswer)="openReferenceAnswer()">
+            </app-toast-story>
+
             <section
                 *ngIf="contentLoadState() === 'error'"
                 class="sd-content-error"
@@ -347,6 +355,11 @@
                     </summary>
 
                     <div class="sd-blocks">
+                        <app-toast-story-link
+                            *ngIf="storySection(s.key) as storyKey"
+                            [section]="storyKey"
+                            (watch)="openStory($event, storyKey)">
+                        </app-toast-story-link>
                         <ng-container *ngIf="s.blocks?.length; else legacyText">
                             <ng-container *ngFor="let b of s.blocks; let bi = index; trackBy: trackByBlock">
                                 <ng-container

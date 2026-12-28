@@ -3,7 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../../../core/content/public-editorial-facts';
 import {
   AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, PLATFORM_ID,
-  QueryList, ViewChild, ViewChildren, WritableSignal, computed, effect, inject, signal
+  QueryList, ViewChild, ViewChildren, WritableSignal, computed, effect, inject, signal, viewChild
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
@@ -56,6 +56,9 @@ import {
   SystemDesignRadioSection as RadioSection,
 } from '../../../core/models/system-design.model';
 import { CompanyPlanReturnLink, planReturnLink } from '../../../core/utils/company-plan-return.util';
+import { StoryOrigin, ToastStoryComponent } from './toast-story/toast-story.component';
+import { ToastStoryLinkComponent } from './toast-story/toast-story-link.component';
+import { StorySectionKey, hasStoryScene } from './toast-story/toast-story.sections';
 
 type RelatedItem = {
   id: string;
@@ -100,6 +103,8 @@ const DEFAULT_DETAIL_GUIDE_SLUGS: readonly SystemDesignGuideSlug[] = [
         FaButtonComponent,
         FaDialogComponent,
         EditorialBylineComponent,
+        ToastStoryComponent,
+        ToastStoryLinkComponent,
     ],
     templateUrl: './system-design-detail.component.html',
     styleUrls: ['./system-design-detail.component.css']
@@ -338,6 +343,11 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
     return match[2].trim();
   }
 
+  /** The toast guide also shows its answer as an animated story. The home-page preview stays short. */
+  readonly showToastStory = computed(() => !this.suppressSeo
+    && this.q()?.id === 'notification-toast-system' && this.contentLoadState() === 'ready');
+  private readonly toastStory = viewChild(ToastStoryComponent);
+
   /** Related system design questions based on shared tags (top 4). */
   relatedItems = computed<RelatedItem[]>(() => {
     const current = this.q();
@@ -568,6 +578,30 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
       fragment: 'answer',
       queryParamsHandling: 'preserve',
     }).then(() => this.scrollToKey(first.key, true));
+  }
+
+  storySection(key: string): StorySectionKey | null {
+    return this.showToastStory() && hasStoryScene(key) ? key : null;
+  }
+
+  openStory(origin: StoryOrigin, section: StorySectionKey): void {
+    this.toastStory()?.open(origin, section);
+  }
+
+  trackStoryOpened(section: StorySectionKey | null): void {
+    const context = this.engagementContext();
+    if (!context) return;
+    this.analytics.track('system_design_story_opened', {
+      ...context,
+      source: section ? 'section' : 'band',
+      section_key: section,
+    });
+  }
+
+  trackStoryClosed(furthestScene: number): void {
+    const context = this.engagementContext();
+    if (!context) return;
+    this.analytics.track('system_design_story_closed', { ...context, furthest_scene: furthestScene });
   }
 
   navigateToSection(key: string, focusSummary: boolean): void {
