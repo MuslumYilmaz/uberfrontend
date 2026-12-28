@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { PracticeTechnology } from '../../core/models/practice.model';
 import { SeoService } from '../../core/services/seo.service';
+import { keepWithHistoryEntry } from '../../core/utils/history-entry.util';
 import { TradeoffBattleListItem } from '../../core/models/tradeoff-battle.model';
 import { TradeoffBattleListResolved } from '../../core/resolvers/tradeoff-battle.resolver';
 import { TradeoffBattleProgressService } from '../../core/services/tradeoff-battle-progress.service';
@@ -64,6 +65,10 @@ export class TradeoffListComponent {
 
   constructor() {
     this.publishSeo();
+    keepWithHistoryEntry('tradeoffFilters', () => ({ search: this.searchTerm(), tech: this.selectedTech() }), (saved) => {
+      if (typeof saved.search === 'string') this.setSearchTerm(saved.search);
+      this.setSelectedTech(saved.tech);
+    });
   }
 
   setSearchTerm(value: string): void {

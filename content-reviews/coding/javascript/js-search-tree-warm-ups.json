@@ -1,0 +1,55 @@
+{
+  "id": "js-search-tree-warm-ups",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "17f9d566be7ddd7116b2d60d1fdefc72f0297cd15f0aa7d9e588d7105009dc84",
+  "pageHash": "decc0105ee31842f48d0636619acb7cdf5199243bf02cf65caef8eb5ae43c4cd",
+  "checksHash": "d937f42cf74532d29470e1330e019c7e56476b41f2e2c48cedc7884011745ac3",
+  "reviewedAt": "2026-12-26",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 13,
+      "passedAllChecks": 13
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Two ways round the read limit of matchingIndex pass: a copy of the list through its property descriptors (a4-12), and steps of 200, which stay under the 100 reads that the page allows for 10,000 scores (a4-17)."
+  }
+}

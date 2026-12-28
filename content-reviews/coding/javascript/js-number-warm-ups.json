@@ -1,0 +1,30 @@
+{
+  "id": "js-number-warm-ups",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "a12025ea6da3347cf51a7900df3c2552397a48fd7da54cebe2623f5d3745e720",
+  "pageHash": "2c1fc820e51b9ee67088cb98d086f8e9c9c9246031a5b2623140c36512c535ad",
+  "checksHash": "2a24862380df5daab8a37b92abc3fddfeba5cb8b01fa6a7446319d8966d44c0d",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Only the second timed check of FactorLog changed: 150,000 factors, three of four of them a 0, and then 150,000 questions. The page already asks for this ('for few or many zeros'). The old game let two slow solutions through on a machine two to three times as fast as the one it was measured on, and CI has such machines. The new one stops both at five times that speed. The eight right alternatives need 31 to 73 ms.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

@@ -1,7 +1,7 @@
 import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
 /* ========================= trivia-detail.component.ts ========================= */
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild, computed, effect, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
@@ -34,7 +34,8 @@ import { SiteFooterComponent } from '../../../shared/components/footer/site-foot
 import { GithubStarCtaComponent } from '../../../shared/components/github-star-cta/github-star-cta.component';
 import { SeoService } from '../../../core/services/seo.service';
 import { UserProgressService } from '../../../core/services/user-progress.service';
-import { AuthService } from '../../../core/services/auth.service';
+import { AuthService, type User } from '../../../core/services/auth.service';
+import { GuestSaveService } from '../../../core/services/guest-save.service';
 import { ActivityService } from '../../../core/services/activity.service';
 import { AnalyticsService } from '../../../core/services/analytics.service';
 import { AppUiStylesService } from '../../../core/services/app-ui-styles.service';
@@ -1089,6 +1090,7 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
     private onboarding: OnboardingService,
     private triviaIncident: TriviaIncidentService,
     private lifecyclePrompts: LifecyclePromptService,
+    private guestSave: GuestSaveService,
   ) {
     effect(() => {
       const q = this.question();
@@ -1097,6 +1099,13 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
         this.solved.set(solvedIds.includes(q.id));
       }
     }, { allowSignalWrites: true });
+
+    // Back from the sign-up or sign-in that was to save the answer. The account can arrive before or after the question.
+    effect(() => {
+      const q = this.question();
+      const user = this.auth.user();
+      if (q && user) untracked(() => this.finishGuestSave(q, user));
+    });
   }
 
   ngOnInit() {
@@ -2063,6 +2072,18 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
+  /** A guest who marked this answer complete chose an account to save it: this tab keeps it until they are back. */
+  rememberGuestSave(): void {
+    const q = this.question();
+    if (q) this.guestSave.remember('trivia', q.id);
+  }
+
+  /** Sends the completion a guest asked for, once. A solved question needs none, and marking it again would undo it. */
+  private finishGuestSave(q: Question, user: User): void {
+    if (!this.guestSave.take('trivia', q.id) || user.solvedQuestionIds?.includes(q.id) || this.solved()) return;
+    void this.applyCompletionState(q);
+  }
+
   private async applyCompletionState(q: Question) {
     if (!this.auth.isLoggedIn()) {
       this.onboarding.markPending('save_prompt');
@@ -2808,10 +2829,11 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
       )
       .join('');
 
-    // Restore protected literal tag mentions after all markdown/html transforms.
-    inlineCodeTokens.forEach((codeHtml, i) => {
-      html = html.replace(new RegExp(`__INLINE_CODE_${i}__`, 'g'), codeHtml);
-    });
+    // Restore protected literal tag mentions after all markdown/html transforms. The last one first: code inside code
+    // was protected earlier, so its token sits in a later one.
+    for (let i = inlineCodeTokens.length - 1; i >= 0; i -= 1) {
+      html = html.replace(new RegExp(`__INLINE_CODE_${i}__`, 'g'), () => inlineCodeTokens[i]);
+    }
     literalTagTokens.forEach((literalHtml, i) => {
       html = html.replace(new RegExp(`__LIT_TAG_${i}__`, 'g'), literalHtml);
     });

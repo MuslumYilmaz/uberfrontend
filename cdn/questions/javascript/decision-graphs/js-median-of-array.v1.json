@@ -15,7 +15,7 @@
             "lineEnd": 2,
             "snippet": "const arr = nums.slice().sort((a, b) => a - b);"
           },
-          "why": "Median needs sorted order, and using `slice()` avoids mutating the original array.",
+          "why": "Median needs sorted order, and using `slice()` avoids mutating the original array. Sorting also keeps every duplicate in place. A quickselect that leaves out the values equal to its pivot counts a repeated number once.",
           "alternative": "Sort `nums` directly in place.",
           "tradeoff": "Uses extra memory, but safer for callers that reuse the input."
         },

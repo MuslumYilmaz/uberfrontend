@@ -1,0 +1,58 @@
+{
+  "id": "js-digit-and-bit-warm-ups",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "2e9026f563ce6d4fb9c8293d76c95af7bf05f6a81a7fa3ec81cb985a87fc5eca",
+  "pageHash": "ca0df9df4e520e60593b5cc329c4407cfc4c2a568d4893037a83f94ad353608d",
+  "checksHash": "4d7d5b002cb051d2b2e52aa23cfd4c91f9d2f33caadea8615fcafe1c10965b25",
+  "reviewedAt": "2026-12-27",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 10,
+      "passedAllChecks": 10
+    },
+    "A4": {
+      "count": 10,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Slow calls of wiresToRemove pass up to a point on purpose. The first call may take one second in the check, although the page says half a second (a4-14, a4-19). A later slow call is forgiven when calls with other sizes are fast (a4-4, a4-15, a4-20). A pause of a busy computer looks the same. A calculation that is slow for every size fails.",
+    "B4": "Slow calls of wiresToRemove pass up to a point on purpose. The first call may take one second in the check, although the page says half a second (a4-14, a4-19). A later slow call is forgiven when calls with other sizes are fast (a4-4, a4-15, a4-20). A pause of a busy computer looks the same. A calculation that is slow for every size fails.",
+    "C3": "The time checks use the real clock and try other sizes before they fail. With four busy loops beside four test runs, 70 runs of right answers had no failed test.",
+    "C4": "The hints of this task are in failure-explain-rules.ts. After the review, the hint for the small cables got the case of an answer that takes too long."
+  }
+}

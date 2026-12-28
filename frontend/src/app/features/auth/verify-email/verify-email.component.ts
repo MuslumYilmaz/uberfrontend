@@ -15,18 +15,21 @@ const TOKEN_STORAGE_KEY = 'fa:email-verification-token';
     <main class="verify-shell" data-testid="verify-email-page" data-clarity-mask="true">
       <section class="verify-card" aria-live="polite">
         <h1>{{ success() ? 'Email verified' : 'Verify your email' }}</h1>
-        <p *ngIf="loading()">Checking your verification link…</p>
-        <p class="verify-success" *ngIf="success()" data-testid="verify-email-success">
-          Your email is verified and your account is ready.
-        </p>
-        <p class="verify-error" *ngIf="error()" data-testid="verify-email-error">{{ error() }}</p>
-        <div class="verify-actions" *ngIf="!loading()">
-          <a faButton variant="primary" routerLink="/profile" *ngIf="success()">Go to profile</a>
-          <button faButton variant="primary" (click)="confirm()" *ngIf="error() && canRetry()">Try again</button>
-          <a faButton variant="neutral" routerLink="/profile" [queryParams]="{ tab: 'account' }" *ngIf="error()">
-            Email settings
-          </a>
-        </div>
+        @if (loading()) {
+          <p>Checking your verification link…</p>
+        } @else {
+          <p class="verify-success" *ngIf="success()" data-testid="verify-email-success">
+            Your email is verified and your account is ready.
+          </p>
+          <p class="verify-error" *ngIf="error()" data-testid="verify-email-error">{{ error() }}</p>
+          <div class="verify-actions">
+            <a faButton variant="primary" routerLink="/profile" *ngIf="success()">Go to profile</a>
+            <button faButton variant="primary" (click)="confirm()" *ngIf="error() && canRetry()">Try again</button>
+            <a faButton variant="neutral" routerLink="/profile" [queryParams]="{ tab: 'account' }" *ngIf="error()">
+              Email settings
+            </a>
+          </div>
+        }
       </section>
     </main>
   `

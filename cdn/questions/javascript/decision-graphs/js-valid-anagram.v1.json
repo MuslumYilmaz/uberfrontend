@@ -63,7 +63,7 @@
             "lineEnd": 7,
             "snippet": "freq[ch] -= 1;"
           },
-          "why": "Each matching character cancels one counted character from s.",
+          "why": "Each matching character cancels one counted character from s. So `aacc` and `ccca` differ, although they use the same letters.",
           "alternative": "Create a second frequency map and compare maps.",
           "tradeoff": "Single map uses less memory and less code."
         },

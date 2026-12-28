@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "projectionVersion": "seo-content-v3",
-  "checkpointCommit": "55c34a49fa1041740280188866f5b5045179711a",
+  "checkpointCommit": "7a36ea771a1a25ef5678d9653ecd002ea2e7766f",
   "routes": {
     "/": {
-      "fingerprint": "8193fa536f64034c20f40905727fbe128ed1e80ffc607fe91717e9bddeae7462",
-      "lastmod": "2026-12-18",
-      "sourceCommit": "97788dbec1c592c4f395bf84f6e30bb94c27167c"
+      "fingerprint": "c72aded6c974402371163e61a067525b079cc6d1e882701efa5077100ea95ebb",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/angular/coding/angular-autocomplete-search-starter": {
       "fingerprint": "b25326be84dedaf70e167f762f424cecdb41db5e3bd9161972de9abcdbd3381d",
@@ -39,9 +39,9 @@
       "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/angular/interview-questions": {
-      "fingerprint": "06c7067e743014cef3628db4f408e2e49fb328b0eb8ed70b5b6fb0987a088938",
-      "lastmod": "2026-12-16",
-      "sourceCommit": "bd9b6dc88dc501836a2b049996666a7a7e106437"
+      "fingerprint": "0b0ff83fe9e7d99f6621a96dad5d86a22f9a1899bd2fcf95b14df44204a1e13b",
+      "lastmod": "2026-12-22",
+      "sourceCommit": "7fc537b5b4b4e318f29de05a8b5b88c91b304855"
     },
     "/angular/trivia/angular-appmodule-standalone-changes": {
       "fingerprint": "efd0eede5e5508cf570df3fbeceec167732b46fc553f6815b754cbc7350d3f6e",
@@ -269,14 +269,14 @@
       "sourceCommit": "02fcc37ed0d52127842f679a71626dde948f9a5e"
     },
     "/coding": {
-      "fingerprint": "811328e0f63e7fc8f1cffd5bcb561a29bb954411aaa4a64fb7818d2629e55eda",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "4582756db7e63d1da96f4daa616816526d07c1375bff6e523889c3428fd7a2dd",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/companies": {
-      "fingerprint": "2168ce6faaa210930229fa39b31cd262eff5cae4fbf964e7d1996e96dabdc58e",
-      "lastmod": "2026-12-18",
-      "sourceCommit": "518df5d70c7da03f2aff296ad0aaed5d2a0ced60"
+      "fingerprint": "7ec563e58a4fb09c4079950279298ed7b9f68f80a20dfc404cc38e954bd3ea10",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "f46601612d3a776e4d53f219271e08ddf8394252"
     },
     "/companies/agoda/preview": {
       "fingerprint": "2a29d89db845d9d725fff12240356b35a7c01e02e48ead44ff2a0f62935398a9",
@@ -284,29 +284,29 @@
       "sourceCommit": "3a2db4d8153109c957b74f25d54c5182d84f35e2"
     },
     "/companies/airbnb/preview": {
-      "fingerprint": "45235aba0f5067c25454b19a88897688899b5f2b4b5a2562cecc84772c53267a",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "bc419e52c5debc7398cc0db2d6c258cbd4ac4115ebd50331d6c06609e38df893",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "9d95fc6f0af798511947808427d7968df290c66b"
     },
     "/companies/airwallex/preview": {
-      "fingerprint": "12f8f570de207c9863ba61ffe5fede4c2450e8215eb807d5346a3e517750c2eb",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "7773f5a5d672ab2ec65f901437233c6675061fe51e89e5e918dfd1a32ff4cd19",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
     },
     "/companies/amazon/preview": {
-      "fingerprint": "d8f7b97ee53d062101c19cffff2759f4dbb97bfdcee7a6d41d37841d40dd56a0",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "8f16ccf1740e06699053e3333603d6a20f4531e1d7f9d6840c246bcbbb7e2546",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "aebefe950c13960aa58eb6df3444e1f4aa7bdf47"
     },
     "/companies/anduril/preview": {
-      "fingerprint": "668d3f15064ad40970ca55b4bdc45449ec6a43b70dff47328bd29229b2df75b4",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "f01b675f5aee61b7176a45b2001c42c636e88ef2c11bf61601d3dfe2dff63f04",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "27ae0930e8957f433dff775cd24187b7b2109937"
     },
     "/companies/apple/preview": {
-      "fingerprint": "4f7fc06179599e8f3118d582a133d832ef79a2b8c37458bb618fb136048d2136",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "9bc5b072ec7c38945ae9af0ac47b4c76621a215d4573f574f632afc0654fc1cd",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "eea248e3e685fc271b079f1d6ab40c194aff1035"
     },
     "/companies/binance/preview": {
       "fingerprint": "76e55454c37edeaca31a3c808dfb4c2ef022ea3634c8d0c5483c404250142ed1",
@@ -319,14 +319,14 @@
       "sourceCommit": "090556c411ed86d57b2d9f511de2799daabf6627"
     },
     "/companies/booking-com/preview": {
-      "fingerprint": "db79e01a3ed43b73ed8f40c62f4984c46cd2f3f01cb28f47b809fdb2793e34a6",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "3a2db4d8153109c957b74f25d54c5182d84f35e2"
+      "fingerprint": "c5cedd29d88266cf0725b31d62b2f76091cfa6104c5841cbca7859bf89c89b20",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
     },
     "/companies/bytedance/preview": {
-      "fingerprint": "d319d422e88931fd67d6cecdd63ebbfc3123072ece4603b964c05e8a9bdd0ddb",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "3a2db4d8153109c957b74f25d54c5182d84f35e2"
+      "fingerprint": "78c0c0bf9c77ea0aeb411718376a221ba2060ab3bf6e7f183d10138837f20193",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "eea248e3e685fc271b079f1d6ab40c194aff1035"
     },
     "/companies/capital-one/preview": {
       "fingerprint": "ddc4595c777c4060438ce0a806eb9c17f950742739ed8bee7fa059cf106f9e1f",
@@ -334,9 +334,14 @@
       "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
     },
     "/companies/cloudflare/preview": {
-      "fingerprint": "0d08a7447cb9a3352b485bafd578facace7636e83bb9546203502dc036552248",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "7b1c50ca9cc54d0e3f0542e1e805eddae9480b4f46a844b847d267cc4b7b96de",
+      "lastmod": "2026-12-22",
+      "sourceCommit": "eb14b42b1d3b3fc57273e9eb6f79173b253bf37a"
+    },
+    "/companies/coinbase/preview": {
+      "fingerprint": "2ba649600f9e5b5d1912448c730f56254b6fcc0d82302f1428177f8fb63c8c06",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "32175cbf734da2bbe75dcdeb8b5487f65cf4c7fa"
     },
     "/companies/crowdstrike/preview": {
       "fingerprint": "5f55bb9cb4c93e9c52b0ebf266e84b952868a4a9a03cfb1b71d932451ab41f2f",
@@ -344,9 +349,14 @@
       "sourceCommit": "576c218c116ec7d72a180f96f96983e93b16edb9"
     },
     "/companies/datadog/preview": {
-      "fingerprint": "c4fa3a792b61c882f4c0df1df65950ad18d73f72ba1eb98e46a6e6e199a045e4",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "d465101ebccec0bff26801fe03c9de2b580340907a62b03e97c12783560213f2",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "768c11798f7d19828417b0242e7aabfba4093e2c"
+    },
+    "/companies/deel/preview": {
+      "fingerprint": "bf5262f86a75a6603d4a780b44045665afe54c1a66fd43c31786269c96a66b4e",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "f46601612d3a776e4d53f219271e08ddf8394252"
     },
     "/companies/disney/preview": {
       "fingerprint": "fad7f337aabfba891e1625e45fe3560836cc1ec6ff7519b79ebc38456f6379ec",
@@ -354,14 +364,14 @@
       "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
     },
     "/companies/doordash/preview": {
-      "fingerprint": "7ef23d09baed8f77b238e9c93aa84e18385369372e994e1234193cb7c3f18bf0",
-      "lastmod": "2026-12-18",
-      "sourceCommit": "518df5d70c7da03f2aff296ad0aaed5d2a0ced60"
+      "fingerprint": "2b207c0dca5a5460f7270eb31091f56f7c7f7ad755992246275115366c3ff31c",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
     },
     "/companies/elevenlabs/preview": {
-      "fingerprint": "ecbd02fc514eae09159a084aac631f410872c7149fb9f82a3a8961655c874f57",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "c25196bb2021bb31614e8c8818fcbcb6c2caab377b8efd7d3215dbe892a4f92b",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "b23bce3d2317c1f3d289c46cd934fc4e8adedc28"
     },
     "/companies/gitlab/preview": {
       "fingerprint": "e057d384d0f88b261e68c45b2621ac973cce90d2a4111534c1df4fd88cd600c4",
@@ -369,14 +379,14 @@
       "sourceCommit": "6c8b7ebebf879c650e6d3a42a411cb5419dd2879"
     },
     "/companies/google/preview": {
-      "fingerprint": "c6613a6bedeaa3719dddb64fda7d1b206ffc5e9fc83acbd125d62c8fd4f619b9",
-      "lastmod": "2026-12-16",
-      "sourceCommit": "bd9b6dc88dc501836a2b049996666a7a7e106437"
+      "fingerprint": "2ad152fe5e2c10d20dc7d047a0bbd1a943f414e9f38705ee62f06d2143fbb331",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "eea248e3e685fc271b079f1d6ab40c194aff1035"
     },
     "/companies/intuit/preview": {
-      "fingerprint": "e67ca580b1f0677bab09f209377d19e473d332a4f1bd802c30d27b332af36a40",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "7ec8351d294952b165fc18472e46a8cf8542037cf87ae603816d0451e8fff84b",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "eea248e3e685fc271b079f1d6ab40c194aff1035"
     },
     "/companies/jpmorgan/preview": {
       "fingerprint": "a6a0d4bb9ac34d22b8902ecc86ce00c20f7a77777890e1327184ca8192f1271e",
@@ -384,29 +394,29 @@
       "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
     },
     "/companies/meta/preview": {
-      "fingerprint": "2caa9b7b601cacd49d797e5141d30c60cd896725d4e022c9d77de031efe10d2c",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "3a2db4d8153109c957b74f25d54c5182d84f35e2"
+      "fingerprint": "0fa52e286168e7fd4096cbc3b1ad33cde878e46cb10fea5d08df597f69867d51",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "aebefe950c13960aa58eb6df3444e1f4aa7bdf47"
     },
     "/companies/microsoft/preview": {
-      "fingerprint": "d13d334d2354be54904648bbbefb3c1ebf994a8bb868252a046221a363ebbcfa",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "b10ae2c41d4e5c411c8401ec9329f1820d328f9acbd62e9293ce736c4e2efcd5",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "eea248e3e685fc271b079f1d6ab40c194aff1035"
     },
     "/companies/netflix/preview": {
-      "fingerprint": "87839b3562323a2cf9e62314c6edd9b60316f58fcd59b3b9661fe57e2d3b0c2b",
-      "lastmod": "2026-12-16",
-      "sourceCommit": "bd9b6dc88dc501836a2b049996666a7a7e106437"
+      "fingerprint": "3569bd26f7c96045525e2120abfe775ac914e039512e7c1e006e9308fd0b7f60",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "eea248e3e685fc271b079f1d6ab40c194aff1035"
     },
     "/companies/notion/preview": {
-      "fingerprint": "4ba2a399d30a38969d63b533495a738e2a46fb69f45d7d38c0c1f4c53d8051fe",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "ad8fdafaffbdc1190d497ca708fbad9b027f2d1f6d33e459dd868f1ab3726854",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "27ae0930e8957f433dff775cd24187b7b2109937"
     },
     "/companies/openai/preview": {
-      "fingerprint": "51eb559606b2b1b800ad5cd346aaee6eb757df7c454ea1ff5610a55ec2c80c63",
-      "lastmod": "2026-12-16",
-      "sourceCommit": "bd9b6dc88dc501836a2b049996666a7a7e106437"
+      "fingerprint": "bbe878611d1351a712f69569e4b2981decf1fee0b1e3774eac7bd84cb7d2a691",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "27ae0930e8957f433dff775cd24187b7b2109937"
     },
     "/companies/revolut/preview": {
       "fingerprint": "5fe4b2addb46c43762cdbfae09446e8df003983f7bdade8006c088326c940025",
@@ -414,9 +424,9 @@
       "sourceCommit": "6a0e60f694bcf2d909856183578c60e7125784ee"
     },
     "/companies/rippling/preview": {
-      "fingerprint": "896d0b87ebdfa7d39a2537a4d762f1d890351d1683bd21ed113d7877f34af08b",
-      "lastmod": "2026-12-18",
-      "sourceCommit": "518df5d70c7da03f2aff296ad0aaed5d2a0ced60"
+      "fingerprint": "a85dd1641ed90c73b80afc865c739664d92965add1c59ac4822a8f0cdaecbd26",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
     },
     "/companies/servicenow/preview": {
       "fingerprint": "46551004392055e4069a497bce7d3a232b4a2906250b4f3120c7f7ed4f872496",
@@ -429,34 +439,39 @@
       "sourceCommit": "3a2db4d8153109c957b74f25d54c5182d84f35e2"
     },
     "/companies/spotify/preview": {
-      "fingerprint": "ba630f0443704a60873f58ce8c4528cd901374011c0c55186319bf3de61052a7",
-      "lastmod": "2026-12-04",
-      "sourceCommit": "b4adf36c7783ad26821b79f44511ca5e0957ce6f"
+      "fingerprint": "1f1206fbedefe756b832faa7c21c9fd26d39749b6ce892210276aa5a48aaf791",
+      "lastmod": "2026-12-22",
+      "sourceCommit": "eb14b42b1d3b3fc57273e9eb6f79173b253bf37a"
     },
     "/companies/stripe/preview": {
-      "fingerprint": "860152fb210dced22f35d9e8ea4c7a0737dea168f1026254fb8c928939f8c408",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "9871d897903a24ce5e9e0344afedf3f2fe8c46c52271655893b1a21e8d0896be",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "eea248e3e685fc271b079f1d6ab40c194aff1035"
     },
     "/companies/tesla/preview": {
-      "fingerprint": "5bc23cf4b79d7db4e34aa7e1f79fdecbcc15b8fac340f554f7dfe30711e87bd3",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "bc4a8e98bb4fe40fa87426b1ea49335733328c39e4722f8f559d37f756406918",
+      "lastmod": "2026-12-22",
+      "sourceCommit": "eb14b42b1d3b3fc57273e9eb6f79173b253bf37a"
     },
     "/companies/uber/preview": {
-      "fingerprint": "d86b135c78e363a2ea83695377567a02b9b1cfb54423267d51aa43ca64e4cbeb",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "b85f157176c7b42021359e6ce9d04b7a781ba944374e2f18d745193c1d2075ba",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "b82306dccd8321f3cd7356ffa89bf76e4cab9389"
     },
     "/companies/verkada/preview": {
-      "fingerprint": "3b7f8d6c778eb217cf2036ae441ba871f9dd67bd4896bd0365aaa766a76a5bab",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "37d7eab7cb318d2fed828eed0228b10c534ba4814c5ed08f47c486f769d42b5d",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "b23bce3d2317c1f3d289c46cd934fc4e8adedc28"
+    },
+    "/companies/visa/preview": {
+      "fingerprint": "6ef919d2cd46c331d92dc78476e527eb0def9fb4e6040d20d0619582e9817148",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "1052dd1084669dc52fd0b612d08d3c95b3e66737"
     },
     "/companies/walmart/preview": {
-      "fingerprint": "8b5c9bb3b85daf997beef2952d18655fb16fdccdf15af90a1750249c3feeeca1",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "35ec4a8033181647a9678af5d5c217c6d671df6c0e5a61bc2e53d340ad3538e9",
+      "lastmod": "2026-12-22",
+      "sourceCommit": "eb14b42b1d3b3fc57273e9eb6f79173b253bf37a"
     },
     "/companies/waymo/preview": {
       "fingerprint": "5f49aa3b56e91b993548bd19995a9d842533615c917c6f7eb83d59790a62c4f5",
@@ -464,19 +479,24 @@
       "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
     },
     "/companies/xai/preview": {
-      "fingerprint": "d9c024e9ae1d8b83e4430ce0c7c515cd0c4c59de8bada82c19470e5ea4b0c5c1",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "7cba18c8f71547f097347cd1a3697f3aac21a759"
+      "fingerprint": "7da8d46c85fd48558fd57c474aaa8ae3b6398bbc1661c589fd4ee16577fc3537",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "27ae0930e8957f433dff775cd24187b7b2109937"
     },
     "/companies/zalando/preview": {
-      "fingerprint": "9e2baa4c3cd705b2766f7279921256e1b5b769b50030841f094c78e0f2023d86",
-      "lastmod": "2026-12-10",
-      "sourceCommit": "1f8c9cff00b43e7edcbfec34d559979212c04002"
+      "fingerprint": "6cf85114066593da7ba34c67efdced8ac23e4adcc255898778e295f9e1f54832",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
     },
     "/css/coding/css-box-model-margin-padding-border": {
       "fingerprint": "292d0d3861f7525537c140b6aca1e45c237a8e901c1b8b5a37978392dfc6b393",
       "lastmod": "2026-11-25",
       "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
+    },
+    "/css/coding/css-center-div-unknown-size": {
+      "fingerprint": "7af0155969fe01b436ddb78024fbff21cf66820e1fa4638cb237c639ac72d0ef",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "4a712064c294b1b48a2cc4c0c1f32dc77078001f"
     },
     "/css/coding/css-flexbox-navbar": {
       "fingerprint": "5ab0132d74257ee744d5ddd4ee7b726d7b060f4c9df2ef0a8ea1e73c9acd4d16",
@@ -534,9 +554,9 @@
       "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/interview-questions": {
-      "fingerprint": "9899690a2ba40b282b6ec2eb9d44cc0f84116ddbc6c6a8829ffac504f8906dcf",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "a6f1890a60bf8d57aac42c3d65b94034d7315b30d7e276bac685a1207890b6c3",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
     },
     "/css/trivia/css-box-model": {
       "fingerprint": "fe0304dd4af74eeebea31e5263288d0299187bb90b2ffcc411bd733f86a5146b",
@@ -589,9 +609,9 @@
       "sourceCommit": "abb58adb0edb167d1a0731feddb125189ed6d073"
     },
     "/css/trivia/css-inline-internal-external": {
-      "fingerprint": "68b80b2e124c612add2f38205271e73667ea00b99ba89fc85963fd6498a7b9bb",
-      "lastmod": "2026-10-30",
-      "sourceCommit": "2882bf4579dad99ac054393f7b2d3c9eac7f1d8f"
+      "fingerprint": "38da5bd251d1db56909e092a67dd946e04f81263d01b8ec0560ec79f26b9f25c",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "09c3f5cca196807afee117ac98cd94923fd8c5c6"
     },
     "/css/trivia/css-make-element-responsive": {
       "fingerprint": "b989ea607524196c946d18b63ed1293a5d24e9ee07a6c24d347ca2ee750cfe17",
@@ -854,9 +874,9 @@
       "sourceCommit": "bd9b6dc88dc501836a2b049996666a7a7e106437"
     },
     "/html-css/interview-questions": {
-      "fingerprint": "955a925ba6014e741eaca3315ae28528fe78b3e046432e5a9d0a1c05539af7f1",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "f93ebb838549df8675875fa6c4da73a66d9b49ef31deb5c79903e8cebfb3205c",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
     },
     "/html/coding/html-basic-structure": {
       "fingerprint": "89c167c3b662b95e9ba0e822aabf71e39bd4437a80b0176c3f692fb894467360",
@@ -909,9 +929,9 @@
       "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/interview-questions": {
-      "fingerprint": "335413019127beea467696213a3b5f4a06e320d028979e499dd36c2ef25946d9",
-      "lastmod": "2026-12-16",
-      "sourceCommit": "bd9b6dc88dc501836a2b049996666a7a7e106437"
+      "fingerprint": "597e73b7b2631bf3294e99ccd8e1e9b53560ff4da4f4fdbb5fac8ce494cff944",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "b2f3e828f8ed8c99100a9305e3095ef3de42bdcb"
     },
     "/html/trivia/html-a-tag": {
       "fingerprint": "8e601da7bfe559a495dc1e75165ad25d84eb2966ba0efcb4a04347c284a3c553",
@@ -919,9 +939,9 @@
       "sourceCommit": "0a540f6b469731414991559a79f8497d54f0e006"
     },
     "/html/trivia/html-anchor-target": {
-      "fingerprint": "a8d9e2972603844b0914947af2291cc035032a7bc2dd2c5ca5d05110e7616528",
-      "lastmod": "2026-10-09",
-      "sourceCommit": "0a540f6b469731414991559a79f8497d54f0e006"
+      "fingerprint": "2f4f68cfa912489c0a5a6a4e81bf71957bec93d5bdbb51c01f3362ba3982eff6",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "2338f6cfb5ef7f5ea0fc1506ff13a60359d8c85d"
     },
     "/html/trivia/html-aria-roles": {
       "fingerprint": "77e5134dc48bf3daa4112d69b529e283aa18ef970970fc3d05d5d8fd5d6bbf09",
@@ -939,9 +959,9 @@
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
     "/html/trivia/html-data-attribute": {
-      "fingerprint": "0e4d7f469b4ed96503ce9778d09f123526a6d01636516cbe57b5f88236e0b527",
-      "lastmod": "2026-10-09",
-      "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
+      "fingerprint": "f7732d6d7f066bf7ca5182a639d8195ce774fb3936588c84118e70f33e1f06f2",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "b2f3e828f8ed8c99100a9305e3095ef3de42bdcb"
     },
     "/html/trivia/html-div-vs-span": {
       "fingerprint": "45a9353da0da42bcc6c99d4b8845200df8288eda573323654020107208da5478",
@@ -1049,39 +1069,39 @@
       "sourceCommit": "261f15789fddc89f733aac2a94f0250f87ba72a7"
     },
     "/incidents/angular-duplicate-cart-service": {
-      "fingerprint": "270867160eb636d519487b0af38319a29444d22755107ca94997ba61d60e414a",
-      "lastmod": "2026-03-30",
-      "sourceCommit": "21f83b2fb959656de53c2f07454db06d2bb4d964"
+      "fingerprint": "b180239ccdbf19d95de2497cfd8d0b5d81d3adfbe03c14a72daef7295d398cc6",
+      "lastmod": "2026-12-23",
+      "sourceCommit": "23ca901390681bda32d9b850ea380e05bba6fec1"
     },
     "/incidents/modal-screen-reader-failure": {
-      "fingerprint": "7a80cad65cde7885fd9a2e913b54f17aff4987a7fe9a51abc21003674c0a8cf3",
-      "lastmod": "2026-03-30",
-      "sourceCommit": "21f83b2fb959656de53c2f07454db06d2bb4d964"
+      "fingerprint": "73e162f73c3020777be6e70885b6b9ce04f7a310e4e19fb04aab4b78d4458808",
+      "lastmod": "2026-12-23",
+      "sourceCommit": "23ca901390681bda32d9b850ea380e05bba6fec1"
     },
     "/incidents/search-typing-lag": {
-      "fingerprint": "d5d4544a0a7af484f7e22d05819ba85d924b0730e446ea1096139cf61e7cd726",
-      "lastmod": "2026-03-30",
-      "sourceCommit": "21f83b2fb959656de53c2f07454db06d2bb4d964"
+      "fingerprint": "371f3e5c3216af1c92c16eb56f7463c88b60222c0fb0a555e906a777dca75502",
+      "lastmod": "2026-12-23",
+      "sourceCommit": "23ca901390681bda32d9b850ea380e05bba6fec1"
     },
     "/incidents/stale-search-race": {
-      "fingerprint": "d1e8817ef030b03aa3420a96a171433cbb3decc93d6e9d74393a82de7de51783",
-      "lastmod": "2026-03-30",
-      "sourceCommit": "21f83b2fb959656de53c2f07454db06d2bb4d964"
+      "fingerprint": "638a767ae7922a6a12b5be9c0fcba1d047fdab81a5ea5ebac16705c541119a6d",
+      "lastmod": "2026-12-23",
+      "sourceCommit": "23ca901390681bda32d9b850ea380e05bba6fec1"
     },
     "/incidents/vue-index-key-wrong-row-state": {
-      "fingerprint": "d8795caaa1b29b26b6f7e32b1c079a345d132cb0d6bac75e73600236e40140a3",
-      "lastmod": "2026-03-30",
-      "sourceCommit": "21f83b2fb959656de53c2f07454db06d2bb4d964"
+      "fingerprint": "ee525307e001d276fdc61ea52c92c66383bbbbb1c7da0beb46d49ff61a2830be",
+      "lastmod": "2026-12-23",
+      "sourceCommit": "23ca901390681bda32d9b850ea380e05bba6fec1"
     },
     "/interview-questions": {
-      "fingerprint": "0454e0fc9b298778581a13a8edc2c3f72576d4b6ac93f93da94d7f4048a616ea",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "65067dd769d4be67e65c4ee0868902b7ca3326701e1db49a3ea26133c3d8888b",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/interview-questions/essential": {
-      "fingerprint": "f3d4d09e37337f9b88deb1abf160b4d840368339eff2ba03d8af436c7bfc1121",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "303df21c797025954cbedf327b0eeecf20506c161f9afc54e083ce1e219680ce",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/coding/js-abortable-helpers": {
       "fingerprint": "5b814ca36b42fc72e44e3f5158250b29c9222c4c4d02e975cec289b2a36c8a5a",
@@ -1348,6 +1368,11 @@
       "lastmod": "2026-12-01",
       "sourceCommit": "49645a91814232c1b73c076bf7681cd8c6e43815"
     },
+    "/javascript/coding/js-festival-ledger-four-levels": {
+      "fingerprint": "37ee7db76e19b6a9cbaa1253df6d29dfaa5796b0ce3961f5c79f346447e38564",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "ef80b19aa3c2fcdcdcaf0446744bdbb6d0ab2c48"
+    },
     "/javascript/coding/js-fetch-json-timeout": {
       "fingerprint": "95febef75296d09f45b2441b0a8af5fd043446bf687fb251d7f7764b8dbf5da2",
       "lastmod": "2026-11-25",
@@ -1362,6 +1387,11 @@
       "fingerprint": "7b278d2037f11d2a2086bbfa71c9d829714e154b2b7e5d462b4a469909d1ffd6",
       "lastmod": "2026-12-04",
       "sourceCommit": "79eee841abdc76fa30d835f651e9cf65cac84ea0"
+    },
+    "/javascript/coding/js-fill-list-from-two-sources": {
+      "fingerprint": "463c38af0d71dae8b4ae7d8d09fa782e08e26a1acd36cb4c04dacc1d216d1a2c",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "4a712064c294b1b48a2cc4c0c1f32dc77078001f"
     },
     "/javascript/coding/js-filter-tree-render-indented": {
       "fingerprint": "642ae984b2287b0e12c64afa1a7276a37220644a6689625f41e0bcbbfa1e851f",
@@ -1379,9 +1409,9 @@
       "sourceCommit": "2fc8a19ad40361e9357a2a7acfffdba78b2ddc3f"
     },
     "/javascript/coding/js-flatten-depth": {
-      "fingerprint": "d88274a6b57ab4a5b842bdd6b27487c2669f2a3f027b89f7d7108383192960bd",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "5d19fc6a703c0715f55adcc076476fcf7518764be542813cf7c215a96e0194e0",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "32175cbf734da2bbe75dcdeb8b5487f65cf4c7fa"
     },
     "/javascript/coding/js-flatten-object-keys": {
       "fingerprint": "ff6777400baedcc8db09c709aa4737cf5ad0e09c0c83ba7770830d69e46f5880",
@@ -1578,6 +1608,11 @@
       "lastmod": "2026-12-14",
       "sourceCommit": "2fc8a19ad40361e9357a2a7acfffdba78b2ddc3f"
     },
+    "/javascript/coding/js-nested-list-iterator": {
+      "fingerprint": "0ba87e676473257303997c7cceb19be895f703f4f832b5ca6b44a2a19596e337",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "32175cbf734da2bbe75dcdeb8b5487f65cf4c7fa"
+    },
     "/javascript/coding/js-next-greater-and-daily-temperatures": {
       "fingerprint": "83975565103b97ece681557229739636cd52a49fbde3d13843532859ea3f41f2",
       "lastmod": "2026-12-04",
@@ -1643,6 +1678,11 @@
       "lastmod": "2026-12-14",
       "sourceCommit": "2fc8a19ad40361e9357a2a7acfffdba78b2ddc3f"
     },
+    "/javascript/coding/js-promisify": {
+      "fingerprint": "2566c039a6b4a706b57ef1fa4a77b4e5ddba3022c29025faf4d2feb8a9ba9b36",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "b23bce3d2317c1f3d289c46cd934fc4e8adedc28"
+    },
     "/javascript/coding/js-querystring-parse-1": {
       "fingerprint": "1f1c168c1fd66de393ef66c4f74e53e937fb5b67dde4f7bbf67afc4d3a23e27f",
       "lastmod": "2026-10-10",
@@ -1682,6 +1722,11 @@
       "fingerprint": "b638113bea926203aff32dc1b3cc389f3ef26e829cc738f958ce045bde7a0d7c",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+    },
+    "/javascript/coding/js-retry-exponential-backoff": {
+      "fingerprint": "4ca0dd9f1e7a758982a131be53159e2aef64471391115848be92c19896dd41d9",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "d7ee7fd5d77ffd6a78a9bbcf2a078a42ff342eb6"
     },
     "/javascript/coding/js-retry-with-delay": {
       "fingerprint": "3c2541e0706d29b7f5a0875b59a65cd10a9282106a670e1c8b620b7b6ee9f788",
@@ -1824,9 +1869,9 @@
       "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/javascript/coding/js-throttle": {
-      "fingerprint": "f11d1122e54c6deed62cf0c1bc99b09bcc854954bd1981ce10b33e6c0a9d817c",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "e02885cdbf8d4a6d2f7d010f0116fa8f52ceef9dc31279496fd09fd505e5953e",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "32175cbf734da2bbe75dcdeb8b5487f65cf4c7fa"
     },
     "/javascript/coding/js-timer-manager": {
       "fingerprint": "a5667a313fc1f755ae0047a9200bbde9bcc2c2d7c0c4ebc8cd2f142e58d63d45",
@@ -1889,9 +1934,9 @@
       "sourceCommit": "9bc223140625ef1813355a55b64165f0eb133253"
     },
     "/javascript/coding/js-word-abbreviation": {
-      "fingerprint": "747c6ef9a14691221b86b77c62d751992704178c1ac15ad8a897e87ad56f6d04",
-      "lastmod": "2026-12-04",
-      "sourceCommit": "38ed2a0c4246e1a8c2c99e7858ec26c8fcdce01b"
+      "fingerprint": "b02d39054d03d2bd599a34346c425086707e94d4a61aa9b26d9aa680ba1ea482",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "768c11798f7d19828417b0242e7aabfba4093e2c"
     },
     "/javascript/coding/js-word-break": {
       "fingerprint": "f1c1b540b9764a363de6d3b65d3b4d3882660a35e06f57af76a1f951fab9eb8f",
@@ -1944,9 +1989,9 @@
       "sourceCommit": "fb8e8d92d7028722dea1e886a6c7c937e4b229c2"
     },
     "/javascript/interview-questions": {
-      "fingerprint": "1614c90de2a8e4d08c8fd84b0e1f3085776b6340f42575ff84c7eb3f4735b91b",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "0a93f09917eef3834510381ace2167dbae6c6602fe968a0b72ea2cdb96c6f369",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/trivia/ai-streaming-data-handling": {
       "fingerprint": "4c3f528756c9a0c8be88d3d0d761225f36a0fa4afe9277c3fff6e4bedbafc769",
@@ -1974,9 +2019,14 @@
       "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/http-caching-basics": {
-      "fingerprint": "f66177a4c4d3fcb05aab36d270eccdd77ed82c4b11edf43566612e5b584798d1",
-      "lastmod": "2026-11-22",
-      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
+      "fingerprint": "d6326e3221ee35d3b292d183cd5c1a6ceaa2249d4856268df5077ab4c37ddf1d",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
+    },
+    "/javascript/trivia/http-status-codes": {
+      "fingerprint": "25ad0b51d1a1cad08b9c585ce5b9c1f7f4da2b4950e13867c9414dbcd27a89e9",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "b23bce3d2317c1f3d289c46cd934fc4e8adedc28"
     },
     "/javascript/trivia/js-angular-vs-react-vs-vue": {
       "fingerprint": "5bfaa9054ecbcc442c76b0e0464b36497a557369f76a7e584807c0fde880ea78",
@@ -2139,9 +2189,9 @@
       "sourceCommit": "72e105e7358be7729cfac16e86f898cdc23bbf9c"
     },
     "/javascript/trivia/js-event-loop": {
-      "fingerprint": "c9063945c8bea5e7aa97737ac89b1d3b645c3c4478823d9a1e076e27ddfcfbfc",
-      "lastmod": "2026-11-22",
-      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
+      "fingerprint": "8583adbf532b2d1463d9b665bc80696c57c97ec143ceae6a0626ff11ca4bacfd",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/trivia/js-event-loop-nested-microtask-output": {
       "fingerprint": "a38c75297c098d0a644305fd528562706a7ae43635cd19d2840edbd8f5f5ba06",
@@ -2169,9 +2219,9 @@
       "sourceCommit": "b3583aa4258f5f05d23cfb98d6e6d5763d31bc65"
     },
     "/javascript/trivia/js-hoisting": {
-      "fingerprint": "bed935f95608651e981363cdf24b54cbf4e7081a4ab7069162eb5020c439c27d",
-      "lastmod": "2026-12-10",
-      "sourceCommit": "b3583aa4258f5f05d23cfb98d6e6d5763d31bc65"
+      "fingerprint": "62f007d00527503be50fb59eabd49b746ad90fedca6bd6804d9c3542c2311348",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/trivia/js-html2canvas-how-it-works": {
       "fingerprint": "178283cd424ca4ecded43af718483f62cc98d36960924196f722792c3ada6af4",
@@ -2194,9 +2244,9 @@
       "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
     },
     "/javascript/trivia/js-lazy-loading-intersection-observer": {
-      "fingerprint": "377cd69a73704c5a227d4ef2aa2c3a0b9bf474f76da04d8deb0570c40ec47668",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+      "fingerprint": "b1c6b3021f517a50186a8b1798a8cd99f9ed129ec24468e7507e026ccc6700fa",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/trivia/js-load-css-dynamically": {
       "fingerprint": "23cae3596bb47cc5f6a49e8ff3dbecf255f5ad80e548fb80d441be83c2766d6d",
@@ -2224,9 +2274,9 @@
       "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
     },
     "/javascript/trivia/js-memoization": {
-      "fingerprint": "cd23dab342b8687dad4f8468de83782a97e9279d6a4b31841a9102e72273812a",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "71381ad03c562a2572cba86d89003151608c0d36"
+      "fingerprint": "215744ea4817e1383dd67424d7d6c9cd393aecbad4c71c7d2407150761042c27",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/trivia/js-memory-leaks-common-sources": {
       "fingerprint": "ac65292fef7bcc5c808beef5a91707936698ff33d43b171e04345037e0415aa1",
@@ -2264,9 +2314,9 @@
       "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
     },
     "/javascript/trivia/js-object-create-vs-new": {
-      "fingerprint": "f9920b7bb01ac15a6c3e4e87fc2732f1c8b00bc805c0a00b42a099ab60c1b1fd",
-      "lastmod": "2026-03-15",
-      "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+      "fingerprint": "de5b5ef21e7cef9311c88690f9a607faad565aa80e22dc41efaba49d87669926",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "3616ef00d568d5da218d76495884f31cf2a44042"
     },
     "/javascript/trivia/js-object-creation-methods": {
       "fingerprint": "0f0245c35318e082d02fa0556567036ffbf81333cb701553660b08185bb12b74",
@@ -2293,15 +2343,20 @@
       "lastmod": "2026-11-02",
       "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
+    "/javascript/trivia/js-prevent-form-submission": {
+      "fingerprint": "a9d1f4add8f58c68642ad85119149de296d04bb4b6bc991bcaf27e8314cf2d94",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
+    },
     "/javascript/trivia/js-promise-combinators-all-allsettled-race-any": {
       "fingerprint": "3ae1c1d407c70a0cf6c405f89231d6eb02ab893875b72089e980c33001beb5bd",
       "lastmod": "2026-12-14",
       "sourceCommit": "2fc8a19ad40361e9357a2a7acfffdba78b2ddc3f"
     },
     "/javascript/trivia/js-promises-async-await": {
-      "fingerprint": "57beb248cd0668b9545e9e73cca8f84051ecc964b52e7103268e9ffc6a4a3a54",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "c46fe624c3ceeea510d1716a816def454a96c442447cb64d16eec5ac708104fa",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/trivia/js-prototypal-inheritance": {
       "fingerprint": "c1cebc6b395880aca0199d5dcccd6ad54640affa9e4859bb7941e91e3d8f94f5",
@@ -2394,9 +2449,14 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/javascript/trivia/js-type-coercion": {
-      "fingerprint": "c76f271ee9584f5147ba7321fed2edc16cabb4f9b980324c5d040ed24a17baa7",
-      "lastmod": "2026-11-02",
-      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
+      "fingerprint": "1e63c2db05ecb18ddd692bbb610384264f84725d52d5e802fc5ef32fe339caed",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "776eca49593bc2bae0dcbe3642936bb273217c1a"
+    },
+    "/javascript/trivia/js-typescript-interface-vs-type": {
+      "fingerprint": "b516264529331718d740701d5d5aedf4efd3bc48ced63ffa1bf431a9d642dfba",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/trivia/js-undefined-vs-not-defined": {
       "fingerprint": "2bcfadcc7c030b662d8d8922e7985b93ca72eda674150d7793de47d80ec5e9d8",
@@ -2414,9 +2474,9 @@
       "sourceCommit": "1f8c9cff00b43e7edcbfec34d559979212c04002"
     },
     "/javascript/trivia/js-var-hoisting-shadowing-output": {
-      "fingerprint": "96a65fd10691dc33e9510ba611267e67ef14edd60e20022ba121e18f44129c04",
-      "lastmod": "2026-07-18",
-      "sourceCommit": "0cdcc6ae58c6b7b528a9e5d96c68fb69f074416a"
+      "fingerprint": "447a4d08452786eac073b17c22939c26e7a072cd52616dbe1659c728675ed706",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/javascript/trivia/js-variables-stack-heap-memory": {
       "fingerprint": "022d27743fc55df9835e591664f7fbe91269a8a5990b1f2267b0fd6db88fc950",
@@ -2464,14 +2524,14 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/javascript/trivia/sse-vs-websocket-real-time": {
-      "fingerprint": "5a5f8d542464177f1332212919997a880a167399d7ae74f1e8a0ff5360aee3f0",
-      "lastmod": "2026-12-10",
-      "sourceCommit": "3d583262ff7c2c47ef79ace76fb226fe600e0444"
+      "fingerprint": "97271bd446d4865646fd3fe31c378f77d3de117a4181ba658c91529471348469",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "776eca49593bc2bae0dcbe3642936bb273217c1a"
     },
     "/javascript/trivia/web-performance-optimize-load-time": {
-      "fingerprint": "b41ff3a98b9629581a3e41b4629be0e0319d29a24dd5e829b90431a093005af9",
-      "lastmod": "2026-11-22",
-      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
+      "fingerprint": "37b195ba49222913d155b0e3ad90402708e8323ee19f7adc2ebf4303bb895edd",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "776eca49593bc2bae0dcbe3642936bb273217c1a"
     },
     "/legal": {
       "fingerprint": "4a7fe96aa065468b25f8692e054a53ceda3851d0453882f3b66438db81aaf4c1",
@@ -2504,9 +2564,9 @@
       "sourceCommit": "bd9b6dc88dc501836a2b049996666a7a7e106437"
     },
     "/machine-coding": {
-      "fingerprint": "5109db959add5c9d55f49f344fb032650f0f0ebbdb3f794c0feec9507ab6a1e6",
-      "lastmod": "2026-11-12",
-      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
+      "fingerprint": "dcaae10d79577e3106d5c6f61f5fe030393e44ef8d84b0e2e9b00b9872348e03",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "425f76cf70f8348c75d146a59db225b2709a3cfc"
     },
     "/pricing": {
       "fingerprint": "d6b7bf66efc159fb27071cda1d64d7a596df379490317f8c354cecb6b8d02e80",
@@ -2519,9 +2579,9 @@
       "sourceCommit": "6cf60f9baaf1a4c7480ffdeeace41ed58bb5aedd"
     },
     "/react/coding/react-autocomplete-search-starter": {
-      "fingerprint": "f113748e68ecd2efacb3adf2de099181838e441dad248f2319e2881c684ea06e",
-      "lastmod": "2026-12-14",
-      "sourceCommit": "2fc8a19ad40361e9357a2a7acfffdba78b2ddc3f"
+      "fingerprint": "19c3d1c6f20cee76f7ccc31d3b39659f2f1634a0c0f153f800cbe7fec96510fc",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/react/coding/react-counter": {
       "fingerprint": "9c32c5d9e4ba6dcac6647e8dc6d7b489f8cadff15d191d338365b494d028b438",
@@ -2529,9 +2589,9 @@
       "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/react/coding/react-dashboard-with-filters": {
-      "fingerprint": "d9e00c847cafcb87b8e363bcded19c7ffbc75bcb7cd7addebad5d0faf7a7f5a4",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "5a307c05e87a112e83af1a478827bf3285d66ee2d58289b81859d24a184c281d",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "776eca49593bc2bae0dcbe3642936bb273217c1a"
     },
     "/react/coding/react-dice-roller": {
       "fingerprint": "a27ea3290b7a024e4952fe71e72e00d9a851987576028deb4b121ba978bcba86",
@@ -2539,9 +2599,9 @@
       "sourceCommit": "b95c348a3d35515cac17f8619febd925d8327512"
     },
     "/react/coding/react-fetch-list-states": {
-      "fingerprint": "ae6d1e39d21c9d9bb1da960e749c23de9267a0a63a9d73037598653c829b72a8",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "2621c426469bd71d7fc1109c3bfebd0d69155feca2efdf4bd08e5a1dccf760aa",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "32175cbf734da2bbe75dcdeb8b5487f65cf4c7fa"
     },
     "/react/coding/react-minesweeper": {
       "fingerprint": "a16afd8d7c93ead83ec5e9adb7f7e6ae3ce1cd7d5232eec8af9e5f2e4bf0bb92",
@@ -2559,19 +2619,24 @@
       "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/react/coding/react-vanilla-dropdown-port": {
-      "fingerprint": "6bc093cfca5879a7d9ea1dc7d7306a8d669ae6a4ae88c55965b4e35782d2f6ec",
-      "lastmod": "2026-11-26",
-      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
+      "fingerprint": "cf2bce05269b4cb5f5a8eed3fcb092ec2f6aa2fa3584cebdf747346b264aec8f",
+      "lastmod": "2026-12-21",
+      "sourceCommit": "32175cbf734da2bbe75dcdeb8b5487f65cf4c7fa"
     },
     "/react/coding/react-virtualized-list-recycling": {
-      "fingerprint": "143c2fb1fd76c5b86098a348613993b1236e62c1b412ea564a6e654ef788570c",
-      "lastmod": "2026-11-26",
-      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
+      "fingerprint": "4fe4e22ce8a2117063269c2e58881360afe73e931aa610d756c4047c5296b114",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/react/interview-questions": {
-      "fingerprint": "1ea76fe1215e0d8205d8b7f30ec1a7e9f370086e4d624a18f089c07fad3c6195",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "09d8abaf6c0dcf4f44f047201528cea6aa99b0db59c2340c6f1c8aca84bbf902",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
+    },
+    "/react/trivia/react-17-whats-new": {
+      "fingerprint": "e11901906d93d2ee4db31c98cbc2405b389b42a8311082b86c40a6706a2a89b3",
+      "lastmod": "2026-12-24",
+      "sourceCommit": "a022efa8856cd4794a8e66725e99f9ee3f70e9b2"
     },
     "/react/trivia/react-18-whats-new": {
       "fingerprint": "69c4b20b943b5f773c8b79ca14dd65e024a275fab1fdd70cb368ea2ef3fecc8a",
@@ -2624,14 +2689,14 @@
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
     "/react/trivia/react-diffing-algorithm": {
-      "fingerprint": "3bde22d21b11891c55201faf57ba879a50119aab09f6318fc1823b0a2887c442",
-      "lastmod": "2026-12-10",
-      "sourceCommit": "b3583aa4258f5f05d23cfb98d6e6d5763d31bc65"
+      "fingerprint": "e94987c3c4a1d84f1ae6ef4bdbb56c1d0d26b73807933342c1f854eb1ba6b546",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/react/trivia/react-error-boundaries-what-they-solve": {
-      "fingerprint": "85ac1fcd7e64fd5862c8e33002256ff9597913c9c6a0d5f7e56879690c640be6",
-      "lastmod": "2026-12-10",
-      "sourceCommit": "97209b081adcba434bb3a9b0eef02011f5b52950"
+      "fingerprint": "6b33d0de6475aebeac933a0aea673b11054e74b17088fefb132f437804ef49b2",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "776eca49593bc2bae0dcbe3642936bb273217c1a"
     },
     "/react/trivia/react-fiber-scheduling": {
       "fingerprint": "07e08f06a3f3019b74458608744e2602d0925e80320ef3fab154e9ea5cc87355",
@@ -2649,9 +2714,9 @@
       "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
     },
     "/react/trivia/react-functional-vs-class-components": {
-      "fingerprint": "08817432bb3d3b5101d112291562b404e0972224ab49dffcaeff60049bf49263",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "d1bae0c00c026e641fd44670d04b12f0f17d045d4dc6f309dfe8b9878cc1f313",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/react/trivia/react-higher-order-components": {
       "fingerprint": "ecd3a98cfb666834ef8188452fd70efdc46c7981fde56dd532f062103e3fbdb3",
@@ -2719,9 +2784,9 @@
       "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/react/trivia/react-rerender-decision-and-render": {
-      "fingerprint": "f34ba97f89a9a60aa3aac1cb163748afc85cfec604d322fc3c686396550ea066",
-      "lastmod": "2026-11-26",
-      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
+      "fingerprint": "fe25fedf27722b059605ac82874302367d19dd91b44a83dfd89e8c9d08acac68",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/react/trivia/react-router-client-side-routing": {
       "fingerprint": "c80efd6ad81305b81b04d01e642876bf05a3349bc33e44c3da19d87de7a3ed15",
@@ -2739,9 +2804,9 @@
       "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/react/trivia/react-state-management-redux": {
-      "fingerprint": "1f3e232f8c3117adf350e92cd28d62c4453637ed70b2c27a5dd5e8def3779247",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "bc14d8ad1208bc9df7795271d17d4df30bd4aab4b81710042dceadb2d4f4d99a",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/react/trivia/react-strictmode-double-invoke-effects": {
       "fingerprint": "b1365609220c0572a728c84f412a4957cb88d42a76e4564a7d3efad9abdebb36",
@@ -2749,9 +2814,9 @@
       "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
     },
     "/react/trivia/react-useeffect-purpose": {
-      "fingerprint": "2527f0f68085436b052689c991efc7c1bc1499508707cdf198197502923b3381",
-      "lastmod": "2026-11-26",
-      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
+      "fingerprint": "58c8c0f79f5814b89a7642bd8f22d2e92cdd80334e79af313842667df7b14564",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/react/trivia/react-useeffect-vs-uselayouteffect": {
       "fingerprint": "e0e6e5b01c2d02079a8ec8366d1dec6dca62be2d457d7e9ee094d8cedec24559",
@@ -2764,9 +2829,9 @@
       "sourceCommit": "b3583aa4258f5f05d23cfb98d6e6d5763d31bc65"
     },
     "/react/trivia/react-usememo-vs-usecallback": {
-      "fingerprint": "10b3996a7745595c2bd50d2c744e0b1de41151a764805107df1f5cea37530997",
-      "lastmod": "2026-11-26",
-      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
+      "fingerprint": "efd95ff761661d73c41805efec34cc403fe013c637c1549900065162125ff4a3",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "82af6c276cf56c8c7a4ef36d6166490299ef1a8e"
     },
     "/react/trivia/react-useref-vs-usestate": {
       "fingerprint": "93f2a081895e6f17a9ec069bbffc16945e6462d38c514252be02ffb30271333d",
@@ -2809,9 +2874,9 @@
       "sourceCommit": "bd9b6dc88dc501836a2b049996666a7a7e106437"
     },
     "/system-design": {
-      "fingerprint": "0613eb901318b3ca152ceb1742ef71d39dc00539d0c56127ba1f4e9199686f07",
-      "lastmod": "2026-12-17",
-      "sourceCommit": "c2771e9d1676a0481bcf2d329f29b31d972a23c5"
+      "fingerprint": "b4b6c8fcd0cda627c56eb0a3e777cc7d4023ff3b3409e7d6d78387ff2a7ea558",
+      "lastmod": "2026-12-25",
+      "sourceCommit": "776eca49593bc2bae0dcbe3642936bb273217c1a"
     },
     "/system-design/ai-agent-run-inspector": {
       "fingerprint": "be7ba357eb00c27b0964eee98fa6ce9d7f728668a742af041092a3ce33baf0d9",

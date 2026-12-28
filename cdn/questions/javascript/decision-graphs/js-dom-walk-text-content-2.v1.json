@@ -75,7 +75,7 @@
             "lineEnd": 36,
             "snippet": "cur = cur.parentNode || null;"
           },
-          "why": "A simple parent walk gives the nearest matching ancestor naturally.",
+          "why": "A simple parent walk gives the nearest matching ancestor naturally. The loop runs only while there is a node, so a missing start node gives `null`, whether it is `null` or `undefined`.",
           "alternative": "Collect all ancestors first, then scan.",
           "tradeoff": "Single-pass loop is efficient and easy to reason about."
         }

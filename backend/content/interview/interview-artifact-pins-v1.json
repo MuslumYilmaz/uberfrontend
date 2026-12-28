@@ -19,13 +19,13 @@
     "registryId": "frontend-interview-coding-registry-v1",
     "registryVersion": "1.1.0",
     "status": "editorial-gold",
-    "registryContentHash": "b4f4d28d7f25723010b1bc02d7ea012ed0cf312092cddb3a3e5fc3c7312760ff",
+    "registryContentHash": "b7853ecd2fc34885b8c3918c4d909eb4a6fc3f80d6dd1b07f578d487685010e2",
     "selectionDefinitionHash": "95ae46b01019649017306384cd4928315a33ccb8d77c50f48306b2ecb5bc4c3e",
-    "definitionHash": "0f6f8d0e7f18e411aa1371cee9c8351f67542a8df17e122fc7d46d41202ef70e",
+    "definitionHash": "439e78e54e9bff549d2e97422cb254c5772123c7137992c3814402b4d259e7ea",
     "artifactSha256": {
-      "public": "f5503d6e1dcb9e2ad228a666abbec6aaba1dcb868edc98fded512cdbc30ee238",
-      "private": "1d8cbfd2b838b438a92522834be8a9cee1a65980ae999f43e068b903b52be3f0",
-      "release": "451577a1f11b07258d3fc7d8df3116b19290a1c76fd362c6f482cc79be99a7bf"
+      "public": "54f851df735da14cfb3295e208abd9ae1f64dd6962e53a59a427f5ef8d21ace5",
+      "private": "3b7a260195932f04bd6cac826367b0dd5ba1f1d0aa3dfc07db8741e97c24effd",
+      "release": "c2cefc279f8c87c8be3571c64412ef231c540e27c425b40f129f9dae5664e951"
     }
   }
 }

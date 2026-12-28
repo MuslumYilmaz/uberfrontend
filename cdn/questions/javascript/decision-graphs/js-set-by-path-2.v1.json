@@ -63,7 +63,7 @@
             "lineEnd": 38,
             "snippet": "const copy = cloneShallow(base);"
           },
-          "why": "This keeps updates immutable, so the original input is never mutated.",
+          "why": "This keeps updates immutable, so the original input is never mutated. A primitive in the middle of the path is replaced in the copy only.",
           "alternative": "Write directly into the original object/array.",
           "tradeoff": "Creates new objects along the path, but gives predictable state updates."
         },

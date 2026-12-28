@@ -1,6 +1,7 @@
 import { PLATFORM_ID } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { NEVER, of } from 'rxjs';
+import { CodeStorageService } from '../../../../core/services/code-storage.service';
 import { ExperimentService } from '../../../../core/services/experiment.service';
 import { DecisionGraphService } from '../../../../core/services/decision-graph.service';
 import type { ConsoleEntry, TestResult } from '../../console-logger/console-logger.component';
@@ -10,6 +11,7 @@ import { joinFileBundle } from '../../../../core/utils/file-bundle.util';
 import {
   clearSolutionDraft,
   clearTestsDraft,
+  draftIndexKey,
   makeDraftKey,
   readSolutionDraft,
   readTestsDraft,
@@ -310,6 +312,49 @@ describe('CodingJsPanelComponent', () => {
     expect(runner.lastArgs?.testCode).toContain('fallback');
   });
 
+  describe('the hint after a red run', () => {
+    const starterCode = 'export default function clamp(value, lower, upper) {\n  // TODO\n}\n';
+    const bothFail = (error: string) => ({
+      results: ['within range', 'below lower'].map((name) => ({ name, passed: false, error })),
+    });
+    const cases: Array<{ what: string; code: string; out: any; hint: string }> = [
+      {
+        what: 'the untouched starter', code: `${starterCode}\n`, hint: 'js-number-clamp-range',
+        out: bothFail('Error: Expected undefined to be 3'),
+      },
+      {
+        what: 'code without a return', code: 'export default function clamp() { 3; }', hint: 'missing-return',
+        out: bothFail('Error: Expected undefined to be 3'),
+      },
+      {
+        what: 'code without a default export', code: 'function clamp() { return 3; }', hint: 'no-default-export',
+        out: bothFail('TypeError: clamp is not a function'),
+      },
+      {
+        what: 'code that does not parse', code: 'export default function clamp( { return 3; }', hint: 'syntax-error',
+        out: { results: [], error: "SyntaxError: Unexpected token '{'" },
+      },
+      {
+        what: 'a wrong bound', code: 'export default function clamp() { return 4; }', hint: 'js-number-clamp-range',
+        out: bothFail('Error: Expected 4 to be 3'),
+      },
+    ];
+    for (const { what, code, out, hint } of cases) {
+      it(`fits ${what}`, async () => {
+        const component = TestBed.runInInjectionContext(() => new CodingJsPanelComponent({} as any));
+        (component as any).loadRunner = async () => ({ runWithTests: async () => ({ entries: [], ...out }) });
+        component.question = { id: 'js-number-clamp', starterCode, tests: '' } as any;
+        component.disablePersistence = true;
+        component.editorContent.set(code);
+        component.testCode.set("import clamp from './clamp';\ntest('within range', () => expect(clamp(3, 0, 5)).toBe(3));");
+
+        await component.runTests();
+
+        expect(component.explainHint()?.ruleId).toBe(hint);
+      });
+    }
+  });
+
   for (const phase of ['editor flush', 'runner load', 'runner result'] as const) {
     it(`discards a test run destroyed during ${phase} without publishing results or attempt insights`, async () => {
       const flush = deferred<void>();
@@ -445,6 +490,35 @@ describe('CodingJsPanelComponent', () => {
     expect(codeStoreStub.setLastLangAsync).toHaveBeenCalledWith('js-no-starter-seed@v1', 'js');
   });
 
+  it('saves what is typed while the decision graph of the task is still on its way', fakeAsync(() => {
+    decisionGraphService.load.and.returnValue(NEVER);
+    const codeStoreStub = {
+      getJsAsync: jasmine.createSpy('getJsAsync').and.resolveTo(null),
+      cloneJsBundleAsync: jasmine.createSpy('cloneJsBundleAsync').and.resolveTo(false),
+      setJsBaselineAsync: jasmine.createSpy('setJsBaselineAsync').and.resolveTo(undefined),
+      getJsLangStateAsync: jasmine.createSpy('getJsLangStateAsync').and.resolveTo({ code: '', baseline: '', dirty: false, hasUserCode: false }),
+      getLastLang: jasmine.createSpy('getLastLang').and.resolveTo(null),
+      setLastLangAsync: jasmine.createSpy('setLastLangAsync').and.resolveTo(undefined),
+      saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
+    };
+    const component = TestBed.runInInjectionContext(
+      () => new CodingJsPanelComponent(codeStoreStub as any),
+    );
+    component.disablePersistence = false;
+    component.question = {
+      id: 'js-slow-graph', contentVersion: 'v1', starterCode: 'const starter = 1;', tests: '', decisionGraphAsset: 'graph.json',
+    } as any;
+
+    void component.initFromQuestion();
+    tick(40); // the two frames in which the editor takes over the code
+    expect(decisionGraphService.load).toHaveBeenCalled();
+    expect(component.editorContent()).toBe('const starter = 1;');
+    component.onCodeChange('const mine = 2;');
+    tick(200);
+
+    expect(codeStoreStub.saveJsAsync).toHaveBeenCalledWith('js-slow-graph@v1', 'const mine = 2;', 'js', { allowEmpty: true });
+  }));
+
   it('keeps JS and TS buffers isolated when switching into an empty target language', async () => {
     const codeStoreStub = {
       getJsForLangAsync: jasmine.createSpy('getJsForLangAsync').and.resolveTo(''),
@@ -489,6 +563,29 @@ describe('CodingJsPanelComponent', () => {
     );
     expect(codeStoreStub.setLastLangAsync).toHaveBeenCalledWith('js-buffer-isolation@v1', 'ts');
   });
+
+  it('keeps what is typed right after a language switch, while the language is still being recorded', fakeAsync(() => {
+    const codeStoreStub = {
+      getJsForLangAsync: jasmine.createSpy('getJsForLangAsync').and.resolveTo('const stored: number = 1;'),
+      saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
+      setLastLangAsync: jasmine.createSpy('setLastLangAsync').and.returnValue(new Promise<void>(() => { })),
+    };
+    const component = TestBed.runInInjectionContext(
+      () => new CodingJsPanelComponent(codeStoreStub as any),
+    );
+    component.disablePersistence = false;
+    component.question = { id: 'js-slow-switch', contentVersion: 'v1', starterCode: '', starterCodeTs: '', tests: '', testsTs: '' } as any;
+    (component as any)._hydrating = false;
+
+    void component.setLanguage('ts');
+    tick(40); // the two frames in which the editor takes over the stored code
+    expect(component.editorContent()).toBe('const stored: number = 1;');
+    component.onCodeChange('const typed: number = 2;');
+    tick(200);
+
+    expect(component.editorContent()).toBe('const typed: number = 2;');
+    expect(codeStoreStub.saveJsAsync).toHaveBeenCalledWith('js-slow-switch@v1', 'const typed: number = 2;', 'ts', { allowEmpty: true });
+  }));
 
   it('ignores stale async init results from an older JS question', async () => {
     const oldJsState = deferred<{ code: string; baseline: string; dirty: boolean; hasUserCode: boolean }>();
@@ -1061,8 +1158,7 @@ describe('CodingJsPanelComponent', () => {
 
   it('resets to starter state when no solution draft snapshot exists', async () => {
     const codeStoreStub = {
-      resetJsBothAsync: jasmine.createSpy('resetJsBothAsync').and.resolveTo(undefined),
-      saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
+      resetJsLangAsync: jasmine.createSpy('resetJsLangAsync').and.resolveTo(undefined),
     };
 
     const component = TestBed.runInInjectionContext(
@@ -1089,8 +1185,8 @@ describe('CodingJsPanelComponent', () => {
     expect(component.canRevertToUserCode()).toBeFalse();
     expect(component.restoredFromStorage()).toBeFalse();
     expect(component.restoreDismissed()).toBeTrue();
-    expect(codeStoreStub.resetJsBothAsync).toHaveBeenCalled();
-    expect(codeStoreStub.saveJsAsync).toHaveBeenCalled();
+    expect(component.editorContent()).toBe('export default function noop() {}');
+    expect(codeStoreStub.resetJsLangAsync).toHaveBeenCalledOnceWith(jasmine.any(String), 'js', 'export default function noop() {}');
   });
 
   it('keeps rationale highlights visible when code is canonical even if viewingSolution is false', () => {
@@ -1706,7 +1802,7 @@ describe('CodingJsPanelComponent', () => {
       getJsForLangAsync: jasmine.createSpy('getJsForLangAsync').and.resolveTo(''),
       saveJsAsync: jasmine.createSpy('saveJsAsync').and.resolveTo(undefined),
       setLastLangAsync: jasmine.createSpy('setLastLangAsync').and.resolveTo(undefined),
-      resetJsBothAsync: jasmine.createSpy('resetJsBothAsync').and.resolveTo(undefined),
+      resetJsLangAsync: jasmine.createSpy('resetJsLangAsync').and.resolveTo(undefined),
     };
   }
 
@@ -1789,6 +1885,243 @@ describe('CodingJsPanelComponent', () => {
       expect(readSolutionDraft(storageKey)?.viewingSolution).toBeFalse();
     } finally {
       clearSolutionDraft(storageKey);
+    }
+  });
+
+  it('keeps the own code of the latest draft while an older one is open, until the older one is copied over it', async () => {
+    const question = {
+      id: 'spec-js-older-draft',
+      starterCode: 'export default function f() {}',
+      starterCodeTs: 'export default function f(): void {}',
+      tests: '',
+      testsTs: '',
+    } as any;
+    const own = 'export default function f() { return "mine"; }';
+    const older = 'export default function f() { return "older draft"; }';
+    const latestKey = makeDraftKey(question.id, computeJsQuestionContentVersion(question));
+    const olderKey = makeDraftKey(question.id, 'spec-older');
+    const storage = new CodeStorageService();
+    const clearDrafts = async () => {
+      for (const key of [latestKey, olderKey]) {
+        await storage.clearJsAsync(key);
+        clearSolutionDraft(key);
+      }
+      localStorage.removeItem(draftIndexKey(question.id));
+    };
+    await clearDrafts();
+    await storage.saveJsAsync(olderKey, older, 'js', { force: true });
+    const component = TestBed.runInInjectionContext(() => new CodingJsPanelComponent(storage));
+    component.disablePersistence = false;
+    component.question = question;
+
+    try {
+      await component.initFromQuestion();
+      component.editorContent.set(own);
+      await component.applySolution('export default function f() { return "solution"; }');
+
+      await component.openOlderDraft('spec-older');
+      expect(component.editorContent()).toBe(older);
+      expect(component.canRevertToUserCode()).toBeFalse();
+      expect(component.viewingSolution()).toBeFalse();
+
+      await component.backToLatestDraft();
+      expect(component.editorContent()).toContain('solution');
+      expect(component.viewingSolution()).toBeTrue();
+      expect(component.canRevertToUserCode()).toBeTrue();
+
+      await component.openOlderDraft('spec-older');
+      await component.copyActiveDraftIntoLatest();
+      expect(component.editorContent()).toBe(older);
+      expect(component.viewingSolution()).toBeFalse();
+      expect(component.canRevertToUserCode()).toBeFalse();
+    } finally {
+      component.ngOnDestroy();
+      await clearDrafts();
+    }
+  });
+
+  describe('own code under loaded solutions', () => {
+    const question = {
+      id: 'spec-js-own-code',
+      starterCode: 'export default function f() {}',
+      starterCodeTs: 'export default function f(): void {}',
+      tests: '',
+      testsTs: '',
+    } as any;
+    const storageKey = makeDraftKey(question.id, computeJsQuestionContentVersion(question));
+    const storage = new CodeStorageService();
+    const solution = 'export default function f() { return "solution"; }';
+    const otherSolution = 'export default function f() { return "another solution"; }';
+    const own = 'export default function f() { return "mine"; }';
+    const clearDraft = async () => {
+      await storage.clearJsAsync(storageKey);
+      clearSolutionDraft(storageKey);
+      localStorage.removeItem(draftIndexKey(question.id));
+    };
+    const openTask = async () => {
+      const panel = TestBed.runInInjectionContext(() => new CodingJsPanelComponent(storage));
+      panel.disablePersistence = false;
+      panel.question = question;
+      await panel.initFromQuestion();
+      return panel;
+    };
+    const type = (panel: CodingJsPanelComponent, code: string) => {
+      panel['_hydrating'] = false;
+      panel.onCodeChange(code);
+    };
+    const showsBanner = (panel: CodingJsPanelComponent) => panel.restoredFromStorage() && !panel.restoreDismissed();
+
+    beforeEach(clearDraft);
+    afterEach(clearDraft);
+
+    it('comes back after the edited solution that a second solution replaced, one step at a time', async () => {
+      const edited = 'export default function f() { return "an hour of work on the solution"; }';
+      const first = await openTask();
+      type(first, own);
+      await first.applySolution(solution);
+      type(first, edited);
+      first.dismissRestoreBanner();
+      await first.applySolution(solution);
+      first.ngOnDestroy();
+
+      const second = await openTask();
+      await second.revertToUserCodeFromBanner();
+      expect(second.editorContent()).toBe(edited);
+      expect(showsBanner(second)).toBeTrue();
+      second.ngOnDestroy();
+
+      const third = await openTask();
+      expect(third.editorContent()).toBe(edited);
+      await third.revertToUserCodeFromBanner();
+      expect(third.editorContent()).toBe(own);
+      expect(showsBanner(third)).toBeFalse();
+      expect(readSolutionDraft(storageKey)).toBeNull();
+      third.ngOnDestroy();
+    });
+
+    it('is kept for each language', async () => {
+      const ownTs = 'export default function f(): string { return "mine in TypeScript"; }';
+      const panel = await openTask();
+      type(panel, own);
+      await panel.applySolution(solution);
+      await panel.setLanguage('ts');
+      type(panel, ownTs);
+      await panel.applySolution(solution);
+
+      await panel.revertToUserCodeFromBanner();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['ts', ownTs]);
+      expect(showsBanner(panel)).toBeTrue();
+      await panel.revertToUserCodeFromBanner();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', own]);
+      expect(showsBanner(panel)).toBeFalse();
+      panel.ngOnDestroy();
+    });
+
+    it('is never a solution that was only looked at, whichever language was open in between', async () => {
+      const edited = 'export default function f() { return "solution, edited"; }';
+      const panel = await openTask();
+      type(panel, own);
+      await panel.applySolution(solution);
+      type(panel, edited);
+      await panel.applySolution(otherSolution);
+      await panel.setLanguage('ts');
+      await panel.applySolution(solution);
+      await panel.setLanguage('js');
+      await panel.applySolution(solution);
+
+      await panel.revertToUserCodeFromBanner();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', edited]);
+      await panel.revertToUserCodeFromBanner();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', own]);
+      panel.ngOnDestroy();
+    });
+
+    it('is one step away when the solution on screen was loaded before the site kept solutions apart', async () => {
+      await storage.saveJsAsync(storageKey, solution, 'js', { force: true });
+      writeSolutionDraft(storageKey, { lang: 'js', code: own, viewingSolution: true });
+      const panel = await openTask();
+      await panel.applySolution(otherSolution);
+
+      await panel.revertToUserCodeFromBanner();
+      expect(panel.editorContent()).toBe(own);
+      expect(showsBanner(panel)).toBeFalse();
+      panel.ngOnDestroy();
+    });
+
+    it('stays in the language that is not on screen when the other one goes back to its starter', async () => {
+      const ownTs = 'export default function f(): string { return "mine in TypeScript"; }';
+      const ownTests = "test('mine', () => {});";
+      const panel = await openTask();
+      type(panel, own);
+      await panel.setLanguage('ts');
+      type(panel, ownTs);
+      panel['_hydrating'] = false;
+      panel.onTestsChange(ownTests);
+      await panel.setLanguage('js');
+      await panel.resetToDefault();
+      expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', question.starterCode]);
+      panel.ngOnDestroy();
+
+      const again = await openTask();
+      expect([again.jsLang(), again.editorContent()]).toEqual(['ts', ownTs]);
+      expect(again.testCode()).toBe(ownTests);
+      await again.setLanguage('js');
+      expect(again.editorContent()).toBe(question.starterCode);
+      again.ngOnDestroy();
+      clearTestsDraft(storageKey);
+    });
+
+    it('can go back to its starter too after the other language did', async () => {
+      const ownTs = 'export default function f(): string { return "mine in TypeScript"; }';
+      const before = await openTask();
+      type(before, own);
+      await before.setLanguage('ts');
+      type(before, ownTs);
+      await before.setLanguage('js');
+      before.ngOnDestroy();
+
+      const panel = await openTask();
+      expect([panel.jsLang(), showsBanner(panel)]).toEqual(['js', true]);
+      await panel.resetToDefault();
+      expect(showsBanner(panel)).toBeFalse();
+      await panel.setLanguage('ts');
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([ownTs, true]);
+      await panel.resetToDefault();
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([question.starterCodeTs, false]);
+      // Both are at their starter now: there is nothing left to offer.
+      await panel.setLanguage('js');
+      expect([panel.editorContent(), showsBanner(panel)]).toEqual([question.starterCode, false]);
+      panel.ngOnDestroy();
+    });
+
+    for (const from of ['the banner of the latest draft', 'the older draft']) {
+      it(`stays under a TypeScript solution when older JavaScript is copied from ${from}`, async () => {
+        const older = 'export default function f() { return "older draft"; }';
+        const olderKey = makeDraftKey(question.id, 'spec-older');
+        await storage.saveJsAsync(olderKey, older, 'js', { force: true });
+        const panel = await openTask();
+        await panel.setLanguage('ts');
+        type(panel, own);
+        await panel.applySolution(solution);
+        await panel.setLanguage('js');
+        type(panel, '// mine too');
+        await panel.applySolution(solution);
+
+        if (from === 'the older draft') {
+          await panel.openOlderDraft('spec-older');
+          await panel.copyActiveDraftIntoLatest();
+        } else {
+          await panel.copyDraftIntoLatest('spec-older');
+        }
+        expect([panel.jsLang(), panel.editorContent()]).toEqual(['js', older]);
+        expect(panel.viewingSolution()).toBeFalse();
+
+        await panel.revertToUserCodeFromBanner();
+        expect([panel.jsLang(), panel.editorContent()]).toEqual(['ts', own]);
+        expect(panel.canRevertToUserCode()).toBeFalse();
+        panel.ngOnDestroy();
+        await storage.clearJsAsync(olderKey);
+      });
     }
   });
 

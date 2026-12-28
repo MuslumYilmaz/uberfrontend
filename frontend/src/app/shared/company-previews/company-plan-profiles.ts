@@ -35,6 +35,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     aliases: ['AWS'],
     evidence: 'The official assessment is in JavaScript and the table names no framework. Reported UI widgets are tagged in React, Angular and Vue only because the catalog has all three.',
   },
+  'american-express': {
+    framework: 'react',
+    aliases: ['Amex', 'AmEx', 'American Express Company'],
+    evidence: 'React is the only frontend framework in the table and in the reported questions. Java can come up in the same interview.',
+  },
   anduril: {
     framework: 'react',
     evidence: 'A React file explorer in two accounts, and onsites usually have one round in React.',
@@ -74,6 +79,12 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     mixed: true,
     evidence: "The technical hour was a React project, an Angular form or the candidate's framework, and one posting names Angular.",
   },
+  cisco: {
+    framework: 'react',
+    mixed: true,
+    aliases: ['Cisco Systems', 'Meraki', 'ThousandEyes', 'Cisco Meraki'],
+    evidence: 'Five of the six apps in the online tests were in React, and the sixth was in Angular or React. Two page builds, in 2023 and 2026, were in Angular.',
+  },
   cloudflare: {
     framework: 'react',
     evidence: 'The open frontend posting says the team primarily uses TypeScript and React, one 2025 account debugged a React app and typed JSON in TypeScript, and a 2025 app round used a React and TypeScript repository.',
@@ -107,13 +118,29 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'Accounts mention React bug fixes, a React knowledge check and a React take-home. The senior account names no stack.',
   },
+  expedia: {
+    framework: 'react',
+    aliases: ['Expedia Group', 'Vrbo', 'Hotels.com'],
+    evidence: 'Every frontend account that names a framework names React, from the React coding round to the four interviews of the final round.',
+  },
   gitlab: {
     framework: 'vue',
     evidence: 'Merge request rounds name Vue, HTML and CSS.',
   },
+  'goldman-sachs': {
+    framework: 'react',
+    aliases: ['Goldman', 'GS'],
+    evidence: 'React is the only framework in the frontend and full-stack accounts of the table, and the London posting of December 2026 asks for it.',
+  },
   google: {
     framework: 'javascript',
     evidence: 'Screens are JavaScript or algorithm coding, and the table names no framework.',
+  },
+  ibm: {
+    framework: 'react',
+    mixed: true,
+    aliases: ['International Business Machines', 'IBM Consulting', 'IBM Software'],
+    evidence: 'Seven of the nine framework interviews since 2022 were about React, one was about Angular, and in Milan it could be either.',
   },
   intuit: {
     framework: 'react',

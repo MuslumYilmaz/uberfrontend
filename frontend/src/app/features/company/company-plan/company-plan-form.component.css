@@ -263,6 +263,12 @@
   font-size: 16px;
 }
 
+.plan-picker__ask {
+  margin: 0;
+  color: var(--uf-text-primary);
+  font-size: 14px;
+}
+
 .plan-picker__options {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));

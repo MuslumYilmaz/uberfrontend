@@ -1,0 +1,163 @@
+{
+  "contentId": "authentication-vs-authorization",
+  "tech": "javascript",
+  "query": "authentication vs authorization",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "Auth0: Authentication vs. Authorization, What Developers Need to Know",
+      "url": "https://auth0.com/intro-to-iam/authentication-vs-authorization",
+      "category": "tutorial_reference",
+      "selectionReason": "Comes up first for the query and is written for developers. The site could not be opened from the work machine, so this review rests on the excerpts that a web search shows. What it calls missing is missing from those excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The page puts both words into one table with the status code for each, and its checklist goes further into tokens than ours: Authorization Code Flow with PKCE, short-lived access tokens, a check of each JWT on the server. So followUpConfusion stays a tie. It is written for the server side of a sign-in, though. Our page follows one small app to the browser: what happens after each answer, what a hidden button is worth, and what the user sees when a permission is gone.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "His page is still open, and the `Remove` button is still there.",
+          "The browser leaves the page, so first save what the user has typed, for example in `sessionStorage`."
+        ],
+        "actionableExamples": [
+          "And this is what each request gets back:",
+          "A click on `Remove`, for example, calls `send('/songs/3', { method: 'DELETE' })`."
+        ]
+      },
+      "theirStrengths": [
+        "One table sets both words against each other, the status code included: 401 when somebody cannot prove who they are, 403 when the person is known and still may not.",
+        "Ends with a checklist for the server: the two codes, OpenID Connect for the sign-in, OAuth 2.0 for access in the name of a user, and tokens that live for a short time."
+      ],
+      "theirGaps": [
+        "The excerpts do not say what the page in the browser does after a 401 or a 403.",
+        "They mention neither hidden buttons and route guards nor the id of somebody else in the address.",
+        "They show no request that a reader can send and see refused."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The situations in the excerpts are the sign-in and the choice of an OAuth flow, not a page that is open while something changes."
+        ],
+        "actionableExamples": [
+          "A checklist and a table. The excerpts hold no server and no client code that belong together."
+        ],
+        "followUpConfusion": [
+          "Answers the usual next questions in the table and the checklist: which code, which protocol, where the token is kept, and that the API checks each JWT."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one line that sets the ID token against the access token, since Auth0 compares the two and our page only names the ID token."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: How can you implement secure authentication and authorization in JavaScript applications?",
+      "url": "https://www.greatfrontend.com/questions/quiz/how-can-you-implement-secure-authentication-and-authorization-in-javascript-applications",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader, and the closest question on the site. It asks how to build both, not how they differ. The site could not be opened, so the answer is known from the excerpts of a web search. The article on security questions on the same site, which also treats hidden buttons, was seen in the same way and is not compared here.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer is strong on the server: a proven identity provider, a narrow session cookie, no access without a rule that allows it, and a look at the owner and not only at the role. It also shows a role check in Express, so actionableExamples stays a tie. What the page does with the answers is not in the excerpts. Our page has the function for it, the loop that starts when both answers lead to the sign-in page, and the case of a permission that goes away while somebody works.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Owen hands the choir over to a new leader.",
+          "If \"not known yet\" counts as \"signed out\", everybody sees the sign-in page for a moment at each reload."
+        ],
+        "followUpConfusion": [
+          "**Do not send people to the sign-in page after a `403`.**",
+          "If that request goes through `send`, the sign-in page loads again, and nobody reads what was wrong.",
+          "A firewall can answer `403` too, and so can a check against requests that another site sends in the user's name (CSRF)."
+        ]
+      },
+      "theirStrengths": [
+        "Says plainly that a route guard on the client is a matter of the interface and enforces nothing.",
+        "Covers the sign-in itself: identity provider, HTTPS, HttpOnly, Secure and SameSite cookies, passkeys and a second factor.",
+        "Names the check of the owner next to the check of the role."
+      ],
+      "theirGaps": [
+        "The excerpts have no rule for 401 and 403, and nothing on what a user sees after each.",
+        "They do not follow a permission that changes while the page is open.",
+        "They do not say where the page gets the permissions from."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Advice in general terms, for any app. The excerpts follow no single user through a page."
+        ],
+        "actionableExamples": [
+          "Express code for a session cookie and for a role check that answers 403, short enough to copy."
+        ],
+        "followUpConfusion": [
+          "Answers cookie or localStorage and session or token. The two status codes and the way back after the sign-in do not come up in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Show the check for a permission as a middleware of its own too, since GreatFrontEnd shows its role check that way and our page checks inside each route."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "freeCodeCamp: Authentication vs Authorization, What's the Difference?",
+      "url": "https://www.freecodecamp.org/news/whats-the-difference-between-authentication-and-authorisation/",
+      "category": "tutorial_reference",
+      "selectionReason": "The best known explanation that needs no code, and the one that beginners are often sent to. The site could not be opened, so it is known from the excerpts of a web search only.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "One story, a dinner party with a list of guests, carries both words from the door to the part of the house for a few people only. It is easy to remember, and our kindergarten is only a few sentences, so realWorldUseCases stays a tie. A frontend developer has to go further, though: which answer the server gives, what the page does with it, and why the check cannot live in the page. Our page shows each of these with code that was run.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Take the `if` out of that route, and she gets a `200`.",
+          "A guard around a page asks both questions, one after the other."
+        ],
+        "followUpConfusion": [
+          "Two names in HTTP are misleading: both say authorization, and both are about authentication.",
+          "\"whoever has this link may open the file\". Then nobody has to sign in.",
+          "OpenID Connect adds the sign-in: its ID token says who the user is."
+        ]
+      },
+      "theirStrengths": [
+        "A single story from beginning to end, with a role that opens a door for some guests and not for others.",
+        "Needs no knowledge of HTTP, so it also works for people who do not write code."
+      ],
+      "theirGaps": [
+        "The excerpts stay with the story: no request, no status code and no page of an app.",
+        "They do not say who has to make the check in a web app."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The dinner party: a nickname and a secret password at the door, rooms for everybody, and a part of the house where somebody looks at the role of a guest."
+        ],
+        "actionableExamples": [
+          "No code in the excerpts."
+        ],
+        "followUpConfusion": [
+          "Repeats the difference at the end, but status codes, tokens and public pages do not come up in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Ask two readers after a day which picture they remember, since freeCodeCamp carries one story through the whole text and our kindergarten ends after the short answer."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

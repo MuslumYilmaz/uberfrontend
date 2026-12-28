@@ -130,6 +130,13 @@ describe('CompanyPlanPageComponent', () => {
     expect(plans.track).toHaveBeenCalledOnceWith('company_plan_opened', jasmine.objectContaining({ companies: 'elevenlabs', total: plan.tasks.length }));
   });
 
+  it('makes no claim about reports for the extra practice', () => {
+    // The Google guide lists Throttle as a reported question, and this plan holds it as extra practice.
+    setup({ ...ELEVENLABS, companies: [{ slug: 'google' }] });
+    expect(host.querySelector('[data-testid="company-plan-format"]')?.textContent).toContain('Throttle');
+    expect(text('.plan-format__body')).toBe('Extra tasks we picked for their format: the same kind of coding as in the rounds above.');
+  });
+
   it('moves on as tasks are solved, and calls a finished plan finished', () => {
     const plan = tasksOf(ELEVENLABS);
     setup(ELEVENLABS, { solvedIds: [plan.tasks[0].id] });

@@ -379,13 +379,12 @@ export class AuthService {
     };
   }
 
-  /** PUT /api/users/:id */
+  /** PUT /api/users/:id. It answers with the stored record, without the access that /me works out, so only the profile is taken over. */
   updateProfile(id: string, data: Partial<Pick<User, 'username' | 'bio' | 'avatarUrl' | 'prefs'>>) {
     return this.http
       .put<User>(apiUrl(`/users/${id}`), data, { withCredentials: true })
       .pipe(
-        map((u) => this.cloneUser(u)),
-        tap((u) => this.user.set(u)),
+        tap(({ username, bio, avatarUrl, prefs }) => this.user.update((u) => u && this.cloneUser({ ...u, username, bio, avatarUrl, prefs }))),
       );
   }
 

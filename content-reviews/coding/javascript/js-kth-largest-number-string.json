@@ -1,0 +1,55 @@
+{
+  "id": "js-kth-largest-number-string",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "813bd3e112c0eb8fcc7b4db2d6ceed646020ec0ba27f25d4b4cba8703e46fb30",
+  "pageHash": "3dfe0c8fc0e47e5ffc66d89bbbf3c94f166bc10e94372fb24f44679036d37443",
+  "checksHash": "8185b1b31388f73673f425ed5e78583bdb92930366ecfb2bc66dde46374883ee",
+  "reviewedAt": "2026-12-25",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "pass",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 0,
+      "passedAllChecks": 0
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "C4": "The hint that the reviewer named was reworded after the review, so that it fits every error it matches."
+  }
+}

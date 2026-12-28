@@ -189,6 +189,43 @@ test.describe('header mobile layout', () => {
     }
   });
 
+  for (const { surface, route, viewport } of [
+    { surface: 'the drawer of a list page', route: '/coding', viewport: MOBILE_VIEWPORTS[0] },
+    { surface: 'the drawer of a page without a sidebar', route: '/javascript/trivia/js-event-loop', viewport: MOBILE_VIEWPORTS[2] },
+    { surface: 'the public menu', route: '/', viewport: MOBILE_VIEWPORTS[1] },
+  ]) {
+    test(`a signed-in visitor can log out from ${surface} at ${viewport.width}px`, async ({ page, baseURL }) => {
+      const publicMenu = route === '/';
+      const openMenu = publicMenu ? openMarketingMobileMenuStable : openMobileMenuStable;
+      const logout = page.getByTestId(publicMenu ? 'marketing-header-mobile-logout' : 'sidebar-mobile-logout');
+      const requests: string[] = [];
+      page.on('request', (request) => {
+        if (request.url().endsWith('/api/auth/logout')) requests.push(request.method());
+      });
+      await page.addInitScript(() => {
+        try { localStorage.setItem('fa:auth:session', '1'); } catch { /* sandboxed preview */ }
+      });
+      await mockHeaderAuth(page, baseURL, 'free');
+      await page.setViewportSize(viewport);
+      await page.goto(route);
+      // A menu opened before the first navigation ends is closed by it.
+      await expect(page.locator('main h1').first()).toBeVisible();
+
+      await openMenu(page);
+      await expect(logout).toBeVisible();
+      await expect(logout).toBeInViewport({ ratio: 1 });
+      await assertNoHorizontalOverflow(page, `${viewport.width}px ${surface}`);
+      await logout.click();
+
+      await expect(page.getByTestId('showcase-hero-title')).toBeVisible();
+      await expect(logout).toHaveCount(0);
+      await expect.poll(async () => (await page.context().cookies()).some(({ name }) => name === 'access_token')).toBe(false);
+      expect(requests).toEqual(['POST']);
+      await openMarketingMobileMenuStable(page);
+      await expect(page.getByTestId('marketing-header-mobile-menu').getByRole('link', { name: 'Log in', exact: true })).toBeVisible();
+    });
+  }
+
   test('desktop keeps desktop actions and hides compact menu button', async ({ page, baseURL }) => {
     await mockHeaderAuth(page, baseURL, 'free');
     for (const viewport of DESKTOP_VIEWPORTS) {

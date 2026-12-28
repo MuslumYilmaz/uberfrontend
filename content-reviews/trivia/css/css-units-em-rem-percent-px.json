@@ -74,7 +74,7 @@
           "A responsive card layout uses rem for typography, % for container width, em for an inline badge that should scale with local text, and px for hairline borders."
         ],
         "followUpConfusion": [
-          "If the parent card bumps its font size from 1rem to 1.25rem, any child spacing defined in em can grow twice in practice."
+          "<code>em</code> font sizes multiply at every level."
         ]
       },
       "theirEvidence": {

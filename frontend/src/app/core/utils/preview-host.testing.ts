@@ -5,6 +5,18 @@ export type HostMessage = { type?: string; token?: string; [key: string]: unknow
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
+ * Statements for a module of a build: it says 'loading' and stays unfinished until the next build renders, so a test can
+ * have two builds overlap. It waits without a timer, which the next render would clear.
+ */
+export const LOAD_UNTIL_THE_NEXT_BUILD = [
+  "parent.postMessage({ type: 'loading' }, '*');",
+  'const loadingFor = (window as any).__FA_PREVIEW_RENDER_TOKEN;',
+  'while ((window as any).__FA_PREVIEW_RENDER_TOKEN === loadingFor) {',
+  '  await new Promise((resolve) => { const turn = new MessageChannel(); turn.port1.onmessage = resolve; turn.port2.postMessage(0); });',
+  '}',
+].join('\n');
+
+/**
  * A persistent preview host in a frame sandboxed like the live preview, driven over protocol version 3. For tests: the
  * frame sits in view, so it gets animation frames, and every message it posts is kept in `messages`.
  */

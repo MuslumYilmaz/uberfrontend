@@ -1,0 +1,175 @@
+{
+  "questionId": "js-counting-warm-ups",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function busiestAddresses(lines) {\n  const counts = new Map();\n  let most = 0;\n  for (const line of lines) {\n    const address = line.split(' ')[1];\n    const count = (counts.get(address) ?? 0) + 1;\n    counts.set(address, count);\n    most = Math.max(most, count);\n  }\n\n  const busiest = [];\n  for (const [address, count] of counts) {\n    if (count === most) {\n      busiest.push(address);\n    }\n  }\n  return busiest.sort();\n}\n\nfunction balancedPieces(steps) {\n  let balance = 0;\n  let pieces = 0;\n  for (const step of steps) {\n    balance += step === 'F' ? 1 : -1;\n    if (balance === 0) {\n      pieces++;\n    }\n  }\n  return pieces;\n}\n\nfunction pairsOutOfOrder(heights) {\n  let pairs = 0;\n\n  // Returns the dancers from small to tall and counts the pairs on the way.\n  const sortAndCount = (line) => {\n    if (line.length < 2) {\n      return line;\n    }\n    const middle = Math.floor(line.length / 2);\n    const front = sortAndCount(line.slice(0, middle));\n    const back = sortAndCount(line.slice(middle));\n    const sorted = [];\n    let f = 0;\n    let b = 0;\n    while (f < front.length && b < back.length) {\n      if (front[f] <= back[b]) {\n        sorted.push(front[f]);\n        f++;\n      } else {\n        // Everybody who is left in front is taller than this dancer.\n        pairs += front.length - f;\n        sorted.push(back[b]);\n        b++;\n      }\n    }\n    return sorted.concat(front.slice(f), back.slice(b));\n  };\n\n  sortAndCount(heights);\n  return pairs;\n}\n\nconst counting = { busiestAddresses, balancedPieces, pairsOutOfOrder };\nexport default counting;\n",
+      "nodes": [
+        {
+          "id": "d1-count-in-a-map",
+          "title": "Count the addresses in a Map",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const counts = new Map();"
+          },
+          "why": "A Map compares whole keys, so an address that is the beginning of another one gets its own count.",
+          "alternative": "A plain object with the addresses as keys.",
+          "tradeoff": "It works here, because an address is always four numbers. With a key such as constructor, which every plain object already knows, the count would be wrong."
+        },
+        {
+          "id": "d2-highest-count-on-the-way",
+          "title": "Keep the highest count on the way",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "most = Math.max(most, count);"
+          },
+          "why": "When the loop ends, the highest count is known. For an empty log it is still 0.",
+          "alternative": "Math.max(...counts.values()) after the loop.",
+          "tradeoff": "One line less, but every count becomes an argument of the call. With tens of thousands of addresses, it can throw a RangeError."
+        },
+        {
+          "id": "d3-sort-the-tied-only",
+          "title": "Sort only the tied addresses",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "return busiest.sort();"
+          },
+          "why": "sort() without arguments compares texts, and this is the order that the task names. Most of the time, only a few addresses are left here.",
+          "alternative": "Sort all addresses before counting.",
+          "tradeoff": "The order is right as well, but the code sorts many addresses that are not in the answer."
+        },
+        {
+          "id": "d4-end-at-every-zero",
+          "title": "End a piece at every 0",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "if (balance === 0) {"
+          },
+          "why": "The letters since the last 0 are balanced, and so is the rest of the string. Ending the piece here never costs another piece.",
+          "alternative": "Go on and look for a better place to cut.",
+          "tradeoff": "There is none. A piece that goes past a 0 can always be cut in two at this 0."
+        },
+        {
+          "id": "d5-front-half-first",
+          "title": "Let the front half go first when two are equal",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "if (front[f] <= back[b]) {"
+          },
+          "why": "Two dancers of the same height are not out of order, so nothing may be added for them.",
+          "alternative": "Write < and take the dancer from the back half first.",
+          "tradeoff": "The sorted line looks the same, but every pair of equal heights is counted."
+        },
+        {
+          "id": "d6-add-all-at-once",
+          "title": "Add everybody who is left in front",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "pairs += front.length - f;"
+          },
+          "why": "The front half is sorted. When front[f] is taller than this dancer, so is everybody after front[f]. One addition counts all these pairs.",
+          "alternative": "Go through them and add 1 for each.",
+          "tradeoff": "The number is the same, but it takes one step for every pair, and 70,000 dancers can make more than 2 billion pairs."
+        },
+        {
+          "id": "d7-sort-copies",
+          "title": "Sort copies of the two halves",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "const front = sortAndCount(line.slice(0, middle));"
+          },
+          "why": "slice returns a new list, so the list of the caller stays as it is.",
+          "alternative": "Write the sorted halves back into heights.",
+          "tradeoff": "It saves memory, but the caller gets the line back in another order."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function busiestAddresses(lines) {\n  const sorted = lines.map((line) => line.split(' ')[1]).sort();\n  let busiest = [];\n  let most = 0;\n  let run = 0;\n  sorted.forEach((address, index) => {\n    run = address === sorted[index - 1] ? run + 1 : 1;\n    if (run > most) {\n      most = run;\n      busiest = [];\n    }\n    if (run === most) {\n      busiest.push(address);\n    }\n  });\n  return busiest;\n}\n\nfunction balancedPieces(steps) {\n  // The steps that still wait for a step in the other direction.\n  const waiting = [];\n  let pieces = 0;\n  for (const step of steps) {\n    if (waiting.length > 0 && waiting[0] !== step) {\n      waiting.pop();\n    } else {\n      waiting.push(step);\n    }\n    if (waiting.length === 0) {\n      pieces++;\n    }\n  }\n  return pieces;\n}\n\nfunction pairsOutOfOrder(heights) {\n  const order = [...new Set(heights)].sort((a, b) => a - b);\n  const place = new Map(order.map((height, index) => [height, index]));\n  let size = 1;\n  while (size < order.length) {\n    size *= 2;\n  }\n\n  // tree[size + place] counts the dancers of one height.\n  // An entry above them counts the dancers of the two entries below it. tree[1] at the top is not used.\n  const tree = new Array(2 * size).fill(0);\n  let pairs = 0;\n  for (const height of heights) {\n    let node = size + place.get(height);\n    while (node > 1) {\n      if (node % 2 === 0) {\n        // The entry to the right counts only taller dancers.\n        pairs += tree[node + 1];\n      }\n      tree[node]++;\n      node = Math.floor(node / 2);\n    }\n  }\n  return pairs;\n}\n\nconst counting = { busiestAddresses, balancedPieces, pairsOutOfOrder };\nexport default counting;\n",
+      "nodes": [
+        {
+          "id": "d1-equal-addresses-together",
+          "title": "Sort first, so that equal addresses are neighbours",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const sorted = lines.map((line) => line.split(' ')[1]).sort();"
+          },
+          "why": "One pass over the sorted list finds the longest run, and tied addresses come in the order that the task asks for.",
+          "alternative": "Count in a Map, as in the first approach.",
+          "tradeoff": "The Map does less work for a long log, because only the tied addresses have to be sorted."
+        },
+        {
+          "id": "d2-start-the-answer-again",
+          "title": "Start the answer again for a longer run",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "busiest = [];"
+          },
+          "why": "Every address that was collected before has a shorter run, so none of them belongs to the answer any more.",
+          "alternative": "Find the longest run first, and collect the addresses in a second loop.",
+          "tradeoff": "Two short loops are easier to read, but they go through the list twice."
+        },
+        {
+          "id": "d3-one-letter-on-the-stack",
+          "title": "Keep one kind of step on the stack",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "if (waiting.length > 0 && waiting[0] !== step) {"
+          },
+          "why": "A step in the other direction takes a step away, so all steps on the stack are equal. Looking at the first one is enough.",
+          "alternative": "A number that goes up and down, as in the first approach.",
+          "tradeoff": "The number needs no memory for the steps. The stack is closer to how you would pair the steps by hand."
+        },
+        {
+          "id": "d4-one-place-per-height",
+          "title": "Give every height a place",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "const place = new Map(order.map((height, index) => [height, index]));"
+          },
+          "why": "The tree needs whole numbers from 0 on. Equal heights get the same place, so they are never counted as a pair.",
+          "alternative": "Use the height itself as the place.",
+          "tradeoff": "This saves the sort, but it works only for whole numbers that are not too large."
+        },
+        {
+          "id": "d5-add-the-right-neighbour",
+          "title": "Add the entry to the right",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "pairs += tree[node + 1];"
+          },
+          "why": "When the way up comes from an entry on the left, the entry to the right covers the next taller heights. All these entries together count every taller dancer in front exactly once.",
+          "alternative": "Keep the dancers so far in a sorted list, and put the next one in with splice.",
+          "tradeoff": "Less code, but every splice moves all entries after the place. That is slow for a long line in random order."
+        },
+        {
+          "id": "d6-one-walk",
+          "title": "Add and count in the same walk",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "tree[node]++;"
+          },
+          "why": "The entries that have to go up by one are the entries that the loop passes anyway.",
+          "alternative": "Walk up once to add, and a second time to count.",
+          "tradeoff": "Each walk does one thing, but there are twice as many steps."
+        }
+      ]
+    }
+  }
+}

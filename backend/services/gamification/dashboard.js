@@ -8,6 +8,7 @@ const {
   computeLevel,
   readStreakVisibility,
   readDailyChallengeTech,
+  readActiveChallengeStreakCurrent,
 } = require('./engine');
 const { dayKeyInTimezone } = require('./timezone');
 const { loadQuestionCatalog } = require('./question-catalog');
@@ -1764,6 +1765,10 @@ async function buildDashboardPayload(user, { challenge, challengeCompletion, tim
   });
   const preferenceSettings = readWeeklyGoalSettings(user);
 
+  const challengeStreak = {
+    current: readActiveChallengeStreakCurrent(user?.stats?.challengeStreak, dayKeyInTimezone(new Date(), timeZone)),
+    longest: Number(user?.stats?.challengeStreak?.longest || 0),
+  };
   const dailyChallenge = challenge
     ? {
         dayKey: challenge.dayKey,
@@ -1775,10 +1780,7 @@ async function buildDashboardPayload(user, { challenge, challengeCompletion, tim
         route: challenge.route,
         available: true,
         completed: Boolean(challengeCompletion),
-        streak: {
-          current: Number(user?.stats?.challengeStreak?.current || 0),
-          longest: Number(user?.stats?.challengeStreak?.longest || 0),
-        },
+        streak: challengeStreak,
       }
     : {
         dayKey: '',
@@ -1790,10 +1792,7 @@ async function buildDashboardPayload(user, { challenge, challengeCompletion, tim
         route: '/coding',
         available: false,
         completed: false,
-        streak: {
-          current: Number(user?.stats?.challengeStreak?.current || 0),
-          longest: Number(user?.stats?.challengeStreak?.longest || 0),
-        },
+        streak: challengeStreak,
       };
 
   const weeklyGoal = {

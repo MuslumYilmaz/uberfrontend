@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { RecentCache } from './recent-cache.mjs';
 import { buildSeoInventory, PROJECTION_VERSION } from './seo-content-inventory.mjs';
 
 export const BASELINE_SCHEMA_VERSION = 1;
@@ -34,12 +35,12 @@ function isProjectionFile(file) {
     && /\.(?:json|md|ts|html|[cm]?js)$/.test(file) && !file.endsWith('.spec.ts');
 }
 
-/** Immutable blob content is shared by every historical reader in one resolution. */
+/** Immutable blob content, shared by neighbouring historical readers; what the last tree did not hold is dropped. */
 export class GitObjectStore {
   constructor(repoRoot) {
     this.repoRoot = path.resolve(repoRoot);
-    this.blobs = new Map();
-    this.trees = new Map();
+    this.blobs = new RecentCache();
+    this.trees = new RecentCache();
   }
 
   tree(revision) {
@@ -58,6 +59,8 @@ export class GitObjectStore {
   }
 
   preload(tree) {
+    this.blobs.rotate();
+    this.trees.rotate();
     this.readBlobs([...new Set([...tree].filter(([file]) => isProjectionFile(file)).map(([, oid]) => oid))]);
   }
 
@@ -224,19 +227,15 @@ export function resolveContentDates({
   const today = new Date(now).toISOString().slice(0, 10);
   const revision = git(root, ['rev-parse', '--verify', '--end-of-options', `${target}^{commit}`]).trim();
   const store = new GitObjectStore(root);
-  const inventoryCache = new Map();
-  const inventoryAt = (commit, strict = false) => {
-    if (!inventoryCache.has(commit)) {
-      const reader = createGitReader(root, commit, { store, strict });
-      inventoryCache.set(commit, { entries: inventoryBuilder(reader), diagnostics: reader.diagnostics });
-    }
-    return inventoryCache.get(commit);
+  const inventoryAt = (commit, { strict = false, only = null } = {}) => {
+    const reader = createGitReader(root, commit, { store, strict });
+    return { entries: inventoryBuilder(reader, { only }), diagnostics: reader.diagnostics };
   };
   // A newly introduced projection can refer to files not yet present in HEAD.
-  const committed = inventoryAt(revision, snapshot === 'commit').entries;
+  const { entries: committed, diagnostics: committedDiagnostics } = inventoryAt(revision, { strict: snapshot === 'commit' });
   const workingReader = snapshot === 'index' ? createIndexReader(root, { store }) : createWorktreeReader(root);
   const current = snapshot === 'commit' ? committed : inventoryBuilder(workingReader);
-  const currentDiagnostics = snapshot === 'commit' ? inventoryCache.get(revision).diagnostics : workingReader.diagnostics;
+  const currentDiagnostics = snapshot === 'commit' ? committedDiagnostics : workingReader.diagnostics;
   if (currentDiagnostics.length) {
     throw new Error(`[seo-history] Current content inventory is incomplete: ${currentDiagnostics.map((item) => `${item.route || '(unknown route)'}: ${item.reason}`).join('; ')}`);
   }
@@ -306,7 +305,9 @@ export function resolveContentDates({
     }
     const candidates = [...remaining].filter(([, entry]) => affected(entry.sources || [], record.files));
     if (!candidates.length) continue;
-    const previous = record.parent ? inventoryAt(record.parent) : { entries: new Map(), diagnostics: [] };
+    const previous = record.parent
+      ? inventoryAt(record.parent, { only: new Set(candidates.map(([route]) => route)) })
+      : { entries: new Map(), diagnostics: [] };
     for (const [route, entry] of candidates) {
       const before = previous.entries.get(route);
       const diagnostic = previous.diagnostics.find((item) => item.route === route);

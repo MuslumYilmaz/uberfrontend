@@ -145,6 +145,25 @@ test('coding list filters sync to URL and persist on reload + back', async ({ pa
   await expect(page.getByTestId(`question-card-${JS_QUESTION.id}`)).toBeVisible();
 });
 
+test('Back from a task keeps the filters of a practice type that was chosen after them', async ({ page }) => {
+  await page.goto('/coding?view=formats&category=ui');
+  const search = page.getByTestId('coding-list-search');
+  const easy = page.getByTestId('filter-difficulty-easy').locator('input');
+  await search.fill('array');
+  await page.getByTestId('filter-difficulty-easy').click();
+  await page.getByLabel('Tech and category filters').getByText('JavaScript functions').click();
+  await expect(page).toHaveURL(/category=js-fn/);
+  await expect(search).toHaveValue('array');
+
+  await page.locator('[data-testid^="question-card-"]').first().click();
+  await expect(page.getByTestId('coding-detail-page')).toBeVisible();
+  await page.goBack();
+
+  await expect(page).toHaveURL(/category=js-fn/);
+  await expect(search).toHaveValue('array');
+  await expect(easy).toBeChecked();
+});
+
 test('track filters sync to URL and persist on reload + back', async ({ page }) => {
   const trackFilters = await resolveQuestionFilters(page, TRACK_FILTER_TEST.tech, TRACK_FILTER_TEST.id);
 

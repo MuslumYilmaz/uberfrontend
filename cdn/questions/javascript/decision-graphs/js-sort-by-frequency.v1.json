@@ -1,0 +1,139 @@
+{
+  "questionId": "js-sort-by-frequency",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function countItems(items) {\n  // Item -> how often it occurs. A Map keeps its keys in the order in which they came in.\n  const counts = new Map();\n  for (const item of items) {\n    counts.set(item, (counts.get(item) ?? 0) + 1);\n  }\n\n  // Two equal counts give 0 here, and the two pairs then keep their order.\n  return [...counts].sort(([, countA], [, countB]) => countB - countA);\n}\n\nfunction mostCommonFirst(items) {\n  return countItems(items).flatMap(([item, count]) => Array(count).fill(item));\n}\n\n// The tests take both functions from here.\nconst lostProperty = { countItems, mostCommonFirst };\nexport default lostProperty;\n",
+      "nodes": [
+        {
+          "id": "d1-a-map-for-the-counts",
+          "title": "Count in a Map",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const counts = new Map();"
+          },
+          "why": "A Map keeps the type of its keys and the order in which they came in. This task needs both.",
+          "alternative": "A plain object with the items as keys.",
+          "tradeoff": "It is enough when all items are strings that you know beforehand. But every key becomes a string, so 7 comes back as '7', and __proto__ does not get stored at all."
+        },
+        {
+          "id": "d2-one-pass",
+          "title": "Read the array once",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "counts.set(item, (counts.get(item) ?? 0) + 1);"
+          },
+          "why": "Every item changes one count, and nothing is searched. For a new item, ?? 0 gives the start value.",
+          "alternative": "Take the different items from a Set and count each one with filter.",
+          "tradeoff": "It is easy to understand, but it goes through the whole array for every different item."
+        },
+        {
+          "id": "d3-sort-the-pairs",
+          "title": "Sort the pairs, not the items",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "[...counts].sort("
+          },
+          "why": "Every different item is there only once, so equal items cannot get separated. The spread makes a new array, and the given one is not touched.",
+          "alternative": "Sort a copy of all items by their counts.",
+          "tradeoff": "Then equal counts need a second comparison, or two items get mixed. And sort always moves undefined to the end."
+        },
+        {
+          "id": "d4-nothing-for-ties",
+          "title": "Leave equal counts to the stable sort",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "countB - countA"
+          },
+          "why": "For equal counts the result is 0, and the pairs keep the order of the Map, which is the order of the first entries.",
+          "alternative": "Store the first position of every item and compare it when two counts are equal.",
+          "tradeoff": "It says the rule in code and does not need a stable sort. But it is more code, and a stored position of 0 is easy to take for a missing one."
+        },
+        {
+          "id": "d5-build-on-the-pairs",
+          "title": "Build the long array from the pairs",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "return countItems(items).flatMap("
+          },
+          "why": "The pairs already have the right order and the right counts. Writing them out needs no other rule.",
+          "alternative": "Collect the items in groups and sort the groups by length.",
+          "tradeoff": "You need this when the entries of a group can differ, such as objects with the same name. Here all entries of a group are the same."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function countItems(items) {\n  const counts = new Map();\n  for (const item of items) {\n    counts.set(item, (counts.get(item) ?? 0) + 1);\n  }\n\n  // buckets[3] holds all items that occur three times, in the order in which they came in.\n  const buckets = [];\n  for (const [item, count] of counts) {\n    const bucket = buckets[count];\n    if (bucket) {\n      bucket.push(item);\n    } else {\n      buckets[count] = [item];\n    }\n  }\n\n  const pairs = [];\n  for (let count = buckets.length - 1; count >= 1; count -= 1) {\n    for (const item of buckets[count] ?? []) {\n      pairs.push([item, count]);\n    }\n  }\n  return pairs;\n}\n\nfunction mostCommonFirst(items) {\n  const result = [];\n  for (const [item, count] of countItems(items)) {\n    for (let copy = 1; copy <= count; copy += 1) {\n      result.push(item);\n    }\n  }\n  return result;\n}\n\n// The tests take both functions from here.\nconst lostProperty = { countItems, mostCommonFirst };\nexport default lostProperty;\n",
+      "nodes": [
+        {
+          "id": "d1-the-count-is-the-position",
+          "title": "Use the count as a position",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "const buckets = [];"
+          },
+          "why": "A count is a whole number from 1 to the length of the array, so it can say where an item belongs.",
+          "alternative": "Sort the pairs by count, as approach 1 does.",
+          "tradeoff": "That is shorter and fast enough for most lists. The buckets need no comparison at all."
+        },
+        {
+          "id": "d2-fill-in-the-order-of-the-map",
+          "title": "Fill the buckets in the order of the Map",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "for (const [item, count] of counts) {"
+          },
+          "why": "The Map gives the items in the order of their first entries. Inside a bucket, the items are then already in the right order.",
+          "alternative": "Move an item to the next bucket while you count.",
+          "tradeoff": "It saves a loop, but a bucket then has the order in which the items reached their count, and that order is wrong."
+        },
+        {
+          "id": "d3-from-the-highest-count-down",
+          "title": "Go down from the highest count",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "for (let count = buckets.length - 1; count >= 1; count -= 1) {"
+          },
+          "why": "The last place in use belongs to the highest count. For an empty array the loop does not run, and the result is empty.",
+          "alternative": "Remember the highest count while counting, and make all buckets first.",
+          "tradeoff": "There are no empty places then, but one item that fills a long list needs thousands of empty arrays."
+        },
+        {
+          "id": "d4-step-over-empty-places",
+          "title": "Step over empty places",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "for (const item of buckets[count] ?? []) {"
+          },
+          "why": "Often no item has this count, and then the place is empty. With ?? [] the inner loop gets an empty array and does nothing.",
+          "alternative": "Walk over Object.keys(buckets) from the back.",
+          "tradeoff": "It visits only the counts that exist. But the keys are strings, and the counts have to be turned back into numbers."
+        },
+        {
+          "id": "d5-write-with-a-loop",
+          "title": "Write the items with a loop",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "result.push(item);"
+          },
+          "why": "One push for every copy fills a single array, without a small array for every group.",
+          "alternative": "result.push(...Array(count).fill(item))",
+          "tradeoff": "It is one line, but every copy becomes an argument of the same call. With a very large count, that call throws a RangeError."
+        }
+      ]
+    }
+  }
+}

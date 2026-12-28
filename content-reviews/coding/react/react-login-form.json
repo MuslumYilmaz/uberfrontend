@@ -1,0 +1,58 @@
+{
+  "id": "react-login-form",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "2f80cd93ffd504f35f2a816250a6121efaae8810b583b267d0edcd7bed324d59",
+  "pageHash": "20785ee0a9d1041900ac7341d7362faa2934574d9880c5490994331e23fc0ac0",
+  "checksHash": "cb669a95fe6439272bd61deba543b2e279e26c9cd0c19b7f0649920e73220014",
+  "reviewedAt": "2026-12-26",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three kinds of wrong solutions pass: messages that only a screen reader gets (a4-5), a submit during a request that is left to the browser (a4-6, a4-10), and a user built from the typed email, which matches the names of both accounts (a4-12). No check shows that an earlier answer goes away when the next try fails at the email field. The name of the check for a refusal does not say that it also compares the exact password.",
+    "A5": "Three kinds of wrong solutions pass: messages that only a screen reader gets (a4-5), a submit during a request that is left to the browser (a4-6, a4-10), and a user built from the typed email, which matches the names of both accounts (a4-12). No check shows that an earlier answer goes away when the next try fails at the email field. The name of the check for a refusal does not say that it also compares the exact password.",
+    "B4": "Three kinds of wrong solutions pass: messages that only a screen reader gets (a4-5), a submit during a request that is left to the browser (a4-6, a4-10), and a user built from the typed email, which matches the names of both accounts (a4-12). No check shows that an earlier answer goes away when the next try fails at the email field. The name of the check for a refusal does not say that it also compares the exact password.",
+    "C4": "Three kinds of wrong solutions pass: messages that only a screen reader gets (a4-5), a submit during a request that is left to the browser (a4-6, a4-10), and a user built from the typed email, which matches the names of both accounts (a4-12). No check shows that an earlier answer goes away when the next try fails at the email field. The name of the check for a refusal does not say that it also compares the exact password."
+  }
+}

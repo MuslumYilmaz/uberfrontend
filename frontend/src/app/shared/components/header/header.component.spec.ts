@@ -96,6 +96,19 @@ describe('HeaderComponent', () => {
     expect(drawer.isOpen()).toBeFalse();
   });
 
+  it('keeps a menu open that was opened before the first navigation ended, and closes it with the next', async () => {
+    const fixture = await createComponent({ isLoggedIn: true });
+    const drawer = TestBed.inject(AppSidebarDrawerService);
+    const router = TestBed.inject(Router);
+    query<HTMLButtonElement>(fixture, 'header-mobile-menu-button').click();
+
+    await fixture.ngZone!.run(() => router.navigateByUrl('/coding'));
+    expect(drawer.isOpen()).toBeTrue();
+
+    await fixture.ngZone!.run(() => router.navigateByUrl('/pricing'));
+    expect(drawer.isOpen()).toBeFalse();
+  });
+
   it('keeps a crawlable public question hub through pending, guest, and authenticated states', async () => {
     const fixture = await createComponent({ isLoggedIn: false, authUiState: 'pending' });
 

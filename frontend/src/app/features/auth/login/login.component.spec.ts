@@ -13,7 +13,7 @@ describe('LoginComponent analytics', () => {
   let router: Router;
 
   beforeEach(async () => {
-    auth = jasmine.createSpyObj<AuthService>('AuthService', ['login', 'oauthStart']);
+    auth = jasmine.createSpyObj<AuthService>('AuthService', ['login', 'oauthStart', 'isLoggedIn']);
     analytics = jasmine.createSpyObj<AnalyticsService>('AnalyticsService', ['track']);
     await TestBed.configureTestingModule({
       imports: [LoginComponent],
@@ -42,10 +42,7 @@ describe('LoginComponent analytics', () => {
     fixture.detectChanges();
   });
 
-  it('names the company plan the person came from, and stays quiet for any other way in', () => {
-    const host = fixture.nativeElement as HTMLElement;
-    expect(host.querySelector('[data-testid="login-plan-note"]')).toBeNull();
-
+  function noteFor(testId: string, params: Record<string, string>): string | undefined {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       imports: [LoginComponent],
@@ -53,20 +50,29 @@ describe('LoginComponent analytics', () => {
         provideRouter([]),
         { provide: AuthService, useValue: auth },
         { provide: AnalyticsService, useValue: analytics },
-        {
-          provide: ActivatedRoute,
-          useValue: {
-            snapshot: {
-              queryParamMap: convertToParamMap({ redirectTo: '/companies/preview?companies=agoda&when=tomorrow&level=junior' }),
-            },
-          },
-        },
+        { provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: convertToParamMap(params) } } },
       ],
     });
-    const planFixture = TestBed.createComponent(LoginComponent);
-    planFixture.detectChanges();
-    const note = (planFixture.nativeElement as HTMLElement).querySelector('[data-testid="login-plan-note"]');
-    expect(note?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Your Agoda plan will be saved to your account.');
+    const noteFixture = TestBed.createComponent(LoginComponent);
+    noteFixture.detectChanges();
+    const note = (noteFixture.nativeElement as HTMLElement).querySelector(`[data-testid="${testId}"]`);
+    return note?.textContent?.replace(/\s+/g, ' ').trim();
+  }
+
+  it('names the company plan the person came from, and stays quiet for any other way in', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('[data-testid="login-plan-note"]')).toBeNull();
+    expect(noteFor('login-plan-note', { redirectTo: '/companies/preview?companies=agoda&when=tomorrow&level=junior' }))
+      .toBe('Your Agoda plan will be saved to your account.');
+  });
+
+  it('says that the session has ended only to someone whose page sent them here for that', () => {
+    expect(noteFor('login-session-ended', { redirectTo: '/profile?tab=account' })).toBeUndefined();
+    expect(noteFor('login-session-ended', { redirectTo: '/profile?tab=account', ended: '1' }))
+      .toBe('Your session has ended. Sign in again to go back to where you were.');
+    // Back from the page they signed in for shows this address once more.
+    auth.isLoggedIn.and.returnValue(true);
+    expect(noteFor('login-session-ended', { redirectTo: '/profile?tab=account', ended: '1' })).toBeUndefined();
   });
 
   it('preserves source through password login and emits the standard login event', () => {

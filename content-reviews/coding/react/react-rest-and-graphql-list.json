@@ -1,0 +1,57 @@
+{
+  "id": "react-rest-and-graphql-list",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "4f0ffde4ea92316537d1561cc1fa3d202f53ac9e0862a5eb217b9fa3c2dbb665",
+  "pageHash": "98c7eddaa004e1cb5e50e54a13e565fe1c442a7a092cca1c37d9798a035a3bbe",
+  "checksHash": "f804e9b8d7a217de06e4fadac7b7214151938f51d55cd43576a8f9f71eddc1db",
+  "reviewedAt": "2026-12-26",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three wrong solutions pass: a loading text that comes 120 ms late (a4-4), a fixed list of the two failing status codes 503 and 403 (a4-5), and a REST address that escapes only & and # (a4-6). The checks read the page about 150 ms or more after a choice, not right away.",
+    "A5": "Three wrong solutions pass: a loading text that comes 120 ms late (a4-4), a fixed list of the two failing status codes 503 and 403 (a4-5), and a REST address that escapes only & and # (a4-6). The checks read the page about 150 ms or more after a choice, not right away.",
+    "C2": "Three wrong solutions pass: a loading text that comes 120 ms late (a4-4), a fixed list of the two failing status codes 503 and 403 (a4-5), and a REST address that escapes only & and # (a4-6). The checks read the page about 150 ms or more after a choice, not right away."
+  }
+}

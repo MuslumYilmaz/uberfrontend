@@ -148,6 +148,7 @@ function buildRoutes() {
     '/auth/forgot-password',
     '/auth/reset-password',
     '/auth/callback',
+    '/verify-email',
     '/dashboard',
     '/profile',
     '/onboarding/quick-start',

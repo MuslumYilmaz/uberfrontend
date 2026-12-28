@@ -975,6 +975,7 @@ describe('PricingPlansSectionComponent', () => {
       campaignId: 'interview_august',
       returnUrl: '/pricing',
     });
+    checkoutIntent.allowOpenAfterSignIn(true);
     component.offerVersion = PRICING_V2_OFFER_VERSION;
     component.checkoutSurface = 'overlay';
     component.paymentsEnabled = true;
@@ -1000,6 +1001,97 @@ describe('PricingPlansSectionComponent', () => {
     expect(checkoutOpened?.[1]?.['offer_campaign_id']).toBeUndefined();
     expect(beginCheckout?.[1]?.['offer_campaign_id']).toBeUndefined();
     expect(fixture.nativeElement.querySelector('[data-testid="checkout-continuation"]')).toBeNull();
+  });
+
+  describe('a plan chosen before signing in', () => {
+    let billingCheckout: jasmine.SpyObj<BillingCheckoutService>;
+    let checkoutIntent: CheckoutIntentService;
+    const waitingBox = () => fixture.nativeElement.querySelector('[data-testid="checkout-continuation"]') as HTMLElement | null;
+
+    beforeEach(() => {
+      (TestBed.inject(AuthService) as jasmine.SpyObj<AuthService>).user.and.returnValue({
+        _id: 'returning_user',
+        username: 'returning_user',
+        email: 'returning@example.com',
+      } as any);
+      billingCheckout = TestBed.inject(BillingCheckoutService) as jasmine.SpyObj<BillingCheckoutService>;
+      billingCheckout.checkout.and.resolveTo({ ok: false, provider: 'polar', reason: 'checkout-start-failed' } as any);
+      checkoutIntent = TestBed.inject(CheckoutIntentService);
+      checkoutIntent.save({ planId: 'quarterly', src: 'pricing', surface: 'pricing_page', returnUrl: '/pricing' });
+      component.offerVersion = PRICING_V2_OFFER_VERSION;
+      component.checkoutSurface = 'overlay';
+      component.paymentsEnabled = true;
+      component.paymentsConfigReady = true;
+      component.checkoutAvailability = { monthly: true, quarterly: true, annual: true, lifetime: true };
+    });
+
+    it('waits for a press when no sign-in was chosen in the account step', async () => {
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(billingCheckout.checkout).not.toHaveBeenCalled();
+      expect(waitingBox()?.textContent).toContain('Checkout will open only after you confirm.');
+    });
+
+    it('opens by itself once per sign-in chosen there, and only on the pricing page', async () => {
+      component.openCheckoutAfterSignIn();
+      component.variant = 'compact';
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(billingCheckout.checkout).not.toHaveBeenCalled();
+
+      const page = TestBed.createComponent(PricingPlansSectionComponent);
+      Object.assign(page.componentInstance, {
+        variant: 'full',
+        ctaMode: 'checkout',
+        planDetails: TEST_PLAN_DETAILS,
+        offerVersion: PRICING_V2_OFFER_VERSION,
+        paymentsEnabled: true,
+        paymentsConfigReady: true,
+        checkoutAvailability: { monthly: true, quarterly: true, annual: true, lifetime: true },
+      });
+      page.detectChanges();
+      await page.whenStable();
+      expect(billingCheckout.checkout).toHaveBeenCalledTimes(1);
+      expect(checkoutIntent.load()?.planId).withContext('a failed start keeps the plan').toBe('quarterly');
+      expect(checkoutIntent.load()?.opensAfterSignIn).toBeUndefined();
+      page.destroy();
+    });
+  });
+
+  it('keeps the reason of a failed start until the next press and leaves the cards where they are', async () => {
+    jasmine.clock().install();
+    try {
+      (TestBed.inject(AuthService) as jasmine.SpyObj<AuthService>).user.and.returnValue({
+        _id: 'free_user',
+        username: 'free_user',
+        email: 'free@example.com',
+      } as any);
+      const billingCheckout = TestBed.inject(BillingCheckoutService) as jasmine.SpyObj<BillingCheckoutService>;
+      billingCheckout.checkout.and.resolveTo({ ok: false, provider: 'polar', reason: 'checkout-start-failed' } as any);
+      component.paymentsEnabled = true;
+      component.paymentsConfigReady = true;
+      component.checkoutAvailability = { monthly: true, quarterly: true, annual: true, lifetime: true };
+      fixture.detectChanges();
+
+      await component.onCta('monthly');
+      jasmine.clock().tick(60_000);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[data-testid="checkout-notice"]')?.textContent)
+        .toContain('Checkout is unavailable right now. Please try again in a moment.');
+      expect(fixture.nativeElement.querySelector('[data-testid="checkout-continuation"]')).toBeNull();
+
+      billingCheckout.checkout.and.resolveTo({
+        ok: true, provider: 'polar', mode: 'new-tab', checkoutMode: 'live', url: 'https://buy.polar.sh/x', attemptId: 'chk_again', reused: true,
+      } as any);
+      await component.onCta('monthly');
+      expect(component.checkoutNotice).toContain('in a new tab');
+      jasmine.clock().tick(8_000);
+      expect(component.checkoutNotice).toBeNull();
+    } finally {
+      jasmine.clock().uninstall();
+    }
   });
 
   it('shows a blocked-popup notice when checkout window opening is blocked', async () => {

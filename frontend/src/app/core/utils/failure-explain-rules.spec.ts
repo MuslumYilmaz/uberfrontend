@@ -1155,6 +1155,86 @@ describe('failure-explain-rules', () => {
     expect(text).toContain('auto-fit/minmax(220px, 1fr)');
   });
 
+  describe('for a run that says nothing about the task yet', () => {
+    const run = (questionId: string, errors: string[], passCount: number, names: string[] = []) => ({
+      questionId,
+      errorLine: errors[0],
+      firstFailName: names[0] ?? 'check 1',
+      passCount,
+      totalCount: errors.length + passCount,
+      failedTests: errors.map((errorLine, i) => ({ name: names[i] ?? `check ${i + 1}`, errorLine })),
+    });
+    const clampNames = ['within range', 'below lower', 'above upper', 'on bounds (inclusive)'];
+    const clampRun = (error: string, failing = 4) => run('js-number-clamp', Array(failing).fill(error), 4 - failing, clampNames);
+
+    it('says that `export default` is missing, also when the checks for an error pass without it', () => {
+      expect(buildFailureHint({ ...clampRun('TypeError: clamp is not a function'), noDefaultExport: true }).ruleId)
+        .toBe('no-default-export');
+      const oneFails = run('js-shallow-clone', ['TypeError: shallowClone is not a function'], 13);
+      expect(buildFailureHint({ ...oneFails, noDefaultExport: true }).ruleId).toBe('no-default-export');
+    });
+
+    it('explains a missing return, also when the checks for an error or for undefined pass without it', () => {
+      expect(buildFailureHint(clampRun('Error: Expected undefined to be 3')).ruleId).toBe('missing-return');
+      expect(buildFailureHint(run('js-three-sum', Array(5).fill('Error: Expected undefined to deeply equal [[1,2]]'), 3)).ruleId)
+        .toBe('missing-return');
+    });
+
+    it('explains a result that the tests cannot call or read, in the words of each browser', () => {
+      for (const errors of [
+        ['TypeError: debounced is not a function', 'TypeError: debounced is not a function', 'Error: Expected undefined to be 1'],
+        ['TypeError: LRUCache is not a constructor', 'TypeError: LRUCache is not a constructor'],
+        ["TypeError: Cannot read properties of undefined (reading 'set')", "TypeError: Cannot read properties of undefined (reading 'get')"],
+        ['TypeError: Cannot convert undefined or null to object', 'Error: Expected promise to reject, resolved with undefined'],
+        ["TypeError: undefined is not an object (evaluating 'cache.set')", "TypeError: undefined is not an object (evaluating 'cache.get')"],
+        ['TypeError: can\'t access property "set", cache is undefined', 'TypeError: can\'t access property "get", cache is undefined'],
+      ]) {
+        expect(buildFailureHint(run('js-create-lru-cache', errors, 1)).ruleId).withContext(errors[0]).toBe('nothing-back');
+      }
+    });
+
+    it('leaves the task its own hint when only some checks got undefined', () => {
+      expect(buildFailureHint(clampRun('Error: Expected undefined to be 3', 1)).ruleId).toBe('js-number-clamp-range');
+      expect(buildFailureHint(clampRun('Error: Expected 4 to be 3')).ruleId).toBe('js-number-clamp-range');
+    });
+
+    it('explains code that did not load by its error, and not an error of the same kind that a test met', () => {
+      const didNotLoad = { ...run('js-number-clamp', ["SyntaxError: Unexpected token '}'"], 0), codeDidNotLoad: true };
+      expect(buildFailureHint(didNotLoad).ruleId).toBe('syntax-error');
+      expect(buildFailureHint({ ...didNotLoad, noDefaultExport: true }).ruleId).toBe('syntax-error');
+      expect(buildFailureHint({ ...didNotLoad, errorLine: 'ReferenceError: lower is not defined' }).ruleId).toBe('reference-error');
+      const inTests = run('js-safe-json-parse', Array(3).fill(`SyntaxError: Unexpected token 'x', "x" is not valid JSON`), 0);
+      expect(buildFailureHint(inTests).ruleId).toMatch(/^js-safe-json-parse/);
+    });
+
+    it('keeps a task hint that reads the error itself', () => {
+      const errors = Array(3).fill("TypeError: Cannot read properties of undefined (reading 'length')");
+      expect(buildFailureHint(run('js-debug-spoken-prefix-review', errors, 0)).ruleId).toBe('js-debug-spoken-prefix-review-table');
+    });
+
+    it('gives the untouched starter the first step of the task', () => {
+      expect(buildFailureHint({ ...clampRun('Error: Expected undefined to be 3'), codeIsStarter: true }).ruleId)
+        .toBe('js-number-clamp-range');
+    });
+  });
+
+  it('tells a debounce that calls fn without arguments what is missing, though every check fails', () => {
+    const names = [
+      'does not call synchronously and runs after delay',
+      'rapid calls only run the latest argument after the final delay',
+      'preserves this context and arguments',
+    ];
+    const hint = buildFailureHint({
+      questionId: 'js-debounce',
+      errorLine: 'Error: Expected [undefined] to deeply equal ["A"]',
+      firstFailName: names[0],
+      passCount: 0,
+      totalCount: 4,
+      failedTests: names.map((name) => ({ name, errorLine: 'Error: Expected [undefined] to deeply equal ["A"]' })),
+    });
+    expect(hint.ruleId).toBe('js-debounce-args-lost');
+  });
+
   it('maps undefined assertion mismatch to missing return hint', () => {
     const hint = buildFailureHint({
       errorLine: 'Expected undefined to be Hello World',

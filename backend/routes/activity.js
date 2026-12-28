@@ -12,6 +12,7 @@ const DailyChallengeCompletion = require('../models/DailyChallengeCompletion');
 const { requireAuth } = require('../middleware/Auth');
 const { getQuestionMeta } = require('../services/gamification/question-catalog');
 const { getOrCreateDailyChallenge } = require('../services/gamification/daily-challenge');
+const { completeDailyChallengeOnSolve } = require('../services/gamification/daily-challenge-completion');
 const {
     xpForCompletion,
     normalizeDifficulty,
@@ -391,6 +392,13 @@ router.post('/complete', requireAuth, async (req, res) => {
         }
 
         if (!payload) throw new Error('Activity completion failed without a result.');
+        try {
+            const daily = await completeDailyChallengeOnSolve({ userId: req.auth.userId, kind, itemId: itemIdText, now: completedAt });
+            if (daily) payload = { ...payload, dailyChallenge: daily };
+        } catch (error) {
+            // The solve is saved. The dashboard still offers "Mark complete" for the day.
+            console.warn('[activity] Daily challenge was not completed with the solve:', error?.message);
+        }
         if (requestIdText) {
             try {
                 const receiptPayload = {

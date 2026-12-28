@@ -365,6 +365,104 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  'american-express': {
+    variants: [
+      {
+        id: 'experienced',
+        title: 'Engineers with experience, 2022 to 2026',
+        from: 'engineers with experience in India and the United States, from 2022 to 2026',
+        ask: 'Interviewing with work experience?',
+        default: true,
+        rounds: [
+          {
+            id: 'first-contact',
+            stage: 'First contact',
+            kinds: ['recruiter'],
+            note: 'A call or a message from a recruiter about your experience and the pay you expect.',
+          },
+          {
+            id: 'first-technical-interview-react-questions',
+            stage: 'First technical interview: React questions',
+            kinds: ['coding'],
+            note: 'Short questions about React, for 20 to 30 minutes in one account. Java can come up too, whatever the job title says.',
+          },
+          {
+            id: 'first-technical-interview-coding-task',
+            stage: 'First technical interview: coding task',
+            kinds: ['coding'],
+            note: 'Something small to build in React, an algorithm task, or both.',
+          },
+          {
+            id: 'second-technical-interview',
+            stage: 'Second technical interview',
+            kinds: ['coding', 'design'],
+            note: 'Your own project in detail, then deeper questions on React, JavaScript and, in some jobs, Java.',
+          },
+          {
+            id: 'scenario-interview',
+            stage: 'Scenario interview',
+            kinds: ['design'],
+            note: 'You hear about a situation and say what you would do. One account describes this interview.',
+          },
+          {
+            id: 'managerial-round',
+            stage: 'Managerial round',
+            kinds: ['people', 'coding'],
+            note: 'Your project, how your team works and why you want to join, with technical questions in between.',
+          },
+        ],
+      },
+      {
+        id: 'graduates',
+        title: 'Students and graduates, with one older account, 2019 to 2026',
+        from: 'six accounts by students, graduates and one full-stack developer, from 2019 to 2026',
+        ask: 'Interviewing as an intern or a graduate?',
+        students: true,
+        rounds: [
+          {
+            id: 'online-test',
+            stage: 'Online test',
+            kinds: ['coding'],
+            note: 'A coding test against the clock, for 60 or 90 minutes. Five of the six tests had three tasks.',
+            picks: ['/javascript/coding/js-best-time-to-buy-and-sell-stock', '/javascript/coding/js-number-warm-ups'],
+          },
+          {
+            id: 'technical-interview',
+            stage: 'Technical interview',
+            kinds: ['coding'],
+            note: 'Your project or internship, databases, and the basics of JavaScript or React. Some accounts had a short piece of code.',
+          },
+          {
+            id: 'final-talk',
+            stage: 'Final talk',
+            kinds: ['people'],
+            note: 'A manager, a director or HR asks about you, your project and your reasons, for 30 minutes in one account.',
+          },
+        ],
+      },
+      {
+        id: 'official-student-steps',
+        title: 'Students and apprentices: the official steps',
+        from: "American Express's page for students",
+        ask: 'Interviewing for an internship in the United States or an apprenticeship in the United Kingdom?',
+        rounds: [
+          {
+            id: 'recorded-video-two-interviews-and-an-assessment',
+            stage: 'Recorded video, two interviews and an assessment',
+            kinds: ['people', 'coding'],
+            note: 'You send in recorded answers and then have two video interviews of 30 minutes. Technology jobs add an assessment.',
+          },
+          {
+            id: 'coding-test-online-event-and-two-interviews',
+            stage: 'Coding test, online event and two interviews',
+            kinds: ['coding', 'people'],
+            note: 'Seven days for a coding test, then an online event with two interviews of 30 minutes, one right after the other.',
+            picks: ['/javascript/coding/js-best-time-to-buy-and-sell-stock', '/javascript/coding/js-number-warm-ups'],
+          },
+        ],
+      },
+    ],
+  },
   anduril: {
     // The 2025 FrontendLead accounts behind the memory card game (a full-time L2 loop) and the object triage console (a
     // senior L5 onsite) are United States frontend loops that no stage cites.
@@ -725,6 +823,115 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  cisco: {
+    variants: [
+      {
+        id: 'frontend',
+        title: 'Frontend and UI jobs at Cisco',
+        from: 'candidates for frontend and UI jobs at Cisco, from 2020 to 2026',
+        ask: 'Interviewing for a frontend or UI job at Cisco?',
+        default: true,
+        rounds: [
+          {
+            id: 'recruiter-contact',
+            stage: 'Recruiter contact',
+            kinds: ['recruiter'],
+            note: 'You apply online, and a recruiter answers or a link to an online test arrives.',
+          },
+          {
+            id: 'online-test-build-task',
+            stage: 'Online test: build task',
+            kinds: ['coding'],
+            note: 'You finish or build a small app, mostly in React. Where a time is given, the whole test took 90 to 135 minutes.',
+          },
+          {
+            id: 'online-test-algorithms-and-short-questions',
+            stage: 'Online test: algorithms and short questions',
+            kinds: ['coding'],
+            note: 'Most tests with an app also had one algorithm, and there were short questions, for example on CSS.',
+            picks: ['/javascript/coding/js-array-warm-ups', '/css/trivia/css-cascade-order'],
+          },
+          {
+            id: 'technical-interview-javascript-and-the-browser',
+            stage: 'Technical interview: JavaScript and the browser',
+            kinds: ['coding'],
+            note: 'Engineers ask short questions on JavaScript, React and the browser, often with a small task on a list or a tree.',
+            picks: ['/javascript/trivia/js-closures', '/javascript/coding/js-merge-sorted-arrays'],
+          },
+          {
+            id: 'build-round-a-small-page',
+            stage: 'Build round: a small page',
+            kinds: ['coding'],
+            note: 'You build a small page, or one part of it. Two candidates did this in React and two in Angular.',
+          },
+          {
+            id: 'manager-round',
+            stage: 'Manager round',
+            kinds: ['people'],
+            note: 'A manager asks about your projects, your goals and how you work with other people.',
+          },
+        ],
+      },
+      {
+        id: 'meraki-and-thousandeyes',
+        title: 'Meraki and ThousandEyes',
+        from: 'candidates at Meraki and ThousandEyes, two units of Cisco, from 2019 to 2025',
+        ask: 'Interviewing at Meraki or ThousandEyes?',
+        rounds: [
+          {
+            id: 'meraki-algorithm-interview',
+            stage: 'Meraki: algorithm interview',
+            kinds: ['coding'],
+            note: 'One engineer gives you an algorithm, on a call with a shared editor or by phone.',
+            picks: ['/javascript/coding/js-interval-toolkit'],
+          },
+          {
+            id: 'meraki-pairing-on-moving-points',
+            stage: 'Meraki: pairing on moving points',
+            kinds: ['coding'],
+            note: 'You write code together with an interviewer, and points move on the screen.',
+            picks: ['/react/coding/react-points-into-formation'],
+          },
+          {
+            id: 'meraki-code-review',
+            stage: 'Meraki: code review',
+            kinds: ['coding'],
+            note: 'You get access to a repository before the day on site, and one interview is about your review.',
+            picks: ['/react/coding/react-four-pull-requests-review'],
+          },
+          {
+            id: 'thousandeyes-react-build',
+            stage: 'ThousandEyes: React build',
+            kinds: ['coding'],
+            note: 'A small game in one account, and two components in the other. The interviewer may give hints.',
+            picks: ['/react/coding/react-dice-roller'],
+          },
+        ],
+      },
+      {
+        id: 'official-steps',
+        title: 'What Cisco itself describes',
+        from: "Cisco's own pages for candidates",
+        ask: 'Interviewing for any other role at Cisco?',
+        rounds: [
+          {
+            id: 'application-and-assessment',
+            stage: 'Application and assessment',
+            kinds: ['recruiter', 'coding'],
+            note: 'Most applicants hear back within 7 to 10 days, Cisco writes. Some jobs need a test that a partner company runs.',
+            picks: ['/react/coding/react-finish-the-piano-guide', '/javascript/coding/js-number-warm-ups'],
+          },
+          {
+            id: 'interviews',
+            stage: 'Interviews',
+            kinds: ['coding', 'people'],
+            note: 'Three to five after a first call, for security teams. Some have live coding on a virtual whiteboard.',
+            picks: ['/javascript/trivia/js-what-happens-when-you-type-a-url', '/react/coding/react-sortable-api-table'],
+          },
+        ],
+      },
+    ],
+  },
   cloudflare: {
     // The four-task app item belongs to the app round; its newest source (PracHub, 2026-02) is also cited on the
     // JavaScript phone screen, which would otherwise bind the task there too.
@@ -1054,6 +1261,127 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  expedia: {
+    variants: [
+      {
+        id: 'frontend',
+        title: 'Mostly frontend roles, 2025 and 2026',
+        from: 'three candidates for mostly frontend roles, from October 2025 to August 2026',
+        ask: 'Interviewing for a mostly frontend role?',
+        default: true,
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'Expedia says the recruiter tells you what to expect, whom you will meet and what to prepare.',
+          },
+          {
+            id: 'hiring-manager',
+            stage: 'Hiring manager',
+            kinds: ['people'],
+            note: 'A talk before any code, 30 minutes in one account. Neither candidate writes what was asked.',
+          },
+          {
+            id: 'react-coding-round',
+            stage: 'React coding round',
+            kinds: ['coding'],
+            note: 'A React component on HackerRank, or pair programming in a React app. Neither account gives the task.',
+          },
+          {
+            id: 'final-round-react-app',
+            stage: 'Final round: React app',
+            kinds: ['coding'],
+            note: 'A React app with missing parts: fetch the data with REST and with GraphQL, and show it in a given way.',
+          },
+          {
+            id: 'final-round-react-and-javascript',
+            stage: 'Final round: React and JavaScript',
+            kinds: ['coding', 'design'],
+            note: 'Short questions on React and JavaScript, a web page to design, and reduce to write by hand.',
+          },
+          {
+            id: 'final-round-system-design',
+            stage: 'Final round: system design',
+            kinds: ['design'],
+            note: 'A back-end design, although the role was mostly frontend. The account gives no task.',
+          },
+          {
+            id: 'final-round-typescript-component',
+            stage: 'Final round: TypeScript component',
+            kinds: ['coding'],
+            note: 'Another React component, in TypeScript only. The interviewer helped with the type errors.',
+          },
+        ],
+      },
+      {
+        id: 'earlier-loops',
+        title: 'Older accounts: India and Geneva, 2018 to 2023',
+        from: 'six candidates in India, Geneva and one unstated place, from 2018 to 2023',
+        ask: 'Interviewing in India or Geneva?',
+        rounds: [
+          {
+            id: 'online-test',
+            stage: 'Online test',
+            kinds: ['coding'],
+            note: 'Two algorithm tasks in one account. In Geneva in 2018, questions answered on video or in writing.',
+            picks: ['/javascript/coding/js-tree-right-view-and-deepest-leaves', '/javascript/coding/js-number-warm-ups'],
+          },
+          {
+            id: 'algorithm-round',
+            stage: 'Algorithm round',
+            kinds: ['coding'],
+            note: 'One or two algorithm tasks in a round. One candidate had two such rounds on the same day.',
+          },
+          {
+            id: 'javascript-and-react-round',
+            stage: 'JavaScript and React round',
+            kinds: ['coding'],
+            note: 'From closures and promises to hooks, state and props. Most candidates also had something small to write.',
+          },
+          {
+            id: 'system-design',
+            stage: 'System design',
+            kinds: ['design'],
+            note: 'Architecture, unclear requirements, maintainability and API styles. No account names a task.',
+          },
+          {
+            id: 'hiring-manager-and-director',
+            stage: 'Hiring manager and director',
+            kinds: ['people'],
+            note: 'Past projects, conflicts, the first months, leading and how the business works.',
+          },
+        ],
+      },
+      {
+        id: 'students',
+        title: 'Graduates and interns: the official steps',
+        from: "Expedia's pages for graduates and interns",
+        ask: 'Interviewing as a graduate or intern?',
+        students: true,
+        rounds: [
+          {
+            id: 'hackerrank-test',
+            stage: 'HackerRank test',
+            kinds: ['coding'],
+            note: 'Set 90 minutes aside and finish in one sitting. The page describes the test for security and mobile engineering.',
+            picks: [
+              '/javascript/coding/js-best-time-to-buy-and-sell-stock',
+              '/javascript/coding/js-binary-search-toolkit',
+              '/javascript/coding/js-number-warm-ups',
+            ],
+          },
+          {
+            id: 'final-interviews',
+            stage: 'Final interviews',
+            kinds: ['coding', 'people'],
+            note: 'Two interviews: one on algorithms, one on data structures. Both can include some of the five Behaviors.',
+            picks: ['/javascript/coding/js-linked-list-toolkit', '/javascript/coding/js-stack-queue-implementation'],
+          },
+        ],
+      },
+    ],
+  },
   gitlab: {
     reportVariants: {
       'html-head-seo-basics': ['frontend'],
@@ -1109,6 +1437,124 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  'goldman-sachs': {
+    variants: [
+      {
+        id: 'frontend',
+        title: 'Analyst, Associate and VP roles with frontend work, 2018 to 2026',
+        from: 'Analyst, Associate and VP roles with frontend work',
+        ask: 'Interviewing for an Analyst, Associate or VP role?',
+        default: true,
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'Pay, notice period and experience, then the date of the coding screen and the language you may use.',
+          },
+          {
+            id: 'online-test',
+            stage: 'Online test',
+            kinds: ['coding'],
+            note: 'Two problems, on HackerRank where a site is named. The candidates who describe a frontend loop in 2025 had none.',
+          },
+          {
+            id: 'coding-screen',
+            stage: 'Coding screen',
+            kinds: ['coding'],
+            note: 'Two algorithm tasks in CoderPad in 60 or 75 minutes. You write and run the code while you talk about your approach.',
+          },
+          {
+            id: 'superday-algorithms',
+            stage: 'Superday: algorithms',
+            kinds: ['coding'],
+            note: 'An hour, often with two interviewers: mostly two more algorithm tasks in the same editor.',
+          },
+          {
+            id: 'superday-software-engineering-practices',
+            stage: 'Superday: software engineering practices',
+            kinds: ['coding'],
+            note: 'An hour on projects, testing and releases, and on JavaScript and React: closures, array methods, prop drilling, hooks.',
+          },
+          {
+            id: 'superday-design-and-architecture',
+            stage: 'Superday: design and architecture',
+            kinds: ['design', 'coding'],
+            note: 'An hour that starts from your resume. Two analysts designed a system, such as a live table over millions of rows.',
+          },
+          {
+            id: 'hiring-manager',
+            stage: 'Hiring manager',
+            kinds: ['people'],
+            note: 'Your projects, why you want to leave and why Goldman Sachs. Some managers add a technical task.',
+          },
+          {
+            id: 'answer-and-offer',
+            stage: 'Answer and offer',
+            kinds: ['outcome'],
+            note: 'The bank aims to answer within two weeks. Good news often came the same day, one rejection took seven days.',
+          },
+        ],
+      },
+      {
+        id: 'london',
+        title: 'London, Frontend Engineer, autumn 2026',
+        from: 'one post about a Frontend Engineer role in London',
+        ask: 'Interviewing for a frontend role in London?',
+        rounds: [
+          {
+            id: 'software-design',
+            stage: 'Software design',
+            kinds: ['design'],
+            note: 'One hour on architecture, system design, design patterns, scalability and problem solving.',
+            picks: ['/javascript/trivia/js-solid-principles'],
+          },
+          {
+            id: 'react',
+            stage: 'React',
+            kinds: ['coding'],
+            note: 'One hour on React basics, hooks, the lifecycle of a component, state, performance and JavaScript.',
+            picks: ['/react/trivia/react-usememo-vs-usecallback', '/react/coding/react-login-form'],
+          },
+          {
+            id: 'software-delivery',
+            stage: 'Software delivery',
+            kinds: ['coding'],
+            note: 'One hour on Agile, Scrum and Kanban, CI/CD, testing, code reviews and deployment.',
+          },
+        ],
+      },
+      {
+        id: 'students',
+        title: 'Students and graduates: the official steps',
+        from: "Goldman Sachs' pages for students",
+        ask: 'Interviewing as a student or graduate?',
+        students: true,
+        rounds: [
+          {
+            id: 'technical-assessment',
+            stage: 'Technical assessment',
+            kinds: ['coding'],
+            note: 'On HackerRank: 30 minutes of algorithms, and for engineering roles 45 minutes of repairing an existing app.',
+            picks: ['/javascript/coding/js-highest-average-per-name', '/javascript/coding/js-valid-parentheses'],
+          },
+          {
+            id: 'recorded-video-interview',
+            stage: 'Recorded video interview',
+            kinds: ['people'],
+            note: 'You answer on camera in HireVue, without an interviewer, after a short time to prepare each answer.',
+          },
+          {
+            id: 'student-interviews',
+            stage: 'Student interviews',
+            kinds: ['coding', 'people'],
+            note: 'Two or three interviews about your projects, with at least one algorithm task in each.',
+            picks: ['/javascript/coding/js-valid-anagram', '/javascript/coding/js-linked-list-toolkit'],
+          },
+        ],
+      },
+    ],
+  },
   google: {
     variants: [
       {
@@ -1137,6 +1583,97 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
           },
           { id: 'system-design', stage: 'System design', kinds: ['design'] },
           { id: 'hiring-committee-and-team-match', stage: 'Hiring committee and team match', kinds: ['outcome'] },
+        ],
+      },
+    ],
+  },
+  ibm: {
+    variants: [
+      {
+        id: 'frontend',
+        title: 'Your title says front end: reports from 2022 to 2026',
+        from: 'candidates for front end jobs and internships, from 2022 to 2026',
+        ask: 'Interviewing for a front end job?',
+        default: true,
+        rounds: [
+          {
+            id: 'online-test-page-task',
+            stage: 'Online test: page task',
+            kinds: ['coding'],
+            note: 'You style a given HTML page until it meets a list of conditions, or you build one piece, such as a navigation bar.',
+          },
+          {
+            id: 'online-test-coding-task',
+            stage: 'Online test: coding task',
+            kinds: ['coding'],
+            note: 'One task on a list or a text, easy to medium, checked by automated tests. Some reports had two such tasks and no page.',
+          },
+          {
+            id: 'technical-interview-javascript',
+            stage: 'Technical interview: JavaScript',
+            kinds: ['coding'],
+            note: 'Questions on the language, to answer aloud: hoisting, rest and spread, callbacks, the event loop and promises.',
+          },
+          {
+            id: 'technical-interview-react-or-angular',
+            stage: 'Technical interview: React or Angular',
+            kinds: ['coding'],
+            note: 'Questions on React or Angular and on your work with it, sometimes with something small to build.',
+          },
+          {
+            id: 'manager-and-hr',
+            stage: 'Manager and HR',
+            kinds: ['people'],
+            note: 'The last round, with a manager. Nobody shares its questions, so practise those of other interviews at IBM.',
+          },
+        ],
+      },
+      {
+        id: 'full-stack',
+        title: 'Your title says full stack, cloud or something else: reports from 2023 to 2026',
+        from: 'candidates for full-stack and other developer jobs, from 2023 to 2026',
+        ask: 'Interviewing for a full-stack or another developer job?',
+        rounds: [
+          {
+            id: 'online-test-for-full-stack-jobs',
+            stage: 'Online test for full-stack jobs',
+            kinds: ['coding'],
+            note: 'Two coding tasks, in 60 minutes where the report gives a time. In San Jose the second one was an SQL query.',
+          },
+          {
+            id: 'javascript-and-node-js-interview',
+            stage: 'JavaScript and Node.js interview',
+            kinds: ['coding'],
+            note: 'Your resume first, project by project, then JavaScript, Node.js or computer science, often with a small task.',
+          },
+          {
+            id: 'manager-round',
+            stage: 'Manager round',
+            kinds: ['people'],
+            note: 'A teammate who disagrees, a release that is close, your last project. For the internship it took 20 minutes.',
+          },
+        ],
+      },
+      {
+        id: 'official-steps',
+        title: 'What IBM itself describes',
+        from: "IBM's own pages for applicants",
+        ask: 'Interviewing for any other role at IBM?',
+        rounds: [
+          {
+            id: 'application-and-assessments',
+            stage: 'Application and assessments',
+            kinds: ['recruiter', 'coding'],
+            note: 'Recruiters compare your resume with the role. If the role has assessments, you get one or two online.',
+            picks: ['/css/coding/css-style-given-page', '/javascript/coding/js-k-diff-pairs-and-longest-run'],
+          },
+          {
+            id: 'interviews-and-decision',
+            stage: 'Interviews and decision',
+            kinds: ['coding', 'people'],
+            note: 'One or more talks, with one person or a panel. Some technical roles can have a live coding interview.',
+            picks: ['/react/coding/react-fetch-list-states'],
+          },
         ],
       },
     ],

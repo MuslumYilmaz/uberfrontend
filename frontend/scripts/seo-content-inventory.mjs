@@ -4,7 +4,8 @@ import ts from 'typescript';
 import { parseFragment, serialize, serializeOuter } from 'parse5';
 import { buildFrameworkFamilyByIdMap, collectCompanyCounts } from './gen-showcase-stats.mjs';
 import { collectSeoContentAssets } from './seo-content-assets.mjs';
-import { parseTypeScript } from './content-typescript.mjs';
+import { dropUnusedSourceFiles, parseTypeScript } from './content-typescript.mjs';
+import { RecentCache } from './recent-cache.mjs';
 import { AUTHORED_COMPANIES, AUTHORED_COMPANY_SET } from './authored-companies.mjs';
 import { shouldIncludeRegistryDetailInSitemap } from './registry-detail-access-policy.mjs';
 
@@ -25,10 +26,11 @@ const OMIT = new Set([
   'editorialStatus', 'contentHash', 'fingerprint', 'updatedLabel',
 ]);
 const DATE_NAME = /(?:dateModified|datePublished|lastmod|lastModified|updatedAt|publishedAt|createdAt|factCheckedAt|reviewedAt|_DATE_MODIFIED|_DATE_PUBLISHED|seoLastmod)/i;
-const jsonCache = new Map();
-const hintCache = new Map();
-const projectionCache = new Map();
-const htmlCache = new Map();
+const jsonCache = new RecentCache();
+const hintCache = new RecentCache();
+const htmlCache = new RecentCache();
+// By parsed file, then by scope, so a projection goes when its file does.
+const projectionCache = new WeakMap();
 const own = (node, key) => node?.properties?.find((p) => p.name && propertyName(p.name) === key);
 const init = (node, key) => own(node, key)?.initializer;
 const propertyName = (name) => ts.isIdentifier(name) || ts.isStringLiteralLike(name) ? name.text : '';
@@ -335,9 +337,11 @@ function tsContent(reader, file, parts, sources, visited = new Set(), names = nu
         : [];
     })
     : statements;
-  const cacheKey = `${JSON.stringify({ company: scope.company, slug: scope.slug, tech: scope.tech, hub: scope.hub, companyRoot })}\0${names?.slice().sort().join(',') || '*'}\0${raw}`;
-  if (!projectionCache.has(cacheKey)) projectionCache.set(cacheKey, projected.map((statement) => projectNode(statement, scope)).filter((part) => part !== null));
-  const projection = projectionCache.get(cacheKey);
+  if (!projectionCache.has(source)) projectionCache.set(source, new Map());
+  const projections = projectionCache.get(source);
+  const cacheKey = JSON.stringify([scope.company, scope.slug, scope.tech, scope.hub, companyRoot, names?.slice().sort() || '*', [...(scope.companyPrefixes || [])].sort()]);
+  if (!projections.has(cacheKey)) projections.set(cacheKey, projected.map((statement) => projectNode(statement, scope)).filter((part) => part !== null));
+  const projection = projections.get(cacheKey);
   if (projection.length) parts.push(projection);
   const used = new Set();
   function visit(node) {
@@ -431,15 +435,21 @@ function card(item, route) {
 /**
  * reader.read(path) returns immutable source text or null; reader.list(prefix)
  * returns repo-relative file paths. Historical readers set strict:false.
+ * `only` names the routes to project; their entries are the ones of the full inventory.
  */
-export function buildSeoInventory(reader) {
+export function buildSeoInventory(reader, { only = null } = {}) {
+  // The date walk calls this for hundreds of commits; keep what the last one read and forget the rest.
+  for (const cache of [jsonCache, hintCache, htmlCache]) cache.rotate();
+  dropUnusedSourceFiles();
   const strict = reader.strict !== false;
+  const wanted = (route) => !only || only.has(route);
   const output = new Map();
   const routes = routeEntries(reader);
   const records = [];
   const companies = new Set();
   const readJson = (file) => json(reader.read(file), file);
   function emit(route, parts, sources) {
+    if (!wanted(route)) return;
     const semanticParts = clean(parts).map((part) => JSON.stringify(part)).sort();
     output.set(route, {
       fingerprint: crypto.createHash('sha256').update(JSON.stringify([PROJECTION_VERSION, semanticParts])).digest('hex'),
@@ -531,7 +541,7 @@ export function buildSeoInventory(reader) {
   for (const record of records) {
     const { route, entry, file, kind } = record;
     if (!['incident', 'tradeoff-battle'].includes(kind)) for (const company of entry.companies || entry.companyTags || []) companies.add(String(company).trim().toLowerCase());
-    if (!indexable(entry, route)) continue;
+    if (!indexable(entry, route) || !wanted(route)) continue;
     const assets = collectSeoContentAssets(reader, entry, { tech: record.tech, route, clean });
     const parts = [assets.value ?? clean(entry), ...assets.parts];
     const sources = new Set([file, ...assets.sources]);
@@ -575,7 +585,7 @@ export function buildSeoInventory(reader) {
   }
   // Unknown public registry routes must not silently disappear during verification.
   const registry = readJson(REGISTRY);
-  if (strict && Array.isArray(registry)) for (const item of registry) if (item?.route && indexable(item, item.route) && !output.has(item.route)) {
+  if (strict && !only && Array.isArray(registry)) for (const item of registry) if (item?.route && indexable(item, item.route) && !output.has(item.route)) {
     throw new Error(`No SEO content projection for public practice route: ${item.route}`);
   }
   const familyFile = `${APP}shared/framework-families.ts`;
@@ -601,6 +611,8 @@ export function buildSeoInventory(reader) {
           const slug = string(init(entry, 'slug'));
           if (!slug) continue;
           const group = collection === 'SYSTEM' ? 'system-design-blueprint' : collection === 'BEHAVIORAL' ? 'behavioral' : slug.endsWith('-prep-path') ? 'framework-prep' : 'interview-blueprint';
+          // The page of a group lists its guides.
+          if (!wanted(`/guides/${group}/${slug}`) && !wanted(`/guides/${group}`)) continue;
           const component = resolve(reader, GUIDES, importsIn(init(entry, 'load'))[0] || '');
           if (!component) {
             const file = path.posix.normalize(path.posix.join(path.posix.dirname(GUIDES), `${importsIn(init(entry, 'load'))[0] || ''}.ts`));
@@ -623,7 +635,7 @@ export function buildSeoInventory(reader) {
   for (const file of reader.list(`${APP}shared/mastery/paths/`).filter((name) => name.endsWith('.ts') && !excluded(name)).sort()) {
     const raw = reader.read(file);
     const match = raw?.match(/frameworkSlug:\s*['"]([^'"]+)['"]/);
-    if (!match) continue;
+    if (!match || !wanted(`/guides/framework-prep/${match[1]}/mastery`)) continue;
     const value = page(`/guides/framework-prep/${match[1]}/mastery`, '/guides/framework-prep/:slug/mastery');
     if (!value) continue;
     tsContent(reader, file, value.parts, value.sources);
@@ -632,6 +644,7 @@ export function buildSeoInventory(reader) {
   const tracks = readJson(TRACKS)?.tracks?.filter((track) => track.slug && !track.hidden) || [];
   for (const track of tracks) {
     const route = `/tracks/${track.slug}/preview`;
+    if (!wanted(route)) continue;
     const value = page(route, '/tracks/:slug/preview');
     if (!value) continue;
     value.parts.push(clean(track)); value.sources.add(TRACKS);
@@ -639,6 +652,7 @@ export function buildSeoInventory(reader) {
   }
   for (const company of [...companies].filter(Boolean).sort()) {
     const route = `/companies/${company}/preview`;
+    if (!wanted(route)) continue;
     const value = companyPage(route, company);
     if (!value) continue;
     if (!AUTHORED_COMPANIES.includes(company)) {
@@ -658,6 +672,7 @@ export function buildSeoInventory(reader) {
     emit(route, value.parts, value.sources);
   }
   for (const route of STATIC_ROUTES) {
+    if (!wanted(route)) continue;
     const value = page(route);
     if (!value) continue;
     let selected = [];
@@ -708,7 +723,7 @@ export function buildSeoInventory(reader) {
     }
     emit(route, value.parts, value.sources);
   }
-  if (strict) for (const [route, descriptor] of routes) {
+  if (strict && !only) for (const [route, descriptor] of routes) {
     if (route.includes(':') || route.includes('*') || output.has(route)) continue;
     const robots = string(init(init(init(descriptor.node, 'data'), 'seo'), 'robots'));
     if (/noindex/.test(robots) || route === '/404' || /^\/(?:auth|admin|billing|onboarding|interview)(?:\/|$)/.test(route)) continue;

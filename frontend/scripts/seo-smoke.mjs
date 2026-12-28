@@ -848,6 +848,145 @@ const AUTHORED_GUIDE_SMOKE = [
       'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
   },
   {
+    label: 'Goldman Sachs',
+    route: '/companies/goldman-sachs/preview',
+    title: 'Goldman Sachs Frontend Interview Questions (29 Reported)',
+    description:
+      'Goldman Sachs frontend interview: the CoderPad screen, the Superday, where JavaScript and React come up, and 29 reported questions from 2018 to 2026.',
+    h1: 'Goldman Sachs Frontend Interview Questions',
+    kicker: 'Goldman Sachs frontend prep guide',
+    headings: [
+      'First the coding screen, then JavaScript by hand, then your own project',
+      'Where these questions come from',
+      'questions candidates reported',
+      'A 7-day Goldman Sachs frontend interview preparation plan',
+      'Common Goldman Sachs frontend interview preparation questions',
+      'Free practice for the coding screen and the interviews after it',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who interviewed at Goldman Sachs reported these questions',
+    resources: [
+      '/javascript/coding/js-highest-average-per-name',
+      '/javascript/coding/js-create-counter',
+      '/react/trivia/react-hooks-youve-used',
+      '/react/trivia/react-entry-point-createroot',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7160822/',
+  },
+  {
+    label: 'Expedia',
+    route: '/companies/expedia/preview',
+    title: 'Expedia Frontend Interview Questions: 40 Reported + Prep Guide',
+    description:
+      'Expedia frontend interview: a React app with REST and GraphQL, a TypeScript component, algorithm rounds in India, and 40 reported questions.',
+    h1: 'Expedia Frontend Interview Questions',
+    kicker: 'Expedia frontend prep guide',
+    headings: [
+      'First React against the clock, then answers without notes, then the design of a page',
+      'Where these questions come from',
+      'questions candidates reported',
+      'A 7-day Expedia frontend interview preparation plan',
+      'Common Expedia frontend interview preparation questions',
+      'Free practice for the topics behind the questions',
+      'How this guide was made',
+    ],
+    trustFragment: 'Candidates wrote about these questions after interviews at Expedia',
+    resources: [
+      '/react/coding/react-rest-and-graphql-list',
+      '/react/coding/react-dashboard-with-filters',
+      '/javascript/trivia/http-status-codes',
+      '/react/trivia/react-stale-state-closures',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://www.teamblind.com/post/outside-prospective-how-did-it-go-qxualmqh',
+  },
+  {
+    label: 'American Express',
+    route: '/companies/american-express/preview',
+    title: 'American Express Frontend Interview Questions: 30 Reported',
+    description:
+      'Amex frontend interview: small React builds, React and Java in the same interview, web app scenarios, and 30 reported questions.',
+    h1: 'American Express Frontend Interview Questions',
+    kicker: 'American Express frontend prep guide',
+    headings: [
+      'What to practise first',
+      'How much we could read, and from whom',
+      'questions candidates reported',
+      'A 7-day American Express frontend interview preparation plan',
+      'Common American Express frontend interview preparation questions',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who had an interview at American Express',
+    resources: [
+      '/javascript/trivia/js-event-loop-nested-microtask-output',
+      '/react/trivia/react-strictmode-double-invoke-effects',
+      '/javascript/trivia/http-status-codes',
+      '/react/coding/react-sortable-api-table',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/6373050/amex-engineer-ii-by-anonymous_user-z0qs/',
+  },
+  {
+    label: 'IBM',
+    route: '/companies/ibm/preview',
+    title: 'IBM Frontend Interview Questions: 24 Reported + Prep Guide',
+    description:
+      'IBM frontend interview: a HackerRank test with a page to style and a coding task, then JavaScript and React or Angular. 24 reported questions.',
+    h1: 'IBM Frontend Interview Questions',
+    kicker: 'IBM frontend prep guide',
+    headings: [
+      'What to practise for IBM, in this order',
+      'Where these questions come from',
+      'questions candidates reported',
+      'A 7-day IBM frontend interview preparation plan',
+      'Common questions about the IBM frontend interview',
+      'Free practice for the test and the interviews',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who took tests and interviews at IBM',
+    resources: [
+      '/css/coding/css-style-given-page',
+      '/css/coding/css-flexbox-navbar',
+      '/javascript/trivia/js-event-loop',
+      '/react/coding/react-fetch-list-states',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/4103014/ibm-oa-front-end-by-anonymous_user-iagq/',
+  },
+  {
+    label: 'Cisco',
+    route: '/companies/cisco/preview',
+    title: 'Cisco Frontend Interview Questions: 36 Reported + Prep Guide',
+    description:
+      'Cisco frontend interview: 36 reported questions, the online test with a React app, the Angular round, pairing at Meraki, answer guides and a 7-day plan.',
+    h1: 'Cisco Frontend Interview Questions',
+    kicker: 'Cisco frontend prep guide',
+    headings: [
+      'What candidates say after a no, and after offers for other jobs',
+      'How far you can trust these accounts',
+      'questions candidates reported',
+      'A 7-day Cisco frontend interview preparation plan',
+      'Common Cisco frontend interview preparation questions',
+      'Free practice for a Cisco frontend interview',
+      'How this guide was made',
+    ],
+    trustFragment: 'Candidates reported these questions after interviews at Cisco, Meraki or ThousandEyes',
+    resources: [
+      '/react/coding/react-finish-the-piano-guide',
+      '/react/coding/react-sortable-api-table',
+      '/react/coding/react-dice-roller',
+      '/javascript/trivia/js-what-happens-when-you-type-a-url',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/7787135/frontendangular-developer-interview-ques-fdi4/',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

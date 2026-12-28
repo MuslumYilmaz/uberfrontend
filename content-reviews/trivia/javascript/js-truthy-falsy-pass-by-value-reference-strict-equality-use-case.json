@@ -28,7 +28,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "This page is about a common production bug combo: falsy defaults overwrite valid values, loose equality coerces unexpectedly, and shared mutation leaks state back to the caller."
+          "Because real frontend bugs usually combine them: a fallback breaks <code>0</code>/<code>false</code>, a loose comparison silently passes, and a helper mutates shared state behind the caller's back."
         ],
         "actionableExamples": [
           "function prepare(cart) {\n  cart.retry = cart.retry || 3;            // loses valid 0\n  cart.sendReceipt = cart.sendReceipt || true; // loses valid false\n  if (cart.total == 0) cart.status = 'empty';  // coercion surprise\n  return cart;                             // mutates caller object\n}"
@@ -72,7 +72,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "This page is about a common production bug combo: falsy defaults overwrite valid values, loose equality coerces unexpectedly, and shared mutation leaks state back to the caller."
+          "Because real frontend bugs usually combine them: a fallback breaks <code>0</code>/<code>false</code>, a loose comparison silently passes, and a helper mutates shared state behind the caller's back."
         ],
         "followUpConfusion": [
           "Think of this as three guardrails: default correctly, compare strictly, and protect shared state."
@@ -116,7 +116,7 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "This page is about a common production bug combo: falsy defaults overwrite valid values, loose equality coerces unexpectedly, and shared mutation leaks state back to the caller."
+          "Because real frontend bugs usually combine them: a fallback breaks <code>0</code>/<code>false</code>, a loose comparison silently passes, and a helper mutates shared state behind the caller's back."
         ],
         "followUpConfusion": [
           "Think of this as three guardrails: default correctly, compare strictly, and protect shared state."

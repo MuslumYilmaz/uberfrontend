@@ -15,7 +15,7 @@
             "lineEnd": 11,
             "snippet": "const lineSplitter = new TransformStream({"
           },
-          "why": "A transform stage lets us buffer partial chunks and emit complete lines only.",
+          "why": "A transform stage lets us buffer partial chunks and emit complete lines only. Each line is trimmed before the empty check, so a blank line that still holds the `\\r` of a CRLF ending is dropped and not reported as malformed.",
           "alternative": "Manually split lines inside the main read loop.",
           "tradeoff": "Very modular pipeline design, with a little extra setup code."
         },

@@ -1385,7 +1385,7 @@
       "track": "core-web"
     },
     {
-      "contentHash": "db1aae580d6682ac9511fe1a29adb028c143764b6d42654e21d583820ab1954a",
+      "contentHash": "80e316e1fc59195d90803bfebc1ae50b9f985cf9d164d99b86f231303c2ea0b9",
       "enabled": true,
       "id": "int-code-core-web-junior-unique-array-v1",
       "level": "junior",
@@ -1404,7 +1404,7 @@
       "revision": 1,
       "roundLimit": 1,
       "runner": "javascript",
-      "sourceContentVersion": "2026-01-31",
+      "sourceContentVersion": "2026-12-27",
       "sourceQuestionId": "js-unique-array",
       "starterAsset": "catalog://cdn/questions/javascript/coding.json#js-unique-array.starterCode",
       "starterFiles": [
@@ -1757,7 +1757,7 @@
       "track": "core-web"
     },
     {
-      "contentHash": "20daae37965fdeb2f68367312c19b302064418d4f23195f500dacc7e6faaba87",
+      "contentHash": "022bc23eefad14f3796225b34ed8ffb28e52c5526770ee35d52cdeb234dbc14a",
       "enabled": true,
       "id": "int-code-core-web-senior-streaming-ndjson-v1",
       "level": "senior",
@@ -1777,7 +1777,7 @@
       "revision": 1,
       "roundLimit": 1,
       "runner": "javascript",
-      "sourceContentVersion": "2026-01-30",
+      "sourceContentVersion": "2026-12-27",
       "sourceQuestionId": "js-streaming-ndjson-parser",
       "starterAsset": "catalog://cdn/questions/javascript/coding.json#js-streaming-ndjson-parser.starterCode",
       "starterFiles": [

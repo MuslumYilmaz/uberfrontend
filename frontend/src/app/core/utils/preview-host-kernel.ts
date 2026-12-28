@@ -189,6 +189,10 @@ const PREVIEW_HOST_KERNEL = String.raw`(function(){
     state.pending = null;
     render(pending.token, pending.payload);
   }
+  // A build renders in a turn of its own, after the messages that already wait: of the builds that queued up while the
+  // last one kept the frame busy, only the newest runs.
+  var renderTurn = new MessageChannel();
+  renderTurn.port1.onmessage = flush;
   window.__FA_PREVIEW_HOST = {
     register: function(adapter){
       state.adapter = adapter;
@@ -201,7 +205,7 @@ const PREVIEW_HOST_KERNEL = String.raw`(function(){
     if (!data || data.version !== 3 || typeof data.token !== 'string') return;
     if (data.type === 'FA_PREVIEW_RENDER') {
       state.pending = { token: data.token, payload: data.payload };
-      flush();
+      renderTurn.port2.postMessage(0);
     } else if (data.type === 'FA_PREVIEW_DEBUG' && data.token === state.token) {
       post({
         type: 'FA_PREVIEW_DEBUG_REPLY', version: 3, token: state.token,

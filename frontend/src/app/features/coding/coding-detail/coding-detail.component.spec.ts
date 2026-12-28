@@ -378,11 +378,11 @@ describe('CodingDetailComponent', () => {
     const freeSibling = () => ({ ...makeDeferredPromiseQuestion(), id: 'js-debounce', title: 'Debounce Function', access: 'free' });
     const text = (element: Element | null | undefined) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
-    async function renderLocked(question: any) {
+    async function renderLocked(question: any, tech: 'javascript' | 'react' | 'html' = 'javascript') {
       const fixture = TestBed.createComponent(CodingDetailComponent);
       const component = fixture.componentInstance;
       component.questionId = question.id;
-      component.questionTech = 'javascript';
+      component.questionTech = tech;
       questionService.loadQuestions.and.returnValue(of([question, freeSibling()] as any));
       spyOn(component as any, 'resolveSolutionAsset').and.resolveTo({ files: {}, initialPath: '' });
       fixture.detectChanges();
@@ -459,6 +459,34 @@ describe('CodingDetailComponent', () => {
       expect(all).not.toContain('View pricing');
       expect(host.querySelector('app-locked-preview')).toBeNull();
       expect(host.querySelector('[data-testid="coding-workspace-panel"]')).toBeNull();
+    });
+
+    it('promises Explain failure only on tasks whose editor has it', async () => {
+      taskEvidence.load.and.returnValue(of(null));
+      const named = (host: HTMLElement) => /explain failure|explains itself/i.test(text(host));
+      const overlay = (host: HTMLElement) => Array.from(host.querySelectorAll('.locked-overlay__text > *'), text);
+      const resultsLine = (host: HTMLElement) => text(host.querySelector('.locked-results__line'));
+
+      for (const tech of ['react', 'html'] as const) {
+        const question = { ...lockedQuestion(), id: `spec-locked-${tech}`, technology: tech, tests: '', frameworkTests: [{ name: 'opens the dialog' }, { name: 'closes it' }] };
+        const { host } = await renderLocked(question, tech);
+        expect(host.querySelector('[data-testid="coding-locked-page"]')).withContext(tech).not.toBeNull();
+        expect(named(host)).withContext(tech).toBeFalse();
+        expect(host.querySelector('[data-testid="coding-locked-explain-sample"]')).withContext(tech).toBeNull();
+        expect(overlay(host)).withContext(tech).toEqual([
+          'The editor and the checks open with Premium.',
+          'Your code runs against the two checks; a red one says what failed.',
+        ]);
+        expect(resultsLine(host)).withContext(tech).toBe('Two checks, one shown. A failing check says what failed.');
+      }
+
+      const { host } = await renderLocked(lockedQuestion());
+      expect(host.querySelector('[data-testid="premium-task-card-explain"]')).not.toBeNull();
+      expect(overlay(host)).toEqual([
+        'The editor, the checks and Explain failure open with Premium.',
+        'Your code runs against the five checks; a red one explains itself.',
+      ]);
+      expect(resultsLine(host)).toBe('Five checks, one shown. A failing check comes with Explain failure: why it failed and what to change.');
     });
 
     it('names the saved plan only under a task of its own framework, and never a plan that is not there', async () => {
@@ -2003,6 +2031,38 @@ describe('CodingDetailComponent', () => {
     expect(solution.querySelector('app-monaco-editor')).toBeNull();
   });
 
+  it('shows the files of a framework solution once, under the last of its approaches', async () => {
+    const files = {
+      'src/App.tsx': "export { List as default } from './List';",
+      'src/List.tsx': 'export function List() { return <ul />; }',
+      'src/ListByKey.tsx': 'export function ListByKey() { return <ul key="a" />; }',
+    };
+    const question = {
+      id: 'react-two-approaches', title: 'Two approaches', technology: 'react', type: 'coding',
+      access: 'free', difficulty: 'easy', tags: ['react'], description: 'Build a list.',
+      solutionBlock: {
+        overview: 'One list, two ways.',
+        approaches: [{ title: 'With a cleanup', prose: 'Stop the old request.' }, { title: 'With a key', prose: 'Start again.' }],
+      },
+    } as any;
+    const fixture = TestBed.createComponent(CodingDetailComponent);
+    const component = fixture.componentInstance;
+    component.questionId = question.id;
+    component.questionTech = 'react';
+    questionService.loadQuestions.and.returnValue(of([question]));
+    spyOn(component as any, 'resolveSolutionAsset').and.resolveTo({ files, initialPath: 'src/App.tsx' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const solution = fixture.nativeElement.querySelector('[data-testid="coding-solution-panel"]') as HTMLElement;
+    const text = solution.textContent ?? '';
+    expect(Array.from(solution.querySelectorAll('[data-solution-file]')).map((block) => block.getAttribute('data-solution-file')).sort())
+      .toEqual(Object.keys(files).sort());
+    expect(text.indexOf('With a cleanup')).toBeLessThan(text.indexOf('With a key'));
+    expect(text.indexOf('With a key')).toBeLessThan(text.indexOf('function ListByKey'));
+  });
+
   it('keeps course solution confirmation and cancellation read-only and tracks only the confirmed reveal', async () => {
     spyOnProperty(window, 'innerWidth', 'get').and.returnValue(390);
     const base = makeDeferredPromiseQuestion();
@@ -2286,6 +2346,155 @@ describe('CodingDetailComponent', () => {
       outcome: 'passed',
       auth_state: 'guest',
     }));
+  });
+
+  describe('the save a guest asks for after a pass', () => {
+    const task = (extra: Record<string, unknown> = {}) => ({
+      ...makeDeferredPromiseQuestion(), id: 'js-debounce', title: 'Debounce Function', access: 'free', ...extra,
+    });
+    const passed = [{ name: 'runs the last call', passed: true }];
+    const signIn = (solvedQuestionIds: string[] = []) => {
+      authUser.set({ _id: 'new-user', accessTier: 'free', solvedQuestionIds });
+      auth.isLoggedIn.and.returnValue(true);
+    };
+    async function open(question: any, tech: 'javascript' | 'react' | 'html' = 'javascript') {
+      const fixture = TestBed.createComponent(CodingDetailComponent);
+      const component = fixture.componentInstance;
+      component.questionId = question.id;
+      component.questionTech = tech;
+      component.disablePersistence = true;
+      questionService.loadQuestions.and.returnValue(of([question] as any));
+      spyOn(component as any, 'resolveSolutionAsset').and.resolveTo({ files: {}, initialPath: '' });
+      const settle = async () => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+      };
+      await settle();
+      return { fixture, component, settle, host: fixture.nativeElement as HTMLElement };
+    }
+    /** Passes the task as a guest and presses a button of the card; the page is then left. */
+    async function askAsGuest(question: any, action: 'sign_up' | 'login' = 'sign_up') {
+      const { fixture, component } = await open(question);
+      spyOn(component as any, 'runTests').and.callFake(async () => { component.testResults.set(passed); return true; });
+      const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+      await component.submitCode();
+      expect(component.postPass()).toBe('guest');
+      component.postPassAuth(action);
+      expect(navigate).toHaveBeenCalledWith([action === 'sign_up' ? '/auth/signup' : '/auth/login'], jasmine.anything());
+      expect(activity.complete).not.toHaveBeenCalled();
+      fixture.destroy();
+    }
+
+    beforeEach(() => {
+      // Wide enough for the workspace: a phone runs no checks.
+      spyOnProperty(window, 'innerWidth', 'get').and.returnValue(1366);
+      localStorage.removeItem('fa:onboarding:v1');
+      activity.complete.and.returnValue(of({
+        solvedQuestionIds: ['js-debounce'], xpAwarded: 20, stats: { streak: { current: 1 } },
+      } as any));
+    });
+    afterEach(() => localStorage.removeItem('fa:onboarding:v1'));
+
+    it('is sent once when the guest is back with an account, and the page says so above the empty results', async () => {
+      await askAsGuest(task());
+      signIn();
+      const { component, settle, host } = await open(task());
+
+      expect(activity.complete).toHaveBeenCalledOnceWith(jasmine.objectContaining({ kind: 'coding', tech: 'javascript', itemId: 'js-debounce' }));
+      expect(progress.setSolvedIds).toHaveBeenCalledWith(['js-debounce']);
+      expect(dailyService.markCompletedById).toHaveBeenCalledWith('coding', 'js-debounce');
+      const card = host.querySelector('[data-testid="coding-workspace-panel"] > app-coding-post-pass')!;
+      expect(card.textContent).toContain('Saved as solved.');
+      expect(card.textContent).toContain('+20 XP · 1-day streak');
+      expect(host.querySelectorAll('[data-testid="coding-post-pass"]').length).toBe(1);
+      // The questions for a new account open once, as before; no second dialog and no second offer of them.
+      expect(component.onboardingPromptOpen).toBeTrue();
+      expect(component.lifecyclePromptOpen).toBeFalse();
+      expect(component.postPass()).toBe('saved');
+
+      // The next run speaks for itself, and a later visit sends nothing.
+      await component.runTests();
+      await settle();
+      expect(host.querySelector('[data-testid="coding-post-pass"]')).toBeNull();
+      await open(task());
+      expect(activity.complete).toHaveBeenCalledTimes(1);
+    });
+
+    it('waits for the account when the page opens before it is known', async () => {
+      await askAsGuest(task(), 'login');
+      const { component, settle } = await open(task());
+      expect(activity.complete).not.toHaveBeenCalled();
+
+      signIn();
+      await settle();
+      expect(activity.complete).toHaveBeenCalledTimes(1);
+      expect(component.postPass()).toBe('saved');
+    });
+
+    it('is not sent for another task or for one the account has already solved', async () => {
+      await askAsGuest(task());
+      signIn(['js-debounce']);
+      const other = await open(task({ id: 'js-throttle' }));
+      expect(other.component.postPass()).toBeNull();
+      const same = await open(task());
+      expect(same.component.postPass()).toBeNull();
+      expect(activity.complete).not.toHaveBeenCalled();
+
+      // The note is used up: it does not wait for another account in this tab.
+      signIn([]);
+      await open(task());
+      expect(activity.complete).not.toHaveBeenCalled();
+    });
+
+    it('carries nothing over for a guest who passed and did not choose an account there', async () => {
+      const { fixture, component } = await open(task());
+      spyOn(component as any, 'runTests').and.callFake(async () => { component.testResults.set(passed); return true; });
+      await component.submitCode();
+      component.dismissPostPass();
+      fixture.destroy();
+
+      signIn();
+      await open(task());
+      expect(activity.complete).not.toHaveBeenCalled();
+    });
+
+    it('covers the dialog of an HTML/CSS task and leaves Pressure Mode to its own claim', async () => {
+      const { component, host, settle } = await open(task({ id: 'html-basic-structure', technology: 'html' }), 'html');
+      const note = () => sessionStorage.getItem('fa:guest-save:v1');
+      spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+
+      component.ensureAuthenticated('coding_pressure');
+      component.rememberGuestSave();
+      expect(note()).toBeNull();
+
+      component.loginPromptOpen = false;
+      component.ensureAuthenticated();
+      expect(component.loginPromptOpen).toBeTrue();
+      await settle();
+      expect(note()).toBeNull();
+      const signUp = document.querySelector('[data-testid="login-required-signup"]') as HTMLButtonElement;
+      expect(host).not.toBeNull();
+      signUp.click();
+      expect(JSON.parse(note()!)).toEqual(jasmine.objectContaining({ kind: 'coding', itemId: 'html-basic-structure' }));
+    });
+
+    it('does not count the next task as recorded when the visitor moves on while a pass is being saved', async () => {
+      signIn();
+      const { component } = await open(task());
+      const answer = new Subject<any>();
+      activity.complete.and.returnValue(answer.asObservable());
+      const first = (component as any).recordCompletion('submit') as Promise<boolean>;
+      component.question.set(task({ id: 'js-throttle' }) as any);
+      answer.next({ solvedQuestionIds: ['js-debounce'], xpAwarded: 20, stats: {} });
+      answer.complete();
+      expect(await first).toBeTrue();
+
+      activity.complete.and.returnValue(of({ solvedQuestionIds: ['js-debounce', 'js-throttle'], stats: {} } as any));
+      expect(await (component as any).recordCompletion('submit')).toBeTrue();
+      expect(activity.complete.calls.mostRecent().args[0]).toEqual(jasmine.objectContaining({ itemId: 'js-throttle' }));
+      expect(activity.complete).toHaveBeenCalledTimes(2);
+    });
   });
 
   it('labels and reports pressure access from the question, not the shared scenario', async () => {

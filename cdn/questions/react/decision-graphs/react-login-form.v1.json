@@ -1,0 +1,109 @@
+{
+  "questionId": "react-login-form",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState, type FormEvent } from 'react';\nimport { signIn, type SignInAnswer, type User } from './signIn';\n\ninterface LoginFormProps {\n  /** Takes the user from the answer of the service. The page then greets this user in place of the form. */\n  onSignedIn: (user: User) => void;\n}\n\ninterface FieldErrors {\n  email: string;\n  password: string;\n}\n\n/** The form is always in exactly one of these steps. */\ntype FormState =\n  | { step: 'ready' }\n  | { step: 'incomplete'; errors: FieldErrors }\n  | { step: 'sending' }\n  | { step: 'refused' }\n  | { step: 'down' };\n\nconst noErrors: FieldErrors = { email: '', password: '' };\n\nfunction findErrors(email: string, password: string): FieldErrors {\n  let emailError = '';\n  if (!email) emailError = 'Enter your email address';\n  else if (!email.includes('@')) emailError = 'Enter an email address with an @';\n  return { email: emailError, password: password ? '' : 'Enter your password' };\n}\n\nexport function LoginForm({ onSignedIn }: LoginFormProps) {\n  const [state, setState] = useState<FormState>({ step: 'ready' });\n  const emailField = useRef<HTMLInputElement>(null);\n  const passwordField = useRef<HTMLInputElement>(null);\n  const button = useRef<HTMLButtonElement>(null);\n\n  // This runs when the new step is on the page. Before that, the button is still disabled and cannot take the focus.\n  useEffect(() => {\n    if (state.step === 'incomplete') (state.errors.email ? emailField : passwordField).current?.focus();\n    if (state.step === 'refused') passwordField.current?.focus();\n    if (state.step === 'down') button.current?.focus();\n  }, [state]);\n\n  async function handleSubmit(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (state.step === 'sending') return;\n\n    const fields = new FormData(event.currentTarget);\n    const email = String(fields.get('email'));\n    const password = String(fields.get('password'));\n\n    const errors = findErrors(email, password);\n    if (errors.email || errors.password) {\n      setState({ step: 'incomplete', errors });\n      return;\n    }\n\n    setState({ step: 'sending' });\n    let answer: SignInAnswer;\n    try {\n      answer = await signIn({ email, password });\n    } catch {\n      setState({ step: 'down' });\n      return;\n    }\n\n    if (answer.accepted) {\n      onSignedIn(answer.user);\n      return;\n    }\n    if (passwordField.current) passwordField.current.value = '';\n    setState({ step: 'refused' });\n  }\n\n  const isSending = state.step === 'sending';\n  const errors = state.step === 'incomplete' ? state.errors : noErrors;\n\n  return (\n    <form noValidate onSubmit={handleSubmit}>\n      <div className=\"field\">\n        <label htmlFor=\"login-email\">Email</label>\n        <input\n          ref={emailField}\n          id=\"login-email\"\n          type=\"email\"\n          name=\"email\"\n          autoComplete=\"username\"\n          aria-invalid={errors.email !== ''}\n          aria-describedby=\"login-email-error\"\n        />\n        <p id=\"login-email-error\" className=\"error\">\n          {errors.email}\n        </p>\n      </div>\n      <div className=\"field\">\n        <label htmlFor=\"login-password\">Password</label>\n        <input\n          ref={passwordField}\n          id=\"login-password\"\n          type=\"password\"\n          name=\"password\"\n          autoComplete=\"current-password\"\n          aria-invalid={errors.password !== ''}\n          aria-describedby=\"login-password-error\"\n        />\n        <p id=\"login-password-error\" className=\"error\">\n          {errors.password}\n        </p>\n      </div>\n      <p className=\"message\" role=\"alert\">\n        {state.step === 'refused' && 'Email or password is wrong'}\n        {state.step === 'down' && 'Sign-in is not working, try again later'}\n      </p>\n      <button ref={button} type=\"submit\" disabled={isSending}>\n        {isSending ? 'Signing in' : 'Sign in'}\n      </button>\n    </form>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-step",
+          "title": "The form is always in one step",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 20,
+            "snippet": "type FormState =\n  | { step: 'ready' }\n  | { step: 'incomplete'; errors: FieldErrors }\n  | { step: 'sending' }\n  | { step: 'refused' }\n  | { step: 'down' };"
+          },
+          "why": "The steps exclude each other. When the next one starts, the last one is over, and its message is gone with it.",
+          "alternative": "Keep a boolean for each of them, such as `isSending`, `isRefused` and `isDown`.",
+          "tradeoff": "Each of them is easy to read on its own. But every change has to set all of them. When one is forgotten, the form shows an old message while a new request runs."
+        },
+        {
+          "id": "n2-focus",
+          "title": "The focus moves once the step is on the page",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "if (state.step === 'down') button.current?.focus();"
+          },
+          "why": "While the request ran, the button was disabled, and a disabled button cannot take the focus. The effect runs after React has enabled it again.",
+          "alternative": "Call `focus()` in `handleSubmit`, right after `setState`.",
+          "tradeoff": "Then the focus stands beside the change that it belongs to. This is enough for the two fields, which are never disabled. For the button the call comes too early and does nothing, unless `flushSync` from `react-dom` puts the step on the page first."
+        },
+        {
+          "id": "n3-submit",
+          "title": "Every submit comes through here",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 46,
+            "snippet": "event.preventDefault();\n    if (state.step === 'sending') return;"
+          },
+          "why": "The click, Enter and a script all end in the `submit` of the form. The first line keeps the browser from loading the page again. The second one ends every `submit` that comes while a request runs.",
+          "alternative": "Trust the disabled button.",
+          "tradeoff": "That is one line less, and in a browser it stops the mouse and Enter. But a script that calls `requestSubmit()` does not ask the button, and it sends a second request."
+        },
+        {
+          "id": "n4-form-data",
+          "title": "The values are read once",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "const fields = new FormData(event.currentTarget);"
+          },
+          "why": "The form needs the values only now. `FormData` takes them from the fields, typed or filled in by the password manager.",
+          "alternative": "Keep both values in state, with `value` and `onChange`.",
+          "tradeoff": "Then the page can react while the user types, and the password is emptied with one `setState`. In return, the form renders for every key, and nothing on this page changes with a key."
+        },
+        {
+          "id": "n5-try",
+          "title": "The `try` holds only the request",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "answer = await signIn({ email, password });"
+          },
+          "why": "Only a request without an answer ends in this `catch`. So the message about the service is true whenever it is shown.",
+          "alternative": "Put the whole function into one `try`.",
+          "tradeoff": "That is one block for everything. But when a later line throws, such as a mistake in `onSignedIn`, the form says that the service is down, and you look for the mistake in the wrong place."
+        },
+        {
+          "id": "n6-empty-password",
+          "title": "Only the password is emptied",
+          "anchor": {
+            "lineStart": 71,
+            "lineEnd": 71,
+            "snippet": "if (passwordField.current) passwordField.current.value = '';"
+          },
+          "why": "The field shows dots, so nobody can see where the mistake is, and typing it again is quicker. The email can be read and corrected, so it stays.",
+          "alternative": "Leave the password where it is, and select it.",
+          "tradeoff": "The next key then replaces it as well, and together with a button that shows the password, a small mistake can be corrected. This page asks for the empty field."
+        },
+        {
+          "id": "n7-username",
+          "title": "The email is the name for signing in",
+          "anchor": {
+            "lineStart": 87,
+            "lineEnd": 87,
+            "snippet": "autoComplete=\"username\""
+          },
+          "why": "`username` marks the field that belongs to the password below it, so a password manager stores and fills both together.",
+          "alternative": "Write `autoComplete=\"email\"`, because the field holds an email address.",
+          "tradeoff": "The browser then offers the addresses from other forms. That is right for a contact form. Here it can offer one that has no account."
+        },
+        {
+          "id": "n8-live-region",
+          "title": "The place for the message is always there",
+          "anchor": {
+            "lineStart": 110,
+            "lineEnd": 110,
+            "snippet": "<p className=\"message\" role=\"alert\">"
+          },
+          "why": "A screen reader watches this element from the start and announces the text that comes into it.",
+          "alternative": "Put the paragraph on the page together with its message.",
+          "tradeoff": "Then no empty paragraph is left on the page. With `role=\"alert\"` this works in most screen readers. A region with `aria-live` or `role=\"status\"` that comes together with its text often stays silent."
+        }
+      ]
+    }
+  }
+}

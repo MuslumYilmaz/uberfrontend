@@ -123,7 +123,11 @@ const THRESHOLDS = {
   // Raised from 1_075_000 on 2026-12-24: the card dealing task and the six coding tasks written for reported questions at
   // DoorDash, Rippling, Booking.com and Zalando brought /coding to 1,075,253 bytes; 1_085_000 leaves room for about three
   // more cards.
-  codingHtmlBytes: 1_085_000,
+  // Raised from 1_085_000 on 2026-12-26: the ten coding tasks written for reported questions at Goldman Sachs and
+  // Expedia brought /coding to 1,106,712 bytes, about 3.3 KB for each card; 1_115_000 leaves room for about two more.
+  // Raised from 1_115_000 on 2026-12-27: the nine coding tasks written for reported questions at IBM, American Express
+  // and Cisco brought /coding to 1,132,372 bytes; 1_145_000 leaves room for about 4 more cards.
+  codingHtmlBytes: 1_145_000,
   // Raised from 80_000_000 on 2026-12-05: the same waves, two trivia pages of theirs and the OAuth token storage page
   // brought the prerendered HTML to 81,322,399 bytes; a free coding page adds 100 to 120 KB, a locked one about 50 KB.
   // Raised from 82_000_000 on 2026-12-09: three long free trivia pages (Prism in Angular SSR, mocked API vs contract
@@ -145,7 +149,13 @@ const THRESHOLDS = {
   // Raised from 91_500_000 on 2026-12-25: the Deel guide (201,672 bytes), its locked answer page (76,433 bytes) and the
   // links to them on other pages brought the total to about 91.63 MB. 92_000_000 leaves room for one more guide with a
   // locked page.
-  totalHtmlBytes: 92_000_000,
+  // Raised from 92_000_000 on 2026-12-26: the Goldman Sachs and Expedia guides (325,034 and 341,140 bytes, 29 and 40
+  // questions) and their fourteen new library pages (1,732,345 bytes) brought the total to 94,391,957 bytes.
+  // 95_000_000 leaves room for one more guide with a few locked pages.
+  // Raised from 95_000_000 on 2026-12-27: the IBM, American Express and Cisco guides (306,500, 315,442 and 319,255
+  // bytes) and their nineteen new library pages (3,157,177 bytes) brought the total to 99,262,253 bytes. 100_000_000
+  // leaves room for one more guide with a few pages.
+  totalHtmlBytes: 100_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

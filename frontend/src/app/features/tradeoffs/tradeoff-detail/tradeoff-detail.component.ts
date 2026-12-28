@@ -8,11 +8,13 @@ import {
   TradeoffBattleListItem,
   TradeoffBattleMatrixRow,
   TradeoffBattleOption,
+  TradeoffBattleProgressRecord,
   TradeoffBattleScenario,
 } from '../../../core/models/tradeoff-battle.model';
 import { TradeoffBattleDetailResolved } from '../../../core/resolvers/tradeoff-battle.resolver';
 import { TradeoffBattleProgressService } from '../../../core/services/tradeoff-battle-progress.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { GuestSaveService } from '../../../core/services/guest-save.service';
 import { BugReportService } from '../../../core/services/bug-report.service';
 import { buildLockedPreviewForTradeoff, LockedPreviewData } from '../../../core/utils/locked-preview.util';
 import { LockedPreviewComponent } from '../../../shared/components/locked-preview/locked-preview.component';
@@ -50,6 +52,7 @@ export class TradeoffDetailComponent {
   private readonly seo = inject(SeoService);
   readonly auth = inject(AuthService);
   private readonly bugReport = inject(BugReportService);
+  private readonly guestSave = inject(GuestSaveService);
   readonly progress = inject(TradeoffBattleProgressService);
   private readonly viewReady = signal(false);
   readonly renderedUser = computed(() => this.viewReady() ? this.auth.user() : null);
@@ -132,7 +135,7 @@ export class TradeoffDetailComponent {
         return;
       }
       // Restore on route/account/access changes; background sync must not replace a live choice.
-      const record = untracked(() => this.progress.getRecord(scenario.meta.id));
+      const record = untracked(() => this.openRecord(scenario.meta.id));
       this.selectedOptionId.set(scenario.options.some((option) => option.id === record.selectedOptionId)
         ? record.selectedOptionId : '');
       this.analysisRevealed.set(record.analysisRevealed);
@@ -173,6 +176,23 @@ export class TradeoffDetailComponent {
     this.selectedOptionId.set(record.selectedOptionId);
     this.analysisRevealed.set(record.analysisRevealed);
     this.completed.set(record.completed);
+  }
+
+  /** A guest who completed this battle chose an account to save it: this tab keeps it until they are back with one. */
+  rememberGuestSave(): void {
+    const battle = this.battle();
+    if (battle) this.guestSave.remember('tradeoff-battle', battle.meta.id, this.selectedOptionId());
+  }
+
+  /**
+   * The account's record; a completion asked for as a guest is written to it here, once. The choice made then counts,
+   * also over an earlier one: so does every new choice of someone signed in.
+   */
+  private openRecord(id: string): TradeoffBattleProgressRecord {
+    const asked = this.renderedUser() ? this.guestSave.take('tradeoff-battle', id) : null;
+    return asked
+      ? this.progress.markCompleted(id, { selectedOptionId: asked.selectedOptionId })
+      : this.progress.getRecord(id);
   }
 
   completionLabel(): string {

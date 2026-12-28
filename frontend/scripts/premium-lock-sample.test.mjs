@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The Explain failure sample on every Premium coding lock page must come from a free task: its check must be one that
+// The Explain failure sample on every Premium JavaScript lock page must come from a free task: its check must be one that
 // task really runs, and its hint must be the one the rules engine writes for that task. Otherwise a lock page would
 // show a Premium check or hint, or an invented one.
 import assert from 'node:assert/strict';

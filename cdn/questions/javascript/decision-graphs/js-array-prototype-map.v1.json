@@ -39,7 +39,7 @@
             "lineEnd": 10,
             "snippet": "out[k] = callbackFn.call(thisArg, O[k], k, O);"
           },
-          "why": "This keeps argument order and context aligned with native `map` semantics.",
+          "why": "This keeps argument order and context aligned with native `map` semantics. The index is a number. A loop over `Object.keys` would hand the callback the strings `'0'`, `'1'` and so on.",
           "alternative": "Use `callbackFn(O[k])` with no context binding.",
           "tradeoff": "More compatible behavior, at the cost of a function call with `.call`."
         }

@@ -22,6 +22,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { of } from 'rxjs';
 import type { FreeUnlock } from '../../../../core/models/free-unlock.model';
 import { AnalyticsService } from '../../../../core/services/analytics.service';
+import { keepWithHistoryEntry } from '../../../../core/utils/history-entry.util';
 import { isPremiumRoute } from '../../../../core/utils/premium-route.util';
 import type { AuthoredPracticePrompt } from '../../../../shared/company-previews/authored-company-preview.model';
 import type {
@@ -234,6 +235,16 @@ export class CompanyQuestionListComponent {
       });
     });
 
+    // A reader who works through the list comes back from each task to the rows they had opened.
+    keepWithHistoryEntry('companyQuestions', () => ({
+      all: this.expanded(), behavioural: this.behaviouralExpanded(), groups: [...this.openGroups()],
+    }), (saved) => {
+      if (saved.all === true) this.expanded.set(true);
+      if (saved.behavioural === true) this.behaviouralExpanded.set(true);
+      const groups = QUESTION_GROUPS.map((group) => group.audience).filter((audience) => saved.groups?.includes(audience));
+      if (groups.length) this.openGroups.set(new Set(groups));
+    });
+
     // An address that names a hidden row opens the list there.
     effect(() => {
       const fragment = this.fragment();
@@ -347,9 +358,10 @@ export class CompanyQuestionListComponent {
     return `${first} The others show their topic and what is behind the lock; Premium opens ${locked === 1 ? 'the one still locked' : `all ${locked} still locked`}.`;
   });
 
+  /** The process may cite a newer account that names no question, so the line speaks of the question. */
   readonly freshness = computed(() => {
     const newest = this.summary().newestAccount;
-    return newest ? `Newest account ${month(newest)}` : '';
+    return newest ? `Newest question ${month(newest)}` : '';
   });
 
   /** The free unlock explained once, above the rows, for a reader without Premium. */

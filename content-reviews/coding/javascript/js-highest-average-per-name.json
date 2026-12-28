@@ -1,0 +1,56 @@
+{
+  "id": "js-highest-average-per-name",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "fb23e0730d2d33bf0bde468b033a781f28ccaaa5e8423e1cbfe21d56f3dfeaff",
+  "pageHash": "3162dc1e6d76d8aa0b9cacf03294f69f64c028061bd7594d619de2fde56a9ef1",
+  "checksHash": "31595b75b2716e293947a71fec8b49ec27bca82cfca87897e3497d2469fd5996",
+  "reviewedAt": "2026-12-26",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 12,
+      "passedAllChecks": 12
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Two wrong variants pass the review, which has no time limit for a single check. One treats averages that differ by less than a billionth as equal (a4-14). One goes through a copy of all rounds again for every team (a4-15); it needs 2.3 seconds here, and the site stops a check after about a second. The running average that the reviewer suspected fails its check (a4-19). The hint for the long lists was reworded after the review, so that it covers both lists.",
+    "C4": "Two wrong variants pass the review, which has no time limit for a single check. One treats averages that differ by less than a billionth as equal (a4-14). One goes through a copy of all rounds again for every team (a4-15); it needs 2.3 seconds here, and the site stops a check after about a second. The running average that the reviewer suspected fails its check (a4-19). The hint for the long lists was reworded after the review, so that it covers both lists."
+  }
+}

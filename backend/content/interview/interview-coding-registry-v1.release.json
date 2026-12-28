@@ -2,15 +2,15 @@
   "artifacts": {
     "private": {
       "file": "interview-coding-registry-v1.private.json",
-      "sha256": "1d8cbfd2b838b438a92522834be8a9cee1a65980ae999f43e068b903b52be3f0"
+      "sha256": "3b7a260195932f04bd6cac826367b0dd5ba1f1d0aa3dfc07db8741e97c24effd"
     },
     "public": {
       "file": "interview-coding-registry-v1.public.json",
-      "sha256": "f5503d6e1dcb9e2ad228a666abbec6aaba1dcb868edc98fded512cdbc30ee238"
+      "sha256": "54f851df735da14cfb3295e208abd9ae1f64dd6962e53a59a427f5ef8d21ace5"
     }
   },
-  "contentHash": "b4f4d28d7f25723010b1bc02d7ea012ed0cf312092cddb3a3e5fc3c7312760ff",
-  "definitionHash": "0f6f8d0e7f18e411aa1371cee9c8351f67542a8df17e122fc7d46d41202ef70e",
+  "contentHash": "b7853ecd2fc34885b8c3918c4d909eb4a6fc3f80d6dd1b07f578d487685010e2",
+  "definitionHash": "439e78e54e9bff549d2e97422cb254c5772123c7137992c3814402b4d259e7ea",
   "enabledVariantCount": 60,
   "finalApproval": {
     "approvedAt": "2026-08-24",
@@ -45,13 +45,14 @@
       "2026-11-12 source-pin maintenance: registryContentHash refreshed after the React todo summary dropped its stock focus line, approved by the project owner. The line named hooks and a props flow the task does not use (useEffect, one-way props/state flow), and with Linux fonts it pushed the requirements below the first screen of a 1280x720 laptop. The requirements, expected behavior, starter, checks and official solution are unchanged. The question hash is re-pinned; the variant prompts, graded fields, rubrics, time limits and revisions are unchanged. Pin maintenance under registry version 1.1.0, not a new release.",
       "2026-11-14 source-pin maintenance: registryContentHash refreshed after react-debounced-search lost its Spotify company tag and its Spotify source in the company guide fixes of 2026-11-13 (step 9 of the redesign the project owner approved): that source says the Spotify round was framework-free, so the React task no longer counts as Spotify practice. Its requirements, expected behavior, starter, checks and solution are unchanged; this is not a new approval of the task.",
       "2026-11-24 source-pin maintenance: registryContentHash refreshed after js-take-latest and js-fetch-json-timeout dropped a sandbox workaround from their official solutions and test helpers: `toAbortError` now sets `err.name = 'AbortError'` directly instead of wrapping it in try/catch with an Object.defineProperty fallback, because the code sandbox no longer turns inherited built-in properties read-only. Both questions also moved updatedAt to 2026-11-24. Requirements, expected behavior, starters, test names and assertions are unchanged; this is not a new approval of the tasks.",
-      "2026-11-24 source-pin maintenance: registryContentHash refreshed after js-fetch-json-timeout's description named the two rejections its tests already assert: a non-OK response rejects with `Error('HTTP <status>')` (the test expects `HTTP 404`) and a timeout rejects with an `AbortError` whose message is `Timeout`. The summary, the returns text and one new example changed; starters, tests, the official solution and the expected behavior are unchanged; this is not a new approval of the task."
+      "2026-11-24 source-pin maintenance: registryContentHash refreshed after js-fetch-json-timeout's description named the two rejections its tests already assert: a non-OK response rejects with `Error('HTTP <status>')` (the test expects `HTTP 404`) and a timeout rejects with an `AbortError` whose message is `Timeout`. The summary, the returns text and one new example changed; starters, tests, the official solution and the expected behavior are unchanged; this is not a new approval of the task.",
+      "2026-12-27 source-pin maintenance: registryContentHash refreshed after two JavaScript tasks changed. js-unique-array: the third approach of its Solution tab uses filter() with includes() instead of indexOf(), because indexOf never finds NaN and lost it, and its prose and pitfalls say so. js-streaming-ndjson-parser: its TypeScript tests now make every check its JavaScript tests make. Both moved updatedAt to 2026-12-27. Prompts, starters, JavaScript tests and expected behavior are unchanged; this is not a new approval of the tasks."
     ],
-    "registryContentHash": "b4f4d28d7f25723010b1bc02d7ea012ed0cf312092cddb3a3e5fc3c7312760ff",
+    "registryContentHash": "b7853ecd2fc34885b8c3918c4d909eb4a6fc3f80d6dd1b07f578d487685010e2",
     "registryVersion": "1.1.0",
     "selectionDefinitionHash": "95ae46b01019649017306384cd4928315a33ccb8d77c50f48306b2ecb5bc4c3e"
   },
-  "registryContentHash": "b4f4d28d7f25723010b1bc02d7ea012ed0cf312092cddb3a3e5fc3c7312760ff",
+  "registryContentHash": "b7853ecd2fc34885b8c3918c4d909eb4a6fc3f80d6dd1b07f578d487685010e2",
   "registryId": "frontend-interview-coding-registry-v1",
   "registryVersion": "1.1.0",
   "schemaVersion": "1.0.0",
@@ -168,7 +169,7 @@
       "revision": 1
     },
     {
-      "contentHash": "db1aae580d6682ac9511fe1a29adb028c143764b6d42654e21d583820ab1954a",
+      "contentHash": "80e316e1fc59195d90803bfebc1ae50b9f985cf9d164d99b86f231303c2ea0b9",
       "enabled": true,
       "id": "int-code-core-web-junior-unique-array-v1",
       "revision": 1
@@ -234,7 +235,7 @@
       "revision": 1
     },
     {
-      "contentHash": "20daae37965fdeb2f68367312c19b302064418d4f23195f500dacc7e6faaba87",
+      "contentHash": "022bc23eefad14f3796225b34ed8ffb28e52c5526770ee35d52cdeb234dbc14a",
       "enabled": true,
       "id": "int-code-core-web-senior-streaming-ndjson-v1",
       "revision": 1

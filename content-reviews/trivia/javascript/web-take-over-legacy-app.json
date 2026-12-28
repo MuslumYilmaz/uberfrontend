@@ -1,0 +1,170 @@
+{
+  "contentId": "web-take-over-legacy-app",
+  "tech": "javascript",
+  "query": "take over a legacy codebase",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A search on greatfrontend.com on 2026-12-27 found guides on code review rounds, on tech lead interviews and on moving a large codebase to TypeScript, but no page that answers how to take over an existing app. The site itself was not opened, for the same reason as the pages below. Look again when that is possible."
+  },
+  "competitors": [
+    {
+      "label": "Dataford: Safe Legacy Code Refactoring Strategy",
+      "url": "https://dataford.io/interview-guides/questions/safe-legacy-code-refactoring-strategy",
+      "category": "interview_prep",
+      "selectionReason": "Puts nearly the same question to the same reader, a candidate who has to explain a safe order of work on old code without tests. The page itself was not opened, because the network of the work session lets only a few sites through. Only search extracts were read (2026-12-27).",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "It names what an interviewer listens for: the order of operations, unknown behavior, how a change is checked, and whether to refactor in place, wrap or extract. Our page does not compare those three ways, so followUpConfusion stays a tie. But the extracts show the question and a list of expectations, no worked answer. Our page follows one app from day one, and its old module was run before and after the change. This verdict needs a second look at the full page.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Here: booking, paying and canceling, above all on Saturday morning, when booking opens for the next week.",
+          "while the office imports a new list, people can still book, and members get the difference back later.",
+          "Every customer, and anybody can sign up"
+        ],
+        "actionableExamples": [
+          "['member list down', { memberId: 'down' }, null, 1600],",
+          "The first try had no `.catch()`, and the tests found it.",
+          "The old code never looks at the second `err`, so a member pays the full price."
+        ]
+      },
+      "theirStrengths": [
+        "Says plainly that the interviewer wants a practical approach and not a definition of refactoring.",
+        "Asks for the decision between refactoring in place, wrapping the code and extracting smaller units.",
+        "Names logging and small seams next to characterization tests as ways to make a change safe."
+      ],
+      "theirGaps": [
+        "The extracts show no worked answer, no code and no test run.",
+        "Nothing on security problems, upgrades, the build or the way back to the last release.",
+        "Nothing on the team or on reporting to people who do not write code."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Describes the general situation: teams inherit code that is hard to understand, tightly coupled and without tests. No concrete app follows in the extracts."
+        ],
+        "actionableExamples": [
+          "Three parts are named, a baseline of today's behavior, safety mechanisms and an incremental refactoring, without an example of one of them."
+        ],
+        "followUpConfusion": [
+          "Lists the points an interviewer probes, such as unknown behavior and how to check a change, which is as useful for a candidate as our three answers."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a short comparison of the three ways, change in place, wrap or extract, if readers ask for it."
+        ]
+      }
+    },
+    {
+      "label": "freeCodeCamp: How to Build Characterization Tests Before Refactoring Legacy Code",
+      "url": "https://www.freecodecamp.org/news/characterization-tests-before-refactoring-legacy-code/",
+      "category": "tutorial_reference",
+      "selectionReason": "The closest tutorial to the worked example on our page: tests that record today's behavior before a change. The page itself was not opened, because the network of the work session lets only a few sites through. Only search extracts were read (2026-12-27).",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its code is good: TypeScript and Vitest, a limit value that is pinned by a test, and a seam in front of a repository and an event bus. So actionableExamples stays a tie. But it stays with one function at a time. The extracts show nothing on what comes first in the whole app, on security problems, on the team, or on what to say when the business wants features.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The build comes first, because later fixes go live through it.",
+          "The new calendar goes live on Tuesday morning, when few people book.",
+          "Somebody has tried a rollback, the way back to the last release"
+        ],
+        "followUpConfusion": [
+          "We choose a small one together now, and it comes first in week two.",
+          "Otherwise go page by page: a new page goes live at its old address, and the old app serves the rest.",
+          "They are close to the DORA metrics, such as how often you release and how many releases fail."
+        ]
+      },
+      "theirStrengths": [
+        "Explains well that such a test records behavior and does not prove that it is right.",
+        "Shows how to observe calls to other services with spies, which our example does not need.",
+        "Compares an integration test with real data and a seam that replaces the service."
+      ],
+      "theirGaps": [
+        "Covers one step of a takeover, the tests, and not the order of all steps.",
+        "The extracts do not show a test that fails during the refactoring, so the reader does not see the net catch something.",
+        "Nothing on ranking security problems, upgrades or the split of the work."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The examples are an order that is processed and a discount with limits. The extracts show no users, no busy hours and no team."
+        ],
+        "actionableExamples": [
+          "Complete tests in TypeScript with Vitest and spies on a repository and an event bus. Our example runs without any package, but it fakes a single function only."
+        ],
+        "followUpConfusion": [
+          "Clear on what to do when a recorded answer is a bug: change it later and on purpose. Questions beyond the tests are not touched in the extracts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Link a page with spies on outside services when the library has a fitting one, since this tutorial shows them and our example does not."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Thoughtworks: Lessons from inheriting another team's codebase",
+      "url": "https://www.thoughtworks.com/en-us/insights/blog/lessons-inheriting-another-team-s-codebase",
+      "category": "tutorial_reference",
+      "selectionReason": "One of the first results for taking over a codebase, and a report by a team that really did it. The page itself was not opened, because the network of the work session lets only a few sites through. Only search extracts were read (2026-12-27).",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It tells of a real handover between two teams, with questions to the old team, a kickoff day and a first deployment by the new team. Our app is invented, so realWorldUseCases stays a tie. But the extracts contain advice in words only. A candidate finds no command, no test, no order for security problems and no answer to the question about a rewrite.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "npx eslint . --suppress-all",
+          "Run `git log --all --full-history --oneline -- '*.env*'` in the top folder of a full clone.",
+          "const member = await find('members', booking.memberId).catch(() => null);"
+        ],
+        "followUpConfusion": [
+          "The old code knows things that nobody wrote down, such as the full price while the member list is down.",
+          "If it cannot wait, I say which of the four jobs moves back, and they choose.",
+          "A target of 80% coverage sends the team to code that nobody changes."
+        ]
+      },
+      "theirStrengths": [
+        "Comes from a real project, with the old and the new team working side by side for a while.",
+        "Asks for the history and the reasons behind the code, which the code itself does not show.",
+        "Has the new team do at least one production deployment before the old team leaves."
+      ],
+      "theirGaps": [
+        "The extracts show no command and no code.",
+        "Nothing on security problems, tests before a change, or upgrades.",
+        "Needs an old team that still answers questions, and does not say what to do without one."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Describes the phases of one handover: exploring alone, meetings with the old team, a kickoff day, and developing in parallel."
+        ],
+        "actionableExamples": [
+          "Recommends a README with the minimum steps and a script that starts the application in one step, both described and not shown."
+        ],
+        "followUpConfusion": [
+          "Answers what to ask the old team. Whether to rewrite, how to measure progress and how to deal with new features is left open in the extracts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Replace or support the invented app with a real takeover when the author can tell one, since this report draws its strength from that."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

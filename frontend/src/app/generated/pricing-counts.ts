@@ -28,13 +28,13 @@ export interface PricingCounts {
 
 export const PRICING_COUNTS: PricingCounts = {
   "updatedMonth": "2026-12",
-  "companyGuides": 42,
+  "companyGuides": 47,
   "premiumRehearsals": 5,
   "areas": {
     "react": {
-      "total": 90,
-      "free": 11,
-      "premium": 79,
+      "total": 96,
+      "free": 16,
+      "premium": 80,
       "premiumHard": 8
     },
     "angular": {
@@ -50,10 +50,10 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 0
     },
     "javascript": {
-      "total": 168,
-      "free": 71,
-      "premium": 97,
-      "premiumHard": 18
+      "total": 180,
+      "free": 73,
+      "premium": 107,
+      "premiumHard": 19
     },
     "debug": {
       "total": 16,
@@ -62,8 +62,8 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 1
     },
     "htmlCss": {
-      "total": 24,
-      "free": 23,
+      "total": 25,
+      "free": 24,
       "premium": 1,
       "premiumHard": 0
     },
@@ -74,8 +74,8 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 15
     },
     "trivia": {
-      "total": 287,
-      "free": 283,
+      "total": 301,
+      "free": 297,
       "premium": 4,
       "premiumHard": 1
     },

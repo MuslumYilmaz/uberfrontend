@@ -77,7 +77,8 @@ async function openFrameworkFile(page: Page, filePath: string): Promise<void> {
   // The files the task is solved in have a tab above the editor; the set-up files open from the file tree.
   const tab = page.locator(`[data-testid="framework-file-tabs"] [role="tab"][title="${filePath}"]`);
   if (await tab.count()) {
-    await tab.click();
+    // An open file tree lies over the tabs, and a real click would then wait until the test times out.
+    await tab.dispatchEvent('click');
   } else {
     const drawer = page.locator('.file-drawer');
     if (!(await drawer.getAttribute('class').catch(() => ''))?.includes('open')) {
@@ -115,7 +116,8 @@ async function loadFrameworkFiles(page: Page, files: Record<string, string>): Pr
   }
   const drawer = page.locator('.file-drawer');
   if ((await drawer.getAttribute('class').catch(() => ''))?.includes('open')) {
-    await page.getByTitle('File tree', { exact: true }).click();
+    // The open drawer lies over its own button, so a click at the button's place never reaches it.
+    await page.getByTitle('File tree', { exact: true }).dispatchEvent('click');
   }
   // Let the panel persist the draft before the run reads it.
   await page.waitForTimeout(300);

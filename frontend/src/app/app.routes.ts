@@ -495,7 +495,7 @@ export const routes: Routes = [
           ),
         data: {
           seo: {
-            title: 'Payment received',
+            title: 'Payment status',
             description: 'Confirming your subscription status.',
             robots: 'noindex,nofollow',
           },
@@ -1679,7 +1679,7 @@ export const APP_ROUTER_PROVIDERS = [
       paramsInheritanceStrategy: 'always',
     }),
     withInMemoryScrolling({
-      scrollPositionRestoration: 'top',
+      scrollPositionRestoration: 'enabled',
       anchorScrolling: 'enabled',      // 👈 enable fragment scrolling
     }),
   ),

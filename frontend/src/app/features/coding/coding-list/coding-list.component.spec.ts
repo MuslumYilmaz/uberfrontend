@@ -856,6 +856,25 @@ describe('CodingListComponent', () => {
     expect(ids).not.toContain('question-card-js-flatten');
   });
 
+  it('finds a task by the words of a search, however they are written', async () => {
+    const items = [
+      question({ id: 'js-promise-all', title: 'Implement Promise.all', tags: ['promise', 'async'] }),
+      question({ id: 'js-sleep', title: 'Sleep', tags: ['promise'], description: 'A promise that all callers can await.' }),
+      question({ id: 'react-tictactoe', title: 'Tic-Tac-Toe (Component State + Winner Detection)', tech: 'react' }),
+    ];
+    const idsFor = async (q: string) => {
+      TestBed.resetTestingModule();
+      const fixture = await createComponent({ queryParams: { q }, items });
+      return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('[data-testid^="question-card-"]'))
+        .map((card) => card.getAttribute('data-testid')!.replace('question-card-', ''));
+    };
+
+    expect(await idsFor('promise all')).toEqual(['js-promise-all', 'js-sleep']);
+    expect(await idsFor('Tic tac toe')).toEqual(['react-tictactoe']);
+    expect(await idsFor('js sleep')).toEqual(['js-sleep']);
+    expect(await idsFor('promise zebra')).toEqual([]);
+  });
+
   it('offers the concept list when a search finds no coding task', async () => {
     const fixture = await createComponent({
       queryParams: { q: 'event loop' },
@@ -889,6 +908,76 @@ describe('CodingListComponent', () => {
       beforeCreate: () => spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true),
     });
     expect(plain.componentInstance.selectedKind$.value).toBe('trivia');
+  });
+
+  describe('the filters of the last visit', () => {
+    const left = {
+      searchTerm: 'primitives references', sliderValue: 5, diffs: ['hard'], impTiers: ['low'], selectedTags: ['async'],
+      sort: 'title-asc', tagMatchMode: 'any', selectedTech: 'javascript', selectedKind: 'trivia', selectedCategory: null,
+    };
+    const filtersOf = ({ componentInstance: list }: { componentInstance: CodingListComponent }) => ({
+      search: list.searchTerm, tech: list.selectedTech$.value, kind: list.selectedKind$.value, diffs: list.diffs$.value,
+      priorities: list.impTiers$.value, tags: list.selectedTags$.value, order: list.sort$.value,
+    });
+    const spyOnNavigate = () => spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+
+    it('stay out of a link that names another list, except for the order', async () => {
+      const fixture = await createComponent({
+        queryParams: { tech: 'react', kind: 'coding' },
+        savedState: { tech: left },
+        items: [question({ id: 'react-counter', title: 'React Counter', tech: 'react' })],
+      });
+
+      expect(filtersOf(fixture)).toEqual({
+        search: '', tech: 'react', kind: 'coding', diffs: [], priorities: [], tags: [], order: 'title-asc',
+      });
+      expect(fixture.nativeElement.querySelector('[data-testid="question-card-react-counter"]')).not.toBeNull();
+    });
+
+    it('come back with a bare /coding, without the text they searched for', async () => {
+      const fixture = await createComponent({ queryParams: {}, savedState: { tech: left }, beforeCreate: spyOnNavigate });
+
+      expect(filtersOf(fixture)).toEqual({
+        search: '', tech: 'javascript', kind: 'trivia', diffs: ['hard'], priorities: ['low'], tags: ['async'], order: 'title-asc',
+      });
+    });
+
+    it('leave a bare /coding without filters alone: navigating to the same address would scroll it to the top', async () => {
+      const none = { ...left, searchTerm: '', diffs: [], impTiers: [], selectedTags: [], selectedTech: null, selectedKind: 'coding' };
+      let navigate!: jasmine.Spy;
+      await createComponent({ queryParams: {}, savedState: { tech: none }, beforeCreate: () => { navigate = spyOnNavigate(); } });
+
+      expect(navigate).not.toHaveBeenCalled();
+    });
+
+    it('come back whole with the address the list had, such as after a reload', async () => {
+      const fixture = await createComponent({
+        queryParams: { tech: 'javascript', kind: 'trivia', q: 'primitives references', diff: 'hard', imp: 'low' },
+        savedState: { tech: left },
+      });
+
+      expect(filtersOf(fixture)).toEqual({
+        search: 'primitives references', tech: 'javascript', kind: 'trivia', diffs: ['hard'], priorities: ['low'],
+        tags: ['async'], order: 'title-asc',
+      });
+    });
+
+    it('stay out of a link to another practice type', async () => {
+      const formats = { ...left, selectedTech: null, selectedKind: 'coding', selectedCategory: 'ui' };
+      const other = await createComponent({
+        queryParams: { view: 'formats', category: 'system' },
+        savedState: { formats },
+      });
+      expect(other.componentInstance.selectedCategory$.value).toBe('system');
+      expect(other.componentInstance.searchTerm).toBe('');
+      expect(other.componentInstance.selectedTags$.value).toEqual([]);
+
+      TestBed.resetTestingModule();
+      const bare = await createComponent({ queryParams: { view: 'formats' }, savedState: { formats }, beforeCreate: spyOnNavigate });
+      expect(bare.componentInstance.selectedCategory$.value).toBe('ui');
+      expect(bare.componentInstance.searchTerm).toBe('');
+      expect(bare.componentInstance.selectedTags$.value).toEqual(['async']);
+    });
   });
 
   it('titles the hub for concept questions when Concepts is chosen', async () => {

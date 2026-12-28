@@ -9936,6 +9936,27 @@
             "type": "expectText",
             "selector": ".issue .issue-title",
             "text": "Dark mode resets after sign-in"
+          },
+          {
+            "type": "click",
+            "selector": ".label-filter",
+            "index": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".issues-state",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".issue",
+            "count": 2,
+            "timeoutMs": 200
+          },
+          {
+            "type": "expectText",
+            "selector": ".issue .issue-title",
+            "text": "Export the board as CSV"
           }
         ]
       },

@@ -127,8 +127,9 @@ describe('TrackListComponent', () => {
 
     const cards = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('[data-testid="tracks-hero-plan-card"]'));
     const inFoundations = foundations.featured.filter((ref) => solvedIds.includes(ref.id)).length;
-    expect(firstMetric(cards[0])).toBe('2/30');
-    expect(firstMetric(cards[1])).toBe(`${inFoundations}/113`);
+    // The system design prompts have a count of their own, and nothing marks them as done.
+    expect(firstMetric(cards[0])).toBe('2/28');
+    expect(firstMetric(cards[1])).toBe(`${inFoundations}/108`);
     expect(firstMetric(cards[2])).toBe('46');
   });
 

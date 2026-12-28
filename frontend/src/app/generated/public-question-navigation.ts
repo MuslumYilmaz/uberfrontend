@@ -376,6 +376,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "coding",
+    "title": "CSS Coding Test: Style a Given Page to Meet Eight Conditions",
+    "route": "/css/coding/css-style-given-page",
+    "access": "free"
+  },
+  {
+    "tech": "css",
+    "kind": "coding",
     "title": "Display & Centering: Center Inline Content",
     "route": "/css/coding/css-inline-centering",
     "access": "free"
@@ -1048,9 +1055,23 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Count Subarrays, Substrings, and Fair Cuts",
+    "route": "/javascript/coding/js-count-subarrays-substrings",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Count Vowels",
     "route": "/javascript/coding/js-count-vowels",
     "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Counting Warm-Ups: Busiest IP Address, Balanced Pieces, Pairs Out of Order",
+    "route": "/javascript/coding/js-counting-warm-ups",
+    "access": "premium"
   },
   {
     "tech": "javascript",
@@ -1184,6 +1205,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Diagonal Order and the Row with the Most 1s",
     "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
     "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Digit and Bit Warm-Ups: Single Lamps, Best Digit, Wires to Remove, Two Wheels",
+    "route": "/javascript/coding/js-digit-and-bit-warm-ups",
+    "access": "premium"
   },
   {
     "tech": "javascript",
@@ -1384,6 +1412,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Highest Average per Name in a List of Pairs",
+    "route": "/javascript/coding/js-highest-average-per-name",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Implement `instanceof`",
     "route": "/javascript/coding/js-implement-instanceof",
     "access": "free"
@@ -1496,6 +1531,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Kth Largest Number in a List of Strings",
+    "route": "/javascript/coding/js-kth-largest-number-string",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
     "route": "/javascript/coding/js-linked-list-toolkit",
     "access": "free"
@@ -1512,6 +1554,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Longest Common Substring and Minimum Window",
     "route": "/javascript/coding/js-common-substring-and-minimum-window",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Longest Palindromic Substring in a Row of Beads",
+    "route": "/javascript/coding/js-longest-palindromic-substring",
     "access": "premium"
   },
   {
@@ -1622,6 +1671,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Number Warm-Ups: Pair Sum, Negatives First, Next Larger, Last-k Product",
+    "route": "/javascript/coding/js-number-warm-ups",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Once (Function Wrapper)",
     "route": "/javascript/coding/js-once",
     "access": "free"
@@ -1667,6 +1723,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Primes up to n and Multiplication Without the * Operator",
     "route": "/javascript/coding/js-primes-and-multiplication",
     "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Priority Queue Class in JavaScript, and Two More Tasks",
+    "route": "/javascript/coding/js-priority-queue-class",
+    "access": "premium"
   },
   {
     "tech": "javascript",
@@ -1729,6 +1792,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Recover a BST with Two Swapped Nodes",
     "route": "/javascript/coding/js-recover-bst-swapped-nodes",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Remainder of a Very Large Power",
+    "route": "/javascript/coding/js-modular-power",
     "access": "premium"
   },
   {
@@ -1818,6 +1888,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Search Tree Warm-Ups: Find, Rebuild from Preorder, Value Equals Index",
+    "route": "/javascript/coding/js-search-tree-warm-ups",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Selector Polyfill 1: Implement `matchesSimple`",
     "route": "/javascript/coding/js-selector-polyfill-matches-1",
     "access": "premium"
@@ -1848,6 +1925,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Sleep / Delay Promise",
     "route": "/javascript/coding/js-sleep",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Sort an Array by How Often Each Item Occurs",
+    "route": "/javascript/coding/js-sort-by-frequency",
     "access": "free"
   },
   {
@@ -1960,6 +2044,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Transitive Dependency and Odd Cycle Detection",
     "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Trapping Rain Water",
+    "route": "/javascript/coding/js-trapping-rain-water",
     "access": "premium"
   },
   {
@@ -2210,6 +2301,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "How do npm versions work: ^, ~ and the lockfile?",
+    "route": "/javascript/trivia/js-npm-versions-and-lockfile",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "How do you check the data type of a variable in JavaScript?",
     "route": "/javascript/trivia/js-check-data-type-with-typeof",
     "access": "free"
@@ -2219,6 +2317,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How do you evaluate modern JavaScript trends for production frontend apps?",
     "route": "/javascript/trivia/js-current-trends",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How do you hide an API key in a frontend app?",
+    "route": "/javascript/trivia/js-hide-api-key-frontend",
     "access": "free"
   },
   {
@@ -2268,6 +2373,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How would you compare two objects in JavaScript?",
     "route": "/javascript/trivia/js-compare-two-objects",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How would you design a web app that supports several languages?",
+    "route": "/javascript/trivia/web-app-several-languages",
     "access": "free"
   },
   {
@@ -2371,6 +2483,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "JWT vs session cookies: how does each one keep a user signed in?",
+    "route": "/javascript/trivia/js-jwt-vs-session-cookies",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "map vs filter vs reduce in JavaScript (Array Transformations)",
     "route": "/javascript/trivia/js-map-filter-reduce",
     "access": "free"
@@ -2408,6 +2527,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Passing by value vs passing by reference in JavaScript",
     "route": "/javascript/trivia/js-passing-by-value-and-by-reference",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Path parameter or query parameter: where does a value belong in a URL?",
+    "route": "/javascript/trivia/http-path-vs-query-parameters",
     "access": "free"
   },
   {
@@ -2560,6 +2686,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What are the SOLID principles, and which ones does your frontend code follow?",
+    "route": "/javascript/trivia/js-solid-principles",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What do you mean by JavaScript Design Patterns?",
     "route": "/javascript/trivia/js-design-patterns",
     "access": "free"
@@ -2604,6 +2737,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is a higher-order function in JavaScript?",
     "route": "/javascript/trivia/js-higher-order-function",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is a REST API? Explained for frontend developers",
+    "route": "/javascript/trivia/http-rest-api",
     "access": "free"
   },
   {
@@ -2665,6 +2805,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is the Content-Type header, and which content types does a frontend developer meet?",
+    "route": "/javascript/trivia/http-content-types",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is the difference between == and === in JavaScript?",
     "route": "/javascript/trivia/js-equality-vs-strict-equality",
     "access": "free"
@@ -2679,8 +2826,22 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is the difference between authentication and authorization?",
+    "route": "/javascript/trivia/authentication-vs-authorization",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is the difference between call(), apply(), and bind() in JavaScript?",
     "route": "/javascript/trivia/js-call-apply-bind",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is the difference between HTTP and HTTPS?",
+    "route": "/javascript/trivia/http-vs-https",
     "access": "free"
   },
   {
@@ -2854,6 +3015,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "You take over a legacy frontend app: what do you do first?",
+    "route": "/javascript/trivia/web-take-over-legacy-app",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "You used Axios: how does it differ from Ajax?",
     "route": "/javascript/trivia/js-axios-vs-ajax-fetch-xhr",
     "access": "free"
@@ -2889,6 +3057,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "Finish a React + TypeScript App: Five Empty Functions",
+    "route": "/react/coding/react-finish-the-piano-guide",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "Minesweeper With Flood Opening and Flags",
     "route": "/react/coding/react-minesweeper",
     "access": "free"
@@ -2917,8 +3092,36 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React List from a REST and a GraphQL Endpoint: Fill In the Missing Parts",
+    "route": "/react/coding/react-rest-and-graphql-list",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Login Form: Validation, One Request at a Time and a Clear Error",
+    "route": "/react/coding/react-login-form",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React Snake Game (Grid + Food + Collision)",
     "route": "/react/coding/react-snake-game",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Sortable Table: Load Rows from an API and Sort by Any Column",
+    "route": "/react/coding/react-sortable-api-table",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React: Log Out in Every Open Tab",
+    "route": "/react/coding/react-logout-all-tabs",
     "access": "free"
   },
   {
@@ -3029,6 +3232,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
+    "title": "React component lifecycle: mounting, updating and unmounting, in classes and with Hooks",
+    "route": "/react/trivia/react-component-lifecycle",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
     "title": "useEffect vs useLayoutEffect: why the UI flickers on first paint",
     "route": "/react/trivia/react-useeffect-vs-uselayouteffect",
     "access": "free"
@@ -3113,6 +3323,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
+    "title": "What is the entry point of a React app, and how do you add React to an existing page?",
+    "route": "/react/trivia/react-entry-point-createroot",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
     "title": "What is the significance of keys in lists in React?",
     "route": "/react/trivia/react-keys-in-lists",
     "access": "free"
@@ -3143,6 +3360,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What's new in React 18?",
     "route": "/react/trivia/react-18-whats-new",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What's New in React 19?",
+    "route": "/react/trivia/react-19-whats-new",
     "access": "free"
   },
   {

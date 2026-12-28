@@ -26,6 +26,11 @@ import { DOORDASH_COMPANY_PREVIEW } from './doordash-preview-content';
 import { COINBASE_COMPANY_PREVIEW } from './coinbase-preview-content';
 import { VISA_COMPANY_PREVIEW } from './visa-preview-content';
 import { DEEL_COMPANY_PREVIEW } from './deel-preview-content';
+import { GOLDMAN_SACHS_COMPANY_PREVIEW } from './goldman-sachs-preview-content';
+import { EXPEDIA_COMPANY_PREVIEW } from './expedia-preview-content';
+import { AMERICAN_EXPRESS_COMPANY_PREVIEW } from './american-express-preview-content';
+import { IBM_COMPANY_PREVIEW } from './ibm-preview-content';
+import { CISCO_COMPANY_PREVIEW } from './cisco-preview-content';
 import { SPOTIFY_COMPANY_PREVIEW } from './spotify-preview-content';
 import { WAYMO_COMPANY_PREVIEW } from './waymo-preview-content';
 import { XAI_COMPANY_PREVIEW } from './xai-preview-content';
@@ -67,6 +72,11 @@ export const AUTHORED_COMPANY_PREVIEWS: Readonly<Record<string, AuthoredCompanyP
   coinbase: COINBASE_COMPANY_PREVIEW,
   visa: VISA_COMPANY_PREVIEW,
   deel: DEEL_COMPANY_PREVIEW,
+  'goldman-sachs': GOLDMAN_SACHS_COMPANY_PREVIEW,
+  expedia: EXPEDIA_COMPANY_PREVIEW,
+  'american-express': AMERICAN_EXPRESS_COMPANY_PREVIEW,
+  ibm: IBM_COMPANY_PREVIEW,
+  cisco: CISCO_COMPANY_PREVIEW,
 };
 
 export type AuthoredCompanyPreviewRegistry = Readonly<Record<string, AuthoredCompanyPreview>>;

@@ -150,6 +150,7 @@ describe('ActivityService', () => {
       weeklyGoal: { completed: 1, target: 10, reached: false },
       logicalCompletionCreated: true,
       levelUp: false,
+      dailyChallenge: { completed: true, dayKey: '2026-02-09', streakIncremented: true, streakBroken: false },
     });
 
     const summaryReq = httpMock.expectOne((request) =>
@@ -176,6 +177,9 @@ describe('ActivityService', () => {
       item_id: 'js-hoisting',
       xp: 5,
     }));
+    expect(analytics.track).toHaveBeenCalledWith('daily_challenge_completed', { day_key: '2026-02-09', question_id: 'js-hoisting', already_completed: false });
+    expect(analytics.track).toHaveBeenCalledWith('streak_incremented', { day_key: '2026-02-09' });
+    expect(analytics.track).not.toHaveBeenCalledWith('streak_broken', jasmine.anything());
     expect(authUser()?.stats?.xpTotal).toBe(5);
   }));
 

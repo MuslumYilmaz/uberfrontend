@@ -271,6 +271,36 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'Deel',
     monogram: 'D',
   },
+  expedia: {
+    slug: 'expedia',
+    label: 'Expedia',
+    logoUrl: `${COMPANY_LOGO_BASE}/expedia.svg`,
+    monogram: 'E',
+  },
+  // Simple Icons 16.36.0's Goldman Sachs mark is the wordmark on two lines, which does not read at logo size.
+  'goldman-sachs': {
+    slug: 'goldman-sachs',
+    label: 'Goldman Sachs',
+    monogram: 'G',
+  },
+  // Simple Icons 16.36.0 has no IBM mark, so IBM keeps its monogram.
+  ibm: {
+    slug: 'ibm',
+    label: 'IBM',
+    monogram: 'I',
+  },
+  'american-express': {
+    slug: 'american-express',
+    label: 'American Express',
+    logoUrl: `${COMPANY_LOGO_BASE}/american-express.svg`,
+    monogram: 'A',
+  },
+  cisco: {
+    slug: 'cisco',
+    label: 'Cisco',
+    logoUrl: `${COMPANY_LOGO_BASE}/cisco.svg`,
+    monogram: 'C',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

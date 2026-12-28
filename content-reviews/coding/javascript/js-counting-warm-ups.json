@@ -1,0 +1,58 @@
+{
+  "id": "js-counting-warm-ups",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "d9de5a11cd243b034a1c261d979d0bcc08ef3e58b70ac9ba75a29828b5bc9018",
+  "pageHash": "fabe41dd91d096f7c840d4bcf3cd09de0bec609f0a7a67eb4f2a52744596f617",
+  "checksHash": "8cce6007ddea1d44f4dc8b60d1d3b36fd2baecaf940824e3d4b7ecfd6a694e4b",
+  "reviewedAt": "2026-12-26",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "All nine correct variants pass, also the two that the reviewer expected to run out of time. Four wrong ones pass. Two skip whole blocks by their smallest and largest height (a4-4, a4-10); they need about 1.3 seconds here, close to the limit of the site. One counts in 16 bits and is wrong only above 65,535 dancers of one height (a4-5). One sorts the given heights only when the line is longer than 32 (a4-14). The check for long lines also compares results, so one mistake can fail two checks. Its speed part uses the real clock; the slowest correct solution needs about 0.4 seconds.",
+    "A4": "All nine correct variants pass, also the two that the reviewer expected to run out of time. Four wrong ones pass. Two skip whole blocks by their smallest and largest height (a4-4, a4-10); they need about 1.3 seconds here, close to the limit of the site. One counts in 16 bits and is wrong only above 65,535 dancers of one height (a4-5). One sorts the given heights only when the line is longer than 32 (a4-14). The check for long lines also compares results, so one mistake can fail two checks. Its speed part uses the real clock; the slowest correct solution needs about 0.4 seconds.",
+    "C3": "All nine correct variants pass, also the two that the reviewer expected to run out of time. Four wrong ones pass. Two skip whole blocks by their smallest and largest height (a4-4, a4-10); they need about 1.3 seconds here, close to the limit of the site. One counts in 16 bits and is wrong only above 65,535 dancers of one height (a4-5). One sorts the given heights only when the line is longer than 32 (a4-14). The check for long lines also compares results, so one mistake can fail two checks. Its speed part uses the real clock; the slowest correct solution needs about 0.4 seconds.",
+    "C4": "All nine correct variants pass, also the two that the reviewer expected to run out of time. Four wrong ones pass. Two skip whole blocks by their smallest and largest height (a4-4, a4-10); they need about 1.3 seconds here, close to the limit of the site. One counts in 16 bits and is wrong only above 65,535 dancers of one height (a4-5). One sorts the given heights only when the line is longer than 32 (a4-14). The check for long lines also compares results, so one mistake can fail two checks. Its speed part uses the real clock; the slowest correct solution needs about 0.4 seconds."
+  }
+}

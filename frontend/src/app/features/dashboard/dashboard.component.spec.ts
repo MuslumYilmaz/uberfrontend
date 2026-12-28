@@ -1292,6 +1292,40 @@ describe('DashboardComponent', () => {
     );
   });
 
+  it('starts the item of the day with the main button, and marks only one that is solved already', () => {
+    const buttons = (solved: string[], completed: boolean) => {
+      solvedIds = solved;
+      const card = createComponent();
+      card.componentInstance.gamificationState.set({
+        ...currentDashboardPayload,
+        dailyChallenge: { ...currentDashboardPayload.dailyChallenge!, completed },
+      });
+      card.detectChanges();
+      const host = card.nativeElement as HTMLElement;
+      const start = host.querySelector('[data-testid="dashboard-daily-start"]')!;
+      const seen = {
+        start: start.classList.contains('fa-btn--primary') ? 'main' : 'quiet',
+        mark: !!host.querySelector('[data-testid="dashboard-daily-complete"]'),
+      };
+      card.destroy();
+      return seen;
+    };
+
+    expect(buttons([], false)).toEqual({ start: 'main', mark: false });
+    expect(buttons(['react-counter'], false)).toEqual({ start: 'quiet', mark: true });
+    expect(buttons(['react-counter'], true)).toEqual({ start: 'quiet', mark: false });
+  });
+
+  it('names the two streaks differently', () => {
+    fixture = createComponent();
+    fixture.componentInstance.gamificationState.set(currentDashboardPayload);
+    fixture.detectChanges();
+    const text = (selector: string) => fixture.nativeElement.querySelector(selector)?.textContent?.replace(/\s+/g, ' ').trim();
+    expect(text('[data-testid="dashboard-daily-streak"]')).toBe('Daily challenge streak: 3 days');
+    expect(text('.snapshot-strip .snapshot-card__label')).toBe('Practice streak');
+    expect(text('.snapshot-strip .snapshot-card__sub')).toBe('Days in a row with a solved item');
+  });
+
   it('marks the daily challenge complete from the dashboard card', () => {
     fixture = createComponent();
     fixture.componentInstance.gamificationState.set(currentDashboardPayload);

@@ -1,0 +1,167 @@
+{
+  "contentId": "react-entry-point-createroot",
+  "tech": "react",
+  "query": "react entry point",
+  "reviewedAt": "2026-12-25",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "GreatFrontEnd has no question on the entry point of a React app or on adding React to an existing page. The 50 React questions with answers that it publishes on GitHub use createRoot only inside other answers: for the id prefix of two widgets, for reporting errors, and for Strict Mode."
+  },
+  "competitors": [
+    {
+      "label": "React: createRoot",
+      "url": "https://react.dev/reference/react-dom/client/createRoot",
+      "category": "canonical_docs",
+      "selectionReason": "The primary source for createRoot, render and unmount, and a result for searches about main.jsx and createRoot. Read as the source file of the page on GitHub, because the site cannot be opened from the session.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "theirs",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The reference shows a page with two roots and explains unmount with a tab panel that removes its tabs, but its components get no data from the page and report nothing back. Our example takes a page from a server all the way: data in the template, a name from a user that must be escaped, a request that can fail, an event for the old script, and an unmount for every button that the old script has removed. The reference also does not say what App.js has to do with the entry point, or what a second createRoot on the same element does. Its examples are better to work with, because the reader can edit and run them in the page.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A library shows its books on a page that the server renders with Handlebars.",
+          "Called by the topic menu",
+          "An element that stays keeps its root, so a running request or an error message is not lost when books are added."
+        ],
+        "followUpConfusion": [
+          "You see the new components, but the old ones still run and can change or empty the element.",
+          "importing the entry file starts the whole app, for example in a test.",
+          "The old code replaces HTML in twenty places."
+        ]
+      },
+      "theirStrengths": [
+        "Every example runs in the page and can be edited.",
+        "Explains the options for error reporting with a complete example, which our page does not show.",
+        "Its troubleshooting part quotes the usual error messages, among them a component passed without angle brackets and options passed to render."
+      ],
+      "theirGaps": [
+        "Nothing on the file names of the tools or on what belongs in App.js.",
+        "Does not say what happens when createRoot is called twice on one element without an unmount.",
+        "Says that other code may remove the element of a root, but not what happens when it overwrites what is inside."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A page with a navigation and comments in two roots next to a paragraph that React does not render, and a tab panel in words as the case for unmount. No first data and no message back to the page."
+        ],
+        "actionableExamples": [
+          "Live examples for one root, two roots, repeated render calls and error reporting. The one with a render call every second lets the reader type into a field and see that the text stays."
+        ],
+        "followUpConfusion": [
+          "Answers the error messages a beginner meets, and warns against createRoot for HTML that React rendered on a server. The questions of an interviewer about App.js, a second root or old code are not there."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Offer the library example as an exercise in the coding editor, so that the reader can run and change it as in the reference."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "React Project Book: Application Entry Point",
+      "url": "https://hackaut.github.io/React-Project-Book/docs/counter-game/06_application_entry_point_.html",
+      "category": "tutorial_reference",
+      "selectionReason": "One of the first results for the query and the closest to it by title: a chapter about the files that start a small React app. Read as its source file on GitHub.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The chapter explains index.html and src/index.js line by line and ends with a diagram of the start, so actionableExamples stays a tie. Its only case is a counter game that starts from nothing. Our page also shows the other tools, a page that already exists, and what happens when the element is missing or a root is created twice.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "To add one React component to a page that a server renders, for example with JSP (Java) or Handlebars, you write a small entry file too.",
+          "Put an empty element into the template, with the data the component needs.",
+          "Every book gets a React button to reserve it."
+        ],
+        "followUpConfusion": [
+          "The id is wrong, or the script ran too early",
+          "it holds the top component, which the entry file renders.",
+          "Our old page has no build. Can we still use React?"
+        ]
+      },
+      "theirStrengths": [
+        "Goes through the entry file line by line, slowly enough for a first React project.",
+        "A sequence diagram shows the way from the HTML page to the first component."
+      ],
+      "theirGaps": [
+        "Only the file names of Create React App, without a word that it is deprecated.",
+        "Nothing on a missing element, a second root, unmount or hydrateRoot.",
+        "Nothing on adding React to a page that already exists."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A counter game with one component. There is no server and no page around it."
+        ],
+        "actionableExamples": [
+          "Complete index.html and src/index.js with numbered comments, an explanation for every line and a diagram."
+        ],
+        "followUpConfusion": [
+          "Separates the entry file from App in two chapters, but does not ask what can go wrong or what other tools do."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a small diagram of the way from index.html to the first component, since the chapter shows it in a picture and our page only in a list."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "sudheerj: React Interview Questions & Answers",
+      "url": "https://github.com/sudheerj/reactjs-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "A widely used list of React interview questions. It is where a candidate would look for this question.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The list has no question on the entry point. The closest answers say what react-dom is for and what its old render method does, and they still name four methods that React 19 removed. createRoot appears in a snippet about React 18. Our page answers the question with the files, a table of the tools and an example that was run. The list has separate answers on hydration, portals, Strict Mode and error boundaries, which are the follow-ups to this question, so followUpConfusion stays a tie.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A library shows its books on a page that the server renders with Handlebars.",
+          "Put an empty element into the template, with the data the component needs.",
+          "The button is gone, but its component still runs"
+        ],
+        "actionableExamples": [
+          "the entry file of this page",
+          "the old code of this page, without React",
+          "no longer on the page"
+        ]
+      },
+      "theirStrengths": [
+        "Several hundred questions in one place, with an answer of its own for most topics around this one.",
+        "Shows the old and the new call for React 17 and 18 next to each other."
+      ],
+      "theirGaps": [
+        "No question on the entry point, on App.js or on a page that already exists.",
+        "Names render, hydrate, unmountComponentAtNode and findDOMNode as methods of react-dom without saying that React 19 removed them."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The answers on react-dom list methods and describe the old render call. There is no page or app around them."
+        ],
+        "actionableExamples": [
+          "Snippets of two or three lines for the old and the new render call."
+        ],
+        "followUpConfusion": [
+          "Hydration, portals, Strict Mode and error boundaries each have an answer. What a second createRoot or a missing element does is not covered."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a follow-up on the difference between react and react-dom, since the list has a question for it and it often comes right after the entry point."
+        ]
+      }
+    }
+  ]
+}

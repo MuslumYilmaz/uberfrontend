@@ -1,0 +1,162 @@
+{
+  "contentId": "react-component-lifecycle",
+  "tech": "react",
+  "query": "react component lifecycle",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true
+  },
+  "competitors": [
+    {
+      "label": "React: Component reference",
+      "url": "https://react.dev/reference/react/Component",
+      "category": "canonical_docs",
+      "selectionReason": "The primary source for every class method, and a first result for searches about lifecycle methods. Read only as excerpts of a web search, because the site cannot be opened from the session.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "theirs",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The reference explains each method on its own, with parameters and warnings. In the excerpts, a chat room that connects and disconnects is the one case for the lifecycle as a whole. Our page says for each phase what to do there, and follows one component through four moments, among them an update that changes nothing on the page. It also puts the steps of a class and of a function next to each other and lists where an effect is not the same. Its examples are better to work with: react.dev is known for examples that the reader can edit and run in the page. The excerpts do not show this.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A screen at the entrance of a swimming pool shows one notice at a time.",
+          "A library that needs the element, such as a map, starts here too.",
+          "The notice is the same, so React changes nothing on the page. But the timer must restart."
+        ],
+        "followUpConfusion": [
+          "Strict Mode makes no difference here: in development, it runs `componentDidMount` twice as well.",
+          "When the cleanup of `useEffect` runs, they are gone",
+          "No, and a reload does not run it either."
+        ]
+      },
+      "theirStrengths": [
+        "Covers the methods with their caveats, the new names of the old methods, and what to use instead of `UNSAFE_componentWillMount`.",
+        "Shows how a class with three lifecycle methods becomes a function with one effect."
+      ],
+      "theirGaps": [
+        "The excerpts show no overview of the order in which the steps of a class and of a function run.",
+        "The excerpts say that one effect covers many cases of the three methods and that useLayoutEffect is closer in time, but they name no other difference."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A chat room that connects when it appears, connects again when the room changes, and disconnects at the end."
+        ],
+        "actionableExamples": [
+          "The migration example turns a class into a function with one effect, and the text gives a check for it: the update method must handle every prop and state that the mount method reads, and the unmount method must undo what the mount method does."
+        ],
+        "followUpConfusion": [
+          "Warns about loops through setState in componentDidUpdate and explains the extra call of componentDidMount in Strict Mode. A closed tab, the order of parent and child or a cleanup without an unmount do not appear in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Offer the notice screen as an exercise in the coding editor, so that the reader can run both versions and change the seconds."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: React Lifecycle",
+      "url": "https://www.geeksforgeeks.org/reactjs/reactjs-lifecycle-components/",
+      "category": "tutorial_reference",
+      "selectionReason": "One of the first results for the query and the usual kind of tutorial for it: the three phases, the methods of each phase, and one class that logs them. Read only as excerpts of a web search.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The article names the methods of each phase and shows a class that logs them while a click changes a greeting. Our example has a reason to start and stop something, runs once as a class and once as a function, and prints both logs as text. The article has a table that compares class and function components, and the site has pages of its own for neighbouring questions, so followUpConfusion stays a tie.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The staff can change how many seconds a notice stays.",
+          "clear the timer, end the subscription, remove the listener, cancel the request"
+        ],
+        "actionableExamples": [
+          "The same screen as a function",
+          "The console with React 19.3.1, without Strict Mode.",
+          "The class compares and restarts it by hand."
+        ]
+      },
+      "theirStrengths": [
+        "Covers all three phases with a short text for each method, the rare ones included.",
+        "Has separate pages on the phases, on mounting, and on lifecycle methods with Hooks, so a reader finds many wordings of the same question."
+      ],
+      "theirGaps": [
+        "In the excerpts, useEffect stands for all three phases, without the time of the paint, the cleanup before each new run or the values that an effect sees.",
+        "The output of the example is a picture, not text.",
+        "Another of its pages on the phases still logs in componentWillMount."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A class whose state changes a greeting on a click. Nothing in it must be stopped."
+        ],
+        "actionableExamples": [
+          "Complete class code with a log line in the methods, and a picture of the output. A function version of the same component does not appear in the excerpts."
+        ],
+        "followUpConfusion": [
+          "A table compares class and function components, and further pages answer what mounting means and how Hooks take over the methods."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a short comparison of the lifecycle in Vue and Angular on one of the three pages, since the reader of one of them often needs the others."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: React Interview Questions and Answers",
+      "url": "https://www.greatfrontend.com/questions/quiz/react-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "The page where a candidate would look for this question. Read only as excerpts of a web search. They show no question on the whole lifecycle, but one on componentDidMount and componentDidUpdate, and several on effects.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "theirs"
+      },
+      "winReason": "In the excerpts, the lifecycle is spread over several short answers: one on two class methods, one on the dependency list, one on useLayoutEffect. Our page goes through the three phases in one piece, with a component that was run and a list of what to do in each phase. Their site is stronger on the next questions, because many of them have an answer of their own.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A new prop does not mount the component again.",
+          "The timer runs on after the component is gone.",
+          "The URL and the name of the pool change at once, but the temperature stays the old one."
+        ],
+        "actionableExamples": [
+          "In an app, a parent component mounts, updates and unmounts the screen. Here three calls do it",
+          "The console with React 19.3.1, without Strict Mode."
+        ]
+      },
+      "theirStrengths": [
+        "Many follow-ups have a page of their own with a short answer first, such as the dependency list, error boundaries and reconciliation.",
+        "Says that the extra run of an effect in development is not a real unmount."
+      ],
+      "theirGaps": [
+        "The excerpts show no single answer that goes through mounting, updating and unmounting in order.",
+        "The excerpts say little about the class methods besides componentDidMount, componentDidUpdate and componentWillUnmount."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names API calls and subscriptions as the usual work for componentDidMount, in one sentence."
+        ],
+        "actionableExamples": [
+          "The excerpts describe an effect without a list, with an empty list and with values in it. None of them follows one component from start to end."
+        ],
+        "followUpConfusion": [
+          "Separate answers for the dependency list, the time of useLayoutEffect, Strict Mode and error boundaries. The quiz pages start with a summary."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Link this page from the pages on effects, Strict Mode and class components, so that a reader reaches the whole lifecycle from each of its parts."
+        ]
+      }
+    }
+  ]
+}

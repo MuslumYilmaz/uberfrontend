@@ -1,0 +1,169 @@
+{
+  "contentId": "web-app-several-languages",
+  "tech": "javascript",
+  "query": "multi-language web app",
+  "reviewedAt": "2026-12-25",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "GreatFrontEnd has two directly relevant quizzes (how-do-you-serve-a-page-with-content-in-multiple-languages and designing-or-developing-for-multilingual-sites), but its site was blocked by the network of the work session on 2026-12-25. Only search extracts of the current text could be read. They show an order for choosing the locale, Vary, hreflang and hydration, but extracts are not enough for a fair verdict. Add a comparison when the pages can be opened."
+  },
+  "competitors": [
+    {
+      "label": "Next.js: Internationalization guide",
+      "url": "https://nextjs.org/docs/app/guides/internationalization",
+      "category": "canonical_docs",
+      "selectionReason": "First result when searching for the design of a multi-language web app. The whole guide was read from its source file in the Next.js repository on GitHub (docs/01-app/02-guides/internationalization.mdx, canary branch, 2026-12-25), because the site itself was blocked.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its code for the redirect, the typed dictionaries and the static pages can go straight into a Next.js app, so actionableExamples stays a tie. But it stops once a dictionary is loaded. It has no plural, no number, price or date, no missing text and no right-to-left page, and it does not say what happens to a saved choice, a shared cache, the API or an email. Our page covers each of these.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "so everyone would get the first visitor's language.",
+          "A background job sends the ticket by email, in Polish",
+          "Someone who reads Polish still pays in euros"
+        ],
+        "followUpConfusion": [
+          "the departure has no Polish text. So the whole sentence is English, its date too.",
+          "Node and the browser can put different spaces into the same range, and then the first output does not match.",
+          "first visitors have none and all look the same."
+        ]
+      },
+      "theirStrengths": [
+        "Complete code for one framework: matching Accept-Language with two libraries, a redirect for every address without a locale, and a page per locale built ahead of time.",
+        "Checks the locale from the address against the list and answers with a not-found page, with types in TypeScript.",
+        "Keeps the dictionaries on the server, so their size does not reach the browser."
+      ],
+      "theirGaps": [
+        "Nothing on plural forms, numbers, prices, dates or time zones.",
+        "Does not say what to do when a text is missing, or how to find it before a release.",
+        "Sets lang on the html element, but never dir, and does not mention hreflang."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The example is one button, Add to Cart, in English and Dutch. No situation from production follows, such as a cache, a switch of language or an email."
+        ],
+        "actionableExamples": [
+          "Every step from the request to the rendered button has code in TypeScript and JavaScript. Our redirect covers the entry page and one old address, while its proxy covers every address without a locale; it has no message with a value in it."
+        ],
+        "followUpConfusion": [
+          "Answers why the dictionaries do not grow the bundle and what an unknown locale gets, but leaves open plurals, fallbacks and what the browser may choose again."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Show code that takes the language from the address and answers an unknown one with a 404, since the Next.js guide has it and our page only says it."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Front End Interview Handbook: multilingual pages",
+      "url": "https://www.frontendinterviewhandbook.com/html-questions",
+      "category": "interview_prep",
+      "selectionReason": "Asks the same question for the same reader, in two of its HTML questions: how to serve a page in multiple languages, and what to be wary of on multilingual sites. Both answers were read from the source file in the public repository of the handbook (website/contents/html-questions.md, 2026-12-21), because the site itself was blocked.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "Its two answers fit on one screen and name many of the right points, among them colors that people read differently, which our page leaves out, so followUpConfusion stays a tie. But the server chooses by Accept-Language, without a saved choice or an address per language as the rule, and each point gets one or two sentences. Our page follows one booking through all steps and shows code that was run.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The API saves the booking and its language",
+          "The CDN keeps one copy per address and gives it to everyone.",
+          "people borrow a computer or never change the default."
+        ],
+        "actionableExamples": [
+          "Arabic texts, because there is no Arabic catalog.",
+          "Zostały 10[nbsp]022 miejsca",
+          "it stops broken translations: a missing plural form, or a form that has lost its `{count}`."
+        ]
+      },
+      "theirStrengths": [
+        "Short enough to repeat in an interview, with the main warnings in one list.",
+        "Shows with English and Chinese why a sentence must not be glued: the date moves to the front.",
+        "Mentions colors that mean different things in different cultures, and text that runs from top to bottom."
+      ],
+      "theirGaps": [
+        "Lets Accept-Language decide and puts the locale in the path only as useful to have.",
+        "Nothing on plural forms, missing texts, currencies that differ from the language, or tests.",
+        "Names the reading direction, but neither dir nor logical properties."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists general warnings on images with text, word length and date formats, without a situation in which one of them went wrong."
+        ],
+        "actionableExamples": [
+          "One hreflang line and one template with a date in two languages. The files with the texts are described in a sentence, without code."
+        ],
+        "followUpConfusion": [
+          "Clear on glued sentences, long texts, an easy switch and text in images. The step from there to plurals, fallbacks and caches is missing."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one line on colors and symbols that mean different things in different cultures, since the handbook names it and our page does not."
+        ]
+      }
+    },
+    {
+      "label": "web.dev: Internationalization (Learn Responsive Design)",
+      "url": "https://web.dev/learn/design/internationalization",
+      "category": "tutorial_reference",
+      "selectionReason": "The layout side of the topic, from the course on responsive design. The whole lesson was read from its source file in the web.dev repository on GitHub, because the site itself was blocked.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its good and bad CSS side by side, with live demos, teaches logical properties better than our one bullet, while our runnable code covers messages, prices and dates, so actionableExamples stays a tie. The lesson is about markup and layout only. It does not say where the language or the texts come from, what the server does, or that lang alone does not turn a page around.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Otherwise the email fails an hour later. In a `GET` request, the language belongs in the address, `/api/harbors/7?language=pl`, because the same cache rule applies.",
+          "two visitors at the same time can get a mix of languages."
+        ],
+        "followUpConfusion": [
+          "does not turn the page around. Set",
+          "or its full stop jumps to the front.",
+          "The server cannot, because the CDN gives everyone the same HTML, and React's first output must match it."
+        ]
+      },
+      "theirStrengths": [
+        "Compares text-align: right with end and margin-right with margin-inline-end, each with a demo that can be changed.",
+        "Explains the block and the inline direction, also for text that runs from top to bottom.",
+        "Adds line height, web fonts and hyphens for long words, which our page leaves out."
+      ],
+      "theirGaps": [
+        "Nothing on choosing the language, catalogs, plural forms, prices or dates.",
+        "Shows hreflang on links without saying that every version lists all of them.",
+        "Has no advice for text whose direction is not known, such as a name or a review."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The situations are a label next to a field, a byline and a column that is too narrow for a German word."
+        ],
+        "actionableExamples": [
+          "Short pairs of worse and better CSS, live demos for both directions, and markup for a link to a German version. All of it can be reused as it stands, but only for the layout."
+        ],
+        "followUpConfusion": [
+          "Explains which logical side belongs to left and right, and that hreflang fits only on a and link. It shows dir only as a way to try out right to left, and does not say that lang alone changes nothing."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a short pair of CSS rules, margin-left against margin-inline-start, with a picture of the same card in English and Arabic, since web.dev lets the reader see the difference."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

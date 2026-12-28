@@ -1,0 +1,30 @@
+{
+  "id": "js-implement-new",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "c484df33c90051587fce697362361c1d73bfbe92fbda20f9dfa6dde6e0020e53",
+  "pageHash": "4117e76e477d92ba0b32a3c995de57d427c80c7270e601f87b4d494dff07444a",
+  "checksHash": "babda7cc1724f79d3d5e5c784b46a0a28aa5b2b2c1123856e347deee0b234568",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test; coding-negative-fixtures/js-implement-new/wrong-create-and-apply.js passed the old TypeScript tests and fails the new ones.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

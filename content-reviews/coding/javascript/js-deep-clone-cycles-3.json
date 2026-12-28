@@ -1,0 +1,30 @@
+{
+  "id": "js-deep-clone-cycles-3",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "849f3c9af33629490c4eeb9ce34fead5aafa6d4e13fa09be97d39754bb415cd0",
+  "pageHash": "3813ed61c252f14ab5005edab6e37e94297e602b8957eff3c223a0d64905f79f",
+  "checksHash": "be6dfa8325ec70f701202f46403961fe521420056dee044772d5bc90321c8cea",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

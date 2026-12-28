@@ -39,7 +39,7 @@
             "lineEnd": 6,
             "snippet": "return (...next) => curried(...args, ...next);"
           },
-          "why": "This closure stores previous arguments so later calls can continue building the input list.",
+          "why": "This closure stores previous arguments so later calls can continue building the input list. A later call may bring several arguments at once. A returned function that takes only one would lose the 3 in `curriedAdd(1)(2, 3)`.",
           "alternative": "Store partial args in external mutable state.",
           "tradeoff": "Closure approach is clean and local, but creates a new function per partial call."
         }

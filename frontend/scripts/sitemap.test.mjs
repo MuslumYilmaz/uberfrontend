@@ -43,8 +43,16 @@ const MASTERY_ALIAS_PATHS = [
   '/tracks/javascript-prep-path/mastery',
   '/track/javascript-prep-path/mastery',
 ];
+/** The pages our mails link to. Without a prerendered page the host answers a mail link with the 404 page. */
+const MAIL_LINK_ROUTES = ['email-verification.js', 'password-reset.js'].map((file) => {
+  const source = fs.readFileSync(path.resolve('..', 'backend', 'services', file), 'utf8');
+  const route = source.match(/new URL\('([^']+)', resolveFrontendBase\(\)\)/)?.[1];
+  if (!route) throw new Error(`backend/services/${file} must build its mail link from resolveFrontendBase().`);
+  return route;
+});
 const PRIVATE_PRERENDER_SHELL_ROUTES = [
   '/admin/users',
+  ...MAIL_LINK_ROUTES,
 ];
 const LOCKED_NOINDEX_HEADER_SOURCES = [
   '/tracks/:slug',
@@ -542,7 +550,7 @@ function assertNetflixCompanyPreviewSitemapEntry(entries) {
 }
 
 function assertAuthoredCompanyPreviewSitemapEntries(entries) {
-  for (const slug of ['waymo', 'elevenlabs', 'datadog', 'intuit', 'servicenow', 'amazon', 'meta', 'revolut', 'spotify', 'jpmorgan', 'agoda', 'xai', 'shopee', 'anduril', 'gitlab', 'capital-one', 'crowdstrike', 'disney', 'cloudflare', 'binance', 'verkada', 'notion', 'airwallex', 'bloomberg', 'rippling', 'doordash', 'coinbase', 'visa', 'deel']) {
+  for (const slug of ['waymo', 'elevenlabs', 'datadog', 'intuit', 'servicenow', 'amazon', 'meta', 'revolut', 'spotify', 'jpmorgan', 'agoda', 'xai', 'shopee', 'anduril', 'gitlab', 'capital-one', 'crowdstrike', 'disney', 'cloudflare', 'binance', 'verkada', 'notion', 'airwallex', 'bloomberg', 'rippling', 'doordash', 'coinbase', 'visa', 'deel', 'goldman-sachs', 'expedia', 'american-express', 'ibm', 'cisco']) {
     const loc = `https://frontendatlas.com/companies/${slug}/preview`;
     const matches = entries.filter((item) => item.loc === loc);
     if (matches.length !== 1) {

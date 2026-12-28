@@ -6,6 +6,9 @@
  */
 const UNLINKED_HOSTS = [
   'glassdoor.com',
+  'glassdoor.co.in',
+  'glassdoor.co.nz',
+  'glassdoor.ca',
   'frontendlead.com',
   'geeksforgeeks.org',
   'greatfrontend.com',

@@ -1,0 +1,30 @@
+{
+  "id": "js-set-by-path-2",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "0635d211f1bbd28407c715eed216141f75e22fa3e9b9c8849244c8af7f54c0e6",
+  "pageHash": "b05bec688aa39b3d477ab7195db391673f1b50333dbb41c2e8dee2b9020b8ee2",
+  "checksHash": "43145d9f86b8efdb8c9bc51953f015f276977915a6d1d38bfb01c83b9917c398",
+  "reviewedAt": "2026-12-27",
+  "mode": "skip",
+  "skipReason": "Every JavaScript test now has a TypeScript twin. The reference passes in JS and TS and the starter fails every test. The TypeScript solution is also clean in strict mode, with the same behavior.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}

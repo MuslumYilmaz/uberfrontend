@@ -1,3 +1,4 @@
+import { buildMockUser, installAuthMock } from './auth-mocks';
 import { test, expect } from './fixtures';
 import {
   JS_QUESTION,
@@ -144,6 +145,51 @@ test('a passing Submit asks a guest to save in the results, not in a dialog, and
   await expect(page.getByTestId('js-panel')).toBeVisible();
   // The next task starts clean: no card from the last one.
   await expect(page.getByTestId('coding-post-pass')).toHaveCount(0);
+});
+
+test('the pass a guest chose to save is solved once they are back from the sign-up, and sent once', async ({ page }) => {
+  const user = buildMockUser({ _id: 'e2e-guest-save', username: 'guest_save', email: 'guest-save@example.com' });
+  await installAuthMock(page, {
+    token: 'e2e-token-guest-save',
+    user,
+    validSignup: { email: user.email, username: user.username, password: 'secret123' },
+  });
+  const saved: unknown[] = [];
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url().endsWith('/api/activity/complete')) saved.push(request.postDataJSON());
+  });
+  const codeModelKey = `q-${JS_QUESTION.id}-code`;
+
+  await page.goto(`/${JS_QUESTION.tech}/coding/${JS_QUESTION.id}`);
+  await waitForMonacoModel(page, codeModelKey);
+  await setMonacoModelValue(
+    page,
+    codeModelKey,
+    'export default function clamp(value, lower, upper) {\n  return Math.min(Math.max(value, lower), upper);\n}\n',
+  );
+  await page.getByTestId('footer-submit').click();
+  await page.getByTestId('coding-post-pass-signup').click();
+  await expect(page).toHaveURL(/\/auth\/signup\?/);
+  await page.getByTestId('signup-email').fill(user.email);
+  await page.getByTestId('signup-username').fill(user.username);
+  await page.getByTestId('signup-password').fill('secret123');
+  await page.getByTestId('signup-confirm').fill('secret123');
+  expect(saved).toEqual([]);
+  await page.getByTestId('signup-submit').click();
+
+  // Back on the task: solved without a second run, and the page says so where the results are still empty.
+  await expect(page).toHaveURL(new RegExp(`/${JS_QUESTION.id}$`));
+  const card = page.getByTestId('coding-post-pass');
+  await expect(card).toHaveAttribute('data-card', 'saved');
+  await expect(card).toContainText('Saved as solved.');
+  await expect(page.getByTestId('js-results-panel')).toContainText('Run tests to see results.');
+  await expect(page.getByTestId('footer-submit')).toHaveText('Mark as incomplete');
+  expect(saved).toEqual([expect.objectContaining({ kind: 'coding', tech: 'javascript', itemId: JS_QUESTION.id })]);
+
+  await page.reload();
+  await expect(page.getByTestId('footer-submit')).toHaveText('Mark as incomplete');
+  await expect(page.getByTestId('coding-post-pass')).toHaveCount(0);
+  expect(saved.length).toBe(1);
 });
 
 test('a test that never settles fails on its own, and the tests around it keep their results', async ({ page }) => {

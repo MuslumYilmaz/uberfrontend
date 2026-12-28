@@ -1540,8 +1540,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 705,
-  "premiumPracticeCount": 290,
+  "totalQuestions": 738,
+  "premiumPracticeCount": 301,
   "companyCounts": {
     "agoda": {
       "all": 14,
@@ -1569,6 +1569,13 @@ export const SHOWCASE_STATS = {
       "coding": 24,
       "trivia": 25,
       "system": 3,
+      "debug": 0
+    },
+    "american-express": {
+      "all": 33,
+      "coding": 10,
+      "trivia": 23,
+      "system": 0,
       "debug": 0
     },
     "anduril": {
@@ -1619,6 +1626,13 @@ export const SHOWCASE_STATS = {
       "trivia": 3,
       "system": 4,
       "debug": 3
+    },
+    "cisco": {
+      "all": 34,
+      "coding": 12,
+      "trivia": 22,
+      "system": 0,
+      "debug": 0
     },
     "cloudflare": {
       "all": 6,
@@ -1676,6 +1690,13 @@ export const SHOWCASE_STATS = {
       "system": 2,
       "debug": 2
     },
+    "expedia": {
+      "all": 29,
+      "coding": 11,
+      "trivia": 18,
+      "system": 0,
+      "debug": 0
+    },
     "gitlab": {
       "all": 8,
       "coding": 5,
@@ -1683,10 +1704,24 @@ export const SHOWCASE_STATS = {
       "system": 0,
       "debug": 1
     },
+    "goldman-sachs": {
+      "all": 29,
+      "coding": 16,
+      "trivia": 13,
+      "system": 0,
+      "debug": 0
+    },
     "google": {
       "all": 48,
       "coding": 16,
       "trivia": 32,
+      "system": 0,
+      "debug": 0
+    },
+    "ibm": {
+      "all": 37,
+      "coding": 14,
+      "trivia": 23,
       "system": 0,
       "debug": 0
     },

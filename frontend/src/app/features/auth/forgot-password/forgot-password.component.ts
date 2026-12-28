@@ -15,7 +15,7 @@ import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component
         <h1 id="forgot-password-title">Reset your password</h1>
         <p>Enter your account email. If an account matches, we’ll send a reset link.</p>
 
-        <form *ngIf="!success" [formGroup]="form" (ngSubmit)="submit()" class="recovery-form" novalidate>
+        <form *ngIf="!success" method="post" [formGroup]="form" (ngSubmit)="submit()" class="recovery-form" novalidate>
           <label class="recovery-field" for="forgot-password-email">Email</label>
           <input
             id="forgot-password-email"

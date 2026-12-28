@@ -48,7 +48,7 @@ Run from `frontend/` unless noted.
 
 ### JavaScript (`cdn/questions/javascript/coding.json`)
 Fields: `starterCode`, `starterCodeTs`, `tests`, `testsTs` and `solutionBlock.approaches[].codeJs|codeTs`. The test code is visible to visitors on the Test cases tab, so blind solvers get it too.
-- **A1:** `node scripts/catalog-solution-execution.test.mjs` runs `approaches[0]` in JS and TS against `tests` and `testsTs`. It does not run the other approaches (35 items have more than one). The review command runs every approach of the item it reviews. For a guard that CI also runs, add the others as `// Right:` fixtures.
+- **A1:** `node scripts/catalog-solution-execution.test.mjs` runs `approaches[0]` in JS and TS against `tests` and `testsTs`. It also fails when `testsTs` has fewer tests than `tests`. It does not run the other approaches (35 items have more than one). The review command runs every approach of the item it reviews. For a guard that CI also runs, add the others as `// Right:` fixtures.
 - **A2:** the same script checks starters only for single-file debug tasks. For a coding task, run its starter by hand, or add it as a `// Wrong:` fixture whose `// Fails:` lines name every test.
 - **A3, A4:** add fixtures under `scripts/coding-negative-fixtures/<id>/`.
   - A right solution starts with `// Right: <why>` and must pass both suites.
@@ -97,6 +97,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - Anything mounted in an effect needs a `waitForCount` first.
   - Given code that resets state in a mount effect wipes what the first step typed. Use the set-state-during-render pattern instead.
 - **No `requestAnimationFrame`** guarantee in the frame. Ask for timers.
+- **Loops.** A loop that runs for 1 s without giving the page a turn throws an error that names its line, in the preview and in the checks (`src/app/core/utils/preview-loop-guard.ts`). Given code and solutions have to stay well below that.
 - **Scrolling.** A scroll box needs a CSS `min-width`, or it has no scrollable overflow in a 1 px frame. The `scroll` step sets `top`/`left` and dispatches `scroll` itself.
 - **Scroll bars** take 15 to 17 px on Windows, on Linux and on a Mac with a mouse, and none in our headless runs, which hide them. A React or Vue preview always scrolls a little (`body` is 100% high and has 16 px of margin), so everything as wide as the page is narrower there.
   - Do not give such a width in pixels: compare with another element (`expectBox` with `left: 0`, then `expectCentered` with `axis: 'x'`), or let a `max-width` decide in a wider `viewport`. A check that wanted 408 px in a 440 px window failed every solution on Windows, ours too (12-25).
@@ -111,6 +112,8 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - Use `expectAttribute` with `match: 'contains'` for one declaration of an inline `style`. An exact match failed a correct solution that added its own styles.
   - `expectNoText` throws when the element is missing. To check that a stale value is gone, put the value in a data attribute and assert `expectCount '<sel>[data-x="old"]' 0`.
   - The accessible name ignores `img alt` inside a button. Check the `alt` attribute instead.
+  - `expectLiveRegion` with `same: true` also wants the element that the check's last `expectLiveRegion` step found. Use it to catch a live region that is replaced together with its text. A class set with `addClass` is no mark for this: React drops it when it writes another `className`.
+  - A class that a check sets with `addClass` names an element for its next steps only. The page leaves selectors with such a class out of "The checks find elements by".
   - `expectNoPreviewTimers` counts only timers created after the check starts. Switch to a new scenario first, then `unmountPreview`.
   - `expectBox` measures the target from the top-left corner of `than`: `left` and `top` offsets, `width` and `height`, each within 1 px. Only the given ones count. Set a `viewport` so percentage sizes resolve.
   - `expectOnTop` hit-tests a point of the target's own box (`left` and `top` from its top-left corner, its centre when left out): `document.elementFromPoint` must return the target or a descendant, and its opacity times its ancestors' must be 1. It catches a box painted over (z-index), hidden or faded. The point must lie inside the frame, so set a `viewport`. The target takes pointer events during the test, so `pointer-events: none` does not fail a correct solution.
@@ -124,6 +127,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - A given hook built on `useSyncExternalStore` breaks correct solutions that set state during render. Give stores as `useState` plus a subscription in an effect.
   - Effects run children first. An App effect that clears what a child's effect set uses a stale closure; name the symptom on the page if a check covers it.
   - `<input type="number" max>` blocks submitting out-of-range values, so a clamping task must not set `max`.
+  - Given code that loads twice on start ends the loading text of a click made between the two answers. A check with one click then passed the starter by timing, in about half the runs (12-26). Let the check click twice: no answer from the start is left at the second click.
 - **Pressure mode** opens only with at most 6 rounds and at most 6 checks in total (`pressure-mode.service.ts`). The catalog list has no cap, so merge the last rounds. `PressureFlowContract.checkCounts` is cumulative per round.
 - **Review mode** (`reviewModeAsset`, a file under `cdn/questions/review-modes/`) opens a task on something to judge in writing before the workspace unlocks. `framework-content-regressions.test.mjs` holds each format to its rules.
   - `review` is a merge request, `find` is plain JavaScript read without running it, `changes` is what an AI assistant did for one request, each change accepted, fixed or rejected, and `pulls` is a set of open pull requests, each with an AI reviewer's comment, approved or blocked.
@@ -144,6 +148,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
 - **Hints and explain rules.** `src/app/core/utils/failure-explain-rules.ts` needs a specific and a default rule per item.
   - Needles match check names as case-insensitive substrings, so a renamed check silently disables its hint.
   - Gate specific rules on progress, so the starter's all-fail run shows the default.
+  - A run that says nothing about the task yet (no `export default`, code that did not load, half of the tests or more got nothing back) shows a general hint instead (`findCodeHint`), unless a rule of the task fits because of what the error says. So do not give a rule a needle that any error has, such as `typeerror`.
   - Validate with `node scripts/validate-coding-assist-sync.mjs --staged-files <file listing the paths>`.
 - **Registries.** Run `npm run lint:questions` (regenerates registries and metadata), then `npm run lint:questions:check`. If `validate-question-identities` reports a new id, run `node scripts/update-question-id-manifest.mjs`. Then `node scripts/gen-data-version.mjs`, and commit `cdn/data-version.json`.
 - **Premium.** `premiumPreview` has exactly `summary`, `learningOutcomes` and `unlockDescription`.

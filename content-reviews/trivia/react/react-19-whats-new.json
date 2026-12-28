@@ -1,0 +1,162 @@
+{
+  "contentId": "react-19-whats-new",
+  "tech": "react",
+  "query": "what's new in react 19",
+  "reviewedAt": "2026-12-27",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true
+  },
+  "competitors": [
+    {
+      "label": "React: React v19",
+      "url": "https://react.dev/blog/2024/12/05/react-19",
+      "category": "canonical_docs",
+      "selectionReason": "The announcement by the React team and the primary source for what 19.0 added. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "theirs",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The post has a small case for almost every change, also for async scripts, preloading and custom elements, which our page only names in one sentence, so realWorldUseCases goes to the post. Its forms are parts that call functions the reader does not see, and it does not show an update that the server refuses. Our page has one complete form in both styles, a table with the screen at each step, and the reason why a field is empty after a refused request. The post was written before 19.1, 19.2 and 19.3, and it does not say what people get wrong.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "You send Stove, which is on the list already",
+          "React resets the form, also when the Action returns an error text.",
+          "What the screen shows. The server needs a second for each answer."
+        ],
+        "followUpConfusion": [
+          "It does not save a render by itself.",
+          "Every render makes a new promise, so the page stays at",
+          "An upgrade to React 19 does not turn it on."
+        ]
+      },
+      "theirStrengths": [
+        "The primary source: every change of 19.0 comes with its reason and a short example.",
+        "Covers async scripts, resource hints, custom elements and the static functions of react-dom, which our page names in one sentence or leaves out."
+      ],
+      "theirGaps": [
+        "No short answer that a candidate can say aloud.",
+        "Nothing on 19.1, 19.2 and 19.3, because it is from December 2024.",
+        "The parts that the search shows do not say that a form is also reset when an Action returns an error."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A form that changes a name, comments that are read with use, an article that renders its own title and author, stylesheets with an order, scripts and hints for the browser."
+        ],
+        "actionableExamples": [
+          "Short parts of code for each change. The form that changes a name calls a function that is not shown, and there is no result to compare with."
+        ],
+        "followUpConfusion": [
+          "Says that use cannot read a promise made while rendering. Nothing on useFormStatus in the component of the form, on speed or on the versions after 19.0."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a short example of a page that renders its own title, description and stylesheet, since the post shows this case in code and our page only has two table rows on it."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: 100+ React Interview Questions Straight from Ex-interviewers",
+      "url": "https://www.greatfrontend.com/blog/100-react-interview-questions-straight-from-ex-interviewers",
+      "category": "interview_prep",
+      "selectionReason": "The list has a question of its own on the new features of React 19, and further ones on Actions, the hooks and the compiler. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "Its answer is one good paragraph that a candidate can say aloud, and other answers of the list say that the compiler is optional and outside of the runtime, so followUpConfusion stays a tie. The answer names the features but shows no form. Our page follows one form in both styles through a saved and a refused item, and says what an app with old code notices after the upgrade.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Friends share a packing list for a trip.",
+          "The rows in bold are silent, even in development."
+        ],
+        "actionableExamples": [
+          "You send Stove, which is on the list already",
+          "it stops the page load, tells you when the request is running, removes the early item when the answer is there, and resets the field."
+        ]
+      },
+      "theirStrengths": [
+        "One paragraph that answers the question and can be said aloud.",
+        "Separate answers on Actions, useActionState, useOptimistic, use and the compiler, and newer pages of the site name 19.2 and 19.3."
+      ],
+      "theirGaps": [
+        "The parts that the search shows have no form before and after.",
+        "They do not say what happens to an app that still uses propTypes, defaultProps or string refs."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A list of features without an app or a screen around them."
+        ],
+        "actionableExamples": [
+          "Prose. A separate article of the site is about Actions in forms."
+        ],
+        "followUpConfusion": [
+          "Says that the compiler is optional, runs at build time and is not part of the runtime, and that forwardRef still works."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a question on what the compiler does not optimize, since the list of GreatFrontEnd says that it leaves code alone that it cannot prove safe and our page does not."
+        ]
+      }
+    },
+    {
+      "label": "Vercel: What's new in React 19",
+      "url": "https://vercel.com/blog/whats-new-in-react-19",
+      "category": "tutorial_reference",
+      "selectionReason": "An overview for the same query by the company behind Next.js, from 2024. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It explains better than our page what Server Components are good for, and when useFormStatus is the right hook, so realWorldUseCases stays a tie. It starts with Server Components and the directives, so a reader with a plain React app has to find the parts that apply. Our page has a form that runs without a framework, the limits of the new functions, the removed APIs and the versions up to 19.3.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "It needs no framework and no special server.",
+          "You send Stove, which is on the list already",
+          "The field still says Stove"
+        ],
+        "followUpConfusion": [
+          "It does not save a render by itself.",
+          "because the hook only looks at a form above the component.",
+          "The newest version on 27 December 2026 is 19.3.1."
+        ]
+      },
+      "theirStrengths": [
+        "Explains why Server Components exist and what they save in the browser.",
+        "Says when useFormStatus is useful: without a state of the form, in shared components, or with several forms on a page."
+      ],
+      "theirGaps": [
+        "The search finds nothing in it on removed APIs, hydration messages or the compiler.",
+        "Nothing on the versions after 19.0, because it is from 2024."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Data that is read on the server before the first render, forms that are sent to a server function, and an interface that updates before the answer."
+        ],
+        "actionableExamples": [
+          "Has code for the hooks. The search shows no complete form with a refused request."
+        ],
+        "followUpConfusion": [
+          "Explains the two directives. Nothing on a promise that is made while rendering or on speed after an upgrade."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one sentence on when a separate button with useFormStatus is worth it, such as several forms on one page, since Vercel names these cases."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

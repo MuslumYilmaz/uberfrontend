@@ -249,13 +249,17 @@ function assetFiles(ref) {
 const languageOf = (filePath) => (filePath.match(/\.([a-z]+)$/)?.[1] ?? '');
 const renderFiles = (files) => Object.entries(files).map(([filePath, code]) => `File: ${filePath}\n${fence(languageOf(filePath), code)}`).join('\n\n');
 
+/** As the page lists them (checkSelectors), without the selectors that need a class the check itself sets. */
 function checkTargets(checks) {
   const seen = new Set();
   for (const check of checks ?? []) {
-    for (const step of check?.steps ?? []) {
+    const steps = check?.steps ?? [];
+    const ownClasses = steps.filter((step) => step?.type === 'addClass').map((step) => new RegExp(`\\.${step.className}(?![\\w-])`));
+    for (const step of steps) {
       for (const part of [step, step?.among, step?.than]) {
+        const selector = String(part?.selector ?? '').trim();
         if (part?.by) seen.add(JSON.stringify(part.by));
-        else if (part?.selector) seen.add(String(part.selector).trim());
+        else if (selector && !ownClasses.some((name) => name.test(selector))) seen.add(selector);
       }
     }
   }

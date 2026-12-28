@@ -1,0 +1,127 @@
+{
+  "questionId": "js-longest-palindromic-substring",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function longestMirror(row) {\n  // The longest piece so far.\n  let start = 0;\n  let length = 0;\n\n  // Takes one more bead on each side as long as the two have the same colour.\n  const grow = (left, right) => {\n    while (left >= 0 && right < row.length && row[left] === row[right]) {\n      left--;\n      right++;\n    }\n    // Both indexes now stand one place outside the piece.\n    if (right - left - 1 > length) {\n      start = left + 1;\n      length = right - left - 1;\n    }\n  };\n\n  for (let middle = 0; middle < row.length; middle++) {\n    grow(middle, middle); // a bead in the middle\n    grow(middle, middle + 1); // a gap in the middle\n  }\n  return row.slice(start, start + length);\n}\n",
+      "nodes": [
+        {
+          "id": "d1-grow-from-the-middle",
+          "title": "Grow from the middle",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "const grow = (left, right) => {"
+          },
+          "why": "All pieces with the same middle lie inside each other. One walk from the middle outwards answers for all of them, and it ends at the first two beads that differ.",
+          "alternative": "Compare every piece from its ends to its middle.",
+          "tradeoff": "The code follows the rule word for word, but the time grows with the cube of the length. A row of 3,000 beads can then take several seconds."
+        },
+        {
+          "id": "d2-check-the-borders",
+          "title": "Check the borders before the beads",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "while (left >= 0 && right < row.length && row[left] === row[right]) {"
+          },
+          "why": "When the whole row looks the same from both ends, both indexes leave it in the same step. The borders end the loop there.",
+          "alternative": "Compare only the two beads.",
+          "tradeoff": "Outside the row both reads give undefined, and undefined === undefined is true. The loop would never end for such a row."
+        },
+        {
+          "id": "d3-only-longer-pieces",
+          "title": "Replace only by a longer piece",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "if (right - left - 1 > length) {"
+          },
+          "why": "The middles go from left to right, so the search meets the first of several equally long pieces before the others. That one has to stay.",
+          "alternative": "Compare with >=.",
+          "tradeoff": "The last of the equally long pieces would win."
+        },
+        {
+          "id": "d4-a-gap-as-the-middle",
+          "title": "Start from every gap as well",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "grow(middle, middle + 1); // a gap in the middle"
+          },
+          "why": "A piece with an even number of beads has no bead in its middle. Two neighbours are the smallest piece of this kind.",
+          "alternative": "Put an extra sign between all beads, so that every piece has an odd length.",
+          "tradeoff": "One start per place is then enough, but the text gets twice as long, and the found place has to be converted back."
+        },
+        {
+          "id": "d5-cut-once",
+          "title": "Cut the text once",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "return row.slice(start, start + length);"
+          },
+          "why": "A start and a length describe the piece during the whole search. For an empty row the length stays 0, and slice returns an empty string.",
+          "alternative": "Keep the best piece as a string and cut a new one at every improvement.",
+          "tradeoff": "It works as well, but a row of 3,000 beads in one colour then makes 3,000 strings, and only the last one is needed."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default function longestMirror(row) {\n  // fits[end][start] says whether the beads from start to end look the same from both ends.\n  const fits = [];\n  let best = '';\n\n  for (let end = 0; end < row.length; end++) {\n    fits[end] = new Array(end + 1).fill(false);\n    for (let start = 0; start <= end; start++) {\n      const endsMatch = row[start] === row[end];\n      // One or two beads have nothing between their ends.\n      const insideFits = end - start < 2 || fits[end - 1][start + 1];\n      if (endsMatch && insideFits) {\n        fits[end][start] = true;\n        if (end - start + 1 > best.length) {\n          best = row.slice(start, end + 1);\n        }\n      }\n    }\n  }\n  return best;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-an-answer-for-every-piece",
+          "title": "Keep an answer for every piece",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const fits = [];"
+          },
+          "why": "One piece lies inside many longer ones. With the table its answer is worked out once, and after that it is only read.",
+          "alternative": "A function that calls itself for the part between the two ends and remembers nothing.",
+          "tradeoff": "It needs no table, but it works out the same answers again and again. The time grows with the cube of the length."
+        },
+        {
+          "id": "d2-a-line-for-every-last-bead",
+          "title": "Fill one line for every last bead",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "for (let end = 0; end < row.length; end++) {"
+          },
+          "why": "The part between the two ends of a piece ends one bead earlier. Its answer stands in the line before, and that line is complete.",
+          "alternative": "One line for every first bead, also from left to right.",
+          "tradeoff": "The part between the ends starts one bead later, so its line would still be missing."
+        },
+        {
+          "id": "d3-nothing-between-two-beads",
+          "title": "Let the two ends of a short piece decide",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "const insideFits = end - start < 2 || fits[end - 1][start + 1];"
+          },
+          "why": "One bead or two neighbours have nothing between their ends, so there is no answer to look up.",
+          "alternative": "Fill in all pieces of one and two beads before the loops.",
+          "tradeoff": "This line gets shorter, but the code needs another loop for the short pieces."
+        },
+        {
+          "id": "d4-only-longer-pieces",
+          "title": "Replace only by a longer piece",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "if (end - start + 1 > best.length) {"
+          },
+          "why": "Of two equally long pieces, the one that ends first also starts first. The loops meet it first, and it stays.",
+          "alternative": "Collect every piece that fits, and look for the longest one afterwards.",
+          "tradeoff": "A row of 3,000 beads in one colour has 4.5 million pieces that fit."
+        }
+      ]
+    }
+  }
+}

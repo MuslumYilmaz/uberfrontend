@@ -75,6 +75,66 @@ afterEach(() => {
   resetSystemTime();
 });
 
+describe('the item of the day', () => {
+  const solve = (user, body) => request(app).post('/api/activity/complete').set('Authorization', authHeader(user._id)).send(body);
+  const dashboard = (user) => request(app).get('/api/dashboard').set('Authorization', authHeader(user._id));
+
+  test('is complete once it is solved, and only once', async () => {
+    const user = await User.create({ email: 'daily-solve@example.com', username: 'daily_solve_user', passwordHash: 'hash' });
+    const { questionId, kind, tech, dayKey } = await getOrCreateDailyChallenge({ user });
+    expect((await dashboard(user)).body.nextBestAction.id).toBe('daily_challenge');
+
+    const other = await solve(user, { kind, tech, itemId: 'not-the-item-of-the-day' });
+    expect([other.status, other.body.dailyChallenge]).toEqual([200, undefined]);
+
+    const solved = await solve(user, { kind, tech, itemId: questionId });
+    expect(solved.status).toBe(200);
+    expect(solved.body.dailyChallenge).toEqual(expect.objectContaining({ completed: true, dayKey, streakIncremented: true, streakBroken: false }));
+    expect((await solve(user, { kind, tech, itemId: questionId })).body.dailyChallenge).toBeUndefined();
+
+    const { body } = await dashboard(user);
+    expect(body.dailyChallenge).toEqual(expect.objectContaining({ completed: true, streak: { current: 1, longest: 1 } }));
+    expect(body.nextBestAction.id).not.toBe('daily_challenge');
+    expect(await DailyChallengeCompletion.countDocuments({ userId: user._id })).toBe(1);
+  });
+
+  test('gets its streak with the next solve when only the day was stored', async () => {
+    const user = await User.create({ email: 'daily-half@example.com', username: 'daily_half_user', passwordHash: 'hash' });
+    const { questionId, kind, tech, dayKey } = await getOrCreateDailyChallenge({ user });
+    await DailyChallengeCompletion.create({ userId: user._id, dayKey, questionId });
+
+    const solved = await solve(user, { kind, tech, itemId: questionId });
+    expect(solved.body.dailyChallenge).toEqual(expect.objectContaining({ completed: true, dayKey, streakIncremented: true }));
+    expect((await solve(user, { kind, tech, itemId: questionId })).body.dailyChallenge).toBeUndefined();
+    expect((await User.findById(user._id).lean()).stats.challengeStreak).toMatchObject({ current: 1, longest: 1 });
+  });
+
+  test('keeps the solve when the day cannot be completed with it', async () => {
+    const user = await User.create({ email: 'daily-fails@example.com', username: 'daily_fails_user', passwordHash: 'hash' });
+    const { questionId, kind, tech } = await getOrCreateDailyChallenge({ user });
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const create = jest.spyOn(DailyChallengeCompletion, 'create').mockRejectedValue(new Error('unavailable'));
+    try {
+      const solved = await solve(user, { kind, tech, itemId: questionId });
+      expect([solved.status, solved.body.solvedQuestionIds, solved.body.dailyChallenge]).toEqual([200, [questionId], undefined]);
+    } finally {
+      create.mockRestore();
+      warn.mockRestore();
+    }
+  });
+
+  test('shows a streak of 0 after a missed day', async () => {
+    const { shiftDayKey, dayKeyInTimezone } = require('../services/gamification/timezone');
+    const user = await User.create({
+      email: 'daily-missed@example.com',
+      username: 'daily_missed_user',
+      passwordHash: 'hash',
+      stats: { challengeStreak: { current: 5, longest: 5, lastCompletedLocalDate: shiftDayKey(dayKeyInTimezone(), -3) } },
+    });
+    expect((await dashboard(user)).body.dailyChallenge.streak).toEqual({ current: 0, longest: 5 });
+  });
+});
+
 describe('POST /api/daily/complete', () => {
   test('duplicate concurrent submissions are idempotent and never 500', async () => {
     const user = await User.create({

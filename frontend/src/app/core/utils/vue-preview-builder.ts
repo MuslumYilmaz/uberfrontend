@@ -11,6 +11,7 @@
  */
 import { VENDOR_PATHS, vendorScriptTag } from './vendor-inline';
 import { PREVIEW_CSP, makePreviewHostHtml } from './preview-host-kernel';
+import { PREVIEW_LOOP_GUARD, faBabelLoopGuard } from './preview-loop-guard';
 import { previewScopeScript } from './preview-scope';
 
 const ENTRY_FILES = ['src/App.vue', 'src/App.ts', 'src/App.js'];
@@ -67,8 +68,8 @@ function vueVendorTags(assetUrl: (path: string) => string): string {
 }
 
 /**
- * The Vue preview's runtime: the network stub, the form bridge, the error overlay, the SFC compiler pipeline and
- * start(files, entry, notify). A one-shot document ('document', every check and the reload mode) also counts its timers
+ * The Vue preview's runtime: the network stub, the loop guard, the form bridge, the error overlay, the SFC compiler
+ * pipeline and start(files, entry, notify). A one-shot document ('document', every check and the reload mode) also counts its timers
  * here and starts the build it carries; a persistent host ('host') registers an adapter that starts each build the
  * workspace sends (preview-host-kernel.ts).
  */
@@ -86,6 +87,9 @@ function vueRuntimeScript(mode: 'document' | 'host', entry = 'src/App.vue'): str
   (function(){
     // Strip common network APIs in the sandboxed preview (keep navigator for libs)
     ['fetch','XMLHttpRequest','WebSocket','EventSource'].forEach(function(k){ try { (self)[k] = undefined; } catch (e) {} });
+
+    ${PREVIEW_LOOP_GUARD}
+    const guardLoops = (${faBabelLoopGuard.toString()});
 
     (function(){
       function isSubmitter(el){
@@ -318,6 +322,7 @@ function vueRuntimeScript(mode: 'document' | 'host', entry = 'src/App.vue'): str
           filename: path.split('/').pop() + (/\.vue$/.test(path) ? '.ts' : ''),
           sourceType: 'module',
           presets: [['typescript', { allExtensions: true }]],
+          plugins: [guardLoops(function(loc){ return path + (keepsLines && loc ? ':' + loc.start.line : ''); })],
           retainLines: true,
           comments: false,
         }).code;

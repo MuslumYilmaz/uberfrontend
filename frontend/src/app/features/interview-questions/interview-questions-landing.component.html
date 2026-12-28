@@ -1885,6 +1885,7 @@
               <span class="iq-item__chip iq-item__chip--priority" [attr.data-priority]="q.priority">{{ priorityLabel(q) }}</span>
               <span class="iq-item__chip">{{ q.difficulty | titlecase }}</span>
               <span class="iq-item__chip" *ngIf="supportsMultipleTechs()">{{ techLabel(q.tech) }}</span>
+              <span class="iq-item__chip" *ngIf="q.premium">Premium</span>
             </div>
             <p class="iq-item__reason">{{ priorityReason(q) }}</p>
             <p class="iq-item__desc">{{ q.description || 'Open the prompt to review requirements and expected output.' }}</p>
@@ -1937,6 +1938,7 @@
               <span class="iq-item__chip iq-item__chip--priority" [attr.data-priority]="q.priority">{{ priorityLabel(q) }}</span>
               <span class="iq-item__chip">{{ q.difficulty | titlecase }}</span>
               <span class="iq-item__chip" *ngIf="supportsMultipleTechs()">{{ techLabel(q.tech) }}</span>
+              <span class="iq-item__chip" *ngIf="q.premium">Premium</span>
             </div>
             <p class="iq-item__reason">{{ priorityReason(q) }}</p>
             <p class="iq-item__desc">{{ q.description || 'Open the question to practice concise interview-ready explanations.' }}</p>

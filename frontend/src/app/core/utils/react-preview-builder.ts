@@ -2,6 +2,7 @@
 // core/utils/react-preview-builder.ts
 import { VENDOR_PATHS, vendorScriptTag } from './vendor-inline';
 import { PREVIEW_CSP, makePreviewHostHtml } from './preview-host-kernel';
+import { PREVIEW_LOOP_GUARD, faBabelLoopGuard } from './preview-loop-guard';
 import { previewScopeScript } from './preview-scope';
 
 // The workspace writes the vendor scripts into the document (vendor-inline.ts). When it cannot, they load from their src
@@ -115,7 +116,7 @@ export function rewriteReactModuleToUMD(src: string): string {
   // 6) Kalan named export keyword'lerini kaldır
   //    export const x = ...  -> const x = ...
   s = s.replace(
-    /^[ \t]*export[ \t]+(?=(const|let|var|function|class)\b)/mg,
+    /^[ \t]*export[ \t]+(?=(const|let|var|(?:async[ \t]+)?function|class)\b)/mg,
     ''
   );
 
@@ -287,7 +288,7 @@ function reactVendorTags(assetUrl: (path: string) => string): string {
 }
 
 /**
- * The React preview's runtime: the network stub, the form bridge, the error overlay and boundary, and
+ * The React preview's runtime: the network stub, the loop guard, the form bridge, the error overlay and boundary, and
  * compileAndRun(src, segments, notify). A one-shot document ('document', every check and the reload mode) also counts
  * its timers here and runs the source it carries; a persistent host ('host') registers an adapter that runs each build
  * the workspace sends (preview-host-kernel.ts).
@@ -312,6 +313,8 @@ function reactRuntimeScript(mode: 'document' | 'host', segments: ReactRenderPayl
       // Strip common network APIs in the sandboxed preview (keep navigator for libs)
       ['fetch','XMLHttpRequest','WebSocket','EventSource'].forEach(function(k){ try { (self)[k] = undefined; } catch (e) {} });
 
+      ${PREVIEW_LOOP_GUARD}
+      const guardLoops = (${faBabelLoopGuard.toString()});
 
       (function(){
         function isSubmitter(el){
@@ -515,6 +518,10 @@ function reactRuntimeScript(mode: 'document' | 'host', segments: ReactRenderPayl
               ['typescript', { isTSX: true, allExtensions: true }],
               ['react', { development: true, runtime: 'classic' }]
             ],
+            plugins: [guardLoops(function(loc){
+              const where = locate(segments, loc ? loc.start.line : 1);
+              return where.file + ':' + where.line;
+            })],
             retainLines: true,
             sourceMaps: 'inline',
             comments: false,

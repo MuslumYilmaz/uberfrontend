@@ -165,11 +165,14 @@ export class HeaderComponent implements OnInit {
   });
 
   constructor() {
-    this.router.events.pipe(filter(e => e instanceof NavigationEnd), startWith(null))
-      .subscribe(() => {
+    this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd), startWith(null))
+      .subscribe((navigation) => {
         this.parseUrl(this.router.url);
-        this.closeAll();
-        this.drawerState.close();
+        // The first one only confirms the page that shows already; a menu opened while its code loaded stays open.
+        if (navigation?.id !== 1) {
+          this.closeAll();
+          this.drawerState.close();
+        }
         this.updateSafeTop();
         this.loadRecents();
       });

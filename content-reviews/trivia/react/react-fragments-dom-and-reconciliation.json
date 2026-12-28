@@ -27,13 +27,13 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node), but it is <em>still a node in React’s internal tree</em>. That means it affects reconciliation (how React matches old vs new children), even though it doesn’t produce a DOM wrapper."
+          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node). Whether React sees it depends on where it stands. A fragment without a <code>key</code> that wraps everything a component returns, or is the only child of an element, is unwrapped: React works with its children as if it were not there. With a <code>key</code>, next to siblings, or directly inside another fragment it is <em>a node in React’s internal tree</em>, and there it affects reconciliation (how React matches old vs new children)."
         ],
         "actionableExamples": [
-          "<strong>How reconciliation sees fragments</strong><br><br>Reconciliation matches elements by <em>type + key + position</em>. A fragment has a distinct element type (<code>Fragment</code>). So introducing/removing a fragment wrapper can change the element type at that position, and React may tear down and recreate that subtree."
+          "<strong>How reconciliation sees fragments</strong><br><br>Reconciliation matches elements by <em>type + key + position</em>. When a single fragment without a key is all there is at a spot, React looks through it first, so <code>&lt;&gt;&lt;Counter /&gt;&lt;/&gt;</code> and <code>&lt;Counter /&gt;</code> match and the state stays. Everywhere else a fragment has a distinct element type (<code>Fragment</code>): introducing or removing it changes the element type at that position, and React tears down and recreates that subtree."
         ],
         "followUpConfusion": [
-          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node), but it is <em>still a node in React’s internal tree</em>. That means it affects reconciliation (how React matches old vs new children), even though it doesn’t produce a DOM wrapper."
+          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node). Whether React sees it depends on where it stands. A fragment without a <code>key</code> that wraps everything a component returns, or is the only child of an element, is unwrapped: React works with its children as if it were not there. With a <code>key</code>, next to siblings, or directly inside another fragment it is <em>a node in React’s internal tree</em>, and there it affects reconciliation (how React matches old vs new children)."
         ]
       },
       "theirEvidence": {
@@ -44,7 +44,7 @@
           "Fragment includes a credible baseline explanation or example, so the example criterion stays tied."
         ],
         "followUpConfusion": [
-          "Fragment is less direct on the likely follow-up confusion than our shipped answer."
+          "Fragment has one caveat on it: state is kept when one fragment level is added or removed around a child. It does not cover siblings, where the child remounts."
         ]
       },
       "nextActions": {
@@ -72,13 +72,13 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node), but it is <em>still a node in React’s internal tree</em>. That means it affects reconciliation (how React matches old vs new children), even though it doesn’t produce a DOM wrapper."
+          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node). Whether React sees it depends on where it stands. A fragment without a <code>key</code> that wraps everything a component returns, or is the only child of an element, is unwrapped: React works with its children as if it were not there. With a <code>key</code>, next to siblings, or directly inside another fragment it is <em>a node in React’s internal tree</em>, and there it affects reconciliation (how React matches old vs new children)."
         ],
         "actionableExamples": [
-          "<strong>How reconciliation sees fragments</strong><br><br>Reconciliation matches elements by <em>type + key + position</em>. A fragment has a distinct element type (<code>Fragment</code>). So introducing/removing a fragment wrapper can change the element type at that position, and React may tear down and recreate that subtree."
+          "<strong>How reconciliation sees fragments</strong><br><br>Reconciliation matches elements by <em>type + key + position</em>. When a single fragment without a key is all there is at a spot, React looks through it first, so <code>&lt;&gt;&lt;Counter /&gt;&lt;/&gt;</code> and <code>&lt;Counter /&gt;</code> match and the state stays. Everywhere else a fragment has a distinct element type (<code>Fragment</code>): introducing or removing it changes the element type at that position, and React tears down and recreates that subtree."
         ],
         "followUpConfusion": [
-          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node), but it is <em>still a node in React’s internal tree</em>. That means it affects reconciliation (how React matches old vs new children), even though it doesn’t produce a DOM wrapper."
+          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node). Whether React sees it depends on where it stands. A fragment without a <code>key</code> that wraps everything a component returns, or is the only child of an element, is unwrapped: React works with its children as if it were not there. With a <code>key</code>, next to siblings, or directly inside another fragment it is <em>a node in React’s internal tree</em>, and there it affects reconciliation (how React matches old vs new children)."
         ]
       },
       "theirEvidence": {
@@ -117,13 +117,13 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node), but it is <em>still a node in React’s internal tree</em>. That means it affects reconciliation (how React matches old vs new children), even though it doesn’t produce a DOM wrapper."
+          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node). Whether React sees it depends on where it stands. A fragment without a <code>key</code> that wraps everything a component returns, or is the only child of an element, is unwrapped: React works with its children as if it were not there. With a <code>key</code>, next to siblings, or directly inside another fragment it is <em>a node in React’s internal tree</em>, and there it affects reconciliation (how React matches old vs new children)."
         ],
         "actionableExamples": [
-          "<strong>How reconciliation sees fragments</strong><br><br>Reconciliation matches elements by <em>type + key + position</em>. A fragment has a distinct element type (<code>Fragment</code>). So introducing/removing a fragment wrapper can change the element type at that position, and React may tear down and recreate that subtree."
+          "<strong>How reconciliation sees fragments</strong><br><br>Reconciliation matches elements by <em>type + key + position</em>. When a single fragment without a key is all there is at a spot, React looks through it first, so <code>&lt;&gt;&lt;Counter /&gt;&lt;/&gt;</code> and <code>&lt;Counter /&gt;</code> match and the state stays. Everywhere else a fragment has a distinct element type (<code>Fragment</code>): introducing or removing it changes the element type at that position, and React tears down and recreates that subtree."
         ],
         "followUpConfusion": [
-          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node), but it is <em>still a node in React’s internal tree</em>. That means it affects reconciliation (how React matches old vs new children), even though it doesn’t produce a DOM wrapper."
+          "<strong>Core idea</strong><br><br>A fragment (<code>&lt;&gt;...&lt;/&gt;</code> / <code>React.Fragment</code>) is <em>invisible in the browser DOM</em> (no extra element node). Whether React sees it depends on where it stands. A fragment without a <code>key</code> that wraps everything a component returns, or is the only child of an element, is unwrapped: React works with its children as if it were not there. With a <code>key</code>, next to siblings, or directly inside another fragment it is <em>a node in React’s internal tree</em>, and there it affects reconciliation (how React matches old vs new children)."
         ]
       },
       "theirEvidence": {
