@@ -21,6 +21,18 @@ type ProgressTest = { idx: number; name: string };
 @Injectable({ providedIn: 'root' })
 export class UserCodeSandboxService {
   /**
+   * An empty run, which leaves the worker's file in the browser's cache. A release takes that file off the site, and a
+   * tab that stayed open must still run code.
+   */
+  preload(): void {
+    const worker = this.startWorker();
+    const stop = () => worker.terminate();
+    worker.addEventListener('message', stop);
+    worker.addEventListener('error', stop);
+    worker.postMessage({ type: 'run', nonce: 'preload', userCode: '', testCode: '' });
+  }
+
+  /**
    * With `files`, each file runs as its own module, the tests import them, and `userCode` is unused.
    * `timeoutMs` covers loading the code and the tests, `testTimeoutMs` each test.
    */
@@ -36,8 +48,7 @@ export class UserCodeSandboxService {
     const testTimeoutMs = args.testTimeoutMs ?? DEFAULT_TEST_TIMEOUT_MS;
     let hardTimeoutMs = softTimeoutMs + HARD_TIMEOUT_BUFFER_MS;
 
-    // Module worker (Angular CLI supports `new URL(..., import.meta.url)` for TS workers)
-    const worker = new Worker(new URL('../security/user-code-sandbox.worker', import.meta.url), { type: 'module' });
+    const worker = this.startWorker();
 
     const out = await new Promise<RunnerOutput>((resolve) => {
       let settled = false;
@@ -139,5 +150,10 @@ export class UserCodeSandboxService {
     });
 
     return out;
+  }
+
+  private startWorker(): Worker {
+    // Module worker (Angular CLI supports `new URL(..., import.meta.url)` for TS workers)
+    return new Worker(new URL('../security/user-code-sandbox.worker', import.meta.url), { type: 'module' });
   }
 }
