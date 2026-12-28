@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { getMonacoModelValue, seedIndexedDbRecord } from './helpers';
+import { getMonacoModelValue, seedIndexedDbRecord, serveQuestions } from './helpers';
 
 test('CDN update: creates new draft; old draft preserved; copy is explicit', async ({ page }) => {
   const qid = 'e2e-draft-versioning-q1';
@@ -26,28 +26,20 @@ test('CDN update: creates new draft; old draft preserved; copy is explicit', asy
     });
   });
 
-  await page.route('**/questions/javascript/coding.json**', async (route) => {
-    const question = {
-      id: qid,
-      title: 'Draft Versioning (v2)',
-      type: 'coding',
-      technology: 'javascript',
-      difficulty: 'easy',
-      importance: 1,
-      tags: ['e2e'],
-      access: 'free',
-      contentVersion: 'v2',
-      starterCode: v2Starter,
-      tests: `// not relevant for this e2e\n`,
-      description: { summary: 'v2 description' },
-    };
-
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([question]),
-    });
-  });
+  await serveQuestions(page, 'javascript', 'coding', [{
+    id: qid,
+    title: 'Draft Versioning (v2)',
+    type: 'coding',
+    technology: 'javascript',
+    difficulty: 'easy',
+    importance: 1,
+    tags: ['e2e'],
+    access: 'free',
+    contentVersion: 'v2',
+    starterCode: v2Starter,
+    tests: `// not relevant for this e2e\n`,
+    description: { summary: 'v2 description' },
+  }]);
 
   // The draft itself lives in IndexedDB: seed it from a static same-origin page before the app opens the store.
   await page.goto('/robots.txt');

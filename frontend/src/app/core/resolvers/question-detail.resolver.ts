@@ -14,6 +14,7 @@ import { Tech } from '../models/user.model';
 import { ASSET_READER } from '../services/asset-reader';
 import { QuestionListItem, QuestionService } from '../services/question.service';
 import { resolveSolutionFiles } from '../utils/solution-asset.util';
+import { startPage } from '../utils/start-page.util';
 import { stripTriviaReferenceOnlyBlocks } from '../utils/trivia-search-intent.util';
 
 type QuestionKind = 'coding' | 'trivia' | 'debug';
@@ -27,6 +28,7 @@ export type QuestionDetailResolved = {
   tech: Tech;
   kind: QuestionKind;
   id: string;
+  /** In the browser only the opened question is complete; the others carry what a list shows. */
   list: Question[];
   listSummaries?: QuestionListItem[];
   question: Question | null;
@@ -145,7 +147,7 @@ function resolveDetail(tech: Tech, kind: QuestionKind, id: string, pressureReque
     });
   }
 
-  return qs.loadQuestions(tech, kind, { transferState: false }).pipe(
+  return qs.loadQuestions(tech, kind, { transferState: false, detailOf: id }).pipe(
     switchMap((list) => {
       const resolved = buildQuestionDetailResolved(tech, kind, id, list);
       // A Premium question never travels in the transfer state: the prerendered page is the public locked view,
@@ -187,6 +189,7 @@ function resolveDetail(tech: Tech, kind: QuestionKind, id: string, pressureReque
 export const triviaDetailResolver: ResolveFn<QuestionDetailResolved> = (route) => {
   const tech = (route.parent?.paramMap.get('tech') || 'javascript') as Tech;
   const id = route.paramMap.get('id') || '';
+  startPage(route);
   return resolveDetail(tech, 'trivia', id);
 };
 
@@ -197,6 +200,7 @@ export const codingDetailResolver: ResolveFn<QuestionDetailResolved> = (route) =
     (route.data?.['kind'] as QuestionKind | undefined)
     || (route.routeConfig?.path?.startsWith('debug') ? 'debug' : 'coding');
   const pressureRequested = String(route.queryParamMap?.get('mode') || '').trim().toLowerCase() === 'pressure';
+  startPage(route);
   return resolveDetail(tech, kind, id, pressureRequested);
 };
 

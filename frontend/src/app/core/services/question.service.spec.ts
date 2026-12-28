@@ -393,7 +393,7 @@ describe('QuestionService', () => {
     flushDataVersion('bank-v1');
 
     const req = await waitForRequest(
-      (r) => r.url.includes('questions/javascript/trivia.json'),
+      (r) => r.url.includes('questions/javascript/trivia.list.json'),
       'trivia summaries fetch',
     );
     req.flush([
@@ -444,7 +444,7 @@ describe('QuestionService', () => {
     const resultPromise = firstValueFrom(service.loadQuestionSummaries('javascript', 'debug'));
     flushDataVersion('bank-v1');
     const req = await waitForRequest(
-      (r) => r.url.includes('questions/javascript/debug.json'),
+      (r) => r.url.includes('questions/javascript/debug.list.json'),
       'debug summaries fetch',
     );
     req.flush(cases.map((testCase, index) => ({
@@ -462,6 +462,100 @@ describe('QuestionService', () => {
       expect(list[index].access).toBe('premium');
       expect((list[index] as any).solution).toBeUndefined();
       expect((list[index] as any).solutionBlock).toBeUndefined();
+    });
+  });
+
+  describe('the question a page opens', () => {
+    const listKey = 'qcache:javascript:coding.list.json';
+    const questions = ['first', 'opened', 'last'].map((id, index) => ({
+      ...makeCodingQuestion(id),
+      importance: 5 - index,
+      solution: `solution of ${id}`,
+      tests: `tests of ${id}`,
+    }));
+    const listItems = questions.map(({ solution, tests, ...item }) => item);
+    const isPart = (part: string) => (r: HttpRequest<unknown>) => r.url.includes(`questions/javascript/${part}?`);
+    const answer = async (part: string, body: unknown) => (await waitForRequest(isPart(part), part)).flush(body as any);
+    const refuse = async (part: string) => (await waitForRequest(isPart(part), part)).error(new ProgressEvent('error'));
+    const read = (id: string) =>
+      firstValueFrom(service.loadQuestions('javascript', 'coding', { transferState: false, detailOf: id }));
+    const open = (id: string) => {
+      const result = read(id);
+      flushDataVersion('bank-v1');
+      return result;
+    };
+    const solutionsOf = (list: Question[]) => list.map((q) => (q as any).solution);
+
+    // Every request a test does not name fails it in afterEach, so none of these reads the whole bank unnoticed.
+    it('arrives with its solution and tests, and the others as lists show them', async () => {
+      const result = open('opened');
+      await answer('coding.list.json', listItems);
+      await answer('coding/opened.json', questions[1]);
+
+      const list = await result;
+      expect(list.map((q) => q.id)).toEqual(['first', 'opened', 'last']);
+      expect(solutionsOf(list)).toEqual([undefined, 'solution of opened', undefined]);
+      expect((list[1] as any).tests).toBe('tests of opened');
+    });
+
+    it('is kept with the list, so opening it again asks for nothing', async () => {
+      const first = open('opened');
+      await answer('coding.list.json', listItems);
+      await answer('coding/opened.json', questions[1]);
+      await first;
+      expect(await persistence.get(listKey)).not.toContain('solution of');
+
+      expect(solutionsOf(await read('opened'))).toEqual([undefined, 'solution of opened', undefined]);
+    });
+
+    it('is missing from a loaded list when the address is wrong, without a download of the bank', async () => {
+      const result = open('no-such-question');
+      await answer('coding.list.json', listItems);
+      await refuse('coding/no-such-question.json');
+
+      expect((await result).map((q) => q.id)).toEqual(['first', 'opened', 'last']);
+    });
+
+    it('comes out of the bank when its own file or the list does not arrive', async () => {
+      const withoutFile = open('opened');
+      await answer('coding.list.json', listItems);
+      await refuse('coding/opened.json');
+      await answer('coding.json', questions);
+      expect(solutionsOf(await withoutFile)).toEqual([undefined, 'solution of opened', undefined]);
+
+      await persistence.clearByPrefix('qcache:');
+      const withoutList = read('opened');
+      await refuse('coding.list.json');
+      await answer('coding/opened.json', questions[1]);
+      await answer('coding.json', questions);
+      expect(solutionsOf(await withoutList)).toEqual([undefined, 'solution of opened', undefined]);
+    });
+
+    it('opens without the others when only its own file arrives', async () => {
+      const result = open('opened');
+      await refuse('coding.list.json');
+      await answer('coding/opened.json', questions[1]);
+      await refuse('coding.json');
+
+      expect(solutionsOf(await result)).toEqual(['solution of opened']);
+    });
+
+    it('leaves an empty list, a failed load, when the reader is offline and has only the list', async () => {
+      await persistence.set(dvKey, 'bank-v1');
+      await persistence.set(listKey, JSON.stringify(listItems));
+      const result = open('opened');
+      await refuse('coding/opened.json');
+      await refuse('coding.json');
+
+      expect(await result).toEqual([]);
+      expect(await persistence.get('qcache:javascript:coding/opened.json')).toBeNull();
+    });
+
+    it('comes from a local override of its bank, and so does the list', async () => {
+      service.setLocalOverride('javascript', 'coding', [{ ...questions[1], solution: 'solution of the override' }]);
+
+      expect(solutionsOf(await open('opened'))).toEqual(['solution of the override']);
+      expect((await firstValueFrom(service.loadQuestionSummaries('javascript', 'coding'))).map((q) => q.id)).toEqual(['opened']);
     });
   });
 

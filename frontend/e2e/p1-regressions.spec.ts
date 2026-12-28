@@ -54,10 +54,15 @@ test('storage migration: legacy (unversioned) bundle is preserved and archived a
   });
 });
 
-test('invalid question id deep link renders a safe 404 (no crash)', async ({ page }) => {
-  await page.goto(`/${JS_QUESTION.tech}/coding/definitely-not-a-real-question-id`);
-  await expect(page).toHaveURL(/\/404$/);
-  await expect(page.getByTestId('not-found-page')).toBeVisible();
+test.describe('invalid question id', () => {
+  // The question's own file is asked for next to the list that proves the address wrong.
+  test.use({ consoleErrorAllowlist: ['/assets/questions/javascript/coding/definitely-not-a-real-question-id\\.json'] });
+
+  test('invalid question id deep link renders a safe 404 (no crash)', async ({ page }) => {
+    await page.goto(`/${JS_QUESTION.tech}/coding/definitely-not-a-real-question-id`);
+    await expect(page).toHaveURL(/\/404$/);
+    await expect(page.getByTestId('not-found-page')).toBeVisible();
+  });
 });
 
 test('Monaco keyboard listener tolerates generic keydown after SPA navigation to login', async ({ page }) => {

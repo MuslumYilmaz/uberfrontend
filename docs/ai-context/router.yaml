@@ -158,6 +158,8 @@ topic_rules:
     paths:
       - cdn/questions/**
       - frontend/scripts/question-id-manifest.json
+      - frontend/scripts/sync-cdn-assets.mjs
+      - frontend/src/app/core/utils/question-list-item.util.ts
       - frontend/src/app/core/utils/content-version.util.ts
       - frontend/src/app/core/utils/versioned-drafts.util.ts
       - frontend/src/app/core/services/code-storage.service.ts

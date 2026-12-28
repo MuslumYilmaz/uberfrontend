@@ -3195,20 +3195,44 @@ describe('CodingDetailComponent', () => {
     component.ngOnInit();
 
     expect(dailyService.ensureTodaySet).toHaveBeenCalledWith('javascript' as any);
-    expect(questionService.loadQuestions).toHaveBeenCalledWith('javascript', 'coding');
+    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('javascript', 'coding', { detailOf: 'q1' });
     expect(loadSpy).toHaveBeenCalledWith('q1');
     expect(document.body.style.overflow).toBe('hidden');
   });
 
-  it('renders only the empty state for a notFound load state', () => {
+  it('opens the first question complete when the direct flow names one that is not in the bank', () => {
     const fixture = TestBed.createComponent(CodingDetailComponent);
     const component = fixture.componentInstance;
+    component.questionId = 'retired';
+    component.questionTech = 'javascript';
+    // The bank keeps q2 before q1; the page opens them by title.
+    questionService.loadQuestions.and.callFake((_tech, _kind, options) => of(['q2', 'q1'].map((id) => ({
+      id, title: id, access: 'free', ...(options?.detailOf === id ? { solution: `solution of ${id}` } : {}),
+    } as any))));
+    const loadSpy = spyOn(component as any, 'loadQuestion').and.resolveTo();
 
-    component.loadState.set('notFound');
-    fixture.detectChanges();
+    component.ngOnInit();
 
-    expect(fixture.nativeElement.querySelector('[data-testid="coding-detail-skeleton"]')).toBeNull();
-    expect(fixture.nativeElement.textContent).toContain('Question not found.');
+    expect(loadSpy).toHaveBeenCalledOnceWith('q1');
+    expect(component.allQuestions.map((q) => (q as any).solution)).toEqual(['solution of q1', undefined]);
+  });
+
+  it('sends a wrong address to /404 only when a loaded list proves it, never after a failed load', () => {
+    const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+    const open = (list: Question[]) => {
+      const fixture = TestBed.createComponent(CodingDetailComponent);
+      (fixture.componentInstance as any).applyResolved({ tech: 'javascript', kind: 'coding', id: 'wanted', list, question: null });
+      fixture.detectChanges();
+      expect(fixture.componentInstance.loadState()).toBe('notFound');
+      expect(fixture.nativeElement.querySelector('[data-testid="coding-detail-skeleton"]')).toBeNull();
+      return fixture.nativeElement.textContent;
+    };
+
+    expect(open([])).toContain('This question did not load.');
+    expect(navigate).not.toHaveBeenCalled();
+
+    expect(open([{ id: 'other', title: 'Other', access: 'free' } as any])).toContain('Question not found.');
+    expect(navigate).toHaveBeenCalledOnceWith('/404', jasmine.anything());
   });
 
   it('renders seo h1 and JavaScript prompt specs without renaming the catalog title', async () => {

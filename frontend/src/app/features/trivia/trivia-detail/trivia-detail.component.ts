@@ -1129,7 +1129,7 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
             })),
             tap(({ tech }) => (this.tech = tech)),
             switchMap(({ tech, id }) =>
-              this.qs.loadQuestions(tech, 'trivia').pipe(
+              this.qs.loadQuestions(tech, 'trivia', { detailOf: id }).pipe(
                 tap((all) => {
                   this.questionsList = all;
                   this.dataLoaded = true;

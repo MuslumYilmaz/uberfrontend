@@ -151,7 +151,7 @@ describe('triviaDetailResolver transfer state', () => {
 
     const result = await resolve(premiumTrivia.id);
 
-    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('javascript', 'trivia', { transferState: false });
+    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('javascript', 'trivia', { transferState: false, detailOf: premiumTrivia.id });
     expect(result.question?.answer as unknown).toEqual(answer);
   });
 });
@@ -237,7 +237,7 @@ describe('codingDetailResolver solution snapshots', () => {
     assetResult.next(sdkAsset);
     assetResult.complete();
 
-    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('react', 'coding', { transferState: false });
+    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('react', 'coding', { transferState: false, detailOf: freeQuestion.id });
     expect(emitted.length).toBe(1);
     expect(emitted[0].solutionSnapshot).toEqual(snapshot);
     expect(emitted[0].list).toEqual([freeQuestion, otherQuestion]);
@@ -540,7 +540,7 @@ describe('triviaDetailResolver', () => {
     const resolved = await resolve();
     const cached = transferState.get(stateKey(), null as QuestionDetailResolved | null);
 
-    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('javascript' as any, 'trivia', { transferState: false });
+    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('javascript' as any, 'trivia', { transferState: false, detailOf: fullQuestion.id });
     expect(resolved.list).toEqual([]);
     expect(resolved.listSummaries?.map((q) => q.id)).toEqual([fullQuestion.id, otherQuestion.id]);
     expect(resolved.listSummaries?.[0]?.questionFormat).toBe('output');
@@ -582,7 +582,7 @@ describe('triviaDetailResolver', () => {
       `question-detail:javascript:coding:${fullQuestion.id}`,
     );
 
-    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('javascript' as any, 'coding', { transferState: false });
+    expect(questionService.loadQuestions).toHaveBeenCalledOnceWith('javascript' as any, 'coding', { transferState: false, detailOf: fullQuestion.id });
     expect(resolved.list.map((q) => q.id)).toEqual([fullQuestion.id, otherQuestion.id]);
     expect(resolved.listSummaries).toBeUndefined();
     expect(transferState.hasKey(codingStateKey)).toBeFalse();

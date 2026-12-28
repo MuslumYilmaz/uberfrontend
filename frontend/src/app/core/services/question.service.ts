@@ -21,6 +21,7 @@ import { DEBUG_BANK_TECHS } from '../../shared/question-banks';
 import { ASSET_READER, AssetReader } from './asset-reader';
 import { QuestionPersistenceService } from './question-persistence.service';
 import { PracticeAssetResolverService } from './practice-asset-resolver.service';
+import { QuestionListItem, toQuestionListItem } from '../utils/question-list-item.util';
 
 import { SHOWCASE_STATS } from '../../generated/content-metadata';
 import { resolvePremiumPracticeCount } from '../utils/premium-practice-count.util';
@@ -28,17 +29,14 @@ import { resolvePremiumPracticeCount } from '../utils/premium-practice-count.uti
 type Kind = 'coding' | 'trivia' | 'debug';
 type LoadQuestionsOptions = {
   transferState?: boolean;
+  /** The question a page opens. In the browser only this one arrives complete, the others as lists show them. */
+  detailOf?: string;
 };
 export type MixedQuestion = Question & { tech: Tech };
 type LoadSystemDesignOptions = {
   transferState?: boolean;
 };
-export type QuestionListItem = Pick<
-  Question,
-  'id' | 'title' | 'type' | 'technology' | 'access' | 'difficulty' | 'tags' | 'importance' | 'companies' | 'description' | 'questionFormat'
-> & {
-  shortDescription?: string;
-};
+export type { QuestionListItem };
 export type MixedQuestionListItem = QuestionListItem & { tech: Tech };
 export type ShowcaseStatsPayload = {
   totalQuestions: number;
@@ -57,7 +55,7 @@ export class QuestionService {
 
   private readonly cachePrefix = 'qcache:';          // normalized cache
   private readonly overridePrefix = 'qoverride:';    // manual/local overrides
-  private readonly inflightLoads = new Map<string, Observable<Question[]>>();
+  private readonly inflightLoads = new Map<string, Observable<unknown>>();
 
   constructor(private http: HttpClient) { }
 
@@ -71,6 +69,8 @@ export class QuestionService {
    * 2. Cached normalized list (qcache:<tech>:<kind>)
    * 3. Preferred asset base (if enabled)
    * 4. Assets JSON under assets/questions/<tech>/<kind>.json
+   *
+   * With `detailOf`, the browser reads the bank's list and that question's own file instead of the bank.
    */
   loadQuestions(
     technology: Tech,
@@ -89,21 +89,12 @@ export class QuestionService {
       return of(list);
     }
 
-    const inflightKey = `${technology}:${kind}`;
-    const existing = this.inflightLoads.get(inflightKey);
-    if (existing) return existing;
+    if (options.detailOf) return this.loadListWithDetail(technology, kind, options.detailOf);
 
-    const request$ = this.getVersion().pipe(
-      switchMap((bankVersion) => from(this.loadQuestionsClient(technology, kind, bankVersion))),
-    ).pipe(
-      finalize(() => this.inflightLoads.delete(inflightKey)),
-      shareReplay(1),
+    return this.shareInflight(`${technology}:${kind}`, (bankVersion) =>
+      this.loadQuestionsClient(technology, kind, bankVersion),
     );
-
-    this.inflightLoads.set(inflightKey, request$);
-    return request$;
   }
-
 
   /** Load all questions for multiple techs (for detail-grade views). */
   loadAllQuestions(
@@ -126,11 +117,13 @@ export class QuestionService {
     kind: Kind,
     options: LoadQuestionsOptions = { transferState: false },
   ): Observable<QuestionListItem[]> {
-    const requestOptions: LoadQuestionsOptions = {
-      transferState: options.transferState ?? false,
-    };
-    return this.loadQuestions(technology, kind, requestOptions).pipe(
-      map((list) => list.map((q) => this.toQuestionListItem(q))),
+    if (this.isServer || options.transferState) {
+      return this.loadQuestions(technology, kind, { transferState: options.transferState ?? false }).pipe(
+        map((list) => list.map(toQuestionListItem)),
+      );
+    }
+    return this.shareInflight(`${technology}:${kind}:list`, (bankVersion) =>
+      this.loadSummariesClient(technology, kind, bankVersion),
     );
   }
 
@@ -208,13 +201,6 @@ export class QuestionService {
         if (useTransferState) this.transferState.set(tsKey, payload);
       }),
       catchError(() => of(emptyCompanyReports())),
-    );
-  }
-
-  /** Convenience: fetch a single question by id. */
-  getById(technology: Tech, kind: Kind, id: string): Observable<Question | null> {
-    return this.loadQuestions(technology, kind).pipe(
-      map((list) => list.find((q) => q.id === id) ?? null)
     );
   }
 
@@ -387,6 +373,89 @@ export class QuestionService {
     return list;
   }
 
+  /** One read per key at a time: a second caller waits for the first one's answer. */
+  private shareInflight<T>(key: string, read: (bankVersion: string) => Promise<T>): Observable<T> {
+    const existing = this.inflightLoads.get(key) as Observable<T> | undefined;
+    if (existing) return existing;
+
+    const request$ = this.getVersion().pipe(
+      switchMap((bankVersion) => from(read(bankVersion))),
+      finalize(() => this.inflightLoads.delete(key)),
+      shareReplay(1),
+    );
+
+    this.inflightLoads.set(key, request$);
+    return request$;
+  }
+
+  private loadListWithDetail(technology: Tech, kind: Kind, id: string): Observable<Question[]> {
+    return forkJoin([
+      this.loadQuestionSummaries(technology, kind),
+      this.shareInflight(`${technology}:${kind}:${id}`, (bankVersion) =>
+        this.loadQuestionClient(technology, kind, id, bankVersion),
+      ),
+    ]).pipe(
+      map(([list, question]) => {
+        const listed = list.some((item) => item.id === id);
+        if (question) return listed ? list.map((item) => (item.id === id ? question : item)) : [...list, question];
+        // A listed question that did not arrive is a failed load, and a failed load is an empty list.
+        return listed ? [] : list;
+      }),
+    );
+  }
+
+  private async loadSummariesClient(technology: Tech, kind: Kind, bankVersion: string): Promise<QuestionListItem[]> {
+    const raw = await this.loadBankPart(technology, kind, `${kind}.list.json`, bankVersion)
+      ?? await firstValueFrom(this.loadQuestions(technology, kind, { transferState: false }));
+    return this.normalizeQuestions(raw, technology, kind).map(toQuestionListItem);
+  }
+
+  private async loadQuestionClient(
+    technology: Tech,
+    kind: Kind,
+    id: string,
+    bankVersion: string,
+  ): Promise<Question | null> {
+    const own = await this.loadBankPart(technology, kind, `${kind}/${encodeURIComponent(id)}.json`, bankVersion);
+    if (own) return this.normalizeQuestions(own, technology, kind)[0] ?? null;
+
+    // A wrong address has no file either. The list tells it apart, so it does not cost the whole bank.
+    const list = await firstValueFrom(this.loadQuestionSummaries(technology, kind));
+    if (list.length && !list.some((item) => item.id === id)) return null;
+
+    const bank = await firstValueFrom(this.loadQuestions(technology, kind, { transferState: false }));
+    return bank.find((q) => q.id === id) ?? null;
+  }
+
+  /**
+   * Reads a file that scripts/sync-cdn-assets.mjs cuts from a bank: its list, or one question. Null sends the caller to
+   * the whole bank: a local override stands in for it, or the file did not arrive (an ad blocker can refuse a name).
+   */
+  private async loadBankPart(
+    technology: Tech,
+    kind: Kind,
+    part: string,
+    bankVersion: string,
+  ): Promise<unknown | null> {
+    await this.assetResolver.ensureCacheVersionAsync(this.cachePrefix, bankVersion);
+    const key = `${this.cachePrefix}${technology}:${part}`;
+    const [overrideRaw, cachedRaw] = await Promise.all([
+      this.persistence.get(this.overrideKey(technology, kind)),
+      this.persistence.get(key),
+    ]);
+    if (overrideRaw) return null;
+    if (cachedRaw) return this.safeParse(cachedRaw);
+
+    const raw = await firstValueFrom(
+      this.http.get<unknown>(this.getAssetUrl(`questions/${technology}/${part}`, bankVersion)).pipe(
+        catchError(() => of(null)),
+      ),
+    );
+    // The page does not wait for the copy.
+    if (raw) this.runBackground(this.persistence.set(key, JSON.stringify(raw)));
+    return raw;
+  }
+
   private async loadSystemDesignClient(bankVersion: string): Promise<SystemDesignListItem[]> {
     await this.assetResolver.ensureCacheVersionAsync(this.cachePrefix, bankVersion);
 
@@ -412,39 +481,6 @@ export class QuestionService {
 
     await this.persistence.set(key, JSON.stringify(list));
     return list;
-  }
-
-  private toQuestionListItem(q: Question): QuestionListItem {
-    const shortDescription = this.extractShortDescription(q.description);
-    return {
-      id: q.id,
-      title: q.title,
-      type: q.type,
-      technology: q.technology,
-      access: q.access,
-      difficulty: q.difficulty,
-      tags: Array.isArray(q.tags) ? q.tags : [],
-      importance: Number(q.importance ?? 0),
-      companies: Array.isArray(q.companies) ? q.companies : [],
-      questionFormat: q.questionFormat,
-      description: shortDescription || undefined,
-      shortDescription: shortDescription || undefined,
-    };
-  }
-
-  private extractShortDescription(description: Question['description']): string {
-    const text =
-      typeof description === 'string'
-        ? description
-        : description?.summary?.trim() || description?.text?.trim() || '';
-    const normalized = String(text || '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!normalized) return '';
-    const maxLength = 220;
-    return normalized.length > maxLength
-      ? `${normalized.slice(0, maxLength - 1).trimEnd()}…`
-      : normalized;
   }
 
   /** Normalize any supported JSON shape to Question[] and add safe defaults. */

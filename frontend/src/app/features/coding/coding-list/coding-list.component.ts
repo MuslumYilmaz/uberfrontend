@@ -378,6 +378,8 @@ export class CodingListComponent implements OnInit, OnDestroy {
   /** Essential 60 ranks by `<kind>:<id>`, read in the browser after the first render; empty until then. */
   private readonly essentialRanks$ = new BehaviorSubject<ReadonlyMap<string, number>>(new Map());
   private readonly searchIndexes = new WeakMap<Row, SearchIndex>();
+  /** The practice session of a list. Every row hands it on, each time the page is checked. */
+  private readonly sessionItems = new WeakMap<Row[], PracticeItem[]>();
   private static _instanceCounter = 0;
   readonly instanceId = ++CodingListComponent._instanceCounter;
   mobileFiltersOpen = false;
@@ -2174,12 +2176,16 @@ export class CodingListComponent implements OnInit, OnDestroy {
   }
 
   stateForNav(list: Row[], current: Row, companySlug: string | null) {
-    const items: PracticeItem[] = list.map((r) => ({
-      tech: (r.tech ?? this.tech ?? 'javascript') as Tech,
-      kind: r.__debug ? 'debug' : r.__kind,
-      id: r.id,
-      access: r.access,
-    }));
+    let items = this.sessionItems.get(list);
+    if (!items) {
+      items = list.map((r) => ({
+        tech: (r.tech ?? this.tech ?? 'javascript') as Tech,
+        kind: r.__debug ? 'debug' : r.__kind,
+        id: r.id,
+        access: r.access,
+      }));
+      this.sessionItems.set(list, items);
+    }
     const index = Math.max(0, list.findIndex((r) => r.id === current.id));
     const session: PracticeSession = { items, index };
 

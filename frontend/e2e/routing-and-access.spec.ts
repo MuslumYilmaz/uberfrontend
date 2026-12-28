@@ -283,9 +283,14 @@ test.describe('routing and access critical paths', () => {
     await expect.poll(() => page.evaluate(() => sessionStorage.getItem('fa:lastMissing'))).toBe('/guides/interview-blueprint/not-a-real-guide');
   });
 
-  test('invalid practice question slugs redirect to 404', async ({ page }) => {
-    await page.goto('/javascript/coding/not-a-real-question');
-    await expect(page).toHaveURL('/404');
-    await expect(page.getByTestId('not-found-page')).toBeVisible();
+  test.describe('invalid practice question slugs', () => {
+    // The question's own file is asked for next to the list that proves the address wrong.
+    test.use({ consoleErrorAllowlist: ['/assets/questions/javascript/coding/not-a-real-question\\.json'] });
+
+    test('invalid practice question slugs redirect to 404', async ({ page }) => {
+      await page.goto('/javascript/coding/not-a-real-question');
+      await expect(page).toHaveURL('/404');
+      await expect(page.getByTestId('not-found-page')).toBeVisible();
+    });
   });
 });
