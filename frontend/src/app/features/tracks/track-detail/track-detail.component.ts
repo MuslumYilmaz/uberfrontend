@@ -3,9 +3,9 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { BehaviorSubject, combineLatest, distinctUntilChanged, forkJoin, map, Observable, of, shareReplay, Subject, takeUntil } from 'rxjs';
-import { Question, QuestionKind } from '../../../core/models/question.model';
+import { QuestionKind } from '../../../core/models/question.model';
 import { Tech } from '../../../core/models/user.model';
-import { QuestionService } from '../../../core/services/question.service';
+import { QuestionListItem, QuestionService } from '../../../core/services/question.service';
 import { UserProgressService } from '../../../core/services/user-progress.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { TrackDetailStateService } from '../../../core/services/track-detail-state';
@@ -934,8 +934,11 @@ export class TrackDetailComponent implements OnInit, OnDestroy {
         return of(null);
       }
 
-      return this.qs.getById(ref.tech, ref.kind as QuestionKind, ref.id).pipe(
-        map((q) => (q ? this.toTrackItem(ref, q) : null)),
+      return this.qs.loadQuestionSummaries(ref.tech, ref.kind as QuestionKind).pipe(
+        map((list) => {
+          const q = list.find((it) => it.id === ref.id);
+          return q ? this.toTrackItem(ref, q) : null;
+        }),
       );
     });
 
@@ -946,13 +949,13 @@ export class TrackDetailComponent implements OnInit, OnDestroy {
     );
   }
 
-  private toTrackItem(ref: TrackQuestionRef, q: Question): TrackItem {
+  private toTrackItem(ref: TrackQuestionRef, q: QuestionListItem): TrackItem {
     return {
       id: q.id,
       kind: ref.kind,
       tech: ref.tech,
       title: q.title,
-      description: this.descriptionText(q),
+      description: q.shortDescription ?? '',
       difficulty: q.difficulty,
       importance: q.importance,
       tags: q.tags || [],
@@ -971,15 +974,6 @@ export class TrackDetailComponent implements OnInit, OnDestroy {
       tags: meta.tags || [],
       category: 'System design',
     };
-  }
-
-  private descriptionText(q: Question): string {
-    const d: any = (q as any).description;
-    if (typeof d === 'string') return d;
-    if (d && typeof d === 'object') {
-      return (d.summary || d.text || '') as string;
-    }
-    return '';
   }
 
   private toPracticeItems(items: TrackItem[]): PracticeItem[] {

@@ -6,6 +6,7 @@ import { IncidentListItem, IncidentScenario } from '../models/incident.model';
 import { IncidentService } from '../services/incident.service';
 import { SeoMeta, SeoService } from '../services/seo.service';
 import { buildIncidentSeoMeta, INCIDENT_DETAIL_FALLBACK_SEO } from '../utils/incident-seo.util';
+import { loadSeoContentDates } from '../utils/seo-content-date-loader';
 
 export interface IncidentListResolved {
   items: IncidentListItem[];
@@ -25,9 +26,12 @@ export const incidentSeoResolver: ResolveFn<SeoMeta> = (route) => {
   const id = route.paramMap.get('id') || '';
   const fallbackCanonical = id ? `/incidents/${id}` : '/incidents';
 
-  return incidents.loadIncidentScenario(id, { transferState: false }).pipe(
-    map((scenario) => scenario
-      ? buildIncidentSeoMeta(scenario, (value) => seo.buildCanonicalUrl(value))
+  return forkJoin({
+    scenario: incidents.loadIncidentScenario(id, { transferState: false }),
+    contentDate: loadSeoContentDates(),
+  }).pipe(
+    map(({ scenario, contentDate }) => scenario
+      ? buildIncidentSeoMeta(scenario, (value) => seo.buildCanonicalUrl(value), contentDate)
       : { ...INCIDENT_DETAIL_FALLBACK_SEO, canonical: fallbackCanonical }),
     catchError(() => of({ ...INCIDENT_DETAIL_FALLBACK_SEO, canonical: fallbackCanonical })),
   );

@@ -72,6 +72,28 @@ test('change filter/sort -> list updates -> open result', async ({ page }) => {
   await expect(page.getByTestId('question-title')).toHaveText(JS_QUESTION.title);
 });
 
+test('the library downloads lists and an opened task only itself, never the solutions and tests of a whole bank', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => {
+    const file = /\/assets\/questions\/(\w+\/(?:coding|trivia|debug)[./].+?)\.json/.exec(request.url())?.[1];
+    if (file) asked.push(file);
+  });
+  const lists = (file: string) => file.endsWith('.list');
+
+  await page.goto('/coding');
+  await expect(page.getByTestId('coding-list-page')).toBeVisible();
+  await page.getByTestId('coding-list-search').fill('Clamp');
+  await expect(page.getByTestId(`question-card-${JS_QUESTION.id}`)).toBeVisible();
+  expect(asked).toContain('javascript/coding.list');
+  expect(asked.filter((file) => !lists(file))).toEqual([]);
+
+  await page.getByTestId(`question-row-title-question-card-${JS_QUESTION.id}`).click();
+  await expect(page.getByTestId('js-run-tests')).toBeEnabled();
+  await page.getByTestId('coding-solution-tab').click();
+  await expect(page.locator('section:has(h3:has-text("Similar questions")) a[href*="/javascript/coding/"]').first()).toBeVisible();
+  expect(asked.filter((file) => !lists(file))).toEqual([`javascript/coding/${JS_QUESTION.id}`]);
+});
+
 test('run JS tests -> results appear with PASS/FAIL labels', async ({ page }) => {
   await page.goto(`/${JS_QUESTION.tech}/coding/${JS_QUESTION.id}`);
   await expect(page.getByTestId('js-panel')).toBeVisible();
@@ -184,6 +206,23 @@ test.describe('offline/slow static assets', () => {
         return emptyVisible || cardCount > 0;
       })
       .toBe(true);
+  });
+
+  test('a task that does not arrive says so and keeps its address, so a reload opens it', async ({ page }) => {
+    await page.goto('/coding');
+    await page.getByTestId('coding-list-search').fill('Clamp');
+    const row = page.getByTestId(`question-row-title-question-card-${JS_QUESTION.id}`);
+    await expect(row).toBeVisible();
+
+    await page.route('**/assets/questions/**/*.json*', (route) => route.abort('internetdisconnected'));
+    await row.click();
+    await expect(page.getByText('This question did not load.')).toBeVisible();
+    await expect(page).toHaveURL(`/${JS_QUESTION.tech}/coding/${JS_QUESTION.id}`);
+
+    await page.unroute('**/assets/questions/**/*.json*');
+    await page.reload();
+    await expect(page.getByTestId('question-title')).toHaveText(JS_QUESTION.title);
+    await expect(page.getByTestId('js-run-tests')).toBeEnabled();
   });
 });
 

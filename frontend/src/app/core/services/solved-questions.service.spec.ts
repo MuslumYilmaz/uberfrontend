@@ -10,27 +10,23 @@ describe('SolvedQuestionsService', () => {
   beforeEach(() => {
     questionService = jasmine.createSpyObj<QuestionService>('QuestionService', [
       'loadAllQuestionSummaries',
-      'loadQuestions',
+      'loadAllDebugSummaries',
       'loadSystemDesign',
     ]);
 
     questionService.loadAllQuestionSummaries.and.returnValue(of([]));
-    questionService.loadQuestions.and.callFake((tech, kind) => {
-      if (kind === 'debug' && tech === 'javascript') {
-        return of([
-          {
-            id: 'js-debug-off-by-one',
-            title: 'Fix off-by-one in chunk',
-            technology: 'javascript',
-            type: 'debug',
-            access: 'free',
-            difficulty: 'easy',
-            importance: 4,
-          } as any,
-        ]);
-      }
-      return of([]);
-    });
+    questionService.loadAllDebugSummaries.and.returnValue(of([
+      {
+        id: 'js-debug-off-by-one',
+        title: 'Fix off-by-one in chunk',
+        tech: 'javascript',
+        technology: 'javascript',
+        type: 'debug',
+        access: 'free',
+        difficulty: 'easy',
+        importance: 4,
+      } as any,
+    ]));
     questionService.loadSystemDesign.and.returnValue(of([]));
 
     TestBed.configureTestingModule({

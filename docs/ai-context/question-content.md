@@ -17,10 +17,13 @@ Load this for shipped question identity, gamification semantics, and versioned d
 - Guest solves are not canonical progress writes.
 - A concept entry's `description` is printed as its "Interview quick answer" and on library cards: write the answer in two to four sentences, not the task or a teaser.
 - Drafts are versioned as `baseKey@contentVersion`; older drafts are preserved and surfaced rather than overwritten.
+- The browser does not load whole banks. `sync-cdn-assets.mjs` cuts each one into `<kind>.list.json` and a `<kind>/<id>.json` per question (generated, not committed); the bank is only the fallback. What a page shows about questions other than the opened one belongs in `QuestionListItem`.
 
 ## Path triggers
 - `cdn/questions/**`
 - `frontend/scripts/question-id-manifest.json`
+- `frontend/scripts/sync-cdn-assets.mjs`
+- `frontend/src/app/core/utils/question-list-item.util.ts`
 - `frontend/src/app/core/utils/content-version.util.ts`
 - `frontend/src/app/core/utils/versioned-drafts.util.ts`
 - `frontend/src/app/core/services/code-storage.service.ts`

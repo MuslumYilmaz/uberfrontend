@@ -166,6 +166,33 @@ describe('PreviewBuilderService', () => {
     expect(await result).toBe(`<!doctype html><html><head>${babelInline}</head><body></body></html>`);
   });
 
+  it('builds again after a worker that could not start, as in a tab that stayed open over a release', async () => {
+    const pageWorker = window.Worker;
+    let started = 0;
+    // A browser reports the lost file once; the worker answers nothing after that.
+    class LostWorker {
+      terminate = () => undefined;
+      postMessage = () => undefined;
+      addEventListener(type: string, listener: () => void) {
+        if (type !== 'error') return;
+        started += 1;
+        setTimeout(listener);
+      }
+    }
+    (window as any).Worker = LostWorker;
+    try {
+      const service = create();
+      spyOn(TestBed.inject(VendorSourceCacheService), 'inlineTags').and.resolveTo(new Map());
+      const files = { 'src/App.vue': '<template><p>Built twice</p></template>' };
+
+      expect(await service.build('vue', files)).toContain('Built twice');
+      expect(await service.build('vue', files)).toContain('Built twice');
+      expect(started).toBe(2);
+    } finally {
+      (window as any).Worker = pageWorker;
+    }
+  });
+
   it('leaves the src tags when no vendor file is at hand, so the frame loads them as it did before', async () => {
     const service = create();
     spyOn(TestBed.inject(VendorSourceCacheService), 'inlineTags').and.resolveTo(new Map());

@@ -26,25 +26,26 @@ test.describe('homepage network guardrails', () => {
       '/assets/vendor/primeng/resources/primeng.min.css',
       '/assets/vendor/primeicons/primeicons.css',
       '/assets/vendor/fontawesome/css/all.min.css',
-      '/assets/questions/react/coding.json',
-      '/assets/questions/angular/coding.json',
-      '/assets/questions/vue/coding.json',
+      '/assets/questions/react/coding',
+      '/assets/questions/angular/coding',
+      '/assets/questions/vue/coding',
     ];
 
     expect(requests.some((url) => matchesAny(url, blockedOnLanding))).toBeFalsy();
 
     await page.getByTestId('showcase-demo-open-live').scrollIntoViewIfNeeded();
     await expect
-      .poll(() => requests.some((url) => url.includes('/assets/questions/react/coding.json')))
+      .poll(() => requests.some((url) => url.includes('/assets/questions/react/coding/')))
       .toBeTruthy();
-    expect(requests.some((url) => url.includes('/assets/questions/angular/coding.json'))).toBeFalsy();
-    expect(requests.some((url) => url.includes('/assets/questions/vue/coding.json'))).toBeFalsy();
+    expect(requests.some((url) => url.includes('/assets/questions/angular/coding'))).toBeFalsy();
+    expect(requests.some((url) => url.includes('/assets/questions/vue/coding'))).toBeFalsy();
     expect(requests.some((url) => url.includes('/assets/monaco/min/vs/loader.js'))).toBeFalsy();
 
     await page.getByTestId('showcase-demo-tab-angular').click();
     await expect
-      .poll(() => requests.some((url) => url.includes('/assets/questions/angular/coding.json')))
+      .poll(() => requests.some((url) => url.includes('/assets/questions/angular/coding/')))
       .toBeTruthy();
+    expect(requests.some((url) => url.includes('/coding.json')), 'a demo task never brings its whole bank').toBeFalsy();
 
     await page.getByTestId('showcase-landmark-pricing').scrollIntoViewIfNeeded();
     // Pricing now resolves the active offer when revealed, but never on landing.
@@ -71,7 +72,7 @@ test.describe('homepage network guardrails', () => {
 
     await page.waitForTimeout(500);
     const reactCodingRequests = () => requests.filter((url) =>
-      url.includes('/assets/questions/react/coding.json'),
+      url.includes('/assets/questions/react/coding/'),
     );
     expect(reactCodingRequests()).toEqual([]);
 

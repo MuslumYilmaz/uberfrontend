@@ -980,7 +980,7 @@
                 <div class="empty-text">Loading question...</div>
             </div>
             <div class="empty" *ngIf="loadState() === 'notFound'">
-                <div class="empty-text">Question not found.</div>
+                <div class="empty-text">{{ questionsList.length ? 'Question not found.' : 'This question did not load. Check your connection and reload the page.' }}</div>
             </div>
         </ng-template>
         <ng-template #lockedView>

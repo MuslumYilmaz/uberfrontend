@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { PLATFORM_ID, computed, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, UrlTree, convertToParamMap, provideRouter } from '@angular/router';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, of } from 'rxjs';
 import { CODING_PRIORITY_LINK_GROUPS } from '../../../core/content/priority-links';
 import { AnalyticsService } from '../../../core/services/analytics.service';
 import { AttemptInsightsService } from '../../../core/services/attempt-insights.service';
@@ -251,6 +251,28 @@ describe('CodingListComponent', () => {
       returnToUrl: '/coding?tech=javascript',
       returnLabel: 'All questions',
     }));
+  });
+
+  it('hands the rows of a list one shared practice session, and a filtered list its own', async () => {
+    const fixture = await createComponent({
+      queryParams: { tech: 'javascript', kind: 'coding' },
+      items: [question({ id: 'js-a', title: 'A' }), question({ id: 'js-b', title: 'B' })],
+    });
+    const component = fixture.componentInstance;
+    const sessions = async () => {
+      const list = (await firstValueFrom(component.visible$))!;
+      return list.map((row) => component.stateForNav(list, row, null).session);
+    };
+
+    const all = await sessions();
+    expect(all.map(({ items, index }) => items[index].id)).toEqual(['js-a', 'js-b']);
+    // The template asks for it on every check: a copy per row made each check of 371 rows build 138,000 objects.
+    expect(all[1].items).toBe(all[0].items);
+
+    (fixture.nativeElement.querySelector('[data-testid="coding-list-search"]') as HTMLInputElement).value = 'B';
+    fixture.nativeElement.querySelector('[data-testid="coding-list-search"]').dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect((await sessions()).map(({ items, index }) => [index, items.map((item) => item.id)])).toEqual([[0, ['js-b']]]);
   });
 
   it('does not render question-level company attribution badges from internal company tags', async () => {

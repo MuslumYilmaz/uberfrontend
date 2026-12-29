@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { forkJoin, map, Observable, of, shareReplay } from 'rxjs';
 import { Tech } from '../models/user.model';
-import { MixedQuestion, MixedQuestionListItem, QuestionService } from './question.service';
+import { MixedQuestionListItem, QuestionService } from './question.service';
 
 export type SolvedQuestion = {
   id: string;
@@ -22,7 +22,7 @@ export class SolvedQuestionsService {
       this.index$ = forkJoin({
         coding: this.qs.loadAllQuestionSummaries('coding', { transferState: false }),
         trivia: this.qs.loadAllQuestionSummaries('trivia', { transferState: false }),
-        debug: this.loadAllDebug(),
+        debug: this.qs.loadAllDebugSummaries({ transferState: false }),
         systemDesign: this.qs.loadSystemDesign({ transferState: false })
       }).pipe(
         map(({ coding, trivia, debug, systemDesign }) => {
@@ -45,18 +45,6 @@ export class SolvedQuestionsService {
     return this.index$;
   }
 
-  /** Load debug items across supported techs (JS, Angular). */
-  private loadAllDebug(): Observable<MixedQuestion[]> {
-    const TECHS: Tech[] = ['javascript', 'angular'];
-    return forkJoin(
-      TECHS.map((t) =>
-        this.qs.loadQuestions(t, 'debug').pipe(
-          map((list) => list.map((q) => ({ ...q, tech: t } as MixedQuestion)))
-        )
-      )
-    ).pipe(map((buckets) => buckets.flat()));
-  }
-
   /** Resolve a list of solved ids to display-friendly rows (preserving order). */
   resolved(ids: string[]): Observable<SolvedQuestion[]> {
     if (!ids?.length) return of([]);
@@ -68,7 +56,7 @@ export class SolvedQuestionsService {
     );
   }
 
-  private rowFrom(q: MixedQuestionListItem | MixedQuestion, kind: 'coding' | 'trivia' | 'debug'): SolvedQuestion {
+  private rowFrom(q: MixedQuestionListItem, kind: 'coding' | 'trivia' | 'debug'): SolvedQuestion {
     return { id: q.id, title: q.title, tech: q.tech, kind };
   }
 }

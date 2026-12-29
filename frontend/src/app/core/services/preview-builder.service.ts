@@ -94,6 +94,9 @@ export class PreviewBuilderService {
   };
 
   private onError = () => {
+    // A worker whose file is gone (a release replaced it) never answers: the next build must not wait for this one.
+    this.worker?.terminate();
+    this.worker = undefined;
     for (const pending of this.pending.values()) {
       pending.reject(new Error('Preview worker failed'));
     }

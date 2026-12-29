@@ -5,6 +5,7 @@ import { catchError, map } from 'rxjs/operators';
 import { TradeoffBattleListItem, TradeoffBattleScenario } from '../models/tradeoff-battle.model';
 import { SeoMeta, SeoService } from '../services/seo.service';
 import { TradeoffBattleService } from '../services/tradeoff-battle.service';
+import { loadSeoContentDates } from '../utils/seo-content-date-loader';
 import { buildTradeoffSeoMeta, TRADEOFF_DETAIL_FALLBACK_SEO } from '../utils/tradeoff-seo.util';
 
 export interface TradeoffBattleListResolved {
@@ -39,8 +40,9 @@ export const tradeoffBattleDetailResolver: ResolveFn<TradeoffBattleDetailResolve
   return forkJoin({
     list: tradeoffs.loadIndex({ transferState: false }),
     battle: tradeoffs.loadScenario(id, { transferState: false }),
+    contentDate: loadSeoContentDates(),
   }).pipe(
-    map(({ list, battle }) => {
+    map(({ list, battle, contentDate }) => {
       const currentIndex = list.findIndex((item) => item.id === id);
       return {
         id,
@@ -49,7 +51,7 @@ export const tradeoffBattleDetailResolver: ResolveFn<TradeoffBattleDetailResolve
         prev: currentIndex > 0 ? list[currentIndex - 1] ?? null : null,
         next: currentIndex >= 0 ? list[currentIndex + 1] ?? null : null,
         seo: battle
-          ? buildTradeoffSeoMeta(battle.meta, (value) => seo.buildCanonicalUrl(value))
+          ? buildTradeoffSeoMeta(battle.meta, (value) => seo.buildCanonicalUrl(value), contentDate)
           : fallbackSeo(),
       };
     }),

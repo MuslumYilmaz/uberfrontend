@@ -1,10 +1,12 @@
 import { convertToParamMap } from '@angular/router';
-import { of } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
+import { TRACK_LOOKUP } from '../track.data';
 import { TrackDetailComponent } from './track-detail.component';
 
 describe('TrackDetailComponent', () => {
   let solved: Set<string>;
   let router: jasmine.SpyObj<any>;
+  let questions: jasmine.SpyObj<any>;
   let seo: jasmine.SpyObj<any>;
   let component: TrackDetailComponent;
 
@@ -15,9 +17,9 @@ describe('TrackDetailComponent', () => {
       snapshot: { queryParamMap: convertToParamMap({}) },
     };
     router = jasmine.createSpyObj('Router', ['navigate', 'navigateByUrl']);
-    const questions = jasmine.createSpyObj('QuestionService', ['getById', 'loadSystemDesign']);
-    questions.getById.and.returnValue(of(null));
-    questions.loadSystemDesign.and.returnValue(of([]));
+    questions = jasmine.createSpyObj('QuestionService', ['loadQuestionSummaries', 'loadSystemDesign']);
+    questions['loadQuestionSummaries'].and.returnValue(of([]));
+    questions['loadSystemDesign'].and.returnValue(of([]));
     seo = jasmine.createSpyObj('SeoService', ['updateTags']);
     const location = jasmine.createSpyObj('Location', ['path', 'replaceState', 'getState']);
     const trackState = jasmine.createSpyObj('TrackDetailStateService', ['get', 'set']);
@@ -43,6 +45,23 @@ describe('TrackDetailComponent', () => {
       robots: 'noindex,follow',
       canonical: '/tracks/crash-7d',
     }));
+  });
+
+  it('takes its questions from the lists, in its own order and without the ones a list does not have', async () => {
+    const refs = TRACK_LOOKUP.get('crash-7d')!.featured.filter((ref) => ref.kind !== 'system-design');
+    const [retired, ...listed] = refs;
+    questions['loadQuestionSummaries'].and.callFake((tech: string, kind: string) => of(listed
+      .filter((ref) => ref.tech === tech && ref.kind === kind)
+      .map(({ id }) => ({ id, title: `Title of ${id}`, shortDescription: `About ${id}` }))
+      .reverse()));
+
+    component.ngOnInit();
+
+    const items = await firstValueFrom((component as any).featured$) as any[];
+    expect(items.map((item) => item.id)).not.toContain(retired.id);
+    expect(items.map(({ id, kind, tech, title, description }) => ({ id, kind, tech, title, description }))).toEqual(
+      listed.map(({ id, kind, tech }) => ({ id, kind, tech, title: `Title of ${id}`, description: `About ${id}` })),
+    );
   });
 
   describe('a track with a system design prompt, which nothing marks as done', () => {

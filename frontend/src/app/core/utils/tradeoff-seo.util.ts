@@ -5,7 +5,7 @@ import {
   isContentAccessibleForFree,
   robotsForContentAccess,
 } from './content-access-policy.util';
-import { seoContentDateModified } from './seo-content-date.util';
+import { SeoContentDateLookup } from './seo-content-date-loader';
 import { labelledSeoTitle } from './seo-text.util';
 
 /** Never allow an unresolved detail route to advertise an indexable tradeoff page. */
@@ -39,11 +39,12 @@ export function tradeoffTechLabel(tech: string): string {
 export function buildTradeoffSeoMeta(
   meta: TradeoffBattleListItem,
   buildCanonicalUrl: (value: string) => string,
+  contentDate: SeoContentDateLookup,
 ): SeoMeta {
   const techLabel = tradeoffTechLabel(meta.tech);
   const canonicalPath = `/tradeoffs/${meta.id}`;
   const canonicalUrl = buildCanonicalUrl(canonicalPath);
-  const dateModified = seoContentDateModified(canonicalUrl);
+  const dateModified = contentDate(canonicalUrl);
   const tradeoffHubUrl = buildCanonicalUrl('/tradeoffs');
   const imageUrl = buildCanonicalUrl('/assets/images/frontend-atlas-logo.png');
   const accessibleForFree = isContentAccessibleForFree(meta.access);

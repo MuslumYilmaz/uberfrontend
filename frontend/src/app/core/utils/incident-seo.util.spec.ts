@@ -39,7 +39,7 @@ describe('incident-seo.util', () => {
         teachingBlocks: [{ type: 'text', text: 'Debrief text.' }],
       },
       relatedPractice: [],
-    }, buildCanonicalUrl);
+    }, buildCanonicalUrl, seoContentDateModified);
 
     expect(seo.title).toBe('Search box typing lag under product-card load - React Debug Scenario');
     expect(seo.description).toContain('Practice this react debugging interview question.');

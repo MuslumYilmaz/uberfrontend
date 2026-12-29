@@ -54,6 +54,7 @@ export type JsLang = 'js' | 'ts';
 export type JsTestSuite = 'editor' | 'shipped';
 type RunnerOutput = { entries: ConsoleEntry[]; results: TestResult[]; timedOut?: boolean; error?: string };
 type Runner = {
+  preload(): void;
   runWithTests(args: {
     userCode: string; testCode: string; files?: readonly BundleFile[]; timeoutMs?: number; testTimeoutMs?: number;
   }): Promise<RunnerOutput>;
@@ -1088,6 +1089,8 @@ export class CodingJsPanelComponent implements OnChanges, OnInit, OnDestroy {
   onCodeEditorReady() {
     this.codeEditorReady.set(true);
     this.refreshDecisionGraphDecorations();
+    // Before the first run asks for it: after a release the site no longer has the runner this page needs.
+    void this.loadRunner().then((runner) => runner.preload()).catch(() => undefined);
   }
 
   onTestsEditorReady() {

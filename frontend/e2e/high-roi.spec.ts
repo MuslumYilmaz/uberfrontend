@@ -4,6 +4,7 @@ import {
   JS_QUESTION,
   WEB_QUESTION,
   getMonacoModelValue,
+  serveQuestions,
   setMonacoModelValue,
   waitForIndexedDbKeyPrefixContains,
   waitForIndexedDbKeyPrefixNotContains,
@@ -686,12 +687,7 @@ test('content edge-case: missing tests/solution fields render safely (no crash)'
     starterCode: 'export default function noop() { return 1; }',
   };
 
-  await page.route('**/questions/javascript/coding.json*', async (route) => {
-    await route.fulfill({
-      contentType: 'application/json',
-      body: JSON.stringify([fixtureQuestion]),
-    });
-  });
+  await serveQuestions(page, 'javascript', 'coding', [fixtureQuestion]);
 
   await page.goto(`/javascript/coding/${id}`);
   await expect(page.getByTestId('coding-detail-page')).toBeVisible();

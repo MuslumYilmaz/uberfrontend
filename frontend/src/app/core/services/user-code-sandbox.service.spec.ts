@@ -115,6 +115,22 @@ describe('UserCodeSandboxService', () => {
     expect(worker.errorListenerCount()).toBe(0);
   }));
 
+  it('preloads the worker with an empty run that leaves nothing behind, whether its file came in or not', () => {
+    const service = new UserCodeSandboxService();
+
+    service.preload();
+    service.preload();
+    const [loaded, lost] = MockWorker.instances;
+    expect(loaded.lastPostedMessage).toEqual({ type: 'run', nonce: 'preload', userCode: '', testCode: '' });
+    expect(loaded.terminate).not.toHaveBeenCalled();
+    loaded.emitMessage({ type: 'progress', nonce: 'preload', phase: 'registered', tests: [] });
+    lost.emitError();
+
+    expect(loaded.terminate).toHaveBeenCalledTimes(1);
+    expect(lost.terminate).toHaveBeenCalledTimes(1);
+    expect(userVisibleFailures.report).not.toHaveBeenCalled();
+  });
+
   it('sends a multi-file task as its files, and a single-file task without any', fakeAsync(() => {
     const service = new UserCodeSandboxService();
     const files = [{ path: 'src/money.js', code: 'export const one = 1;\n' }];

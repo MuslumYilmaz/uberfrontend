@@ -25,13 +25,15 @@ export default defineConfig({
   workers: isCI ? 4 : 1,
   timeout: 60_000,
   expect: { timeout: 15_000 },
+  // Local runs stay in the background: no browser window, and no report server left waiting on failure.
+  // Watch a run with --headed, --debug or --ui; open the last report with `npx playwright show-report`.
   reporter: isCI
     ? [['github'], ['html', { open: 'never' }]]
-    : [['list'], ['html', { open: 'on-failure' }]],
+    : [['list'], ['html', { open: 'never' }]],
 
   use: {
     baseURL,
-    headless: isCI,
+    headless: true,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

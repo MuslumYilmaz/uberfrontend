@@ -24,7 +24,7 @@ import {
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
-import { Subject, Subscription, filter, firstValueFrom, takeUntil } from 'rxjs';
+import { Subject, Subscription, filter, firstValueFrom, map, of, switchMap, takeUntil } from 'rxjs';
 
 import type { FrameworkTest, Question, QuestionFaqItem, StructuredDescription } from '../../../core/models/question.model';
 import type {
@@ -399,6 +399,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
   private routeParamSub?: Subscription;
   private routeDataSub?: Subscription;
 
+  /** The bank in practice order. Only the opened question is complete; the others carry what a list shows. */
   allQuestions: Question[] = [];
   currentIndex = 0;
 
@@ -1545,7 +1546,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
           this.setInitialAsideWidth();
 
           const id = pm.get('id')!;
-          this.qs.loadQuestions(this.tech, this.kind).subscribe((list) => {
+          this.qs.loadQuestions(this.tech, this.kind, { detailOf: id }).subscribe((list) => {
             this.allQuestions = [...list].sort(CodingDetailComponent.sortForPractice);
             this.dataLoaded = true;
             this.loadQuestion(id);
@@ -1586,12 +1587,18 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     this.daily.ensureTodaySet(this.tech as any);
     this.setInitialAsideWidth();
 
-    this.qs.loadQuestions(this.tech, this.kind).subscribe((list) => {
-      this.allQuestions = [...list].sort(CodingDetailComponent.sortForPractice);
+    const bankWith = (id: string) => this.qs.loadQuestions(this.tech, this.kind, { detailOf: id }).pipe(
+      map((list) => [...list].sort(CodingDetailComponent.sortForPractice)),
+    );
+    const preferred = this.questionId!;
+    bankWith(preferred).pipe(
+      // Without a question of that id the first one opens, so that one has to be complete.
+      switchMap((list) => (!list.length || list.some(q => q.id === preferred) ? of(list) : bankWith(list[0].id))),
+    ).subscribe((list) => {
+      this.allQuestions = list;
       this.dataLoaded = true;
-      const preferred = this.questionId;
       const fallback = this.allQuestions[0]?.id;
-      const resolvedId = preferred && this.allQuestions.some(q => q.id === preferred) ? preferred : fallback;
+      const resolvedId = this.allQuestions.some(q => q.id === preferred) ? preferred : fallback;
       if (resolvedId) this.loadQuestion(resolvedId);
     });
   }
@@ -2177,7 +2184,8 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
         }
       } else if (this.isBrowser && this.dataLoaded && this.isActiveLoad(loadSeq)) {
         this.loadState.set('notFound');
-        this.router.navigateByUrl('/404', { state: { from: this.router.url } });
+        // Only a loaded list without this id proves the address is wrong; an empty list is a failed load.
+        if (this.allQuestions.length) this.router.navigateByUrl('/404', { state: { from: this.router.url } });
       }
       return;
     }

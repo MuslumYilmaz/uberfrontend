@@ -108,6 +108,19 @@ describe('CodingJsPanelComponent', () => {
     expect(lastConsole.length).toBe(1);
   });
 
+  it('brings the runner in once the editor is ready, so a tab that stays open over a release can still run', async () => {
+    const component = TestBed.runInInjectionContext(() => new CodingJsPanelComponent({} as any));
+    const runner = { preload: jasmine.createSpy('preload'), runWithTests: jasmine.createSpy('runWithTests') };
+    const loadRunner = spyOn(component as any, 'loadRunner').and.resolveTo(runner);
+    expect(loadRunner).not.toHaveBeenCalled();
+
+    component.onCodeEditorReady();
+    await Promise.resolve();
+
+    expect(runner.preload).toHaveBeenCalledTimes(1);
+    expect(runner.runWithTests).not.toHaveBeenCalled();
+  });
+
   it('lists the failed tests first, each group in run order, and counts them', () => {
     const component = TestBed.runInInjectionContext(() => new CodingJsPanelComponent({} as any));
     component.testResults.set([

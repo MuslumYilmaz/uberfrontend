@@ -5055,6 +5055,99 @@ test.describe('seo-ssr', () => {
     await context.close();
   });
 
+  test('a tab that stayed open over a release opens the pages it has no code for, by a link, a button or Back', async ({ browser }) => {
+    test.setTimeout(90_000);
+    // A context of its own: the lost files are browser errors, which fail a test on the shared page.
+    const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+    const page = await context.newPage();
+    const opened: string[] = [];
+    page.on('request', (request) => {
+      if (request.isNavigationRequest() && request.frame() === page.mainFrame()) opened.push(new URL(request.url()).pathname);
+    });
+    // On a slow processor the network goes quiet before the app runs too, and the page would lose its own code.
+    const started = () => page.waitForFunction(() => (window as any).__faEarlyInput.live.includes(document.documentElement));
+    /** Takes the files away that the tab has not loaded yet. A page from the server brings the new ones. */
+    const release = async () => {
+      await started();
+      await page.waitForLoadState('networkidle');
+      await page.unrouteAll();
+      opened.length = 0;
+      await page.route(/\/chunk-[^/]*\.js/, (route) => (opened.length ? route.continue() : route.fulfill({ status: 404 })));
+    };
+    const path = () => new URL(page.url()).pathname;
+
+    await page.goto(fullUrl('/pricing'));
+    await release();
+    const library = page.locator('a[href="/coding"]').locator('visible=true').first();
+    await context.setOffline(true);
+    await library.click();
+    await page.waitForTimeout(500);
+    expect(opened, 'without a connection the reader keeps the page').toEqual([]);
+    await context.setOffline(false);
+    await library.click();
+    await expect(page.getByTestId('coding-list-page')).toBeVisible();
+    expect(opened, 'a link').toEqual(['/coding']);
+
+    // A button asks the router without a link.
+    await release();
+    await page.getByTestId('coding-start-interview').click();
+    await expect(page.getByTestId('coding-detail-page')).toBeVisible();
+    expect(path()).toMatch(/^\/\w+\/(coding|debug)\//);
+    expect(opened, 'a button').toEqual([path()]);
+
+    // From guide to guide only the article is missing. Its loss once read as a guide that does not exist.
+    await page.goto(fullUrl('/guides/interview-blueprint/intro'));
+    await release();
+    const nextGuide = page.locator('fa-guide-shell a[href^="/guides/interview-blueprint/"]:not([href*="#"]):not([href$="/intro"])').locator('visible=true').first();
+    const guide = await nextGuide.getAttribute('href');
+    await nextGuide.click();
+    await expect.poll(path, 'the next guide').toBe(guide);
+    await expect(page.locator('fa-guide-shell h1')).toBeVisible();
+    expect(opened).toEqual([guide]);
+
+    // Back to a page that the tab showed before it was reloaded.
+    await page.goto(fullUrl('/incidents'));
+    await started();
+    await page.locator('main a[href^="/incidents/"]').locator('visible=true').first().click();
+    await expect(page).toHaveURL(/\/incidents\/[^/]+$/);
+    const incident = path();
+    await page.reload();
+    await release();
+    await page.goBack();
+    await expect.poll(() => opened, 'Back').toEqual(['/incidents']);
+    await expect(page.locator('main a[href^="/incidents/"]').first()).toBeVisible();
+    await page.goForward();
+    await expect.poll(path, 'the entry after it is still there').toBe(incident);
+    await context.close();
+  });
+
+  test('a tab that stayed open over a release still runs the tests and the checks of its task, every time', async ({ browser }) => {
+    test.setTimeout(90_000);
+    const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+    const page = await context.newPage();
+    const lose = (files: RegExp) => page.route(files, (route) => route.fulfill({ status: 404 }));
+
+    const worker = page.waitForEvent('requestfinished', (request) => /\/worker-[^/]*\.js$/.test(request.url()));
+    await page.goto(fullUrl('/javascript/coding/js-number-clamp'));
+    await worker;
+    // The worker's file waits in the browser's cache, which a route bypasses: only the chunks can be taken away here.
+    await lose(/\/chunk-[^/]*\.js/);
+    await page.getByTestId('js-run-tests').click();
+    await expect(page.getByTestId('js-results-panel')).toContainText(/0\/[2-9] passed/);
+
+    await page.unrouteAll();
+    await page.goto(fullUrl('/react/coding/react-counter'));
+    await expect(page.frameLocator('[data-testid="framework-preview-column"] iframe').locator('.value')).toHaveText('0');
+    await page.waitForLoadState('networkidle');
+    // The checks lose the worker that builds their document, and the page builds it itself.
+    await lose(/\/(chunk|worker)-[^/]*\.js/);
+    for (const press of ['first', 'second']) {
+      await page.getByTestId('framework-run-checks').click();
+      await expect(page.getByTestId('framework-check-result'), `${press} press`).toHaveCount(5, { timeout: 20_000 });
+    }
+    await context.close();
+  });
+
   test('what a reader does before the app runs is kept: a menu opens, a search filters, a section stays open, a form is sent once and never through the address', async ({ browser }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

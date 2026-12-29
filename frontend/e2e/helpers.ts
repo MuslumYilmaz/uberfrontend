@@ -20,6 +20,19 @@ export function boxesOverlap(a: Box, b: Box): boolean {
   return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 }
 
+/** Answers with these questions in place of a bank, in the files the browser reads: the list and one per question. */
+export async function serveQuestions(
+  page: Page,
+  tech: string,
+  kind: string,
+  questions: Array<{ id: string; [field: string]: unknown }>,
+) {
+  const serve = (file: string, body: unknown) => page.route(`**/questions/${tech}/${file}.json*`, (route) =>
+    route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) }));
+  await serve(`${kind}.list`, questions);
+  for (const question of questions) await serve(`${kind}/${question.id}`, question);
+}
+
 export async function waitForMonacoModel(page: Page, modelKeyPart: string) {
   await page.waitForFunction((needle: string) => {
     const monaco = (window as any).monaco;

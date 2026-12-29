@@ -1099,7 +1099,9 @@
   </ng-container>
   <ng-template #missingState>
     <div class="coding-detail-empty" *ngIf="loadState() === 'notFound'">
-      <div class="coding-detail-empty__text">Question not found.</div>
+      <div class="coding-detail-empty__text">
+        {{ allQuestions.length ? 'Question not found.' : 'This question did not load. Check your connection and reload the page.' }}
+      </div>
     </div>
   </ng-template>
 </ng-template>
