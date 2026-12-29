@@ -309,6 +309,11 @@ function extractOrderPayment(eventType, attrs) {
   };
 }
 
+// Refund events are sent for partial refunds too. Those leave the purchase as it is, like on Polar.
+function isPartialRefund(eventType, attrs) {
+  return eventType.includes('refund') && String(attrs?.status || '').toLowerCase() === 'partial_refund';
+}
+
 function resolveStatus(eventType, attrs, lifetime) {
   const normalized = String(eventType || '').toLowerCase();
   const statusRaw = String(attrs?.status || '').toLowerCase();
@@ -378,7 +383,8 @@ function normalizeLemonSqueezyEvent(body, rawBody) {
   const eventType = extractEventType(body);
   const attrs = body?.data?.attributes || {};
   const lifetime = isLifetimePurchase(attrs);
-  const shouldApplyEntitlement = !(isOrderCreatedEvent(eventType) && !lifetime);
+  const shouldApplyEntitlement = !(isOrderCreatedEvent(eventType) && !lifetime)
+    && !isPartialRefund(eventType, attrs);
   const status = shouldApplyEntitlement ? resolveStatus(eventType, attrs, lifetime) : 'none';
   const validUntilResult = resolveValidUntil(status, attrs);
   const startedAt = extractStartedAt(attrs);

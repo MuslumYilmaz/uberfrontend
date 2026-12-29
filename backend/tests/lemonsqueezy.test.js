@@ -84,6 +84,14 @@ describe('lemonsqueezy event normalization', () => {
     expect(out.entitlement.validUntil).toBeNull();
   });
 
+  test('a partial refund leaves the entitlement alone', () => {
+    const payload = {
+      meta: { event_name: 'order_refunded' },
+      data: { id: 'order_1', attributes: { user_email: 'buyer@example.com', status: 'partial_refund' } },
+    };
+    expect(normalizeLemonSqueezyEvent(payload, JSON.stringify(payload)).shouldApplyEntitlement).toBe(false);
+  });
+
   test('does not apply non-lifetime order created events', () => {
     const body = {
       meta: { event_name: 'order_created' },
