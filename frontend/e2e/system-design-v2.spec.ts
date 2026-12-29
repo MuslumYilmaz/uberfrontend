@@ -528,8 +528,11 @@ test.describe('System Design V2 acceptance', () => {
       await send.click();
       // It comes up in the lowest place, right above the toaster, and still has room for its buttons.
       await page.getByRole('button', { name: 'Send one that waits' }).click();
-      const waiting = page.locator('.toast', { hasText: 'Edit conflict' }).last();
-      await waiting.getByRole('button', { name: 'Undo' }).click();
+      const undo = page.locator('.toast', { hasText: 'Edit conflict' }).last().getByRole('button', { name: 'Undo' });
+      await expect(undo).toBeVisible();
+      // The card sways, and click() scrolls the story while it waits for the card to stand still. A reader just presses.
+      const place = (await undo.boundingBox())!;
+      await page.mouse.click(place.x + place.width / 2, place.y + place.height / 2);
       await expect(page.locator('.toast', { hasText: 'Edit undone' }).last()).toBeVisible();
 
       const width = await story.evaluate((dialog) => [dialog.scrollWidth, dialog.clientWidth]);

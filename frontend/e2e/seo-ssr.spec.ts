@@ -5064,8 +5064,11 @@ test.describe('seo-ssr', () => {
     page.on('request', (request) => {
       if (request.isNavigationRequest() && request.frame() === page.mainFrame()) opened.push(new URL(request.url()).pathname);
     });
+    // On a slow processor the network goes quiet before the app runs too, and the page would lose its own code.
+    const started = () => page.waitForFunction(() => (window as any).__faEarlyInput.live.includes(document.documentElement));
     /** Takes the files away that the tab has not loaded yet. A page from the server brings the new ones. */
     const release = async () => {
+      await started();
       await page.waitForLoadState('networkidle');
       await page.unrouteAll();
       opened.length = 0;
@@ -5104,7 +5107,7 @@ test.describe('seo-ssr', () => {
 
     // Back to a page that the tab showed before it was reloaded.
     await page.goto(fullUrl('/incidents'));
-    await page.waitForLoadState('networkidle');
+    await started();
     await page.locator('main a[href^="/incidents/"]').locator('visible=true').first().click();
     await expect(page).toHaveURL(/\/incidents\/[^/]+$/);
     const incident = path();
