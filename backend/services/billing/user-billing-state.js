@@ -1,4 +1,8 @@
-const { isProEntitlementActive } = require('./entitlements');
+const { isProEntitlementActive, toDateMs } = require('./entitlements');
+const { hasAccess, updateProPurchase } = require('./pro-purchases');
+
+// A charge is stored within moments of the period it pays for, not always after its start.
+const CHARGE_SLACK_MS = 60 * 1000;
 
 function ensureEntitlements(user) {
   user.entitlements = user.entitlements || {};
@@ -15,11 +19,11 @@ function ensureBillingProviders(user) {
   user.billing.providers = user.billing.providers || {};
 }
 
-function toDateMs(value) {
-  if (!value) return null;
-  const asDate = value instanceof Date ? value : new Date(value);
-  const ms = asDate.getTime();
-  return Number.isNaN(ms) ? null : ms;
+// Whether both times are known and the first lies before the second.
+function isBefore(time, limit, slackMs = 0) {
+  const timeMs = toDateMs(time);
+  const limitMs = toDateMs(limit);
+  return timeMs != null && limitMs != null && timeMs < limitMs - slackMs;
 }
 
 function pickLaterValidUntil(existingValue, incomingValue) {
@@ -37,14 +41,20 @@ function syncAccessTierFromEntitlements(user) {
   return isActive;
 }
 
+// For the providers whose events name no purchase (Gumroad, Stripe): the account has one purchase there, and every
+// event replaces what it gives.
+function replaceProPurchase(user, provider, entitlement) {
+  updateProPurchase(user, provider, {}, () => ({
+    status: entitlement?.status || 'none',
+    validUntil: entitlement?.validUntil || null,
+  }));
+}
+
 function applyNormalizedGumroadEventToUser(user, normalized, options = {}) {
   ensureEntitlements(user);
   ensureBillingProviders(user);
 
-  user.entitlements.pro = {
-    status: normalized.entitlement.status,
-    validUntil: normalized.entitlement.validUntil,
-  };
+  replaceProPurchase(user, 'gumroad', normalized.entitlement);
 
   const gumroadMeta = user.billing.providers.gumroad || {};
   if (normalized.saleId) gumroadMeta.saleId = normalized.saleId;
@@ -62,6 +72,45 @@ function applyNormalizedGumroadEventToUser(user, normalized, options = {}) {
 // Shared entitlement rules for the providers that bind events to a user id
 // (Lemon Squeezy, Polar): lifetime never drops except on a refund, the later
 // paid-through date wins, and a cancel without a date keeps the current one.
+// `existing` is the purchase the event is about, not the whole account.
+function mergeEntitlement(existing, incoming) {
+  if (existing.status === 'lifetime' && incoming.status !== 'lifetime') {
+    return { status: 'lifetime', validUntil: null };
+  }
+
+  let nextStatus = incoming.status;
+  let nextValidUntil = incoming.validUntil;
+  if (nextStatus === 'active' || nextStatus === 'cancelled') {
+    if (
+      nextStatus === 'cancelled' &&
+      existing.status === 'active' &&
+      isBefore(nextValidUntil, existing.validUntil)
+    ) {
+      nextStatus = 'active';
+    }
+    nextValidUntil = pickLaterValidUntil(existing.validUntil, nextValidUntil);
+  }
+
+  if (nextStatus === 'cancelled' && !nextValidUntil) return { status: 'none', validUntil: null };
+  return { status: nextStatus, validUntil: nextValidUntil };
+}
+
+// A full refund ends the purchase. The refund of an earlier charge leaves the period that runs now, which has a charge
+// of its own: after a renewal, or after a move to another plan.
+function refundPurchase(purchase, chargedAt, refundedAt) {
+  if (isBefore(chargedAt, purchase.periodStart, CHARGE_SLACK_MS)) {
+    return hasAccess(purchase) ? { validUntil: purchase.periodEnd || purchase.validUntil } : {};
+  }
+  return { status: 'none', validUntil: null, refundedAt };
+}
+
+// The provider keeps reporting a refunded period, for example when the subscription is cancelled at its end. That does
+// not give the period back. Only an active period that ends later has been paid again.
+function isPaidAgain(purchase, incoming) {
+  if (incoming.status !== 'active' || !incoming.validUntil) return false;
+  return !purchase.periodEnd || isBefore(purchase.periodEnd, incoming.validUntil);
+}
+
 function applyNormalizedProviderEventToUser(user, normalized, options = {}) {
   const provider = String(options.provider || '').trim();
   if (!provider) throw new TypeError('applyNormalizedProviderEventToUser requires options.provider');
@@ -72,42 +121,26 @@ function applyNormalizedProviderEventToUser(user, normalized, options = {}) {
   ensureEntitlements(user);
   ensureBillingProviders(user);
 
-  const existingPro = user.entitlements.pro || {};
-  let nextProStatus = normalized.entitlement.status;
-  let nextProValidUntil = normalized.entitlement.validUntil;
+  const incoming = normalized.entitlement;
+  const reference = normalized.purchase || {};
   const eventTypeLower = String(normalized.eventType || '').toLowerCase();
   const isRefundEvent = eventTypeLower.includes('refund') || eventTypeLower.includes('chargeback');
 
-  if (existingPro.status === 'lifetime' && nextProStatus !== 'lifetime' && !isRefundEvent) {
-    user.entitlements.pro = { status: 'lifetime', validUntil: null };
-  } else {
-    if (nextProStatus === 'active' || nextProStatus === 'cancelled') {
-      const mergedValidUntil = pickLaterValidUntil(existingPro.validUntil, nextProValidUntil);
-      const existingMs = toDateMs(existingPro.validUntil);
-      const incomingMs = toDateMs(nextProValidUntil);
-
-      if (
-        nextProStatus === 'cancelled' &&
-        existingPro.status === 'active' &&
-        existingMs != null &&
-        incomingMs != null &&
-        incomingMs < existingMs
-      ) {
-        nextProStatus = 'active';
-      }
-
-      nextProValidUntil = mergedValidUntil;
+  updateProPurchase(user, provider, reference, (purchase) => {
+    if (isRefundEvent) {
+      return refundPurchase(purchase, reference.chargedAt, options.eventReceivedAt || new Date());
     }
+    if (purchase.refundedAt && !isPaidAgain(purchase, incoming)) return {};
 
-    if (nextProStatus === 'cancelled' && !nextProValidUntil) {
-      user.entitlements.pro = { status: 'none', validUntil: null };
-    } else {
-      user.entitlements.pro = {
-        status: nextProStatus,
-        validUntil: nextProValidUntil,
-      };
-    }
-  }
+    const next = { ...mergeEntitlement(purchase, incoming), refundedAt: undefined };
+    // An event that comes late can still name the period before the one that runs now.
+    if (isBefore(reference.periodStart, purchase.periodStart)) return next;
+    return {
+      ...next,
+      periodStart: reference.periodStart || purchase.periodStart,
+      periodEnd: incoming.validUntil || purchase.periodEnd,
+    };
+  });
 
   const meta = user.billing.providers[provider] || {};
   if (normalized.customerId) meta.customerId = normalized.customerId;
@@ -140,5 +173,6 @@ module.exports = {
   applyNormalizedLemonSqueezyEventToUser,
   applyNormalizedPolarEventToUser,
   applyNormalizedProviderEventToUser,
+  replaceProPurchase,
   syncAccessTierFromEntitlements,
 };

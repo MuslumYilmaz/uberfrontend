@@ -1,5 +1,16 @@
 const mongoose = require('mongoose');
 
+const PurchaseReferenceSchema = new mongoose.Schema(
+  {
+    subscriptionId: { type: String },
+    orderId: { type: String },
+    lifetime: { type: Boolean },
+    periodStart: { type: Date },
+    chargedAt: { type: Date },
+  },
+  { _id: false }
+);
+
 const PendingEntitlementSchema = new mongoose.Schema(
   {
     provider: { type: String, enum: ['gumroad', 'lemonsqueezy', 'stripe', 'polar'], required: true },
@@ -23,6 +34,8 @@ const PendingEntitlementSchema = new mongoose.Schema(
     orderId: { type: String },
     subscriptionId: { type: String },
     customerId: { type: String },
+    // The purchase the event is about, for the providers that name it.
+    purchase: { type: PurchaseReferenceSchema, default: undefined },
     manageUrl: { type: String },
     payload: { type: Object },
     eventReceivedAt: { type: Date },

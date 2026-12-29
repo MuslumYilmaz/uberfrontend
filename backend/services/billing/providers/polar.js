@@ -360,6 +360,15 @@ function normalizePolarEvent(body, rawBody, options = {}) {
     lifetime,
     billingReason: lower(data?.billing_reason),
     orderPayment: family === 'order' ? extractOrderPayment(eventType, data) : null,
+    // The purchase the event is about (services/billing/pro-purchases.js). Every charge of a subscription is an order
+    // of its own, so an order names a purchase only when it was sold without one.
+    purchase: {
+      subscriptionId,
+      orderId: subscriptionId ? '' : orderId,
+      lifetime: family === 'order' && !subscriptionId,
+      periodStart: family === 'subscription' ? parseDateValue(data?.current_period_start) : null,
+      chargedAt: family === 'order' ? parseDateValue(data?.created_at) : null,
+    },
     entitlement: { status: entitlement.status, validUntil: entitlement.validUntil },
     shouldApplyEntitlement: entitlement.apply,
     eventTypeKnown: isEventTypeKnown(eventType),

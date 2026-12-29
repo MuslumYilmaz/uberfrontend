@@ -266,6 +266,24 @@ function isLifetimePurchase(attrs) {
   return rawName.includes('lifetime');
 }
 
+// The purchase an event is about (services/billing/pro-purchases.js). `data` is an order, a subscription, or for
+// subscription_payment_* the invoice of a subscription, so `data.id` means something else in each of them. An order
+// carries its product name in the first item; an invoice carries none.
+function extractPurchase(body, eventType) {
+  const attrs = body?.data?.attributes || {};
+  const objectId = firstNonEmpty([body?.data?.id]);
+  const isOrder = eventType.startsWith('order_');
+  const isSubscription = eventType.startsWith('subscription_') && !eventType.startsWith('subscription_payment_');
+  const productNames = [attrs, attrs.first_order_item || {}]
+    .flatMap((item) => [item.product_name, item.variant_name])
+    .filter(Boolean);
+  return {
+    subscriptionId: extractSubscriptionId(body) || (isSubscription ? objectId : ''),
+    orderId: isOrder ? objectId : firstNonEmpty([attrs.order_id]),
+    lifetime: productNames.length ? /lifetime/i.test(productNames.join(' ')) : undefined,
+  };
+}
+
 function isOrderCreatedEvent(eventType) {
   return String(eventType || '').toLowerCase() === 'order_created';
 }
@@ -409,6 +427,7 @@ function normalizeLemonSqueezyEvent(body, rawBody) {
     variantId: extractVariantId(body),
     productId: extractProductId(body),
     orderPayment,
+    purchase: extractPurchase(body, eventType),
     entitlement: { status, validUntil: validUntilResult.value },
     shouldApplyEntitlement,
     eventTypeKnown: isEventTypeKnown(eventType),

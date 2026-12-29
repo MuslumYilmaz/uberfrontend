@@ -319,14 +319,21 @@ describe('Polar webhook integration', () => {
   test('a partial refund keeps access and a full refund revokes it', async () => {
     const user = await seedUser();
     const customer = customerFor(user);
-    await post(buildEvent('subscription.updated', buildSubscription({ customer })), { webhookId: 'msg_sub_for_refund' });
-    const partial = await post(buildEvent('order.refunded', buildOrder({ customer, status: 'partially_refunded' })), { webhookId: 'msg_partial' });
+    const subscriptionId = uuid();
+    await post(buildEvent('subscription.updated', buildSubscription({ id: subscriptionId, customer })), { webhookId: 'msg_sub_for_refund' });
+    const partial = await post(
+      buildEvent('order.refunded', buildOrder({ customer, subscriptionId, status: 'partially_refunded' })),
+      { webhookId: 'msg_partial' }
+    );
     expect(partial.status).toBe(200);
     expect(partial.body).toEqual({ ok: true, ignored: true });
     let fresh = await User.findById(user._id).lean();
     expect(fresh.entitlements.pro.status).toBe('active');
 
-    const full = await post(buildEvent('order.refunded', buildOrder({ customer, status: 'refunded' })), { webhookId: 'msg_full' });
+    const full = await post(
+      buildEvent('order.refunded', buildOrder({ customer, subscriptionId, status: 'refunded' })),
+      { webhookId: 'msg_full' }
+    );
     expect(full.status).toBe(200);
     fresh = await User.findById(user._id).lean();
     expect(fresh.entitlements.pro.status).toBe('none');
