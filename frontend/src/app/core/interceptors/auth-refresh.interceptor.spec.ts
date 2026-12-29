@@ -1,5 +1,5 @@
 import { HttpBackend, HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
-import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClientTesting, HttpTestingController, TestRequest } from '@angular/common/http/testing';
 import { Provider } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
@@ -55,10 +55,78 @@ describe('authRefreshInterceptor', () => {
       { status: 401, statusText: 'Unauthorized' },
     );
 
-    await requestPromise;
+    const error = await requestPromise;
 
+    expect(error.status).toBe(401);
     expect(authority.state()).toBe('signed_out');
     expect(authority.hasSessionHint()).toBeFalse();
+  });
+
+  // Callers sign the user out on a 401, so a refresh that never got an answer about the session
+  // must not reach them as one.
+  for (const { name, status, settle } of [
+    {
+      name: 'is lost',
+      status: 0,
+      settle: (refresh: TestRequest) => refresh.error(new ProgressEvent('error')),
+    },
+    {
+      name: 'answers 503',
+      status: 503,
+      settle: (refresh: TestRequest) => refresh.flush(null, { status: 503, statusText: 'Service Unavailable' }),
+    },
+    {
+      name: 'is throttled',
+      status: 429,
+      settle: (refresh: TestRequest) => refresh.flush(
+        { error: 'Too many requests' },
+        { status: 429, statusText: 'Too Many Requests' },
+      ),
+    },
+  ]) {
+    it(`keeps the session when the refresh ${name}, and the next request recovers`, async () => {
+      authority.noteSessionHintPresent();
+      const signOut = spyOn(authority, 'forceSignOut').and.callThrough();
+
+      const failed = firstValueFrom(http.get(apiUrl('/profile'))).catch((error) => error);
+      httpMock.expectOne(apiUrl('/profile')).flush(
+        { code: 'AUTH_INVALID', error: 'Invalid or expired token' },
+        { status: 401, statusText: 'Unauthorized' },
+      );
+      settle(httpMock.expectOne(apiUrl('/auth/refresh')));
+
+      expect((await failed).status).toBe(status);
+      expect(signOut).not.toHaveBeenCalled();
+      expect(authority.hasSessionHint()).toBeTrue();
+
+      const recovered = firstValueFrom(http.get(apiUrl('/profile')));
+      httpMock.expectOne(apiUrl('/profile')).flush(
+        { code: 'AUTH_INVALID', error: 'Invalid or expired token' },
+        { status: 401, statusText: 'Unauthorized' },
+      );
+      httpMock.expectOne(apiUrl('/auth/refresh')).flush({ ok: true });
+      httpMock.expectOne(apiUrl('/profile')).flush({ page: 'profile' });
+
+      expect(await recovered).toEqual(jasmine.objectContaining({ page: 'profile' }));
+    });
+  }
+
+  it('reports the error of the retried request, not the expired token that led to it', async () => {
+    authority.noteSessionHintPresent();
+
+    const failed = firstValueFrom(http.post(apiUrl('/auth/change-password'), {})).catch((error) => error);
+    httpMock.expectOne(apiUrl('/auth/change-password')).flush(
+      { code: 'AUTH_INVALID', error: 'Invalid or expired token' },
+      { status: 401, statusText: 'Unauthorized' },
+    );
+    httpMock.expectOne(apiUrl('/auth/refresh')).flush({ ok: true });
+    httpMock.expectOne(apiUrl('/auth/change-password')).flush(
+      { error: 'Invalid current password' },
+      { status: 401, statusText: 'Unauthorized' },
+    );
+
+    expect((await failed).error).toEqual({ error: 'Invalid current password' });
+    expect(authority.hasSessionHint()).toBeTrue();
   });
 
   it('deduplicates concurrent refresh attempts and retries waiting requests', async () => {
