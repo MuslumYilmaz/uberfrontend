@@ -1,0 +1,160 @@
+{
+  "contentId": "js-typescript-utility-types",
+  "tech": "javascript",
+  "query": "typescript utility types",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true
+  },
+  "competitors": [
+    {
+      "label": "TypeScript handbook: Utility Types",
+      "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+      "category": "canonical_docs",
+      "selectionReason": "The primary source for every built-in utility type. The page could not be opened from the session, so this comparison rests on the parts that a web search shows and on lib.es5.d.ts of TypeScript 5.9.3, which was read.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "theirs",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The handbook has an example for every built-in type, also for constructors and for this, so actionableExamples goes to the handbook. Each of its examples stands alone. Our page takes one lamp through a form, a patch, the props of a wrapper and a map of modes, and then shows four cases in which the built-in types let a mistake through.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A settings page shows a lamp and sends the changes to the server",
+          "If the lamp gets a fourth mode, the same error appears at every"
+        ],
+        "followUpConfusion": [
+          "It is there only because it makes the type distributive.",
+          "As a rule, TypeScript looks for extra fields only in an object that is written on the spot.",
+          "The spread writes"
+        ]
+      },
+      "theirStrengths": [
+        "Covers all built-in types, also InstanceType, ConstructorParameters and the ones that work on texts.",
+        "Names the TypeScript version in which each type appeared."
+      ],
+      "theirGaps": [
+        "The parts that the search shows give the result of each type, not the definition by hand.",
+        "No short answer that a candidate can say aloud."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "One use for Partial: an update function takes an object and some of its fields. Most other examples show a type and its result."
+        ],
+        "actionableExamples": [
+          "One small example for each type with the resulting type below it, and the version of its release."
+        ],
+        "followUpConfusion": [
+          "The parts that the search shows do not warn about a wrong name in Omit, or about Omit on a union."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a short table with the types that the page leaves out, such as InstanceType and ConstructorParameters, if readers look for them."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: TypeScript Utility Types",
+      "url": "https://www.geeksforgeeks.org/typescript/typescript-utility-types/",
+      "category": "tutorial_reference",
+      "selectionReason": "A tutorial with the same title as the query. Read in full on 2026-12-29.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Each type gets a syntax line, a short program and its output, which is as easy to try as our blocks, so actionableExamples is a tie. The programs have no connection to an app, and the page has two sentences on limits. Our page says where each group belongs in a frontend and explains why the types miss a mistake.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "fits a change that holds only some fields, such as the body of a",
+          "A settings page shows a lamp and sends the changes to the server"
+        ],
+        "followUpConfusion": [
+          "**Exclude or Omit?** If you mix them up, the compiler may not warn you.",
+          "**You can get around it.**",
+          "It only changes the type."
+        ]
+      },
+      "theirStrengths": [
+        "Every type has a complete small program and the text that it prints.",
+        "Says that Exclude works on unions and that Readonly does not reach nested objects."
+      ],
+      "theirGaps": [
+        "No definition by hand for any type.",
+        "Leaves out Extract, NonNullable, ReturnType and Awaited."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A person, a list of fruits and an order status, each used once in a short program."
+        ],
+        "actionableExamples": [
+          "Eight types, each with its syntax, a program of a few lines and the output."
+        ],
+        "followUpConfusion": [
+          "One sentence that Readonly is not deep and one that Exclude is for unions. Nothing on a wrong name in Omit, on unions or on undefined."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Offer the blocks in an editor that runs in the browser, so that a reader can change the lamp and see the new type."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: TypeScript Interview Questions for Senior Frontend Developers",
+      "url": "https://www.greatfrontend.com/blog/typescript-interview-questions-for-senior-frontend-developers",
+      "category": "interview_prep",
+      "selectionReason": "The guide has a task to write a pick helper and an example that joins Pick and Partial. The page could not be opened from the session, so this comparison rests on the parts that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Our page writes twelve types by hand with the result of each, and it answers what an interviewer asks next about them: four cases in which the built-in types let a mistake through, one trap in a hand-written Pick and four short follow-ups. In the parts that the search shows, the guide compares a strong and a weak answer for one task and moves on to other topics. Its patch with only a few allowed fields is as good a use as ours, so realWorldUseCases is a tie. On the first reading, followUpConfusion was a tie. It was changed to ours after the check had asked for two wins.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Read the first line like this: for each name",
+          "Read it from the inside."
+        ],
+        "followUpConfusion": [
+          "The next four sections show what these types do not catch.",
+          "Because of the arguments.",
+          "Take them out and put them back as optional ones:"
+        ]
+      },
+      "theirStrengths": [
+        "Compares a strong and a weak answer for the same task.",
+        "Joins Pick and Partial so that a request can change only a few named fields."
+      ],
+      "theirGaps": [
+        "Utility types are one topic among many in the parts that the search shows.",
+        "The parts that the search shows do not explain why Omit loses fields of a union."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A request that updates only named fields of an object, built from Pick and Partial."
+        ],
+        "actionableExamples": [
+          "One task: write a generic pick helper that accepts only keys of the object and returns only those."
+        ],
+        "followUpConfusion": [
+          "Says that a weak answer uses loose lists of strings and Partial, and that a strong one keeps the exact keys."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Show the patch for two named fields in the code of the example too, not only in a sentence."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

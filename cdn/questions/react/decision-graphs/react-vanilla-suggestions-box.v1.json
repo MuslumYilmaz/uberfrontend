@@ -1,0 +1,109 @@
+{
+  "questionId": "react-vanilla-suggestions-box",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import { findPlants } from './library';\nimport { PAUSE } from './searchBox';\n\n/** What the page knows about one text. */\ninterface Known {\n  names: string[];\n  more: boolean; // true: the library has names for this text that are not here yet\n}\n\n/** The name in three pieces. The middle one is a <mark> with the first place where the text stands. */\nfunction markText(name: string, text: string): (string | Node)[] {\n  const start = name.toLowerCase().indexOf(text);\n  const end = start + text.length;\n  const mark = document.createElement('mark');\n  mark.textContent = name.slice(start, end);\n  return [name.slice(0, start), mark, name.slice(end)];\n}\n\n/** Makes the search box work. The page calls this function once. */\nexport function setUpSearch(box: HTMLElement): void {\n  const field = box.querySelector<HTMLInputElement>('.field')!;\n  const line = box.querySelector<HTMLElement>('.line')!;\n  const list = box.querySelector<HTMLElement>('.list')!;\n\n  const memory = new Map<string, Known>();\n  let text = ''; // what the list is about, without outer spaces and capital letters\n  let active = -1; // the place of the active entry in the list, or -1\n  let timer: number | undefined;\n  let request: AbortController | null = null; // the one on its way\n\n  /** Leaves the text so far. After this, nothing that was planned or sent can change the page. */\n  function stop() {\n    window.clearTimeout(timer);\n    request?.abort();\n    request = null;\n    active = -1;\n    list.scrollTop = 0; // now, and not when the list opens again: a closed list cannot be scrolled\n  }\n\n  function endSearch() {\n    stop();\n    show([]);\n  }\n\n  /** The text in the field has changed. */\n  function search() {\n    stop();\n    text = field.value.trim().toLowerCase();\n    const known = recall();\n    if (!text) endSearch();\n    else if (known) showKnown(known);\n    else {\n      show([], '', 'Looking for plants');\n      timer = window.setTimeout(ask, PAUSE);\n    }\n  }\n\n  /** What the page can say about the text without the library, or undefined. */\n  function recall(): Known | undefined {\n    for (let length = text.length - 1; length > 0; length -= 1) {\n      const shorter = memory.get(text.slice(0, length));\n      // A plant for the longer text is a plant for the shorter one too, so nothing is missing in a complete answer.\n      if (shorter && !shorter.more) {\n        return { names: shorter.names.filter((name) => name.toLowerCase().includes(text)), more: false };\n      }\n    }\n    return memory.get(text);\n  }\n\n  /** Asks for the names that come after the known ones: the first part, or the next one. */\n  async function ask() {\n    const asked = text;\n    const names = memory.get(asked)?.names ?? [];\n    const { signal } = (request = new AbortController());\n    show(names, names.length ? 'Show more' : '', 'Looking for plants');\n    const answer = await findPlants(asked, names.length, signal).catch(() => null);\n    if (signal.aborted) return; // nobody waits for this any more, whether it is an answer or an error\n    request = null;\n    if (!answer) {\n      show(names, 'Try again', 'The library does not answer');\n      return;\n    }\n    const known = { names: [...names, ...answer.names], more: answer.more };\n    memory.set(asked, known);\n    showKnown(known);\n  }\n\n  function showKnown({ names, more }: Known) {\n    show(names, more ? 'Show more' : '', names.length ? '' : 'No plant with this name');\n  }\n\n  /** Draws the names, the entry that comes after them, and the message. Without entries the list is closed. */\n  function show(names: string[], action = '', message = '') {\n    const entries = names.map((name) => makeEntry(markText(name, text), () => choose(name)));\n    if (action) {\n      const last = makeEntry([action], () => { if (!request) ask(); });\n      last.className = 'action';\n      entries.push(last);\n    }\n    entries.forEach((entry, place) => { entry.id = `plant-${place}`; });\n    list.replaceChildren(...entries);\n    list.hidden = !entries.length;\n    field.setAttribute('aria-expanded', String(!list.hidden));\n    if (line.textContent !== message) line.textContent = message; // so the same message is not read out twice\n    activate(active);\n  }\n\n  function makeEntry(content: (string | Node)[], use: () => void) {\n    const entry = document.createElement('li');\n    entry.setAttribute('role', 'option');\n    entry.append(...content);\n    entry.addEventListener('click', use);\n    return entry;\n  }\n\n  /** Makes the entry at this place the active one. When there is none at this place, no entry is active. */\n  function activate(place: number) {\n    const entry = list.children[place];\n    active = entry ? place : -1;\n    for (const each of Array.from(list.children)) each.setAttribute('aria-selected', String(each === entry));\n    if (entry) field.setAttribute('aria-activedescendant', entry.id);\n    else field.removeAttribute('aria-activedescendant');\n  }\n\n  /** Makes the active entry one place up or down, but never past an end of the list, and brings it into sight. */\n  function move(step: number) {\n    activate(Math.max(0, Math.min(active + step, list.children.length - 1)));\n    list.children[active].scrollIntoView({ block: 'nearest' });\n  }\n\n  function choose(name: string) {\n    field.value = name;\n    endSearch();\n  }\n\n  function pressKey(event: KeyboardEvent) {\n    if (event.key === 'Escape') endSearch();\n    if (list.hidden) return; // the keys do here what they do in every field\n    if (event.key === 'ArrowDown') move(1);\n    else if (event.key === 'ArrowUp') move(-1);\n    else if (event.key === 'Enter') list.querySelector<HTMLElement>('[aria-selected=\"true\"]')?.click();\n    else return;\n    event.preventDefault();\n  }\n\n  field.addEventListener('input', search);\n  field.addEventListener('keydown', pressKey);\n  field.addEventListener('blur', endSearch);\n  // A press takes the focus out of the field, and the blur would close the list before the click arrives.\n  list.addEventListener('mousedown', (event) => event.preventDefault());\n}\n",
+      "nodes": [
+        {
+          "id": "n1-stop",
+          "title": "One function ends all waiting",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 35,
+            "snippet": "window.clearTimeout(timer);\n    request?.abort();\n    request = null;"
+          },
+          "why": "The page waits for one of two things: for the typing to stop, or for the library. A new text, an empty field, a choice, `Escape` and a lost focus all make this waiting pointless. They all come through here, so none of them can forget the timer or the request.",
+          "alternative": "Give every search a number, and throw an answer away when its number is not the newest.",
+          "tradeoff": "It works with a library that cannot cancel anything. But the old requests run to their end, and a server does work that nobody needs. Here the list of requests would say `answered` and not `cancelled`."
+        },
+        {
+          "id": "n2-recall",
+          "title": "A complete answer for a shorter text is enough",
+          "anchor": {
+            "lineStart": 63,
+            "lineEnd": 63,
+            "snippet": "if (shorter && !shorter.more) {"
+          },
+          "why": "A plant with `rosem` in its name also has `rose` in it. So a complete answer for `rose` has every name for `rosem`. `more` decides this, and not the number of names. Without the second half of the condition, the page would filter five names and leave out the others.",
+          "alternative": "Look only for the same text, and ask the library for everything else.",
+          "tradeoff": "This is shorter, and it is right for every library. This page can do more, because it knows the rule by which names match: the text stands anywhere in the name. When only the server knows the rule, stay with the same text."
+        },
+        {
+          "id": "n3-next-part",
+          "title": "The number of known names is the next start",
+          "anchor": {
+            "lineStart": 76,
+            "lineEnd": 76,
+            "snippet": "const answer = await findPlants(asked, names.length, signal).catch(() => null);"
+          },
+          "why": "For a new text there are no names yet, so this asks for the first part. After five names it asks from the sixth one on. After a failure the memory has not changed, so the same line sends the same request again.",
+          "alternative": "Count the parts in a variable of their own, and set it back with every new text.",
+          "tradeoff": "Some servers want the number of a page. But then two things have to agree, the counter and the names. A failure or a cancelled request between them is enough to skip a part."
+        },
+        {
+          "id": "n4-aborted",
+          "title": "Cancelled is not failed",
+          "anchor": {
+            "lineStart": 77,
+            "lineEnd": 77,
+            "snippet": "if (signal.aborted) return; // nobody waits for this any more, whether it is an answer or an error"
+          },
+          "why": "The page has cancelled the request because something else is on the screen already, so there is nothing to draw. This library then rejects the promise at once, and that is no failure. Another library may not look at the signal, and its answer comes late. The line stops both. Each request has its own controller, so it asks about exactly this request.",
+          "alternative": "Look at the error in a `catch`: `error.name === 'AbortError'`.",
+          "tradeoff": "It is enough when every request is a `fetch` with its signal. It does not see a late answer from a library that ignores the signal. The name also depends on who made the error, because `abort()` can be called with a reason of its own."
+        },
+        {
+          "id": "n5-show",
+          "title": "Draw everything again",
+          "anchor": {
+            "lineStart": 101,
+            "lineEnd": 101,
+            "snippet": "list.replaceChildren(...entries);"
+          },
+          "why": "The old entries go and the new ones come in one step, so an old name can never stay behind. The list keeps its scroll position, because the browser does not lay out the page in between.",
+          "alternative": "Append only the new names, and remove the last entry.",
+          "tradeoff": "It is less work for a list with thousands of entries, and an entry stays the same element while somebody presses the mouse button on it. In return, every case needs its own steps: a new text, the next part, a failure, a second try. The line here has a price too. When the next part arrives between the press and the release, the pressed entry is gone, and this click is lost."
+        },
+        {
+          "id": "n6-active",
+          "title": "The active entry is a place in the list",
+          "anchor": {
+            "lineStart": 119,
+            "lineEnd": 119,
+            "snippet": "active = entry ? place : -1;"
+          },
+          "why": "When the next part comes, the place stays the same. `Show more` was there, and now it is the first new name. That is where somebody who loads more wants to go on. When the list gets shorter or closes, there is no entry at this place, and none is active.",
+          "alternative": "Remember the text of the active entry and look for it again after every drawing.",
+          "tradeoff": "It is better when names can come in above the active entry. For the entry `Show more` it needs a rule of its own, because this entry is gone after the click."
+        },
+        {
+          "id": "n7-enter",
+          "title": "Enter clicks the active entry",
+          "anchor": {
+            "lineStart": 141,
+            "lineEnd": 141,
+            "snippet": "else if (event.key === 'Enter') list.querySelector<HTMLElement>('[aria-selected=\"true\"]')?.click();"
+          },
+          "why": "What an entry does stands in one place: a name goes into the field, and the last entry asks for more. Without an active entry nothing is found, and the `?.` leaves it at that.",
+          "alternative": "Call a function `use(active)`, and let the click call it too.",
+          "tradeoff": "It does not need the page to find the entry, so it is easier to test alone. The function then has to find out by itself whether the place belongs to a name or to the last entry."
+        },
+        {
+          "id": "n8-mousedown",
+          "title": "The press leaves the focus alone",
+          "anchor": {
+            "lineStart": 150,
+            "lineEnd": 150,
+            "snippet": "list.addEventListener('mousedown', (event) => event.preventDefault());"
+          },
+          "why": "The focus moves when the button goes down, and the click comes when it goes up. Without this line, the `blur` in between closes the list, and there is nothing left to click on. The line stops the change of the focus and the selection of text. The click still comes.",
+          "alternative": "Choose the name with `mousedown`, before the focus moves.",
+          "tradeoff": "It is one listener less. But people can then no longer take a press back by moving away before they let go, and the accessibility guidelines ask for that (WCAG 2.5.2). `Enter` needs a way of its own as well."
+        }
+      ]
+    }
+  }
+}

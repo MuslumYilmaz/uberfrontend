@@ -1,0 +1,56 @@
+// Wrong: keeps the week of every stop in an object and returns its keys, which puts names such as 42 in the order of the numbers
+// Fails: works with any names
+function closingOrder(stops) {
+  const n = stops.length;
+  const lowest = stops.map(() => Array(n).fill(0));
+  const split = stops.map(() => Array(n).fill(0));
+  for (let length = 2; length < n; length += 1) {
+    for (let left = 0; left + length < n; left += 1) {
+      const right = left + length;
+      const distance = stops[right].km - stops[left].km;
+      let best = Infinity;
+      for (let k = left + 1; k < right; k += 1) {
+        const sum = lowest[left][k] + lowest[k][right] + stops[k].passengers * distance;
+        if (sum < best) {
+          best = sum;
+          split[left][right] = k;
+        }
+      }
+      lowest[left][right] = best;
+    }
+  }
+  const weekOf = {};
+  const add = (left, right) => {
+    if (right - left < 2) return;
+    const k = split[left][right];
+    add(left, k);
+    add(k, right);
+    weekOf[stops[k].name] = Object.keys(weekOf).length + 1;
+  };
+  add(0, n - 1);
+  return Object.keys(weekOf);
+}
+
+function daysToPlay(coins, rest) {
+  // best[day]: the largest sum for the days from 1 to day. best[0] is 0: a plan without any day.
+  const best = [0];
+  for (let day = 1; day <= coins.length; day += 1) {
+    const before = Math.max(0, day - 1 - rest); // the last day that leaves enough rest
+    best[day] = Math.max(best[day - 1], best[before] + coins[day - 1]);
+  }
+
+  const days = [];
+  let day = coins.length;
+  while (day > 0) {
+    if (best[day] === best[day - 1]) {
+      day -= 1; // the sum is the same without this day, so it stays free
+    } else {
+      days.push(day);
+      day -= 1 + rest;
+    }
+  }
+  return days.reverse();
+}
+
+const city = { closingOrder, daysToPlay };
+export default city;

@@ -6240,7 +6240,8 @@
     "difficulty": "intermediate",
     "importance": 4,
     "companies": [
-      "capital-one"
+      "capital-one",
+      "epam"
     ],
     "description": "Template-driven forms fit small, mostly static Angular forms. Reactive Forms scale better when dynamic controls, cross-field or async validation, explicit state transitions, or isolated tests become requirements. Stable Signal Forms are a production option in Angular 22 for new signal-first apps, but they are a separate architecture choice rather than the primary answer to this comparison.",
     "answer": {
@@ -7914,6 +7915,9 @@
       "architecture",
       "basics"
     ],
+    "companies": [
+      "epam"
+    ],
     "updatedAt": "2026-04-19",
     "seo": {
       "title": "NgRx Store vs component state: shared state boundaries and cost",
@@ -8577,6 +8581,281 @@
       "readerPromise": "You can ship a Prism directive that hydrates cleanly and stays XSS-safe, explain why the naive versions break, and choose between client, skip-hydration and build-time highlighting by their measured costs.",
       "uniqueAngle": "Every failure mode on the page was reproduced with Angular 21.2.25 and Prism 1.30.0 in a real server render followed by hydration in Chromium, including dev NG0500 versus silent production staleness, Prism's automatic pass racing hydration, and the layout shift from the pre class.",
       "factCheckedAt": "2026-12-08",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "angular-testing-strategy",
+    "title": "How do you test an Angular app: what to test, and with which tool?",
+    "description": "Use the smallest test that can still show the fault: a plain function call for a rule, TestBed for a component, the real routes for a link, and a real browser for what only a browser does.",
+    "type": "trivia",
+    "technology": "angular",
+    "difficulty": "intermediate",
+    "tags": [
+      "testing",
+      "components",
+      "http",
+      "routing",
+      "mocking",
+      "e2e",
+      "signals",
+      "best-practices"
+    ],
+    "importance": 4,
+    "companies": [
+      "epam"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n\"I use the smallest test that can still show the fault. Rules go into plain functions, and I test those without Angular. A component I test with `TestBed`, through what it shows: I look for the text that a user sees, and I click what a user clicks. My own code stays real, and `HttpTestingController` answers in place of the server. For the way from one page to the next, I use the real routes and `RouterTestingHarness`. A few whole paths, such as signing in and paying, run in a real browser.\n\nIn an app without tests, I start with those few paths. After that, every bug gets a test before it gets a fix.\""
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Which test for which code</strong>\n\nThe table starts with the cheapest test."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Tool",
+            "Good for",
+            "Does not show"
+          ],
+          "rows": [
+            [
+              "No `TestBed`: call the function or the pipe",
+              "Rules, such as prices, dates and filters",
+              "Whether any page uses the rule"
+            ],
+            [
+              "`TestBed` with a component",
+              "What a user sees and clicks: lists, forms, error texts",
+              "Other pages, and the real server. Without a real browser, also sizes and layout"
+            ],
+            [
+              "`HttpTestingController`",
+              "The address and body of a request, and what the app does with an answer or an error 500",
+              "Whether the real server answers like this"
+            ],
+            [
+              "Component harness, a helper class based on Angular CDK",
+              "A component that many tests use, such as a date field. The tests call a class and do not know the HTML",
+              "Other pages, and the real server"
+            ],
+            [
+              "`RouterTestingHarness`",
+              "The way from one page to the next: links inside the page, parameters, and guards, which can refuse a page",
+              "The menu around the page. Whether the server answers when someone opens the inner address directly"
+            ],
+            [
+              "End-to-end test, for example with Playwright",
+              "The built app in a real browser: sign in, pay",
+              "Which line is wrong. With a real server, rare errors are also hard to cause"
+            ]
+          ],
+          "caption": "All rows between the first and the last use TestBed.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Angular component testing: one worked example</strong>\n\nA garden club has a page with vegetables. You move a slider to a month, and the page lists what you can plant. Each name links to a page of its own. The rule stands in its own file. The code needs Angular 19 or later."
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// can-plant.ts\nexport interface Vegetable {\n  id: number;\n  name: string;\n  from: number; // first month for planting, 1 to 12\n  to: number; // last month\n}\n\nexport function canPlant({ from, to }: Vegetable, month: number): boolean {\n  if (from > to) return month >= from || month <= to; // past New Year\n  return month >= from && month <= to;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The component loads the vegetables through a small service and keeps them in signals:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// vegetable-api.ts\nimport { HttpClient } from '@angular/common/http';\nimport { inject, Injectable } from '@angular/core';\nimport { Vegetable } from './can-plant';\n\n@Injectable({ providedIn: 'root' })\nexport class VegetableApi {\n  private readonly http = inject(HttpClient);\n\n  load() {\n    return this.http.get<Vegetable[]>('/api/vegetables');\n  }\n}\n\n// planting-calendar.ts\nimport { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';\nimport { takeUntilDestroyed } from '@angular/core/rxjs-interop';\nimport { RouterLink } from '@angular/router';\nimport { canPlant, Vegetable } from './can-plant';\nimport { VegetableApi } from './vegetable-api';\n\n@Component({\n  selector: 'app-planting-calendar',\n  imports: [RouterLink],\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <label>\n      Month\n      <input #box type=\"range\" min=\"1\" max=\"12\" value=\"1\" (input)=\"month.set(+box.value)\" />\n    </label>\n    {{ month() }}\n    @if (failed()) {\n      <p role=\"alert\">We could not load the vegetables.</p>\n    }\n    <ul>\n      @for (vegetable of shown(); track vegetable.id) {\n        <li><a [routerLink]=\"['/vegetables', vegetable.id]\">{{ vegetable.name }}</a></li>\n      }\n    </ul>\n  `,\n})\nexport class PlantingCalendar {\n  protected readonly month = signal(1);\n  protected readonly failed = signal(false);\n  private readonly all = signal<Vegetable[]>([]);\n  protected readonly shown = computed(() => this.all().filter((v) => canPlant(v, this.month())));\n\n  constructor() {\n    inject(VegetableApi).load().pipe(takeUntilDestroyed()).subscribe({\n      next: (list) => this.all.set(list),\n      error: () => this.failed.set(true),\n    });\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The rule gets a plain test. The component gets a test that uses its page, with a made-up answer from the server:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// can-plant.spec.ts\nimport { canPlant, Vegetable } from './can-plant';\n\ndescribe('canPlant', () => {\n  const year = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];\n  const months = (vegetable: Vegetable) => year.filter((m) => canPlant(vegetable, m)).join(' ');\n\n  it('stays inside one year', () => {\n    expect(months({ id: 2, name: 'Carrots', from: 3, to: 6 })).toBe('3 4 5 6');\n  });\n\n  it('goes past the end of the year', () => {\n    expect(months({ id: 1, name: 'Garlic', from: 10, to: 2 })).toBe('1 2 10 11 12');\n  });\n});\n\n// planting-calendar.spec.ts\nimport { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { ComponentFixture, TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { PlantingCalendar } from './planting-calendar';\n\ndescribe('PlantingCalendar', () => {\n  let http: HttpTestingController;\n  let fixture: ComponentFixture<PlantingCalendar>;\n  let page: HTMLElement;\n\n  beforeEach(() => {\n    TestBed.configureTestingModule({\n      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],\n    });\n    http = TestBed.inject(HttpTestingController);\n    fixture = TestBed.createComponent(PlantingCalendar);\n    fixture.autoDetectChanges(); // needed only with zone.js\n    page = fixture.nativeElement;\n  });\n\n  afterEach(() => http.verify());\n\n  // the texts of all rows, as one text\n  const names = () => Array.from(page.querySelectorAll('li'), (row) => row.textContent).join(', ');\n\n  it('shows what you can plant in the chosen month', async () => {\n    http.expectOne('/api/vegetables').flush([\n      { id: 1, name: 'Garlic', from: 10, to: 2 },\n      { id: 2, name: 'Carrots', from: 3, to: 6 },\n    ]);\n    await fixture.whenStable();\n    expect(names()).toBe('Garlic');\n\n    const month = page.querySelector<HTMLInputElement>('label input')!;\n    month.value = '3';\n    month.dispatchEvent(new Event('input'));\n    await fixture.whenStable();\n    expect(names()).toBe('Carrots');\n  });\n\n  it('tells the user when the list does not load', async () => {\n    http.expectOne('/api/vegetables').flush('', { status: 500, statusText: 'Server Error' });\n    await fixture.whenStable();\n    expect(page.querySelector('[role=alert]')?.textContent).toContain('could not load');\n  });\n});"
+        },
+        {
+          "type": "text",
+          "text": "- **The test knows the page, not the class.** It looks for a field inside a label, for rows and for the role `alert`. The signals are `protected`, so `componentInstance.month` in a test does not even compile.\n- **Fake server, no routes.** `VegetableApi` and `canPlant` are real. The links only need some router, so `provideRouter([])` is enough.\n- **`expectOne` finds the request, `flush` answers it.** `expectOne` fails if there is no request to this address, or more than one. Then the test waits for the page.\n- **The test moves the slider as a browser does.** It sets the value and sends the event `input`.\n- **`verify()` finds requests that nobody planned.** If the component also saves a visit, the test fails with `Expected no open requests, found 1: POST /api/visits`.\n\nAll four tests pass. Then a colleague finds the first line of `canPlant` odd and deletes it. Two tests fail:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "canPlant goes past the end of the year FAILED\n  Expected '' to be '1 2 10 11 12'.\nPlantingCalendar shows what you can plant in the chosen month FAILED\n  Expected '' to be 'Garlic'.\nExecuted 4 of 4 (2 FAILED)"
+        },
+        {
+          "type": "text",
+          "text": "The first message names the broken rule. The second one says what is gone from the page: garlic in January. So put the many cases of a rule into cheap tests, and one or two into a test with the page.\n\nYou can also test the service alone. It calls `inject()`, so `new VegetableApi()` in a test throws the error NG0203. `TestBed.inject(VegetableApi)` gives you the service. Add the HTTP providers from this example, so that no real request goes out.\n\nTwo texts are missing in the calendar: one while the list loads, and one when nothing fits the month. A real app needs both, with tests.\n\nWe ran the tests with Angular 21.2.25, in Karma with zone.js and in Vitest without it. In Vitest, they also passed with the packages of Angular 22.3.4. The output above is from Karma, without the lines about files, browser and time."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>From one page to the next</strong>\n\nA component test alone cannot tell whether a link leads anywhere. This test uses the routes of the app, clicks the link and reads the next page:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// vegetable-page.ts\nimport { ChangeDetectionStrategy, Component, inject } from '@angular/core';\nimport { ActivatedRoute } from '@angular/router';\n\n@Component({\n  selector: 'app-vegetable-page',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<h1>Vegetable {{ id }}</h1>`,\n})\nexport class VegetablePage {\n  // read once: fine as long as no link leads from one vegetable to the next\n  protected readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');\n}\n\n// app.routes.ts\nimport { Routes } from '@angular/router';\nimport { PlantingCalendar } from './planting-calendar';\nimport { VegetablePage } from './vegetable-page';\n\nexport const routes: Routes = [\n  { path: '', component: PlantingCalendar },\n  { path: 'vegetables/:id', component: VegetablePage },\n];\n\n// app.routes.spec.ts\nimport { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { RouterTestingHarness } from '@angular/router/testing';\nimport { routes } from './app.routes';\n\nit('opens the page of a vegetable from the calendar', async () => {\n  TestBed.configureTestingModule({\n    providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],\n  });\n  const harness = await RouterTestingHarness.create('/');\n  harness.fixture.autoDetectChanges(); // needed only with zone.js\n  const http = TestBed.inject(HttpTestingController);\n  http.expectOne('/api/vegetables').flush([{ id: 7, name: 'Garlic', from: 10, to: 2 }]);\n  await harness.fixture.whenStable();\n\n  harness.routeNativeElement!.querySelector('a')!.click();\n  await harness.fixture.whenStable();\n  expect(harness.routeNativeElement!.querySelector('h1')!.textContent).toBe('Vegetable 7');\n  http.verify();\n});"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock'></i> <strong>Waiting: whenStable, detectChanges and fakeAsync</strong>\n\nAngular updates the page a moment after your code has run, so a test has to wait.\n\n- `await fixture.whenStable()` waits until Angular has finished the work that it knows about.\n- `fixture.detectChanges()` updates the page at once.\n\nBoth work differently with **zone.js**, the library that tells Angular about clicks, timers and answers. Since Angular 21, new projects work without it."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "In the test",
+            "With zone.js",
+            "Without zone.js"
+          ],
+          "rows": [
+            [
+              "A signal changes, then `await fixture.whenStable()`",
+              "Old text. New text if you have called `fixture.autoDetectChanges()`",
+              "New text"
+            ],
+            [
+              "A click starts a timer of 30 ms, then `await fixture.whenStable()`",
+              "Waits for the timer",
+              "Does not wait for the timer"
+            ],
+            [
+              "After the first render, the test changes a normal property, then `fixture.detectChanges()`",
+              "New text",
+              "Old text, and the error NG0100"
+            ],
+            [
+              "The same in a component with OnPush, the default since Angular 22",
+              "Old text",
+              "Old text"
+            ]
+          ],
+          "caption": "Each row was run with Angular 21.2.25.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "With zone.js, Angular does not update the component of a test by itself. `fixture.autoDetectChanges()` switches that on. Without zone.js, it is always on. So call it once if the project has zone.js, and then wait with `await fixture.whenStable()`.\n\nNG0100 says that a value changed after Angular had checked it. Here nobody told Angular about the new value. In an app without zone.js, a user would not see such a change either, until something else updates the page. More on [OnPush and pages that stay old](/angular/trivia/angular-onpush-change-detection-debugging-real-bug).\n\n**Do not use a fixed pause.** A real pause of five seconds makes every run slower, and on a busy machine it may still be too short. For a timer, stop the clock and move it by hand. This note goes away after four seconds:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// saved-note.ts\nimport { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';\n\n@Component({\n  selector: 'app-saved-note',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `@if (visible()) { <p>Saved</p> }`,\n})\nexport class SavedNote {\n  protected readonly visible = signal(true);\n\n  constructor() {\n    const timer = setTimeout(() => this.visible.set(false), 4000);\n    inject(DestroyRef).onDestroy(() => clearTimeout(timer));\n  }\n}\n\n// saved-note.spec.ts, with zone.js\nimport { fakeAsync, TestBed, tick } from '@angular/core/testing';\nimport { SavedNote } from './saved-note';\n\nit('hides the note after four seconds', fakeAsync(() => {\n  const fixture = TestBed.createComponent(SavedNote);\n  const text = () => {\n    fixture.detectChanges();\n    return fixture.nativeElement.textContent;\n  };\n\n  tick(3999);\n  expect(text()).toContain('Saved');\n  tick(1);\n  expect(text()).not.toContain('Saved');\n}));"
+        },
+        {
+          "type": "text",
+          "text": "Without zone.js, `fakeAsync` throws an error that asks for `zone.js/testing`. In Vitest, use its own clock:\n\n- Take away `fakeAsync`. Call `vi.useFakeTimers()` before you create the component. In a project made with the Angular CLI, `vi` needs no import.\n- Write `vi.advanceTimersByTime(3999)` in place of `tick(3999)`, and the same for the last millisecond.\n- Call `vi.useRealTimers()` in `afterEach`.\n\nKeep `detectChanges()` in this test. While the clock stands still, `whenStable()` does not come back, and the test runs into its time limit."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>Karma or Vitest?</strong>\n\nBoth start with `ng test`.\n\n- **New projects get Vitest.** `ng new` in Angular 21 and 22 sets it up. In Angular 20, it was Karma with Jasmine. `ng new --test-runner=karma` still exists.\n- **Older projects can stay with Karma for now.** But its README says that it is deprecated and takes no new features. For the move, the Angular CLI has an experimental tool that rewrites many Jasmine calls.\n- **In the Angular CLI, Vitest starts without a browser.** It uses jsdom, a page in memory without layout. For sizes, use the option `browsers` with `@vitest/browser-playwright` and Playwright, or write an end-to-end test.\n- **Most test code stays the same.** The clock differs, and so does watching a method: `spyOn` in Jasmine replaces it, `vi.spyOn` still calls it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-filter'></i> <strong>What not to test, and what to fake</strong>\n\n**Leave these out:**\n\n- **Private methods.** Test them through the public function or the page. Otherwise a test breaks when you only tidy up.\n- **Angular itself.** You do not have to prove that `@for` repeats a row.\n- **A copy of the template.** A saved copy of the whole HTML breaks with every new word, and soon people accept each change unread.\n- **A coverage number as the goal.** Coverage shows which lines ran. It does not show that anybody checked the result.\n\n**Fake what you do not control:** the server, the clock, the payment provider. Keep your own functions and services real where you can. Never fake the class that you test, because then you only test your fake. More on [mocks, stubs and spies](/javascript/trivia/js-mock-vs-stub-vs-spy).\n\nA heavy child, such as a map, is worth a fake too. Write a small component with the same selector and inputs, and swap it in before you create the page:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "TestBed.overrideComponent(GardenPage, {\n  remove: { imports: [BigMap] },\n  add: { imports: [FakeMap] },\n});"
+        },
+        {
+          "type": "text",
+          "text": "If you do fake a service of your own, Angular does not compare the fake with the real class. With `useValue`, a fake compiles even if its method is called `fetch()` and the real one `load()`. A type prevents that. `Pick` takes only the named method from the class, and `of` comes from RxJS:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const api: Pick<VegetableApi, 'load'> = { load: () => of([]) };\nTestBed.configureTestingModule({\n  providers: [{ provide: VegetableApi, useValue: api }],\n});"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-ol'></i> <strong>An app without tests: where to start</strong>\n\n1. Write one to five end-to-end tests for what must never break, such as signing in and paying. The old code stays as it is. But the tests need a running server, a test user and test data.\n2. Run them on every pull request. Repair or remove a test that fails now and then without a reason. Otherwise people stop reading the results.\n3. For each bug, first write a test that fails. Then fix the bug.\n4. When you change a component, first write a test for what it shows today. Then move its rules into functions and test those.\n5. After that, add component tests to other screens that change often.\n\nLeave old code that works and that nobody changes for last. Here is more on [the first weeks with an old app](/javascript/trivia/web-take-over-legacy-app)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n**A green test that never ran its `expect`.** This one has the HTTP providers from above, but no `verify()`. It passes, although 99 is wrong. Nobody answers the request, so the callback never runs:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "it('loads the vegetables', () => {\n  TestBed.inject(VegetableApi).load().subscribe((list) => {\n    expect(list.length).toBe(99);\n  });\n});"
+        },
+        {
+          "type": "text",
+          "text": "`firstValueFrom` from RxJS sends the request and gives you a promise to wait for:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "it('loads the vegetables', async () => {\n  const answer = firstValueFrom(TestBed.inject(VegetableApi).load());\n  TestBed.inject(HttpTestingController).expectOne('/api/vegetables').flush([]);\n  expect(await answer).toEqual([]);\n});"
+        },
+        {
+          "type": "text",
+          "text": "- **A promise that nobody waits for.** With `whenStable().then(() => expect(...))` and no `await`, the test is over before its `expect` fails. In our runs, Jasmine blamed another test, or reported the error after all tests. In Vitest, the test passed, but the whole run failed with an unhandled error, an error outside of any test.\n- **`NO_ERRORS_SCHEMA`.** It tells Angular to accept unknown tags and inputs. In our Karma run, a test with it accepted `[label]` on a component whose input is called `name`. Without it, the same test failed with NG0303, the error for an unknown input.\n- **`TestBed` for everything.** In our runs, a test with a small component took at least 4 times as long as a test of the function. Mostly, it was more than 10 times.\n- **CSS classes in tests.** `.btn-primary` changes with the design. Look for labels, roles and texts instead. The package Angular Testing Library has searches for this, such as `getByRole`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-comments'></i> <strong>Likely follow-ups</strong>\n\n**\"Is a component test a unit test or an integration test?\"** Ours is in between, because the service and the rule are real. The name matters less than what is fake. See [unit vs integration testing](/javascript/trivia/js-unit-vs-integration-testing).\n\n**\"How do you test a component with an input?\"** Call `fixture.componentRef.setInput('name', 'Garlic')` before the first render, so before `autoDetectChanges()`. Then wait and read the page.\n\n**\"And a guard, or an interceptor?\"** For a guard, open the address with `RouterTestingHarness` and check which page appears. An interceptor can change every request. Put `withInterceptors([auth])` into `provideHttpClient()`, send a request and read `expectOne(...).request.headers`.\n\n**\"Your tests are green, but the server has renamed a field. Why?\"** The made-up answer still has the old name. A [contract test or an end-to-end test](/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e) can find that.\n\n**\"What does `TestBed` really do?\"** For each test, it sets up a small Angular environment with its own [injector](/angular/trivia/angular-dependency-injection), the part that hands out services. That is why you can swap a service there. For services that return streams, see [observables in Angular](/angular/trivia/angular-observables-rxjs)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-flag-checkered'></i> <strong>Takeaway</strong>\n\nAsk first: what could break, and what is the smallest test that would show it? Then break the code once on purpose. If every test stays green, nobody checks that line."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "How to test an Angular app: TestBed, HTTP, router, E2E",
+      "description": "Angular component testing in an interview: what to test with TestBed, HttpTestingController, RouterTestingHarness or E2E, with one example and its failing test."
+    },
+    "incidentCard": {
+      "title": "Broken Link Check",
+      "scenario": "A music school has a page with its courses. Each name links to /courses/3 or another number. A colleague renames the route from courses/:id to course/:id and forgets the links. Now every link opens \"Not found\", but all tests are green. Which of these tests would have failed?",
+      "options": [
+        {
+          "id": "checks-link-address",
+          "label": "A test of the list that finds the first link and checks that its address is /courses/3."
+        },
+        {
+          "id": "fake-activated-route",
+          "label": "A test of the course page that gets a made-up ActivatedRoute with the id 3 and checks the heading."
+        },
+        {
+          "id": "real-routes-click",
+          "label": "A test with the app's own routes that clicks a link and checks the next heading."
+        }
+      ],
+      "correctOptionId": "real-routes-click",
+      "rereadPrompt": "Not quite. The link still says /courses/3, and the course page still shows course 3 when a test hands it the number. Each of the two tests passes alone. Only a test with the real routes sees that link and route no longer fit. Reread the part \"From one page to the next\"."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can choose a tool for each kind of code, and whether you know what a green test does not show.",
+      "tests": [
+        "Which code you test without Angular, with TestBed, with the real routes or in a real browser",
+        "How a test waits for the page without a fixed pause, with and without zone.js",
+        "Where you start in an app that has no tests"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/angular-testing-strategy.md",
+      "competitorReview": "content-reviews/trivia/angular/angular-testing-strategy.json",
+      "primaryKeyword": "Angular component testing",
+      "searchIntent": "An Angular candidate wants to explain what to test in an app, which tool fits which code, and how TestBed, HttpTestingController and the test runner work together.",
+      "readerPromise": "You can say in 45 seconds how you test an Angular app, write a component test that survives a clean-up, and name what each kind of test does not show.",
+      "uniqueAngle": "One small app is tested as a function, through its page and across two routes, and one deleted line shows what each test reports. Every test ran with Karma and zone.js and with Vitest without zone.js.",
+      "factCheckedAt": "2026-12-29",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

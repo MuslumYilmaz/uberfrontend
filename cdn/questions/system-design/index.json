@@ -1,5 +1,74 @@
 [
   {
+    "id": "help-center-publishing",
+    "title": "Design a Help Center: A Few Writers, Many Readers From Search",
+    "description": "Design a help center that few people write and many read: pages built when an article is published, corrections that arrive within a minute, a separate writing app with review, lasting links and a clear plan for a missing language.",
+    "discovery": {
+      "teaser": "A wrong step in the most-read article has to disappear from every language within a minute, while 20,000 people a minute open it.",
+      "guideLabel": "Follow one correction to readers"
+    },
+    "tags": [
+      "accessibility",
+      "caching",
+      "cdn",
+      "error-handling",
+      "frontend-architecture",
+      "http-cache",
+      "performance",
+      "routing",
+      "security",
+      "seo"
+    ],
+    "companies": [
+      "okta"
+    ],
+    "type": "system-design",
+    "access": "free",
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "mid",
+      "timeboxMinutes": 15,
+      "candidatePrompt": "Design the web frontend of a help center for a bicycle sharing service. About 40 people write 3,000 articles in five languages, and most readers come from a search engine or the app, often on a phone. Walk through how an article becomes a page and how a correction reaches readers within a minute. Then cover drafts and review, a renamed article and a missing language. Close with what happens when one part fails at a peak of 20,000 readers a minute.",
+      "constraints": [
+        "Reading works without JavaScript.",
+        "Old links still help after a rename or removal.",
+        "An outage of the writing app never reaches readers."
+      ],
+      "expectedDecisions": [
+        "Build finished pages when an article is published, and renew every page that showed it before or shows it now.",
+        "Store new files first, purge (delete) old copies second, and number the publishes so that a slow job cannot win.",
+        "Put an id in every address, and show a marked English text where a translation is missing."
+      ],
+      "prerequisites": [
+        "HTTP caching",
+        "Static and server rendering",
+        "Semantic HTML"
+      ],
+      "coreSkills": [
+        "Pages built on publish",
+        "Cache purging",
+        "Versions and approvals",
+        "Lasting addresses and language fallback"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Readers open finished pages, not an app.",
+          "A publish also renews languages, lists and search."
+        ],
+        "strongSignals": [
+          "New files are stored before old copies are deleted.",
+          "An approval belongs to one version."
+        ],
+        "expertStretch": "A late build never replaces a newer page.",
+        "redFlag": "Rebuilding the whole site for one correction."
+      }
+    }
+  },
+  {
     "id": "admin-user-management-console",
     "title": "Design an Admin Console for Managing 20,000 Users",
     "description": "Design the frontend of an admin console for 20,000 users: roles the server checks on each request, a searchable list whose view lives in the URL, a form that meets a taken email, masked personal data, and growth to 200,000.",

@@ -2510,7 +2510,8 @@
       "disney",
       "verkada",
       "notion",
-      "deel"
+      "deel",
+      "epam"
     ],
     "difficulty": "intermediate",
     "importance": 5,
@@ -3385,7 +3386,8 @@
       "coinbase",
       "deel",
       "goldman-sachs",
-      "ibm"
+      "ibm",
+      "epam"
     ],
     "description": "`useMemo` caches a computed value and `useCallback` caches a function, and both return the cached one until a dependency changes. They make a render slower when they save nothing, because both compare dependencies on every render and use memory. They pay off for slow calculations and for stable references that let a `React.memo` child or an effect skip work.",
     "seo": {
@@ -5542,7 +5544,8 @@
       "bloomberg",
       "goldman-sachs",
       "expedia",
-      "american-express"
+      "american-express",
+      "epam"
     ],
     "difficulty": "intermediate",
     "importance": 3,
@@ -5791,7 +5794,8 @@
       "deel",
       "ibm",
       "american-express",
-      "cisco"
+      "cisco",
+      "epam"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -7219,7 +7223,8 @@
       "architecture"
     ],
     "companies": [
-      "binance"
+      "binance",
+      "epam"
     ],
     "publishedAt": "2026-11-19",
     "updatedAt": "2026-12-27",
@@ -8383,7 +8388,8 @@
     "companies": [
       "ibm",
       "american-express",
-      "cisco"
+      "cisco",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -8899,6 +8905,644 @@
       "readerPromise": "You can say in half a minute what React 19 changed, explain Actions with one form before and after, and tell what was removed, what came with 19.1 to 19.3 and what is a separate tool.",
       "uniqueAngle": "One form in the style of React 18 and of React 19, with what the screen shows at each step, and every row about removed code was run in Chromium with React 18.3.1 and 19.3.1.",
       "factCheckedAt": "2026-12-27",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "react-nextjs-slow-page",
+    "title": "How Do You Find Out Why a Next.js Page Is Slow, and Fix It?",
+    "description": "Start with the numbers of real visitors. The hook useReportWebVitals gives them to you. Then find the cause of one bad number, fix the largest part, and measure again.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "performance",
+      "web-performance",
+      "ssr",
+      "streaming",
+      "images",
+      "lazy-loading",
+      "caching"
+    ],
+    "importance": 4,
+    "companies": [
+      "epam"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nI measure first, and then I change one thing at a time.\n\n1. **What do real visitors get?** The hook `useReportWebVitals` gives my function the numbers of each visit, and I store them. I look at the slow visits, not at the average, and at phones and desktops separately.\n2. **Why?** I take one page and one bad number. If the main content comes late, I first check whether the server answers late. Then I check the largest picture, and then the JavaScript.\n3. **Fix the largest part.** A slow part can come later, or from a cache. `next/image` helps with pictures. Server Components and `next/dynamic` help with JavaScript.\n4. **Measure again.** If the number did not move, I take the change out.\n\nThen tell one case of your own, with the number before and after."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>Which numbers count</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "In plain words",
+            "Name",
+            "Good up to",
+            "Poor over",
+            "First question when it is bad"
+          ],
+          "rows": [
+            [
+              "When does the largest text or picture on the first screen show?",
+              "**LCP**, Largest Contentful Paint",
+              "2.5 s",
+              "4 s",
+              "Did the server answer late?"
+            ],
+            [
+              "How long does the page take to react to a click, a tap or a key? Usually the slowest one counts",
+              "**INP**, Interaction to Next Paint",
+              "200 ms",
+              "500 ms",
+              "Which code runs at that moment?"
+            ],
+            [
+              "How much does the content jump by itself?",
+              "**CLS**, Cumulative Layout Shift",
+              "0.1",
+              "0.25",
+              "What got its place too late?"
+            ],
+            [
+              "When does the first byte of the answer arrive?",
+              "**TTFB**, Time to First Byte",
+              "About 0.8 s",
+              "1.8 s",
+              "Which data does the page wait for?"
+            ]
+          ],
+          "caption": "The first three are the Core Web Vitals. TTFB is a part of every LCP.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The value that 75 % of all visits stay within is called the 75th percentile, or p75. A page is good when its p75 is good. This page is about Next.js performance optimization. For the web in general, see [how to optimize the load time](/javascript/trivia/web-performance-optimize-load-time)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-signal'></i> <strong>Step 1: collect the numbers of real visits</strong>\n\nThe hook `useReportWebVitals` works only in a Client Component, so give it a small file of its own. Render `<ReportVisits />` once, in `app/layout.js`."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// app/report-visits.js\n'use client';\n\nimport { useReportWebVitals } from 'next/web-vitals';\n\n// Outside the component, because the hook needs the same function every time\nfunction send(metric) {\n  // navigationURL is new in Next.js 16.4. Without it, take the first page\n  const address =\n    metric.navigationURL ?? performance.getEntriesByType('navigation')[0].name;\n  const line = {\n    name: metric.name, // such as LCP, INP or CLS\n    value: metric.value,\n    id: metric.id,\n    page: new URL(address).pathname,\n    device: matchMedia('(max-width: 767px)').matches ? 'phone' : 'desktop',\n  };\n  // A beacon is still sent when the visitor leaves the page\n  navigator.sendBeacon('/api/visits', JSON.stringify(line));\n}\n\nexport function ReportVisits() {\n  useReportWebVitals(send);\n  return null;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Let your own route `/api/visits` store each line with the date and the version of your app.\n\n- **The same number can come more than once.** For each `id`, keep the last value. Then choose one number, one page and one kind of device, and sort from fast to slow. Of 40 values, the 30th is your p75.\n- **Some numbers come late.** LCP comes with the first click or key, or when the tab is hidden. Until then, a larger element can still appear. CLS and INP come when the tab is hidden. By then, the address bar can already show the next page, so the code does not use it. Before Next.js 16.4, all numbers of a visit count for its first page.\n- **Some numbers are missing.** Safari and Firefox send no CLS, and Safari before 26.2 also no LCP or INP. Without a click, tap or key, there is no INP. A visitor who leaves before [the JavaScript runs](/react/trivia/react-ssr-hydration) sends nothing.\n- **A function inside the component can count one visit several times.** It is new at every render. The hook then starts again and sends the numbers so far with a new `id`.\n\nWithout your own code, PageSpeed Insights shows what Chrome users got in the last 28 days, if the page has enough of them."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Step 2: one page, one number, one tool</strong>\n\nRun `next build` and `next start`. In the Performance panel of Chrome DevTools, slow down the processor (CPU) and the network. Then record the page load."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Bad number",
+            "Where to look",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "LCP",
+              "Performance panel, LCP",
+              "Which element is the largest, and where its time goes: first byte, wait before the download, download, wait until it is shown"
+            ],
+            [
+              "TTFB",
+              "The list of routes that `next build` prints",
+              "`○` was made by the build, `◐` only in part. `ƒ` is made for every visit, so one slow request can make every visitor wait"
+            ],
+            [
+              "INP",
+              "A [performance profile](/javascript/trivia/js-performance-profiling-workflow) of that one click",
+              "Which function keeps the browser busy"
+            ],
+            [
+              "CLS",
+              "Performance panel, layout shifts",
+              "Which element moved, and when"
+            ],
+            [
+              "A lot of JavaScript",
+              "`npx next analyze`, in 16.1 to 16.3 `npx next experimental-analyze`",
+              "How large each package is, and which file imports it"
+            ]
+          ],
+          "caption": "One row for each bad number.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **Which request is slow?** Set `logging: { fetches: { fullUrl: true } }` in `next.config.js`. Then `next dev` prints the time of each `fetch` on the server.\n- **New projects set `cacheComponents: true`.** Then a page can mix ready parts with parts made for each visit. `next build` stops when an uncached request stands outside `<Suspense>`. Our example does not use this setting."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one page with three mistakes</strong>\n\nAn observatory has a page `/visit` with a photo, the free places of the next evenings, a booking form and a few rules. The booking system needs 1.2 seconds to answer. The form checks its fields with the library Zod, which brings error texts in 49 languages."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// app/visit/page.js\nimport { VisitPage } from './visit-page';\n\nexport default async function Page() {\n  const response = await fetch('http://localhost:4300/evenings', {\n    cache: 'no-store',\n  });\n  return <VisitPage evenings={await response.json()} />;\n}\n\n// app/visit/visit-page.js\n'use client';\n\nimport { useState } from 'react';\nimport { BookingForm } from './booking-form'; // checks the fields with Zod\nimport { Rules } from './rules'; // a long text\n\nexport function VisitPage({ evenings }) {\n  const [open, setOpen] = useState(false);\n  return (\n    <main>\n      <h1>Evenings at Dark Hill</h1>\n      <img src=\"/sky.jpg\" alt=\"The dome under the Milky Way\" />\n      <h2>Free places</h2>\n      <ul>\n        {evenings.map(({ day, free }) => (\n          <li key={day}>\n            {day}: {free}\n          </li>\n        ))}\n      </ul>\n      <button onClick={() => setOpen(true)}>Book a place</button>\n      {open && <BookingForm />}\n      <Rules />\n    </main>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "We changed the page in three steps. After each step, a test browser loaded it nine times with an empty cache. The table shows the medians. INP is not in it: one click by a test browser says little about real clicks."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "State of the page",
+            "TTFB",
+            "LCP",
+            "CLS",
+            "JavaScript before the click, compressed"
+          ],
+          "rows": [
+            [
+              "Before",
+              "1.22 s",
+              "**8.77 s**",
+              "**0.21**",
+              "197 KB"
+            ],
+            [
+              "1. The photo with `next/image`",
+              "1.23 s",
+              "**1.94 s**",
+              "0",
+              "204 KB"
+            ],
+            [
+              "2. The list in `<Suspense>`, the page as a Server Component",
+              "**0.15 s**",
+              "**0.86 s**",
+              "0",
+              "202 KB"
+            ],
+            [
+              "3. The form loads after the click",
+              "0.15 s",
+              "0.86 s",
+              "0",
+              "**150 KB**"
+            ]
+          ],
+          "caption": "Next.js 16.5.3 with next start. Chromium 159, 412 pixels wide, pixel density 1.75, CPU slowed down 4 times, 1.6 Mbit/s, at least 150 ms per request. The server had already made the small picture.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Step 1, the photo.** Of the 8.8 seconds, 7.4 are the download of the photo. The file has 1.25 MB, but its space on the screen is only 380 pixels wide. `next/image` sends a version that fits, here 25 KB. The import also gives it the size of the photo. With `max-width: 100%; height: auto` in the CSS, the browser reserves the height, and nothing jumps.\n\n**Step 2, the slow request.** Now the TTFB is 1.23 of the 1.94 seconds. The heading and the photo do not need the list, so they should not wait for it. The content also moves into `page.js`, because an `async` component like `FreePlaces` must be a Server Component:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// app/visit/page.js\nimport Image from 'next/image';\nimport { Suspense } from 'react';\nimport { BookButton } from './book-button';\nimport { Rules } from './rules';\nimport sky from './sky.jpg'; // moved here from public/\n\nexport default function Page() {\n  return (\n    <main>\n      <h1>Evenings at Dark Hill</h1>\n      <Image\n        src={sky}\n        alt=\"The dome under the Milky Way\"\n        sizes=\"(max-width: 800px) 100vw, 800px\"\n        loading=\"eager\"\n        fetchPriority=\"high\"\n      />\n      <h2>Free places</h2>\n      <div className=\"places\">\n        <Suspense fallback={<p>Asking the booking system…</p>}>\n          <FreePlaces />\n        </Suspense>\n      </div>\n      <BookButton />\n      <Rules />\n    </main>\n  );\n}\n\nasync function FreePlaces() {\n  const response = await fetch('http://localhost:4300/evenings', {\n    cache: 'no-store',\n  });\n  const evenings = await response.json();\n  return (\n    <ul>\n      {evenings.map(({ day, free }) => (\n        <li key={day}>\n          {day}: {free}\n        </li>\n      ))}\n    </ul>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **Reserve the space.** In the CSS, `.places` has a `min-height` for six evenings, so nothing jumps when the list arrives.\n- **Plan for errors.** Put an [error boundary](/react/trivia/react-error-boundaries-what-they-solve) around `FreePlaces`. Without one, a failing booking system made our whole page disappear.\n- **A cache is risky here.** With `next: { revalidate: 60 }` instead of `cache: 'no-store'`, nobody waits. But after a quiet night, the first visitor sees the free places of yesterday.\n\n**Step 3, the form.** `next analyze` shows that Zod is the largest package that does not belong to Next.js. Every visitor loads it, but only the form needs it:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// app/visit/book-button.js\n'use client';\n\nimport dynamic from 'next/dynamic';\nimport { useState } from 'react';\n\n// The browser loads this file, and Zod with it, only when the form is shown\nconst BookingForm = dynamic(\n  () => import('./booking-form').then((file) => file.BookingForm),\n  // .form-space has the height of the form, so nothing jumps when it arrives\n  { loading: () => <p className=\"form-space\">Opening the form…</p> },\n);\n\nexport function BookButton() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <button onClick={() => setOpen(true)}>Book a place</button>\n      {open && <BookingForm />}\n    </>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "Visitors who do not book load 52 KB less. But TTFB, LCP and CLS stay the same, and the form needs a full second to open instead of 0.2. So keep this step only if few visitors book, or if the INP of real visits gets better. A better way is to stay at step 2 and remove the languages that nobody needs. English alone saves 27 KB there, and the form opens as fast as before."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>Checklist: the cause decides the tool</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Cause",
+            "Tool",
+            "It does not help when"
+          ],
+          "rows": [
+            [
+              "The whole page waits for one slow request",
+              "`<Suspense>` around the part that needs it. The rest is sent first",
+              "The slow part is itself the largest element, or a layout above still waits"
+            ],
+            [
+              "Requests wait for each other",
+              "Start them together, with `Promise.all`",
+              "One needs the answer of another"
+            ],
+            [
+              "Every visit asks for the same data",
+              "`fetch(url, { next: { revalidate: 60 } })`. With `cacheComponents: true`, `'use cache'` and `cacheLife('minutes')`",
+              "Each visitor needs other data, or an old value does harm"
+            ],
+            [
+              "A large picture, or one without a size",
+              "`next/image` with `sizes`. The size comes from an import, or from `width` and `height`. For the most important picture also `loading=\"eager\"` and `fetchPriority=\"high\"`",
+              "The largest element is a text. Then it only stops the jumps"
+            ],
+            [
+              "Too much JavaScript",
+              "Server Components, with `'use client'` only on the small part that needs state or events",
+              "The server answers late"
+            ],
+            [
+              "A large library that few visitors need",
+              "`next/dynamic`, called in a Client Component. In a Server Component, it does not [split the code](/react/trivia/react-code-splitting-module-federation)",
+              "Everybody needs it at once. Then it only comes later"
+            ],
+            [
+              "A click reacts slowly",
+              "`startTransition` for the part of the screen that may change later",
+              "One single function runs for long. React cannot interrupt it"
+            ],
+            [
+              "The text jumps when the font arrives",
+              "`next/font`. It makes the fallback font match the new one",
+              "Something else jumps"
+            ],
+            [
+              "Scripts of other companies",
+              "`next/script` with `strategy=\"lazyOnload\"`",
+              "The script itself is slow. It can still delay a click"
+            ],
+            [
+              "The next page opens slowly",
+              "`<Link>`. In production, it loads visible links ahead",
+              "It is the first page of the visit. Without `cacheComponents`, a page made for every visit (`ƒ`) also needs a `loading.js`"
+            ]
+          ],
+          "caption": "Change one thing at a time.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **\"Lighthouse gives 98 on my laptop, so the page is fast.\"** That is one simulated visit. Nobody clicks, so there is no INP. Real visitors often come from far away, scroll and click. Use Lighthouse to look for causes.\n- **Measuring `next dev`.** In another test with the last version of our page, it sent 843 KB of JavaScript instead of 150 KB.\n- **`'use client'` at the top of the page.** The code of everything that this file imports goes to the browser as well, in our example Zod and the rules. Server Components that are passed in, for example as `children`, do not bring their code along.\n- **Loading the most important picture [lazily](/javascript/trivia/js-lazy-loading-intersection-observer).** `next/image` does that unless you say otherwise. `loading=\"eager\"` starts the download at once, and `fetchPriority=\"high\"` puts it before other files. Without them, our LCP went from 0.86 to 1.16 seconds.\n- **Forgetting `sizes`.** Then Next.js takes the full width of the picture. In another test, our browser loaded 676 KB instead of 25 KB, and the LCP went up to 4.6 seconds."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-up</strong>\n\n**\"How do you know that your change helped?\"** I compare the p75 of the same page and the same kind of device before and after the release. I wait until it hardly changes from day to day. No other number should get worse."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "Next.js Performance: Find Out Why a Page Is Slow",
+      "description": "How to answer it in an interview: collect real visits with useReportWebVitals, find the cause, fix it. One Next.js page, measured after every change."
+    },
+    "incidentCard": {
+      "title": "The Cinema Page With the Late Heading",
+      "scenario": "On phones, a typical slow visit to the program page of a cinema has an LCP of 5.2 seconds and a TTFB of 3.9 seconds. The largest element is the heading. The page also has a seat map. The page component waits for the free seats of all films before it returns anything. The team has time for one change this week. Which one?",
+      "options": [
+        {
+          "id": "split-seat-map",
+          "label": "Load the seat map with next/dynamic after the first click, so that the browser gets less JavaScript before it shows the heading."
+        },
+        {
+          "id": "stream-the-seats",
+          "label": "Move the request for the seats into a component of its own inside Suspense, so that the heading is sent first."
+        },
+        {
+          "id": "optimize-posters",
+          "label": "Show the film posters with next/image and the right sizes, so that the heading does not wait for large files."
+        }
+      ],
+      "correctOptionId": "stream-the-seats",
+      "rereadPrompt": "Not quite. Of the 5.2 seconds, 3.9 pass before the first byte arrives, mostly because the page waits for the seats. Less JavaScript or smaller posters can only shorten the 1.3 seconds after that. Reread Example: one page with three mistakes."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you measure before you change something, and whether you can lead one bad number back to one cause.",
+      "tests": [
+        "What LCP, INP, CLS and TTFB mean in plain words, and why the 75th percentile of real visits counts more than one run on a laptop",
+        "How you get from a bad number to its cause, with useReportWebVitals, the Performance panel and next analyze",
+        "Which Next.js tool fits which cause, from Suspense and caching to next/image and next/dynamic, and when it changes nothing"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/react-nextjs-slow-page.md",
+      "competitorReview": "content-reviews/trivia/react/react-nextjs-slow-page.json",
+      "primaryKeyword": "next js performance optimization",
+      "searchIntent": "A frontend candidate wants to know how to look into a slow Next.js page: which numbers to collect with useReportWebVitals, how to find the cause, which Next.js tool fits it, and how to say it in an interview.",
+      "readerPromise": "You can say in half a minute how you go about a slow Next.js page, collect the numbers of real visits with one small component, and choose the Next.js tool that fits the cause.",
+      "uniqueAngle": "One small page with three mistakes, built with Next.js 16.5 and measured after every single change, so that the reader sees which change moves which number, and which one moves nothing.",
+      "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "react-testing-loading-component",
+    "title": "How Do You Test a React Component That Loads Data?",
+    "description": "Here are four tests for one small component that loads data: waiting and data, failure, a choice of the user, and a late answer. After that come getBy, queryBy and findBy, the act warning, fake timers and what to replace.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "testing",
+      "mocking",
+      "async",
+      "api-calls",
+      "fetch",
+      "loading-states",
+      "error-handling",
+      "timers",
+      "accessibility"
+    ],
+    "importance": 4,
+    "companies": [
+      "epam"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nYou can say this in about 45 seconds:\n\n- **What I do:** I render the component, act like a user, and check what a user can see.\n- **What I replace:** only the function that sends the request. The component itself stays real.\n- **What I test:** waiting, data, failure, and one thing that the user does.\n- **How I find elements:** by role, label or text, not by class names.\n- **How I wait:** with `findBy`, not with a fixed pause. The test decides when the request ends, so I can also check a late answer.\n- **What is missing:** these tests do not show that the real server answers like my fake."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: test a React component with an API call</strong>\n\nThis component shows which pharmacy is open tonight. The user can choose another district."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// NightPharmacy.jsx\nimport { useEffect, useState } from 'react';\nimport { loadPharmacy } from './api.js';\n\nexport function NightPharmacy() {\n  const [district, setDistrict] = useState('north');\n  const [result, setResult] = useState({ status: 'waiting' });\n  const { status, pharmacy } = result;\n\n  useEffect(() => {\n    let tooLate = false;\n\n    async function load() {\n      let next;\n      try {\n        next = { status: 'found', pharmacy: await loadPharmacy(district) };\n      } catch {\n        next = { status: 'failed' };\n      }\n      if (!tooLate) setResult(next);\n    }\n\n    load();\n    // Runs before the next request and when the component is removed\n    return () => {\n      tooLate = true;\n    };\n  }, [district]);\n\n  function chooseDistrict(event) {\n    setDistrict(event.target.value);\n    setResult({ status: 'waiting' });\n  }\n\n  return (\n    <section>\n      <label>\n        District\n        <select value={district} onChange={chooseDistrict}>\n          <option value=\"north\">North</option>\n          <option value=\"south\">South</option>\n        </select>\n      </label>\n      <p role=\"status\">\n        {status === 'waiting' && 'Looking for the open pharmacy…'}\n        {status === 'found' && `${pharmacy.name}, ${pharmacy.street}`}\n      </p>\n      {status === 'failed' && (\n        <p role=\"alert\">We could not find the open pharmacy.</p>\n      )}\n    </section>\n  );\n}"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "// api.js\nexport async function loadPharmacy(district) {\n  const response = await fetch(`/api/open-tonight?district=${district}`);\n  if (!response.ok) throw new Error(`Status ${response.status}`);\n  return response.json();\n}"
+        },
+        {
+          "type": "text",
+          "text": "A user can choose South while the answer for North is still on its way. If the old answer arrives last, `tooLate` makes the component ignore it. This is a [race condition](/javascript/trivia/js-async-race-conditions)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-vial'></i> <strong>The four tests</strong>\n\nVitest runs the tests. jsdom is a page in memory, without a browser. React Testing Library renders the component and finds elements. `user-event` acts like a user, and `jest-dom` adds checks such as `toBeVisible`."
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "// vitest.config.js\nimport { defineConfig } from 'vitest/config';\n\nexport default defineConfig({\n  // Before Vite 8, add plugins: [react()] from @vitejs/plugin-react\n  test: {\n    environment: 'jsdom',\n    globals: true, // test, expect, vi and beforeEach without an import\n    setupFiles: './setup.js',\n  },\n});\n\n// setup.js has one line:\n// import '@testing-library/jest-dom/vitest';"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// NightPharmacy.test.jsx\nimport { act, render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport { loadPharmacy } from './api.js';\nimport { NightPharmacy } from './NightPharmacy.jsx';\n\nvi.mock('./api.js'); // runs before the imports: loadPharmacy is a fake\n\nconst bridge = { name: 'Bridge Pharmacy', street: '4 Mill Street' };\nconst station = { name: 'Station Pharmacy', street: '19 Park Road' };\nlet answers;\n\nbeforeEach(() => {\n  // Each test decides when a district gets its answer\n  answers = {\n    north: Promise.withResolvers(),\n    south: Promise.withResolvers(),\n  };\n  loadPharmacy.mockImplementation((district) => answers[district].promise);\n});\n\ntest('1 says that it is looking, then shows the pharmacy', async () => {\n  render(<NightPharmacy />);\n  expect(screen.getByRole('status')).toHaveTextContent('Looking for');\n\n  answers.north.resolve(bridge);\n\n  expect(\n    await screen.findByText('Bridge Pharmacy, 4 Mill Street'),\n  ).toBeVisible();\n  expect(screen.queryByText(/Looking for/)).not.toBeInTheDocument();\n});\n\ntest('2 says so when the request fails', async () => {\n  render(<NightPharmacy />);\n\n  answers.north.reject(new Error('no connection'));\n\n  expect(await screen.findByRole('alert')).toHaveTextContent('could not find');\n  expect(screen.queryByText(/Looking for/)).not.toBeInTheDocument();\n});\n\ntest('3 loads the district that the user chooses', async () => {\n  const user = userEvent.setup(); // can click, choose and type\n  render(<NightPharmacy />);\n  answers.north.resolve(bridge);\n  await screen.findByText(/Bridge Pharmacy/);\n\n  await user.selectOptions(screen.getByLabelText('District'), 'South');\n  expect(screen.getByRole('status')).toHaveTextContent('Looking for');\n\n  answers.south.resolve(station);\n  expect(await screen.findByText(/Station Pharmacy/)).toBeVisible();\n});\n\ntest('4 ignores a late answer for the old district', async () => {\n  const user = userEvent.setup();\n  render(<NightPharmacy />);\n  await user.selectOptions(screen.getByLabelText('District'), 'South');\n  answers.south.resolve(station);\n  await screen.findByText(/Station Pharmacy/);\n\n  await act(async () => answers.north.resolve(bridge)); // too late\n\n  expect(screen.getByRole('status')).toHaveTextContent('Station Pharmacy');\n});"
+        },
+        {
+          "type": "text",
+          "text": "- **`vi.mock`** replaces the functions in `api.js` with fakes. In Jest with Babel, write `jest.mock`. The rest of the test file stays the same.\n- **`Promise.withResolvers()`** (Node 22 or newer) gives you a promise and the functions that end it, so the test decides when the answer comes. A fixed pause makes every run slower and can still be too short. You can also [write it yourself](/javascript/coding/js-create-deferred-promise).\n- **`act` in test 4:** nothing on the page should change, so there is no new text to wait for. `await act(async () => …)` delivers the answer and lets React finish. Without `await`, test 4 passed with the bug inside. `act` does not wait for a timer or a real request.\n\nThe result:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": " ✓ 1 says that it is looking, then shows the pharmacy\n ✓ 2 says so when the request fails\n ✓ 3 loads the district that the user chooses\n ✓ 4 ignores a late answer for the old district\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)"
+        },
+        {
+          "type": "text",
+          "text": "Versions: React 19.3.1, Vitest 5.1.2 with Vite 8.4.6, jsdom 31.3.0, React Testing Library 16.3.3, user-event 14.6.15, jest-dom 8.0.0 and Node 22.24.0. The four tests also pass in Jest 30.5.2."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hammer'></i> <strong>Break the component on purpose</strong>\n\nA green test shows little until you have seen it fail:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Change in the component",
+            "Red tests"
+          ],
+          "rows": [
+            [
+              "Remove `if (!tooLate)`, so that a late answer counts",
+              "Only test 4"
+            ],
+            [
+              "Remove `setResult({ status: 'waiting' })`, so that the old pharmacy stays on the page",
+              "Only test 3"
+            ],
+            [
+              "Write `[]` instead of `[district]`",
+              "Tests 3 and 4"
+            ],
+            [
+              "Remove `try` and `catch`",
+              "Only test 2. Vitest also reports an unhandled error"
+            ],
+            [
+              "Close the `<label>` before the `<select>`",
+              "Tests 3 and 4"
+            ]
+          ],
+          "caption": "Each change was made alone, and all four tests were run.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "This is the message after the first change:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": " FAIL  NightPharmacy.test.jsx > 4 ignores a late answer for the old district\nError: expect(element).toHaveTextContent()\n\nExpected element to have text content:\n  Station Pharmacy\nReceived:\n  Bridge Pharmacy, 4 Mill Street"
+        },
+        {
+          "type": "text",
+          "text": "The name of the test says what is broken for the user. The last lines say how: the page shows the pharmacy in the north, not the one in the south."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>getBy, queryBy or findBy?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Query",
+            "Nothing is there",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "`getBy`",
+              "Throws an error at once and prints the page",
+              "Something that must be there now"
+            ],
+            [
+              "`queryBy`",
+              "Returns `null`",
+              "Something that must **not** be there"
+            ],
+            [
+              "`findBy`",
+              "Returns a promise. By default, it fails after about one second",
+              "Something that comes later. Always write `await`"
+            ]
+          ],
+          "caption": "All three fail when several elements match. For lists, use getAllBy, queryAllBy or findAllBy.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "`findBy` looks at once and stops as soon as it finds the element.\n\n**Look for elements like a user does.** Start with `getByRole('button', { name: 'Save' })` or `getByLabelText('District')`. Use `getByTestId` only when nothing else fits. When we closed the `<label>` before the `<select>`, the field had no name for a screen reader. `getByLabelText` failed, but a test with `getByTestId` stayed green.\n\n**Use `user-event` before `fireEvent`.** `user.type` sends the events of a real key press. `fireEvent.change` sends one single event. It even calls `onChange` of a disabled field, which no user can do."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>The warning \"not wrapped in act(...)\"</strong>"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "test('says that it is looking', () => {\n  loadPharmacy.mockResolvedValue(bridge); // an answer that is ready at once\n  render(<NightPharmacy />);\n  expect(screen.getByText(/Looking for/)).toBeVisible();\n});\n// Passes, but prints:\n// An update to NightPharmacy inside a test was not wrapped in act(...)."
+        },
+        {
+          "type": "text",
+          "text": "- **What it means:** React changed the page when the test was not waiting for it. Usually, the test ended or went on before the request was done.\n- **The repair:** wait for what the user sees next, here `await screen.findByText(/Bridge Pharmacy/)`. To check only the waiting text, use a promise that you do not resolve.\n- **When you need `act` yourself:** when nothing new appears that you could wait for, as in test 4, or when you move fake timers. `render`, `findBy` and `user-event` already take care of it.\n\nIn Vitest, set `globals: true`, as above. Without it, the page of one test is still there in the next one, and the warning does not appear. If you do not want globals, call `cleanup` in `afterEach` and set `globalThis.IS_REACT_ACT_ENVIRONMENT = true` in `setup.js`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock'></i> <strong>Fake timers for a debounce</strong>\n\n`StreetField` calls `onSearch` 300 ms after typing stops. This is a [debounce](/javascript/trivia/debounce-vs-throttle-search-input)."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// StreetField.jsx\nimport { useEffect, useEffectEvent, useState } from 'react';\n\nexport function StreetField({ onSearch }) {\n  const [street, setStreet] = useState('');\n  // A new onSearch must not start the timer again (React 19.2 or newer)\n  const search = useEffectEvent(onSearch);\n\n  useEffect(() => {\n    if (!street) return;\n    const timer = setTimeout(() => search(street), 300);\n    return () => clearTimeout(timer);\n  }, [street]);\n\n  return (\n    <label>\n      Your street\n      <input\n        value={street}\n        onChange={(event) => setStreet(event.target.value)}\n      />\n    </label>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "With fake timers, the test moves the clock itself:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// StreetField.test.jsx\nimport { fireEvent, render, screen } from '@testing-library/react';\nimport { StreetField } from './StreetField.jsx';\n\nbeforeEach(() => vi.useFakeTimers());\nafterEach(() => vi.useRealTimers());\n\ntest('searches once, 300 ms after the last change', () => {\n  const onSearch = vi.fn();\n  render(<StreetField onSearch={onSearch} />);\n  const field = screen.getByLabelText('Your street');\n\n  fireEvent.change(field, { target: { value: 'Mi' } });\n  vi.advanceTimersByTime(200);\n  fireEvent.change(field, { target: { value: 'Mill' } });\n\n  vi.advanceTimersByTime(299);\n  expect(onSearch).not.toHaveBeenCalled();\n  vi.advanceTimersByTime(1);\n  expect(onSearch.mock.calls).toEqual([['Mill']]); // one call: onSearch('Mill')\n});"
+        },
+        {
+          "type": "text",
+          "text": "- **Why 299 and then 1:** without the check at 299, the test also passes when the field searches after 250 ms.\n- **Why `fireEvent` here:** in Vitest 5.1.2, `user.type` and `findBy` hang with these fake timers until the test times out. `vi.useFakeTimers({ shouldAdvanceTime: true })` helps, but then the clock also moves by itself.\n- **If the timer changes the page or starts a request,** write `await act(async () => vi.advanceTimersByTime(300))`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-plug'></i> <strong>What should you replace?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Replace",
+            "Fits when",
+            "What it does not show"
+          ],
+          "rows": [
+            [
+              "The function `loadPharmacy`",
+              "You test what the component does with the answer",
+              "Mistakes in `api.js`. All four tests stayed green without the check of `response.ok`"
+            ],
+            [
+              "`fetch`",
+              "You also want to test your own code around the request",
+              "That the address is wrong. A simple fake answers every address in the same way"
+            ],
+            [
+              "The network, with MSW, a library that answers instead of the server",
+              "You also want to check the address. Your fake must read `?district=` itself",
+              "Whether the real server answers like this"
+            ]
+          ],
+          "caption": "We put mistakes into api.js and ran the tests with each kind of fake.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "`vi.stubGlobal` puts a fake in the place of `fetch`:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// In a test file without vi.mock('./api.js')\nafterEach(() => vi.unstubAllGlobals());\n\ntest('treats status 500 as a failure', async () => {\n  // For the data: async () => Response.json(bridge)\n  vi.stubGlobal('fetch', async () =>\n    Response.json({ reason: 'busy' }, { status: 500 }),\n  );\n  render(<NightPharmacy />);\n  expect(await screen.findByRole('alert')).toBeVisible();\n});"
+        },
+        {
+          "type": "text",
+          "text": "Give the answer with status 500 a JSON body. Without one, `response.json()` throws, and the test passes even if you forgot to check `response.ok`. In Jest 30.5.2 with jsdom, you must add `fetch` and `Response` yourself.\n\nFor MSW, see the example in [unit and integration tests](/javascript/trivia/js-unit-vs-integration-testing). No fake notices when the real API changes. For that, you need [a contract test or an E2E test](/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-ban'></i> <strong>What not to test</strong>\n\n- **State and names inside the component.** We rewrote it with `useReducer`, and all four tests stayed green.\n- **The library itself,** for example that `useState` keeps a value.\n- **Snapshots of a whole page.** One new class name turned ours red, although the user sees no error.\n- **A coverage number as the goal.** A test without a single `expect` reached 100 percent of our component, with the bug of the late answer inside."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\nEach of these tests is green for the wrong reason:\n\n- **Forgotten `await`.** `expect(screen.findByText('Moon Pharmacy')).toBeTruthy()` passes, although no such text is there. A promise always counts as true. If this file still runs one second later, Vitest reports an unhandled error.\n- **Checked too early.** Directly after `render`, `expect(screen.queryByRole('alert')).not.toBeInTheDocument()` passes, although the request will fail. Wait for the end of the request first.\n- **Two tests share state.** The first test tells the fake what to answer. The second one passes only because of that. Put what all tests need into `beforeEach`.\n- **Only answers in the right order.** If every fake answers at once, no test sees a late answer. Hold one answer back, as in test 4.\n- **Checking the call, not the page.** `expect(loadPharmacy).toHaveBeenCalledWith('south')` stayed green while the page showed the pharmacy in the north."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-stopwatch'></i> <strong>If you have ten minutes</strong>\n\n1. Say what you replace, and name the tests before you write them.\n2. Write waiting and data in one test. It also proves that your setup works.\n3. Write the failure, then the choice of the user.\n4. Break the component once and show that a test turns red.\n\nLeave out the late answer, because it is the hardest one to get right. But say aloud that you would test it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"When is it right to check a call?\"** When the user sees no result in this component, as in `StreetField`. Read more on [mocks, stubs and spies](/javascript/trivia/js-mock-vs-stub-vs-spy), or [write a spy](/javascript/coding/js-create-spy-function).\n\n**\"What do these tests not see?\"** Layout. In our run, `user-event` could click a button behind another element. Use a real browser for that.\n\n**\"Which tests would you add?\"** Three examples:\n\n- **An empty answer.** With `null`, `pharmacy.name` throws. Without an [error boundary](/react/trivia/react-error-boundaries-what-they-solve), the whole page goes blank. Decide first what the page should say.\n- **A late failure.** If `catch` calls `setResult` without checking `tooLate`, all four tests stay green. But an old error then takes the place of the right pharmacy.\n- **A new choice after a failure.** The error must disappear.\n\nFor practice, write these three, or test [this list with loading, error and empty states](/react/coding/react-fetch-list-states). More on [edge cases](/javascript/trivia/js-testing-edge-cases-strategy)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nReplace only what sends the request, wait for what the user sees, and break the component once to see the test fail."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "How to Test a React Component With an API Call",
+      "description": "Four tests for one React component that loads data: waiting, failure, a user choice and a late answer. With getBy vs queryBy vs findBy and act."
+    },
+    "incidentCard": {
+      "title": "The Snow Report That Stays Green",
+      "scenario": "A page shows the snow at a mountain hut. A user switches from Eagle Hut to Fox Hut. Sometimes the answer for Eagle Hut comes last, and the page shows the wrong hut. The team writes a test. It waits until \"Fox Hut: 40 cm\" is on the page. Then it resolves the promise for Eagle Hut. The last line is await screen.findByText('Fox Hut: 40 cm'). The test is green, but the bug is still there. Which change makes the test notice it?",
+      "options": [
+        {
+          "id": "longer-timeout",
+          "label": "Give findByText five seconds instead of one. The late answer then has enough time to arrive before the test ends."
+        },
+        {
+          "id": "check-calls",
+          "label": "Also check that the fake was called for Eagle Hut first and for Fox Hut second. That shows which answer is the newest."
+        },
+        {
+          "id": "act-then-check",
+          "label": "Resolve the promise inside await act(async () => …), and check the text after that. React has then finished its work."
+        }
+      ],
+      "correctOptionId": "act-then-check",
+      "rereadPrompt": "Not quite. findByText stops as soon as it finds the text, so more time changes nothing. The order of the calls is right even when the page is wrong. The component must have received the late answer before the test looks. Reread The four tests and getBy, queryBy or findBy."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether your tests check what a user sees, and whether you can handle an answer that comes later, fails or comes too late.",
+      "tests": [
+        "What you replace and what stays real: the function, fetch or the network, and what each kind of fake cannot show",
+        "How you wait: findBy, a promise that the test ends itself, and what the act warning means",
+        "Whether your tests can fail: which mistake in the component turns which test red"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/react-testing-loading-component.md",
+      "competitorReview": "content-reviews/trivia/react/react-testing-loading-component.json",
+      "primaryKeyword": "test a react component with an api call",
+      "searchIntent": "A frontend candidate wants to know how to test a React component that sends a request, with a complete example, and how to answer the usual questions about React Testing Library.",
+      "readerPromise": "You can say in 45 seconds how you test a component that loads data, write its four tests in a good order, and explain getBy, queryBy and findBy, the act warning, fake timers and what to replace.",
+      "uniqueAngle": "Four tests for one component, and a table that shows which test turns red when you break the component on purpose. Traps such as a test that stays green with the bug inside were run, not only described.",
+      "factCheckedAt": "2026-12-29",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

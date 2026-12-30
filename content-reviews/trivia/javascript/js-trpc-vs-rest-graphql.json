@@ -1,0 +1,169 @@
+{
+  "contentId": "js-trpc-vs-rest-graphql",
+  "tech": "javascript",
+  "query": "what is trpc",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A search on greatfrontend.com on 2026-12-29 found guides with interview questions on REST and on GraphQL, and tRPC only in passing in the system design and behavioral playbooks. No page there says what tRPC is or compares the three. The site itself was not opened, because the network of the work session does not reach it. Look again when that is possible."
+  },
+  "competitors": [
+    {
+      "label": "tRPC Docs: Quickstart",
+      "url": "https://trpc.io/docs/quickstart",
+      "category": "canonical_docs",
+      "selectionReason": "The page of the project itself, and the first stop for the query. The site could not be opened from the work machine, so the text was read in full in the copy that ships inside @trpc/server 11.37.2, together with the pages on the client, the links, input checks, errors, caching and calls on the server.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The quickstart builds a complete server and client in small steps and links to every next topic, so actionableExamples stays a tie. But it speaks to a reader who has already chosen tRPC. It does not say when REST or GraphQL fits better, what a page that was open before a release gets, what to tell people when no answer arrives, or when a Next.js app can do without tRPC. Our page answers these and shows the HTTP that the calls become.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "a product can use tRPC for its own app and offer a few REST addresses to partners.",
+          "It cannot see the tabs that people opened before the release.",
+          "If only server components need the list, you do not need a procedure at all."
+        ],
+        "followUpConfusion": [
+          "TypeScript accepts `portions: 0`, because 0 is a number.",
+          "Then nobody knows whether the food was saved.",
+          "A mobile app in Swift can send the same requests, but it gets no types."
+        ]
+      },
+      "theirStrengths": [
+        "Builds the server file by file and shows the finished code at each step.",
+        "Always fits the current version, and the neighbouring pages cover every adapter, link and option.",
+        "Shows the batch link and autocompletion in the first example."
+      ],
+      "theirGaps": [
+        "Does not compare tRPC with REST or GraphQL, so the reader cannot say when to choose it.",
+        "Does not show the requests that the calls become. They stand on a separate page, the HTTP RPC specification.",
+        "Says nothing about old clients after a release."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The example is a list of users with two queries and one mutation. No situation from a team or a release follows."
+        ],
+        "actionableExamples": [
+          "Server, router and client in separate files that can be copied and started, with a schema for the input."
+        ],
+        "followUpConfusion": [
+          "Ends with links to context, middleware, errors and frameworks. What the types do not check is not a topic there."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Run the four files once in a real Next.js project and say so on the page, since the example of the docs starts as it stands and ours was run with a small server in place of Next.js."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Better Stack: tRPC vs GraphQL",
+      "url": "https://betterstack.com/community/guides/scaling-nodejs/trpc-vs-graphql/",
+      "category": "tutorial_reference",
+      "selectionReason": "A long guide for the same decision, and one of the first results for tRPC compared with GraphQL. The page could not be opened from the work machine, so this comparison rests on the parts of it that a web search shows (2026-12-29).",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It weighs both tools topic by topic, with a table and a clear recommendation, so realWorldUseCases stays a tie. In the parts that search shows, the example is a small hello procedure, and neither a real request nor a real answer appears. Our page runs one app and prints what goes over the wire, also for a refused input and for a batch, and it measures what a batch costs.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Here are the requests and answers of the app, without most headers.",
+          "but anyone can send them by hand",
+          "because the other call took 400 ms."
+        ],
+        "followUpConfusion": [
+          "The text of an ordinary",
+          "Release the server with both names first",
+          "If one call in a batch works and another fails, the status is"
+        ]
+      },
+      "theirStrengths": [
+        "Compares setup, types, speed, caching and tools one by one and ends with a recommendation.",
+        "Explains the step that generates types for GraphQL, and names DataLoader for grouped database lookups.",
+        "Names limits on depth and cost for a public GraphQL API."
+      ],
+      "theirGaps": [
+        "REST is not part of this guide. It has articles of its own.",
+        "The parts that search shows contain no request, no answer and no error.",
+        "The article is about 600 days old, and its client code may use the older form."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Recommends tRPC for a full-stack TypeScript app and GraphQL for several clients or a public API, with reasons for both."
+        ],
+        "actionableExamples": [
+          "A router with a hello query and a Zod input, and a client with the batch link. For GraphQL, a schema and resolvers."
+        ],
+        "followUpConfusion": [
+          "Says that tRPC has no cache of its own and points to React Query. What happens to a wrong input or an old client does not show up in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one case in which a team outgrows tRPC, for example a first partner or a mobile app, and what it changes then."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "LogRocket: tRPC vs. GraphQL",
+      "url": "https://blog.logrocket.com/trpc-vs-graphql-better-projects/",
+      "category": "tutorial_reference",
+      "selectionReason": "A much linked article for the same choice, on a site that many frontend developers read. The page could not be opened from the work machine, so this comparison rests on the parts of it that a web search shows (2026-12-29).",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It lists strengths and weaknesses of both tools and the kinds of project for each, so realWorldUseCases stays a tie. According to the excerpts, though, it gives tRPC Protocol Buffers and HTTP/2, which belong to gRPC. In our run, tRPC sent JSON over ordinary HTTP, and the page shows it.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Decoded, the input is",
+          "The page lists what is in the fridge at the station, and a form adds something."
+        ],
+        "followUpConfusion": [
+          "It is a library, and the requests above are ordinary HTTP.",
+          "Anyone who can reach the address can send a request without your client.",
+          "They know less than the schema."
+        ]
+      },
+      "theirStrengths": [
+        "Lists pros and cons of both tools in a form that is quick to read.",
+        "Names kinds of project for each: apps of one TypeScript team, or APIs for web and mobile clients.",
+        "Says that caching is harder with GraphQL and why."
+      ],
+      "theirGaps": [
+        "Describes the transport of tRPC as if it were gRPC, according to the excerpts.",
+        "Calls tRPC the faster one, without a measurement in the parts that search shows.",
+        "Leaves out what a client in another language gets from tRPC."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Assigns tRPC to an app that is written in TypeScript by one team, and GraphQL to web and mobile apps that need flexible data."
+        ],
+        "actionableExamples": [
+          "Code for a procedure with a Zod input next to a GraphQL schema. Requests and answers do not show up in the excerpts."
+        ],
+        "followUpConfusion": [
+          "A table of protocols, transports and formats answers how the two differ on the wire, but the entries for tRPC do not match what version 11 sends."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Name two kinds of product for each choice in the lines on when to choose what, for example an internal admin tool for tRPC."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

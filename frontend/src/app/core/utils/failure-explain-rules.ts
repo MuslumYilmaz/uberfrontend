@@ -17687,6 +17687,2323 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-closing-order-and-rest-days-inputs',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 104,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['changed a list of']) ||
+          (includesAny(name, ['does not change']) && includesAny(errorLine, ['deeply equal'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-inputs',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'The tests look at the list that they passed to your function, also when it is long. It has to hold the same values in the same order as before, and the stops in it must not get other values.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls, and check whether it returns something new or changes the array itself.',
+        'A copy such as [...stops] is a new array, but the stops in it are still the same objects. Does your code write into one of them?',
+        'Does your code treat a long list in another way than a short one? The message names the length.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-call-stack',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 103,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['call stack', 'too much recursion']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-call-stack',
+      title: 'Look for calls inside calls',
+      why: buildProgressAwareWhy(snapshot, 'The message "Maximum call stack size exceeded", or in Firefox "too much recursion", means that too many calls were open at the same time. A browser allows some thousands of them, or a few tens of thousands.'),
+      actions: [
+        'Does your function call itself? Log the arguments of each call. Is there a call that gets the same arguments as one that is still open? Then it never ends.',
+        'Does your function call itself once for every day? How many calls are open at the same time for 200,000 days?',
+        'A call such as Math.max(...list) hands over every entry as an argument of its own. For a very long list, that is too much as well.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-no-end',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 102,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['invalid array length', 'out of memory']) ||
+          (includesAny(errorLine, ['stopped after']) && !includesAny(name, ['answers within', 'billion'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-no-end',
+      title: 'Look for a loop or a call that never ends',
+      why: buildProgressAwareWhy(snapshot, 'In one test, your code did not come back in time. The run was stopped there, so the tests after it did not run at all.'),
+      actions: [
+        'Look for the test that was stopped, and call the function with its inputs one by one. Which input is the first one without a result?',
+        'Log the values that your loop changes in every round. Is there a round in which nothing changes?',
+        'Add a counter to the loop, and leave it after 1,000 rounds. What do the last rounds have in common?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-line-without-passengers',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 101,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) => includesAny(name, ['when no stop has passengers']) && includesAny(errorLine, ['closingOrder took', 'stopped after']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['for 40 stops', '200 short lines']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-line-without-passengers',
+      title: 'Compare a line with passengers and a line without',
+      why: buildProgressAwareWhy(snapshot, 'Your code is fast when the stops have passengers, and slow when all of them have 0. The message names the length.'),
+      actions: [
+        'On this line, every sum is 0. What does your code do with a result that is 0?',
+        'Count the steps for 12 stops with passengers, and for the same 12 stops with 0 passengers. Where do the extra steps come from?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-line-speed',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['closingOrder took']) ||
+          (includesAny(name, ['closingOrder answers within', 'several billion euros']) && includesAny(errorLine, ['stopped after'])),
+      ) &&
+      // When short inputs already give a wrong result, the speed is not the first thing to look at.
+      !anyFailingTestNameIncludes(snapshot, ['200 short lines']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-line-speed',
+      title: 'Count how often your code asks the same question',
+      why: buildProgressAwareWhy(snapshot, 'These checks use longer and longer lines, up to 40 stops. In one of these tests, no stop has any passengers. The message names the length.'),
+      actions: [
+        'Count the calls or the steps of your code for 10 stops and for 11. How much larger is the second number?',
+        'Log the part of the line that your code looks at in every step. Does the same part come more than once?',
+        'For 10 stops between the ends, there are more than 3 million orders. Does your code try each of them?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-day-speed',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['daysToPlay took']) ||
+          (includesAny(name, ['daysToPlay answers within', 'billions of coins']) && includesAny(errorLine, ['stopped after'])),
+      ) &&
+      // When short inputs already give a wrong result, the speed is not the first thing to look at.
+      !anyFailingTestNameIncludes(snapshot, ['500 short lists']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-day-speed',
+      title: 'Count how many days your code looks at again',
+      why: buildProgressAwareWhy(snapshot, 'These checks use longer and longer lists, up to 200,000 days. The rest is 0 or 1 in some of these tests, and very long in another one. The message names the length.'),
+      actions: [
+        'Count the steps of your code for 1,000 days and for 2,000. Are there twice as many, or four times as many?',
+        'Look for a loop inside a loop. Methods such as slice, some, includes, concat and unshift can go through a whole list too, and so does [...list, day].',
+        'Does one of your loops go through all days of rest, or through all days before this one? What do you want to know from them?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-result',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          ((includesAny(errorLine, ['closingOrder has to return', 'closingOrder returned', 'in the result of closingOrder']) &&
+            !includesAny(name, ['answers within', 'several billion', 'any names'])) ||
+            includesAny(name, ['returns the only stop', 'no stop between the ends'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-result',
+      title: 'Look at what closingOrder returns',
+      why: buildProgressAwareWhy(snapshot, 'The result is an array of names. Every stop between the two ends is in it exactly once, and the two ends are not in it. When there is no stop between the ends, the array is empty.'),
+      actions: [
+        'Read the message of the failing test. It names the value that does not fit, or the stop that is missing.',
+        'Log the result for a line with two stops, with three and with four.',
+        'Does your code return names, or something else such as positions, objects or a sum?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-names',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['works with any names']),
+      ) &&
+      // When the simple lines fail too, the rule about the order fits better.
+      !anyFailingTestNameIncludes(snapshot, ['two stops between', 'three stops between', 'must not close first']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-names',
+      title: 'Look at what your code does with the names',
+      why: buildProgressAwareWhy(snapshot, 'Some names in these lines share a part, some hold a comma or another sign, and some are numbers such as 42. A name can be any text, also an empty one.'),
+      actions: [
+        'Where does your code use a name before it returns the result? Is there another value that belongs to only one stop?',
+        'When your code stores results under a name or under two names, log every key. Can two different parts of the line get the same key?',
+        'When your code collects the names, log them in the order in which they come back.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-zeros-and-places',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['no passengers', 'have the same place']),
+      ) &&
+      // When the simple lines fail too, the rule about the order fits better.
+      !anyFailingTestNameIncludes(snapshot, ['two stops between', 'three stops between', 'must not close first']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-zeros-and-places',
+      title: 'Go through a line in which a week costs nothing',
+      why: buildProgressAwareWhy(snapshot, 'In these lines, some stops have no passengers, or several stops have the same place. A week can cost 0 euros then, and a whole order can too.'),
+      actions: [
+        'Open the failing test and take one of its lines. Write down all orders with their weeks, and compare their sums with your result.',
+        'How does your code see that it has no best sum yet? Try it when the best sum is 0.',
+        'A stop without passengers is still a stop. What does it change for its neighbours while it is open?',
+        'When your code stores results, log the key of each one. Can two different parts of the line get the same key?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-large-sums',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['several billion euros']),
+      ) &&
+      // When short lines or long lines with small sums fail too, another rule fits better.
+      !anyFailingTestNameIncludes(snapshot, ['two stops between', 'three stops between', 'must not close first', 'five stops between', 'for 40 stops']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-large-sums',
+      title: 'Log the largest sum in your code',
+      why: buildProgressAwareWhy(snapshot, 'In these lines, up to 1,000,000 passengers use a stop, and the line is up to 1,000 kilometres long. In two of them, the best order is only 1 euro cheaper than the other one.'),
+      actions: [
+        'Log the largest and the smallest sum that your code stores. Is a sum below 0, or rounded?',
+        'Does your code begin its search with a large number? Is every real sum below it?',
+        'Bit operators such as | 0 and arrays such as Int32Array or Float32Array cannot hold every whole number of this size.',
+        'Does your code leave out some choices to be faster? Try every choice, and compare the two sums.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-order',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['two stops between', 'three stops between', 'five stops between', 'must not close first', 'passengers of the two ends', 'one line after the other', '200 short lines']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-order',
+      title: 'Write down every order of a short line',
+      why: buildProgressAwareWhy(snapshot, 'These checks use short lines and compare the sum of your order with the lowest sum. The message shows both.'),
+      actions: [
+        'Take a failing line with two stops between the ends. There are only two orders. Write down both weeks of each one, with the two open stops between which the bus drives.',
+        'Which question does your code ask to choose a stop? Look for a line in the tests in which this question gives the wrong stop.',
+        'Log the sum that your code expects for its own order, and work out the same sum by hand. When they are different, look at the kilometres of every week.',
+        'When the sums are right, look at the order. In which order do the names come into your array?',
+        'Call closingOrder with two different lines, one after the other. Does the second call still know something about the first line? Is the first result still the same after it?',
+        'Call closingOrder twice with the same line. Are the two results one and the same array, or two?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-long-lines',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['closingOrder answers within', 'several billion euros']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-long-lines',
+      title: 'Compare a short line with a longer one',
+      why: buildProgressAwareWhy(snapshot, 'Short lines work, but the sum for a longer line is not the lowest one. The message names the number of stops.'),
+      actions: [
+        'When your code stores results, log the key of each one for a line with 12 stops. Do two different parts of the line have the same key?',
+        'Does your code leave out some choices to be faster? Try every choice, and compare the two sums.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-days-without-coins',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['costs something', 'day of rest', 'fewest days', 'no day brings coins', 'every day that brings coins']),
+      ) &&
+      // When the simple lists fail too, the rule about the days fits better.
+      !anyFailingTestNameIncludes(snapshot, ['leaves enough days', 'different distances', 'most coins has to stay free']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-days-without-coins',
+      title: 'Look at the days that bring nothing',
+      why: buildProgressAwareWhy(snapshot, 'These checks use days with 0 coins, days that cost something, and plans that bring the same sum. The page has a rule for each of them.'),
+      actions: [
+        'Take a failing list and write down all plans with the largest sum. How many days does each one have?',
+        'What does your code do when a day changes nothing in the sum?',
+        'Does your code compare very large sums with very small parts of a coin? Log both next to each other.',
+        'A day that costs something is still a day of the list. Does it count as a day of rest in your code, and do the later days keep their numbers?',
+        'What does your code return when every day costs something, and what does it return for an empty list?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-large-coins',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['billions of coins', 'for 1 coin after 20 days']),
+      ) &&
+      // When the short lists fail too, the rule about the days fits better.
+      !anyFailingTestNameIncludes(snapshot, ['leaves enough days', 'different distances', 'most coins has to stay free', '500 short lists']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-large-coins',
+      title: 'Look at the sum when it gets very large',
+      why: buildProgressAwareWhy(snapshot, 'In these lists, many days bring 1,000,000 coins. In the longest one, all days of playing together bring almost 100 billion. At the end of the long lists, one day brings 8 coins, or two days bring 4 each.'),
+      actions: [
+        'Log the largest and the smallest sum that your code stores. Is a sum below 0, or rounded?',
+        'Bit operators such as | 0 and arrays such as Int32Array or Float32Array cannot hold every whole number of this size.',
+        'How does your code compare two sums? A difference of 1 coin counts, also when both sums are very large.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-long-lists',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['daysToPlay answers within']),
+      ) &&
+      // When the short lists fail too, the rule about the days fits better.
+      !anyFailingTestNameIncludes(snapshot, ['leaves enough days', 'different distances', 'most coins has to stay free', '500 short lists']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-long-lists',
+      title: 'Compare a short list with a long one',
+      why: buildProgressAwareWhy(snapshot, 'Short lists work, but the plan for a long list is not the best one. The message names the number of days, the coins and the days of playing.'),
+      actions: [
+        'Which numbers in your code get very large when the list gets longer? Log the largest one. Number.isSafeInteger(value) tells you whether a whole number is still exact.',
+        'Does your code add or take away a very small number to choose between equal sums? Do the same with 100,000,000,000 and log the result.',
+        'Does your code store days or positions in an array such as Uint16Array? Look up the largest number that fits into it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-days',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 89,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['leaves enough days', 'different distances', 'most coins has to stay free', 'first day has to stay free', 'first day and on the last day', 'longer than the list', 'one list after the other', '500 short lists']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-days',
+      title: 'Write down the plans of a short list',
+      why: buildProgressAwareWhy(snapshot, 'These checks use short lists. In some of them, the best plan is not a fixed rhythm, or the day with the most coins is not in it.'),
+      actions: [
+        'Take a failing list and write down all plans that follow the rule about the rest, with their coins. Which one is the best, and which one does your code take?',
+        'Look at the numbers in your result. Day 1 is the first entry of the list. How many free days are between two days of your plan? Do the numbers get larger from one to the next?',
+        'Log every position that your code reads from a list or a table. Is it ever below 0 or behind the end? What do you get there?',
+        'Log what your code knows after every day. Does it choose a day for good before it has seen the later ones?',
+        'Call daysToPlay with two different lists, one after the other. Does the second call still know something about the first list? Is the first result still the same after it?',
+        'Call daysToPlay twice with the same list. Are the two results one and the same array, or two?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-closing-order-and-rest-days-default',
+    questionId: 'js-closing-order-and-rest-days',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-closing-order-and-rest-days-default',
+      title: 'Write one function, run the tests, then write the other',
+      why: buildProgressAwareWhy(snapshot, 'The two functions do not need each other, and the name of each group of tests tells you which one it calls.'),
+      actions: [
+        'daysToPlay is the shorter one, so you can begin with it. Take a list with three days and a rest of 1.',
+        'For closingOrder, begin with a line of three stops, and go on with four stops. With four, there are only two orders.',
+        'Leave the long inputs for the end.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-endless',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(({ name, errorLine }) => includesAny(errorLine, ['stopped after']) && !includesAny(name, ['is fast'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-endless',
+      title: 'Find the loop that goes on and on',
+      why: buildProgressAwareWhy(snapshot, 'The input of this test is not large, so your code is not only a little slow. A loop in it never ends, or your code tries far too many ways. The tests after it could not run.'),
+      actions: [
+        'Count the rounds of every loop and throw an error of your own after 1,000 rounds. Which loop is it?',
+        'Log the values that the condition of this loop reads. In which round do they stop changing, or begin to repeat?',
+        'If the loop does end, count how many ways your code tries: with 5 lines and with 10 lines, or on a map with 3 rows and 3 columns and on one with 5 rows and 5 columns.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-inputs',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 104,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['changed its input of']) ||
+          (includesAny(name, ['does not change']) && includesAny(errorLine, ['deeply equal', 'to be true'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-inputs',
+      title: 'Compare the lines and the map before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'The tests look at everything that they passed to your function. The lines, the lists of islands, the map and the two fields have to be the same as before, also when they are large.'),
+      actions: [
+        'Log the input before the call and after it, and note what is different. Look for new properties too.',
+        'Look up each array method that your code calls, and check whether it returns something new or changes the array itself.',
+        'Does your code write into the map to mark a field?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-call-stack',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 102,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['call stack', 'too much recursion']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-call-stack',
+      title: 'Look for calls inside calls',
+      why: buildProgressAwareWhy(snapshot, 'The message "Maximum call stack size exceeded", or in Firefox "too much recursion", means that too many calls were open at the same time. The largest map has 10,000 fields, and 1,000 lines can visit up to 40,000 islands.'),
+      actions: [
+        'Does one of your functions call itself? Log how deep these calls go for a map with 10 rows and 10 columns where all heights are the same, or for 10 lines that form a chain.',
+        'When the depth grows with the number of fields or islands, write these steps as a loop. Which list has to hold those that still wait?',
+        'If the depth grows without an end, check how your code notices that it has been somewhere before.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-no-boat',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 101,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      (anyFailingErrorIncludes(snapshot, ['expected [] to be null', 'expected undefined to be null', 'expected null to deeply equal []']) ||
+        (snapshot.failedTests.some(
+          ({ name, errorLine }) =>
+            !includesAny(errorLine, ['not implemented', 'not run']) &&
+            includesAny(name, ['returns an empty list', 'returns null']),
+        ) &&
+          !anyFailingTestNameIncludes(snapshot, ['when no single line goes there', 'earlier island of the same trip']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-no-boat',
+      title: 'Try a start and an end that have no boat',
+      why: buildProgressAwareWhy(snapshot, 'These checks ask for the way from an island to itself, for islands that cannot be reached, and for islands that no line visits.'),
+      actions: [
+        'Call linesToTake with an empty list of lines, once with two different islands and once with the same island twice. Log both results.',
+        'What does your code return when the search has nothing left to look at?',
+        'Which value does your code get when it looks up an island that no line visits?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-boats',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['takes one boat when a line goes', 'changes the boat when no single line', 'as few boats as possible']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-boats',
+      title: 'Draw the lines of a test that fails',
+      why: buildProgressAwareWhy(snapshot, 'These checks call linesToTake with a few short lines. The result needs one name for every boat, and no other way may need fewer boats.'),
+      actions: [
+        'Take the lines of the failing test and draw every line as a row of islands. Mark all islands that one boat can reach from the start, then all islands that two boats can reach.',
+        'Log the islands in the order in which your code reaches them, with the number of boats. Does an island with two boats come before one with a single boat?',
+        'Change the order of the lines in the test. Does the number of boats stay the same?',
+        'Look at the names in the result. Are they the names of lines, and does the first boat come first?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-direction',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['earlier island of the same trip', 'ends the trip of a boat']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-direction',
+      title: 'Follow one boat from its first to its last island',
+      why: buildProgressAwareWhy(snapshot, 'In these checks, the end stands before the start in the list, or a line ends where it began.'),
+      actions: [
+        'Take the line red with Crab, Goat and Seal. For every island, write down which islands a traveller can reach from there without a second boat. What does your code say?',
+        'What happens in your code after the last island of a line? Does the boat go on, or does the trip end?',
+        'Read the rule about the last island once more. How many boats does the traveller need from Seal to Goat when a line visits Crab, Goat, Seal, Crab?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-lines-again',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['ways with three and more boats', 'visits an island more than once', 'finds a way with 20 boats']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-lines-again',
+      title: 'Write down where the traveller gets on',
+      why: buildProgressAwareWhy(snapshot, 'In these checks, the best way is longer, or a line visits an island more than once.'),
+      actions: [
+        'Follow the best way of a failing test by hand. For every boat, write down the island where the traveller gets on and all islands that this boat still visits.',
+        'Which islands does your code leave out, and what does it know about this line at that moment? Log it.',
+        'When an island stands in a line twice, which of the two places does your code use?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-names',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['any text as a name']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-names',
+      title: 'Look at how your code uses the names',
+      why: buildProgressAwareWhy(snapshot, 'This check has islands and lines with names such as "0", "constructor", "__proto__" or "Goat, north". Some lines have the same name as an island, and "Crab", "crab" and "Crab " are three islands.'),
+      actions: [
+        'Log the keys that your code stores. Can a line and an island get the same key?',
+        'What does your code find for the name constructor before you have stored anything under it? What does it find for __proto__ after you have stored something?',
+        'Does your code join names to one text? Can two different pairs of names give the same text?',
+        'Look for a place where a name is turned into a number, or where a number is compared with a name.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-many-groups',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['in 400 small groups', 'in 50 larger groups']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-many-groups',
+      title: 'Compare two solutions on many groups of lines',
+      why: buildProgressAwareWhy(snapshot, 'These checks use many mixed groups of islands. When all checks above them pass, something goes wrong only in a rare case, or only with more lines and more boats.'),
+      actions: [
+        'Write a second function that is slow but easy to read, and compare the numbers of boats on many random groups. Which is the smallest group with a difference?',
+        'Does your code build one key from two numbers or two names? Can two different pairs give the same key?',
+        'At which moment does your code return its result? Could a way with fewer boats still turn up after that?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-highest',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['highest field of the way as low as possible', 'first and the last field of the way', 'heights below 0', 'lowest and the highest possible height', 'compares heights as numbers']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-highest',
+      title: 'Write down the highest field of two ways',
+      why: buildProgressAwareWhy(snapshot, 'These checks use small maps. Every field of the way counts, also the first and the last one, and heights can be 0 or below 0.'),
+      actions: [
+        'Draw the map of a failing test, and mark the way that your code takes. Which field on it is the highest one? Is there a way around it?',
+        'Log the value with which your code begins to look for the highest field. What happens when all heights are below it, or when all are -400 or 9,000?',
+        'Which fields does your code never compare? Try a map with one row and three fields, and put the largest height at each of the three places.',
+        'If your code sorts heights, log the sorted list for 9, 80 and 1000.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-steps',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['takes the fewest steps among', 'several high fields', 'fields have the same height', 'best of all ways']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-steps',
+      title: 'Count the steps of the best way by hand',
+      why: buildProgressAwareWhy(snapshot, 'In these checks, the height is only the first question. Among all ways that are equally good in height, the one with the fewest steps wins.'),
+      actions: [
+        'Take a small map that fails, and write down the two numbers of every way by hand. Which way wins, and when does your code drop it?',
+        'Is only the number of steps wrong, or the height too? Log both.',
+        'Log the fields of the way that your code takes. At which field does it leave the short way, and what did your code know about the rest of the map at that moment?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-map',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['in all four directions', 'both fields are the same', 'single row and with a single column', 'more rows than columns']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-map',
+      title: 'Check rows, columns and edges',
+      why: buildProgressAwareWhy(snapshot, 'These checks use narrow and wide maps, a map with one field, and ways that go up or to the left.'),
+      actions: [
+        'Log every field that your code visits on a map with two rows and three columns. Is one missing, does one come twice, or is one outside the map?',
+        'Which number stands for the row in [row, column], and which one is compared with the number of rows?',
+        'Which fields can the club reach with one step from the middle of a map with 3 rows and 3 columns?',
+        'What does your code return before it has made a step?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-larger-maps',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 83,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['40 larger maps']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-larger-maps',
+      title: 'Compare two solutions on a larger map',
+      why: buildProgressAwareWhy(snapshot, 'This check uses maps with 8 to 20 rows and columns. When all smaller checks pass, something goes wrong only after more steps.'),
+      actions: [
+        'Copy the map from the message. Mark the way that your code takes, and look for a better one.',
+        'Write a second function that is slow but easy to read, and compare the results on many random maps.',
+        'If you have written a data structure of your own, test it alone. Put 20 numbers into it in a mixed order, and take them out again.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-second-call',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['a new answer for every call']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-second-call',
+      title: 'Look for values that stay between two calls',
+      why: buildProgressAwareWhy(snapshot, 'These checks call the function several times and change the lines or the map between two calls.'),
+      actions: [
+        'Which variables stand outside of your two functions? Do they still hold something from the call before?',
+        'Does your code store a result or a list to use it again? What happens when the lines or the map have changed since then?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-boat-speed',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['linesToTake is fast']) && includesAny(errorLine, ['took', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-boat-speed',
+      title: 'Count how often your code reads an island',
+      why: buildProgressAwareWhy(snapshot, 'These checks use more and more lines, up to 1,000. In one of them, thousands of islands are only one boat away from the start. In another one, there is no way at all.'),
+      actions: [
+        'Count the steps of your code for 100 lines and for 200. Are there twice as many, or four times as many?',
+        'Which part of your code reads all lines? How often does it run?',
+        'Look at every array method in a loop. Which of them reads or moves the whole array in one call?',
+        'How often does your code look at the same place of the same line?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-map-speed',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['lowestWay is fast']) && includesAny(errorLine, ['took', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-map-speed',
+      title: 'Count how often your code visits a field',
+      why: buildProgressAwareWhy(snapshot, 'These checks use larger and larger maps, up to 100 rows and 100 columns. All of the largest maps have thousands of different heights. On one of them, the best way has thousands of steps.'),
+      actions: [
+        'Count the fields that your code visits on a map with 20 rows and 20 columns, and on one with 40 rows and 40 columns. Are there four times as many, or sixteen times as many?',
+        'How many times does your code search the whole map? What does it learn from each of these searches?',
+        'Does your code visit a field again when it has been there before? When is that useful?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-all-together',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 77,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['not run: the run used up']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-all-together',
+      title: 'Find the function that takes most of the time',
+      why: buildProgressAwareWhy(snapshot, 'All checks together have about four seconds, and your code needed them before the last checks began. No single check was too slow.'),
+      actions: [
+        'Call each function with a large input of your own, and log how long it takes. Which one is the slowest?',
+        'Double the size of this input. Does the time double too, or does it grow much faster?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-large-input',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 76,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['is fast']) &&
+          !includesAny(errorLine, ['took', 'stopped after', 'not run', 'not implemented', 'changed its input']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-large-input',
+      title: 'Find out from which size on the result is wrong',
+      why: buildProgressAwareWhy(snapshot, 'Your code is fast enough here, but the result for a large input is wrong. The small checks have fewer lines, fewer fields or shorter ways.'),
+      actions: [
+        'Make the input of the failing check smaller step by step. Which is the smallest size with a wrong result?',
+        'Does your code build one key from two numbers? Can two different pairs give the same key?',
+        'Does your code stop before it has seen everything that could be better? What does it know at that moment?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-changes-and-lowest-pass-default',
+    questionId: 'js-fewest-changes-and-lowest-pass',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-changes-and-lowest-pass-default',
+      title: 'Write one function, run the tests, then write the other',
+      why: buildProgressAwareWhy(snapshot, 'The two functions do not need each other, and the name of each group of tests tells you which one it calls.'),
+      actions: [
+        'Begin with linesToTake and a single line. Return a list with its name when the end comes behind the start, and null when it does not.',
+        'Then add a second line, and write down on paper which islands you know after the first boat and after the second one.',
+        'For lowestWay, begin with a map that has one row. There is only one way, so you can check both numbers by hand.',
+        'Leave the large inputs for the end.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-inputs',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 102,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['changed a list with']) ||
+          (includesAny(name, ['does not change']) && includesAny(errorLine, ['equal', 'to be'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-inputs',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'The tests look at the list that they passed to your function, also when it is long. It has to hold the same entries in the same order as before, and nothing may be written on a repair.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls. Does it return something new, or does it change the array itself?',
+        'Does your code treat a long list in another way than a short one? For a long list, the message names its length.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-call-stack',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 101,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['call stack', 'too much recursion']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-call-stack',
+      title: 'Look for calls inside calls',
+      why: buildProgressAwareWhy(snapshot, 'The message "Maximum call stack size exceeded", or in Firefox "too much recursion", means that too many calls were open at the same time. A browser allows only some thousands of them.'),
+      actions: [
+        'Does one of your functions call itself? Log its arguments, and check that it stops at some point.',
+        'When it calls itself once for every house, it cannot work for a street with 100,000 houses. Write these steps as a loop.',
+        'A call such as Math.max(...list) hands over every entry as an argument of its own. For a very long list, that is too much as well.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-numbers',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 101,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['small and large numbers']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['accepts as many repairs as possible', 'time for all of them']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-numbers',
+      title: 'Check how your code compares two numbers',
+      why: buildProgressAwareWhy(snapshot, 'This check mixes numbers with one, two and more digits, such as 9, 45 and 100.'),
+      actions: [
+        'Log your repairs after every sort. Are the numbers in the right order?',
+        'Sort the numbers 100, 9 and 45 in the same way as in your code, and log the result. Which one comes first?',
+        'Where does your code find out which of two numbers is larger? Try it there with 9 and 10.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-last-hour',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['exactly at its last hour', 'takes more hours than it has', 'when no repair can be finished']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['time for all of them', 'accepts as many repairs as possible', 'closes as early as possible']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-last-hour',
+      title: 'Try a list with one repair',
+      why: buildProgressAwareWhy(snapshot, 'These checks use the limits of the rules: a repair that is finished exactly in time, a repair that can never be finished in time, and an empty list.'),
+      actions: [
+        'Call chooseRepairs with one repair that takes 4 hours. Try readyBy 3, 4 and 5, and compare each result with the page.',
+        'Put a repair that takes 9 hours and has readyBy 4 between two short ones. What does your code do with it?',
+        'Is every hour in your code the hour at which a repair is finished, or sometimes the hour at which it starts?',
+        'What does your function return for an empty list, and for a list with only one repair that takes too long?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-answer',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['accepts every repair when', 'puts the names in an order']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-answer',
+      title: 'Do the repairs of your answer by hand',
+      why: buildProgressAwareWhy(snapshot, 'In these checks, there is time for every repair when the order is right. The message names what is wrong with your answer, and it shows your answer and the list.'),
+      actions: [
+        'Take the answer from the message. Write down for each name the hour at which this repair is finished, and its readyBy next to it.',
+        'Which repair is late or missing? When it is late, which one in front of it could have been done later?',
+        'Does your code sort a list? Log it afterwards, and check that the order is the one that you wanted.',
+        'Does your function return a list with names, and not the repairs themselves or their number?',
+        'Does the answer have a name that is not in this list? Then look for something that your code keeps from the call before.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-choice',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['accepts as many repairs as possible', 'closes as early as possible', 'works with repairs that', 'search through all orders', 'takes more hours than it has', 'exactly at its last hour', 'when no repair can be finished', 'small and large numbers']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-choice',
+      title: 'Find a better plan on paper',
+      why: buildProgressAwareWhy(snapshot, 'In most of these lists there is no time for all repairs, so your function has to choose. More repairs are better, and with the same number of repairs, fewer hours are better.'),
+      actions: [
+        'Read the message first. Is a repair late, are there too few repairs, or does the workshop close too late?',
+        'Write each repair of the list on a small piece of paper and look for the better plan.',
+        'Which repair does your answer have that the better plan does not have? When did your code accept it?',
+        'Log the hour at which your plan closes after every step, and compare it with the sum of the hours in the plan.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-empty-street',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['for an empty street']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-empty-street',
+      title: 'Call bestPhoto with an empty list',
+      why: buildProgressAwareWhy(snapshot, 'An empty street has no door, so there is no color to name. The page says what to return then.'),
+      actions: [
+        'Log bestPhoto([], 0). Is it null, undefined, an object, or an error?',
+        'Which line of your code expects at least one house?',
+        'Does the result name a color? Then look for something that your code keeps from the call before.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-whole-street',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 95,
+    matches: (snapshot) =>
+      (snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['works when all doors have']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['no interruption is allowed', 'several colors reach'])) ||
+      (snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['each end of the street']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['no interruption is allowed', 'as gaps says', 'compares all colors', 'gaps is larger'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-whole-street',
+      title: 'Look at the first and at the last house',
+      why: buildProgressAwareWhy(snapshot, 'The best photo can begin with the first house of the street, and it can end with the last one.'),
+      actions: [
+        'Try the streets red, red, blue and blue, red, red with gaps 0. Both have to give { color: \'red\', doors: 2 }.',
+        'Log everything that your code stores or compares, together with the place in the street. Does something happen for the first house, and after the last one?',
+        'Try a street with one house, and a street with three red doors.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-fewer-interruptions',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['gaps is larger']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['no interruption is allowed', 'counts several houses', 'each end of the street']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-fewer-interruptions',
+      title: 'Try a number for gaps that is much too large',
+      why: buildProgressAwareWhy(snapshot, 'gaps is the largest number of interruptions that is allowed. A photo can also have fewer of them, or none at all.'),
+      actions: [
+        'Call bestPhoto with the street red, blue, red and gaps 5. The right answer is red with 2 doors. What do you get?',
+        'Does your code wait for a certain number of interruptions before it compares the doors?',
+        'Try a street with only one color, and a street in which every color comes only once.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-one-interruption',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['as one interruption']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['no interruption is allowed', 'on both sides of an interruption', 'as gaps says', 'compares all colors']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-one-interruption',
+      title: 'Mark the interruptions in the street',
+      why: buildProgressAwareWhy(snapshot, 'These streets have longer interruptions, with several houses or with several colors. Houses with other colors that stand next to each other are always one interruption.'),
+      actions: [
+        'Write the street from the message on paper. Underline the doors of the color that should win, and circle each interruption between them.',
+        'Log how many interruptions your code finds for this photo. Is the number larger than the number of circles?',
+        'Does your code add something for every house, or for every new color? Read the rule about interruptions once more.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-texts',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['as it is written']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['search through all orders', '150 short streets']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-texts',
+      title: 'Follow one name or one color through your code',
+      why: buildProgressAwareWhy(snapshot, 'These checks use names and colors with commas, numbers and capital letters. Each text has to come back exactly as it went in.'),
+      actions: [
+        'Take the name or the color from the message. Log every place where your code stores it, and compare the text each time.',
+        'Can two different texts look the same to your code?',
+        'Do you put several names or colors together in one text or in one object? In which order do they come out again, and are they still the same ones?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-colors',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['compares all colors', 'several colors reach', 'no interruption is allowed']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['as gaps says']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-colors',
+      title: 'Log one result for each color',
+      why: buildProgressAwareWhy(snapshot, 'Every color of the street can win, and the result has to name the color to which the number belongs.'),
+      actions: [
+        'Log the largest number that your code finds for each color of the street in the message.',
+        'Does your code choose one color at the beginning? Which street would show that this is the wrong color?',
+        'Do the color and the number in your result change together?',
+        'Take a street in which another color wins than in the first test. What does your code know about this color?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-gaps',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['on both sides of an interruption', 'as gaps says', 'gaps is larger', 'no interruption is allowed', 'as one interruption', 'compares all colors']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-gaps',
+      title: 'Try one street with gaps 0, 1 and 2',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare photos with different numbers of interruptions. Only the doors of one color count, and gaps is the largest number of interruptions that is allowed.'),
+      actions: [
+        'Take the street white, red, blue, white, white, blue, white. The right numbers for gaps 0, 1 and 2 are 2, 3 and 4. What do you get?',
+        'When your number is too large, write down the photo that your code has in mind. Does it count houses with other colors, or leave out houses in the middle?',
+        'When your number is too small, count the interruptions in your photo. Is there one more that you may use?',
+        'Do the color and the number in your result belong together?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-short-streets',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['150 short streets', 'each end of the street', 'works when all doors have']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-short-streets',
+      title: 'Count one short street on paper',
+      why: buildProgressAwareWhy(snapshot, 'Your code is right for many streets, but not for all. The message names a street with at most 24 houses, the number of gaps, and the right answer.'),
+      actions: [
+        'Look for the best photo of this street on paper, and mark its first and its last door.',
+        'Log every photo that your code compares. Is this one among them?',
+        'When it is missing, find the step at which your code gave it up.',
+        'Take houses away from the street, one by one, as long as your answer stays wrong. A street with a few houses shows the mistake best.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-long-lists',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          // Every message about a wrong answer for a long list names the length of the list.
+          includesAny(errorLine, ['the list has']) &&
+          includesAny(name, ['gives a right answer in time', 'gives the right photo in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-long-lists',
+      title: 'The answer for a longer list is wrong, not late',
+      why: buildProgressAwareWhy(snapshot, 'This check is about long lists, but its message does not name a time. Your code was fast enough here, and the answer was not right. Short lists did not show this mistake.'),
+      actions: [
+        'The message names the length of the list. Which part of your code runs differently for so many entries?',
+        'Do you keep the repairs in a structure of your own? After every step, compare the entry that it gives you with the largest or smallest one that you find by hand.',
+        'Does your code stop after a fixed number of steps, or store numbers in an array of a fixed size?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-photo-speed',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['gives the right photo in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-photo-speed',
+      title: 'Count how often your code looks at a house',
+      why: buildProgressAwareWhy(snapshot, 'These checks use longer and longer streets, up to 100,000 houses. In one of them two colors take turns, one has 12,500 colors, and one has a single color. In another one, thousands of colors can have thousands of interruptions.'),
+      actions: [
+        'Count the steps of your code for 1,000 houses and for 2,000. Are there twice as many, or four times as many?',
+        'Which houses does your code read more than once? Log how often it reads the first house and one in the middle.',
+        'What happens once for every color? How many steps is that with 12,500 colors?',
+        'Look at every slice, find, reduce and copy with ... inside a loop. How many entries does each of them read?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-repair-speed',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['gives a right answer in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-repair-speed',
+      title: 'Count how many plans your code tries',
+      why: buildProgressAwareWhy(snapshot, 'These checks use longer and longer lists, up to 1,500 repairs. The message names the length at which your code got too slow.'),
+      actions: [
+        'Does your code get slow with about 10 to 30 repairs? Then it tries many plans. How many more does it try when one repair is added?',
+        'Does it get slow with some hundreds? Then look for a loop in a loop in a loop, or for a table with one entry for every hour. There can be a million hours.',
+        'Which decision does your code make again and again, although the answer is already known?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-jobs-with-deadlines-and-longest-run-default',
+    questionId: 'js-jobs-with-deadlines-and-longest-run',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-jobs-with-deadlines-and-longest-run-default',
+      title: 'Write one function, run the tests, then write the other',
+      why: buildProgressAwareWhy(snapshot, 'The two functions do not need each other, and the name of each group of tests tells you which one it calls.'),
+      actions: [
+        'Begin with bestPhoto and gaps 0. That is the longest row of equal doors.',
+        'Go on with chooseRepairs and a list in which there is time for every repair.',
+        'Then read the rules once more, and add one rule after the other. Leave the long lists for the end.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-nothing-runs',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 110,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['writeTests has not called', 'writeTests stopped before']),
+    buildHint: () => ({
+      ruleId: 'js-tests-that-catch-bugs-nothing-runs',
+      title: 'No test could run',
+      why: 'writeTests only collects the tests, and they run after it has ended. Here it added no test, or it threw an error before it was done.',
+      actions: [
+        'Read the message of the first check. It says what stopped writeTests.',
+        'Every call of loadFreePlugs, and every expect, belongs in the function that you give to test.',
+        'Compare the form of your file with the finished example in the starter.',
+      ],
+      confidence: 0.9,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-await',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 108,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['A check with rejects or resolves has failed', 'It has not ended after', 'kept the runner busy', 'used up its']),
+    buildHint: () => ({
+      ruleId: 'js-tests-that-catch-bugs-await',
+      title: 'A test ends too early, too late or never',
+      why: 'The result of loadFreePlugs is a promise. A test has to wait for it, and it must not wait for something that never comes.',
+      actions: [
+        'Find the test that the message names. Does it wait for every line that makes a promise?',
+        'Is there a try and catch around an expect? Then the catch block also gets the error of a check that has failed.',
+        'If the test does not end, ask yourself what it waits for, and whether that really happens. The stand-in needs no time, so no test needs a pause.',
+      ],
+      confidence: 0.9,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-right-function',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 104,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          name.endsWith('all pass with the right function') && !includesAny(errorLine, ['not implemented', 'not run']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-right-function',
+      title: 'Start with the test that fails with the right function',
+      why: buildProgressAwareWhy(snapshot, 'One of your tests asks for something that the function does not promise, or its sample data does not fit. Such a test catches no copy.'),
+      actions: [
+        'The message names the test and shows what the function returned. Compare this with the promises on the page, word by word.',
+        'Does your test ask for more than the page says, for example for the exact text of an error or for one more field?',
+        'Work out the expected value on paper from your own sample data.',
+      ],
+      confidence: 0.85,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-second-function',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 103,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['a second right function']) && !includesAny(errorLine, ['not implemented', 'not run']),
+      ) &&
+      !snapshot.failedTests.some(({ name }) => name.endsWith('all pass with the right function')),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-second-function',
+      title: 'One test asks for too much',
+      why: buildProgressAwareWhy(snapshot, 'The second function keeps all ten promises, but it does not do everything in the same way. A test that fails with it checks something that nobody has promised.'),
+      actions: [
+        'The message names the test and shows the two values that are different.',
+        'Read the promise for this test again. Which part of your expected value does the promise really demand?',
+        'Did you take a value from the result of the first function and not from the page?',
+      ],
+      confidence: 0.85,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-alone',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 102,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) => includesAny(name, ['each one runs alone']) && !includesAny(errorLine, ['not implemented', 'not run']),
+      ) &&
+      !snapshot.failedTests.some(({ name }) => name.endsWith('all pass with the right function')),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-alone',
+      title: 'One test needs another one',
+      why: buildProgressAwareWhy(snapshot, 'All tests pass one after the other, but one of them fails when it runs alone. So it uses something that another test left behind.'),
+      actions: [
+        'Look for variables that are outside of the tests and change while the tests run.',
+        'A stand-in for fetch counts its requests and gives its answers in turn. How many tests use the same one?',
+        'Read only the test that the message names, and nothing above it. What is missing?',
+      ],
+      confidence: 0.85,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-request',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(({ name }) => includesAny(name, ['broken promise 1:', 'broken promise 2:'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-request',
+      title: 'Look at the request too',
+      why: buildProgressAwareWhy(snapshot, 'The copies for promises 1 and 2 return the right list. Only the request that they send is wrong.'),
+      actions: [
+        'Your stand-in for fetch knows what it was asked. Which of your tests reads that?',
+        'Some characters have a meaning of their own in an address. Does the name in your test have one of them?',
+        'Is it enough for your test that there is some signal, or does it ask for yours? Two new signals have the same content.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-number-of-requests',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(({ name }) => includesAny(name, ['broken promise 3:', 'broken promise 4:'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-number-of-requests',
+      title: 'Think about when a request is sent',
+      why: buildProgressAwareWhy(snapshot, 'With one good call, the list of these copies looks right. Look at more than the list, and at more than one good call.'),
+      actions: [
+        'Promise 3 names more than one situation. Is there a test for each of them?',
+        'What is different when the function is called for the second time? One call per test cannot show it.',
+        'Look at your answers in the test with two calls. Could you tell an old answer from a new one?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-failures',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(({ name }) => includesAny(name, ['broken promise 9:', 'broken promise 10:'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-failures',
+      title: 'Ask which error your test accepts',
+      why: buildProgressAwareWhy(snapshot, 'Some of these copies do not reject at all, and others reject with a wrong error. A test can miss both.'),
+      actions: [
+        'What does your test do when the function does not reject at all? Go through it line by line.',
+        'Read promises 9 and 10 again. What do they say about the error itself?',
+        'Imagine a new error with the same text. Does your test accept it?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-order',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && snapshot.failedTests.some(({ name }) => includesAny(name, ['broken promise 7:'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-order',
+      title: 'Look at the numbers in your sample data',
+      why: buildProgressAwareWhy(snapshot, 'These copies return the right stations with the right numbers. Whether their order is wrong depends on the data that they get.'),
+      actions: [
+        'What would your test see if nobody sorted the list, or if somebody only turned it round?',
+        'One copy does sort, and it is right for many lists. In which other way than by size could somebody compare two numbers?',
+        'Sort your numbers in that other way on paper. Does the order change?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-stations',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(({ name }) => includesAny(name, ['broken promise 5:', 'broken promise 6:', 'broken promise 8:'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-stations',
+      title: 'Try stations that are special',
+      why: buildProgressAwareWhy(snapshot, 'These copies are right for many stations. They go wrong only for some values of working, plugs and inUse.'),
+      actions: [
+        'Which values can working, plugs and inUse have? Write down the stations that you have not tried yet.',
+        'What is the shortest list that the function can return, and which answers lead to it?',
+        'Does your test compare the whole list with all its fields, or only one part of it?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tests-that-catch-bugs-default',
+    questionId: 'js-tests-that-catch-bugs',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tests-that-catch-bugs-default',
+      title: 'Take one promise at a time',
+      why: buildProgressAwareWhy(snapshot, 'The name of each check says which promise its copy breaks. You do not have to see the code of the copy.'),
+      actions: [
+        'Delete the test that throws "Not implemented", and write a test for promise 1 in its place.',
+        'Ask for every promise: what would I see if it were broken? Choose your sample data so that you can see it.',
+        'Run the checks after each test. The number of copies that nobody has noticed goes down step by step.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-pause',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one request when the typing has stopped']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-pause',
+      title: 'Type four letters and read the list of requests',
+      why: buildProgressAwareWhy(snapshot, 'This check types "rose" quickly, letter by letter. The message line has to say "Looking for plants" after the first letter, and the list has to be closed. When the names are there, the list of requests has one row. Then the check types "bean", which has exactly five plants. No request may have the mark "too early".'),
+      actions: [
+        'Type "rose" quickly. How many rows does the list of requests get, and what stands in them?',
+        'What does your page do with the time that is still running when the next letter comes?',
+        'Look at the page right after the first letter. What does the message line say? Is the empty list still in sight?',
+        'Type "bean". How many entries does the list have, and what is the last one?',
+        'Which event tells your code that the text has changed? Does it come with every letter?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-stop',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 115,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['nobody waits for its answer any more']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-stop',
+      title: 'Watch the state of the old request',
+      why: buildProgressAwareWhy(snapshot, 'This check starts a request that nobody needs any more a moment later. It does this with a new letter, an empty field, Escape, and a move of the focus to the link below. The last two happen after a click on Show more, and at the end also while the first part for a new letter is on its way. Each time, the old request has to say "cancelled" at once. The check also empties the field while the list is open, and it ends the search during the pause. Then no request may go out.'),
+      actions: [
+        'Type "b" and wait until its request is in the list. Then type "e". What does the first request say, and when does it change?',
+        'Type "pe", click on "Show more", and press Escape or Tab at once. What does the last request say, and does the list open again?',
+        'What does the message line say after a request was cancelled? Is that a failure for the person?',
+        'Type "sea" and press Escape at once. Does a request go out a moment later? What happens with a field that has only spaces in it?',
+        'Type "be", wait for the names, and delete both letters. Is the list closed?',
+        'List every place in your code that can still change the page after the search has ended.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-known',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['known answer comes back at once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-known',
+      title: 'Come back to a text that you had before',
+      why: buildProgressAwareWhy(snapshot, 'This check types "rose" and "xyz" and comes back to both, also as " Rose" and "ROSE ". The answer has to show right after the typing, and the list of requests must not get a new row. After "xyz", Escape has to empty the message line. In between the check types "mint" and changes its mind, once during the pause and once while the request is on its way.'),
+      actions: [
+        'Type "rose", then "xyz", then "rose" again. How long does it take until the four names are back?',
+        'Try " Rose" with a space in front. Is this a new text for your page?',
+        'What does your page know about "xyz" after the first answer? What is left of the message after Escape?',
+        'Type "mint", and type "rose" again before the pause is over. Wait a second. Is there a request for "mint"?',
+        'Do it once more while the request for "mint" is on its way. What does this request say in the end?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-longer-text',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['also answers a longer one']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-longer-text',
+      title: 'Ask which answers have everything',
+      why: buildProgressAwareWhy(snapshot, 'The answer for "rose" is complete. So "rosem", "rose h" and "roses" must not send a request, and "roses" has no plant. The text "ros" is shorter, so the page has to ask. The answer for "ber" has more parts, so "berr" needs a request too. After "xy", which has no plant, the page knows the answer for "xyz". The answer for "bean" has five names and is complete, so the page also knows that there is nothing for "beans".'),
+      actions: [
+        'Type "rose", wait for the names, and go on to "rosem". Does the list of requests get a new row?',
+        'Type "rose" and then "rose h". Two more letters came at once. Does your page still find what it knows?',
+        'Type "ber" and then "berr". Which names show, and is Mulberry among them?',
+        'Delete a letter: go from "rose" back to "ros". Can the page be sure that it knows all of these plants?',
+        'What does an answer without any name tell you about a longer text?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-next-part',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['adds the next part and keeps the place']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-next-part',
+      title: 'Load one more part, with the mouse and with the keys',
+      why: buildProgressAwareWhy(snapshot, 'This check types "ber", scrolls the list a little, and clicks on Show more twice in a row. The six entries have to stay until the part is there, and one request goes out. Then the list has eight names, all with a mark, and it stands where it stood before. For "be", the check goes to Show more with the arrow keys and presses Enter twice. The list has to stand still here too. For the third part, the check goes up to a name while the request is on its way, and this name has to stay active. Then the check goes back up to the first name. In the end it scrolls down, closes the list, and types another text. The new list has to begin at its top.'),
+      actions: [
+        'Click on "Show more" and read the new row in the list of requests. Which number stands after "from"?',
+        'Double-click on "Show more". How many requests go out?',
+        'What do you see between the click and the answer?',
+        'Scroll the list a little before you click. Does it jump?',
+        'Go down to "Show more" with the arrow keys and press Enter. Which entry is the active one when the new names are there? How many entries have its id?',
+        'Press Enter on "Show more", and go up to a name before the answer comes. Is this name still active when the new names are there?',
+        'Go down to the last name and up again to the first one. Can you see the active entry all the time?',
+        'Scroll down, press Escape, and type another text. Which name is at the top? When can a list be scrolled, and when not?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-parts-known',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['All loaded parts are remembered']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-parts-known',
+      title: 'Leave a text and come back to it',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on Show more for "ber" and types "berr" before the part is there. The part must not show, and its request is cancelled. Back at "ber", the first five names and Show more are there at once. When the second part has come, "berry" shows all seven names without a request. In the end, the second part for "pea" fails. After another text, "pea" shows its five names and Show more again, without the message.'),
+      actions: [
+        'Click on "Show more" and type another letter at once. What happens to the request for the next part?',
+        'Load both parts for "ber", type something else, and come back. How many names do you see?',
+        'When both parts for "ber" are there, can the page answer "berry" on its own?',
+        'Click on "Show more" for "pea" and let it fail. Type "ber", and then "pea" again. What does the message line say now, and what is the last entry?',
+        'Type "berr" before you load the second part for "ber", and "berry" after it. The page now knows something about two shorter texts. Which of the two can answer the longer one?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-failure',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['the same request can go out again']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-failure',
+      title: 'Let a request fail, and try again',
+      why: buildProgressAwareWhy(snapshot, 'The first requests for "kale", for "dill" and for the second part of "pea" fail. For "kale", the check clicks on Try again. For "dill", it types another text and comes back. For "pea", the five names have to stay, and Try again takes the place of Show more. The check goes there with the arrow keys and presses Enter twice. One request goes out, and it brings only the names that are missing.'),
+      actions: [
+        'Type "kale". What does the message line say after the failure, and what is in the list?',
+        'Click on "Try again". Does a new request go out at once? What does the message line say now, and what when the names are there?',
+        'Type "dill", let it fail, type "rose", and come back to "dill". Does your page ask the library again?',
+        'Click on "Show more" for "pea" and let it fail. Which names do you see, and which number stands after "from" when you try again?',
+        'Go to "Try again" with the arrow keys and press Enter twice. How many requests go out?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-keyboard',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['arrow keys, Enter and Escape work']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-keyboard',
+      title: 'Put the mouse away and go through the list',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the four names for "rose" and uses only the keys. Enter comes first, before any entry is active. Then it goes past both ends of the list and chooses a name. The same text has to open the list again. A longer text comes while an entry is active, and then no entry may be active. Escape and Tab close the list, and after each of them a typed space opens it again. The list has to stay closed after ArrowDown and after a click on the field, and also when the focus comes back to the field after Tab. After each step the check reads aria-selected, aria-activedescendant and aria-expanded.'),
+      actions: [
+        'Open the list and press Enter at once. Nothing should change. What does your page do?',
+        'Press ArrowDown five times in a list of four names, and ArrowUp five times. Where do you stand?',
+        'Look at the field in the element view of your browser after every key. Which id does aria-activedescendant hold, and is there an entry with this id?',
+        'Choose a name and type "rose" again. Do the names come back?',
+        'Type "rose", press ArrowDown, and add "m". Is an entry active now?',
+        'Which of the three attributes still has its old value when the list is closed?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-click',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['a press that ends somewhere else']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-click',
+      title: 'Hold the mouse button down for two seconds',
+      why: buildProgressAwareWhy(snapshot, 'This check uses the mouse as a hand does: the button goes down, and it comes up a moment later. First it goes down on one name and up on another one, and nothing may be chosen. Then it clicks on Show more, on a name, and on a name while the next part is on its way. The focus has to be in the field after each of them.'),
+      actions: [
+        'Press the mouse button on a name and hold it. Is the list still there while you hold it?',
+        'Which events come between the moment when the button goes down and the click? Write each of them to the console.',
+        'Where is the focus after a click on a name? Can you go on typing?',
+        'Choose a name and wait a second. Does a request go out for it?',
+        'Click on "Show more" and choose a name before the part is there. Does the list stay closed?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-marks',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The letters that match are marked']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-marks',
+      title: 'Compare every name with the list of the library',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the whole name of an entry and the text in its mark element. It types " ROSE", "no.", "for", "(red &", "cu" and "lettuce". Some names have the letters in the middle, and some at the start with a capital letter. Some have characters in them that mean something in HTML or in a pattern. In the end the check chooses such a name.'),
+      actions: [
+        'Type "ROSE". Does the page still say "Rose hip" and "Guelder rose", letter by letter?',
+        'Type "no." and look at "Snowdrop no. 5". Which letters are marked? What happens with "(red"?',
+        'Type "for", and then "lettuce". Can you read the whole name, "Lettuce <for winter>", both times?',
+        'Is there a mark element in every name?',
+        'Type "cu". Which letters of "Cucumber" are marked?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-suggestions-box-default',
+    questionId: 'react-vanilla-suggestions-box',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-suggestions-box-default',
+      title: 'Begin with one text and one answer',
+      why: buildProgressAwareWhy(snapshot, 'Nearly every check types a text first, waits for its request, and then reads the entries. An entry is an element with role="option" inside the given list. As long as this does not work, all the other checks fail too.'),
+      actions: [
+        'Type "rose" and wait. Does the list of requests get a row, and does the list show four names?',
+        'Look at the list in the element view of your browser. Is it still hidden? Does each entry have role="option"?',
+        'Read the message of the first check that fails. It says what was expected and what was found.',
+        'Does the message speak of an error in your code? A promise that is rejected and that nobody catches ends all checks.',
+        'Read the part of the requirements that the failing check is named after once more, word by word.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-swim',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['swim alone gives the right places']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-swim',
+      title: 'Follow one fish with a pencil',
+      why: buildProgressAwareWhy(snapshot, 'This check uses the list "swim alone" at the end of the page. It tries 0 ms, a short time, two times with a few turns, and one of five minutes. It reads the place and the direction of all four fish each time. At the end it looks whether the fish that swim got are still as they were.'),
+      actions: [
+        'Type 9000 as the time to swim, and work out the way of Olive on paper. How far can its left edge go to the right?',
+        'Where is a fish after a step that ends behind the glass? Compare with the example in the requirements.',
+        'Type 100000. Can a fish reach a second side in the same call? What does your code do then?',
+        'Does the page say "changed" at the end? Which line of your code writes into a fish that it was given?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-time',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The fish stand at their places from the start']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-time',
+      title: 'Send single frames, and count the pixels',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses frames by hand. It compares the places of all fish before the first frame and after it. Then it sends five frames of 20 ms, one of 100 ms and sixty of 16.7 ms, and compares each time. It also counts the frames that wait and the pictures that came into the water.'),
+      actions: [
+        'Choose "by hand" and send nothing. Are the four fish there, and does each of them look where it swims?',
+        'Send one frame. Has anybody moved? With which number does your code compare the time of this frame?',
+        'Send five frames with 20 ms, and then one with 100 ms. Does Olive swim equally far both times?',
+        'Send sixty frames with 16.7 ms. Olive swims 70 px in this second. Does your code round anything on the way?',
+        'Look at "Frames waiting" and "Fish put into the water". What do they say after ten frames?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-glass',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A fish turns round at each of the four sides']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-glass',
+      title: 'Watch the four sides one after the other',
+      why: buildProgressAwareWhy(snapshot, 'This check sends frames of 100 ms by hand. It stops soon after a fish was at one of the four sides, and it goes on until each side had its turn. It compares the places of the fish and of their eyes. "Frames with a fish outside" has to stay at 0.'),
+      actions: [
+        'Send 40 frames, one by one if you like. Which fish is the first at a side, and what does "Frames with a fish outside" say then?',
+        'Does the right edge of the fish touch the glass, or its left one? And the lower edge at the bottom?',
+        'Look at a fish after its turn. On which side is its eye, is the fin still on top, and does the picture stand where the numbers say?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-long-gap',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When more than 100 ms lie']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-long-gap',
+      title: 'Send one frame after a minute',
+      why: buildProgressAwareWhy(snapshot, 'This check sends one frame after 60000 ms, one after 40 ms, three after 700 ms each and one after 130 ms. It compares the places after the first two, after the three and at the end.'),
+      actions: [
+        'Send one frame, and then one with 60000 ms before it. How far has Olive swum? How far does it swim in 100 ms?',
+        'What does your code do with a time that is longer than the longest step? Is there still a step in this frame?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-stop-go',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After Stop nothing moves']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-stop-go',
+      title: 'Press the buttons in a quick row',
+      why: buildProgressAwareWhy(snapshot, 'This check presses Stop and Go in several orders, and it reads "Frames waiting" several times on the way. Between Stop and Go it lets time pass, and it compares the places before and after. It also presses Go twice while the fish swim, and the very next frame has to count in full.'),
+      actions: [
+        'Press Stop. Does "Frames waiting" say 0 at once?',
+        'Press Go three times. How many frames wait now?',
+        'Press Stop twice. Do the fish still stand still after the second press?',
+        'Press Go while the fish swim, and send one frame. Do they swim as far as without this press?',
+        'Send a few frames while the fish stand still, and then press Go and send one more. Does anybody jump?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-new-fish',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A click on the water or on a fish']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-new-fish',
+      title: 'Click in the middle, in a corner and on a fish',
+      why: buildProgressAwareWhy(snapshot, 'This check scrolls the page a little and clicks at four places: on free water, on the eye of the fish Pepper, near the upper right corner and near the lower left one. The first click comes while the fish swim, the others while they stand still. It looks for the new fish right after the click, and again after Go and some frames. Once it presses the mouse in the water and lets it go on the title, and once the other way round. Neither is a click on the water.'),
+      actions: [
+        'Press Stop and click on the water. Is the new fish there at once, and is its middle at the pointer?',
+        'Click on the nose of a large fish. Where does the new one come? From which corner does your code count the place of the pointer?',
+        'Click in a corner. Can you see the whole fish?',
+        'Click three times, and then press Go. Do the other fish, old and new, swim on from where they were?',
+        'Let a new fish swim to the right side. Does it look to the left after its turn?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-size',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When the water gets smaller or larger']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-size',
+      title: 'Change the water while the fish swim',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses the small water and sends frames, and then the same with the large one. Then it presses Stop, chooses the small water again and clicks near its right side and near its lower side. The old fish have to stay where they are until it presses Go. At the end the water gets large and then small once more, now while the fish swim. "Frames with a fish outside" has to stay at 0 all the time.'),
+      actions: [
+        'Choose "by hand" and the small water, and send 50 frames. Where do the fish turn round?',
+        'Go back to the large water. Do they use all of it again?',
+        'Let the fish swim to the far right and to the bottom, and press Stop. Choose the small water, press Go and send one single frame. Which fish are still outside?',
+        'Now do the same without Stop and Go. Which fish are outside after one frame in the small water?',
+        'Choose the small water while the fish stand still, and click on it. Is the new fish inside, and do the others stay where they are?',
+        'How does your code find out how large the water is, and when?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-less-motion',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['For a person who wants less motion']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-less-motion',
+      title: 'Try the third choice at Frames',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses "by hand, less motion". It expects the four fish at their places and no frame that waits. A click on the water adds a fish that stands still, too. Then it presses Go, and from there on everything has to work as it does for other people.'),
+      actions: [
+        'Choose "by hand, less motion". Are the fish there, although no frame has come?',
+        'What does "Frames waiting" say before you press Go, and what after it?',
+        'Click on the water before you press Go. Is the new fish there?',
+        'At which moments does your code ask whether this person wants less motion?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-end',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 45,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After the returned function has run']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-end',
+      title: 'End the tank, and try everything once more',
+      why: buildProgressAwareWhy(snapshot, 'This check presses "End the tank" while the fish swim. After that it presses Go, clicks on the water and sends frames. No frame may wait, no fish may move, and the four fish have to be there. Then it does the same with a new tank for a person who wants less motion, before the fish swim.'),
+      actions: [
+        'Press "End the tank". What does "Frames waiting" say?',
+        'Press Go and click on the water. Does anything happen?',
+        'Press Stop first, and then "End the tank" and Go. What does "Frames waiting" say now?',
+        'Make a list of everything that setUpTank has started. Does the function that you return end each of these things?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-moving-shapes-default',
+    questionId: 'react-vanilla-moving-shapes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-moving-shapes-default',
+      title: 'Write swim first, and let the page show you what it returns',
+      why: buildProgressAwareWhy(snapshot, 'Most checks send single frames to the tank and compare the places of the fish with the numbers from the requirements. You can do the same with the test bench under the tank.'),
+      actions: [
+        'Look at the list "swim alone" at the end of the page. Does Olive move when you type another time?',
+        'Then put the four pictures into the water, each at its place.',
+        'Only then ask for the first frame. Choose "by hand" at Frames, and send one after the other.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-opens',
+    questionId: 'react-locker-grid',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The page opens with 4 rows']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-opens',
+      title: 'Listen to the wall before the first click',
+      why: buildProgressAwareWhy(snapshot, 'This check does not click. It counts the buttons in the wall and reads the number in the field. Then it reads the name of each button, from the first to the last, and looks where the second and the fifth one stand.'),
+      actions: [
+        'Count the buttons in the element with the class wall. Are there 16?',
+        'Inspect the first button. What does the browser show as its accessible name? Compare it with the example on the page, letter by letter.',
+        'Which name does the fifth button have? In which row does it stand?',
+        'Can you reach every locker with the Tab key?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-lowest-key',
+    questionId: 'react-locker-grid',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A free locker gets the lowest key']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-lowest-key',
+      title: 'Let three keys come back in a mixed order',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on five free lockers and reads the names of these five. Then keys 3, 1 and 2 come back, in this order, while keys 0 and 4 stay out. The next four guests come, and the check reads who got which key, and then the whole wall. It also looks for the number on the button.'),
+      actions: [
+        'Play this with the mouse, and write down the key of each guest. Which number did you expect?',
+        'How does your code know which numbers are free at this moment? What does it do when a number in the middle is free?',
+        'Click on one locker only. Does another one change, for example in the same column?',
+        'Is the number of the key on the button, or only in its name?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-key-comes-back',
+    questionId: 'react-locker-grid',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A used locker gives its key back']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-key-comes-back',
+      title: 'Give key 0 back',
+      why: buildProgressAwareWhy(snapshot, 'This check puts the focus on a locker and clicks on it twice. It has key 0, and then it is free again. After each click the check looks where the focus is. Then it presses the Enter key twice on the same locker: one press brings the key, and the next one takes it back. After that, other lockers get keys and give them back too. At the end it puts the focus on a locker that gets key 2.'),
+      actions: [
+        'Click twice on the first locker that you choose, right after the page has opened. Does it behave in the same way as a locker with key 3?',
+        'Go to a locker with the Tab key, and press Enter. What has changed? Press it once more. Where is the focus now?',
+        'Inspect the button while you click. Is it still the same element?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-line',
+    questionId: 'react-locker-grid',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The line says how many lockers are in use']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-line',
+      title: 'Read the line after every click',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the whole line at the start and after each of four clicks. Then it goes on with n = 2: it fills this wall, one key comes back, and it reads the line again. A screen reader has to read the line out politely, and it has to stay the same element between two clicks, also when the wall gets full.'),
+      actions: [
+        'What does the line say before the first click? Which key is the next one?',
+        'Choose n = 2, and click on all four lockers. What does the line say after the third click, and what after the fourth?',
+        'Compare the text with the example on the page, with every space and every point.',
+        'Which attributes did the line have in the starter, and which ones does it have now?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-three-guests',
+    questionId: 'react-locker-grid',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Keys for 3 guests']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-three-guests',
+      title: 'Let the three guests come one at a time',
+      why: buildProgressAwareWhy(snapshot, 'This check first makes gaps: keys 0 and 2 are out, and key 1 is back. Then it clicks on Keys for 3 guests and reads eight lockers. It goes on until the wall is full, and reads all of them. Keys 10 and 2 come back, and one more guest comes. After that it uses the button in a wall with n = 2, with two free lockers, with none and with one.'),
+      actions: [
+        'Play the three guests by hand. Which locker and which key does the first one get? What has changed when the second one comes?',
+        'Which wall does your code look at when it serves the second guest?',
+        'Choose n = 2, use two lockers, and click on the button. How many guests get a key?',
+        'What does your code do when no locker is free?',
+        'Fill the first wall, and take back two keys, one with two digits and one with one digit. Which one goes out first?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-take-all-back',
+    questionId: 'react-locker-grid',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Take all keys back frees every locker']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-take-all-back',
+      title: 'Go on after all keys came back',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses n = 3, gives out four keys and takes all of them back. Then it reads the nine lockers, the field and the line. The line has to be the same element as before. At the end two more guests come.'),
+      actions: [
+        'Choose n = 3 first. Is the wall still 3 × 3 after the click on Take all keys back?',
+        'What does the line say after this click? Which key does the next guest get?',
+        'Which values does your code remember? Which of them are different after all keys came back?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-new-size',
+    questionId: 'react-locker-grid',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Another size brings all keys back']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-new-size',
+      title: 'Change the size while some keys are out',
+      why: buildProgressAwareWhy(snapshot, 'This check gives out four keys and changes the size to 6, then to 2, then to 4. After each change it reads the line and some or all of the names. For 6 and 2 it also counts the rows and the columns. With n = 6 it fills the wall up to the last locker. The field has the focus and has to keep it. The page is 1280 px wide here.'),
+      actions: [
+        'Give a key to the last locker, and choose n = 6. Is any of the 36 lockers in use? What does the line say?',
+        'Choose n = 4 again. Do the first keys show up again?',
+        'Fill the wall with n = 6. Which key does the last guest get?',
+        'Click into the field and type another size. Can you go on typing without a second click?',
+        'Count the lockers in the first row for n = 6 and for n = 2.',
+        'Read the name of the last locker for each size.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-other-input',
+    questionId: 'react-locker-grid',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The wall and the keys stay when the field is empty']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-other-input',
+      title: 'Put something into the field that is not a size',
+      why: buildProgressAwareWhy(snapshot, 'This check gives out two keys. Then it clears the field and puts 1, 9, 2.5 and 4 into it. Each of them comes in one step, as if you paste it. After each one it reads the field, two lockers and the line. Then it takes the focus out of the field, and it clicks on a locker and on both buttons while the field holds 9. At the end it chooses n = 5, gives out one key, and puts 9 and then 5 into the field. The locker has to keep this key.'),
+      actions: [
+        'Clear the field with the keyboard. What does the field show, and what happens to the wall?',
+        'What does your code make out of an empty text, and what out of a pasted 2.5? Try it in the console.',
+        'Which of these inputs is a new size? What does your code do for the others?',
+        'Choose n = 5, give out a key, and put 9 into the field. How many lockers do you see?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-phone',
+    questionId: 'react-locker-grid',
+    priority: 45,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['At 320 px, 8 lockers stand side by side']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-phone',
+      title: 'Look at 8 lockers in a row on a phone',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the page with a width of 320 px and changes the size to 8. It counts the rows and the columns and gives out twelve keys. It looks for anything that reaches past the edge of the page, of the wall or of a locker. The last locker of the first row and of the last row have to be in sight. The line has to stand under the wall. Then it changes the size to 3 and counts again.'),
+      actions: [
+        'Make the preview as narrow as a phone, or use the device mode of the browser. How many lockers stand in the first row for n = 8, and how many for n = 3?',
+        'Can you scroll the page or the wall sideways? Can you see all 64 lockers?',
+        'What decides how wide one locker is? What happens to it when the page gets narrower?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-locker-grid-default',
+    questionId: 'react-locker-grid',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-locker-grid-default',
+      title: 'Start with the empty wall',
+      why: buildProgressAwareWhy(snapshot, 'Every check first waits for 16 buttons in the element with the class wall. Without them, all checks fail in the same place.'),
+      actions: [
+        'Which value do you need for each locker? How many of them are there for n = 4?',
+        'Draw the 16 free lockers first, with their names. Then let one click change one locker.',
+        'Work on one check after the other, from the top. The first ones need only the wall and the clicks.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-add',
+    questionId: 'react-form-builder',
+    priority: 150,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Add a field puts an empty short text']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-add',
+      title: 'Press Add a field, and type without the mouse',
+      why: buildProgressAwareWhy(snapshot, 'This check presses Add a field and reads the new field: its number, its label, the four kinds and the tick box. It also looks for the focus, and it reads the label in the preview while it is still empty. Then it types into the box Label and adds a second field. At the end it goes back to the first label and types one more letter.'),
+      actions: [
+        'Press Add a field and start to type at once. Where do your letters go?',
+        'Type a label with two words. Is the space still there when you type the second word?',
+        'Which text does the preview show for a field whose label is still empty?',
+        'Add a second field, click into the first label again and type one letter. Where is the focus after it?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-preview',
+    questionId: 'react-form-builder',
+    priority: 140,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The preview shows the right control']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-preview',
+      title: 'Compare the preview with the editor, field by field',
+      why: buildProgressAwareWhy(snapshot, 'This check adds one field of each kind. In the preview it reads the type of every control, its label, its place and the attribute required. It also reads the options of the choice and what is chosen at the start. After that it changes which fields must be filled in, and it changes a label.'),
+      actions: [
+        'Add one field of each kind. Which element does the preview have for each of them?',
+        'Inspect a label in the preview. Which text is in it, and to which control does it belong?',
+        'Tick Must be filled in, and inspect the control. What has changed? And after you take the tick out again?',
+        'Inspect the first option of the choice. Which value does it have?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-options',
+    questionId: 'react-form-builder',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Each line is an option']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-options',
+      title: 'Type options as a person does, with Enter, spaces and mistakes',
+      why: buildProgressAwareWhy(snapshot, 'This check types one letter into the options of a choice and looks for the focus. Then it writes nine lines: six different options, an empty line, a line of spaces, and one option twice. It reads the box and the options in the preview, and it chooses one of them. After that it types into the box Label and reads the options box again.'),
+      actions: [
+        'Type one option, press Enter and type the next one. Is the focus still in the box?',
+        'Type the same word three times, with other capital letters and with spaces. What does the preview offer?',
+        'When are two options equal? Compare your rule with the requirements, also for a space inside a word and for an accent.',
+        'Which part of your code changes what stands in the box? When does it run?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-kind',
+    questionId: 'react-form-builder',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Another kind brings another control']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-kind',
+      title: 'Make one field a choice, and then a number',
+      why: buildProgressAwareWhy(snapshot, 'This check makes one field a choice with two options, then a number and then a tick box. Each time it counts the boxes for options and looks at the control in the preview. After choosing a kind and after ticking the box, it looks for the focus. It reads the JSON of the choice and the JSON of the number.'),
+      actions: [
+        'Make a field a choice and give it two options. Then choose Number. Which boxes does the field still have?',
+        'What does the JSON say about the number?',
+        'Choose a kind with the arrow keys. Where is the focus after each press?',
+        'For each kind, which values does a finished field have? The comment at the top of src/sheet.ts shows two of them.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-move',
+    questionId: 'react-form-builder',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Move up and Move down move the whole field']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-move',
+      title: 'Move three fields, and write down the order after each press',
+      why: buildProgressAwareWhy(snapshot, 'This check adds three fields of different kinds and moves the second one down. Then it presses Move down in the last field and Move up in the first one. Then it moves the last field up, and at the end the first one down. After each press it reads the labels, and after the first one also the kinds, the tick boxes, the options and the preview.'),
+      actions: [
+        'Move the field with the options. Do its kind, its options and its tick box come along?',
+        'Press Move down in the last field, and Move up in the first one. Is the list still the same? Are all fields still there?',
+        'Do the preview and the editor have the same order after every press?',
+        'Which number does the legend show after a move?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-move-focus',
+    questionId: 'react-form-builder',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After a move, the focus is still on the pressed button']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-move-focus',
+      title: 'Move a field with the keyboard only',
+      why: buildProgressAwareWhy(snapshot, 'This check moves the first of two fields down and up again. At each end it presses the button once more. After each press it looks for the focus on the button that was pressed. At the end it types one letter into another label, and the focus has to stay there.'),
+      actions: [
+        'Go to a button Move down with the Tab key and press the space bar twice. Is the focus still on the same button?',
+        'Can the two buttons always be pressed, also when there is only one field?',
+        'After a move, how does React decide which of the old boxes belongs to which field?',
+        'Press Move up in the first field, and then type into the label of the second one. Where is the focus after the first letter?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-delete',
+    questionId: 'react-form-builder',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Delete removes only this field']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-delete',
+      title: 'Delete a field in the middle, at the end, and the only one',
+      why: buildProgressAwareWhy(snapshot, 'This check adds five fields, and two of them have the same label. It deletes the last one, then the second one twice, then the first one, and then the only one that is left. After each press it counts the fields, reads the labels in the editor and looks for the focus.'),
+      actions: [
+        'Delete the second of four fields. Which field has gone, which numbers do the others have now, and in which of them is the focus?',
+        'What happens when two fields have the same label and you delete one of them?',
+        'Press the space bar on Delete, and then type a letter. Where does it go?',
+        'What can take the focus when no field is left?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-answers',
+    questionId: 'react-form-builder',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['An answer in the preview stays with its field']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-answers',
+      title: 'Fill in the preview, and then change the list',
+      why: buildProgressAwareWhy(snapshot, 'This check adds a field and types two letters into its control in the preview. It gives all four kinds an answer, some of them before the field has its label. It changes two labels and the ticks beside them after the answers. Then it moves a field and deletes three. Two times it adds a new field after a deleted one, and this field has to be empty. After these steps it reads the answers again.'),
+      actions: [
+        'Type two letters into the preview. Where is the focus after the first one?',
+        'Write an answer into every control of the preview, and move a field. Under which label does each answer stand now?',
+        'Change one letter of a label. Is the answer still there?',
+        'Delete the last field and add a new one. Does it start empty?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-labels',
+    questionId: 'react-form-builder',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The page says which field needs a label']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-labels',
+      title: 'Read the sentences while you write three labels',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the page without fields, with one field and with three. It leaves labels empty, writes only spaces into one, and gives three fields the same label with other capital letters and other spaces. Later, only the first field and the third one have the same label. At the end, the third label looks like another one, but it has an accent or a space more. After every step it reads the sentences in the part with the class result.'),
+      actions: [
+        'What does the page say before the first field is there? Is there a pre element?',
+        'Write three spaces into a label. What should the page say about it?',
+        'Give three fields the same label. Which of them get a sentence, and which one does not?',
+        'Leave two labels empty. How many sentences are there?',
+        'Compare your sentences with the requirements, letter by letter.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-two-options',
+    questionId: 'react-form-builder',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The page says which choice needs two different options']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-two-options',
+      title: 'Count the options as a singer will see them',
+      why: buildProgressAwareWhy(snapshot, 'This check adds two choices, and the first one has no label at the start. It writes the same word three times into the first one, and then two different words. After every step it reads the sentences for both. Two times it looks for the JSON, which has to stay away until both choices are finished. At the end it makes the unfinished choice a number.'),
+      actions: [
+        'A choice has no label and no options. How many sentences does the page show about it?',
+        'Write the same word into three lines. How many options does the preview offer?',
+        'Finish one of two choices. What does the page say about the other one? What is in its box?',
+        'Make an unfinished choice a number. What is still missing now?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-json',
+    questionId: 'react-form-builder',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The JSON shows the finished sheet']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-json',
+      title: 'Keep changing a sheet that is ready',
+      why: buildProgressAwareWhy(snapshot, 'This check makes a text and a choice, with spaces around the labels and the options, and reads the JSON. Then it changes a label, moves a field up, and reads the JSON after each step. At the end it gives two fields the same label, and then different ones.'),
+      actions: [
+        'Change a label while the sheet is ready, and move a field. Does the JSON show the new label and the new order?',
+        'Give two fields the same label, and then change one. What happens to the JSON, and what comes back?',
+        'Compare the JSON with the two fields in the comment of src/sheet.ts. Are there spaces or values too many?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-builder-default',
+    questionId: 'react-form-builder',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-builder-default',
+      title: 'Begin with Add a field and the box Label',
+      why: buildProgressAwareWhy(snapshot, 'Every check starts with the button Add a field and writes into the box Label of the new field. As long as one of these two is missing, all checks fail.'),
+      actions: [
+        'Open the preview. Is there a button with exactly this text, and does a press add a field?',
+        'Which list does your component keep, and what does it know about each field?',
+        'Which attribute or element connects the text Label with its box?',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

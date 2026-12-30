@@ -1363,7 +1363,8 @@
     "importance": 5,
     "companies": [
       "walmart",
-      "ibm"
+      "ibm",
+      "epam"
     ],
     "description": "`display: flex` makes an element a flex container and lays out its direct children along one main axis, a row by default. `justify-content` aligns items on that axis, `align-items` on the cross axis, and `flex` controls how they grow and shrink. Grandchildren do not become flex items, and items stay on one line until `flex-wrap: wrap` is set.",
     "answer": {

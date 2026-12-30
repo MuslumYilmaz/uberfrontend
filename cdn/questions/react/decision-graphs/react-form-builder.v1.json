@@ -1,0 +1,145 @@
+{
+  "questionId": "react-form-builder",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState } from 'react';\nimport { KINDS, sheetToJson } from './sheet';\nimport type { FieldKind, SheetField } from './sheet';\n\n/** A field while someone works on it. finish() makes a SheetField from it. */\ninterface Draft {\n  id: number;\n  label: string;\n  kind: FieldKind;\n  required: boolean;\n  /** The text of the options box, as it was typed. */\n  optionLines: string;\n}\n\n/** Two texts are equal when this is the same for both. */\nconst plain = (text: string) => text.trim().toLowerCase();\n\nfunction optionsOf(draft: Draft): string[] {\n  const lines = draft.optionLines.split('\\n').map((line) => line.trim());\n  return lines.filter((line, at) => line !== '' && lines.findIndex((other) => plain(other) === plain(line)) === at);\n}\n\nfunction findProblems(drafts: Draft[]): string[] {\n  if (drafts.length === 0) return ['The sheet has no fields.'];\n  return drafts.flatMap((draft, at) => {\n    const problems: string[] = [];\n    const first = drafts.findIndex((other) => plain(other.label) === plain(draft.label));\n    if (plain(draft.label) === '') problems.push(`Field ${at + 1} needs a label.`);\n    else if (first < at) problems.push(`Field ${at + 1} needs a different label.`);\n    if (draft.kind === 'choice' && optionsOf(draft).length < 2) problems.push(`Field ${at + 1} needs two different options.`);\n    return problems;\n  });\n}\n\nfunction finish(draft: Draft): SheetField {\n  const { kind, required } = draft;\n  const field: SheetField = { label: draft.label.trim(), kind, required };\n  return kind === 'choice' ? { ...field, options: optionsOf(draft) } : field;\n}\n\nexport function FormBuilder() {\n  const [drafts, setDrafts] = useState<Draft[]>([]);\n  const nextId = useRef(1);\n  const addButton = useRef<HTMLButtonElement>(null);\n  const labelBoxes = useRef(new Map<number, HTMLInputElement>());\n  // Where the focus goes after the next change of the list: to the label of a field, or to the button that adds one.\n  const focusNext = useRef<number | 'add' | null>(null);\n\n  useEffect(() => {\n    const target = focusNext.current;\n    focusNext.current = null;\n    if (target === 'add') addButton.current?.focus();\n    else if (target !== null) labelBoxes.current.get(target)?.focus();\n  }, [drafts]);\n\n  function add() {\n    const id = nextId.current;\n    nextId.current += 1;\n    focusNext.current = id;\n    setDrafts([...drafts, { id, label: '', kind: 'text', required: false, optionLines: '' }]);\n  }\n\n  function change(id: number, changes: Partial<Draft>) {\n    setDrafts(drafts.map((draft) => (draft.id === id ? { ...draft, ...changes } : draft)));\n  }\n\n  function move(at: number, to: number) {\n    if (to < 0 || to >= drafts.length) return;\n    const next = [...drafts];\n    [next[at], next[to]] = [next[to], next[at]];\n    setDrafts(next);\n  }\n\n  function remove(at: number) {\n    const next = drafts.filter((_, index) => index !== at);\n    const neighbor = next[at] ?? next[next.length - 1];\n    focusNext.current = neighbor ? neighbor.id : 'add';\n    setDrafts(next);\n  }\n\n  const problems = findProblems(drafts);\n  const isReady = problems.length === 0;\n\n  return (\n    <div className=\"builder\">\n      <section className=\"editor\" aria-labelledby=\"editor-title\">\n        <h2 id=\"editor-title\">Fields</h2>\n        {drafts.map((draft, at) => (\n          <fieldset key={draft.id}>\n            <legend>Field {at + 1}</legend>\n            <label>\n              Label\n              <input\n                type=\"text\"\n                value={draft.label}\n                ref={(box) => {\n                  if (box) labelBoxes.current.set(draft.id, box);\n                  else labelBoxes.current.delete(draft.id);\n                }}\n                onChange={(event) => change(draft.id, { label: event.target.value })}\n              />\n            </label>\n            <label>\n              Kind\n              <select\n                value={draft.kind}\n                onChange={(event) => change(draft.id, { kind: event.target.value as FieldKind })}\n              >\n                {KINDS.map(({ value, name }) => (\n                  <option key={value} value={value}>\n                    {name}\n                  </option>\n                ))}\n              </select>\n            </label>\n            {draft.kind === 'choice' && (\n              <label>\n                Options, one per line\n                <textarea\n                  value={draft.optionLines}\n                  onChange={(event) => change(draft.id, { optionLines: event.target.value })}\n                />\n              </label>\n            )}\n            <label>\n              <input\n                type=\"checkbox\"\n                checked={draft.required}\n                onChange={(event) => change(draft.id, { required: event.target.checked })}\n              />\n              Must be filled in\n            </label>\n            <button type=\"button\" onClick={() => move(at, at - 1)}>\n              Move up\n            </button>\n            <button type=\"button\" onClick={() => move(at, at + 1)}>\n              Move down\n            </button>\n            <button type=\"button\" onClick={() => remove(at)}>\n              Delete\n            </button>\n          </fieldset>\n        ))}\n        <button type=\"button\" ref={addButton} onClick={add}>\n          Add a field\n        </button>\n      </section>\n\n      <section className=\"preview\" aria-labelledby=\"preview-title\">\n        <h2 id=\"preview-title\">Preview</h2>\n        {drafts.map((draft) => (\n          <PreviewField key={draft.id} draft={draft} />\n        ))}\n      </section>\n\n      <section className=\"result\" aria-labelledby=\"result-title\">\n        <h2 id=\"result-title\">Finished sheet</h2>\n        {isReady ? (\n          <p>The sheet is ready.</p>\n        ) : (\n          <ul>\n            {problems.map((problem) => (\n              <li key={problem}>{problem}</li>\n            ))}\n          </ul>\n        )}\n        {isReady && <pre>{sheetToJson(drafts.map(finish))}</pre>}\n      </section>\n    </div>\n  );\n}\n\n/** The control that a singer will see. The browser keeps the answer in it. */\nfunction PreviewField({ draft }: { draft: Draft }) {\n  const { label, kind, required } = draft;\n\n  if (kind === 'tick') {\n    return (\n      <label>\n        <input type=\"checkbox\" required={required} />\n        {label}\n      </label>\n    );\n  }\n  return (\n    <label>\n      {label}\n      {kind === 'choice' ? (\n        <select required={required}>\n          <option value=\"\">Please choose</option>\n          {optionsOf(draft).map((option) => (\n            <option key={option}>{option}</option>\n          ))}\n        </select>\n      ) : (\n        <input type={kind === 'number' ? 'number' : 'text'} required={required} />\n      )}\n    </label>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-draft",
+          "title": "The options are kept as the text of the box",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "optionLines: string;"
+          },
+          "why": "The box shows what was typed, also an empty line or a space at the end. The clean options are worked out from this text when the page needs them.",
+          "alternative": "Keep a list of clean options in the state, and join it with line breaks for the box.",
+          "tradeoff": "Then the preview and the JSON can take the list as it is. But every letter is cleaned at once, so a new line disappears before anybody can write into it."
+        },
+        {
+          "id": "n2-equal-texts",
+          "title": "One place knows when two texts are equal",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "const plain = (text: string) => text.trim().toLowerCase();"
+          },
+          "why": "Labels and options follow the same rule, and a label of spaces is empty for the same reason. If the rule changes, one line changes.",
+          "alternative": "Write `trim().toLowerCase()` at every comparison.",
+          "tradeoff": "Each comparison can then be read without a look at the top of the file. But one of them is soon written without `trim()`."
+        },
+        {
+          "id": "n3-problems",
+          "title": "The first field with a label keeps it",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "const first = drafts.findIndex((other) => plain(other.label) === plain(draft.label));"
+          },
+          "why": "`findIndex` goes through the list from the top. For the first field with this label, it returns the field itself, so only the later ones need a different label.",
+          "alternative": "Go through the list once, and keep every label that was there already in a `Set`.",
+          "tradeoff": "This is faster for a long list, because no field is compared with all others. For a form with 20 fields nobody notices it, and the code is longer."
+        },
+        {
+          "id": "n4-finish",
+          "title": "Only a choice takes its options along",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "return kind === 'choice' ? { ...field, options: optionsOf(draft) } : field;"
+          },
+          "why": "The draft keeps its lines when the kind changes, so a wrong click costs nothing. The finished sheet leaves them out.",
+          "alternative": "Empty `optionLines` when the kind changes.",
+          "tradeoff": "Then the state never holds options that do not count. But somebody who chooses the wrong kind for a moment has to type all options again."
+        },
+        {
+          "id": "n5-id",
+          "title": "The id comes from a counter",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 43,
+            "snippet": "const nextId = useRef(1);"
+          },
+          "why": "The counter only goes up, so no field ever gets the id of a deleted one. It is a ref, because the page does not show it.",
+          "alternative": "`crypto.randomUUID()` for each new field.",
+          "tradeoff": "This needs no counter, and the ids stay different after saving and loading. Browsers offer it only on pages with https and on localhost."
+        },
+        {
+          "id": "n6-focus",
+          "title": "The focus moves after the page has changed",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 54,
+            "snippet": "useEffect(() => {\n    const target = focusNext.current;\n    focusNext.current = null;\n    if (target === 'add') addButton.current?.focus();\n    else if (target !== null) labelBoxes.current.get(target)?.focus();\n  }, [drafts]);"
+          },
+          "why": "When `add` runs, the new box is not on the page yet. The effect runs after React has put it there. The note is cleared first, so the next letter does not move the focus again.",
+          "alternative": "Call `flushSync(() => setDrafts(next))`, and move the focus in the next line.",
+          "tradeoff": "Then everything about a delete stands in one function. But it needs an import from `react-dom`, and a reader asks why React may not choose the moment itself."
+        },
+        {
+          "id": "n7-change",
+          "title": "A change makes a new list and one new field",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "setDrafts(drafts.map((draft) => (draft.id === id ? { ...draft, ...changes } : draft)));"
+          },
+          "why": "React compares the new list with the old one by identity. A new list makes it render, and the other fields stay the same objects.",
+          "alternative": "Write the new label into the old object, and set a copy of the list.",
+          "tradeoff": "The page looks right, because the copy is a new list. But the old state has changed too, so undo and `memo` stop working."
+        },
+        {
+          "id": "n8-ends",
+          "title": "A move at the end does nothing",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "if (to < 0 || to >= drafts.length) return;"
+          },
+          "why": "The buttons at the two ends stay enabled. Somebody who moves a field to the top with the keyboard keeps the focus on the button, and one press too many does no harm.",
+          "alternative": "Set `disabled` on `Move up` in the first field and on `Move down` in the last one.",
+          "tradeoff": "People see at once that they cannot go on. But the button is disabled at the moment when it has the focus, and a keyboard user loses the place on the page."
+        },
+        {
+          "id": "n9-neighbor",
+          "title": "After a delete, the next field gets the focus",
+          "anchor": {
+            "lineStart": 76,
+            "lineEnd": 76,
+            "snippet": "const neighbor = next[at] ?? next[next.length - 1];"
+          },
+          "why": "In the new list, the next field has the place of the deleted one. After the last field there is none, so the last one that is left takes the focus.",
+          "alternative": "Always move the focus to `Add a field`.",
+          "tradeoff": "This is one rule without cases. But somebody who deletes the third of ten fields has to go all the way back."
+        },
+        {
+          "id": "n10-preview-key",
+          "title": "The preview has the same keys as the editor",
+          "anchor": {
+            "lineStart": 152,
+            "lineEnd": 152,
+            "snippet": "<PreviewField key={draft.id} draft={draft} />"
+          },
+          "why": "The browser keeps the answers in the controls. With this key, React moves a control together with its field, and the answer comes along.",
+          "alternative": "Keep the answers in the state, by the id of the field.",
+          "tradeoff": "Then the page can read them, for example to test a rule. But every kind of control needs a `value` and a handler, and a deleted field should take its answer with it."
+        },
+        {
+          "id": "n11-json",
+          "title": "The JSON is written anew at every render",
+          "anchor": {
+            "lineStart": 167,
+            "lineEnd": 167,
+            "snippet": "{isReady && <pre>{sheetToJson(drafts.map(finish))}</pre>}"
+          },
+          "why": "The text always comes from the newest list, so it is never old. While something is missing, `isReady` takes it off the page.",
+          "alternative": "Keep the text in the state, and write it in an effect when the list changes.",
+          "tradeoff": "Then a button that copies the text finds it in the state. But each letter renders the page twice, and an effect that watches `isReady` in place of the list leaves an old text."
+        }
+      ]
+    }
+  }
+}

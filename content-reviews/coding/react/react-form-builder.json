@@ -1,0 +1,57 @@
+{
+  "id": "react-form-builder",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "281c4fbd7710a4a9f6de7e5db8d809a174402f27a3eaddd49967bfec06f55d07",
+  "pageHash": "4b8ff81b85bcbb8e9d75d43d1d6f41978dc6e37aa16ef819a15e0f9194f52886",
+  "checksHash": "e9522e6f7ca4e1c63c26c9217410e59bc43699349bdd265effaf88b611fa53f2",
+  "reviewedAt": "2026-12-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 10,
+      "passedAllChecks": 10
+    },
+    "A4": {
+      "count": 15,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three wrong solutions pass. One numbers the sentences by the order in which the fields were added, so they are wrong after a move or a delete (a4-23). One keeps an old JSON when only the tick or the options change (a4-24). One does not bring back the sentence for an empty sheet after the last field is deleted (a4-25). The eleven checks already read each of these parts once, and a kept wrong solution fails each of them. Reading every part again after every kind of change would make the checks very long.",
+    "B4": "The sentences, the JSON and the empty sheet are read in their first state and after some changes, but not after every kind of change (a4-23, a4-24, a4-25). The label of the choice is read without the rule about other words.",
+    "C2": "The part with the result is not read after a move or a delete, and the options of the preview are read after one edit of the box only. The checks for these steps read the editor, the preview and the focus."
+  }
+}

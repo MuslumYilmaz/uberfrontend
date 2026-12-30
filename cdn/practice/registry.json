@@ -833,6 +833,30 @@
     "assetRef": "questions/angular/trivia.json#angular-prevent-memory-leaks-unsubscribe-patterns"
   },
   {
+    "id": "angular-testing-strategy",
+    "family": "question",
+    "title": "How do you test an Angular app: what to test, and with which tool?",
+    "route": "/angular/trivia/angular-testing-strategy",
+    "tech": "angular",
+    "difficulty": "intermediate",
+    "summary": "Use the smallest test that can still show the fault: a plain function call for a rule, TestBed for a component, the real routes for a link, and a real browser for what only a browser does.",
+    "tags": [
+      "testing",
+      "components",
+      "http",
+      "routing",
+      "mocking",
+      "e2e",
+      "signals",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/angular/trivia.json#angular-testing-strategy"
+  },
+  {
     "id": "angular-ngif-dom-lifecycle",
     "family": "question",
     "title": "How does *ngIf affect the DOM and component lifecycle?",
@@ -4767,6 +4791,28 @@
     "assetRef": "questions/javascript/coding.json#js-dubbing-review-status"
   },
   {
+    "id": "js-closing-order-and-rest-days",
+    "family": "question",
+    "title": "Dynamic Programming: Closing Order and Rest Days",
+    "route": "/javascript/coding/js-closing-order-and-rest-days",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write two JavaScript functions that find the best plan with dynamic programming. The first one finds the cheapest order in which the stops of a tram line can close.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "recursion",
+      "memoization",
+      "optimization",
+      "performance"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 50,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-closing-order-and-rest-days"
+  },
+  {
     "id": "js-group-equivalence-classes",
     "family": "question",
     "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
@@ -5573,6 +5619,29 @@
     "assetRef": "questions/javascript/trivia.json#js-npm-versions-and-lockfile"
   },
   {
+    "id": "js-typescript-utility-types",
+    "family": "question",
+    "title": "How do TypeScript's utility types work, and how do you write them yourself?",
+    "route": "/javascript/trivia/js-typescript-utility-types",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A utility type makes a new type from an existing one, so you describe a shape only once. A mapped type changes every property, as Partial does with keyof, or builds an object from names, as Pick and Record do.",
+    "tags": [
+      "typescript",
+      "types",
+      "type-system",
+      "type-checking",
+      "utilities",
+      "props",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-typescript-utility-types"
+  },
+  {
     "id": "js-check-data-type-with-typeof",
     "family": "question",
     "title": "How do you check the data type of a variable in JavaScript?",
@@ -5766,6 +5835,54 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-prototypal-inheritance"
+  },
+  {
+    "id": "web-single-sign-on",
+    "family": "question",
+    "title": "How does single sign-on (SSO) work when two web apps have different domains?",
+    "route": "/javascript/trivia/web-single-sign-on",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Both apps send the browser to the same sign-in service. On the first app, the service asks for the password and sets a cookie on its own domain.",
+    "tags": [
+      "authentication",
+      "security",
+      "cookies",
+      "http",
+      "browser",
+      "same-origin",
+      "architecture",
+      "spa",
+      "iframe"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-single-sign-on"
+  },
+  {
+    "id": "js-v8-engine",
+    "family": "question",
+    "title": "How does the V8 engine run JavaScript?",
+    "route": "/javascript/trivia/js-v8-engine",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "V8 parses the source text, turns it into bytecode and runs that at once. It notes which kinds of values come in and counts what runs often.",
+    "tags": [
+      "javascript",
+      "runtime",
+      "compilation",
+      "performance",
+      "optimization",
+      "objects",
+      "memory"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-v8-engine"
   },
   {
     "id": "ai-streaming-data-handling",
@@ -6471,6 +6588,27 @@
     "updatedAt": "2026-02-16",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-memory-leaks-common-sources"
+  },
+  {
+    "id": "js-jobs-with-deadlines-and-longest-run",
+    "family": "question",
+    "title": "Job Scheduling with Deadlines, and the Longest Run with Gaps",
+    "route": "/javascript/coding/js-jobs-with-deadlines-and-longest-run",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write two JavaScript functions for a bicycle workshop. The first one chooses as many repairs as can be finished by their deadlines and puts them in order.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "sorting",
+      "optimization",
+      "performance"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 50,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-jobs-with-deadlines-and-longest-run"
   },
   {
     "id": "js-jwt-vs-session-cookies",
@@ -8057,6 +8195,28 @@
     "assetRef": "questions/javascript/trivia.json#js-shallow-vs-deep-copy"
   },
   {
+    "id": "js-fewest-changes-and-lowest-pass",
+    "family": "question",
+    "title": "Shortest Path in a Graph and a Grid: Fewest Boats, Lowest Way",
+    "route": "/javascript/coding/js-fewest-changes-and-lowest-pass",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write two JavaScript functions for an app about holidays on islands. One finds a way between two islands with as few ferry boats as possible. The other one crosses a map of heights.",
+    "tags": [
+      "algorithms",
+      "traversal",
+      "grid",
+      "search",
+      "data-structures",
+      "performance"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 50,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-fewest-changes-and-lowest-pass"
+  },
+  {
     "id": "js-compute-on-frontend-or-backend",
     "family": "question",
     "title": "Should computing load sit on the frontend or the backend?",
@@ -8959,6 +9119,30 @@
     "assetRef": "questions/javascript/trivia.json#js-solid-principles"
   },
   {
+    "id": "js-typescript-generics",
+    "family": "question",
+    "title": "What are TypeScript generics, and when do you need one?",
+    "route": "/javascript/trivia/js-typescript-generics",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A generic function, type or component has a type parameter, a placeholder that is often called T. It usually connects two or more places: the type that goes in decides the type that comes out.",
+    "tags": [
+      "typescript",
+      "types",
+      "type-system",
+      "type-checking",
+      "functions",
+      "reuse",
+      "components",
+      "hooks"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-typescript-generics"
+  },
+  {
     "id": "js-design-patterns",
     "family": "question",
     "title": "What do you mean by JavaScript Design Patterns?",
@@ -9432,6 +9616,32 @@
     "assetRef": "questions/javascript/trivia.json#js-call-apply-bind"
   },
   {
+    "id": "js-for-in-vs-for-of",
+    "family": "question",
+    "title": "What is the difference between for...in and for...of in JavaScript?",
+    "route": "/javascript/trivia/js-for-in-vs-for-of",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "for...in gives the names of an object's enumerable properties, always as strings, and inherited ones too. for...of gives the values of anything that can be iterated: an array, a string, a Map, a Set or a NodeList.",
+    "tags": [
+      "loops",
+      "iteration",
+      "arrays",
+      "objects",
+      "keys",
+      "strings",
+      "map",
+      "prototypes",
+      "async-await",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-for-in-vs-for-of"
+  },
+  {
     "id": "http-vs-https",
     "family": "question",
     "title": "What is the difference between HTTP and HTTPS?",
@@ -9635,6 +9845,31 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-deferred-scripts"
+  },
+  {
+    "id": "js-trpc-vs-rest-graphql",
+    "family": "question",
+    "title": "What is tRPC, and when do you choose it over REST or GraphQL?",
+    "route": "/javascript/trivia/js-trpc-vs-rest-graphql",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "tRPC is a TypeScript library: you write functions on the server and call them from the browser, and the editor knows what they take and return. Over the wire, it is normally still HTTP and JSON.",
+    "tags": [
+      "api-calls",
+      "typescript",
+      "types",
+      "runtime-validation",
+      "http",
+      "fetch",
+      "graphql",
+      "mutations",
+      "architecture"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-trpc-vs-rest-graphql"
   },
   {
     "id": "js-type-coercion",
@@ -10070,6 +10305,28 @@
     "assetRef": "questions/javascript/coding.json#js-includes-and-array-callbacks"
   },
   {
+    "id": "js-tests-that-catch-bugs",
+    "family": "question",
+    "title": "Write the Tests: Catch Every Broken Copy of an API Function",
+    "route": "/javascript/coding/js-tests-that-catch-bugs",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write the tests for a JavaScript function that calls an API. All of them have to pass with the right function, and together they have to catch seventeen broken copies of it.",
+    "tags": [
+      "testing",
+      "fetch",
+      "async",
+      "promises",
+      "error-handling",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-tests-that-catch-bugs"
+  },
+  {
     "id": "web-take-over-legacy-app",
     "family": "question",
     "title": "You take over a legacy frontend app: what do you do first?",
@@ -10170,6 +10427,34 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-article-translations-editor"
+  },
+  {
+    "id": "react-vanilla-suggestions-box",
+    "family": "question",
+    "title": "Autocomplete in Plain JavaScript: Wait, Cancel, Remember, Show More",
+    "route": "/react/coding/react-vanilla-suggestions-box",
+    "tech": "react",
+    "difficulty": "hard",
+    "summary": "Write a search box with suggestions in plain TypeScript, without a framework: ask a slow library when the typing stops, cancel old requests, answer from memory when the page already knows enough, and load more names on demand.",
+    "tags": [
+      "react",
+      "typescript",
+      "dom",
+      "autocomplete",
+      "async",
+      "debounce",
+      "abort-controller",
+      "caching",
+      "pagination",
+      "keyboard",
+      "accessibility",
+      "aria"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-suggestions-box"
   },
   {
     "id": "react-battery-site-layout",
@@ -10852,6 +11137,31 @@
     "assetRef": "questions/react/coding.json#react-finish-the-piano-guide"
   },
   {
+    "id": "react-vanilla-moving-shapes",
+    "family": "question",
+    "title": "Fish Tank: Shapes That Turn Back at the Edges, in Plain JavaScript",
+    "route": "/react/coding/react-vanilla-moving-shapes",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A children's clinic wants a fish tank on the screen in its waiting room. The page and the pictures of the fish are given. Write the movement in plain TypeScript: the fish swim by time and turn round at the glass.",
+    "tags": [
+      "react",
+      "typescript",
+      "dom",
+      "animation",
+      "transforms",
+      "math",
+      "event-handlers",
+      "performance",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-moving-shapes"
+  },
+  {
     "id": "react-floor-plan-editor",
     "family": "question",
     "title": "Floor Plan Editor With a Saved Layout",
@@ -11212,6 +11522,30 @@
     "assetRef": "questions/react/trivia.json#react-take-home-autocomplete-review-questions"
   },
   {
+    "id": "react-nextjs-slow-page",
+    "family": "question",
+    "title": "How Do You Find Out Why a Next.js Page Is Slow, and Fix It?",
+    "route": "/react/trivia/react-nextjs-slow-page",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Start with the numbers of real visitors. The hook useReportWebVitals gives them to you. Then find the cause of one bad number, fix the largest part, and measure again.",
+    "tags": [
+      "react",
+      "performance",
+      "web-performance",
+      "ssr",
+      "streaming",
+      "images",
+      "lazy-loading",
+      "caching"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-nextjs-slow-page"
+  },
+  {
     "id": "react-phone-screen-search-bar-rehearsal",
     "family": "question",
     "title": "How do you rehearse a one-hour React screen with JS questions, a search bar and a LeetCode easy?",
@@ -11234,6 +11568,32 @@
     "updatedAt": "2026-11-06",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-phone-screen-search-bar-rehearsal"
+  },
+  {
+    "id": "react-testing-loading-component",
+    "family": "question",
+    "title": "How Do You Test a React Component That Loads Data?",
+    "route": "/react/trivia/react-testing-loading-component",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Here are four tests for one small component that loads data: waiting and data, failure, a choice of the user, and a late answer.",
+    "tags": [
+      "react",
+      "testing",
+      "mocking",
+      "async",
+      "api-calls",
+      "fetch",
+      "loading-states",
+      "error-handling",
+      "timers",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-testing-loading-component"
   },
   {
     "id": "react-component-library-theming",
@@ -11960,6 +12320,34 @@
     "assetRef": "questions/react/coding.json#react-filterable-user-list"
   },
   {
+    "id": "react-form-builder",
+    "family": "question",
+    "title": "React Form Builder: Add, Edit, Order and Preview Fields",
+    "route": "/react/coding/react-form-builder",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a form builder in React and TypeScript: add fields of four kinds, edit them, move and delete them, see the real form beside them, list in words what is still missing, and show the finished form as JSON.",
+    "tags": [
+      "react",
+      "typescript",
+      "forms",
+      "controlled-inputs",
+      "dynamic-ui",
+      "lists",
+      "keys",
+      "state",
+      "derived-state",
+      "immutability",
+      "focus",
+      "accessibility"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-form-builder"
+  },
+  {
     "id": "react-schema-form-submit",
     "family": "question",
     "title": "React Form from a Schema: Fields, Validation and Submit",
@@ -12079,6 +12467,32 @@
     "updatedAt": "2026-12-15",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-looping-image-carousel"
+  },
+  {
+    "id": "react-locker-grid",
+    "family": "question",
+    "title": "React N × N Grid: Give Out the Lowest Free Key",
+    "route": "/react/coding/react-locker-grid",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "At the front desk of a swimming pool hangs a box of numbered keys. A guest chooses a locker and gets a key from the box for it. It is always the free key with the lowest number.",
+    "tags": [
+      "react",
+      "typescript",
+      "grid",
+      "state",
+      "derived-state",
+      "immutability",
+      "arrays",
+      "controlled-inputs",
+      "accessibility",
+      "responsive"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-locker-grid"
   },
   {
     "id": "react-nested-checkboxes",
@@ -13626,6 +14040,32 @@
     "updatedAt": "2026-11-06",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/credit-card-application-page/meta.json"
+  },
+  {
+    "id": "help-center-publishing",
+    "family": "question",
+    "title": "Design a Help Center: A Few Writers, Many Readers From Search",
+    "route": "/system-design/help-center-publishing",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design a help center that few people write and many read: pages built when an article is published, corrections that arrive within a minute, a separate writing app with review, lasting links and a clear plan for a missing language.",
+    "tags": [
+      "accessibility",
+      "caching",
+      "cdn",
+      "error-handling",
+      "frontend-architecture",
+      "http-cache",
+      "performance",
+      "routing",
+      "security",
+      "seo"
+    ],
+    "access": "free",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-12-29",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/help-center-publishing/meta.json"
   },
   {
     "id": "hotel-search-page-frontend",

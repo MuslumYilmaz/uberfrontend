@@ -1,0 +1,52 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "Two sides around one store of finished pages",
+      "editorialRole": "canonical-model",
+      "text": "ContentService keeps every version and knows which one is live in each language. PublishJob turns live blocks into pages. PageStore keeps the finished files, and the edge keeps copies near the readers. The two sides share only finished files (pages, images, CSS) and search entries, so an outage on the writing side leaves these as they are. Publishes commit one after another, and each gets the next number, such as 5102. A job builds from what is live when it runs, so 5103 also contains 5102. PageStore refuses a lower number, so a slow job cannot store old text over new."
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/help-center-publishing/help-center-two-sides.svg",
+      "alt": "A publish job stores finished pages, and readers get copies of them from the edge.",
+      "caption": "Reading never needs the writing side.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: The publish job fills the page store and purges the edge. Search and votes stand apart."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a wrong step is corrected at 08:12",
+      "steps": [
+        {
+          "title": "08:10, draft and review",
+          "text": "Locks in one city ignore the app, and article 1042 only says to scan again. Noor writes version 8: type in the number under the saddle. She ticks \"translations need this change\". Ivo opens the preview link and approves it."
+        },
+        {
+          "title": "08:12:00, publish 5102",
+          "text": "In one transaction the content service checks the approval, marks version 8 as live and writes a publish job. The edge still answers with version 7."
+        },
+        {
+          "title": "08:12:02, seven pages",
+          "text": "The English page is built first, because the others point to it. The Polish page has no translation yet, so it borrows the English text and needs the new step too. German, French and Spanish keep the old step until somebody translates the new one, under a warning that links to English. The English and Polish topic lists show the new date. That makes 5 + 2 = 7; the search entries follow."
+        },
+        {
+          "title": "08:12:04, store, then purge",
+          "text": "Six pages are stored, but the Polish build fails. Its old page has the wrong step, so the job stores a temporary redirect to the English page in its place. Then it purges all seven. In each edge location the next reader waits for the new file, and readers who arrive meanwhile share that request. With 60 locations (assumed) the store gets about 60 requests for each address."
+        },
+        {
+          "title": "08:12:06, check",
+          "text": "The job reads the pages through one edge location and finds number 5102 or higher. Six are live and one is redirected. The edge waits at most 2 seconds for the store. A second purge at 08:12:10 therefore removes any old file that was on its way during the first."
+        },
+        {
+          "title": "08:12:40, the Polish page is back",
+          "text": "The job kept trying in the background. Now the build has worked, the page replaces the redirect, and one more purge makes it visible."
+        }
+      ]
+    }
+  ]
+}

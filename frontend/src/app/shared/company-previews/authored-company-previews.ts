@@ -31,6 +31,9 @@ import { EXPEDIA_COMPANY_PREVIEW } from './expedia-preview-content';
 import { AMERICAN_EXPRESS_COMPANY_PREVIEW } from './american-express-preview-content';
 import { IBM_COMPANY_PREVIEW } from './ibm-preview-content';
 import { CISCO_COMPANY_PREVIEW } from './cisco-preview-content';
+import { EPAM_COMPANY_PREVIEW } from './epam-preview-content';
+import { OKTA_COMPANY_PREVIEW } from './okta-preview-content';
+import { UIPATH_COMPANY_PREVIEW } from './uipath-preview-content';
 import { SPOTIFY_COMPANY_PREVIEW } from './spotify-preview-content';
 import { WAYMO_COMPANY_PREVIEW } from './waymo-preview-content';
 import { XAI_COMPANY_PREVIEW } from './xai-preview-content';
@@ -77,6 +80,9 @@ export const AUTHORED_COMPANY_PREVIEWS: Readonly<Record<string, AuthoredCompanyP
   'american-express': AMERICAN_EXPRESS_COMPANY_PREVIEW,
   ibm: IBM_COMPANY_PREVIEW,
   cisco: CISCO_COMPANY_PREVIEW,
+  epam: EPAM_COMPANY_PREVIEW,
+  okta: OKTA_COMPANY_PREVIEW,
+  uipath: UIPATH_COMPANY_PREVIEW,
 };
 
 export type AuthoredCompanyPreviewRegistry = Readonly<Record<string, AuthoredCompanyPreview>>;

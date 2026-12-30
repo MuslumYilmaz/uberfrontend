@@ -1,0 +1,161 @@
+{
+  "contentId": "web-single-sign-on",
+  "tech": "javascript",
+  "query": "how does sso work",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A search limited to the site of GreatFrontEnd on 2026-12-29 found no page on single sign-on. The closest one is about secure authentication and authorization in JavaScript applications in general, and its excerpts do not mention a second app or a sign-in service."
+  },
+  "competitors": [
+    {
+      "label": "MDN: Federated identity",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Federated_identity",
+      "category": "canonical_docs",
+      "selectionReason": "The page of MDN on signing in through a third place, with the OpenID Connect flow. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "MDN is exact on the two parts of the flow, on PKCE and on why the older flow with tokens in the address is unsafe, and it goes further than our page on FedCM. So followUpConfusion stays a tie. The excerpts describe one site and one provider, though. The question here is about two apps, and our page prints what the browser gets and says what is different when the second one is opened. It also shows what a sign-out leaves open, which the excerpts do not mention.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "There is a shared computer in the keepers' kitchen.",
+          "The next person opens the page and is Ines again."
+        ],
+        "actionableExamples": [
+          "The request to the service carries the same `sso` cookie, so the service answers with a code at once.",
+          "We deleted the cookie `session` of the feeding plan and loaded the page again."
+        ]
+      },
+      "theirStrengths": [
+        "Names every parameter of the first request and says what the hash of the PKCE secret is for.",
+        "Says why tokens must not reach the page through the address.",
+        "Explains FedCM, a newer browser API for such sign-ins, with code on a neighbouring page."
+      ],
+      "theirGaps": [
+        "The excerpts do not follow a second app that finds the user signed in at the provider.",
+        "They say nothing on signing out of one app, of the provider or of everything."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of a relying party and an identity provider in general. The excerpts describe no person and no working day."
+        ],
+        "actionableExamples": [
+          "A list of the parameters and the checks on both sides. The excerpts show no program that a reader can start."
+        ],
+        "followUpConfusion": [
+          "Answers why the implicit flow is unsafe, what PKCE compares, and what FedCM does about third-party cookies."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add FedCM when Firefox or Safari ship it, since MDN explains this browser API and our page leaves it out."
+        ]
+      }
+    },
+    {
+      "label": "BFE.dev: What is single sign-on? How to implement it?",
+      "url": "https://bigfrontend.dev/question/What-is-single-sign-on-How-to-implement-it",
+      "category": "interview_prep",
+      "selectionReason": "The same question on a site for frontend interviews. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It asks the question well: it says why frontend developers meet it, and it wants the pros and cons of each approach. The excerpts show no answer. Our page gives one that can be said in under a minute, compares three ways with the place where each one is met, and then answers the questions that usually come next.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Your own apps below one parent domain. It never reaches another domain.",
+          "Staff accounts in large organizations, and business software"
+        ],
+        "actionableExamples": [
+          "This is the heart of SSO:",
+          "If the service knows the cookie, it skips the form."
+        ],
+        "followUpConfusion": [
+          "OAuth alone is about access: this app may read that calendar.",
+          "And open sessions in the apps go on, until they run out or a back-channel message ends them."
+        ]
+      },
+      "theirStrengths": [
+        "Places the question in a system with many small services, where frontend developers meet it.",
+        "Asks for the pros and cons of more than one approach."
+      ],
+      "theirGaps": [
+        "The excerpts show no answer, so a reader cannot check what they would say.",
+        "They name no standard and no cookie."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "One sentence on a system of small services whose sign-in has to work for all of them."
+        ],
+        "actionableExamples": [
+          "The question only, no code in the excerpts."
+        ],
+        "followUpConfusion": [
+          "Asks for pros and cons and leaves them to the reader."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Introduction of Single Sign On (SSO)",
+      "url": "https://www.geeksforgeeks.org/computer-networks/introduction-of-single-sign-on-sso/",
+      "category": "tutorial_reference",
+      "selectionReason": "The first tutorial in the results for the search words that is not written by a seller of sign-in services. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It lists more kinds of SSO than our page, such as Kerberos and smart cards, and it names benefits and risks for a whole organization. So realWorldUseCases stays a tie. The excerpts stay with definitions, though. They also say that a sign-out from one service usually ends all of them. Our page shows by a run that this does not happen by itself, and what a team has to add for it.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "These are all page requests when Ines opens **the feeding plan**, each with its answer.",
+          "Three redirects later the plan was open again, without a password."
+        ],
+        "followUpConfusion": [
+          "But the health notes stay open, because their session does not depend on the cookie of the service.",
+          "A button that ends only one app does not keep this promise."
+        ]
+      },
+      "theirStrengths": [
+        "Sorts SSO by kind, from tickets inside a company network to social accounts.",
+        "Names the main risk: one account and one service for everything."
+      ],
+      "theirGaps": [
+        "The excerpts show no request, no cookie and no code.",
+        "They do not say how a sign-out reaches the other apps."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Company networks, smart cards, social accounts, and several products of one large company."
+        ],
+        "actionableExamples": [
+          "Steps in words: look for a session, send the user to the sign-in page, check the password, go back."
+        ],
+        "followUpConfusion": [
+          "Says that a sign-out from one service generally ends the others, without the messages that this needs."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one line on Kerberos inside a company network, since GeeksforGeeks names more kinds of SSO than our page does."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

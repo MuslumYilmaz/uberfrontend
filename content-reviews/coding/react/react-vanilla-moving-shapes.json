@@ -1,0 +1,58 @@
+{
+  "id": "react-vanilla-moving-shapes",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "6222b7354dd760eab70ac61c6cd71383ffc7fef91ccb82e27b9af223ea819f87",
+  "pageHash": "a4a59fa030e50bf3bbd739097dca73fd9edc09b9eff46e30f6600d22ad238aaa",
+  "checksHash": "d6f1bf63ad1291c38a921782b3dc3af32c6e37648ccec789dfe827d9105734e6",
+  "reviewedAt": "2026-12-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "One solution that is right for visitors fails (a3-1). It gives the pictures no pointer events and reads the place of a click from offsetX. The runner sends the click to the eye of the fish, so offsetX counts from the eye. The page says that the checks send the event to the eye, whatever the pointer events of the picture say.",
+    "A4": "Three wrong solutions pass. One knows the two sizes of the water by heart and does not measure it (a4-4). One lets nobody swim in a frame that brings a fish back inside (a4-5). One changes the fish that swim gets when one of them is outside the water (a4-6). The checks read the places after a change of the size, the count of frames with a fish outside, and the given fish after a call with all fish inside.",
+    "A5": "The page has a large water and a small one, and both sizes stand in the given styles. A solution that knows them by heart passes (a4-4). Nobody needs it, because the water can be measured in one line.",
+    "B4": "A click right after a change of the size is tested while the fish stand still, and not while they swim. The sentence about asking once for less motion is advice: the answer never changes while a tank lives, so a second question makes no difference."
+  }
+}

@@ -844,6 +844,8 @@
   margin: 0;
   line-height: 1.55;
   overflow-wrap: anywhere;
+  /* Room for the padding of wrapped inline code, which would widen the page on a phone. */
+  padding-inline-end: var(--uf-space-1);
 }
 
 .company-round-links {

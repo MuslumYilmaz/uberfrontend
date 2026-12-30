@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T11:59:37.598Z",
+  "generatedAt": "2026-12-30T05:16:34.199Z",
   "entries": [
     {
       "tech": "angular",
@@ -384,6 +384,12 @@
       "tech": "angular",
       "kind": "trivia",
       "id": "angular-template-driven-vs-reactive-forms-which-scales",
+      "file": "angular/trivia.json"
+    },
+    {
+      "tech": "angular",
+      "kind": "trivia",
+      "id": "angular-testing-strategy",
       "file": "angular/trivia.json"
     },
     {
@@ -1001,6 +1007,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-closing-order-and-rest-days",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-color-contrast-ratio",
       "file": "javascript/coding.json"
     },
@@ -1241,6 +1253,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-fewest-changes-and-lowest-pass",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-fewest-coins",
       "file": "javascript/coding.json"
     },
@@ -1392,6 +1410,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-islands-as-land-is-added",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-jobs-with-deadlines-and-longest-run",
       "file": "javascript/coding.json"
     },
     {
@@ -1848,6 +1872,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-take-latest",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-tests-that-catch-bugs",
       "file": "javascript/coding.json"
     },
     {
@@ -2327,6 +2357,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-for-in-vs-for-of",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-foreach-vs-map",
       "file": "javascript/trivia.json"
     },
@@ -2645,6 +2681,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-trpc-vs-rest-graphql",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-truthy-falsy-pass-by-value-reference-strict-equality-use-case",
       "file": "javascript/trivia.json"
     },
@@ -2657,7 +2699,19 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-typescript-generics",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-typescript-interface-vs-type",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-typescript-utility-types",
       "file": "javascript/trivia.json"
     },
     {
@@ -2676,6 +2730,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-use-strict-describe",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-v8-engine",
       "file": "javascript/trivia.json"
     },
     {
@@ -2760,6 +2820,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "web-performance-optimize-load-time",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-single-sign-on",
       "file": "javascript/trivia.json"
     },
     {
@@ -3011,6 +3077,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-form-builder",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-four-pull-requests-review",
       "file": "react/coding.json"
     },
@@ -3096,6 +3168,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-living-room-home",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-locker-grid",
       "file": "react/coding.json"
     },
     {
@@ -3317,6 +3395,18 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-vanilla-moving-shapes",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-suggestions-box",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-virtualized-list-recycling",
       "file": "react/coding.json"
     },
@@ -3503,6 +3593,12 @@
     {
       "tech": "react",
       "kind": "trivia",
+      "id": "react-nextjs-slow-page",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
       "id": "react-one-way-data-flow",
       "file": "react/trivia.json"
     },
@@ -3594,6 +3690,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-take-home-table-review-questions",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-testing-loading-component",
       "file": "react/trivia.json"
     },
     {

@@ -99,6 +99,7 @@ const pilotExpectations = {
   'electric-meter-usage-portal': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
   'shopping-cart-page-and-widget': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'admin-user-management-console': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'help-center-publishing': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
 };
 
 for (const [id, expected] of Object.entries(pilotExpectations)) {
@@ -1170,6 +1171,51 @@ assert.doesNotMatch(
   /\b(?:409|412|If-Match|request id|totalIsExact|cursor|OFFSET)\b/i,
   'Public admin console texts must not give away the locked mechanisms',
 );
+
+const helpCenter = bundleText('help-center-publishing');
+const helpCenterContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('help-center-publishing', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(helpCenter, /renews the pages that used this text before, and the pages that use it now/i, 'A publish must renew every page that uses the text');
+assert.match(helpCenter, /Store the new files first, then purge/i, 'The purge must not come before the new files');
+assert.match(helpCenter, /Publishes commit one after another[^"]*PageStore refuses a lower number/i, 'A slow job must not store old text over new');
+assert.match(helpCenter, /Nobody can purge a phone/i, 'The browser must ask the edge on every visit');
+assert.match(helpCenter, /every copy expires after five minutes/i, 'A lost purge must have an end');
+assert.match(helpCenter, /temporary redirect to the English page/i, 'A language that fails to build must not keep the wrong step');
+assert.match(helpCenter, /301 to the right words, with no-cache/i, 'A title that changes back must not start a redirect loop');
+assert.match(helpCenter, /An approval counts for one version/i, 'Publish must not accept a version nobody approved');
+for (const contract of [
+  'Lang',
+  'Inline',
+  'Block',
+  'ArticleVersion',
+  'StoredEntry',
+  'PublishReply',
+  'WriterApi',
+  'PageStore',
+]) {
+  assert.match(
+    helpCenterContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Help center must define ${contract}`,
+  );
+}
+// Writers have no block that takes HTML; only a finished page holds it.
+assert.doesNotMatch(
+  helpCenterContractCode.match(/type Block =[\s\S]*?;\n\n/)[0],
+  /html/i,
+  'A block must not carry raw HTML',
+);
+// A page notes texts by language and id; by article alone, one correction would renew the lists of every language.
+assert.match(helpCenterContractCode, /uses: string\[\]/);
+// Every stored entry carries the number of its publish, also a redirect.
+assert.match(helpCenterContractCode, /type StoredEntry = \{ key: string; publishNumber: number \} &/);
+// A publish names the version it means and the one it replaces.
+assert.match(helpCenterContractCode, /publish\(articleId: number, lang: Lang, version: number, replaces: number \| null\)/);
+// The browser asks on every visit; only the edge, which can be purged by tag, may keep a page.
+assert.match(helpCenter, /[^-]Cache-Control: no-cache\\nCDN-Cache-Control: max-age=300, stale-if-error=86400\\nCache-Tag: en-1042/);
 
 const autosave = bundleText('multi-step-form-autosave');
 assert.match(autosave, /schemaVersion/);

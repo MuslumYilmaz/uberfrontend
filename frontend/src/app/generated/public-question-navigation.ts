@@ -131,6 +131,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "angular",
     "kind": "trivia",
+    "title": "How do you test an Angular app: what to test, and with which tool?",
+    "route": "/angular/trivia/angular-testing-strategy",
+    "access": "free"
+  },
+  {
+    "tech": "angular",
+    "kind": "trivia",
     "title": "How does *ngIf affect the DOM and component lifecycle?",
     "route": "/angular/trivia/angular-ngif-dom-lifecycle",
     "access": "free"
@@ -1244,6 +1251,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Dynamic Programming: Closing Order and Rest Days",
+    "route": "/javascript/coding/js-closing-order-and-rest-days",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
     "route": "/javascript/coding/js-group-equivalence-classes",
     "access": "premium"
@@ -1505,6 +1519,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Intervals: Overlap Check, Fewest Removals and Rooms Needed",
     "route": "/javascript/coding/js-interval-toolkit",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Job Scheduling with Deadlines, and the Longest Run with Gaps",
+    "route": "/javascript/coding/js-jobs-with-deadlines-and-longest-run",
     "access": "premium"
   },
   {
@@ -1923,6 +1944,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Shortest Path in a Graph and a Grid: Fewest Boats, Lowest Way",
+    "route": "/javascript/coding/js-fewest-changes-and-lowest-pass",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Sleep / Delay Promise",
     "route": "/javascript/coding/js-sleep",
     "access": "free"
@@ -2132,6 +2160,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   },
   {
     "tech": "javascript",
+    "kind": "coding",
+    "title": "Write the Tests: Catch Every Broken Copy of an API Function",
+    "route": "/javascript/coding/js-tests-that-catch-bugs",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
     "kind": "debug",
     "title": "Fix a storage read that always returns `null`",
     "route": "/javascript/debug/js-debug-storage-read-returns-nothing",
@@ -2308,6 +2343,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "How do TypeScript's utility types work, and how do you write them yourself?",
+    "route": "/javascript/trivia/js-typescript-utility-types",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "How do you check the data type of a variable in JavaScript?",
     "route": "/javascript/trivia/js-check-data-type-with-typeof",
     "access": "free"
@@ -2359,6 +2401,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How does prototypal inheritance work in JavaScript?",
     "route": "/javascript/trivia/js-prototypal-inheritance",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How does single sign-on (SSO) work when two web apps have different domains?",
+    "route": "/javascript/trivia/web-single-sign-on",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How does the V8 engine run JavaScript?",
+    "route": "/javascript/trivia/js-v8-engine",
     "access": "free"
   },
   {
@@ -2693,6 +2749,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What are TypeScript generics, and when do you need one?",
+    "route": "/javascript/trivia/js-typescript-generics",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What do you mean by JavaScript Design Patterns?",
     "route": "/javascript/trivia/js-design-patterns",
     "access": "free"
@@ -2840,6 +2903,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is the difference between for...in and for...of in JavaScript?",
+    "route": "/javascript/trivia/js-for-in-vs-for-of",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is the difference between HTTP and HTTPS?",
     "route": "/javascript/trivia/http-vs-https",
     "access": "free"
@@ -2898,6 +2968,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the role of deferred scripts in JavaScript?",
     "route": "/javascript/trivia/js-deferred-scripts",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is tRPC, and when do you choose it over REST or GraphQL?",
+    "route": "/javascript/trivia/js-trpc-vs-rest-graphql",
     "access": "free"
   },
   {
@@ -3064,6 +3141,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "Fish Tank: Shapes That Turn Back at the Edges, in Plain JavaScript",
+    "route": "/react/coding/react-vanilla-moving-shapes",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "Minesweeper With Flood Opening and Flags",
     "route": "/react/coding/react-minesweeper",
     "access": "free"
@@ -3101,6 +3185,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "React Login Form: Validation, One Request at a Time and a Clear Error",
     "route": "/react/coding/react-login-form",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React N × N Grid: Give Out the Lowest Free Key",
+    "route": "/react/coding/react-locker-grid",
     "access": "free"
   },
   {
@@ -3199,6 +3290,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How do you code split a React app, and when do you need module federation instead?",
     "route": "/react/trivia/react-code-splitting-module-federation",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "How Do You Find Out Why a Next.js Page Is Slow, and Fix It?",
+    "route": "/react/trivia/react-nextjs-slow-page",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "How Do You Test a React Component That Loads Data?",
+    "route": "/react/trivia/react-testing-loading-component",
     "access": "free"
   },
   {

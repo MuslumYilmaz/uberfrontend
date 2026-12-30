@@ -202,6 +202,8 @@ describe('CodingDetailComponent', () => {
   });
 
   afterEach(() => {
+    // A component that is destroyed after this point would put back the overflow it found.
+    TestBed.resetTestingModule();
     document.body.style.overflow = '';
   });
 

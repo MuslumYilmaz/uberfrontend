@@ -1,0 +1,57 @@
+{
+  "id": "js-jobs-with-deadlines-and-longest-run",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "95bc52ebcfad89f0fbe52292f4de144aee17a27bc8d2917e0365894af0dfbf01",
+  "pageHash": "fe9aca41db6acf7ccea4d37a669440bd67446638f4e6d34937a229110d72df81",
+  "checksHash": "3363f1d9c7e1b123fc363bf3aa10ddd234c3d5f25d84266a5a78d94de46a41a7",
+  "reviewedAt": "2026-12-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 24,
+      "passedAllChecks": 24
+    },
+    "A4": {
+      "count": 20,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Two wrong solutions pass. One remembers its groups for each street array, so it gives an old answer when the same array has other content (a4-43). The page does not talk about this case. The other one compares the names after it has made texts that look alike equal (a4-44). The colors have a test for this mistake, and the names do not.",
+    "B4": "Texts that look alike but are different are tested with colors only. The rule for names and for colors is the same sentence on the page, and it takes deliberate extra code to break it.",
+    "C3": "The page gives the limit as a time, so the speed checks use the real clock. The lists come from fixed rules. A call that is a little above its limit is measured once more. With four busy loops beside the test runs, 144 runs of right answers had no failed test."
+  }
+}

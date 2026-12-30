@@ -1,0 +1,57 @@
+{
+  "id": "js-fewest-changes-and-lowest-pass",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "8910aab6c968ed4a9b4e8407487ef682ab0b68126693964e26cf270bbc54cf9a",
+  "pageHash": "e579d06dcefe780feebf6c36cfe8f1ef6f8e8f23f29980d38e31967674e9c5a3",
+  "checksHash": "6d6b6c821ffb08d9de9c9551e8b554bff028b13849ac5bb12c29427d0290d6e0",
+  "reviewedAt": "2026-12-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 8
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "The breadth-first search with shift on a long queue (a3-6) is too slow on purpose. It takes more than two seconds here, and the page allows half a second. The page also names this trap among the common mistakes.",
+    "A4": "Two wrong solutions pass. One keeps island names and its own keys in one map, so an island whose name looks like such a key breaks it (a4-14). The other one remembers answers under one text of both names with a sign between them (a4-15). The checks try many signs inside the lines, but no list can hold every key that somebody can think of.",
+    "C3": "The page gives the limit as a time, so the speed checks use the real clock. The inputs come from fixed rules. A fast function skips a size in the middle, but every function has to give the right answer for the largest size. With four busy loops beside the test runs, 144 runs of right answers had no failed test. With four times as many busy programs as processor cores, some right answers missed the limit of a quarter of a second for 500 lines."
+  }
+}

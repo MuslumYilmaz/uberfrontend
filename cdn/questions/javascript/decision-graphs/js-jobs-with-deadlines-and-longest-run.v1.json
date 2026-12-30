@@ -1,0 +1,247 @@
+{
+  "questionId": "js-jobs-with-deadlines-and-longest-run",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function chooseRepairs(repairs) {\n  // The copy keeps the list of the caller as it is.\n  const byLastHour = [...repairs].sort((a, b) => a.readyBy - b.readyBy);\n  const accepted = []; // in the order of the work\n  let closing = 0; // the hour at which the last accepted repair is finished\n  for (const repair of byLastHour) {\n    accepted.push(repair);\n    closing += repair.hours;\n    if (closing > repair.readyBy) {\n      // The new repair is late. Give back the longest one, because it frees the most hours.\n      let longest = 0;\n      for (let i = 1; i < accepted.length; i += 1) {\n        if (accepted[i].hours > accepted[longest].hours) longest = i;\n      }\n      closing -= accepted[longest].hours;\n      accepted.splice(longest, 1);\n    }\n  }\n  return accepted.map((repair) => repair.name);\n}\n\nfunction bestPhoto(street, gaps) {\n  const groups = new Map(); // color -> the sizes of its groups, from left to right\n  let start = 0;\n  while (start < street.length) {\n    const color = street[start];\n    let end = start + 1;\n    while (street[end] === color) end += 1;\n    const sizes = groups.get(color) ?? [];\n    sizes.push(end - start);\n    groups.set(color, sizes);\n    start = end;\n  }\n\n  let best = null;\n  for (const [color, sizes] of groups) {\n    let doors = 0; // the doors in the last gaps + 1 groups, or in all groups when there are fewer\n    for (let i = 0; i < sizes.length; i += 1) {\n      doors += sizes[i];\n      if (i > gaps) doors -= sizes[i - gaps - 1];\n      if (best === null || doors > best.doors) best = { color, doors };\n    }\n  }\n  return best;\n}\n\nconst workshop = { chooseRepairs, bestPhoto };\nexport default workshop;\n",
+      "nodes": [
+        {
+          "id": "d1-sort-by-last-hour",
+          "title": "Sort a copy by the last hour",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const byLastHour = [...repairs].sort((a, b) => a.readyBy - b.readyBy);"
+          },
+          "why": "When a plan is in time in any order, it is also in time in the order of the last hours. So one order is enough, and only the choice of the repairs is left. The copy keeps the list of the caller as it is.",
+          "alternative": "Sort by the hours, or by the latest possible start.",
+          "tradeoff": "Both sound useful, but then a repair with an early last hour can stand behind others and come too late."
+        },
+        {
+          "id": "d2-accept-first",
+          "title": "Accept every repair for the moment",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "accepted.push(repair);"
+          },
+          "why": "Whether a repair is a good choice shows only later. So the function takes it first and corrects the choice when the time is not enough.",
+          "alternative": "Check first whether the repair fits, and leave it out when it does not.",
+          "tradeoff": "It never has to give anything back, but one long repair can then take the place of two short ones."
+        },
+        {
+          "id": "d3-finished-too-late",
+          "title": "Compare when the new repair is finished",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "if (closing > repair.readyBy) {"
+          },
+          "why": "The new repair is done last, so it is the only one that can be late. A repair that is finished exactly at its last hour is in time, so the sign is > and not >=.",
+          "alternative": "Go through the whole plan after every new repair and check each one.",
+          "tradeoff": "You do not have to know that only the last one can be late, but every step then reads the whole plan."
+        },
+        {
+          "id": "d4-longest-of-all",
+          "title": "Search among all accepted repairs",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "if (accepted[i].hours > accepted[longest].hours) longest = i;"
+          },
+          "why": "The number of repairs is the same whichever one goes. The longest one frees the most hours. The new repair is in the list too, so it goes itself when it takes the most hours.",
+          "alternative": "Give back the new repair, or the one accepted just before it.",
+          "tradeoff": "No search is needed, but the workshop then keeps long repairs and has no time for shorter ones."
+        },
+        {
+          "id": "d5-take-its-hours-back",
+          "title": "Take its hours back as well",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "closing -= accepted[longest].hours;"
+          },
+          "why": "closing has to be the sum of the accepted repairs at any time. After this line, the plan is in time again.",
+          "alternative": "Add up the hours of all accepted repairs again in every step.",
+          "tradeoff": "The sum cannot be wrong, but every step reads the whole list once more."
+        },
+        {
+          "id": "d6-splice-keeps-the-order",
+          "title": "Take one repair out and keep the order",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "accepted.splice(longest, 1);"
+          },
+          "why": "The others stay in the order of their last hours. That is the order of the work, so nothing has to be sorted at the end. The 1 is important: without it, everything behind this place goes too.",
+          "alternative": "Swap the repair with the last one and call pop.",
+          "tradeoff": "It moves fewer entries, and every repair is still finished in time. But the names are then no longer in the order of the last hours, and you have to show that this is allowed."
+        },
+        {
+          "id": "d7-walk-over-one-group",
+          "title": "Walk to the end of the group",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "while (street[end] === color) end += 1;"
+          },
+          "why": "All doors of the same color that stand next to each other belong together. Behind the last house, street[end] is undefined and equal to no color, so the last group ends there too.",
+          "alternative": "Compare each house with the one before it, and store a group when the color changes.",
+          "tradeoff": "It needs only one loop, but the last group has no change behind it. You have to store it after the loop."
+        },
+        {
+          "id": "d8-groups-by-color",
+          "title": "Collect the sizes for each color",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "const sizes = groups.get(color) ?? [];"
+          },
+          "why": "Two groups of a color that follow each other in this list have exactly one interruption between them. How long it is and which colors it has does not matter any more.",
+          "alternative": "Go through the whole street once for each color.",
+          "tradeoff": "It needs no Map, but a street can have thousands of colors, and each of them would cost a full pass."
+        },
+        {
+          "id": "d9-window-of-groups",
+          "title": "Let the first group go",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "if (i > gaps) doors -= sizes[i - gaps - 1];"
+          },
+          "why": "With at most gaps interruptions, a photo shows at most gaps + 1 groups. When one more comes in on the right, the first one goes out on the left. A color with fewer groups keeps them all.",
+          "alternative": "Add up the gaps + 1 groups again for every position.",
+          "tradeoff": "It is easier to see that this is right, but when gaps is 10,000, every position costs 10,000 additions."
+        },
+        {
+          "id": "d10-keep-the-best",
+          "title": "Compare after every group",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "if (best === null || doors > best.doors) best = { color, doors };"
+          },
+          "why": "The best photo can end with any group of any color, also when it has fewer interruptions than allowed. best begins with null, and an empty street leaves it like that.",
+          "alternative": "Begin with an object that has 0 doors.",
+          "tradeoff": "The condition gets shorter, but for an empty street you then need a check that returns null."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// The heap is an array. The children of place i are at 2 * i + 1 and 2 * i + 2.\n// No repair takes longer than its parent, so the longest one is always at place 0.\nfunction push(heap, repair) {\n  let place = heap.length;\n  while (place > 0) {\n    const parent = (place - 1) >> 1;\n    if (heap[parent].hours >= repair.hours) break;\n    heap[place] = heap[parent];\n    place = parent;\n  }\n  heap[place] = repair;\n}\n\nfunction popLongest(heap) {\n  const longest = heap[0];\n  const last = heap[heap.length - 1];\n  heap.pop();\n  let place = 0;\n  while (2 * place + 1 < heap.length) {\n    let child = 2 * place + 1;\n    if (child + 1 < heap.length && heap[child + 1].hours > heap[child].hours) child += 1;\n    if (heap[child].hours <= last.hours) break;\n    heap[place] = heap[child];\n    place = child;\n  }\n  if (heap.length > 0) heap[place] = last;\n  return longest;\n}\n\nfunction chooseRepairs(repairs) {\n  const byLastHour = [...repairs].sort((a, b) => a.readyBy - b.readyBy);\n  const accepted = []; // a heap, so not in the order of the work\n  const givenBack = new Set();\n  let closing = 0; // the hour at which the last accepted repair is finished\n  for (const repair of byLastHour) {\n    push(accepted, repair);\n    closing += repair.hours;\n    if (closing > repair.readyBy) {\n      const longest = popLongest(accepted);\n      closing -= longest.hours;\n      givenBack.add(longest);\n    }\n  }\n  return byLastHour.filter((repair) => !givenBack.has(repair)).map((repair) => repair.name);\n}\n\nfunction bestPhoto(street, gaps) {\n  const seen = new Map(); // color -> its doors so far, and for each of its groups the doors before it\n  let best = null;\n  for (let house = 0; house < street.length; house += 1) {\n    const color = street[house];\n    let state = seen.get(color);\n    if (state === undefined) {\n      state = { doors: 0, before: [] };\n      seen.set(color, state);\n    }\n    if (house === 0 || street[house - 1] !== color) state.before.push(state.doors); // a new group\n    state.doors += 1;\n    // The best photo that ends here goes back over up to gaps groups in front of the current one.\n    const first = Math.max(0, state.before.length - 1 - gaps);\n    const doors = state.doors - state.before[first];\n    if (best === null || doors > best.doors) best = { color, doors };\n  }\n  return best;\n}\n\nconst workshop = { chooseRepairs, bestPhoto };\nexport default workshop;\n",
+      "nodes": [
+        {
+          "id": "d1-new-one-goes-up",
+          "title": "Let shorter parents move down",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "if (heap[parent].hours >= repair.hours) break;"
+          },
+          "why": "The new repair starts at the end. Every shorter parent moves down by one place, until a parent takes as long or longer. So the longest repair is always at place 0.",
+          "alternative": "Keep the accepted repairs sorted by their hours.",
+          "tradeoff": "The longest one is then always at the end, but every new repair needs a place in the middle, and the others have to move."
+        },
+        {
+          "id": "d2-longer-child",
+          "title": "Choose the longer one of the two children",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "if (child + 1 < heap.length && heap[child + 1].hours > heap[child].hours) child += 1;"
+          },
+          "why": "The child that moves up gets the other one below it. So it has to be the longer one. The first check is there because the last parent can have only one child.",
+          "alternative": "Compare only with the first child.",
+          "tradeoff": "It is one line less and works for very short lists. Later, a repair that is not the longest one stands at the top."
+        },
+        {
+          "id": "d3-last-one-fills-the-hole",
+          "title": "Put the last repair into the hole",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (heap.length > 0) heap[place] = last;"
+          },
+          "why": "The array gets one entry shorter, so its last repair needs a new place. When the heap is empty now, the last repair was the longest one, and it must not come back.",
+          "alternative": "Take the first entry out with shift.",
+          "tradeoff": "It is one word, but then all others move up by one place, and their children are not where the heap expects them."
+        },
+        {
+          "id": "d4-heap-as-list",
+          "title": "Accept into the heap",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "push(accepted, repair);"
+          },
+          "why": "The rule is the same as in approach 1, and only the search for the longest repair changes. Each step now moves about log n repairs at most, and nothing goes through the whole list.",
+          "alternative": "Push into a list and search it, as in approach 1.",
+          "tradeoff": "It is much less code and fast enough for 1,500 repairs. Only for far longer lists does the search get slow."
+        },
+        {
+          "id": "d5-remember-what-went",
+          "title": "Remember what was given back",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "givenBack.add(longest);"
+          },
+          "why": "A heap has no useful order, so the plan cannot be read from it. The Set knows which repairs are out.",
+          "alternative": "Sort the repairs in the heap by their last hour at the end.",
+          "tradeoff": "It needs no Set, but it sorts a second time, although the sorted list is still there."
+        },
+        {
+          "id": "d6-order-from-the-sorted-list",
+          "title": "Take the order from the sorted list",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "return byLastHour.filter((repair) => !givenBack.has(repair)).map((repair) => repair.name);"
+          },
+          "why": "The list is already in the order of the last hours. Without the repairs that were given back, it is the order of the work.",
+          "alternative": "Return the names as they stand in the heap.",
+          "tradeoff": "It is shorter, but then the longest repair comes first, and others are too late."
+        },
+        {
+          "id": "d7-doors-before-a-group",
+          "title": "Store what stands in front of a group",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "if (house === 0 || street[house - 1] !== color) state.before.push(state.doors); // a new group"
+          },
+          "why": "A group starts at the first house, and at every house whose left neighbor has another color. The number of doors in front of it is enough to work out any photo that starts there.",
+          "alternative": "Store the sizes of the groups and move a window over them.",
+          "tradeoff": "The numbers are easier to read, but in one pass the size of the current group still changes."
+        },
+        {
+          "id": "d8-first-group-of-the-photo",
+          "title": "Find the first group of the photo",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "const first = Math.max(0, state.before.length - 1 - gaps);"
+          },
+          "why": "The current group is the last entry. With gaps interruptions, the photo goes back over that many more groups. When there are fewer, it starts with the first one.",
+          "alternative": "Remove the oldest entry with shift as soon as there are more than gaps + 1.",
+          "tradeoff": "The first group is then always at place 0, but shift can move all other entries, and that gets slow for very long lists."
+        },
+        {
+          "id": "d9-a-difference",
+          "title": "Take the difference of two numbers",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "const doors = state.doors - state.before[first];"
+          },
+          "why": "All doors so far minus the doors in front of the photo: these are the doors in the photo. The houses in the interruptions never come into it.",
+          "alternative": "Keep a sum, and take a group away when it leaves the photo.",
+          "tradeoff": "Both cost the same. With a sum, you have to know which group leaves and when."
+        }
+      ]
+    }
+  }
+}
