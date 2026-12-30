@@ -123,6 +123,8 @@ export type FrameworkTestStepType =
   | 'expectChecked'
   | 'expectLineThrough'
   | 'mockRandom'
+  /** The app's timers, animation frames and clock move only when a step of the check waits, by as much as it waits. */
+  | 'mockClock'
   | 'expectStandsOut'
   | 'expectColor'
   | 'expectReferenced'

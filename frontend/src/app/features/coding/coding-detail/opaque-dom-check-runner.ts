@@ -468,10 +468,124 @@ function opaqueChildBootstrap(config: ChildConfig): void {
   const parentPostMessage = parentWindow.postMessage.bind(parentWindow);
   const nativeSetTimeout = window.setTimeout.bind(window);
   const nativeClearTimeout = window.clearTimeout.bind(window);
+  const nativeSetInterval = window.setInterval.bind(window);
   const nativeNow = Date.now.bind(Date);
   let started = false;
   let lifecycleFailed = false;
   let lastRequestedFocus: Element | null = null;
+  // A check with a mockClock step moves the app's clock itself. Once the check starts, timers, animation frames, Date,
+  // performance.now and the answers of mockHttp move only when a step waits, by as much as it waits, and no real time
+  // is spent on it. So a slow page cannot let a timer of the app overtake the steps that come before it. Until then the
+  // clock runs, because the page may need timers to load; a timer still waiting at the start counts its full time from
+  // there.
+  const createPageClock = () => {
+    type PageTimer = { at: number; wait: number; repeats: boolean; run: () => void; native?: number };
+    const realNow = performance.now.bind(performance);
+    const epoch = nativeNow() - realNow();
+    const timers = new Map<number, PageTimer>();
+    // Apart from the browser's own ids, which a timer given as a string still gets.
+    let lastId = 1_000_000;
+    let held = false;
+    let time = 0;
+    const now = () => (held ? time : realNow());
+    const fire = (id: number) => {
+      const timer = timers.get(id);
+      if (!timer) return;
+      if (timer.repeats) {
+        timer.at += timer.wait;
+        arm(id, timer);
+      } else {
+        timers.delete(id);
+      }
+      timer.run();
+    };
+    const arm = (id: number, timer: PageTimer) => {
+      if (!held) timer.native = nativeSetTimeout(() => fire(id), timer.at - realNow());
+    };
+    const set = (repeats: boolean) => (handler: unknown, delayMs?: unknown, ...args: unknown[]) => {
+      if (typeof handler !== 'function') {
+        return (repeats ? nativeSetInterval : nativeSetTimeout)(handler as TimerHandler, Number(delayMs) || 0);
+      }
+      // At least 1 ms, so that a chain of timers without a delay cannot hold the clock at one moment.
+      const wait = Math.max(1, Number(delayMs) || 0);
+      const id = ++lastId;
+      const timer: PageTimer = { at: now() + wait, wait, repeats, run: () => { handler.apply(window, args); } };
+      timers.set(id, timer);
+      arm(id, timer);
+      return id;
+    };
+    const clear = (id?: unknown) => {
+      const timer = timers.get(Number(id));
+      nativeClearTimeout(timer ? timer.native : id as number);
+      timers.delete(Number(id));
+    };
+    window.setTimeout = set(false) as unknown as typeof window.setTimeout;
+    window.setInterval = set(true) as unknown as typeof window.setInterval;
+    window.requestAnimationFrame = (callback) => set(false)(() => callback(now()), 16) as number;
+    window.clearTimeout = clear;
+    window.clearInterval = clear;
+    window.cancelAnimationFrame = clear;
+    // Runs in a turn of its own. By message, as React schedules its renders: browsers hold back the timers of a small
+    // frame off screen, to 32 ms each in Chrome.
+    const turnQueue = new MessageChannel();
+    const waiting: Array<() => void> = [];
+    turnQueue.port1.onmessage = () => { waiting.shift()?.(); };
+    const inNextTurn = (run: () => void) => {
+      waiting.push(run);
+      turnQueue.port2.postMessage(0);
+    };
+    // A few turns, so the page renders what a step or a timer changed before the clock moves on.
+    const settle = (turns = 4): Promise<void> => new Promise<void>((resolve) => { inNextTurn(resolve); })
+      .then(() => (turns > 1 ? settle(turns - 1) : undefined));
+    return {
+      now,
+      /** Stops the clock at the start of the check. The guard against endless loops has kept the real one by then. */
+      hold: () => {
+        time = realNow();
+        held = true;
+        timers.forEach((timer) => {
+          nativeClearTimeout(timer.native);
+          timer.at = time + timer.wait;
+        });
+        Object.defineProperty(performance, 'now', { configurable: true, value: now });
+        const dateNow = () => Math.floor(epoch + time);
+        Object.defineProperty(window, 'Date', {
+          configurable: true,
+          writable: true,
+          value: new Proxy(Date, {
+            apply: (target) => new target(dateNow()).toString(),
+            construct: (target, args, newTarget) => Reflect.construct(target, args.length ? args : [dateNow()], newTarget),
+            get: (target, key, receiver) => (key === 'now' ? dateNow : Reflect.get(target, key, receiver)),
+          }),
+        });
+      },
+      /** Moves the clock on and fires what falls due, in order, each at its own moment. */
+      advance: (durationMs: number): Promise<void> => {
+        const end = time + durationMs;
+        const next = (): Promise<void> => {
+          let dueId = 0;
+          let dueAt = end;
+          timers.forEach((timer, id) => {
+            if (timer.at > dueAt || (dueId && timer.at === dueAt)) return;
+            dueId = id;
+            dueAt = timer.at;
+          });
+          time = Math.max(time, dueAt);
+          if (!dueId) return Promise.resolve();
+          // In a turn of its own, so an error it throws reaches the page as one from a timer does.
+          inNextTurn(() => fire(dueId));
+          return settle().then(next);
+        };
+        return settle().then(next);
+      },
+    };
+  };
+  const pageClock = (config.check?.steps || []).some((step) => String(step?.type || step?.action || '') === 'mockClock')
+    ? createPageClock()
+    : null;
+  // The timers mockHttp answers on: the app's clock when the check moves it, the browser's own otherwise.
+  const answerSetTimeout = window.setTimeout.bind(window);
+  const answerClearTimeout = window.clearTimeout.bind(window);
   let lastLiveRegion: Element | null = null;
   const httpCalls: Array<{ method: string; url: string; body: string }> = [];
   let httpMock = {
@@ -508,10 +622,10 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       httpCalls.push({ method, url, body });
       return new Promise<Response>((resolve, reject) => {
         const onAbort = () => {
-          nativeClearTimeout(timer);
+          answerClearTimeout(timer);
           reject(abortReason());
         };
-        const timer = nativeSetTimeout(() => {
+        const timer = answerSetTimeout(() => {
           signal?.removeEventListener('abort', onAbort);
           if (httpMock.error) {
             reject(new TypeError(httpMock.error));
@@ -583,7 +697,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
         httpMockDiagnostics.sent += 1;
         const serializedBody = typeof body === 'string' ? body : String(body || '');
         httpCalls.push({ method: this.method, url: this.url, body: serializedBody });
-        this.timer = nativeSetTimeout(() => {
+        this.timer = answerSetTimeout(() => {
           this.timer = undefined;
           this.readyState = this.DONE;
           if (httpMock.error) {
@@ -603,7 +717,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       }
 
       abort(): void {
-        if (this.timer !== undefined) nativeClearTimeout(this.timer);
+        if (this.timer !== undefined) answerClearTimeout(this.timer);
         this.timer = undefined;
         this.readyState = this.UNSENT;
         this.dispatchEvent(new ProgressEvent('abort'));
@@ -757,9 +871,12 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       error: error == null ? '' : sanitizeLifecycleError(error, 'Preview failed'),
     }, '*');
   };
-  const delay = (durationMs: number) => new Promise<void>((resolve) => {
+  const realDelay = (durationMs: number) => new Promise<void>((resolve) => {
     nativeSetTimeout(resolve, Math.max(0, durationMs));
   });
+  const delay = (durationMs: number) => (pageClock ? pageClock.advance(Math.max(0, durationMs)) : realDelay(durationMs));
+  /** The clock that a step's timeoutMs is measured on. */
+  const checkNow = () => (pageClock ? pageClock.now() : nativeNow());
   const runSequentially = <T>(items: T[], callback: (item: T) => unknown | Promise<unknown>) => {
     let chain = Promise.resolve();
     for (const item of items) {
@@ -917,7 +1034,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     const rects = elements.map((node) => node.getBoundingClientRect());
     const laidOut = rects.some((rect) => rect.width > 0 || rect.height > 0);
     if (laidOut || attempt >= 20) return Promise.resolve(rects);
-    return delay(25).then(() => laidOutRects(elements, attempt + 1));
+    return realDelay(25).then(() => laidOutRects(elements, attempt + 1));
   };
 
   // The part of a box in which its content stands: inside its borders and its scroll bars, which take room on some
@@ -1187,7 +1304,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
   const waitForText = (step: FrameworkTestStep): Promise<void> => {
     const rawTimeout = Number(step.timeoutMs);
     const timeoutMs = Math.max(50, Number.isFinite(rawTimeout) ? rawTimeout : 1000);
-    const startedAt = nativeNow();
+    const startedAt = checkNow();
     let lastText = '';
     const poll = (): Promise<void> => {
       const element = queryElement(step);
@@ -1195,7 +1312,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
         lastText = textOf(element);
         try { assertText(element, step); return Promise.resolve(); } catch { }
       }
-      if (nativeNow() - startedAt > timeoutMs) {
+      if (checkNow() - startedAt > timeoutMs) {
         return Promise.reject(new Error(`${describeTarget(step)} expected text "${String(step.text ?? '').trim()}" but found "${lastText}"`));
       }
       return delay(25).then(poll);
@@ -1206,12 +1323,12 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     const rawTimeout = Number(step.timeoutMs);
     const timeoutMs = Math.max(50, Number.isFinite(rawTimeout) ? rawTimeout : 1000);
     const expected = Math.max(0, Number(step.count ?? step.expected ?? 0));
-    const startedAt = nativeNow();
+    const startedAt = checkNow();
     let lastCount = 0;
     const poll = (): Promise<void> => {
       lastCount = findAll(step).length;
       if (lastCount === expected) return Promise.resolve();
-      if (nativeNow() - startedAt > timeoutMs) {
+      if (checkNow() - startedAt > timeoutMs) {
         return Promise.reject(new Error(`${describeTarget(step)} expected ${expected} match${expected === 1 ? '' : 'es'} but found ${lastCount}`));
       }
       return delay(25).then(poll);
@@ -1392,7 +1509,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       return Promise.resolve();
     }
     if (type === 'wait') return delay(Math.max(0, Number(step.durationMs ?? step.timeoutMs ?? 0)));
-    if (type === 'mockRandom' || type === 'mockStorage') return Promise.resolve();
+    if (type === 'mockRandom' || type === 'mockStorage' || type === 'mockClock') return Promise.resolve();
     if (type === 'expectStorage') {
       const key = String(step.key || '');
       const expected = step.value === undefined ? null : String(step.value);
@@ -1533,11 +1650,11 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       // With timeoutMs the step waits for the class, so a check does not bet on a timer firing inside a fixed wait.
       const rawTimeout = Number(step.timeoutMs);
       const timeoutMs = Number.isFinite(rawTimeout) && rawTimeout > 0 ? rawTimeout : 0;
-      const startedAt = nativeNow();
+      const startedAt = checkNow();
       const poll = (): Promise<void> => {
         const current = queryElement(step);
         if (current && current.classList.contains(className) === expected) return Promise.resolve();
-        if (nativeNow() - startedAt >= timeoutMs) {
+        if (checkNow() - startedAt >= timeoutMs) {
           return Promise.reject(new Error(`${target} expected class "${className}" to be ${expected ? 'present' : 'absent'}${timeoutMs ? ` within ${timeoutMs} ms` : ''}`));
         }
         return delay(25).then(poll);
@@ -2322,6 +2439,7 @@ function opaqueChildBootstrap(config: ChildConfig): void {
     // its next layout (seen in 159), and emulateMedia and emulateStates change the sheets right away. So lay it out first.
     if (config.sized) document.documentElement.getBoundingClientRect();
     started = true;
+    pageClock?.hold();
     sendLifecycle('render-ready');
     void (config.kind === 'framework' ? runFramework() : runWeb());
   };

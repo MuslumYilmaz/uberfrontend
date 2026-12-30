@@ -1,0 +1,30 @@
+{
+  "id": "react-role-aware-routes",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "9d6759a7a032482ed73d000d8f307d0c2367e2de5c9bb49879fb9dcb0c29fde8",
+  "pageHash": "d5fdc19f67709e3ad2b6ad7dd769fd9fdf59753b8ee13e9c968096ea8d303e59",
+  "checksHash": "02ef91685be3bf86c60e15092a588b3c681cc069fb82cd6ae8c92c5bfa12fe5a",
+  "reviewedAt": "2026-12-30",
+  "mode": "skip",
+  "skipReason": "Only the clock changed: every check now begins with a mockClock step, so the given fake server cannot answer before the steps that belong before its answer. The page, the check names and the steps are the same. In the built app the solution and four other correct ones pass, and the 33 wrong ones fail exactly the checks they are listed with, also while the page freezes for 600 ms at a time.",
+  "result": "skipped",
+  "rules": {
+    "A1": "not-run",
+    "A2": "not-run",
+    "A3": "not-run",
+    "A4": "not-run",
+    "A5": "not-run",
+    "B1": "not-run",
+    "B2": "not-run",
+    "B3": "not-run",
+    "B4": "not-run",
+    "B5": "not-run",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C3": "not-run",
+    "C4": "not-run",
+    "C5": "not-run"
+  }
+}
