@@ -13,6 +13,7 @@ export type CompanySignal = {
 
 const COMPANY_LOGO_BASE = '/assets/images/company-logos';
 
+// A company without a logoUrl keeps its monogram on purpose: assets/images/company-logos/README.md says why for each.
 export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
   google: {
     slug: 'google',
@@ -20,7 +21,6 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/google.svg`,
     monogram: 'G',
   },
-  // No openly licensed Waymo mark exists, so Waymo keeps its monogram.
   waymo: {
     slug: 'waymo',
     label: 'Waymo',
@@ -44,7 +44,6 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/intuit.svg`,
     monogram: 'I',
   },
-  // Simple Icons lists ServiceNow as permission required, so it keeps its monogram.
   servicenow: {
     slug: 'servicenow',
     label: 'ServiceNow',
@@ -134,8 +133,6 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/zalando.svg`,
     monogram: 'Z',
   },
-  // Walmart's brand center forbids using its logos without written consent, and
-  // Simple Icons dropped the mark, so Walmart keeps its monogram.
   walmart: {
     slug: 'walmart',
     label: 'Walmart',
@@ -147,11 +144,11 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/tesla.svg`,
     monogram: 'T',
   },
-  // Tagged on 2026-10-21. Simple Icons has no JPMorgan, Agoda or xAI mark (checked again on 2026-11-20 against
-  // Simple Icons 16.36.0), so JPMorgan and Agoda keep monograms; xAI's mark is Boxicons' bxl-xai (MIT), added 2026-11-20.
+  // Tagged on 2026-10-21. JPMorgan Chase's mark is the Chase octagon; xAI's is Boxicons' bxl-xai (MIT), added 2026-11-20.
   jpmorgan: {
     slug: 'jpmorgan',
     label: 'JPMorgan Chase',
+    logoUrl: `${COMPANY_LOGO_BASE}/jpmorgan.svg`,
     monogram: 'J',
   },
   agoda: {
@@ -172,10 +169,11 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/shopee.svg`,
     monogram: 'S',
   },
-  // Tagged on 2026-10-23; Simple Icons has no Anduril mark, so it keeps a monogram.
+  // Tagged on 2026-10-23.
   anduril: {
     slug: 'anduril',
     label: 'Anduril',
+    logoUrl: `${COMPANY_LOGO_BASE}/anduril.svg`,
     monogram: 'A',
   },
   gitlab: {
@@ -184,16 +182,17 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/gitlab.svg`,
     monogram: 'G',
   },
-  // Tagged on 2026-10-23; Simple Icons has no Capital One mark, so it keeps a monogram.
+  // Tagged on 2026-10-23.
   'capital-one': {
     slug: 'capital-one',
     label: 'Capital One',
     monogram: 'C',
   },
-  // Tagged on 2026-10-26; Simple Icons has no CrowdStrike mark, so it keeps a monogram.
+  // Tagged on 2026-10-26.
   crowdstrike: {
     slug: 'crowdstrike',
     label: 'CrowdStrike',
+    logoUrl: `${COMPANY_LOGO_BASE}/crowdstrike.svg`,
     monogram: 'C',
   },
   // Tagged on 2026-11-14. Cloudflare's mark is from Simple Icons, which has none for Disney; Disney's is Tabler Icons'
@@ -223,28 +222,26 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/notion.svg`,
     monogram: 'N',
   },
-  // Simple Icons 16.36.0 has no Airwallex mark, so Airwallex keeps its monogram.
   airwallex: {
     slug: 'airwallex',
     label: 'Airwallex',
+    logoUrl: `${COMPANY_LOGO_BASE}/airwallex.svg`,
     monogram: 'A',
   },
-  // Simple Icons 16.36.0 has no Verkada mark, so Verkada keeps its monogram.
   verkada: {
     slug: 'verkada',
     label: 'Verkada',
     monogram: 'V',
   },
-  // Simple Icons 16.36.0 has no Bloomberg mark, so Bloomberg keeps its monogram.
   bloomberg: {
     slug: 'bloomberg',
     label: 'Bloomberg',
     monogram: 'B',
   },
-  // Simple Icons 16.36.0 has no Rippling mark, so Rippling keeps its monogram.
   rippling: {
     slug: 'rippling',
     label: 'Rippling',
+    logoUrl: `${COMPANY_LOGO_BASE}/rippling.svg`,
     monogram: 'R',
   },
   doordash: {
@@ -253,22 +250,20 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/doordash.svg`,
     monogram: 'D',
   },
-  // Simple Icons 16.36.0's Coinbase mark is the wordmark, about 4 of 24 units tall, so it does not read at logo size.
   coinbase: {
     slug: 'coinbase',
     label: 'Coinbase',
     monogram: 'C',
   },
-  // Visa's mark is a wide wordmark, which is small inside the square logo slot, so Visa keeps its monogram.
   visa: {
     slug: 'visa',
     label: 'Visa',
     monogram: 'V',
   },
-  // Simple Icons 16.36.0 has no Deel mark, so Deel keeps a monogram.
   deel: {
     slug: 'deel',
     label: 'Deel',
+    logoUrl: `${COMPANY_LOGO_BASE}/deel.svg`,
     monogram: 'D',
   },
   expedia: {
@@ -277,13 +272,11 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/expedia.svg`,
     monogram: 'E',
   },
-  // Simple Icons 16.36.0's Goldman Sachs mark is the wordmark on two lines, which does not read at logo size.
   'goldman-sachs': {
     slug: 'goldman-sachs',
     label: 'Goldman Sachs',
     monogram: 'G',
   },
-  // Simple Icons 16.36.0 has no IBM mark, so IBM keeps its monogram.
   ibm: {
     slug: 'ibm',
     label: 'IBM',
@@ -301,10 +294,10 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/cisco.svg`,
     monogram: 'C',
   },
-  // EPAM, Okta and UiPath keep a monogram: the logo README says why.
   epam: {
     slug: 'epam',
     label: 'EPAM',
+    logoUrl: `${COMPANY_LOGO_BASE}/epam.svg`,
     monogram: 'E',
   },
   okta: {
