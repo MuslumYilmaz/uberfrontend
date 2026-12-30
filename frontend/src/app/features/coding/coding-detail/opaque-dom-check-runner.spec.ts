@@ -1579,6 +1579,150 @@ export default function App() {
     expect(results).toEqual([{ name: 'Seeded', passed: true }, { name: 'Unseeded', passed: true }]);
   });
 
+  it('moves the page\'s timers only while a step waits when a check asks for mockClock, however long the page is busy', async () => {
+    // Every click keeps the page busy for longer than the 300 ms its timer has, as a slow machine would.
+    const page = `<!doctype html><html><body><button class="go">Go</button><p class="early"></p><p class="state">idle</p><p class="ticks">0</p>
+      <script>
+        const text = (selector, value) => { document.querySelector(selector).textContent = value; };
+        setTimeout(() => text('.early', 'early'), 200);
+        document.querySelector('.go').addEventListener('click', () => {
+          const clicked = [Date.now(), performance.now(), +new Date()];
+          text('.state', 'busy');
+          const interval = setInterval(() => text('.ticks', Number(document.querySelector('.ticks').textContent) + 1), 100);
+          const cancelled = setTimeout(() => text('.state', 'cancelled'), 100);
+          clearTimeout(cancelled);
+          setTimeout((word) => {
+            clearInterval(interval);
+            const passed = [Date.now(), performance.now(), +new Date()].map((now, index) => Math.round(now - clicked[index]));
+            text('.state', word + ' ' + passed.join(' ') + ' ' + (new Date() instanceof Date) + ' ' + typeof Date());
+          }, 300, 'done');
+          const busyUntil = window.realNow() + 350;
+          while (window.realNow() < busyUntil) {}
+        });
+        window.realNow = performance.now.bind(performance);
+        setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);
+      <\/script></body></html>`;
+    const steps = [
+      { type: 'expectText', selector: '.early', text: '', match: 'equals' },
+      { type: 'click', selector: '.go' },
+      { type: 'expectText', selector: '.state', text: 'busy', match: 'equals' },
+      { type: 'wait', durationMs: 249 },
+      { type: 'expectText', selector: '.state', text: 'busy', match: 'equals' },
+      { type: 'expectText', selector: '.ticks', text: '2', match: 'equals' },
+      // The timer that was waiting when the check started counts its 200 ms from there.
+      { type: 'expectText', selector: '.early', text: 'early', match: 'equals' },
+      { type: 'waitForText', selector: '.state', text: 'done 300 300 300 true string', match: 'equals', timeoutMs: 50 },
+      { type: 'wait', durationMs: 500 },
+      { type: 'expectText', selector: '.ticks', text: '3', match: 'equals' },
+    ];
+    const results = await runner.runFramework(page, [
+      { id: 'on-the-clock', name: 'On the clock', steps: [{ type: 'mockClock' }, ...steps] },
+      { id: 'in-real-time', name: 'In real time', steps },
+    ] as any);
+
+    expect(results[0]).toEqual({ name: 'On the clock', passed: true });
+    expect(results[1].passed).toBeFalse();
+    expect(results[1].step).toBe(3);
+  });
+
+  it('still reports an error from a timer, and still stops an endless loop, when a check asks for mockClock', async () => {
+    const run = (onClick: string) => runner.runFramework(makeReactPreviewHtml({
+      'src/App.tsx': `import React from 'react';
+        export default function App() {
+          return <button className="go" onClick={() => { ${onClick} }}>Go</button>;
+        }`,
+    }, window.location.origin), [{
+      id: 'clocked',
+      name: 'Clocked',
+      steps: [
+        { type: 'mockClock' },
+        { type: 'waitForCount', selector: '.go', count: 1, timeoutMs: 3000 },
+        { type: 'click', selector: '.go' },
+        { type: 'wait', durationMs: 200 },
+      ],
+    }] as any);
+
+    expect((await run('setTimeout(() => {}, 100);'))[0]).toEqual({ name: 'Clocked', passed: true });
+    expect((await run(`setTimeout(() => { throw new Error('late'); }, 100);`))[0].error)
+      .toBe('Your code threw an error while the checks ran: Uncaught Error: late');
+    expect((await run('while (true) {}'))[0].error).toContain('Stopped a loop that ran for more than 1 second');
+  });
+
+  it('lets a React app that sets its next timer in an effect keep its pace on mockClock', async () => {
+    const results = await runner.runFramework(makeReactPreviewHtml({
+      'src/App.tsx': `import React, { useEffect, useState } from 'react';
+        export default function App() {
+          const [count, setCount] = useState(0);
+          useEffect(() => {
+            if (count === 5) return;
+            const timer = setTimeout(() => setCount(count + 1), 100);
+            return () => clearTimeout(timer);
+          }, [count]);
+          return <p className="count">{count}</p>;
+        }`,
+    }, window.location.origin), [{
+      id: 'paced',
+      name: 'Paced',
+      steps: [
+        { type: 'mockClock' },
+        { type: 'waitForCount', selector: '.count', count: 1, timeoutMs: 3000 },
+        { type: 'wait', durationMs: 499 },
+        { type: 'expectText', selector: '.count', text: '4', match: 'equals' },
+        { type: 'wait', durationMs: 1 },
+        { type: 'expectText', selector: '.count', text: '5', match: 'equals' },
+        { type: 'expectNoPreviewTimers' },
+      ],
+    }] as any);
+
+    expect(results).toEqual([{ name: 'Paced', passed: true }]);
+  });
+
+  it('moves animation frames and the answers of mockHttp on the same clock when a check asks for mockClock', async () => {
+    const page = `<!doctype html><html><body><button class="go">Go</button><p class="answer">none</p><p class="frame">0</p>
+      <script>
+        const text = (selector, value) => { document.querySelector(selector).textContent = value; };
+        document.querySelector('.go').addEventListener('click', () => {
+          const begun = performance.now();
+          const step = (now) => {
+            text('.frame', Math.min(100, Math.floor(now - begun)));
+            if (now - begun < 100) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          cancelAnimationFrame(requestAnimationFrame(() => text('.frame', 'cancelled')));
+          text('.answer', 'loading');
+          fetch('/api/first').then((response) => {
+            text('.answer', 'fetch ' + response.status);
+            const request = new XMLHttpRequest();
+            request.open('GET', '/api/second');
+            request.addEventListener('load', () => text('.answer', 'request ' + request.status));
+            request.send();
+          });
+        });
+        setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);
+      <\/script></body></html>`;
+    const started = performance.now();
+    const results = await runner.runFramework(page, [{
+      id: 'answers',
+      name: 'Answers',
+      steps: [
+        { type: 'mockClock' },
+        { type: 'mockHttp', status: 200, durationMs: 5000 },
+        { type: 'click', selector: '.go' },
+        { type: 'expectText', selector: '.frame', text: '48', match: 'equals' },
+        { type: 'wait', durationMs: 4949 },
+        { type: 'expectText', selector: '.frame', text: '100', match: 'equals' },
+        { type: 'expectText', selector: '.answer', text: 'loading', match: 'equals' },
+        { type: 'wait', durationMs: 1 },
+        { type: 'expectText', selector: '.answer', text: 'fetch 200', match: 'equals' },
+        { type: 'waitForText', selector: '.answer', text: 'request 200', match: 'equals', timeoutMs: 5000 },
+      ],
+    }] as any);
+
+    expect(results).toEqual([{ name: 'Answers', passed: true }]);
+    // Ten seconds on the page's clock.
+    expect(performance.now() - started).toBeLessThan(8_000);
+  });
+
   it('records mocked fetch requests and resolves their configured response', async () => {
     const results = await runner.runFramework(
       `<!doctype html><html><body>

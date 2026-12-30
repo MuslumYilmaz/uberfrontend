@@ -18,7 +18,7 @@ Load this before adding a coding or debug item, before changing an item's starte
 - **C. Each check earns its place**
   - C1 Every check can fail. Drop a check the given code already satisfies.
   - C2 Checks sample an intermediate state, not only the final one.
-  - C3 Checks are deterministic. Do not rely on unmocked time, network or randomness. Repeat the run to find flakes.
+  - C3 Checks are deterministic. Do not rely on unmocked time (`mockClock`), network or randomness. Repeat the run to find flakes.
   - C4 Check names say what they measure, hint needles match the check names, and failure-explain rules exist.
   - C5 The TypeScript side is clean. The TS solution type-checks, and the starter shows no error markers in the editor.
 - **D.** Runner limits are listed under "Runner limits".
@@ -122,6 +122,10 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - `setText` puts another text into the target, for a static page whose styles have to hold for any text. Put a layout step such as `expectBox` before the first `expectStyle` on a width: until the frame has been laid out, the computed width is the word from the CSS.
   - `drag` with `through` presses the target, moves the pointer over each stop with the button down and lets go over `to`. An empty `through` with the target itself as `to` is a full press; a `click` step sends no pointer events. `offset: { x, y }` on the step, on a stop or on `to` puts the pointer beside the centre. It stays at its last point until the release, also when the page moves the element under it. `defaultAction: true` moves the focus as a browser's press does.
   - `mockRandom` replaces `Math.random` before the app's scripts run and returns its `values` in turn, repeating from the start. The vendored React DOM 18 calls `Math.random` twice while it loads (its internal instance and listener keys), so a React check's list starts with two padding values before the app's first draw. A React upgrade that changes that count shifts every mocked board, and the reference solution then fails its own checks, so the A1 run catches it.
+  - `mockClock` lets the check move the app's clock. From the start of the check, `setTimeout`, `setInterval`, `requestAnimationFrame`, `Date`, `performance.now` and the answers of `mockHttp` move only when a step waits, by as much as it waits, and `timeoutMs` counts on the same clock. The waits take almost no real time. A timer still waiting at the start counts its full time from there.
+    - Use it for every check that reads a state which ends by a timer: a die in the middle of its count, a loading text before a given fake server answers. Without it a slow page lets that timer fire before the steps that should come first. `react-role-aware-routes` failed that way, in CI and with the check frame blocked for 100 ms at a time (12-30).
+    - Anything else that takes real time, such as reading a file or a CSS transition, gets almost none between the steps. Keep such a check on real time.
+    - Only React checks use it so far. Try it first in an Angular or Vue check.
   - An `[attr=""]` selector in `expectCount` matched in the Karma harness but not in the built app's check frame (11-30). Read one element with `expectAttribute ... expected: false` instead.
 - **Given-code traps.**
   - A given hook built on `useSyncExternalStore` breaks correct solutions that set state during render. Give stores as `useState` plus a subscription in an effect.

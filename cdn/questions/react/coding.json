@@ -21347,6 +21347,9 @@
         "name": "While the session loads, a typed path waits instead of redirecting, then opens for the signed-in role with its sidebar",
         "steps": [
           {
+            "type": "mockClock"
+          },
+          {
             "type": "mockStorage",
             "entries": {
               "console-session": "2"
@@ -21530,6 +21533,9 @@
         "id": "routes-sidebar-by-role",
         "name": "The sidebar and the links inside pages show only what the signed-in role may open, in route order, with the current section marked",
         "steps": [
+          {
+            "type": "mockClock"
+          },
           {
             "type": "mockStorage",
             "entries": {
@@ -21941,6 +21947,9 @@
         "name": "A page the role may not open never renders: its entry is replaced by the dashboard with a notice that the next navigation ends, and Back skips it",
         "steps": [
           {
+            "type": "mockClock"
+          },
+          {
             "type": "mockStorage",
             "entries": {
               "console-session": "2"
@@ -22162,6 +22171,9 @@
         "id": "routes-match-segments",
         "name": "Paths match routes by whole segments: a section's child page needs its own permission, and a path that matches no route is not found",
         "steps": [
+          {
+            "type": "mockClock"
+          },
           {
             "type": "mockStorage",
             "entries": {
@@ -22467,6 +22479,9 @@
         "id": "routes-sign-in-return",
         "name": "Signed out, every path but /sign-in leads to sign-in without rendering, and signing in returns to the page asked for, or to the dashboard with a notice",
         "steps": [
+          {
+            "type": "mockClock"
+          },
           {
             "type": "waitForCount",
             "selector": ".address",
@@ -22789,6 +22804,9 @@
         "id": "routes-session-change",
         "name": "A role change or a sign-out applies to the sidebar and the current page as soon as it is reported, a sign-out remembers the page, and unmounting leaves no listener or timer running",
         "steps": [
+          {
+            "type": "mockClock"
+          },
           {
             "type": "mockStorage",
             "entries": {
@@ -33746,6 +33764,9 @@
         "name": "Counts the die up from 1 to the rolled number, one face every 250 ms",
         "steps": [
           {
+            "type": "mockClock"
+          },
+          {
             "type": "expectAttribute",
             "selector": ".die",
             "attribute": "data-face",
@@ -33836,6 +33857,9 @@
         "name": "Keeps Roll disabled and shows Rolling… while the die counts, and announces You rolled N as the die shows N",
         "steps": [
           {
+            "type": "mockClock"
+          },
+          {
             "type": "expectLiveRegion",
             "selector": ".result",
             "politeness": "polite"
@@ -33913,6 +33937,9 @@
         "name": "A roll of 1 lands at once, with no count",
         "steps": [
           {
+            "type": "mockClock"
+          },
+          {
             "type": "click",
             "selector": ".roll"
           },
@@ -33967,6 +33994,9 @@
         "id": "dice-history-newest-first",
         "name": "Starts every roll from face 1 and keeps the last three rolls in the history, newest first",
         "steps": [
+          {
+            "type": "mockClock"
+          },
           {
             "type": "click",
             "selector": ".roll"
@@ -34068,6 +34098,9 @@
         "name": "A click on Roll while the die counts starts nothing and uses up no roll",
         "steps": [
           {
+            "type": "mockClock"
+          },
+          {
             "type": "click",
             "selector": ".roll"
           },
@@ -34122,6 +34155,9 @@
         "id": "dice-no-timers-left",
         "name": "Leaves no timer after a roll lands, or when the roller unmounts in the middle of a roll",
         "steps": [
+          {
+            "type": "mockClock"
+          },
           {
             "type": "click",
             "selector": ".roll"

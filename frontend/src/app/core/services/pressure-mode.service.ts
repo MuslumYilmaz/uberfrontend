@@ -45,6 +45,7 @@ const FRAMEWORK_STEP_TYPES = new Set<FrameworkTestStepType>([
   'expectChecked',
   'expectLineThrough',
   'mockRandom',
+  'mockClock',
   'expectStandsOut',
   'expectColor',
   'expectReferenced',
