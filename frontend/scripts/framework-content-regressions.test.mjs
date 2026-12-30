@@ -6591,7 +6591,7 @@ for (const node of vanillaPortVariant.nodes) {
 const PRESSURE_STEP_TYPES = new Set(['expectExists', 'expectText', 'expectNoText', 'expectDisabled', 'click', 'submit',
   'mouseDown', 'pointerDown', 'hover', 'unhover', 'focus', 'drag', 'fileDrag', 'chooseFiles', 'wait', 'waitForText', 'setValue', 'expectValue', 'expectFocused', 'expectCount',
   'waitForCount', 'expectAttribute', 'expectClass', 'mockHttp', 'expectHttpRequest', 'key', 'unmountPreview',
-  'expectNoPreviewTimers', 'expectNoPreviewLeaks', 'expectChecked', 'expectLineThrough', 'mockRandom', 'expectStandsOut',
+  'expectNoPreviewTimers', 'expectNoPreviewLeaks', 'expectChecked', 'expectLineThrough', 'mockRandom', 'mockClock', 'expectStandsOut',
   'expectColor', 'expectReferenced', 'expectIndented', 'expectPlaced', 'mockStorage', 'expectStorage', 'expectName', 'expectLiveRegion',
   'scroll']);
 const PRESSURE_FRAMEWORKS = ['react', 'angular', 'vue'];
