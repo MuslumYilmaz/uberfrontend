@@ -26,6 +26,8 @@ Added on 2026-12-25: `expedia.svg`, from Simple Icons 16.36.0 (CC0 1.0). Its Gol
 
 Added on 2026-12-27: `american-express.svg` and `cisco.svg`, from Simple Icons 16.36.0 (CC0 1.0). Simple Icons 16.36.0 has no IBM mark, so IBM keeps a monogram.
 
+Checked on 2026-12-29: Simple Icons 16.36.0 has no EPAM mark. Okta's terms for its content forbid changing a logo, and the logos here are drawn in black. UiPath's brand guidelines could not be read. So EPAM, Okta and UiPath keep a monogram.
+
 Waymo, JPMorgan Chase, Agoda, Anduril, Capital One and CrowdStrike have no mark in these sets and keep a monogram. Walmart (its brand center forbids use without written consent) and ServiceNow (Simple Icons lists it as permission required) keep a monogram on purpose.
 
 Licence notices for the two MIT marks:

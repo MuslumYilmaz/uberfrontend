@@ -987,6 +987,87 @@ const AUTHORED_GUIDE_SMOKE = [
       'https://leetcode.com/discuss/post/7787135/frontendangular-developer-interview-ques-fdi4/',
   },
   {
+    label: 'EPAM',
+    route: '/companies/epam/preview',
+    title: 'EPAM Frontend Interview Questions: 37 Reported + Prep Guide',
+    description:
+      'EPAM frontend interview: write map or a debounce by hand, small React and Angular tasks, a slow page, and 37 reported questions.',
+    h1: 'EPAM Frontend Interview Questions',
+    kicker: 'EPAM frontend prep guide',
+    headings: [
+      'What to practise first',
+      'How much we could read, and from whom',
+      'questions candidates reported',
+      'A 7-day EPAM frontend interview preparation plan',
+      'Common EPAM frontend interview preparation questions',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who had an interview at EPAM',
+    resources: [
+      '/javascript/trivia/js-for-in-vs-for-of',
+      '/javascript/trivia/js-currying',
+      '/react/trivia/react-component-lifecycle',
+      '/html/trivia/html-parsing-rendering',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8593653/',
+  },
+  {
+    label: 'Okta',
+    route: '/companies/okta/preview',
+    title: 'Okta Frontend Interview Questions: 20 Reported + Prep Guide',
+    description:
+      'Okta frontend interview: a React board of cells, code with promises to read, design questions on sign-in, and 20 reported questions.',
+    h1: 'Okta Frontend Interview Questions',
+    kicker: 'Okta frontend prep guide',
+    headings: [
+      'What to practise first',
+      'How much we could read, and about which jobs',
+      'questions candidates reported',
+      'A 7-day Okta frontend interview preparation plan',
+      'Common Okta frontend interview preparation questions',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who had an interview at Okta',
+    resources: [
+      '/javascript/trivia/js-v8-engine',
+      '/javascript/trivia/js-what-happens-when-you-type-a-url',
+      '/javascript/trivia/js-jwt-vs-session-cookies',
+      '/javascript/trivia/js-cookie-options',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8556825/',
+  },
+  {
+    label: 'UiPath',
+    route: '/companies/uipath/preview',
+    title: 'UiPath Frontend Interview Questions: 28 Reported + Guide',
+    description:
+      'UiPath frontend interview: a search box with suggestions, hard algorithm tasks, plain JavaScript in Romania, and 28 reported questions.',
+    h1: 'UiPath Frontend Interview Questions',
+    kicker: 'UiPath frontend prep guide',
+    headings: [
+      'What to practise first',
+      'How much of each account we read',
+      'questions candidates reported',
+      'A 7-day UiPath frontend interview preparation plan',
+      'UiPath frontend interview FAQ',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who had an interview at UiPath',
+    resources: [
+      '/javascript/trivia/js-closures',
+      '/javascript/trivia/js-request-animation-frame',
+      '/javascript/coding/js-debounce',
+      '/javascript/coding/js-linked-list-toolkit',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7576808/',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

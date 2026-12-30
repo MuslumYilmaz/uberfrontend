@@ -29,6 +29,7 @@ const CHECKED_DEC_15 = '2026-12-15';
 const CHECKED_DEC_24 = '2026-12-24';
 const CHECKED_DEC_25 = '2026-12-25';
 const CHECKED_DEC_27 = '2026-12-27';
+const CHECKED_DEC_29 = '2026-12-29';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -942,6 +943,72 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://blogs.cisco.com/security/the-more-you-know-job-searching-interviewing',
       covers: 'Recruiters on the number of interviews, live coding, and how to tell a story. From April 2022.',
       checkedAt: CHECKED_DEC_27,
+    },
+  ],
+  epam: [
+    {
+      label: 'EPAM Campus: the technical interview, a dialogue without stress',
+      url: 'https://campus.epam.com/en/blog/528',
+      covers: 'Length of the technical interview, kinds of tasks, questions on teamwork, and feedback after a rejection (January 2022).',
+      checkedAt: CHECKED_DEC_29,
+    },
+    {
+      label: 'EPAM Campus: tips on interviews and CVs',
+      url: 'https://campus.epam.com/en/blog/576',
+      covers: 'The first interview with a recruiter, and the level of English that training programmes ask for (February 2023).',
+      checkedAt: CHECKED_DEC_29,
+    },
+    {
+      label: 'EPAM Campus: how to pass a technical interview',
+      url: 'https://campus.epam.com/en/blog/598',
+      covers: 'Advice of a lead software engineer: say when you do not know something, and end with a question (December 2023).',
+      checkedAt: CHECKED_DEC_29,
+    },
+    {
+      label: 'EPAM Campus: the AI-powered interview assistant',
+      url: 'https://campus.epam.com/en/blog/638',
+      covers: 'The steps for training programmes: tests, an interview of about 20 minutes with an AI interviewer, and who decides (November 2025).',
+      checkedAt: CHECKED_DEC_29,
+    },
+  ],
+  okta: [
+    {
+      label: 'Okta: careers',
+      url: 'https://www.okta.com/company/careers/',
+      covers: 'The four company values, how teams work, and a link to the interview guidelines',
+      checkedAt: CHECKED_DEC_29,
+    },
+    {
+      label: 'Okta: early careers',
+      url: 'https://www.okta.com/company/careers/intern-program/',
+      covers: 'The four interview steps for technical internships and new graduate roles',
+      checkedAt: CHECKED_DEC_29,
+    },
+    {
+      label: 'Auth0: how we hire engineers, volume 2',
+      url: 'https://auth0.com/blog/how-we-hire-engineers-volume-2/',
+      covers: 'The interview stages, the homework and the demo at Auth0 in August 2020, before Okta bought the company',
+      checkedAt: CHECKED_DEC_29,
+    },
+  ],
+  uipath: [
+    {
+      label: 'Why We Value Algorithms and Data Structures at UiPath',
+      url: 'https://www.uipath.com/inside-the-rocketship/tech-stories/why-we-value-algorithms-and-data-structures-at-uipath',
+      covers: 'Why there is an algorithm interview, its topics, and how hints work (all engineers, September 2022)',
+      checkedAt: CHECKED_DEC_29,
+    },
+    {
+      label: 'Meet the UiPathers: The Front-End Team',
+      url: 'https://www.uipath.com/inside-the-rocketship/humans-of-uipath/meet-the-front-end-team',
+      covers: 'What the frontend team builds, and with which framework (October 2022)',
+      checkedAt: CHECKED_DEC_29,
+    },
+    {
+      label: 'Careers at UiPath',
+      url: 'https://www.uipath.com/careers',
+      covers: 'The four values, and hybrid work: at least two days a week on site, depending on the team',
+      checkedAt: CHECKED_DEC_29,
     },
   ],
 };

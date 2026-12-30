@@ -1261,6 +1261,101 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  epam: {
+    variants: [
+      {
+        id: 'frontend',
+        title: 'Frontend and JavaScript jobs, 2022 to 2026',
+        from: 'candidates for JavaScript, React and Angular jobs, from 2022 to 2026',
+        ask: 'Interviewing for a frontend or JavaScript job?',
+        default: true,
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'A recruiter writes or calls, about pay, the way of working or your English. Ask which framework it will be.',
+          },
+          {
+            id: 'test',
+            stage: 'Test',
+            kinds: ['coding'],
+            note: 'Not everybody has one. It can be an algorithm task, a written exam or multiple choice on React.',
+            picks: ['/javascript/coding/js-number-warm-ups', '/javascript/coding/js-palindrome-check'],
+          },
+          {
+            id: 'technical-interview',
+            stage: 'Technical interview',
+            kinds: ['coding'],
+            note: 'One or two of them, one to two hours each: you explain JavaScript, React or Angular, and you write code.',
+          },
+          {
+            id: 'manager-interview',
+            stage: 'Manager interview',
+            kinds: ['people'],
+            note: 'About 30 minutes on your projects and how your team works: sprints, code reviews, merges and releases.',
+          },
+          {
+            id: 'client-interview',
+            stage: 'Client interview',
+            kinds: ['people', 'coding'],
+            note: 'Ask your recruiter about it. EPAM engineers work on projects for clients, and the client may interview you too.',
+            picks: ['/javascript/trivia/js-closures', '/react/trivia/react-hooks-youve-used'],
+          },
+          {
+            id: 'offer',
+            stage: 'Offer',
+            kinds: ['outcome'],
+            note: 'HR discusses pay and the offer with you. Your level can stay open until then.',
+          },
+        ],
+      },
+      {
+        id: 'graduates',
+        title: 'Graduates, 2024 and 2025',
+        from: 'two graduates, in 2024 and 2025',
+        ask: 'Interviewing as a student or a graduate?',
+        students: true,
+        rounds: [
+          {
+            id: 'tests-and-group-discussion',
+            stage: 'Tests and group discussion',
+            kinds: ['coding', 'people'],
+            note: 'Two small coding tasks online and some questions, perhaps a task on paper, then a group discusses a subject.',
+            picks: ['/javascript/coding/js-palindrome-check', '/javascript/coding/js-number-warm-ups'],
+          },
+          {
+            id: 'technical-interview-for-graduates',
+            stage: 'Technical interview for graduates',
+            kinds: ['coding', 'people'],
+            note: 'Easy algorithms, basic Java and SQL, a small React task and your own projects. A short HR interview follows.',
+          },
+        ],
+      },
+      {
+        id: 'epam-campus',
+        title: 'EPAM Campus training programmes: the official steps',
+        from: 'two articles on the EPAM Campus site',
+        ask: 'Interviewing for a training programme of EPAM Campus?',
+        rounds: [
+          {
+            id: 'cv-and-tests',
+            stage: 'CV and tests',
+            kinds: ['recruiter', 'coding'],
+            note: 'You send your CV and take a test in English and a technical test.',
+            picks: ['/javascript/trivia/js-closures', '/javascript/coding/js-number-warm-ups'],
+          },
+          {
+            id: 'interview-with-an-ai-interviewer',
+            stage: 'Interview with an AI interviewer',
+            kinds: ['people', 'coding'],
+            note: 'About 20 minutes in English on your background, your reasons and basic technical questions. It is recorded.',
+            picks: ['/javascript/trivia/js-event-loop', '/javascript/trivia/js-equality-vs-strict-equality'],
+          },
+        ],
+      },
+    ],
+  },
   expedia: {
     variants: [
       {
@@ -2009,6 +2104,102 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  okta: {
+    variants: [
+      {
+        id: 'frontend',
+        title: 'Frontend and full-stack jobs, 2025 and 2026',
+        from: 'candidates for frontend and full-stack jobs, in 2025 and 2026',
+        ask: 'Interviewing for a frontend or full-stack job at Okta?',
+        default: true,
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'A recruiter writes or calls. Ask for the subject of each interview.',
+          },
+          {
+            id: 'coding-interview',
+            stage: 'Coding interview',
+            kinds: ['coding'],
+            note: 'A small build in React, an algorithm task, or both, and questions on JavaScript.',
+          },
+          {
+            id: 'second-coding-interview',
+            stage: 'Second coding interview',
+            kinds: ['coding'],
+            note: 'One larger piece of code, with questions about its speed. Say aloud what you would change, and why.',
+          },
+          {
+            id: 'design-interview',
+            stage: 'Design interview',
+            kinds: ['design'],
+            note: 'You design something for the web: a whole platform, or only the requests of a login.',
+          },
+          {
+            id: 'manager-interview',
+            stage: 'Manager interview',
+            kinds: ['people'],
+            note: 'A manager asks about your work, how you lead, and why you want the job.',
+          },
+        ],
+      },
+      {
+        id: 'homework-loop',
+        title: 'A process that began with homework, Bengaluru 2025',
+        from: 'one candidate for a Senior frontend job in Bengaluru, in 2025',
+        ask: 'Interviewing at Okta with homework first?',
+        rounds: [
+          {
+            id: 'homework',
+            stage: 'Homework',
+            kinds: ['coding'],
+            note: 'Two tasks to build at home in about two days: a page from a design, and a form builder.',
+          },
+          {
+            id: 'technical-interview-with-a-live-build',
+            stage: 'Technical interview with a live build',
+            kinds: ['coding'],
+            note: 'A technical talk in which you also write a React component.',
+          },
+          {
+            id: 'interview-with-a-manager',
+            stage: 'Interview with a manager',
+            kinds: ['people'],
+            note: 'The last of the three parts. We do not know its questions.',
+          },
+        ],
+      },
+      {
+        id: 'auth0',
+        title: 'Jobs at Auth0, which belongs to Okta',
+        from: 'candidates for jobs at Auth0 and from a text by Auth0, from 2017 to 2026',
+        ask: 'Interviewing at Auth0?',
+        rounds: [
+          {
+            id: 'interviews-before-the-homework',
+            stage: 'Interviews before the homework',
+            kinds: ['recruiter', 'people'],
+            note: 'A call with a recruiter, then several interviews without live coding: a manager, engineers and an engineering leader.',
+          },
+          {
+            id: 'homework-at-auth0',
+            stage: 'Homework at Auth0',
+            kinds: ['coding'],
+            note: 'A task for your job, to solve at home. Ask for the time you may use, because the reported times differ a lot.',
+            picks: ['/react/coding/react-form-builder', '/react/coding/react-login-form'],
+          },
+          {
+            id: 'interview-about-your-code',
+            stage: 'Interview about your code',
+            kinds: ['coding', 'people'],
+            note: 'You show your solution and explain why you built it that way. Other questions can follow.',
+          },
+        ],
+      },
+    ],
+  },
   openai: {
     variants: [
       {
@@ -2356,6 +2547,97 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
           // The table's first sentence says the format; the old note named the design task of a locked question.
           { id: 'system-design', stage: 'System design', kinds: ['design'] },
           { id: 'collaboration-and-leadership', stage: 'Collaboration and leadership', kinds: ['people'] },
+        ],
+      },
+    ],
+  },
+  uipath: {
+    variants: [
+      {
+        id: 'frontend',
+        title: 'Frontend jobs, 2025 and 2026',
+        from: 'twelve candidates for frontend jobs, in 2025 and 2026',
+        ask: 'Interviewing for a frontend job?',
+        default: true,
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'A call about the interviews that follow. Ask which product team it is and which framework it uses.',
+          },
+          {
+            id: 'frontend-coding-interview',
+            stage: 'Frontend coding interview',
+            kinds: ['coding'],
+            note: 'You build something small in the browser, in about an hour. The most common task is a search box with suggestions.',
+          },
+          {
+            id: 'algorithm-interview',
+            stage: 'Algorithm interview',
+            kinds: ['coding'],
+            note: 'Usually two tasks in about an hour. Ask for the list of topics before this interview.',
+          },
+          {
+            id: 'design-interview',
+            stage: 'Design interview',
+            kinds: ['design'],
+            note: 'You plan one component, one feature or a whole app, and you defend your choices.',
+          },
+          {
+            id: 'manager-or-behavioural-interview',
+            stage: 'Manager or behavioural interview',
+            kinds: ['people'],
+            note: 'Your projects, your way of working, and why you want the job.',
+          },
+        ],
+      },
+      {
+        id: 'romania',
+        title: 'Jobs in Bucharest and Cluj-Napoca, 2022 to 2025',
+        from: 'four candidates in Bucharest and Cluj-Napoca, from 2022 to 2025',
+        ask: 'Interviewing in Romania?',
+        rounds: [
+          {
+            id: 'recruiter-and-short-technical-interview',
+            stage: 'Recruiter and short technical interview',
+            kinds: ['recruiter', 'coding'],
+            note: 'A call with a recruiter, then a short technical interview.',
+            picks: ['/javascript/trivia/js-closures', '/javascript/trivia/js-event-loop'],
+          },
+          {
+            id: 'javascript-and-dom-interview',
+            stage: 'JavaScript and DOM interview',
+            kinds: ['coding'],
+            note: 'You write plain JavaScript, or you say what a piece of code does: timers, events, moving things on the page.',
+          },
+          {
+            id: 'interviews-in-the-office',
+            stage: 'Interviews in the office',
+            kinds: ['coding', 'people'],
+            note: 'A technical interview with coding, a coding task to do offline, and an interview with the manager.',
+            picks: ['/react/coding/react-vanilla-moving-shapes', '/javascript/coding/js-delegated-events-1'],
+          },
+        ],
+      },
+      {
+        id: 'full-stack',
+        title: 'A full-stack job in Bellevue, United States, 2025',
+        from: 'one candidate for a full-stack job in Bellevue, in 2025',
+        ask: 'Interviewing for a full-stack job in the United States?',
+        rounds: [
+          {
+            id: 'first-interview-on-coderpad',
+            stage: 'First interview on CoderPad',
+            kinds: ['recruiter', 'coding'],
+            note: 'A call about your CV, then a simple web page and one algorithm task in Python, in a shared editor.',
+          },
+          {
+            id: 'interviews-2-to-5',
+            stage: 'Interviews 2 to 5',
+            kinds: ['coding', 'design'],
+            note: 'A React component, your CV with algorithm tasks, a small Next.js app, and a system design interview.',
+          },
         ],
       },
     ],

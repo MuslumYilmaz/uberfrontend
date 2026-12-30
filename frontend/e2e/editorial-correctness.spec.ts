@@ -167,6 +167,18 @@ const publicCopyCases = [
     expected: 'What candidates say after a no, and after offers for other jobs',
   },
   {
+    path: '/companies/epam/preview',
+    expected: 'What to practise first',
+  },
+  {
+    path: '/companies/okta/preview',
+    expected: 'What to practise first',
+  },
+  {
+    path: '/companies/uipath/preview',
+    expected: 'What to practise first',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

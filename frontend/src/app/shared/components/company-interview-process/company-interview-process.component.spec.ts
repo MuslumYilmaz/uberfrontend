@@ -378,7 +378,7 @@ describe('CompanyInterviewProcessComponent', () => {
     it('offers the first technical round\'s free task to try at once', async () => {
       const host = await renderReportedBy();
       const box = host.querySelector('[data-testid="company-interview-process-try"]') as HTMLElement;
-      expect(box.textContent?.replace(/\s+/g, ' ')).toContain('Online assessment: try Debounce now, a free task we picked for this round.');
+      expect(box.textContent?.replace(/\s+/g, ' ')).toContain('Online assessment: for this round we picked a free task, “Debounce”.');
       expect(box.querySelector('a')?.getAttribute('href')).toBe('/javascript/coding/js-debounce');
     });
 

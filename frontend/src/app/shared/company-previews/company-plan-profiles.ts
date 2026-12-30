@@ -118,6 +118,12 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'Accounts mention React bug fixes, a React knowledge check and a React take-home. The senior account names no stack.',
   },
+  epam: {
+    framework: 'react',
+    mixed: true,
+    aliases: ['EPAM Systems', 'EPAM Anywhere', 'EPAM Campus'],
+    evidence: 'Most tasks and questions on a framework are about React. Two candidates had Angular, and a third applied for an Angular job and got React questions.',
+  },
   expedia: {
     framework: 'react',
     aliases: ['Expedia Group', 'Vrbo', 'Hotels.com'],
@@ -169,6 +175,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: "Notion's Front End guide says its frontend coding interviews are designed for React on CodeSignal, and its frontend postings ask for React and TypeScript.",
   },
+  okta: {
+    framework: 'react',
+    aliases: ['Auth0', 'Okta Customer Identity Cloud'],
+    evidence: 'React is the only frontend framework that the accounts name: the board, the toast, the list and the form builder were builds in React.',
+  },
   openai: {
     framework: 'react',
     mixed: true,
@@ -209,6 +220,12 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'javascript',
     mixed: true,
     evidence: 'The specialization round was plain JavaScript in two accounts. The phone screen sometimes builds a React component.',
+  },
+  uipath: {
+    framework: 'react',
+    mixed: true,
+    aliases: ['UI Path'],
+    evidence: 'Since 2025, five candidates had a task in React and one applied for an Angular job. Two of the search boxes had to be plain JavaScript.',
   },
   verkada: {
     framework: 'react',

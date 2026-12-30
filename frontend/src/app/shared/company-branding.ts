@@ -301,6 +301,22 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/cisco.svg`,
     monogram: 'C',
   },
+  // EPAM, Okta and UiPath keep a monogram: the logo README says why.
+  epam: {
+    slug: 'epam',
+    label: 'EPAM',
+    monogram: 'E',
+  },
+  okta: {
+    slug: 'okta',
+    label: 'Okta',
+    monogram: 'O',
+  },
+  uipath: {
+    slug: 'uipath',
+    label: 'UiPath',
+    monogram: 'U',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

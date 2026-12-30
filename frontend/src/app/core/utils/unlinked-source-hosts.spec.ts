@@ -26,6 +26,18 @@ describe('isUnlinkedSourceUrl', () => {
     expect(isUnlinkedSourceUrl('https://www.glassdoor.co.in/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://www.glassdoor.co.nz/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://www.glassdoor.ca/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.co.uk/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.com.au/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.com.br/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.com.mx/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.de/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.es/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.fr/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.it/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.nl/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.sg/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.glassdoor.ie/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.interviewexperiences.in/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://github.com/HarryXiong24/tesla-energy-service-demo-project')).toBeFalse();
     for (const repo of [
       'AminaHaque27/visa-ui-gen', 'Evan-Varan/Visa_DesignSystemEngineering_TakeHomeAssignment', 'Harrison-Lara/visa-interview', 'JWest2323/library-app',

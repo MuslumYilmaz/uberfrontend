@@ -297,7 +297,7 @@ describe('CompanyPreviewComponent', () => {
             kicker: 'Round decoder',
             title: 'Acme CoderPad screen: what it is and what was asked',
             lede: ['A 60-minute screen on CoderPad with one engineer.'],
-            facts: [{ label: 'Length and tool', value: '60 minutes on CoderPad.' }],
+            facts: [{ label: 'Length and tool', value: '60 minutes on CoderPad. Our example: `list.at(-1)`.' }],
             practiceLink: { label: 'Rehearse the screen', path: '/react/coding/react-counter' },
             processLink: { label: 'See the screen row', fragment: 'acme-interview-process' },
           },
@@ -308,6 +308,9 @@ describe('CompanyPreviewComponent', () => {
       const spotlight = host.querySelector('[data-testid="company-round-spotlight"]') as HTMLElement;
       expect(spotlight).not.toBeNull();
       expect(spotlight.querySelector('#acme-round-coderpad-screen')?.textContent?.trim()).toBe('Acme CoderPad screen: what it is and what was asked');
+      // Backticks in a fact mark code; the page shows the code, not the marks.
+      expect(spotlight.querySelector('dd')?.textContent?.trim()).toBe('60 minutes on CoderPad. Our example: list.at(-1).');
+      expect(spotlight.querySelector('dd code')?.textContent).toBe('list.at(-1)');
       expect(spotlight.querySelector('a[href="#acme-interview-process"]')?.textContent?.trim()).toBe('See the screen row');
       expect(spotlight.querySelector('a[href="/react/coding/react-counter"]')?.textContent?.trim()).toBe('Rehearse the screen');
       expect(spotlight.querySelectorAll('a').length).toBe(2);
