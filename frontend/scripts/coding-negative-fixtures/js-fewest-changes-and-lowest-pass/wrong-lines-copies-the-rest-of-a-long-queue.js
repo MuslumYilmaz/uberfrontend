@@ -1,4 +1,4 @@
-// Wrong: is only too slow: takes every island out of a very long queue with shift()
+// Wrong: is only too slow: copies the rest of a very long queue for every island
 // Fails: linesToTake is fast when thousands of islands are one boat away
 function linesToTake(lines, from, to) {
   if (from === to) return [];
@@ -10,9 +10,10 @@ function linesToTake(lines, from, to) {
     });
   });
   const visited = new Set([from]);
-  const queue = [{ island: from, names: [] }];
+  let queue = [{ island: from, names: [] }];
   while (queue.length > 0) {
-    const { island, names } = queue.shift();
+    const [{ island, names }, ...others] = queue;
+    queue = others;
     for (const [line, place] of places.get(island) ?? []) {
       const { name, islands } = lines[line];
       const newNames = [...names, name];

@@ -1,4 +1,4 @@
-// Wrong: is only too slow: looks back over all days in a row that cost something
+// Wrong: is only too slow: looks for the last day that brought coins in a new copy of the list, for every day that costs something
 // Fails: daysToPlay answers within a second for 200,000 days
 function closingOrder(stops) {
   const n = stops.length;
@@ -33,9 +33,8 @@ function daysToPlay(coins, rest) {
   const best = [0];
   for (let day = 1; day <= coins.length; day += 1) {
     if (coins[day - 1] <= 0) {
-      let last = day - 1;
-      while (last > 0 && coins[last - 1] <= 0) last -= 1;
-      best[day] = best[last];
+      const back = coins.slice(0, day).reverse().findIndex((amount) => amount > 0);
+      best[day] = back === -1 ? 0 : best[day - back];
     } else {
       best[day] = Math.max(best[day - 1], best[Math.max(0, day - 1 - rest)] + coins[day - 1]);
     }
