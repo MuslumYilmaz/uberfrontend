@@ -261,6 +261,30 @@ describe('Polar webhook integration', () => {
     expect(fresh.entitlements.pro.status).toBe('none');
   });
 
+  test('a subscription that moves to another plan after the purchase brings its new paid-through date', async () => {
+    const user = await seedUser();
+    const attempt = await seedAttempt(user);
+    const customer = customerFor(user);
+    const id = uuid();
+    const metadata = { fa_user_id: String(user._id), fa_checkout_attempt_id: attempt.attemptId };
+    await post(
+      buildEvent('subscription.active', buildSubscription({ id, customer, metadata, currentPeriodEnd: '2099-01-23T08:07:07Z' })),
+      { webhookId: 'msg_bought_monthly' }
+    );
+
+    // The portal changes the product of the same subscription. Its metadata still names the attempt that sold monthly.
+    const changed = await post(
+      buildEvent('subscription.updated', buildSubscription({ id, planId: 'annual', customer, metadata, currentPeriodEnd: '2099-12-23T08:07:07Z' })),
+      { webhookId: 'msg_moved_to_annual' }
+    );
+    expect(changed.body).toEqual({ ok: true });
+    const fresh = await User.findById(user._id).lean();
+    expect(fresh.entitlements.pro.status).toBe('active');
+    expect(new Date(fresh.entitlements.pro.validUntil).toISOString()).toBe('2099-12-23T08:07:07.000Z');
+    const stored = await CheckoutAttempt.findOne({ attemptId: attempt.attemptId }).lean();
+    expect(stored).toEqual(expect.objectContaining({ status: 'applied', planId: 'monthly', lastErrorCode: null }));
+  });
+
   test('a lifetime order grants lifetime and a later subscription loss does not take it away', async () => {
     const user = await seedUser();
     const attempt = await seedAttempt(user, { planId: 'lifetime' });
@@ -295,14 +319,21 @@ describe('Polar webhook integration', () => {
   test('a partial refund keeps access and a full refund revokes it', async () => {
     const user = await seedUser();
     const customer = customerFor(user);
-    await post(buildEvent('subscription.updated', buildSubscription({ customer })), { webhookId: 'msg_sub_for_refund' });
-    const partial = await post(buildEvent('order.refunded', buildOrder({ customer, status: 'partially_refunded' })), { webhookId: 'msg_partial' });
+    const subscriptionId = uuid();
+    await post(buildEvent('subscription.updated', buildSubscription({ id: subscriptionId, customer })), { webhookId: 'msg_sub_for_refund' });
+    const partial = await post(
+      buildEvent('order.refunded', buildOrder({ customer, subscriptionId, status: 'partially_refunded' })),
+      { webhookId: 'msg_partial' }
+    );
     expect(partial.status).toBe(200);
     expect(partial.body).toEqual({ ok: true, ignored: true });
     let fresh = await User.findById(user._id).lean();
     expect(fresh.entitlements.pro.status).toBe('active');
 
-    const full = await post(buildEvent('order.refunded', buildOrder({ customer, status: 'refunded' })), { webhookId: 'msg_full' });
+    const full = await post(
+      buildEvent('order.refunded', buildOrder({ customer, subscriptionId, status: 'refunded' })),
+      { webhookId: 'msg_full' }
+    );
     expect(full.status).toBe(200);
     fresh = await User.findById(user._id).lean();
     expect(fresh.entitlements.pro.status).toBe('none');

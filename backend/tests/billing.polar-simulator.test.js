@@ -29,11 +29,18 @@ describe('polar simulator payloads', () => {
     expect(refund.simulation.payload.type).toBe('order.refunded');
     expect(refund.normalized.entitlement.status).toBe('none');
     expect(refund.normalized.shouldApplyEntitlement).toBe(true);
+    expect(refund.normalized.purchase.subscriptionId).toBe(activate.normalized.purchase.subscriptionId);
     const lifetime = run({ scenario: 'lifetime' });
     expect(lifetime.simulation.payload.type).toBe('order.paid');
     expect(lifetime.normalized.entitlement).toEqual({ status: 'lifetime', validUntil: null });
     expect(lifetime.normalized.orderPayment.verified).toBe(true);
     expect(lifetime.normalized.orderPayment.totalCents).toBe(17900);
+    const lifetimeRefund = run({ scenario: 'refund', planId: 'lifetime' });
+    expect(lifetimeRefund.normalized.purchase).toEqual(expect.objectContaining({
+      subscriptionId: '',
+      orderId: lifetime.normalized.purchase.orderId,
+      lifetime: true,
+    }));
   });
 
   test('rejects unknown scenarios, bad dates and missing paid-through dates', () => {

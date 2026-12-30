@@ -2,6 +2,7 @@ const { isDuplicateKeyError } = require('./billing-events');
 const {
   applyNormalizedGumroadEventToUser,
   applyNormalizedProviderEventToUser,
+  replaceProPurchase,
   syncAccessTierFromEntitlements,
 } = require('./user-billing-state');
 const { applyOrderedProviderEvent } = require('./ordered-user-event');
@@ -47,6 +48,7 @@ async function recordPendingEntitlement(model, data) {
       orderId: data.orderId,
       subscriptionId: data.subscriptionId,
       customerId: data.customerId,
+      purchase: data.purchase,
       manageUrl: data.manageUrl,
       payload: data.payload,
       eventReceivedAt: data.eventReceivedAt,
@@ -198,6 +200,8 @@ function applyPendingEntitlementToUser(user, item, eventOrderKey) {
         entitlement: item.entitlement || {},
         customerId: item.customerId,
         subscriptionId: item.subscriptionId,
+        // Records from before the purchase was stored name at most the subscription.
+        purchase: item.purchase || { subscriptionId: item.subscriptionId },
         manageUrl: item.manageUrl,
       },
       {
@@ -214,10 +218,7 @@ function applyPendingEntitlementToUser(user, item, eventOrderKey) {
   if (item.provider === 'stripe') {
     ensureEntitlements(user);
     ensureBillingProviders(user);
-    user.entitlements.pro = {
-      status: item.entitlement?.status || 'none',
-      validUntil: item.entitlement?.validUntil || null,
-    };
+    replaceProPurchase(user, 'stripe', item.entitlement);
     const stripeMeta = user.billing.providers.stripe || {};
     if (item.customerId) stripeMeta.customerId = item.customerId;
     if (item.subscriptionId) stripeMeta.subscriptionId = item.subscriptionId;

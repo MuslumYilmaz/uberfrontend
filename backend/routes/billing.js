@@ -230,9 +230,10 @@ function validateCheckoutAttemptForWebhook(
         message: 'Webhook lifetime status does not match the checkout attempt plan.',
       };
     }
-    // Providers that name the product (Polar) must match the plan the attempt sold.
+    // Providers that name the product (Polar) must match the plan the attempt sold. That holds for the purchase
+    // itself: an applied attempt's subscription can move to another plan later, in the provider's portal.
     const eventPlanId = String(normalized?.planId || '').trim();
-    if (eventPlanId && attempt.planId !== eventPlanId) {
+    if (attempt.status !== 'applied' && eventPlanId && attempt.planId !== eventPlanId) {
       return {
         code: 'CHECKOUT_ATTEMPT_PLAN_MISMATCH',
         message: 'Webhook product does not match the checkout attempt plan.',
@@ -659,6 +660,7 @@ async function processVerifiedProviderEvent({ provider, req, res, normalized, ev
         orderId: normalized.orderId,
         subscriptionId: normalized.subscriptionId,
         customerId: normalized.customerId,
+        purchase: normalized.purchase,
         manageUrl: normalized.manageUrl,
         payload: req.body,
         eventReceivedAt: acquisition.event.receivedAt,
@@ -696,6 +698,7 @@ async function processVerifiedProviderEvent({ provider, req, res, normalized, ev
           orderId: normalized.orderId,
           subscriptionId: normalized.subscriptionId,
           customerId: normalized.customerId,
+          purchase: normalized.purchase,
           manageUrl: normalized.manageUrl,
           payload: req.body,
           eventReceivedAt: acquisition.event.receivedAt,

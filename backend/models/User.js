@@ -20,6 +20,28 @@ const EntitlementSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// One Premium purchase and what it gives now. entitlements.pro is the best of them (services/billing/pro-purchases.js).
+const ProPurchaseSchema = new mongoose.Schema(
+  {
+    provider: String,
+    subscriptionId: String,
+    orderId: String,
+    lifetime: Boolean,
+    status: {
+      type: String,
+      enum: ['none', 'active', 'lifetime', 'cancelled'],
+      default: 'none',
+    },
+    validUntil: { type: Date, default: null },
+    // The paid period the provider reported last. validUntil can lie after it, because the later date wins.
+    periodStart: Date,
+    periodEnd: Date,
+    // A refunded purchase gives nothing until a later period is paid.
+    refundedAt: Date,
+  },
+  { _id: false }
+);
+
 const GumroadProviderSchema = new mongoose.Schema(
   {
     saleId: String,
@@ -204,6 +226,7 @@ const UserSchema =new mongoose.Schema(
         stripe: { type: StripeProviderSchema, default: () => ({}) },
         polar: { type: PolarProviderSchema, default: () => ({}) },
       },
+      proPurchases: { type: [ProPurchaseSchema], default: undefined },
     },
 
     // entitlements (provider-agnostic)
