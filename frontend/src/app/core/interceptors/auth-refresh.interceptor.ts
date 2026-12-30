@@ -156,8 +156,11 @@ export const authRefreshInterceptor: HttpInterceptorFn = (req, next) => {
         catchError((refreshErr) => {
           if (shouldForceSignOut(refreshErr)) {
             authAuthority.forceSignOut('session_expired');
+            return throwError(() => err);
           }
-          return throwError(() => err);
+          // Callers read a 401 as "the session has ended". A refresh that was lost, throttled or
+          // answered with a server error says nothing about the session, so pass on what happened.
+          return throwError(() => refreshErr);
         })
       );
     })

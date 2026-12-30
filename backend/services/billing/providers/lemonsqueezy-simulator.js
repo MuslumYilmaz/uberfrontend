@@ -93,7 +93,10 @@ function buildLemonSqueezySimulationPayload({ user, input = {} }) {
   const externalId = readTrimmed(input.externalId) || `sim_${crypto.randomUUID()}`;
   const attemptId = readTrimmed(input.attemptId);
   const customerId = readTrimmed(input.customerId);
-  const subscriptionId = readTrimmed(input.subscriptionId);
+  // Without an id the scenario is about the subscription the account already has, like the next event of a real one.
+  const subscriptionId = readTrimmed(input.subscriptionId)
+    || readTrimmed(user?.billing?.providers?.lemonsqueezy?.subscriptionId)
+    || `sub_sim_${String(user?._id)}`;
   const orderId = readTrimmed(input.orderId);
   const productName = readTrimmed(input.productName) || defaults.productName || '';
   const variantName = readTrimmed(input.variantName) || defaults.variantName || '';
@@ -120,7 +123,7 @@ function buildLemonSqueezySimulationPayload({ user, input = {} }) {
   if (startedAt) attributes.created_at = startedAt;
   if (manageUrl) attributes.manage_url = manageUrl;
   if (customerId) attributes.customer_id = customerId;
-  if (subscriptionId) attributes.subscription_id = subscriptionId;
+  attributes.subscription_id = subscriptionId;
   if (orderId) attributes.order_id = orderId;
   if (productName) attributes.product_name = productName;
   if (variantName) attributes.variant_name = variantName;
@@ -146,9 +149,7 @@ function buildLemonSqueezySimulationPayload({ user, input = {} }) {
   if (customerId) {
     payload.data.relationships.customer = { data: { id: customerId } };
   }
-  if (subscriptionId) {
-    payload.data.relationships.subscription = { data: { id: subscriptionId } };
-  }
+  payload.data.relationships.subscription = { data: { id: subscriptionId } };
 
   return {
     scenario,

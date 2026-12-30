@@ -1,4 +1,5 @@
 const { isDeepStrictEqual } = require('util');
+const { BILLING_PROVIDERS } = require('./pro-purchases');
 
 const MAX_CAS_ATTEMPTS = 5;
 
@@ -11,6 +12,10 @@ function toPlain(value) {
 
 function getProviderMetadata(user, provider) {
   return user?.billing?.providers?.[provider] || {};
+}
+
+function getPurchases(user) {
+  return toPlain(user.billing?.proPurchases || []);
 }
 
 function classifyProviderEvent(user, provider, eventId, eventOrderKey) {
@@ -26,6 +31,10 @@ function classifyProviderEvent(user, provider, eventId, eventOrderKey) {
     return 'stale';
   }
   return 'apply';
+}
+
+function getOrderKeyPath(provider) {
+  return `billing.providers.${provider}.lastEventOrderKey`;
 }
 
 function buildMarkerExpectation(markerPath, expectedOrderKey) {
@@ -78,7 +87,23 @@ function captureEntitlementState(user) {
   };
 }
 
-function buildOrderedUpdate(user, provider, beforeMetadata, beforeState, stateScope) {
+// The purchases are written as one list. An event of another provider that got in between has changed that list too, so
+// the write has to start over then, even when the account's access looks the same.
+function buildPurchaseUpdate(user, provider, beforePurchases) {
+  const purchases = getPurchases(user);
+  if (isDeepStrictEqual(purchases, beforePurchases)) return { set: {}, guards: [] };
+  return {
+    set: { 'billing.proPurchases': purchases },
+    guards: BILLING_PROVIDERS
+      .filter((other) => other !== provider)
+      .map((other) => buildMarkerExpectation(
+        getOrderKeyPath(other),
+        getProviderMetadata(user, other).lastEventOrderKey
+      )),
+  };
+}
+
+function buildOrderedUpdate(user, provider, before, stateScope) {
   const afterState = captureEntitlementState(user);
   const guardedPaths = stateScope === 'projects'
     ? ['entitlements.projects.status', 'entitlements.projects.validUntil', 'accessTier']
@@ -90,12 +115,15 @@ function buildOrderedUpdate(user, provider, beforeMetadata, beforeState, stateSc
   const stateGuards = [];
   for (const path of guardedPaths) {
     update.$set[path] = afterState[path];
-    stateGuards.push(buildObservedStateGuard(path, beforeState[path]));
+    stateGuards.push(buildObservedStateGuard(path, before.state[path]));
   }
+  const purchaseUpdate = buildPurchaseUpdate(user, provider, before.purchases);
+  Object.assign(update.$set, purchaseUpdate.set);
+  stateGuards.push(...purchaseUpdate.guards);
   addChangedProviderMetadata(
     update,
     provider,
-    beforeMetadata,
+    before.metadata,
     getProviderMetadata(user, provider)
   );
   if (!Object.keys(update.$unset).length) delete update.$unset;
@@ -121,7 +149,7 @@ async function applyOrderedProviderEvent({
   }
 
   const UserModel = user.constructor;
-  const markerPath = `billing.providers.${provider}.lastEventOrderKey`;
+  const markerPath = getOrderKeyPath(provider);
   const eventIdPath = `billing.providers.${provider}.lastEventId`;
   let current = user;
 
@@ -131,19 +159,16 @@ async function applyOrderedProviderEvent({
       return { outcome: classification, user: current, attempts: attempt };
     }
 
-    const beforeMetadata = toPlain(getProviderMetadata(current, provider));
-    const beforeState = captureEntitlementState(current);
-    const expectedOrderKey = beforeMetadata.lastEventOrderKey
-      ? String(beforeMetadata.lastEventOrderKey)
+    const before = {
+      metadata: toPlain(getProviderMetadata(current, provider)),
+      state: captureEntitlementState(current),
+      purchases: getPurchases(current),
+    };
+    const expectedOrderKey = before.metadata.lastEventOrderKey
+      ? String(before.metadata.lastEventOrderKey)
       : '';
     mutate(current);
-    const { update, stateGuards } = buildOrderedUpdate(
-      current,
-      provider,
-      beforeMetadata,
-      beforeState,
-      stateScope
-    );
+    const { update, stateGuards } = buildOrderedUpdate(current, provider, before, stateScope);
     const filter = {
       _id: current._id,
       [eventIdPath]: { $ne: eventId },

@@ -160,6 +160,28 @@ describe('polar event normalization', () => {
     expect(partial.shouldApplyEntitlement).toBe(false);
   });
 
+  test('an order names the purchase only when it was sold without a subscription', () => {
+    const purchaseOf = (type, data) => normalizePolarEvent(buildEvent(type, data), '{}', { now: NOW }).purchase;
+    const subscription = buildSubscription();
+    expect(purchaseOf('subscription.updated', subscription)).toEqual({
+      subscriptionId: subscription.id,
+      orderId: '',
+      lifetime: false,
+      periodStart: new Date(subscription.current_period_start),
+      chargedAt: null,
+    });
+    const renewal = buildOrder({ subscriptionId: subscription.id, billingReason: 'subscription_cycle', status: 'refunded' });
+    expect(purchaseOf('order.refunded', renewal)).toEqual({
+      subscriptionId: subscription.id,
+      orderId: '',
+      lifetime: false,
+      periodStart: null,
+      chargedAt: new Date(renewal.created_at),
+    });
+    const lifetime = buildOrder({ planId: 'lifetime', billingReason: 'purchase' });
+    expect(purchaseOf('order.paid', lifetime)).toEqual(expect.objectContaining({ subscriptionId: '', orderId: lifetime.id, lifetime: true }));
+  });
+
   test('refund events carry the order and subscription ids and grant nothing', () => {
     const out = normalize(buildEvent('refund.created', {
       id: 'ref_1', status: 'succeeded', amount: 500, tax_amount: 100, order_id: 'ord_1', subscription_id: 'sub_1', customer_id: 'cus_1', metadata: {},
