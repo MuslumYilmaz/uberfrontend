@@ -10,26 +10,29 @@ Marks added on 2026-11-20, each as one black mark on a 24 by 24 viewBox with pat
 - `binance.svg` and `shopee.svg`, from Simple Icons 16.36.0 (CC0 1.0). Simple Icons leaves out brands that do not allow it, so it is the first source.
 - `xai.svg`, from Boxicons Brands (`bxl:xai`, MIT), and `disney.svg`, from Tabler Icons (`brand-disney`, an outline, MIT). Simple Icons 16.36.0 has neither. The MIT licence covers the drawing, not the trademark.
 
-Added on 2026-11-26: `notion.svg`, from Simple Icons 16.36.0 (CC0 1.0). Simple Icons 16.36.0 has no Verkada or Airwallex mark, so both keep a monogram.
+Added on 2026-11-26: `notion.svg`, from Simple Icons 16.36.0 (CC0 1.0).
 
-Checked on 2026-12-14: Simple Icons 16.36.0 has no Bloomberg mark, so Bloomberg keeps a monogram.
+Added on 2026-12-17: `doordash.svg`, from Simple Icons 16.36.0 (CC0 1.0).
 
-Checked on 2026-12-16: Simple Icons 16.36.0's Coinbase mark is the wordmark, about 4 of 24 units tall, so it does not read at the 22-pixel logo size, and Coinbase keeps a monogram.
+Added on 2026-12-25: `expedia.svg`, from Simple Icons 16.36.0 (CC0 1.0).
 
-Added on 2026-12-17: `doordash.svg`, from Simple Icons 16.36.0 (CC0 1.0). Simple Icons 16.36.0 has no Rippling mark, so Rippling keeps a monogram.
+Added on 2026-12-27: `american-express.svg` and `cisco.svg`, from Simple Icons 16.36.0 (CC0 1.0).
 
-Decided on 2026-12-25: Visa's mark is a wide wordmark, which is small inside the 22-pixel square, so Visa keeps a monogram and no file was added.
+Added on 2026-12-30, each scaled to the 24 by 24 viewBox and drawn in one colour:
+- `jpmorgan.svg`, the Chase octagon, from Simple Icons 16.42.0 (`chase`, CC0 1.0).
+- `crowdstrike.svg`, from selfh.st/icons (`crowdstrike-dark`, CC BY 4.0).
+- `anduril.svg`, from Wikimedia Commons (`File:AndurilLogo.svg`), which lists it as public domain and as a trademark. The bar that is white in that file is cut out.
+- `airwallex.svg` and `rippling.svg`, the mark without the word, and `epam.svg` and `deel.svg`, the whole logo, from each company's own website.
 
-Checked on 2026-12-25: Simple Icons 16.36.0 has no Deel mark, so Deel keeps a monogram.
-
-Added on 2026-12-25: `expedia.svg`, from Simple Icons 16.36.0 (CC0 1.0). Its Goldman Sachs mark is the wordmark on two lines, which does not read at the 22-pixel logo size, so Goldman Sachs keeps a monogram.
-
-Added on 2026-12-27: `american-express.svg` and `cisco.svg`, from Simple Icons 16.36.0 (CC0 1.0). Simple Icons 16.36.0 has no IBM mark, so IBM keeps a monogram.
-
-Waymo, JPMorgan Chase, Agoda, Anduril, Capital One and CrowdStrike have no mark in these sets and keep a monogram. Walmart (its brand center forbids use without written consent) and ServiceNow (Simple Icons lists it as permission required) keep a monogram on purpose.
+Companies that keep a monogram, checked on 2026-12-30:
+- Their own rules ask for written permission, or limit who may use the logo: Capital One, Coinbase, IBM, Okta, UiPath, Verkada, Visa, Walmart and Waymo. Agoda allows editorial use only and no other colour than its own. Simple Icons lists ServiceNow as permission required.
+- The only mark found is a wordmark that does not read at 22 pixels: Bloomberg and Goldman Sachs.
 
 Licence notices for the two MIT marks:
 - `disney.svg`: Tabler Icons, MIT License, Copyright (c) 2020-2026 Paweł Kuna (https://github.com/tabler/tabler-icons/blob/master/LICENSE).
 - `xai.svg`: Boxicons, MIT License, Copyright (c) 2026 Boxicons (https://github.com/box-icons/boxicons-core/blob/main/LICENSE).
 
 Both licences grant use, copy and modification of the icons free of charge, provided this notice and the permission notice of the linked licence are kept with copies; the icons come without warranty.
+
+Licence notice for the CC BY 4.0 mark:
+- `crowdstrike.svg`: selfh.st/icons, by selfh.st (https://github.com/selfhst/icons), Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Changed: scaled to a 24 by 24 viewBox.

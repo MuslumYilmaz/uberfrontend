@@ -1,0 +1,199 @@
+{
+  "questionId": "js-tests-that-catch-bugs",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function writeTests({ test, expect, fakeFetch, loadFreePlugs }) {\n  // Each test writes down only what matters for its promise. The helpers fill in the rest.\n  const station = (changes) => ({ name: 'Old Mill', working: true, plugs: 6, inUse: 4, ...changes });\n  const answer = (...stations) => ({ status: 200, body: { stations } });\n\n  test('asks for the district with its name encoded', async () => {\n    const api = fakeFetch(answer(station()));\n    await loadFreePlugs('Port & Quay', { fetch: api });\n    expect(api.calls[0].url).toBe('/api/stations?district=Port%20%26%20Quay');\n  });\n\n  test('passes the same signal to fetch', async () => {\n    const api = fakeFetch(answer(station()));\n    const { signal } = new AbortController();\n    await loadFreePlugs('North', { fetch: api, signal });\n    expect(api.calls[0].signal).toBe(signal);\n  });\n\n  test('sends no second request after an error status', async () => {\n    const api = fakeFetch({ status: 503, body: {} }, answer(station()));\n    await expect(loadFreePlugs('North', { fetch: api })).rejects.toThrow('503');\n    expect(api.calls).toHaveLength(1);\n  });\n\n  test('sends no second request after a lost connection', async () => {\n    const api = fakeFetch(new Error('No connection'), answer(station()));\n    await expect(loadFreePlugs('North', { fetch: api })).rejects.toThrow();\n    expect(api.calls).toHaveLength(1);\n  });\n\n  test('asks again, one time, at every call', async () => {\n    const api = fakeFetch(answer(station({ inUse: 1 })), answer(station({ inUse: 2 })));\n    expect(await loadFreePlugs('North', { fetch: api })).toEqual([{ name: 'Old Mill', free: 5 }]);\n    expect(await loadFreePlugs('North', { fetch: api })).toEqual([{ name: 'Old Mill', free: 4 }]);\n    expect(api.calls).toHaveLength(2);\n  });\n\n  test('leaves out a station that does not work', async () => {\n    const api = fakeFetch(answer(station({ name: 'Library', working: false }), station()));\n    expect(await loadFreePlugs('North', { fetch: api })).toEqual([{ name: 'Old Mill', free: 2 }]);\n  });\n\n  test('keeps a station without a free plug', async () => {\n    const api = fakeFetch(answer(station({ plugs: 4, inUse: 4 })));\n    expect(await loadFreePlugs('North', { fetch: api })).toEqual([{ name: 'Old Mill', free: 0 }]);\n  });\n\n  test('puts the station with the most free plugs first', async () => {\n    const free = (name, plugs) => station({ name, plugs, inUse: 0 });\n    const api = fakeFetch(answer(free('Library', 9), free('Old Mill', 2), free('Town Hall', 12)));\n    expect(await loadFreePlugs('North', { fetch: api })).toEqual([\n      { name: 'Town Hall', free: 12 },\n      { name: 'Library', free: 9 },\n      { name: 'Old Mill', free: 2 },\n    ]);\n  });\n\n  test('gives back an empty list when no station works', async () => {\n    const api = fakeFetch(answer(station({ working: false })));\n    expect(await loadFreePlugs('North', { fetch: api })).toEqual([]);\n  });\n\n  test('rejects with the status when the server answers with an error', async () => {\n    const api = fakeFetch({ status: 503, body: { stations: [station()] } });\n    await expect(loadFreePlugs('North', { fetch: api })).rejects.toThrow('503');\n  });\n\n  test('rejects with the error of fetch when there is no connection', async () => {\n    const lost = new Error('No connection');\n    await expect(loadFreePlugs('North', { fetch: fakeFetch(lost) })).rejects.toBe(lost);\n  });\n}\n",
+      "nodes": [
+        {
+          "id": "d1-defaults-in-a-helper",
+          "title": "Give the helper default values",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const station = (changes) => ({ name: 'Old Mill', working: true, plugs: 6, inUse: 4, ...changes });"
+          },
+          "why": "A station has four fields, but most tests care about one or two of them. The helper fills in the rest. So every value that you see in a test has a reason to be there.",
+          "alternative": "Write all four fields in every test.",
+          "tradeoff": "You do not have to look up the helper. But the one field that matters is then hidden among three that do not."
+        },
+        {
+          "id": "d2-a-name-that-changes",
+          "title": "Take a name with an &",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "await loadFreePlugs('Port & Quay', { fetch: api });"
+          },
+          "why": "North is the same with and without the encoding. A name with only a space is the same with encodeURI and encodeURIComponent. In this name, the & shows the difference.",
+          "alternative": "Test only with a simple name.",
+          "tradeoff": "The address is easier to read. But the test passes for a function that forgets the encoding or uses the wrong one."
+        },
+        {
+          "id": "d3-the-whole-address",
+          "title": "Write the expected address out",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "expect(api.calls[0].url).toBe('/api/stations?district=Port%20%26%20Quay');"
+          },
+          "why": "The test compares the address with a fixed text. It does not use the same function as the code, so it cannot repeat a mistake of the code.",
+          "alternative": "Read the address with new URL(url, base) and compare the parameter.",
+          "tradeoff": "It also accepts another correct encoding, such as a plus sign for a space. But the page promises encodeURIComponent, and a missing encoding of a space does not show."
+        },
+        {
+          "id": "d4-the-same-signal",
+          "title": "Ask for the same signal",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "expect(api.calls[0].signal).toBe(signal);"
+          },
+          "why": "A function may make a signal of its own and forget the one that it got. Then nobody outside can abort the request. toBe notices this, because it asks for the same object.",
+          "alternative": "Compare the two signals with toEqual.",
+          "tradeoff": "It looks like the other checks. But toEqual compares the content, and all new signals have the same content."
+        },
+        {
+          "id": "d5-a-good-answer-after-the-failure",
+          "title": "Put a good answer behind the failure",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "const api = fakeFetch({ status: 503, body: {} }, answer(station()));"
+          },
+          "why": "A function that tries again gets the good answer and returns a list. The check with rejects notices that at once.",
+          "alternative": "Give only the failure, and count the requests.",
+          "tradeoff": "The number of requests is enough to catch a second try. But then only the last line of the test does the work."
+        },
+        {
+          "id": "d6-two-different-answers",
+          "title": "Give the two calls different answers",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "const api = fakeFetch(answer(station({ inUse: 1 })), answer(station({ inUse: 2 })));"
+          },
+          "why": "The second list must come from the second answer. The test can see this only when the two answers are different.",
+          "alternative": "Give both calls the same answer, and compare the number of requests with 2.",
+          "tradeoff": "It notices a function that asks only once. It does not notice one that asks twice and still returns the old list."
+        },
+        {
+          "id": "d7-mixed-order-and-digits",
+          "title": "Mix the order and the number of digits",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "const api = fakeFetch(answer(free('Library', 9), free('Old Mill', 2), free('Town Hall', 12)));"
+          },
+          "why": "The stations come in with 9, 2 and 12 free plugs. No sorting, a list that is only turned round and a comparison of texts all give another order than 12, 9 and 2.",
+          "alternative": "Take two stations that are in the wrong order.",
+          "tradeoff": "The test is shorter. But it passes for a function that only turns the list round."
+        },
+        {
+          "id": "d8-a-good-body-beside-the-error",
+          "title": "Put a good body beside the error status",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "const api = fakeFetch({ status: 503, body: { stations: [station()] } });"
+          },
+          "why": "With this body, only the status tells the function that something is wrong. A function that ignores it returns a list, and the test fails.",
+          "alternative": "Send a body with a message, as many real servers do.",
+          "tradeoff": "It is closer to a real answer. But a function that ignores the status then throws a TypeError, and a check without a text would accept that."
+        },
+        {
+          "id": "d9-the-same-error",
+          "title": "Ask for the same error",
+          "anchor": {
+            "lineStart": 70,
+            "lineEnd": 70,
+            "snippet": "await expect(loadFreePlugs('North', { fetch: fakeFetch(lost) })).rejects.toBe(lost);"
+          },
+          "why": "The promise says that the error of fetch comes out. The test keeps the error in a variable, so it can ask for exactly this one.",
+          "alternative": "Look for the text of the error with toThrow.",
+          "tradeoff": "You need no variable. But a new error with the old text in it passes too, and the caller loses the class and the details of the first one."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default function writeTests({ test, expect, fakeFetch, loadFreePlugs }) {\n  const works = (name, plugs, inUse) => ({ name, working: true, plugs, inUse });\n  const broken = (name, plugs, inUse) => ({ name, working: false, plugs, inUse });\n\n  // What the server sends, and the list that has to come out.\n  const goodAnswers = [\n    { name: 'no station', stations: [], list: [] },\n    { name: 'a station that does not work', stations: [broken('Library', 8, 3)], list: [] },\n    { name: 'a station without a free plug', stations: [works('Old Mill', 4, 4)], list: [{ name: 'Old Mill', free: 0 }] },\n    {\n      name: 'stations in a mixed order',\n      stations: [works('Library', 10, 1), broken('Museum', 20, 0), works('Old Mill', 6, 4), works('Town Hall', 16, 4)],\n      list: [{ name: 'Town Hall', free: 12 }, { name: 'Library', free: 9 }, { name: 'Old Mill', free: 2 }],\n    },\n  ];\n  for (const { name, stations, list } of goodAnswers) {\n    test(`gives back the right list for ${name}`, async () => {\n      const api = fakeFetch({ status: 200, body: { stations } });\n      expect(await loadFreePlugs('North', { fetch: api })).toEqual(list);\n      expect(api.calls).toHaveLength(1);\n    });\n  }\n\n  // The body looks good every time. Only the status says that something went wrong.\n  for (const status of [304, 404, 500]) {\n    test(`rejects after one request for status ${status}`, async () => {\n      const api = fakeFetch({ status, body: { stations: [] } });\n      await expect(loadFreePlugs('North', { fetch: api })).rejects.toThrow(String(status));\n      expect(api.calls).toHaveLength(1);\n    });\n  }\n\n  test('rejects after one request with the error of fetch', async () => {\n    const lost = new Error('No connection');\n    const api = fakeFetch(lost);\n    await expect(loadFreePlugs('North', { fetch: api })).rejects.toBe(lost);\n    expect(api.calls).toHaveLength(1);\n  });\n\n  test('sends the encoded name and the signal', async () => {\n    const api = fakeFetch({ status: 200, body: { stations: [works('Old Mill', 6, 4)] } });\n    const { signal } = new AbortController();\n    await loadFreePlugs('Port & Quay', { fetch: api, signal });\n    expect(api.calls[0].url).toBe('/api/stations?district=Port%20%26%20Quay');\n    expect(api.calls[0].signal).toBe(signal);\n  });\n\n  test('uses the new answer at every call', async () => {\n    const answerWith = (inUse) => ({ status: 200, body: { stations: [works('Old Mill', 6, inUse)] } });\n    const api = fakeFetch(answerWith(1), answerWith(5));\n    expect(await loadFreePlugs('North', { fetch: api })).toEqual([{ name: 'Old Mill', free: 5 }]);\n    expect(await loadFreePlugs('North', { fetch: api })).toEqual([{ name: 'Old Mill', free: 1 }]);\n  });\n}\n",
+      "nodes": [
+        {
+          "id": "d1-cases-as-data",
+          "title": "Write the good answers as a table",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "const goodAnswers = ["
+          },
+          "why": "Each entry says what comes in and what has to come out. The four cases are side by side, so a missing one is easy to notice.",
+          "alternative": "Write one test for each case.",
+          "tradeoff": "Every test can be read alone, but the same lines come four times."
+        },
+        {
+          "id": "d2-one-entry-for-two-promises",
+          "title": "Let one entry check two promises",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "stations: [works('Library', 10, 1), broken('Museum', 20, 0), works('Old Mill', 6, 4), works('Town Hall', 16, 4)],"
+          },
+          "why": "The entry has a station that does not work and three others in a mixed order. A function that breaks promise 5 or promise 7 fails here.",
+          "alternative": "Make one entry for the broken station and one for the order.",
+          "tradeoff": "A failed entry then says exactly which promise is broken. The table gets longer."
+        },
+        {
+          "id": "d3-a-test-for-every-entry",
+          "title": "Make one test for every entry",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "test(`gives back the right list for ${name}`, async () => {"
+          },
+          "why": "The loop runs outside of the tests and adds one test for each entry. When one of them fails, the others still run, and the name says which entry it was.",
+          "alternative": "Write one test and put the loop inside it.",
+          "tradeoff": "The code is a little shorter. But the first entry that fails ends the test, and you do not learn anything about the others."
+        },
+        {
+          "id": "d4-an-empty-list-beside-the-error",
+          "title": "Send an empty list beside the error status",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "const api = fakeFetch({ status, body: { stations: [] } });"
+          },
+          "why": "A function that ignores the status finds a good body here and returns an empty list. In the app, that would look as if the district had no stations.",
+          "alternative": "Leave the body out.",
+          "tradeoff": "The function then fails while it reads the body. The test needs the status in the message to tell this error from the right one."
+        },
+        {
+          "id": "d5-its-own-test-for-the-connection",
+          "title": "Keep the lost connection out of the loop",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "const lost = new Error('No connection');"
+          },
+          "why": "An error status needs a check of the message, and a lost connection needs a check for the same error. Two kinds of checks in one loop would need an if.",
+          "alternative": "Put the lost connection into the loop and look only for a text.",
+          "tradeoff": "The loop covers all failures. But a function that throws a new error with the old text in it passes."
+        },
+        {
+          "id": "d6-single-tests-for-the-rest",
+          "title": "Leave what does not fit out of the table",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "test('uses the new answer at every call', async () => {"
+          },
+          "why": "This test needs two calls and two answers, and the entries of the table have one of each. A single test shows the two steps one after the other.",
+          "alternative": "Give the table a column for the second answer.",
+          "tradeoff": "Most entries would leave it empty, and the loop would need an if."
+        }
+      ]
+    }
+  }
+}

@@ -84,6 +84,14 @@ describe('lemonsqueezy event normalization', () => {
     expect(out.entitlement.validUntil).toBeNull();
   });
 
+  test('a partial refund leaves the entitlement alone', () => {
+    const payload = {
+      meta: { event_name: 'order_refunded' },
+      data: { id: 'order_1', attributes: { user_email: 'buyer@example.com', status: 'partial_refund' } },
+    };
+    expect(normalizeLemonSqueezyEvent(payload, JSON.stringify(payload)).shouldApplyEntitlement).toBe(false);
+  });
+
   test('does not apply non-lifetime order created events', () => {
     const body = {
       meta: { event_name: 'order_created' },
@@ -176,6 +184,19 @@ describe('lemonsqueezy event normalization', () => {
     expect(out.shouldApplyEntitlement).toBe(true);
     expect(out.entitlement.status).toBe('lifetime');
     expect(out.entitlement.validUntil).toBeNull();
+  });
+
+  // `data.id` is the id of an order, a subscription or an invoice, depending on the event.
+  test.each([
+    ['subscription_updated', { id: '71', attributes: { order_id: 9, product_name: 'Premium', variant_name: 'Monthly' } },
+      { subscriptionId: '71', orderId: '9', lifetime: false }],
+    ['subscription_payment_success', { id: '500', attributes: { subscription_id: 71 } },
+      { subscriptionId: '71', orderId: '', lifetime: undefined }],
+    ['order_refunded', { id: '9', attributes: { order_number: 1204, first_order_item: { product_name: 'Premium', variant_name: 'Lifetime' } } },
+      { subscriptionId: '', orderId: '9', lifetime: true }],
+  ])('%s names the purchase it is about', (eventName, data, purchase) => {
+    const payload = { meta: { event_name: eventName }, data };
+    expect(normalizeLemonSqueezyEvent(payload, JSON.stringify(payload)).purchase).toEqual(purchase);
   });
 
   test('keeps explicit provider event ids from webhook metadata', () => {

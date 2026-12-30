@@ -991,7 +991,7 @@
     "title": "Grid: Card Gallery (2→4 Columns)",
     "type": "coding",
     "technology": "css",
-    "companies": ["xai", "doordash"],
+    "companies": ["xai", "doordash", "uipath"],
     "sources": [
       {
         "label": "xAI posting: Frontend Engineer, London, Built In London, February 2026",
@@ -3378,7 +3378,10 @@
       "focus"
     ],
     "companies": [
-      "ibm"
+      "ibm",
+      "uipath",
+      "okta",
+      "epam"
     ],
     "description": {
       "summary": "As in a CSS coding test, the page is given, and a list says what your CSS has to do. The page belongs to Second Spin, a repair cafe: a header with three links, three cards, two lists and a footer. Write the CSS until the page meets all eight conditions. The HTML does not change.",

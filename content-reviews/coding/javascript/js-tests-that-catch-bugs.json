@@ -1,0 +1,57 @@
+{
+  "id": "js-tests-that-catch-bugs",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "ac536e5d0b07271b15d14774a8606129536f35fb12c827e916b0531edb994df6",
+  "pageHash": "60c97f2a7f1bf6d368b9e5a2725b6099e1e9505d8f8cdee8e14a5f407cd10b59",
+  "checksHash": "5b1bde9116072efe47e249c50cc775a82327422f9bda1d28d6d9d01029545a32",
+  "reviewedAt": "2026-12-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Two wrong solutions pass. One compares only the two fields it knows, so it would miss a third field (a4-4). The other one counts the calls of writeTests and tests nothing (a4-5). The page makes ten promises, and each of the seventeen copies breaks one of them in one way. Not every detail of a promise has a copy of its own: a third field, a status like 201 and a status like 304 have none. A longer list of copies would make the task longer, not better.",
+    "A5": "A counter outside writeTests knows from the order of the calls when it has to fail (a4-5). Whoever writes that has decided not to write tests. The copies run in one fixed order, so that the messages can name them.",
+    "B4": "The page says exactly two fields and any status from 200 to 299, and no copy breaks these two details. The second right function differs in several places that the page leaves open, so tests that ask for more than the promises fail there."
+  }
+}

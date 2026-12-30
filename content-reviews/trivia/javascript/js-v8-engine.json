@@ -1,0 +1,166 @@
+{
+  "contentId": "js-v8-engine",
+  "tech": "javascript",
+  "query": "how the v8 engine works",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A search limited to greatfrontend.com on 2026-12-29 (V8, interpreted or compiled, JIT) found no page on how V8 runs code. The results only touch it: a quiz question on garbage collection, a Node.js guide with the microtask queue, and an Angular article where JIT means the compilation of templates. The site itself could not be opened from the work machine, so add a comparison if such a page appears."
+  },
+  "competitors": [
+    {
+      "label": "Node.js Learn: The V8 JavaScript Engine",
+      "url": "https://nodejs.org/en/learn/getting-started/the-v8-javascript-engine",
+      "category": "canonical_docs",
+      "selectionReason": "The introduction to V8 on the site of Node.js, found for the questions how V8 works and whether JavaScript is compiled. It was opened and read in full on 2026-12-29.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It is a clear three-minute text. It separates the engine from the DOM and the other Web APIs in its second sentence, names the engines of Firefox and Safari, and tells how compilation came to browsers. It leaves out the details of V8 on purpose and says so. A candidate who is asked for the next sentence after JIT finds nothing there: no bytecode, no step, no hidden class and no example. Our page starts where it stops.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "We drew a list of 200 songs in Chrome 159, which took a few milliseconds.",
+          "So unused code in a bundle is cheaper than code that runs, but it is not free."
+        ],
+        "actionableExamples": [
+          "Save it as `listened.js` and ask for the bytecode of this one function:",
+          "copies it to `r0`, because the next read overwrites the accumulator."
+        ],
+        "followUpConfusion": [
+          "Promise callbacks wait in a queue inside V8, the microtask queue.",
+          "it can switch to machine code in the middle of the call."
+        ]
+      },
+      "theirStrengths": [
+        "Says in one sentence that the DOM and the other Web APIs come from the browser.",
+        "Lists the engines of other browsers, also the history of Edge.",
+        "Explains why compilation became worth it, with the growth of web apps since 2004."
+      ],
+      "theirGaps": [
+        "Names neither bytecode nor any of the four steps.",
+        "Does not say that optimised code can be thrown away again.",
+        "Has no code, no command and no advice for daily work."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Mentions map apps, desktop apps and pages that stay open for hours as reasons for faster engines. No situation shows what a developer would do."
+        ],
+        "actionableExamples": [
+          "The page has no code and no command."
+        ],
+        "followUpConfusion": [
+          "Answers which engines exist and that JavaScript is compiled today. It leaves the details to the site of V8, because they change often."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: How V8 compiles JavaScript code",
+      "url": "https://www.geeksforgeeks.org/javascript/how-v8-compiles-javascript-code/",
+      "category": "tutorial_reference",
+      "selectionReason": "A well-known tutorial on exactly this question. The site was not opened. Search excerpts of this article and of four neighbour pages (interpreted or compiled, V8 in Node.js) were read on 2026-12-29, so the verdicts are careful.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "It shows a part that our page only names: how one line of source text becomes tokens and then a tree. So followUpConfusion stays a tie. It also says clearly what goes into Ignition and TurboFan and what comes out. But the excerpts describe two steps and still explain Full-codegen and Crankshaft. Its example, a sum function that first gets numbers and then text, says that the calls get slower, without a command or an output. Our page prints the steps and the reason for the way back from a real run, and measures what a normal list gains.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "We loaded a script with 1,500 functions that calls 300 of them at the start.",
+          "Often the cause is the size of a bundle or too much layout, not a hidden class."
+        ],
+        "actionableExamples": [
+          "Fast machine code checks the hidden class once and then reads from fixed places.",
+          "More cases, each compared with"
+        ]
+      },
+      "theirStrengths": [
+        "Follows one line of code from tokens to the syntax tree.",
+        "Says for each part what goes in and what comes out.",
+        "Keeps the advice short: call a function with the same types."
+      ],
+      "theirGaps": [
+        "The excerpts name neither Sparkplug nor Maglev.",
+        "Full-codegen and Crankshaft, which V8 stopped using in 2017, get space in the explanation.",
+        "The excerpts show no command that the reader could run to see bytecode or a deoptimization."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts stay with single lines and small functions. No page, bundle or profile appears."
+        ],
+        "actionableExamples": [
+          "A constant with a sum of two numbers for the tokens, and a sum function that gets whole numbers and then a string. No output is quoted in the excerpts."
+        ],
+        "followUpConfusion": [
+          "Answers what tokens and the syntax tree are, and that V8 falls back to the interpreter when the types change. A neighbour page says that V8 compiles directly to machine code, which does not fit this article."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Consider one sentence on tokens. Our page names the syntax tree, but not the tokens that come before it."
+        ]
+      }
+    },
+    {
+      "label": "NamasteDev: V8's Ignition and TurboFan Explained",
+      "url": "https://namastedev.com/topics/ep-16-js-engine-exposed-googles-v8-architecture-/v8-ignition-and-turbofan-explained",
+      "category": "interview_prep",
+      "selectionReason": "A course page for interview candidates that names the two best known parts of V8 in its title. The site was not opened. Search excerpts of this page and its neighbours on the parser, on hidden classes and on engines were read, so the verdicts are careful.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "Two parts with one task each are easy to remember, and its example is short: a function that adds two numbers many times gets text, and its fast code is thrown away. It also has pages on the parser and on garbage collection next to it, so followUpConfusion stays a tie. The excerpts speak of two steps. A neighbour page adds Sparkplug, and Maglev did not appear. They show what should happen, but no output that proves it, and no measurement.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "That is under one percent of the drawing.",
+          "On the real page, the same function may run five times and never leave Ignition."
+        ],
+        "actionableExamples": [
+          "Chrome 159 made bytecode for only those 300.",
+          "In two loops that we measured, the code of TurboFan was about 30 times as fast as Ignition alone."
+        ]
+      },
+      "theirStrengths": [
+        "Reduces the answer to two names, one for a fast start and one for speed.",
+        "Its deoptimization example needs only one line of code and two calls.",
+        "Neighbour pages cover the syntax tree, garbage collection and other engines."
+      ],
+      "theirGaps": [
+        "The excerpts describe two steps, although V8 has had four since 2023.",
+        "The excerpts show no output of a run.",
+        "The excerpts say that a new object shape makes code slower, without saying how much."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts name fast startup and high performance as goals. No page or app is measured."
+        ],
+        "actionableExamples": [
+          "A function for adding is called with numbers and then with strings. The text says that this causes a deoptimization, without a command to see it."
+        ],
+        "followUpConfusion": [
+          "Answers what happens after the fast code is thrown away: V8 can optimise the function again if it stays busy. The parser and garbage collection have pages of their own."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the page when the network allows it, and check whether it answers a follow-up that ours leaves out."
+        ]
+      }
+    }
+  ]
+}

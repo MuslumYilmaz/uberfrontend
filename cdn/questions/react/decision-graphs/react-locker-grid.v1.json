@@ -1,0 +1,145 @@
+{
+  "questionId": "react-locker-grid",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\n\nconst OPENING_SIZE = 4;\n\n/** One place for each locker, row by row: the number of its key, or null when the locker is free. */\ntype Lockers = readonly (number | null)[];\n\nconst emptyWall = (size: number): Lockers => Array(size * size).fill(null);\n\n/** Returns the lowest number that no locker has. Ask only while a locker is free. */\nfunction lowestFreeKey(lockers: Lockers): number {\n  const taken = new Set(lockers);\n  let lowest = 0;\n  while (taken.has(lowest)) lowest += 1;\n  return lowest;\n}\n\nexport function LockerWall() {\n  const [size, setSize] = useState(OPENING_SIZE);\n  const [lockers, setLockers] = useState(() => emptyWall(OPENING_SIZE));\n\n  const inUse = lockers.filter((held) => held !== null).length;\n  const nextKey = inUse < lockers.length ? lowestFreeKey(lockers) : 'none';\n\n  function pressLocker(pressed: number) {\n    setLockers((current) =>\n      current.map((held, place) => {\n        if (place !== pressed) return held;\n        return held === null ? lowestFreeKey(current) : null;\n      }),\n    );\n  }\n\n  function giveKeys(guests: number) {\n    setLockers((current) => {\n      const next = [...current];\n      for (let guest = 0; guest < guests && next.includes(null); guest += 1) {\n        next[next.indexOf(null)] = lowestFreeKey(next);\n      }\n      return next;\n    });\n  }\n\n  function changeSize(text: string) {\n    const newSize = Number(text);\n    if (!Number.isInteger(newSize) || newSize < 2 || newSize > 8 || newSize === size) return;\n    setSize(newSize);\n    setLockers(emptyWall(newSize));\n  }\n\n  return (\n    <section aria-label=\"Front desk\">\n      <div className=\"size\">\n        <label htmlFor=\"size\">Lockers per row (2 to 8)</label>\n        <input\n          id=\"size\"\n          type=\"number\"\n          min={2}\n          max={8}\n          required\n          defaultValue={OPENING_SIZE}\n          onChange={(event) => changeSize(event.target.value)}\n        />\n      </div>\n      <div\n        className=\"wall\"\n        role=\"group\"\n        aria-label=\"Lockers\"\n        style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}\n      >\n        {lockers.map((held, place) => (\n          <button\n            key={place}\n            type=\"button\"\n            className={held === null ? undefined : 'used'}\n            aria-label={`${placeName(place, size)}, ${held === null ? 'free' : `key ${held}`}`}\n            onClick={() => pressLocker(place)}\n          >\n            {held}\n          </button>\n        ))}\n      </div>\n      <p className=\"status\" role=\"status\">\n        {inUse} of {lockers.length} lockers in use. Next key: {nextKey}\n      </p>\n      <div className=\"actions\">\n        <button type=\"button\" onClick={() => giveKeys(3)}>\n          Keys for 3 guests\n        </button>\n        <button type=\"button\" onClick={() => setLockers(emptyWall(size))}>\n          Take all keys back\n        </button>\n      </div>\n    </section>\n  );\n}\n\n/** Returns the name of a place, such as Row 2, locker 3 for place 6 in rows of 4. */\nfunction placeName(place: number, size: number): string {\n  return `Row ${Math.floor(place / size) + 1}, locker ${(place % size) + 1}`;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-null",
+          "title": "A free locker is null",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "type Lockers = readonly (number | null)[];"
+          },
+          "why": "The key numbers start with 0, so 0 is a normal value. `null` is a value that no key can have. TypeScript complains about `held < 3` then, but not about `!held`. That test stays your job.",
+          "alternative": "Use -1 for a free locker.",
+          "tradeoff": "Then the list holds numbers only, and `held < 0` finds a free locker. But the type does not say what -1 means, and it can end up on the page as a key."
+        },
+        {
+          "id": "n2-flat",
+          "title": "One flat list for the whole wall",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "const emptyWall = (size: number): Lockers => Array(size * size).fill(null);"
+          },
+          "why": "The next key, the line and the first free locker need all lockers and no rows. With one list, each of them is one step, and a click copies one list.",
+          "alternative": "A list of rows, `lockers[row][column]`.",
+          "tradeoff": "The row and the column are there without a division. But a click has to copy the row and the list of rows. And `Array(n).fill(Array(n).fill(null))` makes one row that is used n times."
+        },
+        {
+          "id": "n3-lowest",
+          "title": "Count up from 0 until a number is missing",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 14,
+            "snippet": "const taken = new Set(lockers);\n  let lowest = 0;\n  while (taken.has(lowest)) lowest += 1;"
+          },
+          "why": "The first number that is not in the set is the lowest free one. It does not matter in which order the keys came back. The `null` of the free lockers is in the set too, and it does no harm.",
+          "alternative": "Sort the numbers in use, and look for the first place where the number is not the index.",
+          "tradeoff": "This needs no set. But it needs a copy without `null` and a comparator for the numbers. Without the comparator, 10 stands before 2."
+        },
+        {
+          "id": "n4-next-key",
+          "title": "The next key is not in the state",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "const nextKey = inUse < lockers.length ? lowestFreeKey(lockers) : 'none';"
+          },
+          "why": "It follows from the list, so every render works it out. After a click, after all keys came back and after a new size, it is right without any extra line.",
+          "alternative": "A state `nextKey` that every handler sets.",
+          "tradeoff": "Then a render does not search. But four handlers have to set it, and each of them can forget it."
+        },
+        {
+          "id": "n5-held",
+          "title": "Ask for null, and not for a falsy value",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "return held === null ? lowestFreeKey(current) : null;"
+          },
+          "why": "Key 0 is falsy. With `held ? null : …`, the locker with key 0 looks free, and the click gives it another key.",
+          "alternative": "Let the key numbers start with 1.",
+          "tradeoff": "Then a falsy test works by luck. The page asks for 0, and in a real task the numbers often come from somewhere else."
+        },
+        {
+          "id": "n6-guests",
+          "title": "Every guest sees the keys of the guests before",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 39,
+            "snippet": "for (let guest = 0; guest < guests && next.includes(null); guest += 1) {\n        next[next.indexOf(null)] = lowestFreeKey(next);\n      }"
+          },
+          "why": "The loop changes one copy, and the search looks at the same copy. So the second guest gets another locker and another key. The copy is new, so the list in the state stays as it is.",
+          "alternative": "Call an update function such as `setLockers((current) => giveOne(current))` three times.",
+          "tradeoff": "React calls the three functions one after the other, so this is right too. It copies the list three times. With `setLockers(giveOne(lockers))` it goes wrong, because all three start from the same list."
+        },
+        {
+          "id": "n7-good-size",
+          "title": "Only a good size gets into the state",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "if (!Number.isInteger(newSize) || newSize < 2 || newSize > 8 || newSize === size) return;"
+          },
+          "why": "The desk types a number step by step, and the field can be empty in between. One line decides for all these cases. The last part keeps the keys when the old number comes back.",
+          "alternative": "Move every number into the range, with `Math.min` and `Math.max`.",
+          "tradeoff": "Then the wall always shows some answer. But an empty field counts as 0 and becomes 2, and all guests lose their keys while the desk is still typing."
+        },
+        {
+          "id": "n8-both",
+          "title": "The size and the empty wall change together",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 48,
+            "snippet": "setSize(newSize);\n    setLockers(emptyWall(newSize));"
+          },
+          "why": "React puts both updates of one handler into one render. No render sees the new size with the old keys.",
+          "alternative": "Set the size only, and empty the wall in an effect with `[size]`.",
+          "tradeoff": "The handler gets shorter. But React first renders the old keys in the new wall, and then everything once more. The effect also runs once at the start, for nothing."
+        },
+        {
+          "id": "n9-field",
+          "title": "The field keeps its own text",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "defaultValue={OPENING_SIZE}"
+          },
+          "why": "What stands in the field is not always a size. With `defaultValue`, React leaves the text to the browser, and the state holds good sizes only.",
+          "alternative": "A second state for the text, with `value={text}`.",
+          "tradeoff": "You need this when code has to change the field, for example with a button that sets the first size again. Here it is one more state that nobody reads."
+        },
+        {
+          "id": "n10-columns",
+          "title": "The number of columns comes from the state",
+          "anchor": {
+            "lineStart": 69,
+            "lineEnd": 69,
+            "snippet": "style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}"
+          },
+          "why": "A stylesheet does not know n, so this one rule stands in the `style`. All columns get the same share of the width. `minmax(0, 1fr)` lets a column get narrower than the text in it. Here the given `min-width: 0` of the buttons does the same, so plain `1fr` works too.",
+          "alternative": "Set a CSS variable in the `style`, and write `repeat(var(--size), …)` in the stylesheet.",
+          "tradeoff": "All rules of the grid then stand in one place. But you have to look into two files to see where the columns come from."
+        },
+        {
+          "id": "n11-react-key",
+          "title": "The place is the key of the button",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 73,
+            "snippet": "key={place}"
+          },
+          "why": "A locker never moves in the list, so its index always means the same button. React keeps this button after a click, and with it the focus.",
+          "alternative": "A `key` with the number in it, such as `${place}-${held}`.",
+          "tradeoff": "This does no good here. The `key` changes with every click, so React makes a new button, and the focus is lost."
+        }
+      ]
+    }
+  }
+}

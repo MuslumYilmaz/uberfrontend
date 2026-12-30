@@ -1,0 +1,259 @@
+{
+  "questionId": "js-fewest-changes-and-lowest-pass",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function linesToTake(lines, from, to) {\n  if (from === to) {\n    return [];\n  }\n\n  const visits = new Map(); // island -> every place where it stands in a line\n  lines.forEach(({ islands }, line) => {\n    islands.forEach((island, place) => {\n      if (!visits.has(island)) {\n        visits.set(island, []);\n      }\n      visits.get(island).push({ line, place });\n    });\n  });\n\n  const lastBoat = new Map([[from, null]]); // island -> the last boat on the best way there\n  const knownFrom = lines.map(({ islands }) => islands.length); // line -> all islands from this place on are reached\n  const queue = [from];\n  for (const island of queue) { // The queue grows while the loop runs.\n    for (const { line, place } of visits.get(island) ?? []) {\n      const { name, islands } = lines[line];\n      for (let next = place + 1; next < knownFrom[line]; next += 1) {\n        if (!lastBoat.has(islands[next])) {\n          lastBoat.set(islands[next], { name, boardedAt: island });\n          queue.push(islands[next]);\n        }\n      }\n      knownFrom[line] = Math.min(knownFrom[line], place);\n    }\n    if (lastBoat.has(to)) {\n      return namesUntil(to, lastBoat);\n    }\n  }\n  return null;\n}\n\n// Goes back from an island to the start and collects the names of the lines.\nfunction namesUntil(island, lastBoat) {\n  const names = [];\n  for (let boat = lastBoat.get(island); boat; boat = lastBoat.get(boat.boardedAt)) {\n    names.unshift(boat.name);\n  }\n  return names;\n}\n\nfunction lowestWay(heights, from, to) {\n  const levels = [...new Set(heights.flat())].sort((a, b) => a - b);\n\n  // Find the lowest level at which there is a way.\n  let low = 0;\n  let high = levels.length - 1;\n  while (low < high) {\n    const middle = Math.floor((low + high) / 2);\n    if (fewestSteps(heights, from, to, levels[middle]) === null) {\n      low = middle + 1;\n    } else {\n      high = middle;\n    }\n  }\n  return { highest: levels[low], steps: fewestSteps(heights, from, to, levels[low]) };\n}\n\n// Returns the fewest steps from one field to the other on fields that are not higher than limit.\n// Returns null when there is no such way.\nfunction fewestSteps(heights, from, to, limit) {\n  const [startRow, startColumn] = from;\n  if (heights[startRow][startColumn] > limit) {\n    return null;\n  }\n\n  const seen = heights.map((row) => row.map(() => false));\n  seen[startRow][startColumn] = true;\n  let fields = [from]; // all fields that are exactly this many steps away\n  for (let steps = 0; fields.length > 0; steps += 1) {\n    const nextFields = [];\n    for (const [row, column] of fields) {\n      if (row === to[0] && column === to[1]) {\n        return steps;\n      }\n      const neighbours = [[row - 1, column], [row + 1, column], [row, column - 1], [row, column + 1]];\n      for (const [nextRow, nextColumn] of neighbours) {\n        // Outside the map, the height is undefined, and undefined <= limit is false.\n        if (heights[nextRow]?.[nextColumn] <= limit && !seen[nextRow][nextColumn]) {\n          seen[nextRow][nextColumn] = true;\n          nextFields.push([nextRow, nextColumn]);\n        }\n      }\n    }\n    fields = nextFields;\n  }\n  return null;\n}\n\nconst travel = { linesToTake, lowestWay };\nexport default travel;\n",
+      "nodes": [
+        {
+          "id": "d1-same-island-first",
+          "title": "Answer the same island at once",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "if (from === to) {"
+          },
+          "why": "No boat is needed, also when no line visits this island. After this check, the search can stop as soon as it finds the last island.",
+          "alternative": "Leave the check out. The first island is known from the start, so the search below would stop with an empty list by itself.",
+          "tradeoff": "It saves three lines, but the reader has to think about a special case that this check shows at once."
+        },
+        {
+          "id": "d2-places-of-every-island",
+          "title": "Note the places of every island",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "const visits = new Map(); // island -> every place where it stands in a line"
+          },
+          "why": "The search asks again and again which lines visit an island, and where. With the Map, it gets the answer without reading all lines.",
+          "alternative": "Look for the island in every line with indexOf when it is needed.",
+          "tradeoff": "It needs no extra memory. But indexOf finds only the first place, which is enough here, and with 39,000 islands and 1,000 lines the search takes far too long."
+        },
+        {
+          "id": "d3-earliest-place",
+          "title": "Remember a place for every line, not a mark",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const knownFrom = lines.map(({ islands }) => islands.length); // line -> all islands from this place on are reached"
+          },
+          "why": "The traveller can get on the same line again at an earlier island. Then only the islands between the two places are new. One number per line is enough to know that.",
+          "alternative": "Keep a Set of all places where the traveller got on.",
+          "tradeoff": "The Set never helps, because every island leaves the queue only once. Every ride still goes to the end of the line, over islands that are known already."
+        },
+        {
+          "id": "d4-queue-that-grows",
+          "title": "Go through the queue without taking anything out",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "for (const island of queue) { // The queue grows while the loop runs."
+          },
+          "why": "A for...of loop over an array also visits entries that are added while it runs. The array only grows, so no entry has to move.",
+          "alternative": "Take the first entry out with shift() as long as the queue is not empty.",
+          "tradeoff": "It looks more like a queue. But in Chrome, shift() moves all other entries when the array is long, and with 39,000 entries this takes seconds."
+        },
+        {
+          "id": "d5-stop-at-known-islands",
+          "title": "Ride only to the known part",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "for (let next = place + 1; next < knownFrom[line]; next += 1) {"
+          },
+          "why": "All islands from knownFrom on are known already. An earlier ride on this line reached them, and it needed no more boats than this one.",
+          "alternative": "Ride to the end of the line every time.",
+          "tradeoff": "The result is the same, because known islands are left out anyway. But when the traveller gets on a line at all its 40 places, its end is then read up to 39 times."
+        },
+        {
+          "id": "d6-last-boat-only",
+          "title": "Remember only the last boat",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "lastBoat.set(islands[next], { name, boardedAt: island });"
+          },
+          "why": "The last boat and the island where the traveller got on are enough. The boats before it are found by going back from there.",
+          "alternative": "Store the whole list of names for every island.",
+          "tradeoff": "No way back is needed at the end. But every new island copies a list, and most of these lists are never used."
+        },
+        {
+          "id": "d7-sort-the-heights",
+          "title": "Try only heights that exist",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "const levels = [...new Set(heights.flat())].sort((a, b) => a - b);"
+          },
+          "why": "The highest field of the way is a field of the map. So its height is one of the numbers in the map, and no other limit has to be tried.",
+          "alternative": "Halve the range from -400 to 9,000.",
+          "tradeoff": "No list has to be built and sorted. But the code then depends on the range and on whole numbers, and the middle of two negative numbers has to be rounded down."
+        },
+        {
+          "id": "d8-halve-the-list",
+          "title": "Halve the list of limits",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "const middle = Math.floor((low + high) / 2);"
+          },
+          "why": "When there is a way at one limit, there is also one at every higher limit. So one try decides about half of the list.",
+          "alternative": "Try one limit after the other, from the lowest to the highest.",
+          "tradeoff": "It is shorter and needs no thought about the two ends. But a map can have thousands of different heights, and each of them would need a search of its own."
+        },
+        {
+          "id": "d9-too-high-to-begin",
+          "title": "Check the first field too",
+          "anchor": {
+            "lineStart": 67,
+            "lineEnd": 67,
+            "snippet": "if (heights[startRow][startColumn] > limit) {"
+          },
+          "why": "The first field belongs to the way. All others are checked when the search steps on them, but nobody steps on the first one.",
+          "alternative": "Begin the list of limits with the height of the first field.",
+          "tradeoff": "The check is then not needed here. But fewestSteps gives a wrong answer when somebody calls it with a lower limit."
+        },
+        {
+          "id": "d10-one-ring-per-step",
+          "title": "Keep one list per number of steps",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 73,
+            "snippet": "let fields = [from]; // all fields that are exactly this many steps away"
+          },
+          "why": "All fields in the list are the same number of steps away. So one counter is enough, and no field has to carry its own number.",
+          "alternative": "Use one queue, and store the number of steps with every field.",
+          "tradeoff": "It needs one list less, but every entry has three numbers and not two."
+        },
+        {
+          "id": "d11-outside-the-map",
+          "title": "Let undefined stop the search at the edge",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "if (heights[nextRow]?.[nextColumn] <= limit && !seen[nextRow][nextColumn]) {"
+          },
+          "why": "Outside the map there is no row or no number, so the result is undefined. With undefined, the comparisons <, <=, > and >= are always false.",
+          "alternative": "Compare the row and the column with 0 and with the size of the map.",
+          "tradeoff": "It says more clearly what is checked, but it needs four comparisons that are easy to get wrong."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function linesToTake(lines, from, to) {\n  const lastBoat = new Map([[from, null]]); // island -> the last boat on the best way there\n  while (!lastBoat.has(to)) {\n    const found = new Map(); // the islands that need exactly one boat more\n    for (const { name, islands } of lines) {\n      let boardedAt = null;\n      for (const island of islands) {\n        if (boardedAt === null) {\n          if (lastBoat.has(island)) {\n            boardedAt = island;\n          }\n        } else if (!lastBoat.has(island)) {\n          found.set(island, { name, boardedAt });\n        }\n      }\n    }\n    if (found.size === 0) {\n      return null;\n    }\n    for (const [island, boat] of found) {\n      lastBoat.set(island, boat);\n    }\n  }\n\n  // Go back from the last island to the start and collect the names.\n  const names = [];\n  for (let boat = lastBoat.get(to); boat; boat = lastBoat.get(boat.boardedAt)) {\n    names.unshift(boat.name);\n  }\n  return names;\n}\n\n// A heap of fields. The lowest field comes out first.\nclass LowestFirst {\n  #fields = [];\n\n  push(field) {\n    let place = this.#fields.length;\n    while (place > 0) {\n      const parent = Math.floor((place - 1) / 2);\n      if (this.#fields[parent].height <= field.height) {\n        break;\n      }\n      this.#fields[place] = this.#fields[parent];\n      place = parent;\n    }\n    this.#fields[place] = field;\n  }\n\n  pop() {\n    const first = this.#fields[0];\n    const last = this.#fields.pop();\n    const size = this.#fields.length;\n    if (size > 0) {\n      let place = 0;\n      while (true) {\n        let child = 2 * place + 1;\n        if (child + 1 < size && this.#fields[child + 1].height < this.#fields[child].height) {\n          child += 1;\n        }\n        if (child >= size || this.#fields[child].height >= last.height) {\n          break;\n        }\n        this.#fields[place] = this.#fields[child];\n        place = child;\n      }\n      this.#fields[place] = last;\n    }\n    return first;\n  }\n}\n\nfunction lowestWay(heights, from, to) {\n  const highest = lowestHighest(heights, from, to);\n  return { highest, steps: fewestSteps(heights, from, to, highest) };\n}\n\nconst neighboursOf = ([row, column]) => [[row - 1, column], [row + 1, column], [row, column - 1], [row, column + 1]];\n\n// Always goes on from the lowest open field, until the last field of the way comes out.\nfunction lowestHighest(heights, from, to) {\n  const seen = heights.map((row) => row.map(() => false));\n  seen[from[0]][from[1]] = true;\n  const open = new LowestFirst();\n  open.push({ height: heights[from[0]][from[1]], place: from });\n  let highest = -Infinity;\n  while (true) {\n    const { height, place } = open.pop();\n    highest = Math.max(highest, height);\n    if (place[0] === to[0] && place[1] === to[1]) {\n      return highest;\n    }\n    for (const [row, column] of neighboursOf(place)) {\n      // Outside the map, seen is undefined. So only fields of the map that were not seen before are false.\n      if (seen[row]?.[column] === false) {\n        seen[row][column] = true;\n        open.push({ height: heights[row][column], place: [row, column] });\n      }\n    }\n  }\n}\n\n// Goes over all fields that are not higher than highest, one step at a time.\nfunction fewestSteps(heights, from, to, highest) {\n  const stepsTo = heights.map((row) => row.map(() => -1)); // -1: not reached yet\n  stepsTo[from[0]][from[1]] = 0;\n  const queue = [from];\n  for (const place of queue) { // The queue grows while the loop runs.\n    for (const [row, column] of neighboursOf(place)) {\n      if (stepsTo[row]?.[column] === -1 && heights[row][column] <= highest) {\n        stepsTo[row][column] = stepsTo[place[0]][place[1]] + 1;\n        queue.push([row, column]);\n      }\n    }\n  }\n  return stepsTo[to[0]][to[1]];\n}\n\nconst travel = { linesToTake, lowestWay };\nexport default travel;\n",
+      "nodes": [
+        {
+          "id": "d1-one-round-per-boat",
+          "title": "Let one round stand for one boat",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "while (!lastBoat.has(to)) {"
+          },
+          "why": "After three rounds, all islands are known that need three boats or fewer. So the first round that finds the last island gives the smallest number.",
+          "alternative": "Use a queue of islands and an index of all places, as in approach 1.",
+          "tradeoff": "No part of a line is then read again in every round. For a long chain of boats this is much faster, but it needs more structures: the index, the queue and a place for every line."
+        },
+        {
+          "id": "d2-new-islands-wait",
+          "title": "Keep new islands apart until the round ends",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "const found = new Map(); // the islands that need exactly one boat more"
+          },
+          "why": "A traveller cannot use an island in the round in which they reach it. That would already be the next boat.",
+          "alternative": "Write new islands into lastBoat at once.",
+          "tradeoff": "It saves a Map and finds the same islands. But the names can then stand for a way with too many boats, depending on the order of the lines."
+        },
+        {
+          "id": "d3-first-known-island",
+          "title": "Get on at the first known island",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "boardedAt = island;"
+          },
+          "why": "From the first known island in the list, the boat still visits all islands that it visits from any later one. So the other places need no look.",
+          "alternative": "Look for the first known island with findIndex, and then go on with slice.",
+          "tradeoff": "It says in two steps what happens, but it copies the rest of the list and then reads it again."
+        },
+        {
+          "id": "d4-no-news",
+          "title": "Stop when a round finds nothing",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "if (found.size === 0) {"
+          },
+          "why": "The next round would see the same islands and find nothing again. So there is no way.",
+          "alternative": "Stop after as many rounds as there are lines.",
+          "tradeoff": "That is too few: one line can be needed several times. The number of islands would be enough."
+        },
+        {
+          "id": "d5-highest-then-steps",
+          "title": "Find the height first, then the steps",
+          "anchor": {
+            "lineStart": 74,
+            "lineEnd": 74,
+            "snippet": "const highest = lowestHighest(heights, from, to);"
+          },
+          "why": "Which way has the fewest steps depends on how high the club can go. This is known only at the end of the first search.",
+          "alternative": "Sort one search by height and then by steps, and read both numbers at the end.",
+          "tradeoff": "It is one search less. But it drops a way that is higher but shorter, and later the height does not matter any more. So the steps are wrong on some maps."
+        },
+        {
+          "id": "d6-heap-of-fields",
+          "title": "Use a heap for the open fields",
+          "anchor": {
+            "lineStart": 84,
+            "lineEnd": 84,
+            "snippet": "const open = new LowestFirst();"
+          },
+          "why": "The search needs only the lowest open field, and it needs it up to 10,000 times. A heap finds it in a few steps and does not sort the rest.",
+          "alternative": "Keep an array and sort it before every step.",
+          "tradeoff": "It needs one line and no class. But the array is sorted up to 10,000 times. When many fields are open, this can be ten times slower than the heap, or more."
+        },
+        {
+          "id": "d7-largest-height-so-far",
+          "title": "Keep the largest height that came out",
+          "anchor": {
+            "lineStart": 89,
+            "lineEnd": 89,
+            "snippet": "highest = Math.max(highest, height);"
+          },
+          "why": "After a high field, lower ones can come out again, because the land falls behind it. The way still had to go over the high one.",
+          "alternative": "Store the highest field so far with every open field.",
+          "tradeoff": "It is the usual form of this search, but here one number for all of them gives the same result."
+        },
+        {
+          "id": "d8-seen-when-added",
+          "title": "Mark a field when it goes into the heap",
+          "anchor": {
+            "lineStart": 96,
+            "lineEnd": 96,
+            "snippet": "seen[row][column] = true;"
+          },
+          "why": "For the highest field, it does not matter from which side the club comes to a field. The first way there is as good as any other, so no field has to go into the heap twice.",
+          "alternative": "Mark it when it comes out, as in most versions of Dijkstra's algorithm.",
+          "tradeoff": "That is needed when the way to a field adds up costs. Here, it only makes the heap larger."
+        },
+        {
+          "id": "d9-minus-1-for-new",
+          "title": "Store the steps of every field",
+          "anchor": {
+            "lineStart": 105,
+            "lineEnd": 105,
+            "snippet": "const stepsTo = heights.map((row) => row.map(() => -1)); // -1: not reached yet"
+          },
+          "why": "One table holds the number of steps and tells which fields are new. 0 is the number of the first field, so -1 stands for a field without a number.",
+          "alternative": "Go ring by ring, as in approach 1.",
+          "tradeoff": "It needs a list for every ring, and no table of numbers. Both can stop as soon as they find the last field. The code here does not do that."
+        }
+      ]
+    }
+  }
+}

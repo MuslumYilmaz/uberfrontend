@@ -66,10 +66,12 @@ function buildPolarSimulationPayload({ user, input = {} }) {
   const attemptId = readTrimmed(input.attemptId);
   const customerId = readTrimmed(input.customerId) || `cus_sim_${String(user._id)}`;
   const subscriptionId = readTrimmed(input.subscriptionId) || `sub_sim_${String(user._id)}`;
-  const orderId = readTrimmed(input.orderId) || externalId;
   const productId = readTrimmed(input.productId) || null;
   const planId = readTrimmed(input.planId).toLowerCase() || (scenario === 'lifetime' ? 'lifetime' : 'monthly');
-  const amount = readAmount(input.amountCents, scenario === 'lifetime' ? 17900 : 2400);
+  // Lifetime is a single order without a subscription. It keeps one id per account, so a later refund can name it.
+  const isLifetimeOrder = planId === 'lifetime';
+  const orderId = readTrimmed(input.orderId) || (isLifetimeOrder ? `ord_sim_${String(user._id)}` : externalId);
+  const amount = readAmount(input.amountCents, isLifetimeOrder ? 17900 : 2400);
   const tax = readAmount(input.taxCents, 0);
   const now = new Date().toISOString();
 
@@ -123,9 +125,9 @@ function buildPolarSimulationPayload({ user, input = {} }) {
     modified_at: now,
     status: 'paid',
     paid: true,
-    billing_reason: scenario === 'lifetime' ? 'purchase' : 'subscription_create',
+    billing_reason: isLifetimeOrder ? 'purchase' : 'subscription_create',
     checkout_id: null,
-    subscription_id: scenario === 'lifetime' ? null : subscriptionId,
+    subscription_id: isLifetimeOrder ? null : subscriptionId,
     customer_id: customerId,
     customer,
     product_id: productId,

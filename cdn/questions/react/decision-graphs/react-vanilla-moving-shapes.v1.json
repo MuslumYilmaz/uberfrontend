@@ -1,0 +1,145 @@
+{
+  "questionId": "react-vanilla-moving-shapes",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import { cancelFrame, nextFrame, wantsLessMotion } from './clock';\nimport { fishPicture, LONGEST_STEP, NEW_FISH, type Fish, type WaterSize } from './tank';\n\n/** Returns the fish as they are `ms` milliseconds later. The fish that it gets stay as they are. */\nexport function swim(fish: readonly Fish[], water: WaterSize, ms: number): Fish[] {\n  return fish.map((one) => {\n    const [left, speedX] = swimBetween(one.left, one.speedX, water.width - one.width, ms);\n    const [top, speedY] = swimBetween(one.top, one.speedY, water.height - one.height, ms);\n    return { ...one, left, top, speedX, speedY };\n  });\n}\n\n/** One direction alone: a fish that swims between 0 and `end`. Returns its new place and its new speed. */\nfunction swimBetween(place: number, speed: number, end: number, ms: number): [number, number] {\n  if (end <= 0) return [place, speed]; // no room to swim: a hidden tank has no size\n  // The water can have become smaller. Then the fish starts at the new glass.\n  let newPlace = Math.min(place, end) + (speed * ms) / 1000;\n  let newSpeed = speed;\n  while (newPlace < 0 || newPlace > end) {\n    // What the fish has swum too far, it swims back.\n    newPlace = newPlace < 0 ? -newPlace : 2 * end - newPlace;\n    newSpeed = -newSpeed;\n  }\n  return [newPlace, newSpeed];\n}\n\n/** Makes the tank work. The function that it returns ends everything again. */\nexport function setUpTank(tank: HTMLElement, firstFish: Fish[]): () => void {\n  const water = tank.querySelector<HTMLElement>('.water')!;\n  const stopButton = tank.querySelector<HTMLButtonElement>('.stop')!;\n  const goButton = tank.querySelector<HTMLButtonElement>('.go')!;\n  const listeners = new AbortController();\n  const { signal } = listeners;\n\n  let fish: Fish[] = [];\n  const pictures: HTMLElement[] = []; // in the same order as the fish\n  let waitingFrame: number | null = null; // null while the fish stand still\n  let lastTime: number | null = null; // null until the first frame has told us the time\n\n  function show(one: Fish, picture: HTMLElement) {\n    picture.style.transform = `translate(${one.left}px, ${one.top}px) scaleX(${one.speedX < 0 ? -1 : 1})`;\n  }\n\n  function add(one: Fish) {\n    const picture = fishPicture(one);\n    show(one, picture);\n    water.append(picture);\n    pictures.push(picture);\n    fish = [...fish, one];\n  }\n\n  function runFrame(time: number) {\n    const ms = lastTime === null ? 0 : Math.min(time - lastTime, LONGEST_STEP);\n    lastTime = time;\n    fish = swim(fish, { width: water.clientWidth, height: water.clientHeight }, ms);\n    fish.forEach((one, index) => show(one, pictures[index]));\n    waitingFrame = nextFrame(runFrame);\n  }\n\n  function go() {\n    if (waitingFrame !== null) return;\n    lastTime = null;\n    waitingFrame = nextFrame(runFrame);\n  }\n\n  function stop() {\n    if (waitingFrame !== null) cancelFrame(waitingFrame);\n    waitingFrame = null;\n  }\n\n  function addAtPointer(event: MouseEvent) {\n    const glass = water.getBoundingClientRect();\n    const left = event.clientX - glass.left - NEW_FISH.width / 2;\n    const top = event.clientY - glass.top - NEW_FISH.height / 2;\n    add({\n      ...NEW_FISH,\n      left: Math.max(0, Math.min(left, glass.width - NEW_FISH.width)),\n      top: Math.max(0, Math.min(top, glass.height - NEW_FISH.height)),\n    });\n  }\n\n  firstFish.forEach(add);\n  if (!wantsLessMotion()) go();\n  stopButton.addEventListener('click', stop, { signal });\n  goButton.addEventListener('click', go, { signal });\n  water.addEventListener('click', addAtPointer, { signal });\n\n  return () => {\n    stop();\n    listeners.abort();\n  };\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-direction",
+          "title": "One direction at a time",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "function swimBetween(place: number, speed: number, end: number, ms: number): [number, number] {"
+          },
+          "why": "Left and right have nothing to do with up and down. So one function works out one direction, and `swim` calls it twice for each fish. A mistake in it can only be made once.",
+          "alternative": "Four `if` blocks in `swim`, one for each side of the water.",
+          "tradeoff": "You see all four sides at a glance. But it is the same rule four times, and the fourth one is easily forgotten or copied with a wrong sign."
+        },
+        {
+          "id": "n2-end",
+          "title": "The width of the fish is a part of the edge",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "const [left, speedX] = swimBetween(one.left, one.speedX, water.width - one.width, ms);"
+          },
+          "why": "The place is the left edge of the fish. The right edge touches the glass when the left one is at `water.width - one.width`. With this number as the end, the turn does not have to know how large the fish is.",
+          "alternative": "Keep the middle of the fish as its place.",
+          "tradeoff": "Then both sides look alike, with half a fish on each of them, and a click needs no subtraction. But every fish has to be moved by half its size when it is drawn."
+        },
+        {
+          "id": "n3-smaller-water",
+          "title": "A fish outside starts at the new glass",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "let newPlace = Math.min(place, end) + (speed * ms) / 1000;"
+          },
+          "why": "When the water gets smaller, a fish can be far outside. `Math.min` puts it at the glass first, and from there it swims back.",
+          "alternative": "Leave it out. The loop below brings such a fish back inside too.",
+          "tradeoff": "This is a call less. But the way outside is then turned round as well, so the fish comes back somewhere in the middle of the water."
+        },
+        {
+          "id": "n4-turn",
+          "title": "The part behind the glass is swum back",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "newPlace = newPlace < 0 ? -newPlace : 2 * end - newPlace;"
+          },
+          "why": "First the fish swims the whole way, and then the part that is too far is turned round. So it never loses a pixel at the glass, and one long step ends where many short ones end.",
+          "alternative": "Put the fish at the glass, and let it swim back with the next frame.",
+          "tradeoff": "This is easier to read, and with short steps nobody sees a difference. But the places then depend on how many frames there were, and a test with a long time gives another result."
+        },
+        {
+          "id": "n5-while",
+          "title": "A loop for more than one turn",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "while (newPlace < 0 || newPlace > end) {"
+          },
+          "why": "After a long time, a fish that has turned round on the right can be too far on the left. The loop goes on until it is inside. The line above the place is for a hidden tank. Its water has no width, so `end` is below 0, and without this line the loop would never end.",
+          "alternative": "The remainder `%`, as in the second approach.",
+          "tradeoff": "It needs no loop, whatever the time is. But the reader has to think in laps, and negative numbers need one more step."
+        },
+        {
+          "id": "n6-transform",
+          "title": "Move first, then turn the picture round",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "picture.style.transform = `translate(${one.left}px, ${one.top}px) scaleX(${one.speedX < 0 ? -1 : 1})`;"
+          },
+          "why": "One line holds the place and the direction. `scaleX(-1)` turns the picture round its own middle, so it stays in its place. A `transform` does not change the layout of the page.",
+          "alternative": "Write the place to `left` and `top`, and turn the picture round with a class.",
+          "tradeoff": "Many people read this more easily, and the class can have a transition. But the browser works out the layout again in every frame."
+        },
+        {
+          "id": "n7-first-frame",
+          "title": "The first frame has no step",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "const ms = lastTime === null ? 0 : Math.min(time - lastTime, LONGEST_STEP);"
+          },
+          "why": "Nobody knows the time before the first frame, so its step is 0. After that, a step is the time between two frames, but never more than 100 ms.",
+          "alternative": "Set `lastTime` to `performance.now()` when the loop starts.",
+          "tradeoff": "In the browser this works too, because both use the same clock. But the first frame can carry a time that is a little earlier, and then the step is negative. And a test that sends its own frames has another clock."
+        },
+        {
+          "id": "n8-size",
+          "title": "Read the size of the water in every frame",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "fish = swim(fish, { width: water.clientWidth, height: water.clientHeight }, ms);"
+          },
+          "why": "The next step always uses the size of this moment, whatever has changed it. Nobody has to be told about the change.",
+          "alternative": "Keep the size in a variable, and let a `ResizeObserver` change it.",
+          "tradeoff": "Then a frame reads nothing from the page, which helps when other code changes the layout all the time. But it is one more thing to start and to end."
+        },
+        {
+          "id": "n9-waiting-frame",
+          "title": "The number of the frame says whether the loop runs",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "if (waitingFrame !== null) return;"
+          },
+          "why": "While the fish swim, one frame waits, and `waitingFrame` is its number. A second press on `Go` finds it and does nothing.",
+          "alternative": "A variable `isSwimming` beside the number.",
+          "tradeoff": "Its name says more. But two variables have to change together, and a `Stop` that changes only one of them leaves a frame behind."
+        },
+        {
+          "id": "n10-pointer",
+          "title": "The place in the water comes from two numbers",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 73,
+            "snippet": "const left = event.clientX - glass.left - NEW_FISH.width / 2;"
+          },
+          "why": "`clientX` and the box of the water both count from the window. Their difference is the place in the water, whatever is under the pointer.",
+          "alternative": "`event.offsetX`, with `pointer-events: none` on the pictures.",
+          "tradeoff": "It is shorter, and it works in the browser as long as this style is there. Without it, a click on a fish gives the place in the fish."
+        },
+        {
+          "id": "n11-signal",
+          "title": "One signal removes all listeners",
+          "anchor": {
+            "lineStart": 90,
+            "lineEnd": 90,
+            "snippet": "listeners.abort();"
+          },
+          "why": "Every listener got the same `signal`. One call removes them all, also one that somebody adds later.",
+          "alternative": "One `removeEventListener` for each listener.",
+          "tradeoff": "This works in very old browsers too. But each line needs exactly the function that was added, and a forgotten line shows no error."
+        }
+      ]
+    }
+  }
+}

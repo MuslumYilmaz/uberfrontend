@@ -3611,6 +3611,184 @@
           ]
         }
       ]
+    },
+    "help-center-publishing": {
+      "assertions": [
+        {
+          "id": "pages-are-made-at-publish",
+          "target": "visible",
+          "require": [
+            "made once, not once per reader",
+            "is a black box behind its contract"
+          ]
+        },
+        {
+          "id": "renewal-rule",
+          "target": "visible",
+          "require": [
+            "notes which texts each page uses",
+            "renews the pages that used this text before, and the pages that use it now",
+            "5 \\+ 2 = 7"
+          ]
+        },
+        {
+          "id": "store-before-purge",
+          "target": "visible",
+          "require": [
+            "Store the new files first, then purge the copies at the edge",
+            "A second purge at 08:12:10"
+          ]
+        },
+        {
+          "id": "late-job-cannot-win",
+          "target": "all",
+          "require": [
+            "Publishes commit one after another",
+            "PageStore refuses a lower number",
+            "newer-page-exists"
+          ]
+        },
+        {
+          "id": "two-lifetimes",
+          "target": "all",
+          "require": [
+            "Nobody can purge a phone",
+            "CDN-Cache-Control: max-age=300",
+            "one purge covers them all"
+          ]
+        },
+        {
+          "id": "addresses-hold-the-id",
+          "target": "visible",
+          "require": [
+            "The address holds the id of the article",
+            "301 to the right words, with no-cache"
+          ]
+        },
+        {
+          "id": "missing-language",
+          "target": "visible",
+          "require": [
+            "shows the English article and says so",
+            "the borrowed text lang=\"en\""
+          ]
+        },
+        {
+          "id": "one-language-fails",
+          "target": "visible",
+          "require": [
+            "the Polish build fails",
+            "temporary redirect to the English page"
+          ]
+        },
+        {
+          "id": "blocks-not-html",
+          "target": "visible",
+          "require": [
+            "never HTML",
+            "escapes the text"
+          ]
+        },
+        {
+          "id": "approval-per-version",
+          "target": "visible",
+          "require": [
+            "An approval counts for one version"
+          ]
+        },
+        {
+          "id": "no-timed-expiry",
+          "target": "visible",
+          "require": [
+            "Rejected alternative: copies that expire after a minute"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "help-center-publishing-contract",
+          "name": "Lang",
+          "requiredLiterals": [
+            "en",
+            "de",
+            "fr",
+            "es",
+            "pl"
+          ]
+        },
+        {
+          "group": "help-center-publishing-contract",
+          "name": "Inline",
+          "requiredLiterals": [
+            "text",
+            "article",
+            "web"
+          ]
+        },
+        {
+          "group": "help-center-publishing-contract",
+          "name": "Block",
+          "requiredLiterals": [
+            "section",
+            "paragraph",
+            "warning",
+            "steps",
+            "image"
+          ]
+        },
+        {
+          "group": "help-center-publishing-contract",
+          "name": "ArticleVersion",
+          "requiredMembers": [
+            "articleId",
+            "topicIds",
+            "lang",
+            "version",
+            "title",
+            "blocks",
+            "basedOnEnglish",
+            "translationsNeedThis",
+            "savedBy",
+            "savedAt",
+            "approvedBy"
+          ]
+        },
+        {
+          "group": "help-center-publishing-contract",
+          "name": "StoredEntry",
+          "requiredLiterals": [
+            "page",
+            "redirect",
+            "gone"
+          ]
+        },
+        {
+          "group": "help-center-publishing-contract",
+          "name": "PublishReply",
+          "requiredLiterals": [
+            "accepted",
+            "not-approved",
+            "changed-meanwhile"
+          ]
+        },
+        {
+          "group": "help-center-publishing-contract",
+          "name": "WriterApi",
+          "requiredMembers": [
+            "save",
+            "approve",
+            "publish",
+            "takeAway"
+          ]
+        },
+        {
+          "group": "help-center-publishing-contract",
+          "name": "PageStore",
+          "requiredMembers": [
+            "put"
+          ]
+        }
+      ]
     }
   }
 }

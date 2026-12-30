@@ -1,0 +1,259 @@
+{
+  "questionId": "js-closing-order-and-rest-days",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// The table `lowest` for the first example. A row is the stop on the left, a column the stop on the right.\n//            School   Museum   Airport\n// Harbour        30      100       280\n// Market                  60       220\n// School                           120\nfunction closingOrder(stops) {\n  // lowest[left][right]: the lowest sum for all stops between these two, while both of them are open\n  const lowest = stops.map(() => stops.map(() => 0));\n  // closesLast[left][right]: which stop between these two closes last\n  const closesLast = stops.map(() => stops.map(() => 0));\n  for (let length = 2; length < stops.length; length += 1) {\n    for (let left = 0; left + length < stops.length; left += 1) {\n      const right = left + length;\n      const distance = stops[right].km - stops[left].km;\n      lowest[left][right] = Infinity;\n      for (let last = left + 1; last < right; last += 1) {\n        const sum = lowest[left][last] + lowest[last][right] + stops[last].passengers * distance;\n        if (sum < lowest[left][right]) {\n          lowest[left][right] = sum;\n          closesLast[left][right] = last;\n        }\n      }\n    }\n  }\n\n  const order = [];\n  const addPiece = (left, right) => {\n    if (right - left < 2) return; // no stop between them\n    const last = closesLast[left][right];\n    addPiece(left, last);\n    addPiece(last, right);\n    order.push(stops[last].name);\n  };\n  addPiece(0, stops.length - 1);\n  return order;\n}\n\nfunction daysToPlay(coins, rest) {\n  // best[day]: the largest sum for the days from 1 to day. best[0] is 0: a plan without any day.\n  const best = [0];\n  for (let day = 1; day <= coins.length; day += 1) {\n    const before = Math.max(0, day - 1 - rest); // the last day that leaves enough rest\n    best[day] = Math.max(best[day - 1], best[before] + coins[day - 1]);\n  }\n\n  const days = [];\n  let day = coins.length;\n  while (day > 0) {\n    if (best[day] === best[day - 1]) {\n      day -= 1; // the sum is the same without this day, so it stays free\n    } else {\n      days.push(day);\n      day -= 1 + rest;\n    }\n  }\n  return days.reverse();\n}\n\nconst city = { closingOrder, daysToPlay };\nexport default city;\n",
+      "nodes": [
+        {
+          "id": "d1-one-cell-per-piece",
+          "title": "Give every piece a cell",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "const lowest = stops.map(() => stops.map(() => 0));"
+          },
+          "why": "The best plan for a piece depends only on its two open ends. So one number for each pair of ends is enough, and no piece is worked out twice.",
+          "alternative": "Keep the results in a Map with a text such as 2-7 as the key.",
+          "tradeoff": "It stores only the pieces that you ask for, but it builds a text each time, and that is slower."
+        },
+        {
+          "id": "d2-remember-the-winner",
+          "title": "Write down which stop won",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "const closesLast = stops.map(() => stops.map(() => 0));"
+          },
+          "why": "The function has to return an order, and a lowest sum alone does not tell it. With the winner of every piece, the order can be read from the table.",
+          "alternative": "Keep the whole order for every piece.",
+          "tradeoff": "Nothing has to be read back at the end, but the lists together hold many more entries than the table."
+        },
+        {
+          "id": "d3-short-pieces-first",
+          "title": "Go from short pieces to long ones",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "for (let length = 2; length < stops.length; length += 1) {"
+          },
+          "why": "Every piece needs two shorter ones. When the lengths grow, both are ready before they are read. A piece of length 1 has no stop in between and stays 0.",
+          "alternative": "Let the left end go from right to left, and the right end from left to right.",
+          "tradeoff": "You do not have to think about lengths, but the reader has to see why every cell is ready in time."
+        },
+        {
+          "id": "d4-the-whole-way",
+          "title": "Take the distance between the two ends",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "const distance = stops[right].km - stops[left].km;"
+          },
+          "why": "When the last stop of the piece closes, all others in it are closed already. So the distance is the same for every stop that is tried, and it can be worked out once.",
+          "alternative": "Take the distance between the direct neighbours of the stop.",
+          "tradeoff": "This is right only for a piece with a single stop. In every longer piece, at least one direct neighbour is closed by then."
+        },
+        {
+          "id": "d5-try-each-as-the-last",
+          "title": "Try every stop as the last one",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "for (let last = left + 1; last < right; last += 1) {"
+          },
+          "why": "No simple rule names the right stop: neither the fewest passengers nor the middle of the line is always best. Trying all of them is safe, and the sums of the two sides are already in the table.",
+          "alternative": "Take the stop with the fewest passengers as the last one.",
+          "tradeoff": "It is much faster, but it is wrong for many lines, because the place of the stop counts too."
+        },
+        {
+          "id": "d6-add-the-two-sides",
+          "title": "Add both sides and the last week",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const sum = lowest[left][last] + lowest[last][right] + stops[last].passengers * distance;"
+          },
+          "why": "The last stop is open during all other weeks. So it is an end for both sides, and what happens on one side never changes the other side.",
+          "alternative": "Ask which stop closes first, and add the sums of its two sides.",
+          "tradeoff": "It sounds more natural, but after the first week both sides are connected, and the sum is wrong."
+        },
+        {
+          "id": "d7-last-stop-at-the-end",
+          "title": "Write the last stop behind both sides",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "order.push(stops[last].name);"
+          },
+          "why": "All other stops of the piece have to close before this one. In which order the two sides come does not matter, because they do not change each other.",
+          "alternative": "Write the last stop first, and turn the whole list around at the end.",
+          "tradeoff": "It works too, but the list is in the wrong order until the last step."
+        },
+        {
+          "id": "d8-no-day-before-day-1",
+          "title": "Stop at the plan without a day",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "const before = Math.max(0, day - 1 - rest); // the last day that leaves enough rest"
+          },
+          "why": "For the first days there is nothing in front of the days of rest. Then the sum begins with best[0], which is 0. A very long rest needs no code of its own.",
+          "alternative": "Check with an if whether the number is below 0.",
+          "tradeoff": "It says the same in more lines, but some readers find it clearer."
+        },
+        {
+          "id": "d9-two-choices",
+          "title": "Compare two sums for every day",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 43,
+            "snippet": "best[day] = Math.max(best[day - 1], best[before] + coins[day - 1]);"
+          },
+          "why": "A day is free or it is a day of playing. Both sums are known already, so every day takes the same small number of steps, however long the rest is.",
+          "alternative": "Look at all earlier days on which the musician could have played last.",
+          "tradeoff": "It gives the same sums, but for 200,000 days it reads about 20 billion of them."
+        },
+        {
+          "id": "d10-equal-sums-stay-free",
+          "title": "Leave a day free when nothing changes",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "if (best[day] === best[day - 1]) {"
+          },
+          "why": "The day is needed only when the sum without it is smaller. This rule leaves out days with 0 coins, and it also leads to the fewest days.",
+          "alternative": "Store the number of days for every sum, and compare it too.",
+          "tradeoff": "It needs a second list, but nobody has to think about why the plan has the fewest days."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function closingOrder(stops) {\n  const plans = new Map(); // 'left-right' -> the best plan for the stops between these two\n  const planFor = (left, right) => {\n    if (right - left < 2) return { sum: 0, order: [] }; // no stop between them\n    const key = `${left}-${right}`;\n    const known = plans.get(key);\n    if (known) return known;\n\n    const distance = stops[right].km - stops[left].km;\n    let sum = Infinity;\n    let last = left + 1; // the stop between them that closes last in the best plan\n    for (let stop = left + 1; stop < right; stop += 1) {\n      const total = planFor(left, stop).sum + planFor(stop, right).sum + stops[stop].passengers * distance;\n      if (total < sum) {\n        sum = total;\n        last = stop;\n      }\n    }\n    const order = [...planFor(left, last).order, ...planFor(last, right).order, stops[last].name];\n    const plan = { sum, order };\n    plans.set(key, plan);\n    return plan;\n  };\n  return planFor(0, stops.length - 1).order;\n}\n\nfunction daysToPlay(coins, rest) {\n  const nothing = { coins: 0, days: 0, first: 0, next: null };\n  // plans[position]: the best plan for the days from this position to the end of the list\n  const plans = Array(coins.length + 1).fill(nothing);\n  for (let position = coins.length - 1; position >= 0; position -= 1) {\n    const free = plans[position + 1];\n    const next = plans[Math.min(coins.length, position + 1 + rest)];\n    const played = { coins: coins[position] + next.coins, days: 1 + next.days, first: position + 1, next };\n    const isBetter = played.coins > free.coins || (played.coins === free.coins && played.days < free.days);\n    plans[position] = isBetter ? played : free;\n  }\n\n  const days = [];\n  for (let plan = plans[0]; plan.next; plan = plan.next) days.push(plan.first);\n  return days;\n}\n\nconst city = { closingOrder, daysToPlay };\nexport default city;\n",
+      "nodes": [
+        {
+          "id": "d1-memory-for-one-line",
+          "title": "Begin every call with an empty memory",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const plans = new Map(); // 'left-right' -> the best plan for the stops between these two"
+          },
+          "why": "A key such as 2-7 means two places in this one line. In another line, other stops have these places.",
+          "alternative": "Create the Map once, outside of the function.",
+          "tradeoff": "It saves nothing here, and the second line gets answers that belong to the first one."
+        },
+        {
+          "id": "d2-piece-without-a-stop",
+          "title": "End with the piece that has no stop",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "if (right - left < 2) return { sum: 0, order: [] }; // no stop between them"
+          },
+          "why": "Two neighbours have no stop between them. Nothing has to close there, so the sum is 0 and the order is empty. Without this check, the calls would never end.",
+          "alternative": "End with the piece that has one stop.",
+          "tradeoff": "Every longer piece still asks for a side without a stop, so you need this check as well."
+        },
+        {
+          "id": "d3-a-key-with-both-ends",
+          "title": "Put both ends into the key",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "const key = `${left}-${right}`;"
+          },
+          "why": "The two positions name a piece, and no other piece has the same two. The kilometres would not do, because two stops can have the same place. The names would not do either, because two joined names can look like two others.",
+          "alternative": "Use the number left * stops.length + right.",
+          "tradeoff": "A number is faster than a text, but the reader has to see that no two pieces get the same number."
+        },
+        {
+          "id": "d4-ask-the-memory-first",
+          "title": "Look into the memory first",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "if (known) return known;"
+          },
+          "why": "Without this check, the function works out the same pieces again and again. With each extra stop, it takes three times as long. A plan is an object, so it is never taken for a missing one.",
+          "alternative": "Store only the sum, and check with has.",
+          "tradeoff": "It needs less memory, but a check such as if (sum) is then wrong for a sum of 0."
+        },
+        {
+          "id": "d5-only-a-lower-sum",
+          "title": "Begin with Infinity",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "let sum = Infinity;"
+          },
+          "why": "Every real sum is lower, so the first stop that is tried always wins against it. A sum of 0 needs no care either.",
+          "alternative": "Begin with a large number such as 1,000,000,000.",
+          "tradeoff": "It looks harmless, but the sums on a long line can be larger, and then no stop is ever taken."
+        },
+        {
+          "id": "d6-join-the-winners-only",
+          "title": "Join the lists for the best stop only",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "const order = [...planFor(left, last).order, ...planFor(last, right).order, stops[last].name];"
+          },
+          "why": "The lists are copied once for every piece, after the loop. Both calls take their plan from the memory, so they cost almost nothing.",
+          "alternative": "Build a list for every stop that is tried.",
+          "tradeoff": "The code gets shorter, but most of these lists are thrown away, and a long line takes about twice as long."
+        },
+        {
+          "id": "d7-the-empty-plan",
+          "title": "Make the empty plan an object",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "const nothing = { coins: 0, days: 0, first: 0, next: null };"
+          },
+          "why": "With it, every place of the list holds a plan, also the one behind the last day. No step has to ask whether there is a plan.",
+          "alternative": "Use null for no plan.",
+          "tradeoff": "It needs no extra object, but every read of a sum then needs a check first."
+        },
+        {
+          "id": "d8-from-the-last-day",
+          "title": "Begin with the last day",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "for (let position = coins.length - 1; position >= 0; position -= 1) {"
+          },
+          "why": "The best plan from a day on needs the plans of later days. In this direction they are ready, and at the end the first plan is the answer.",
+          "alternative": "Let the function call itself for the days after this one.",
+          "tradeoff": "It is close to the rule, but it calls itself once for every day, and 200,000 open calls are too many for JavaScript."
+        },
+        {
+          "id": "d9-point-to-the-next-plan",
+          "title": "Point to the next plan",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "const played = { coins: coins[position] + next.coins, days: 1 + next.days, first: position + 1, next };"
+          },
+          "why": "The new plan keeps only its first day and a link to the plan after the days of rest. Nothing is copied, so every day takes the same time.",
+          "alternative": "Copy the days of the next plan into a new list.",
+          "tradeoff": "The list is ready to return, but with a short rest and 200,000 days, more than a billion numbers are copied."
+        },
+        {
+          "id": "d10-two-steps-to-compare",
+          "title": "Compare the sums, then the days",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "const isBetter = played.coins > free.coins || (played.coins === free.coins && played.days < free.days);"
+          },
+          "why": "This is the rule of the page: the larger sum wins, and with equal sums the plan with fewer days. A day without coins never wins, because it makes the plan one day longer.",
+          "alternative": "Compare only the sums, and leave the day free when they are equal.",
+          "tradeoff": "It is shorter and it gives the fewest days too, but you have to be able to say why."
+        }
+      ]
+    }
+  }
+}

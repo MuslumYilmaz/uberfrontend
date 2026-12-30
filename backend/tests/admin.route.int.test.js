@@ -331,6 +331,22 @@ describe('Admin billing simulator', () => {
     expect(String(simulatedEvent.userId)).toBe(String(user._id));
   });
 
+  test('scenarios without ids are about the same LemonSqueezy subscription', async () => {
+    const admin = await User.create({ email: 'admin-ids@example.com', username: 'admin_ids', passwordHash: 'hash', role: 'admin' });
+    const user = await User.create({ email: 'subscriber-ids@example.com', username: 'subscriber_ids', passwordHash: 'hash' });
+    const simulate = (scenario, input = {}) => request(app)
+      .post('/api/admin/billing/simulate/lemonsqueezy')
+      .set('Authorization', authHeader(admin._id))
+      .send({ userId: String(user._id), scenario, ...input });
+
+    const activate = await simulate('activate', { validUntil: daysFromNowIso(30) });
+    expect(activate.body.user.entitlements.pro.status).toBe('active');
+    const cancel = await simulate('cancel');
+    expect(cancel.body.user.entitlements.pro.status).toBe('cancelled');
+    const refund = await simulate('refund');
+    expect(refund.body.user.entitlements.pro.status).toBe('none');
+  });
+
   test('rejects invalid simulator input with supported scenarios', async () => {
     const admin = await User.create({
       email: 'admin2@example.com',

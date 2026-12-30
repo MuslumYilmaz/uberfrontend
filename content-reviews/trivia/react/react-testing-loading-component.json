@@ -1,0 +1,159 @@
+{
+  "contentId": "react-testing-loading-component",
+  "tech": "react",
+  "query": "test a react component with an api call",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true
+  },
+  "competitors": [
+    {
+      "label": "Testing Library: React Testing Library example",
+      "url": "https://testing-library.com/docs/react-testing-library/example-intro",
+      "category": "canonical_docs",
+      "selectionReason": "The full example in the documentation of the library, and the first result for a component that loads data. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its example replaces the network with MSW and also tests an answer with a server error, which our page only shows for fetch, so realWorldUseCases stays a tie. As far as the search shows it, the example has no test for the waiting state or for an answer that comes too late. Our page has both, a table with the test that turns red for each mistake, and tests that stay green with a bug inside.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "A green test shows little until you have seen it fail",
+          "Each change was made alone, and all four tests were run.",
+          "The name of the test says what is broken for the user."
+        ],
+        "followUpConfusion": [
+          "If every fake answers at once, no test sees a late answer.",
+          "A promise always counts as true.",
+          "Each of these tests is green for the wrong reason:"
+        ]
+      },
+      "theirStrengths": [
+        "A complete file with a fake network, a test for the data and one for a server error.",
+        "The primary source for the queries and for the setup of the library."
+      ],
+      "theirGaps": [
+        "The parts that the search shows have no test for the waiting state or for a late answer.",
+        "No short answer that a candidate can say aloud."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A button loads a text from an address. MSW answers, and one test lets the server fail."
+        ],
+        "actionableExamples": [
+          "One complete test file with the steps arrange, act and assert. The search shows no failing test."
+        ],
+        "followUpConfusion": [
+          "Explains the setup of the fake server. Other pages of the site cover the queries and fake timers."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add the same four tests with MSW as a download or a coding exercise, since the documentation shows the fake network in code and our page links to another page for it."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Frontend Testing Interview Questions for Freshers",
+      "url": "https://www.greatfrontend.com/blog/frontend-testing-interview-questions-for-freshers",
+      "category": "interview_prep",
+      "selectionReason": "A list of 30 questions on testing with answers on React Testing Library, the queries and fakes. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "theirs"
+      },
+      "winReason": "The list answers far more questions, from unit tests to coverage, CI and accessibility, so followUpConfusion goes to the list. As far as the search shows it, it explains the queries and fakes in words. Our page follows one component through four tests, breaks it on purpose, and says in which order to write tests when time is short.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "This component shows which pharmacy is open tonight.",
+          "A user can choose South while the answer for North is still on its way."
+        ],
+        "actionableExamples": [
+          "Say what you replace, and name the tests before you write them.",
+          "Break the component once and show that a test turns red."
+        ]
+      },
+      "theirStrengths": [
+        "Thirty short answers for beginners, also on end-to-end tests, coverage, CI and accessibility.",
+        "Says clearly to replace the network and not the own functions, so that the real code for loading runs."
+      ],
+      "theirGaps": [
+        "The parts that the search shows have no component with its tests.",
+        "They do not show a test that stays green although the component has a bug."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "General questions without one app or component that goes through all of them."
+        ],
+        "actionableExamples": [
+          "Short answers in words, for example what getBy returns and that it throws at once."
+        ],
+        "followUpConfusion": [
+          "Thirty questions with answers: unit, integration and end-to-end tests, fakes, async tests, coverage, CI and accessibility."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a follow-up on where component tests run in CI and how they differ from end-to-end tests, since the list of GreatFrontEnd answers both."
+        ]
+      }
+    },
+    {
+      "label": "web.dev: Component testing in practice",
+      "url": "https://web.dev/learn/testing/get-started/component-testing",
+      "category": "tutorial_reference",
+      "selectionReason": "A lesson of a testing course with a React component that loads data, Vitest and a fake fetch. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "It explains why a fake fetch leaks into other tests and why a test that only checks rendering can do harm, so followUpConfusion stays a tie. As far as the search shows it, it tests only that data appears. Our page also tests a failure, a choice of the user and a late answer, and compares three kinds of fakes.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A user can choose South while the answer for North is still on its way.",
+          "You also want to test your own code around the request"
+        ],
+        "actionableExamples": [
+          "We put mistakes into api.js and ran the tests with each kind of fake.",
+          "Remove `try` and `catch`"
+        ]
+      },
+      "theirStrengths": [
+        "Explains how a fake that is not removed changes the next test.",
+        "Warns that a test which only checks that a component renders can mislead later readers."
+      ],
+      "theirGaps": [
+        "The parts that the search shows have no test for a request that fails.",
+        "Nothing on an answer that arrives after a newer one."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "One component that loads a list and shows it. The user does nothing in it."
+        ],
+        "actionableExamples": [
+          "The setup of Vitest with jsdom, a fake fetch and one test that waits for the data."
+        ],
+        "followUpConfusion": [
+          "Says that a fake fetch must be removed after each test, and that a rendering test alone is not enough."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one sentence on why a fake fetch must be removed after each test, since web.dev explains it and our page only shows the line of code."
+        ]
+      }
+    }
+  ]
+}

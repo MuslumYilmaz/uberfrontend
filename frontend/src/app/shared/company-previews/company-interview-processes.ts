@@ -7431,6 +7431,732 @@ const CISCO_BLOG_RECRUITER: InterviewProcessSource = {
   date: '2026-12',
 };
 
+// EPAM: accounts of interviews from 2022 on, checked on 29 December 2026. F = read in full, X = seen as an extract in search
+// results. A `#place-YYYY-MM` part is our own label: one address holds several reviews, and the label keeps the accounts apart.
+// Addresses that hold a name or a handle are shortened (medium.com/p/<id>) or replaced by the role page of the same review.
+const EPAM_ASTANA_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.fr/Entretien/EPAM-Systems-Entretien-E15544-RVW104005660.htm',
+  kind: 'report',
+  date: '2026-05',
+  role: 'Frontend Developer',
+  location: 'Kazakhstan',
+  outcome: 'declined offer',
+}; // X
+const EPAM_ATHENS_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.it/Colloquio/EPAM-Systems-Colloquio-E15544-RVW103269511.htm',
+  kind: 'report',
+  date: '2026-03',
+  role: 'Senior JavaScript Developer',
+  location: 'Greece',
+}; // X
+const EPAM_SENIOR_A3_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/3d86d3b2e29a',
+  kind: 'report',
+  date: '2026-02',
+  role: 'Frontend Developer, Senior Software Engineer (A3)',
+}; // X; reached the talk about the offer
+const EPAM_CHENNAI_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://static.glassdoor.com.br/Interview/EPAM-Systems-Senior-Javascript-Developer-Interview-Questions-EI_IE15544.0,12_KO13,40.htm',
+  kind: 'report',
+  date: '2026-02',
+  role: 'Senior JavaScript Developer',
+  location: 'India',
+}; // X
+const EPAM_NEW_DELHI_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com.au/Interview/EPAM-Systems-React-Developer-Interview-Questions-EI_IE15544.0,12_KO13,28.htm',
+  kind: 'report',
+  date: '2026-02',
+  role: 'React Developer',
+  location: 'India',
+  outcome: 'no offer',
+}; // X; length of the call only, because the extracts disagree on its questions
+const EPAM_PUNE_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.es/Entrevista/EPAM-Systems-Entrevista-E15544-RVW102341407.htm',
+  kind: 'report',
+  date: '2026-01',
+  role: 'Senior Software Engineer, frontend',
+  location: 'India',
+}; // X
+const EPAM_MEDELLIN_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Javascript-Developer-Interview-Questions-EI_IE15544.0,12_KO13,33.htm',
+  kind: 'report',
+  date: '2025-12',
+  role: 'JavaScript Developer',
+  location: 'Colombia',
+}; // X
+// The algorithm test and the hour and a half of late 2025: same page as the account above, place unclear (Mexico or Colombia).
+// It may be the same person, so it keeps the same address and counts once.
+const EPAM_JAVASCRIPT_LATE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Javascript-Developer-Interview-Questions-EI_IE15544.0,12_KO13,33.htm',
+  kind: 'report',
+  date: '2025-12',
+  role: 'JavaScript Developer',
+}; // X
+const EPAM_SPANISH_REVIEW_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.es/Entrevista/EPAM-Systems-Entrevista-E15544-RVW101418916.htm',
+  kind: 'report',
+  date: '2025-12',
+  role: 'Frontend role',
+}; // X; order of the interview only
+const EPAM_HYDERABAD_GRADUATE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8593653/',
+  kind: 'report',
+  date: '2025-11',
+  role: 'Junior Software Engineer (Java and React), graduate',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // F
+const EPAM_TBILISI_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.fr/Entretien/EPAM-Systems-Entretien-E15544-RVW102268118.htm',
+  kind: 'report',
+  date: '2025-11',
+  role: 'Senior Frontend Developer',
+  location: 'Georgia',
+  outcome: 'no offer',
+}; // X
+const EPAM_ANGULAR_APPLICANT_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-US-Interview-Questions-EI_IE15544.0,12_IL.13,15_IN1.htm',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Front End Developer, applied for Angular',
+}; // X; the place is unclear, probably Cyprus
+const EPAM_MEXICO_CITY_FRONTEND_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.in/Interview/EPAM-Systems-Senior-Frontend-Engineer-Interview-Questions-EI_IE15544.0,12_KO13,37.htm',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Senior Frontend Engineer',
+  location: 'Mexico',
+  outcome: 'no offer',
+}; // X
+const EPAM_MEXICO_CITY_SOFTWARE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Mexico-City-Interview-Questions-EI_IE15544.0,12_IL.13,24_IM1176.htm',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Senior Software Developer',
+  location: 'Mexico',
+}; // X
+const EPAM_BANGALORE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Frontend-Developer-Interview-Questions-EI_IE15544.0,12_KO13,31.htm',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Frontend Developer',
+  location: 'India',
+  outcome: 'no offer',
+}; // X
+const EPAM_WROCLAW_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Interview-RVW99455716.htm',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Junior Front End Developer, Angular',
+  location: 'Poland',
+  outcome: 'no offer',
+}; // X
+const EPAM_CHENNAI_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.fr/Entretien/EPAM-Systems-Entretien-E15544-RVW98815261.htm',
+  kind: 'report',
+  date: '2025-07',
+  role: 'Senior Front End Developer',
+  location: 'India',
+  outcome: 'no offer',
+}; // X
+const EPAM_V8_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.es/Entrevista/EPAM-Systems-Entrevista-E15544-RVW95928774.htm',
+  kind: 'report',
+  date: '2025-03',
+}; // X; neither job nor place is shown
+const EPAM_NICOSIA_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,32.htm#nicosia-2025-03',
+  kind: 'report',
+  date: '2025-03',
+  role: 'Front End Developer',
+  location: 'Cyprus',
+}; // X
+const EPAM_HYDERABAD_ANGULAR_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,32.htm#hyderabad-2025-02',
+  kind: 'report',
+  date: '2025-02',
+  role: 'Front End Developer',
+  location: 'India',
+  outcome: 'declined offer',
+}; // X
+const EPAM_GDANSK_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,32.htm#gdansk-2025-01',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Front End Developer',
+  location: 'Poland',
+}; // X; the first call only
+const EPAM_CAMPUS_HIRE_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6280080/',
+  kind: 'report',
+  date: '2024-11',
+  role: 'Campus hire',
+}; // F
+const EPAM_REACT_NATIVE_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/1e3693b275f9',
+  kind: 'report',
+  date: '2024-10',
+  role: 'React Native Developer',
+}; // X
+const EPAM_SENIOR_JUNE_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Senior-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,39.htm#senior-2024-06',
+  kind: 'report',
+  date: '2024-06',
+  role: 'Senior Front End Developer',
+  outcome: 'no offer',
+}; // X; order of the interview only
+const EPAM_TBILISI_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Senior-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,39.htm#tbilisi-2024-05',
+  kind: 'report',
+  date: '2024-05',
+  role: 'Senior Front End Developer',
+  location: 'Georgia',
+  outcome: 'accepted offer',
+}; // X
+const EPAM_HYDERABAD_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,32.htm#hyderabad-2024-04',
+  kind: 'report',
+  date: '2024-04',
+  role: 'Front End Developer',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // X
+const EPAM_PUNE_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Senior-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,39.htm#pune-2023-10',
+  kind: 'report',
+  date: '2023-10',
+  role: 'Senior Front End Developer',
+  location: 'India',
+}; // X
+const EPAM_HYDERABAD_A3_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/3890968/#comment-2023-09-02',
+  kind: 'report',
+  date: '2023-09',
+  role: 'Senior Software Engineer (A3), JavaScript and React',
+  location: 'India',
+}; // F; the reply is from September 2023, the offer from July
+const EPAM_REMOTE_FULL_STACK_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/3942404/#comment-2023-08-30',
+  kind: 'report',
+  date: '2023-08',
+  role: 'Senior Software Engineer, full stack, remote',
+}; // F; a reply under an offer post
+const EPAM_CORE_JAVASCRIPT_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.in/Interview/EPAM-Systems-Interview-E15544-RVW77882397.htm',
+  kind: 'report',
+  date: '2023-06',
+  role: 'Frontend role',
+}; // X; only the year is known (from the number of the review), so the month is a placeholder and the page shows the year
+const EPAM_HYDERABAD_LEAD_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://static.glassdoor.nl/Interview/EPAM-Systems-Lead-Developer-Interview-Questions-EI_IE15544.0,12_KO13,27_IP5.htm',
+  kind: 'report',
+  date: '2023-04',
+  role: 'Lead Developer',
+  location: 'India',
+}; // X; the role page, because the address of the question page holds the candidate's own sentence
+const EPAM_BENGALURU_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Senior-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,39.htm#bengaluru-2022-12',
+  kind: 'report',
+  date: '2022-12',
+  role: 'Senior Front End Developer',
+  location: 'India',
+}; // X
+const EPAM_YEREVAN_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.in/Interview/EPAM-Systems-Interview-E15544-RVW66676973.htm',
+  kind: 'report',
+  date: '2022-07',
+  role: 'Senior Frontend Engineer',
+  location: 'Armenia',
+  outcome: 'accepted offer',
+}; // X
+const EPAM_FOUR_YEARS_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/e3c3a52d257e',
+  kind: 'report',
+  date: '2022-06',
+  role: 'Front-End Developer, more than four years',
+}; // X; the post gives the year only, so the month is a placeholder and the page shows the year
+const EPAM_WARSAW_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.ca/Interview/EPAM-Systems-Junior-Javascript-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,50.htm',
+  kind: 'report',
+  date: '2022-05',
+  role: 'Junior JavaScript Front End Developer',
+  location: 'Poland',
+}; // X
+const EPAM_FULL_STACK_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://static.glassdoor.com.mx/Interview/EPAM-Systems-Full-Stack-Developer-Interview-Questions-EI_IE15544.0,12_KO13,33_IP3.htm',
+  kind: 'report',
+  date: '2022-05',
+  role: 'Full Stack Developer',
+}; // X
+const EPAM_PUNE_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/EPAM-Systems-Senior-Front-End-Developer-Interview-Questions-EI_IE15544.0,12_KO13,39.htm#pune-2022-03',
+  kind: 'report',
+  date: '2022-03',
+  role: 'Senior Front End Developer',
+  location: 'India',
+}; // X; the role page, because the address of the question page holds the candidate's own words
+
+// Jobs outside frontend, read for the client interview and the offer stage only. Four more posts name a level only: see the record
+const EPAM_JAVA_HYDERABAD_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8559791/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Senior Software Engineer, Java',
+  location: 'India',
+}; // F
+const EPAM_JAVA_OFFER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8616683/',
+  kind: 'report',
+  date: '2026-11',
+  role: 'Java backend engineer',
+}; // F
+const EPAM_JAVA_BANGALORE_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6203677/',
+  kind: 'report',
+  date: '2024-12',
+  role: 'Senior Software Engineer, Java',
+  location: 'India',
+}; // F
+const EPAM_OFFER_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5107190/',
+  kind: 'report',
+  date: '2024-05',
+  role: 'Engineer with almost eight years of experience',
+}; // F
+const EPAM_TWO_LEVELS_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6474728/',
+  kind: 'report',
+  date: '2025-02',
+  role: 'Engineer with almost four years of experience',
+  outcome: 'in progress',
+}; // F; the first of four equal posts by the same person, February and March 2025
+
+// The company's own articles, read in full on 29 December 2026
+const EPAM_ARTICLE_TECHNICAL_INTERVIEW: InterviewProcessSource = {
+  label: 'EPAM Campus article on the technical interview',
+  url: 'https://campus.epam.com/en/blog/528',
+  kind: 'official',
+  date: '2026-12',
+}; // 7 January 2022
+const EPAM_ARTICLE_FIRST_TALK: InterviewProcessSource = {
+  label: 'EPAM Campus article on interviews and CVs',
+  url: 'https://campus.epam.com/en/blog/576',
+  kind: 'official',
+  date: '2026-12',
+}; // 27 February 2023
+const EPAM_ARTICLE_LEAD_ENGINEER: InterviewProcessSource = {
+  label: 'EPAM Campus article by a lead software engineer',
+  url: 'https://campus.epam.com/en/blog/598',
+  kind: 'official',
+  date: '2026-12',
+}; // 11 December 2023
+const EPAM_ARTICLE_AI_INTERVIEWER: InterviewProcessSource = {
+  label: 'EPAM Campus article on the AI interview assistant',
+  url: 'https://campus.epam.com/en/blog/638',
+  kind: 'official',
+  date: '2026-12',
+}; // 4 November 2025
+
+/**
+ * Okta, with Auth0. Letters and numbers in the comments are the ids of the evidence file. The page prints only the year of an
+ * account. Addresses carry no name of a person: posts stand with their short address.
+ */
+
+// Frontend and full-stack jobs, 2025 and 2026
+const OKTA_SDE_2_FRONTEND_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6948180/',
+  kind: 'report',
+  date: '2025-07',
+  role: 'SDE-2 Frontend',
+  outcome: 'no offer',
+}; // C1, full text
+const OKTA_STAFF_FRONTEND_BENGALURU_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8307732/',
+  kind: 'report',
+  date: '2026-05',
+  role: 'Staff Frontend Engineer',
+  location: 'Bengaluru, India',
+  outcome: 'no offer',
+}; // C2, full text; the interview was in May 2026, the post is from June. A review by the same person was seen as an extract only: the question on `this` (row 13) and the two weeks stand there. One constant, because it is one account.
+const OKTA_STAFF_FRONTEND_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/okta-frontend-interview-questions/2565',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Staff Frontend Engineer',
+}; // C3, excerpt
+const OKTA_SENIOR_FRONTEND_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6915185/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Senior Frontend Engineer',
+}; // C4, full text, in the comments of the post; no outcome here, because they only guess that they were turned down
+const OKTA_SENIOR_FULL_STACK_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6744178/',
+  kind: 'report',
+  date: '2025-05',
+  role: 'Senior Software Engineer, full stack with Node.js',
+}; // C5, full text; the task with the limit stands in the same person's comment under 8454506
+const OKTA_SENIOR_FRONTEND_BANGALORE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://interviewexperiences.in/company/okta',
+  kind: 'report',
+  date: '2025-11',
+  role: 'Senior Software Engineer, Frontend',
+  location: 'Bangalore, India',
+}; // C6, excerpt
+const OKTA_SENIOR_FULL_STACK_INDIA_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.nz/Interview/Okta-Interview-E444756-RVW101353666.htm',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Senior Full Stack Software Engineer',
+  location: 'India',
+  outcome: 'no offer',
+}; // C8, excerpt
+const OKTA_STAFF_BENGALURU_OCTOBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/Okta-Interview-Questions-E444756.htm',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Staff Software Engineer',
+  location: 'Bengaluru, India',
+  outcome: 'no offer',
+}; // S1, excerpt
+const OKTA_SCHEDULE_UI_PLATFORM_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8454506/',
+  kind: 'report',
+  date: '2026-08',
+  role: 'Staff Software Engineer, UI Platform',
+  location: 'Bangalore, India',
+  outcome: 'in progress',
+}; // schedule only, full text
+const OKTA_SCHEDULE_FULL_STACK_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8533622/',
+  kind: 'report',
+  date: '2026-09',
+  role: 'Senior full-stack engineer',
+  outcome: 'in progress',
+}; // schedule only, full text
+
+// General and Node.js jobs
+const OKTA_SENIOR_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6710852/',
+  kind: 'report',
+  date: '2025-05',
+  role: 'Senior Software Engineer',
+}; // full text; "ghosted", one month in all
+const OKTA_STAFF_BANGALORE_OFFER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8457372/',
+  kind: 'report',
+  date: '2026-08',
+  role: 'Staff Software Engineer',
+  location: 'Bangalore, India',
+  outcome: 'accepted offer',
+}; // full text
+const OKTA_SENIOR_NODE_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8419141/',
+  kind: 'report',
+  date: '2026-07',
+  role: 'Senior Software Engineer, Node.js',
+}; // full text; "selected"
+const OKTA_STAFF_NODE_BENGALURU_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/okta/experiences/staff-software-engineer-bengaluru-july-1-2024-no-offer-positive-59aaa941/',
+  kind: 'report',
+  date: '2024-07',
+  role: 'Staff Software Engineer, Node.js',
+  location: 'India',
+  outcome: 'no offer',
+}; // C7, excerpt
+const OKTA_SOFTWARE_ENGINEER_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.uk/Interview/Okta-Software-Engineer-Interview-Questions-EI_IE444756.0,4_KO5,22.htm',
+  kind: 'report',
+  date: '2024-07',
+  role: 'Software Engineer',
+}; // C11, excerpt; "summer 2024"
+const OKTA_FULL_STACK_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/Okta-Interview-E444756-RVW75521644.htm',
+  kind: 'report',
+  date: '2023-04',
+  role: 'Full Stack Developer',
+  outcome: 'no offer',
+}; // excerpt
+
+// Auth0, and the backend jobs with the same design question
+const AUTH0_HOW_WE_HIRE_2020: InterviewProcessSource = {
+  label: 'Auth0: how we hire engineers, volume 2',
+  url: 'https://auth0.com/blog/how-we-hire-engineers-volume-2/',
+  kind: 'official',
+  date: '2026-12',
+}; // read in full on 29 December 2026, the article is from 12 August 2020
+const AUTH0_FRONTEND_PORTLAND_2020: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.ca/Interview/Auth0-Frontend-Developer-Interview-Questions-EI_IE1162798.0,5_KO6,24.htm',
+  kind: 'report',
+  date: '2020-10',
+  role: 'Frontend Developer, Auth0',
+  location: 'Portland, United States',
+}; // excerpt
+const AUTH0_FRONTEND_2017: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.in/Interview/Auth0-Front-End-Engineer-Interview-Questions-EI_IE1162798.0,5_KO6,24.htm',
+  kind: 'report',
+  date: '2017-11',
+  role: 'Front End Engineer, Auth0',
+}; // C9, excerpt
+const AUTH0_SENIOR_2017: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/Auth0-Senior-Software-Engineer-Interview-Questions-EI_IE1162798.0,5_KO6,30.htm',
+  kind: 'report',
+  date: '2017-06',
+  role: 'Senior Software Engineer, Auth0',
+}; // C10, excerpt
+const AUTH0_STAFF_BACKEND_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8556825/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Staff Backend Engineer, Auth0',
+  outcome: 'no offer',
+}; // B1, full text
+const OKTA_STAFF_NODE_TORONTO_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/Okta-Staff-Software-Engineer-Interview-Questions-EI_IE444756.0,4_KO5,28.htm',
+  kind: 'report',
+  date: '2025-07',
+  role: 'Staff Software Engineer, Node.js',
+  location: 'Toronto, Canada',
+}; // B2, excerpt; it does not say whether the team belongs to Auth0
+
+// UiPath. The letters are those of docs/references/company-questions/uipath.md. Read in full: A, B, C, D and the three
+// accounts from general loops; all others are search excerpts. Dates marked "estimated" come from the age that the search
+// tool shows. An offer without a word on whether it was taken stays in the comment, because `outcome` has no value for it.
+// O and P may be one person. One undated excerpt from Bellevue (R) is left out.
+const UIPATH_ENGINEER_2_BENGALURU_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7437688/',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Software Engineer 2, Frontend',
+  location: 'Bengaluru, India',
+}; // A, result not stated
+const UIPATH_SDE_1_BENGALURU_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7576808/',
+  kind: 'report',
+  date: '2026-02',
+  role: 'SDE I, frontend-heavy',
+  location: 'Bengaluru, India',
+}; // B, offer
+const UIPATH_SDE_1_FRONTEND_ROUND_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8606828/',
+  kind: 'report',
+  date: '2026-11',
+  role: 'SDE I, with a frontend round',
+}; // C, result not stated
+const UIPATH_ANGULAR_BENGALURU_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7787135/',
+  kind: 'report',
+  date: '2026-02',
+  role: 'Frontend / Angular Developer, Software Engineer II',
+  location: 'Bengaluru, India',
+  outcome: 'no offer',
+}; // D. Posted in April 2026; month, place and result come from the same person's review on another site.
+const UIPATH_SDE_2_THREE_INTERVIEWS_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/cbd08859e99d',
+  kind: 'report',
+  date: '2026-02',
+  role: 'Frontend SDE-2',
+  outcome: 'no offer',
+}; // E, month estimated
+const UIPATH_FRONTEND_FIRST_INTERVIEW_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/frontend-army/uipath-frontend-interview-experience-6b2bab09ac83',
+  kind: 'report',
+  date: '2025-06',
+  role: 'Frontend',
+}; // F, month estimated; only the first interview is visible
+const UIPATH_PRINCIPAL_BUCHAREST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/UiPath-Bucharest-Interview-Questions-EI_IE1102519.0,6_IL.7,16_IM1120.htm',
+  kind: 'report',
+  date: '2025-12',
+  role: 'Principal Frontend Engineer',
+  location: 'Bucharest, Romania',
+  outcome: 'no offer',
+}; // G, did not pass the first interview
+const UIPATH_SENIOR_CLUJ_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.ie/Interview/UiPath-Interview-Questions-E1102519.htm',
+  kind: 'report',
+  date: '2024-10',
+  role: 'Senior Frontend Engineer',
+  location: 'Cluj-Napoca, Romania',
+}; // H
+const UIPATH_SENIOR_SOFTWARE_CLUJ_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.ca/Interview/UiPath-Interview-Questions-E1102519_P2.htm',
+  kind: 'report',
+  date: '2025-04',
+  role: 'Senior Software Engineer',
+  location: 'Cluj-Napoca, Romania',
+}; // I
+const UIPATH_SENIOR_NEW_YORK_2019: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/uipath/experiences/senior-front-end-developer-brooklyn-ny-january-1-2019-no-offer-negative-b00346d8/',
+  kind: 'report',
+  date: '2019-01',
+  role: 'Senior Front End Developer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // J
+const UIPATH_FULL_STACK_BELLEVUE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/UiPath-Bellevue-Interview-Questions-EI_IE1102519.0,6_IL.7,15_IC1150442.htm',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Full Stack Software Engineer',
+  location: 'Bellevue, Washington, United States',
+  outcome: 'no offer',
+}; // K
+const UIPATH_INTERN_BUCHAREST_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.sg/Interview/UiPath-Interview-Questions-E1102519_P5.htm',
+  kind: 'report',
+  date: '2022-04',
+  role: 'Front End Intern',
+  location: 'Bucharest, Romania',
+}; // L
+const UIPATH_FRONTEND_FOUR_INTERVIEWS_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.uk/Interview/UiPath-Interview-Questions-E1102519.htm',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Frontend Developer',
+}; // M, only the year 2025 is known
+const UIPATH_ENGINEER_2_LOOP_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/uipath-software-engineer-ii-frontend/3615',
+  kind: 'report',
+  date: '2026-08',
+  role: 'Software Engineer II, Frontend',
+}; // N, month estimated
+const UIPATH_SENIOR_SCREEN_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/uipath-frontend-technical-screen/3632',
+  kind: 'report',
+  date: '2026-09',
+  role: 'Senior Software Engineer, Frontend',
+}; // O, month estimated
+const UIPATH_PHONE_INTERVIEW_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/ui-path-fe-phone-interview/3630',
+  kind: 'report',
+  date: '2026-09',
+  role: 'Frontend',
+}; // P, month estimated
+const UIPATH_SENIOR_SIX_YEARS_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/ui-path-senior-frontend-engineer/3300',
+  kind: 'report',
+  date: '2026-03',
+  role: 'Senior Frontend Engineer',
+}; // Q, month estimated
+const UIPATH_SEATTLE_SCREEN_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.uk/Interview/UiPath-Interview-E1102519-RVW105041735.htm',
+  kind: 'report',
+  date: '2026-07',
+  role: 'Frontend, first code screen',
+  location: 'Seattle, United States',
+  outcome: 'no offer',
+}; // S, month estimated from the number of the review
+const UIPATH_GENERAL_MID_LEVEL_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6737470/',
+  kind: 'report',
+  date: '2025-05',
+  role: 'Software Engineer, mid-level (not a frontend job)',
+};
+const UIPATH_GENERAL_SDE_2_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6707805/',
+  kind: 'report',
+  date: '2025-05',
+  role: 'SDE 2 (not a frontend job)',
+  outcome: 'in progress',
+};
+const UIPATH_PHONE_SCREEN_2019: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/316865/',
+  kind: 'report',
+  date: '2019-06',
+  role: 'Phone screen, job not stated',
+};
+const UIPATH_ALGORITHMS_ARTICLE: InterviewProcessSource = {
+  label: 'Why We Value Algorithms and Data Structures at UiPath',
+  url: 'https://www.uipath.com/inside-the-rocketship/tech-stories/why-we-value-algorithms-and-data-structures-at-uipath',
+  kind: 'official',
+  date: '2026-12',
+}; // published in September 2022
+
 export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyInterviewProcess>> = {
   amazon: {
     title: 'Amazon Front End Engineer interview process',
@@ -32814,6 +33540,1635 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'What is your greatest achievement so far?',
         sources: [CISCO_SOFTWARE_ENGINEER_2021],
         answerCheck: 'Pick one achievement, say "I" for your own part, and give a result that somebody else could check.',
+      },
+    ],
+  },
+  epam: {
+    summary:
+      'Expect a call with a recruiter, one or two technical interviews and an interview with a manager. Some candidates had a test first. The client may interview you too. Graduates go through tests, a group discussion and interviews.',
+    caveat:
+      'The first table combines many accounts, so your own process can be shorter or different. The section on the technical interviews lists what to ask your recruiter.',
+    checkedAt: '2026-12-29',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend and JavaScript jobs, 2022 to 2026',
+        note: 'Three frontend candidates had two technical interviews. EPAM numbers its job levels: A1 is junior, A2 is a software engineer, A3 is senior, and A4 is lead.',
+        stages: [
+          {
+            stage: 'Recruiter call',
+            format:
+              'One call was about pay and work preferences (2025), another about the career so far and English (2022). A few basic technical questions can come too, writes an EPAM recruiter (2023). After the call, one candidate had two days to prepare, and another a week.',
+            appliesTo: 'Frontend engineers, most of them senior, and full-stack engineers',
+            sources: [
+              EPAM_ATHENS_2026,
+              EPAM_HYDERABAD_ANGULAR_2025,
+              EPAM_GDANSK_2025,
+              EPAM_TBILISI_2024,
+              EPAM_HYDERABAD_A3_2023,
+              EPAM_REMOTE_FULL_STACK_2023,
+              EPAM_YEREVAN_2022,
+              EPAM_FULL_STACK_2022,
+              EPAM_PUNE_2022,
+              EPAM_ARTICLE_FIRST_TALK,
+            ],
+            practice: {
+              label: 'What to ask in this call',
+              path: '/companies/epam/preview',
+              fragment: 'epam-round-the-long-technical-interview',
+            },
+          },
+          {
+            stage: 'Test',
+            format:
+              'Five candidates had a test, and no two were alike: an easy one (2026), hard algorithms (2025), a written exam on JavaScript and React (2024), multiple choice on React (2022), and English with software engineering for a junior in Poland (2025).',
+            appliesTo: 'Five candidates, from junior to more than four years of experience',
+            sources: [EPAM_ASTANA_2026, EPAM_JAVASCRIPT_LATE_2025, EPAM_WROCLAW_2025, EPAM_HYDERABAD_2024, EPAM_FOUR_YEARS_2022],
+            practice: { label: 'Which algorithm topics frontend interviews ask for', path: '/guides/interview-blueprint/dsa-for-fe' },
+          },
+          {
+            stage: 'Technical interview',
+            format:
+              'One or two interviews of one to two hours each. You explain JavaScript, React or Angular, and you write code while the interviewer watches. The tasks are small: an array method, a debounce helper, a list, a form. A second interview is much like the first. One candidate met a tech lead there (2026).',
+            appliesTo: 'JavaScript, React, Angular and React Native engineers',
+            sources: [
+              EPAM_ASTANA_2026,
+              EPAM_ATHENS_2026,
+              EPAM_SENIOR_A3_2026,
+              EPAM_CHENNAI_2026,
+              EPAM_NEW_DELHI_2026,
+              EPAM_PUNE_2026,
+              EPAM_MEDELLIN_2025,
+              EPAM_SPANISH_REVIEW_2025,
+              EPAM_TBILISI_2025,
+              EPAM_ANGULAR_APPLICANT_2025,
+              EPAM_MEXICO_CITY_FRONTEND_2025,
+              EPAM_MEXICO_CITY_SOFTWARE_2025,
+              EPAM_BANGALORE_2025,
+              EPAM_CHENNAI_2025,
+              EPAM_NICOSIA_2025,
+              EPAM_HYDERABAD_ANGULAR_2025,
+              EPAM_REACT_NATIVE_2024,
+              EPAM_SENIOR_JUNE_2024,
+              EPAM_TBILISI_2024,
+              EPAM_HYDERABAD_2024,
+              EPAM_PUNE_2023,
+              EPAM_CORE_JAVASCRIPT_2023,
+              EPAM_HYDERABAD_LEAD_2023,
+              EPAM_HYDERABAD_A3_2023,
+              EPAM_REMOTE_FULL_STACK_2023,
+              EPAM_BENGALURU_2022,
+              EPAM_YEREVAN_2022,
+              EPAM_FOUR_YEARS_2022,
+              EPAM_WARSAW_2022,
+              EPAM_PUNE_2022,
+              EPAM_ARTICLE_TECHNICAL_INTERVIEW,
+              EPAM_ARTICLE_LEAD_ENGINEER,
+            ],
+            practice: { label: 'Write forEach, map, reduce and includes by hand', path: '/javascript/coding/js-includes-and-array-callbacks' },
+          },
+          {
+            stage: 'Manager interview',
+            format:
+              'It took about 30 minutes for two candidates. You talk about your projects and how your team works: sprints, code reviews, merges and releases. Pay can come up too (2023).',
+            appliesTo: 'Six candidates, from junior to senior',
+            sources: [
+              EPAM_SENIOR_A3_2026,
+              EPAM_WROCLAW_2025,
+              EPAM_TBILISI_2024,
+              EPAM_HYDERABAD_A3_2023,
+              EPAM_REMOTE_FULL_STACK_2023,
+              EPAM_FOUR_YEARS_2022,
+            ],
+            practice: {
+              label: 'Behavioural drill with six questions',
+              path: '/companies/epam/preview',
+              fragment: 'epam-round-manager-and-client',
+              drill: true,
+            },
+          },
+          {
+            stage: 'Client interview',
+            format:
+              'EPAM engineers work for clients, so the client may interview you too. Three Java engineers had such an interview or waited for it. Each new project can bring another one, writes a fourth engineer (2024). No frontend candidate describes one.',
+            appliesTo: 'Three Java engineers and one engineer without a named role',
+            sources: [EPAM_JAVA_OFFER_2026, EPAM_JAVA_HYDERABAD_2026, EPAM_JAVA_BANGALORE_2024, EPAM_OFFER_2024],
+            practice: {
+              label: 'What a client asked',
+              path: '/companies/epam/preview',
+              fragment: 'epam-round-manager-and-client',
+            },
+          },
+          {
+            stage: 'Offer',
+            format:
+              'HR discusses pay and the offer with you. Your level can stay open until then: HR told one candidate that the interviews decide between two levels (2025).',
+            appliesTo: 'A senior frontend engineer, and an engineer without a named role',
+            sources: [EPAM_SENIOR_A3_2026, EPAM_TWO_LEVELS_2025],
+          },
+        ],
+      },
+      {
+        title: 'Graduates, 2024 and 2025',
+        note: 'One account is from a hiring day in India (2025), the other from a college (2024).',
+        stages: [
+          {
+            stage: 'Tests and group discussion',
+            format:
+              'An online test comes first: two small coding tasks, and questions on aptitude or technical subjects. At the hiring day, another coding task was on paper. Then a group discusses a subject, and some people are out after this round.',
+            appliesTo: 'Graduates and students',
+            sources: [EPAM_HYDERABAD_GRADUATE_2025, EPAM_CAMPUS_HIRE_2024],
+            practice: { label: 'Which algorithm topics frontend interviews ask for', path: '/guides/interview-blueprint/dsa-for-fe' },
+          },
+          {
+            stage: 'Technical interview for graduates',
+            format:
+              'One or two interviews with easy algorithms, basic Java and SQL, a small React task, and questions on your own projects. A short HR interview follows: introduce yourself, and say why you want this job.',
+            appliesTo: 'Graduates and students',
+            sources: [EPAM_HYDERABAD_GRADUATE_2025, EPAM_CAMPUS_HIRE_2024],
+            practice: { label: 'A team list with its loading, empty and error states', path: '/react/coding/react-fetch-list-states' },
+          },
+        ],
+      },
+      {
+        title: 'EPAM Campus training programmes: the official steps',
+        note: 'These steps are for training programmes, as EPAM Campus articles of 2023 and 2025 describe them. A junior in Poland had similar steps for an Angular job (2025).',
+        stages: [
+          {
+            stage: 'CV and tests',
+            format: 'You send your CV, then take an English test and a technical test. A 2023 article asks for B1 English for EPAM University programmes.',
+            appliesTo: 'Applicants for a training programme, and one junior',
+            sources: [EPAM_ARTICLE_AI_INTERVIEWER, EPAM_ARTICLE_FIRST_TALK, EPAM_WROCLAW_2025],
+          },
+          {
+            stage: 'Interview with an AI interviewer',
+            format:
+              'Applicants with the best test results get a link by email, and then have three to five days. The interview takes about 20 minutes, in English: your background, your reasons, and basic technical questions. It is recorded, and recruiters decide, not the AI.',
+            appliesTo: 'Applicants for a training programme, and one junior',
+            sources: [EPAM_ARTICLE_AI_INTERVIEWER, EPAM_WROCLAW_2025],
+          },
+        ],
+      },
+    ],
+    questions: [
+      // Asked most, and newest
+      {
+        id: 'own-array-method',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Your own array method',
+        question:
+          'Write the array method map yourself. One candidate had to write forEach as well.',
+        sources: [EPAM_PUNE_2026, EPAM_MEXICO_CITY_FRONTEND_2025, EPAM_HYDERABAD_LEAD_2023],
+        practice: { label: 'Write forEach, map, reduce and includes by hand', path: '/javascript/coding/js-includes-and-array-callbacks' },
+        premiumTask: { label: 'Your own map as a method on every array', path: '/javascript/coding/js-array-prototype-map' },
+        answerGuide: 'a-map-of-your-own',
+      }, // own-map-foreach
+      {
+        id: 'debounce-helper',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Debounce',
+        question:
+          'Write a helper that runs a function only after the calls have stopped for a while. One candidate had to write it with React.',
+        sources: [EPAM_PUNE_2026, EPAM_MEDELLIN_2025, EPAM_BANGALORE_2025, EPAM_REACT_NATIVE_2024, EPAM_PUNE_2022],
+        practice: { label: 'Debounce, with the right this and the last arguments', path: '/javascript/coding/js-debounce' },
+        premiumTask: { label: 'The React version: a search field that ignores old responses', path: '/react/coding/react-debounced-search' },
+        answerGuide: 'one-timer-and-the-last-arguments',
+      }, // debounce
+      {
+        id: 'slow-page',
+        round: 'Technical interview',
+        kind: 'Web fundamentals',
+        topic: 'A slow page',
+        question:
+          'A page is slow. How do you find out why, and what do you do about it?',
+        sources: [EPAM_SENIOR_A3_2026, EPAM_CHENNAI_2026, EPAM_TBILISI_2025, EPAM_TBILISI_2024, EPAM_PUNE_2022],
+        practice: { label: 'How to make a page load faster (full answer)', path: '/javascript/trivia/web-performance-optimize-load-time' },
+        answerGuide: 'back-from-the-poster',
+      }, // speed-up-app
+      {
+        id: 'event-loop',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'The event loop',
+        question:
+          'What is the event loop, and when does asynchronous code run? The section on theory questions has a short answer.',
+        open: true,
+        sources: [EPAM_SENIOR_A3_2026, EPAM_MEXICO_CITY_FRONTEND_2025, EPAM_NICOSIA_2025, EPAM_PUNE_2023, EPAM_CORE_JAVASCRIPT_2023],
+        practice: { label: 'The event loop, with tasks and microtasks (full answer)', path: '/javascript/trivia/js-event-loop' },
+      }, // event-loop
+      {
+        id: 'list-with-add-and-delete',
+        round: 'Technical interview',
+        kind: 'UI build',
+        topic: 'A list with add and delete',
+        question:
+          'Build a list in which the user can add and delete entries. Ask which framework you may use.',
+        open: true,
+        sources: [EPAM_ASTANA_2026],
+        practice: { label: 'A task list in React: add, tick off, remove', path: '/react/coding/react-todo-list' },
+      }, // add-delete-list
+      {
+        id: 'timer-with-three-buttons',
+        round: 'Technical interview',
+        kind: 'React build',
+        topic: 'A timer that stops and restarts',
+        question: 'Build a timer in React that the user can stop and start again.',
+        sources: [EPAM_SENIOR_A3_2026],
+        practice: { label: 'A countdown with Start, Pause and Reset, and a field for the seconds', path: '/react/coding/react-countdown-timer' },
+        answerGuide: 'keep-the-start-time',
+      }, // react-timer
+      {
+        id: 'counter',
+        round: 'Technical interview',
+        kind: 'React build',
+        topic: 'A counter',
+        question:
+          'Build a counter in React. A graduate had this task (2025), and so did a senior engineer (2026).',
+        open: true,
+        sources: [EPAM_SENIOR_A3_2026, EPAM_HYDERABAD_GRADUATE_2025],
+        practice: { label: 'A counter that does not go below zero', path: '/react/coding/react-counter' },
+      }, // react-counter
+      {
+        id: 'tests-for-a-component-and-a-request',
+        round: 'Technical interview',
+        kind: 'Practical coding',
+        topic: 'Unit tests',
+        question:
+          'Write unit tests for a small React component, and for a function that calls an API.',
+        sources: [EPAM_SENIOR_A3_2026, EPAM_FOUR_YEARS_2022],
+        practice: { label: 'How to test a React component that loads data (full answer)', path: '/react/trivia/react-testing-loading-component' },
+        premiumTask: { label: 'Write the tests for an API function until they catch each broken copy', path: '/javascript/coding/js-tests-that-catch-bugs' },
+        answerGuide: 'three-tests-first',
+      }, // unit-tests
+      {
+        id: 'pause-with-a-promise',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'setTimeout with a promise',
+        question:
+          'Write your own version of setTimeout with a promise. Ask what it should give back, and whether you may use the built-in timer.',
+        sources: [EPAM_SENIOR_A3_2026],
+        practice: { label: 'A sleep function that gives back a promise', path: '/javascript/coding/js-sleep' },
+        premiumTask: { label: 'A manager around setTimeout: set one, clear one, clear all', path: '/javascript/coding/js-timer-manager' },
+        answerGuide: 'a-pause-you-can-stop',
+      }, // settimeout-promise
+      // Angular
+      {
+        id: 'angular-form-in-a-pair',
+        round: 'Technical interview',
+        kind: 'Angular concepts',
+        topic: 'An Angular form, in a pair',
+        question:
+          'Work on a form in Angular together with the interviewer. The job title said JavaScript, not Angular. Ask which fields and rules the form needs.',
+        sources: [EPAM_ATHENS_2026],
+        practice: { label: 'Template-driven or reactive forms (full answer)', path: '/angular/trivia/angular-template-driven-vs-reactive-forms-which-scales' },
+        premiumTask: { label: 'A sign-up form in three steps', path: '/angular/coding/angular-multi-step-form-starter' },
+        answerGuide: 'a-form-with-one-cross-check',
+      }, // angular-forms-pairing
+      {
+        id: 'how-you-test-angular',
+        kind: 'Angular concepts',
+        topic: 'Testing an Angular app',
+        question: 'How do you go about testing an Angular app? This was for a junior job in Poland.',
+        open: true,
+        sources: [EPAM_WROCLAW_2025],
+        practice: { label: 'What to test in an Angular app, and with which tool (full answer)', path: '/angular/trivia/angular-testing-strategy' },
+      }, // angular-testing
+      {
+        id: 'why-ngrx',
+        kind: 'Angular concepts',
+        topic: 'Why NgRx',
+        question: 'What is NgRx for, and when is it worth the extra code in a project?',
+        open: true,
+        sources: [EPAM_WROCLAW_2025],
+        practice: { label: 'NgRx or state in the component (full answer)', path: '/angular/trivia/ngrx-store-vs-component-state-angular-when-to-use' },
+      }, // why-ngrx
+      // Asked in 2025 and 2026
+      {
+        id: 'generics-type-or-interface',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Generics, type or interface',
+        question:
+          'What are generics in TypeScript, and what are type and interface for?',
+        open: true,
+        sources: [EPAM_ATHENS_2026, EPAM_PUNE_2026],
+        practice: { label: 'Generics in TypeScript, with React examples (full answer)', path: '/javascript/trivia/js-typescript-generics' },
+      }, // ts-generics-types
+      {
+        id: 'what-prints-first',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'What prints first',
+        question:
+          'Read a piece of code and say what it prints, in the right order. One piece of code had a timer and a promise. In another, variables were used before their declaration.',
+        sources: [EPAM_BANGALORE_2025, EPAM_REACT_NATIVE_2024],
+        practice: { label: 'What does it print? Logs, promises and a timer', path: '/javascript/trivia/js-event-loop-nested-microtask-output' },
+        answerGuide: 'three-lists-for-the-order',
+      }, // output-order
+      {
+        id: 'solid-principles',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'SOLID principles',
+        question: 'Explain the SOLID principles, or one of the five. The section on theory questions has an example for each letter.',
+        promptNotShared: true,
+        open: true,
+        sources: [
+          EPAM_SENIOR_A3_2026,
+          EPAM_CHENNAI_2026,
+          EPAM_MEXICO_CITY_FRONTEND_2025,
+          EPAM_MEXICO_CITY_SOFTWARE_2025,
+          EPAM_CHENNAI_2025,
+          EPAM_PUNE_2022,
+        ],
+        practice: { label: 'The SOLID principles in frontend code (full answer)', path: '/javascript/trivia/js-solid-principles' },
+      }, // topicsOnly
+      {
+        id: 'context-or-redux',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Context or Redux',
+        question:
+          'Where do you keep state in a React app, and how does a context differ from Redux? One candidate also had to write a small example with a context.',
+        sources: [EPAM_ANGULAR_APPLICANT_2025, EPAM_MEXICO_CITY_FRONTEND_2025, EPAM_CHENNAI_2025],
+        practice: { label: 'Where Redux keeps state and how an action changes it (full answer)', path: '/react/trivia/react-state-management-redux' },
+        premiumTask: { label: 'A context with data from an API, and your own useMemo', path: '/react/coding/react-implement-usememo-context' },
+        answerGuide: 'who-changes-it-and-who-reads-it',
+      }, // context-or-redux, usecontext-code
+      {
+        id: 'main-hooks-and-refs',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'The main hooks, and useRef',
+        question:
+          'Which React hooks do you know, and what is each one for? How do useState and useRef differ? The section on theory questions has a short answer.',
+        open: true,
+        sources: [EPAM_SENIOR_A3_2026, EPAM_MEDELLIN_2025, EPAM_CORE_JAVASCRIPT_2023],
+        practice: { label: 'Which hooks you have used, and when (full answer)', path: '/react/trivia/react-hooks-youve-used' },
+      }, // hooks-overview, usestate-useref
+      {
+        id: 'what-react-does-inside',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'What React does inside',
+        question:
+          'What happens inside React between a change of state and the new page? Be ready to explain Fiber: it came up both times.',
+        sources: [EPAM_CHENNAI_2026, EPAM_MEXICO_CITY_FRONTEND_2025],
+        practice: { label: 'React Fiber, and which work comes first (full answer)', path: '/react/trivia/react-fiber-scheduling' },
+        answerGuide: 'from-set-state-to-the-screen',
+      }, // react-internals
+      {
+        id: 'very-small-hook',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'A very small custom hook',
+        question: 'Write a very small custom hook. It only had to calculate a result from its arguments.',
+        sources: [EPAM_PUNE_2026],
+        practice: { label: 'A component that opens and closes one connection in an effect', path: '/react/coding/react-use-effect-once' },
+        answerGuide: 'is-it-a-hook-at-all',
+      }, // tiny-custom-hook
+      {
+        id: 'memo-or-usememo',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'React.memo or useMemo',
+        question: 'How do React.memo and useMemo differ, and what is each one for?',
+        open: true,
+        sources: [EPAM_ANGULAR_APPLICANT_2025],
+        practice: { label: 'What useMemo and useCallback cost, and when they help (full answer)', path: '/react/trivia/react-usememo-vs-usecallback' },
+      }, // react-memo-usememo
+      {
+        id: 'callback-or-closure',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Callback or closure',
+        question: 'When do you need a callback, and when a closure?',
+        sources: [EPAM_MEDELLIN_2025],
+        practice: { label: 'Closures, with the bugs they cause (full answer)', path: '/javascript/trivia/js-closures' },
+        answerGuide: 'handed-over-or-remembered',
+      }, // callback-or-closure
+      {
+        id: 'slow-next-js-app',
+        kind: 'Web fundamentals',
+        topic: 'The speed of a Next.js app',
+        question:
+          'How did you measure the speed of a Next.js app, and what did you learn from it?',
+        open: true,
+        sources: [EPAM_CHENNAI_2025],
+        practice: { label: 'A slow Next.js page (full answer)', path: '/react/trivia/react-nextjs-slow-page' },
+      }, // nextjs-performance
+      // Core JavaScript and the web
+      {
+        id: 'prototype-chain',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Prototypes and inheritance',
+        question: 'What is a prototype, and how does an object inherit in JavaScript? Have an example ready.',
+        sources: [EPAM_NICOSIA_2025, EPAM_BENGALURU_2022],
+        practice: { label: 'Prototypal inheritance (full answer)', path: '/javascript/trivia/js-prototypal-inheritance' },
+        answerGuide: 'follow-one-lookup',
+      }, // prototype-inheritance
+      {
+        id: 'equality-null-and-map',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Equality, null, Map and Set',
+        question: 'How do null and undefined differ, and what does === check that == does not? Map and Set came up here too.',
+        open: true,
+        sources: [EPAM_NICOSIA_2025],
+        practice: { label: 'Loose and strict equality, with null and undefined (full answer)', path: '/javascript/trivia/js-equality-vs-strict-equality' },
+      }, // loose-strict-equality, null-undefined, map-and-set
+      {
+        id: 'copies',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Shallow and deep copies',
+        question: 'In which ways can you copy an object, and which of them also copy the objects inside it?',
+        open: true,
+        sources: [EPAM_BANGALORE_2025, EPAM_REACT_NATIVE_2024],
+        practice: { label: 'Shallow and deep copies compared (full answer)', path: '/javascript/trivia/js-shallow-vs-deep-copy' },
+      }, // shallow-deep-copy
+      {
+        id: 'own-json-stringify',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Your own JSON.stringify',
+        question: 'Write your own JSON.stringify. Ask first which kinds of values it has to handle.',
+        sources: [EPAM_HYDERABAD_2024],
+        practice: { label: 'JSON.stringify by hand, with the same result as the built-in one', path: '/javascript/coding/js-json-stringify' },
+        premiumTask: { label: 'A deep copy that can handle dates and circular references', path: '/javascript/coding/js-deep-clone' },
+        answerGuide: 'one-kind-of-value-at-a-time',
+      }, // own-json-stringify
+      {
+        id: 'pair-with-a-given-sum',
+        round: 'Technical interview',
+        kind: 'Algorithm',
+        topic: 'A pair with a given sum',
+        question: 'Find two numbers in a list that add up to a given number. Ask whether you should give back the numbers or their positions.',
+        sources: [EPAM_MEDELLIN_2025],
+        practice: { label: 'Four number tasks; the first one asks for the positions of a pair', path: '/javascript/coding/js-number-warm-ups' },
+        answerGuide: 'look-up-the-missing-part',
+      }, // two-sum
+      {
+        id: 'safer-site',
+        round: 'Technical interview',
+        kind: 'Web fundamentals',
+        topic: 'A safer site',
+        question: 'How would you make a site safer? Know the common attacks, and what CORS does.',
+        sources: [EPAM_MEXICO_CITY_FRONTEND_2025, EPAM_PUNE_2022],
+        practice: { label: 'Cross-site scripting: where foreign text turns into code (full answer)', path: '/javascript/trivia/js-xss-dom-sinks' },
+        answerGuide: 'four-attacks-and-one-line-each',
+      }, // site-security, cors
+      {
+        id: 'how-v8-runs-code',
+        kind: 'JavaScript',
+        topic: 'The V8 engine',
+        question: 'How does the V8 engine run your code?',
+        promptNotShared: true,
+        open: true,
+        sources: [EPAM_V8_2025],
+        practice: { label: 'What V8 does with your code (full answer)', path: '/javascript/trivia/js-v8-engine' },
+      }, // v8-engine
+      // Reported in 2022 and 2023
+      {
+        id: 'hoisting',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Hoisting',
+        question: 'What is hoisting? Practise with code too: two candidates had to work through a piece of it. The section on theory questions has a short answer.',
+        open: true,
+        sources: [EPAM_HYDERABAD_LEAD_2023, EPAM_BENGALURU_2022, EPAM_FOUR_YEARS_2022],
+        practice: { label: 'Hoisting with var, let, const and functions (full answer)', path: '/javascript/trivia/js-hoisting' },
+      }, // hoisting
+      {
+        id: 'this-and-arrow-functions',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'this and arrow functions',
+        question:
+          'Look at short pieces of code and say what "this" is in each of them. How does an arrow function differ from a normal one?',
+        sources: [EPAM_FOUR_YEARS_2022, EPAM_PUNE_2022],
+        practice: { label: 'How this gets its value (full answer)', path: '/javascript/trivia/js-this-keyword' },
+        answerGuide: 'look-at-the-call',
+      }, // this-in-snippets, arrow-functions
+      {
+        id: 'flatten-any-depth',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Flatten a nested array',
+        question: 'Take an array with arrays inside it, at any depth, and make one flat array. The built-in method was not allowed.',
+        sources: [EPAM_PUNE_2022],
+        practice: { label: 'The first step: flatten one level', path: '/javascript/coding/js-flatten-once' },
+        premiumTask: { label: 'Flatten down to a given depth', path: '/javascript/coding/js-flatten-depth' },
+        answerGuide: 'one-level-then-any-level',
+      }, // flatten-array
+      {
+        id: 'change-what-the-console-prints',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Change what console.log prints',
+        question: 'How do you change what console.log prints? Ask whether the change is for the whole page or only for a moment.',
+        sources: [EPAM_PUNE_2022],
+        practice: { label: 'A close relative: a function that notes each call and passes it on', path: '/javascript/coding/js-create-spy-function' },
+        answerGuide: 'keep-the-original',
+      }, // override-console-log
+      {
+        id: 'css-basics',
+        round: 'Technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Flexbox and units',
+        question: 'Write the CSS for a layout in which items grow and shrink. How do px, em and rem differ?',
+        open: true,
+        sources: [EPAM_PUNE_2022],
+        practice: { label: 'Flexbox, and how items grow and shrink (full answer)', path: '/css/trivia/css-display-flex' },
+      }, // flex-task, css-units
+      {
+        id: 'screen-in-html-and-css',
+        round: 'Technical interview',
+        kind: 'UI build',
+        topic: 'A screen in HTML and CSS',
+        question: 'Build a given screen with HTML and simple CSS.',
+        open: true,
+        sources: [EPAM_FOUR_YEARS_2022],
+        practice: { label: 'Style a finished page until it meets eight conditions', path: '/css/coding/css-style-given-page' },
+      }, // html-css-screen
+      {
+        id: 'what-prints-after-conversion',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'What prints after a conversion',
+        question: 'Say what some lines print when JavaScript turns one type into another by itself.',
+        sources: [EPAM_WARSAW_2022],
+        practice: { label: 'How JavaScript converts types (full answer)', path: '/javascript/trivia/js-type-coercion' },
+        answerGuide: 'plus-is-special',
+      }, // implicit-conversion
+      {
+        id: 'letters-of-a-palindrome',
+        round: 'Technical interview',
+        kind: 'Algorithm',
+        topic: 'Letters that form a palindrome',
+        question: 'Take the letters of a word and decide whether they can be put into an order that reads the same from both ends. Ask what your function should give back.',
+        sources: [EPAM_BENGALURU_2022],
+        practice: { label: 'A related task: is a text already a palindrome?', path: '/javascript/coding/js-palindrome-check' },
+        answerGuide: 'count-the-odd-letters',
+      }, // palindrome-letters
+      // Graduates
+      {
+        id: 'load-data-and-share-it',
+        round: 'Technical interview for graduates',
+        kind: 'React build',
+        topic: 'Load data and pass it on',
+        question:
+          'Show data from a server in a React app, and let several components use it. Know more than one way to share it.',
+        open: true,
+        audience: 'early-career',
+        sources: [EPAM_HYDERABAD_GRADUATE_2025],
+        practice: { label: 'A team list with its loading, empty and error states', path: '/react/coding/react-fetch-list-states' },
+      }, // react-load-data, share-data
+      {
+        id: 'effect-and-its-list',
+        round: 'Technical interview for graduates',
+        kind: 'React concepts',
+        topic: 'useEffect and its list',
+        question:
+          'What is useEffect for, and when does it run? The next questions were about its second argument and about renders without end.',
+        audience: 'early-career',
+        sources: [EPAM_HYDERABAD_GRADUATE_2025],
+        practice: { label: 'What useEffect is for (full answer)', path: '/react/trivia/react-useeffect-purpose' },
+        premiumTask: { label: 'Find out why a component renders twice', path: '/react/coding/react-debug-double-render' },
+        answerGuide: 'three-forms-of-one-effect',
+      }, // effect-dependencies
+      {
+        id: 'form-in-react',
+        round: 'Technical interview for graduates',
+        kind: 'React build',
+        topic: 'A form in React',
+        question: 'Build a form in React. Ask which fields and rules it needs.',
+        open: true,
+        audience: 'early-career',
+        sources: [EPAM_CAMPUS_HIRE_2024],
+        practice: { label: 'A login form with checks, one request at a time and its errors', path: '/react/coding/react-login-form' },
+      }, // react-form
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'sprints-reviews-and-merges',
+        question: 'How do sprints, code reviews and merges work in your team?',
+        sources: [EPAM_SENIOR_A3_2026, EPAM_FOUR_YEARS_2022],
+        answerCheck: 'A good answer follows one real change from the ticket to the release and shows your own part.',
+      },
+      {
+        id: 'about-yourself',
+        question: 'Tell us about yourself.',
+        sources: [EPAM_HYDERABAD_GRADUATE_2025, EPAM_CAMPUS_HIRE_2024],
+        answerCheck: 'About one minute is enough: one project with its result, and then the reason why you are here.',
+      },
+      {
+        id: 'why-epam',
+        question: 'Why EPAM? And why are you leaving your present company?',
+        sources: [EPAM_HYDERABAD_GRADUATE_2025],
+        answerCheck: 'Give a reason that fits work for changing clients, and leave out harsh words about your employer.',
+      },
+      {
+        id: 'proud-feature',
+        question: 'What is the best feature that you have built?',
+        sources: [EPAM_HYDERABAD_GRADUATE_2025],
+        answerCheck: 'Start with the people who use the feature, then explain your own part and its hardest problem.',
+      },
+    ],
+  },
+  okta: {
+    summary:
+      'Most frontend candidates of 2025 and 2026 had live interviews: React, JavaScript and often an algorithm task, and for two of them a design interview. One process in Bengaluru (Bangalore) began with homework instead. Interviews differ from team to team, because the hiring team chooses the interviewers, as one candidate writes.',
+    caveat:
+      'The first and the last table join several accounts, and no candidate had all their steps. One candidate gave 8 of the 20 questions below. Use it to prepare your questions for the recruiter.',
+    checkedAt: '2026-12-29',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend and full-stack jobs, 2025 and 2026',
+        note:
+          'Candidates had two to five interviews. Ask your recruiter how many you will have, and on which subjects.',
+        stages: [
+          {
+            stage: 'Recruiter call',
+            format:
+              'A recruiter writes or calls, and can tell you the subject of each interview. One full-stack candidate also had a phone interview about their experience.',
+            appliesTo: 'Two full-stack engineers and a Staff Frontend Engineer',
+            sources: [OKTA_STAFF_FRONTEND_BENGALURU_2026, OKTA_SENIOR_FULL_STACK_INDIA_2025, OKTA_SENIOR_FULL_STACK_2025],
+            practice: {
+              label: 'Three questions for your recruiter',
+              path: '/companies/okta/preview',
+              fragment: 'okta-round-manager-and-behaviour',
+            },
+          },
+          {
+            stage: 'Coding interview',
+            format:
+              'A small build in React, an algorithm task, or both, and questions on JavaScript. Basics of HTML and CSS can come too. One Staff session took an hour, not the planned 30 minutes. It ran on CodeSignal and was recorded.',
+            appliesTo: 'SDE-2, Senior and Staff Frontend, and a full-stack engineer',
+            sources: [
+              OKTA_STAFF_FRONTEND_BENGALURU_2026,
+              OKTA_SENIOR_FRONTEND_2025,
+              OKTA_SDE_2_FRONTEND_2025,
+              OKTA_SENIOR_FULL_STACK_2025,
+            ],
+            practice: { label: 'A wall of n by n lockers in React, about 30 minutes', path: '/react/coding/react-locker-grid' },
+          },
+          {
+            stage: 'Second coding interview',
+            format:
+              'One larger piece of code, with questions about its speed. It was a list on data from an API for the Senior candidate, and problems in Node.js and React for a full-stack candidate. Your schedule may call it "UI Live".',
+            appliesTo: 'A Senior Frontend Engineer and two full-stack engineers',
+            sources: [OKTA_SCHEDULE_FULL_STACK_2026, OKTA_SENIOR_FRONTEND_2025, OKTA_SENIOR_FULL_STACK_2025],
+            practice: { label: 'A table that loads from an API and sorts', path: '/react/coding/react-sortable-api-table' },
+          },
+          {
+            stage: 'Design interview',
+            format:
+              'You design something for the web and defend your choices. It can be a whole platform, or only the HTTP requests of a login. A schedule from 2026 has two such interviews, one for the frontend and one for the backend.',
+            appliesTo: 'SDE-2 Frontend, Staff Frontend, and a Staff engineer for a UI platform',
+            sources: [OKTA_SCHEDULE_UI_PLATFORM_2026, OKTA_STAFF_FRONTEND_2025, OKTA_SDE_2_FRONTEND_2025],
+            practice: { label: 'Design a help center with few writers and many readers', path: '/system-design/help-center-publishing' },
+          },
+          {
+            stage: 'Manager interview',
+            format:
+              'A manager asks about your work, how you lead, and why you want the job. It took 30 minutes for a Senior engineer and 60 for a Staff engineer, who had it as the first interview. Situations from work can come too.',
+            appliesTo: 'A full-stack engineer, and four engineers for general jobs',
+            sources: [
+              OKTA_STAFF_BENGALURU_OCTOBER_2026,
+              OKTA_STAFF_BANGALORE_OFFER_2026,
+              OKTA_SENIOR_NODE_2026,
+              OKTA_SENIOR_FULL_STACK_2025,
+              OKTA_SENIOR_2025,
+            ],
+            practice: {
+              label: 'Behavioural drill with three questions',
+              path: '/companies/okta/preview',
+              fragment: 'okta-round-manager-and-behaviour',
+              drill: true,
+            },
+          },
+        ],
+      },
+      {
+        title: 'A process that began with homework, Bengaluru 2025',
+        note: 'One candidate for a Senior frontend job describes it. We read only short extracts, so we do not know the details or how it ended.',
+        stages: [
+          {
+            stage: 'Homework',
+            format: 'Two tasks to build at home in about two days: a page from a design, and a form builder. One extract names Next.js.',
+            appliesTo: 'Senior Software Engineer, Frontend',
+            sources: [OKTA_SENIOR_FRONTEND_BANGALORE_2025],
+            practice: { label: 'Make a given page meet eight conditions with CSS', path: '/css/coding/css-style-given-page' },
+          },
+          {
+            stage: 'Technical interview with a live build',
+            format: 'A technical talk in which you also write a React component.',
+            appliesTo: 'Senior Software Engineer, Frontend',
+            sources: [OKTA_SENIOR_FRONTEND_BANGALORE_2025],
+            practice: { label: 'Build in React for 30 minutes and talk: filters, an empty state and a grid', path: '/react/coding/react-dashboard-with-filters' },
+          },
+          {
+            stage: 'Interview with a manager',
+            format: 'The last of the three parts. We do not know its questions.',
+            appliesTo: 'Senior Software Engineer, Frontend',
+            sources: [OKTA_SENIOR_FRONTEND_BANGALORE_2025],
+          },
+        ],
+      },
+      {
+        title: 'Jobs at Auth0, which belongs to Okta',
+        note:
+          'About frontend jobs at Auth0 we know nothing after 2020. The two newer accounts are from backend jobs, one at Auth0 and one at Okta. Ask your recruiter if homework is still part of the process.',
+        stages: [
+          {
+            stage: 'Interviews before the homework',
+            format:
+              'A call with a recruiter, then several interviews without live coding. In 2020 the plan was: the hiring manager, then engineers, then an engineering leader. For a backend job in 2026, the hiring manager came first.',
+            appliesTo: 'Engineers at Auth0 in 2020, and a backend engineer in 2026',
+            sources: [AUTH0_HOW_WE_HIRE_2020, AUTH0_STAFF_BACKEND_2026, AUTH0_FRONTEND_PORTLAND_2020],
+          },
+          {
+            stage: 'Homework at Auth0',
+            format:
+              'A task for your job, to solve at home. In 2020 the company planned 8 to 12 hours for it, within seven days at most. In the two backend jobs it was a task on CodeSignal, and one of them was open for 24 hours.',
+            appliesTo: 'Frontend and senior engineers at Auth0, a backend engineer at Auth0 in 2026 and one at Okta in 2025',
+            sources: [
+              AUTH0_HOW_WE_HIRE_2020,
+              AUTH0_STAFF_BACKEND_2026,
+              OKTA_STAFF_NODE_TORONTO_2025,
+              AUTH0_FRONTEND_PORTLAND_2020,
+              AUTH0_FRONTEND_2017,
+              AUTH0_SENIOR_2017,
+            ],
+          },
+          {
+            stage: 'Interview about your code',
+            format:
+              'You show your solution and explain why you built it that way. In the backend jobs, the candidates also repaired a short piece of code, wrote code together with an interviewer, or had a design task.',
+            appliesTo: 'Frontend engineers at Auth0, a backend engineer at Auth0 in 2026 and one at Okta in 2025',
+            sources: [AUTH0_HOW_WE_HIRE_2020, AUTH0_STAFF_BACKEND_2026, OKTA_STAFF_NODE_TORONTO_2025, AUTH0_FRONTEND_2017],
+            practice: { label: 'How one sign-in works for two web apps', path: '/javascript/trivia/web-single-sign-on' },
+          },
+        ],
+      },
+    ],
+    questions: [
+      // React and other builds
+      {
+        id: 'board-of-n-by-n-cells',
+        round: 'Coding interview',
+        kind: 'React build',
+        topic: 'Board of n by n cells',
+        question:
+          'Build a board of n by n cells in React. The user chooses n, and a click changes the number in a cell. The two candidates had different rules for the click. So ask for the rule before you type.',
+        sources: [OKTA_STAFF_FRONTEND_2025, OKTA_SDE_2_FRONTEND_2025],
+        practice: { label: 'The same kind of task with our own rule: a wall of n by n lockers (about 30 minutes)', path: '/react/coding/react-locker-grid' },
+        premiumTask: { label: 'Buttons that count, and one more after each click', path: '/react/coding/react-dynamic-counter-buttons' },
+        answerGuide: 'cells-in-one-flat-list',
+      },
+      {
+        id: 'toast-from-given-code',
+        round: 'Coding interview',
+        kind: 'React build',
+        topic: 'Toast from given code',
+        question:
+          'Build a toast in React: a short message that shows up and goes away. The Senior candidate got some basic code to start from. Ask how and when the message should close.',
+        sources: [OKTA_SENIOR_FRONTEND_2025],
+        practice: { label: 'Design the toasts of a whole app: a design task, without code', path: '/system-design/notification-toast-system' },
+        premiumTask: { label: 'Build it: a queue of toasts, three at a time', path: '/react/coding/react-toast-notifications' },
+        answerGuide: 'one-timer-for-each-message',
+      },
+      {
+        id: 'list-with-sort-and-filter',
+        round: 'Second coding interview',
+        kind: 'React build',
+        topic: 'List that sorts and filters',
+        question:
+          'Show data from an API as a list that the user can sort and filter. Then say how you keep it fast. The Senior candidate writes that the interviewer expected more explanation, above all about speed. Our short answer is under "The React task".',
+        open: true,
+        sources: [OKTA_SENIOR_FRONTEND_2025],
+        practice: { label: 'Load a table from an API and sort it. Add the filter yourself, because the exercise has none', path: '/react/coding/react-sortable-api-table' },
+      },
+      {
+        id: 'form-builder',
+        round: 'Homework',
+        kind: 'React build',
+        topic: 'Form builder',
+        question:
+          'Build a tool in which people put together their own forms. It was one of two homework tasks for a Senior frontend job in Bengaluru, with about two days for both.',
+        promptNotShared: true,
+        sources: [OKTA_SENIOR_FRONTEND_BANGALORE_2025],
+        practice: { label: 'A smaller version for one hour: four kinds of field, a preview, and JSON at the end', path: '/react/coding/react-form-builder' },
+        premiumTask: { label: 'The other half: draw a form from data, check it and send it', path: '/react/coding/react-schema-form-submit' },
+        answerGuide: 'the-form-is-a-list-of-fields',
+      },
+      {
+        id: 'page-from-a-design',
+        round: 'Homework',
+        kind: 'React build',
+        topic: 'Page from a design',
+        question:
+          'Build a React page that looks exactly like a given design. This was the other homework task in Bengaluru.',
+        promptNotShared: true,
+        open: true,
+        sources: [OKTA_SENIOR_FRONTEND_BANGALORE_2025],
+        practice: { label: 'Style a given page until it meets eight conditions. It trains the CSS, without React', path: '/css/coding/css-style-given-page' },
+      },
+      {
+        id: 'tabs-that-can-be-reused',
+        round: 'Technical interview with a live build',
+        kind: 'React build',
+        topic: 'Tabs for any page',
+        question:
+          'Write a tab component live that other pages can use too.',
+        promptNotShared: true,
+        sources: [OKTA_SENIOR_FRONTEND_BANGALORE_2025],
+        practice: { label: 'Tabs with one open view. Start here, then make the parts reusable', path: '/react/coding/react-tabs-switcher' },
+        premiumTask: { label: 'A select made of parts that share one state, for one or many values', path: '/react/coding/react-select-compound-api' },
+        answerGuide: 'tabs-made-of-parts',
+      },
+      {
+        id: 'fetch-and-show-data',
+        kind: 'Practical coding',
+        topic: 'Fetch data and show it',
+        question:
+          'Load data from a server with JavaScript, and put it on the page. A Senior full-stack candidate in India had this task.',
+        open: true,
+        sources: [OKTA_SENIOR_FULL_STACK_INDIA_2025],
+        practice: { label: 'A list with loading, empty and error states, in React. The function that loads the data is given', path: '/react/coding/react-fetch-list-states' },
+      },
+      // JavaScript and the browser
+      {
+        id: 'what-prints-first',
+        round: 'Coding interview',
+        kind: 'JavaScript',
+        topic: 'What prints first',
+        question:
+          'Read several short pieces of code with promises, async/await and chains of then. Say in which order the lines print, and why.',
+        promptNotShared: true,
+        sources: [OKTA_SDE_2_FRONTEND_2025],
+        practice: { label: 'Follow a chain of then line by line, with await beside it (full answer)', path: '/javascript/trivia/js-promises-async-await' },
+        answerGuide: 'read-the-code-in-queues',
+      },
+      {
+        id: 'event-loop-and-its-queues',
+        round: 'Coding interview',
+        kind: 'JavaScript',
+        topic: 'Event loop and its queues',
+        question: 'How does the event loop work? What is a microtask, what is a macrotask, and why does a promise come before a timer? Our short answer is under "JavaScript at Okta".',
+        open: true,
+        sources: [OKTA_SDE_2_FRONTEND_2025],
+        practice: { label: 'Microtasks and macrotasks (full answer)', path: '/javascript/trivia/js-microtasks-vs-macrotasks' },
+      },
+      {
+        id: 'then-or-await',
+        round: 'Coding interview',
+        kind: 'JavaScript',
+        topic: 'then or await',
+        question:
+          'How does code with async/await differ from code with then and catch? And what changes when a call to an API is synchronous? The short answer is under "JavaScript at Okta".',
+        open: true,
+        sources: [OKTA_SDE_2_FRONTEND_2025],
+        practice: { label: 'The same request with then and with await (full answer)', path: '/javascript/trivia/js-promises-async-await' },
+      },
+      {
+        id: 'memory-and-leaks',
+        round: 'Coding interview',
+        kind: 'JavaScript',
+        topic: 'Memory in JavaScript',
+        question:
+          'How does JavaScript manage memory? The SDE-2 candidate writes that weak answers here were one reason for their rejection.',
+        promptNotShared: true,
+        sources: [OKTA_SDE_2_FRONTEND_2025],
+        practice: { label: 'Garbage collection, and why it can stop the page (full answer)', path: '/javascript/trivia/js-garbage-collection-and-gc-pauses' },
+        answerGuide: 'what-can-still-be-reached',
+      },
+      {
+        id: 'a-few-requests-at-a-time',
+        kind: 'JavaScript',
+        topic: 'A few requests at a time',
+        question:
+          'Many asynchronous jobs wait, but only a few may run at once. Write the function that runs them. A Senior candidate gives it as an example of the Node.js tasks. In the interview, ask what the function should return, and what happens if one job fails.',
+        sources: [OKTA_SENIOR_FULL_STACK_2025],
+        practice: { label: 'Only a few jobs at once, for a whole list. The results keep their order', path: '/javascript/coding/js-concurrency-map-limit' },
+        premiumTask: { label: 'A scheduler for named tasks', path: '/javascript/coding/js-named-task-scheduler' },
+        answerGuide: 'functions-not-promises',
+      },
+      {
+        id: 'what-this-points-to',
+        round: 'Coding interview',
+        kind: 'JavaScript',
+        topic: 'What this points to',
+        question:
+          'Say what a piece of code prints when the answer depends on the keyword this. A Staff Frontend candidate had such a question in 2026.',
+        promptNotShared: true,
+        sources: [OKTA_STAFF_FRONTEND_BENGALURU_2026],
+        practice: { label: 'How the keyword this gets its value (full answer)', path: '/javascript/trivia/js-this-keyword' },
+        answerGuide: 'four-questions-about-this',
+      },
+      {
+        id: 'duplicates-in-a-list',
+        round: 'Coding interview',
+        kind: 'Algorithm',
+        topic: 'Duplicates in a list',
+        question:
+          'Find the values that appear more than once in a list. Know more than one way, and be able to compare them. A Staff Frontend candidate had this task.',
+        sources: [OKTA_STAFF_FRONTEND_BENGALURU_2026],
+        practice: { label: 'Count the values of a list and sort them by how often they appear', path: '/javascript/coding/js-sort-by-frequency' },
+        premiumTask: { label: 'Keep each value of a list once', path: '/javascript/coding/js-unique-array' },
+        answerGuide: 'when-two-values-are-the-same',
+      },
+      {
+        id: 'debounce-or-throttle',
+        round: 'Coding interview',
+        kind: 'JavaScript',
+        topic: 'Debounce or throttle',
+        question: 'Explain debounce and throttle, and give a real use for each. Our short answer is under "JavaScript at Okta".',
+        open: true,
+        sources: [OKTA_SDE_2_FRONTEND_2025],
+        practice: { label: 'Write debounce yourself', path: '/javascript/coding/js-debounce' },
+      },
+      {
+        id: 'async-or-defer',
+        round: 'Coding interview',
+        kind: 'Web fundamentals',
+        topic: 'async or defer',
+        question: 'A script tag can have async or defer. What does each one do?',
+        open: true,
+        sources: [OKTA_SDE_2_FRONTEND_2025],
+        practice: { label: 'When a deferred script runs (full answer)', path: '/javascript/trivia/js-deferred-scripts' },
+      },
+      // Design
+      {
+        id: 'platform-for-articles',
+        round: 'Design interview',
+        kind: 'Frontend system design',
+        topic: 'Platform for articles',
+        question:
+          'Design a platform on which a few people publish articles and very many people read them. It must stay fast when the number of readers grows. An SDE-2 candidate had this task. Our short plan is under "The design interview".',
+        open: true,
+        sources: [OKTA_SDE_2_FRONTEND_2025],
+        practice: { label: 'A close version: a help center with few writers and many readers', path: '/system-design/help-center-publishing' },
+      },
+      {
+        id: 'requests-of-a-login',
+        round: 'Design interview',
+        kind: 'Frontend system design',
+        topic: 'HTTP requests of a login',
+        question: 'Which HTTP requests does a login need, and what does each one send and return? A Staff Frontend candidate had this as a design task. Ask how much of the login page belongs to it.',
+        sources: [OKTA_STAFF_FRONTEND_2025],
+        practice: { label: 'The page in front of these requests: a login form that sends one at a time', path: '/react/coding/react-login-form' },
+        premiumTask: { label: 'Design an app with a login from end to end', path: '/system-design/authenticated-app-component-architecture' },
+        answerGuide: 'one-resource-called-session',
+      },
+      {
+        id: 'one-sign-in-for-two-apps',
+        round: 'Interview about your code',
+        kind: 'Frontend system design',
+        topic: 'One sign-in for two apps',
+        question:
+          'Two web apps have different domains. How can one sign-in be enough for both? One frontend candidate and two backend candidates had this kind of question.',
+        sources: [AUTH0_STAFF_BACKEND_2026, OKTA_STAFF_NODE_TORONTO_2025, AUTH0_FRONTEND_2017],
+        practice: { label: 'How single sign-on works when two apps have different domains (full answer)', path: '/javascript/trivia/web-single-sign-on' },
+        answerGuide: 'a-third-place-that-knows-the-user',
+      },
+      {
+        id: 'plug-ins-for-a-frontend',
+        round: 'Homework at Auth0',
+        kind: 'Frontend system design',
+        topic: 'Plug-ins for a frontend',
+        question:
+          'Other teams want to add their own tools to your frontend. How do you let them, and what does a first small version look like? It was homework for a senior job at Auth0 in 2017, so practise it last.',
+        sources: [AUTH0_SENIOR_2017],
+        practice: { label: 'A widget builder that works from settings. It is another product, and there too you decide what a part may do', path: '/system-design/config-driven-widget-builder' },
+        answerGuide: 'a-small-contract-for-strangers',
+      },
+      // General engineering loops
+      {
+        id: 'map-by-hand',
+        kind: 'JavaScript',
+        topic: 'map by hand',
+        question:
+          'Write the array method map yourself, without calling it. It was a JavaScript interview for a Staff job with Node.js, with two interviewers.',
+        sources: [OKTA_STAFF_NODE_BENGALURU_2024],
+        practice: { label: 'includes, forEach, map and reduce by hand', path: '/javascript/coding/js-includes-and-array-callbacks' },
+        premiumTask: { label: 'map alone, as a method of the array', path: '/javascript/coding/js-array-prototype-map' },
+        answerGuide: 'map-and-its-three-arguments',
+        audience: 'general',
+      },
+      {
+        id: 'value-deep-inside-json',
+        kind: 'Practical coding',
+        topic: 'Value deep inside JSON',
+        question:
+          'A server sends deeply nested JSON. Write a function that gets one value out of it. The same candidate had this task.',
+        sources: [OKTA_STAFF_NODE_BENGALURU_2024],
+        practice: { label: 'Read a value by its path, such as items.0.name', path: '/javascript/coding/js-get-by-path-1' },
+        premiumTask: { label: 'The same for paths with brackets, such as a[0].b', path: '/javascript/coding/js-lodash-get' },
+        answerGuide: 'by-path-or-by-name',
+        audience: 'general',
+      },
+      {
+        id: 'cross-site-scripting',
+        kind: 'Web fundamentals',
+        topic: 'Cross-site scripting (XSS)',
+        question: 'What is cross-site scripting, and how do you protect a page from it?',
+        open: true,
+        sources: [OKTA_SOFTWARE_ENGINEER_2024],
+        practice: { label: 'Places in the DOM where text can become code (full answer)', path: '/javascript/trivia/js-xss-dom-sinks' },
+        audience: 'general',
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'a-hard-technical-problem',
+        question: 'Tell us about the hardest technical problem that you have solved, and why you solved it that way.',
+        sources: [OKTA_SENIOR_NODE_2026],
+        answerCheck: 'Include one solution that you rejected, and give the effect of yours as a number.',
+      },
+      {
+        id: 'frontend-architecture-for-others',
+        question: 'Which frontend architecture or which shared components have you built, and how do other teams use them?',
+        sources: [OKTA_STAFF_BENGALURU_OCTOBER_2026],
+        answerCheck: 'Pick one part, say which teams use it, and tell what you changed because one of them asked.',
+      },
+      {
+        id: 'how-you-mentor',
+        question: 'How do you lead or mentor other engineers?',
+        sources: [OKTA_STAFF_BANGALORE_OFFER_2026],
+        answerCheck: 'Talk about one person, and about what this person can do today without you.',
+      },
+      {
+        id: 'why-okta',
+        question: 'Why do you want to work at Okta?',
+        sources: [OKTA_SENIOR_NODE_2026, OKTA_FULL_STACK_2023],
+        answerCheck: 'Take "Build and own it", one of the four values on the careers page, and show it with a piece of your own work.',
+      },
+      {
+        id: 'your-plans',
+        question: 'What are your plans for the next years of your career?',
+        sources: [OKTA_SENIOR_NODE_2026],
+        answerCheck: 'A skill that you want to learn, and a problem in this team that would teach it to you, say more than a job title.',
+      },
+    ],
+  },
+  uipath: {
+    summary:
+      'Expect a build in the browser, often as the first interview, and in many cases an algorithm interview. In Romania, the questions are about plain JavaScript and the DOM. An interview with a manager usually comes near the end.',
+    caveat:
+      'The first table combines twelve accounts. Your process may have fewer stages or another order.',
+    checkedAt: '2026-12-29',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend jobs, 2025 and 2026',
+        note:
+          'The six candidates who describe the whole process had three to five interviews. SDE means software development engineer. We write SDE 2 for the level that some accounts call Software Engineer 2 or II.',
+        stages: [
+          {
+            stage: 'Recruiter call',
+            format:
+              'A call about the interviews that follow. Ask which product team it is, which framework the team uses, and whether the job is frontend only. One candidate with a referral waited a few weeks for this call, and had the first interview on the next day.',
+            appliesTo: 'Two SDE 1 candidates in 2026',
+            sources: [UIPATH_SDE_1_FRONTEND_ROUND_2026, UIPATH_SDE_1_BENGALURU_2026],
+          },
+          {
+            stage: 'Frontend coding interview',
+            format:
+              'You build something small in the browser, in about an hour. It is usually the first interview. The most common task is question 1, a search box with suggestions. One candidate worked next to an engineer in the office.',
+            appliesTo: 'Ten of the twelve candidates, from SDE 1 to Senior',
+            sources: [
+              UIPATH_SENIOR_SCREEN_2026,
+              UIPATH_PHONE_INTERVIEW_2026,
+              UIPATH_ENGINEER_2_LOOP_2026,
+              UIPATH_SEATTLE_SCREEN_2026,
+              UIPATH_SENIOR_SIX_YEARS_2026,
+              UIPATH_SDE_1_BENGALURU_2026,
+              UIPATH_ANGULAR_BENGALURU_2026,
+              UIPATH_SDE_2_THREE_INTERVIEWS_2026,
+              UIPATH_ENGINEER_2_BENGALURU_2025,
+              UIPATH_FRONTEND_FOUR_INTERVIEWS_2025,
+            ],
+            practice: {
+              label: 'A plan for 45 minutes',
+              path: '/companies/uipath/preview',
+              fragment: 'uipath-round-the-search-box',
+            },
+          },
+          {
+            stage: 'Algorithm interview',
+            format:
+              'Usually two tasks in about an hour, in the first or the third interview. In November 2026, one candidate got 50 minutes for two hard tasks. In 2022, UiPath wrote that candidates get a list of topics before this interview, so ask for it.',
+            appliesTo: 'Six of the twelve candidates, among them all three in Bengaluru',
+            sources: [
+              UIPATH_SDE_1_FRONTEND_ROUND_2026,
+              UIPATH_SDE_1_BENGALURU_2026,
+              UIPATH_ANGULAR_BENGALURU_2026,
+              UIPATH_SDE_2_THREE_INTERVIEWS_2026,
+              UIPATH_ENGINEER_2_BENGALURU_2025,
+              UIPATH_FRONTEND_FIRST_INTERVIEW_2025,
+              UIPATH_ALGORITHMS_ARTICLE,
+            ],
+            practice: {
+              label: 'Topics, tasks, and how to use hints',
+              path: '/companies/uipath/preview',
+              fragment: 'uipath-round-the-algorithm-interview',
+            },
+          },
+          {
+            stage: 'Design interview',
+            format:
+              'You plan a frontend and defend your choices. The task can be one component, one feature or a whole app. One candidate had two of these interviews, first on the details and then on the whole.',
+            appliesTo: 'Six of the twelve candidates',
+            sources: [
+              UIPATH_SDE_1_FRONTEND_ROUND_2026,
+              UIPATH_ENGINEER_2_LOOP_2026,
+              UIPATH_ANGULAR_BENGALURU_2026,
+              UIPATH_SDE_2_THREE_INTERVIEWS_2026,
+              UIPATH_ENGINEER_2_BENGALURU_2025,
+              UIPATH_FRONTEND_FOUR_INTERVIEWS_2025,
+            ],
+            practice: {
+              label: 'Three sizes of task, and what to write down first',
+              path: '/companies/uipath/preview',
+              fragment: 'uipath-round-the-design-interview',
+            },
+          },
+          {
+            stage: 'Manager or behavioural interview',
+            format:
+              'Your projects, your way of working, and why you want the job. Two candidates had two such interviews, and one of them had not been told about the second. In one process, the last interview was with a director.',
+            appliesTo: 'Five of the twelve candidates',
+            sources: [
+              UIPATH_ENGINEER_2_LOOP_2026,
+              UIPATH_SDE_1_BENGALURU_2026,
+              UIPATH_ANGULAR_BENGALURU_2026,
+              UIPATH_ENGINEER_2_BENGALURU_2025,
+              UIPATH_FRONTEND_FOUR_INTERVIEWS_2025,
+            ],
+            practice: {
+              label: 'Behavioural drill with four of the reported questions',
+              path: '/companies/uipath/preview',
+              fragment: 'uipath-round-manager-and-behaviour',
+              drill: true,
+            },
+          },
+        ],
+      },
+      {
+        title: 'Jobs in Bucharest and Cluj-Napoca, 2022 to 2025',
+        note: 'Four accounts, from an intern to a Principal.',
+        stages: [
+          {
+            stage: 'Recruiter and short technical interview',
+            format: 'First a call with a recruiter, then a short technical interview.',
+            appliesTo: 'A senior software engineer in Cluj-Napoca, 2025',
+            sources: [UIPATH_SENIOR_SOFTWARE_CLUJ_2025],
+          },
+          {
+            stage: 'JavaScript and DOM interview',
+            format:
+              'You write plain JavaScript, or you read a piece of code and say what it does. Timers, events and moving shapes came up. A senior frontend candidate was not allowed to search the web. An intern had only this interview, with basic JavaScript and a little HTML and CSS.',
+            appliesTo: 'A Principal, two senior engineers and an intern',
+            sources: [
+              UIPATH_PRINCIPAL_BUCHAREST_2025,
+              UIPATH_SENIOR_SOFTWARE_CLUJ_2025,
+              UIPATH_SENIOR_CLUJ_2024,
+              UIPATH_INTERN_BUCHAREST_2022,
+            ],
+            practice: {
+              label: 'Short answers on timers and events',
+              path: '/companies/uipath/preview',
+              fragment: 'uipath-round-timers-events-and-a-table',
+            },
+          },
+          {
+            stage: 'Interviews in the office',
+            format:
+              'In Cluj-Napoca, the candidate had a technical interview with coding, then a coding task to do offline, and an interview with the hiring manager. In Bucharest, an interview with a senior developer comes next, but we know nobody who had it.',
+            appliesTo: 'A senior software engineer in Cluj-Napoca and a Principal in Bucharest, both in 2025',
+            sources: [UIPATH_PRINCIPAL_BUCHAREST_2025, UIPATH_SENIOR_SOFTWARE_CLUJ_2025],
+          },
+        ],
+      },
+      {
+        title: 'A full-stack job in Bellevue, United States, 2025',
+        note: 'One account, from September 2025. The candidate got no offer, but calls the experience positive.',
+        stages: [
+          {
+            stage: 'First interview on CoderPad',
+            format:
+              'First a call with a recruiter about the CV. Then an interview in a shared editor, with a simple web page and one algorithm task in Python.',
+            appliesTo: 'A full-stack software engineer',
+            sources: [UIPATH_FULL_STACK_BELLEVUE_2025],
+            practice: { label: 'HTML and CSS under a clock: style a given page', path: '/css/coding/css-style-given-page' },
+          },
+          {
+            stage: 'Interviews 2 to 5',
+            format:
+              'In this order: a React component, the CV with algorithm tasks, a small Next.js app, and a system design interview about loan applications.',
+            appliesTo: 'A full-stack software engineer',
+            sources: [UIPATH_FULL_STACK_BELLEVUE_2025],
+            practice: { label: 'One React list, from REST and from GraphQL', path: '/react/coding/react-rest-and-graphql-list' },
+          },
+        ],
+      },
+    ],
+    questions: [
+      // Reported by two candidates or more
+      {
+        id: 'search-box-with-suggestions',
+        round: 'Frontend coding interview',
+        kind: 'UI build',
+        topic: 'A search box with suggestions',
+        question:
+          'Build a search box that offers matching entries while you type. Two candidates had to use plain JavaScript, and one had React. The others could choose. Expect it in the first or the second interview.',
+        sources: [
+          UIPATH_SENIOR_SCREEN_2026,
+          UIPATH_PHONE_INTERVIEW_2026,
+          UIPATH_SDE_1_BENGALURU_2026,
+          UIPATH_ENGINEER_2_BENGALURU_2025,
+          UIPATH_FRONTEND_FOUR_INTERVIEWS_2025,
+        ],
+        practice: { label: 'Start the box with an empty file. Then practise its hardest part: only the latest call may answer', path: '/javascript/coding/js-take-latest' },
+        premiumTask: { label: 'The same kind of box without a framework (a larger task)', path: '/react/coding/react-vanilla-suggestions-box' },
+        answerGuide: 'search-box-in-plain-javascript',
+      }, // A, B, M, O, P
+      {
+        id: 'best-order-to-remove',
+        round: 'Algorithm interview',
+        kind: 'Algorithm',
+        topic: 'The best order to remove items',
+        question:
+          'You remove items from a row, one at a time. Each removal scores points that depend on the neighbours at that moment. Find the highest total. Two of the candidates applied for frontend jobs, in 2026. The two others had a task of this type for general software jobs, in May 2025.',
+        sources: [
+          UIPATH_SDE_1_BENGALURU_2026,
+          UIPATH_SDE_2_THREE_INTERVIEWS_2026,
+          UIPATH_GENERAL_MID_LEVEL_2025,
+          UIPATH_GENERAL_SDE_2_2025,
+        ],
+        practice: { label: 'Find the cheapest order to close the stops of a tram line (the first of two tasks)', path: '/javascript/coding/js-closing-order-and-rest-days' },
+        premiumTask: { label: 'An easier task first: the fewest coins for an amount', path: '/javascript/coding/js-fewest-coins' },
+        answerGuide: 'ask-which-one-goes-last',
+      },
+      {
+        id: 'tasks-that-wait-for-others',
+        round: 'Algorithm interview',
+        kind: 'Algorithm',
+        topic: 'Tasks that wait for other tasks',
+        question:
+          'Some tasks can start only when others are done. Decide whether the whole plan can work. It came up for a frontend job in 2026, for the full-stack job in Bellevue in 2025, and in a phone interview in 2019.',
+        sources: [UIPATH_SDE_2_THREE_INTERVIEWS_2026, UIPATH_FULL_STACK_BELLEVUE_2025, UIPATH_PHONE_SCREEN_2019],
+        practice: { label: 'Write a task runner: each task waits for the tasks it needs, and a circle is an error', path: '/javascript/coding/js-dependency-task-runner' },
+        premiumTask: { label: 'Two more graph questions: who depends on whom, and odd circles', path: '/javascript/coding/js-graph-reachability-and-odd-cycle' },
+        answerGuide: 'start-with-what-needs-nothing',
+      },
+      {
+        id: 'order-of-timers',
+        round: 'JavaScript and DOM interview',
+        kind: 'JavaScript',
+        topic: 'The order of timers',
+        question:
+          'Read a short piece of code with setTimeout and say what it prints, and when. In Bucharest, a Principal candidate got one with a loop in December 2025, and an intern got another in April 2022. For short answers, see "Timers, events and a table from an API" below.',
+        open: true,
+        sources: [UIPATH_PRINCIPAL_BUCHAREST_2025, UIPATH_INTERN_BUCHAREST_2022],
+        practice: { label: 'What runs first: your code, promises or timers (full answer)', path: '/javascript/trivia/js-event-loop' },
+      },
+      // Frontend coding interview
+      {
+        id: 'table-from-an-api',
+        round: 'Frontend coding interview',
+        kind: 'React build',
+        topic: 'A table from an API',
+        question:
+          'Write a table in React and TypeScript that gets its rows from an API. Show a loading and an error state, and let the user filter the rows. It was the first of three one-hour interviews for an SDE 2 job in 2026. The candidate was done after about 45 minutes and got an extra task. A short answer is under "Timers, events and a table from an API".',
+        open: true,
+        sources: [UIPATH_SDE_2_THREE_INTERVIEWS_2026],
+        practice: { label: 'A table that loads from an API (here you sort the rows, so add a filter yourself)', path: '/react/coding/react-sortable-api-table' },
+      },
+      {
+        id: 'folder-tree-from-json',
+        round: 'Frontend coding interview',
+        kind: 'React build',
+        topic: 'A folder tree from JSON',
+        question:
+          'Turn nested JSON into a tree of folders and files, and show it in React. An SDE 2 candidate had it in 2026, in one of the interviews on building UI.',
+        sources: [UIPATH_ENGINEER_2_LOOP_2026],
+        practice: { label: 'A file explorer: folders first, open and close, arrow keys', path: '/react/coding/react-file-explorer' },
+        premiumTask: { label: 'A viewer for any JSON, built in stages', path: '/react/coding/react-json-tree-viewer' },
+        answerGuide: 'a-component-that-draws-itself',
+      },
+      {
+        id: 'table-with-live-rows',
+        round: 'Frontend coding interview',
+        kind: 'UI build',
+        topic: 'A table with live rows',
+        question:
+          'Keep a very long table fast while its data keeps changing and the user searches in it. It came up in the first interview for an Angular job in Bengaluru, in February 2026.',
+        sources: [UIPATH_ANGULAR_BENGALURU_2026],
+        practice: { label: 'A very long list with only a few rows on the page', path: '/react/coding/react-virtualized-list-recycling' },
+        premiumTask: { label: 'Prices from a socket: many changes a second, a calm page', path: '/react/coding/react-order-book-socket-feed' },
+        answerGuide: 'draw-only-what-is-visible',
+      },
+      {
+        id: 'helper-types-by-hand',
+        round: 'Frontend coding interview',
+        kind: 'JavaScript',
+        topic: 'TypeScript utility types by hand',
+        question:
+          "Write some of TypeScript's built-in utility types yourself. It came up in the same interview as question 7, and the event loop was a topic there too.",
+        open: true,
+        sources: [UIPATH_ANGULAR_BENGALURU_2026],
+        practice: { label: 'How utility types work, and how to write your own (full answer)', path: '/javascript/trivia/js-typescript-utility-types' },
+      },
+      {
+        id: 'carousel-in-the-first-screen',
+        round: 'Frontend coding interview',
+        kind: 'React build',
+        topic: 'A carousel in the first interview',
+        question:
+          'Build a carousel in React, in a project that already has automatic tests. In 2026, one candidate wrote the code in the wrong file, so no test passed.',
+        sources: [UIPATH_SEATTLE_SCREEN_2026],
+        practice: { label: 'A carousel that loops, with dots, arrow keys and a pause', path: '/react/coding/react-looping-image-carousel' },
+        premiumTask: { label: 'The small version first: a slider that stops at both ends', path: '/react/coding/react-image-slider' },
+        answerGuide: 'run-the-tests-first',
+      },
+      {
+        id: 'month-calendar',
+        round: 'Frontend coding interview',
+        kind: 'UI build',
+        topic: 'A month calendar',
+        question:
+          'Build a month calendar without a library. Certain days are special, and the user can change which ones. A senior candidate had it in the first technical interview, in 2026.',
+        sources: [UIPATH_SENIOR_SIX_YEARS_2026],
+        practice: { label: 'A month grid for choosing a travel date (no special days)', path: '/react/coding/react-journey-date-calendar' },
+        premiumTask: { label: 'A week with events that overlap', path: '/react/coding/react-weekly-calendar' },
+        answerGuide: 'a-month-from-one-date',
+      },
+      // Design interview
+      {
+        id: 'frontend-of-a-shop',
+        round: 'Design interview',
+        kind: 'Frontend system design',
+        topic: 'The frontend of a shop',
+        question:
+          "Work out the frontend of an online shop and defend your choices. It was for an SDE 1 job in November 2026, and the same hour also covered the candidate's CV.",
+        sources: [UIPATH_SDE_1_FRONTEND_ROUND_2026],
+        practice: { label: 'The riskiest part of a shop: a checkout that survives a lost response (full design)', path: '/system-design/resilient-checkout-payment-flow' },
+        premiumTask: { label: 'The cart page and its small widget (full design)', path: '/system-design/shopping-cart-page-and-widget' },
+        answerGuide: 'one-path-three-decisions',
+      },
+      {
+        id: 'chart-of-people',
+        round: 'Design interview',
+        kind: 'Frontend system design',
+        topic: 'An org chart',
+        question:
+          'Design the frontend of an org chart. It shows who reports to whom, and a click on a person opens the branch below. Say how a branch draws the branches below it, and where the state lives. It was the second of three interviews for an SDE 2 job in 2026.',
+        open: true,
+        sources: [UIPATH_SDE_2_THREE_INTERVIEWS_2026],
+        practice: { label: 'A design with the same kind of tree: a file browser in the web', path: '/system-design/web-file-browser' },
+      },
+      {
+        id: 'notification-centre',
+        round: 'Design interview',
+        kind: 'Frontend system design',
+        topic: 'A notification centre',
+        question:
+          'Design the place in an app where the messages of several services come together. Say where the state lives, and how you split the components. It came up in the second interview for the Angular job in Bengaluru, in February 2026.',
+        sources: [UIPATH_ANGULAR_BENGALURU_2026],
+        practice: { label: 'A notifications feed for very many users (full design)', path: '/system-design/scalable-notifications-feed' },
+        premiumTask: { label: 'A messaging inbox with unread counts (full design)', path: '/system-design/messaging-inbox-frontend' },
+        answerGuide: 'one-shape-for-all-senders',
+      },
+      {
+        id: 'plan-a-search-box',
+        round: 'Design interview',
+        kind: 'Frontend system design',
+        topic: 'Plan a search box first',
+        question:
+          'Write down how you would build a search box with suggestions, before you build it: its parts, its data and its functions. An SDE 2 candidate in Bengaluru did this in an editor, in the first interview. The second interview was the build.',
+        sources: [UIPATH_ENGINEER_2_BENGALURU_2025],
+        practice: { label: 'A search that waits and remembers (full design)', path: '/system-design/realtime-search-debounce-cache' },
+        premiumTask: { label: 'Then write its logic alone, without a page', path: '/javascript/coding/js-autocomplete-engine' },
+        answerGuide: 'parts-types-functions',
+      },
+      // Algorithm interview
+      {
+        id: 'fewest-changes',
+        round: 'Algorithm interview',
+        kind: 'Algorithm',
+        topic: 'A trip with the fewest changes',
+        question:
+          'Get from one place to another with as few vehicles as possible. It was the second of two hard tasks in 50 minutes, for an SDE 1 job in November 2026. The candidate ran out of time and described the idea instead.',
+        open: true,
+        sources: [UIPATH_SDE_1_FRONTEND_ROUND_2026],
+        practice: { label: 'The same kind of search: change money with the fewest conversions', path: '/javascript/coding/js-currency-conversion-rates' },
+      },
+      {
+        id: 'lowest-highest-point',
+        round: 'Algorithm interview',
+        kind: 'Algorithm',
+        topic: 'The path with the lowest peak',
+        question:
+          'Cross a map of heights so that the highest point on your path is as low as possible. It came up in the same interview as question 15, and the candidate solved it.',
+        sources: [UIPATH_SDE_1_FRONTEND_ROUND_2026],
+        practice: { label: 'Two tasks: the trip with the fewest boats, and the path with the lowest pass (if two are equally good, the shorter one wins)', path: '/javascript/coding/js-fewest-changes-and-lowest-pass' },
+        premiumTask: { label: 'The simple form first: is there a way through the maze?', path: '/javascript/coding/js-maze-path' },
+        answerGuide: 'the-worst-room-decides',
+      },
+      {
+        id: 'most-jobs-before-their-last-day',
+        round: 'Algorithm interview',
+        kind: 'Algorithm',
+        topic: 'Most jobs before their deadlines',
+        question:
+          'Each job takes some days and has a deadline. Take on as many jobs as you can finish in time. An SDE 1 candidate in Bengaluru had it in the first interview, in February 2026, together with question 2, and solved both.',
+        sources: [UIPATH_SDE_1_BENGALURU_2026],
+        practice: { label: 'Accept as many bicycle repairs as fit before their deadlines (the first of two tasks)', path: '/javascript/coding/js-jobs-with-deadlines-and-longest-run' },
+        premiumTask: { label: 'Write the priority queue that makes it fast (one of three tasks)', path: '/javascript/coding/js-priority-queue-class' },
+        answerGuide: 'give-back-the-longest',
+      },
+      {
+        id: 'sentences-with-swapped-words',
+        round: 'Algorithm interview',
+        kind: 'Algorithm',
+        topic: 'Sentences with anagrams',
+        question:
+          'Some words of a sentence can be replaced by anagrams, which are words with the same letters. How many different sentences are possible? It was one of two tasks in the third interview for the Angular job in Bengaluru.',
+        sources: [UIPATH_ANGULAR_BENGALURU_2026],
+        practice: { label: 'The first step alone: do two words have the same letters?', path: '/javascript/coding/js-valid-anagram' },
+        answerGuide: 'multiply-the-choices',
+      },
+      {
+        id: 'longest-run-with-gaps',
+        round: 'Algorithm interview',
+        kind: 'Algorithm',
+        topic: 'The longest run with gaps',
+        question:
+          'Find the longest run of one value in a list when you may leave out a few entries in between. It came up in the same interview as question 18.',
+        sources: [UIPATH_ANGULAR_BENGALURU_2026],
+        practice: { label: 'Find the longest stretch of doors in one colour (the second of two tasks; a gap of any length counts as one)', path: '/javascript/coding/js-jobs-with-deadlines-and-longest-run' },
+        premiumTask: { label: 'Another moving window: the shortest part of a text that holds given letters (the second of two tasks)', path: '/javascript/coding/js-common-substring-and-minimum-window' },
+        answerGuide: 'a-window-over-the-places',
+      },
+      {
+        id: 'best-sum-without-neighbours',
+        round: 'Algorithm interview',
+        kind: 'Algorithm',
+        topic: 'The best sum without neighbours',
+        question:
+          'Choose numbers from a row for the largest sum, but no two neighbours. A frontend candidate had it in the first interview in 2025, together with questions on basic JavaScript.',
+        open: true,
+        sources: [UIPATH_FRONTEND_FIRST_INTERVIEW_2025],
+        practice: { label: 'The first step into this type: count the ways up a staircase', path: '/javascript/coding/js-ways-to-climb-stairs' },
+      },
+      // Romania
+      {
+        id: 'palindrome-with-punctuation',
+        round: 'JavaScript and DOM interview',
+        kind: 'Algorithm',
+        topic: 'A palindrome with punctuation',
+        question:
+          'Does a text read the same from both ends when you ignore spaces and punctuation? A Principal candidate in Bucharest had it in the live coding, in December 2025.',
+        sources: [UIPATH_PRINCIPAL_BUCHAREST_2025],
+        practice: { label: 'Check a palindrome, with spaces and punctuation in the text', path: '/javascript/coding/js-palindrome-check' },
+        premiumTask: { label: 'The next step: the longest palindrome inside a text', path: '/javascript/coding/js-longest-palindromic-substring' },
+        answerGuide: 'from-both-ends',
+      },
+      {
+        id: 'how-an-event-moves-up',
+        kind: 'JavaScript',
+        topic: 'How an event moves up',
+        question:
+          'Explain in detail how an event moves up through the DOM (bubbling). A senior software engineer in Cluj-Napoca was asked this in April 2025.',
+        open: true,
+        sources: [UIPATH_SENIOR_SOFTWARE_CLUJ_2025],
+        practice: { label: 'Bubbling, capturing, and why a click handler fires twice (full answer)', path: '/javascript/trivia/js-event-delegation' },
+      },
+      {
+        id: 'shapes-that-turn-back',
+        round: 'JavaScript and DOM interview',
+        kind: 'UI build',
+        topic: 'Shapes that turn back',
+        question:
+          'Let simple shapes move over the page and turn back at its edges, in plain JavaScript. A senior frontend candidate in Cluj-Napoca had it in October 2024.',
+        open: true,
+        sources: [UIPATH_SENIOR_CLUJ_2024],
+        practice: { label: 'Fish that turn back at the glass, with Stop and Go, without a framework', path: '/react/coding/react-vanilla-moving-shapes' },
+      },
+      {
+        id: 'one-listener-for-many-children',
+        round: 'JavaScript and DOM interview',
+        kind: 'JavaScript',
+        topic: 'One listener for many children',
+        question:
+          'One element holds many others. React to a click on any of them, without a framework. A senior frontend candidate in Cluj-Napoca had it in October 2024.',
+        sources: [UIPATH_SENIOR_CLUJ_2024],
+        practice: { label: 'Write a delegate function that can also be switched off', path: '/javascript/coding/js-delegated-events-1' },
+        premiumTask: { label: 'Write a small version of closest yourself', path: '/javascript/coding/js-selector-polyfill-closest-2' },
+        answerGuide: 'one-listener-on-the-parent',
+      },
+      // The full-stack job in Bellevue
+      {
+        id: 'page-in-html-and-css',
+        round: 'First interview on CoderPad',
+        kind: 'UI build',
+        topic: 'A page in HTML and CSS',
+        question:
+          'Write a simple web page with HTML and CSS in a shared editor. We do not know what was on the page. The same interview had one algorithm task in Python.',
+        open: true,
+        sources: [UIPATH_FULL_STACK_BELLEVUE_2025],
+        practice: { label: 'Style a page that meets eight conditions (the HTML is given)', path: '/css/coding/css-style-given-page' },
+      },
+      {
+        id: 'component-that-shows-json',
+        round: 'Interviews 2 to 5',
+        kind: 'React build',
+        topic: 'A component that shows JSON',
+        question: 'Write a React component that shows the data of a JSON response. It was the second of five interviews.',
+        open: true,
+        sources: [UIPATH_FULL_STACK_BELLEVUE_2025],
+        practice: { label: 'Load a team list and show its loading, empty and error states', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'next-js-app-with-trpc',
+        round: 'Interviews 2 to 5',
+        kind: 'Practical coding',
+        topic: 'A Next.js app with tRPC',
+        question:
+          'Set up a Next.js project and build a small app that gets its data through tRPC. It was the fourth of five interviews, in September 2025. With tRPC, a page calls functions on the server and shares their TypeScript types.',
+        sources: [UIPATH_FULL_STACK_BELLEVUE_2025],
+        practice: { label: 'What tRPC is, with a small Next.js app in four files (full answer)', path: '/javascript/trivia/js-trpc-vs-rest-graphql' },
+        premiumTask: { label: 'Only the page side: a list that loads, adds and stays in step with a mock API', path: '/react/coding/react-live-task-list' },
+        answerGuide: 'from-the-router-to-the-screen',
+      },
+      // The only question from 2019 alone
+      {
+        id: 'grid-that-follows-the-width',
+        kind: 'UI build',
+        topic: 'A grid that follows the width',
+        question:
+          'Write the CSS for a grid whose number of columns changes with the width of the window. A senior candidate in New York got it in January 2019, after an algorithm task, and failed on it.',
+        open: true,
+        sources: [UIPATH_SENIOR_NEW_YORK_2019],
+        practice: { label: 'A card gallery that goes from two columns to four', path: '/css/coding/css-grid-card-gallery' },
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'act-under-pressure',
+        question: 'How do you act when the pressure is high?',
+        sources: [UIPATH_SDE_1_BENGALURU_2026],
+        answerCheck: 'Pick one real week, and say what you did first and what you left for later.',
+      },
+      {
+        id: 'find-an-error-in-production',
+        question: 'An error shows up in production. How do you find it?',
+        sources: [UIPATH_SDE_1_BENGALURU_2026],
+        answerCheck: 'First find out who is affected and what was released last, then stop the damage, and only then look for the cause.',
+      },
+      {
+        id: 'ai-tools-in-daily-work',
+        question: 'How much do you use AI tools in your daily work?',
+        sources: [UIPATH_SDE_1_BENGALURU_2026],
+        answerCheck: 'Name one task that you give to a tool and one that you keep, and say how you check what the tool wrote.',
+      },
+      {
+        id: 'why-uipath',
+        question: 'Why UiPath, and why this job?',
+        sources: [UIPATH_SDE_1_BENGALURU_2026],
+        answerCheck: 'A good answer names the product of the team and one thing that you noticed when you tried it.',
+      },
+      {
+        id: 'strengths-and-weaknesses',
+        question: 'What are your strengths and weaknesses?',
+        sources: [UIPATH_SDE_1_BENGALURU_2026],
+        answerCheck: 'The strength comes with an example, and the weakness is a real one that you already work on.',
+      },
+      {
+        id: 'conflict-in-a-team',
+        question: 'How did you deal with a conflict in your team?',
+        sources: [UIPATH_ANGULAR_BENGALURU_2026],
+        answerCheck: 'Tell fairly what the other person wanted before you say what the two of you agreed on.',
+      },
+      {
+        id: 'take-feedback',
+        question: 'How do you take feedback?',
+        sources: [UIPATH_ANGULAR_BENGALURU_2026],
+        answerCheck: 'One piece of feedback that was hard to hear is enough, if you can show what you do differently since then.',
+      },
+      {
+        id: 'late-work-and-new-priorities',
+        question: 'Work is late, or the priorities change in the middle of a sprint. What do you do?',
+        sources: [UIPATH_ANGULAR_BENGALURU_2026],
+        answerCheck: 'Ask what can leave the sprint, and tell the people who wait for it on the same day.',
       },
     ],
   },

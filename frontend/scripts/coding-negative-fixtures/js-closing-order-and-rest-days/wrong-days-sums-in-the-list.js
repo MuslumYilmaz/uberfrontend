@@ -1,0 +1,59 @@
+// Wrong: writes its sums into the list of the caller
+// Fails: works when the days bring billions of coins
+// Fails: does not change the list of coins
+// Fails: daysToPlay answers within a second for 200,000 days
+// Fails: daysToPlay answers within half a second when rest is 40,000
+// The table `lowest` for the first example. A row is the stop on the left, a column the stop on the right.
+//            School   Museum   Airport
+// Harbour        30      100       280
+// Market                  60       220
+// School                           120
+function closingOrder(stops) {
+  // lowest[left][right]: the lowest sum for all stops between these two, while both of them are open
+  const lowest = stops.map(() => stops.map(() => 0));
+  // closesLast[left][right]: which stop between these two closes last
+  const closesLast = stops.map(() => stops.map(() => 0));
+  for (let length = 2; length < stops.length; length += 1) {
+    for (let left = 0; left + length < stops.length; left += 1) {
+      const right = left + length;
+      const distance = stops[right].km - stops[left].km;
+      lowest[left][right] = Infinity;
+      for (let last = left + 1; last < right; last += 1) {
+        const sum = lowest[left][last] + lowest[last][right] + stops[last].passengers * distance;
+        if (sum < lowest[left][right]) {
+          lowest[left][right] = sum;
+          closesLast[left][right] = last;
+        }
+      }
+    }
+  }
+
+  const order = [];
+  const addPiece = (left, right) => {
+    if (right - left < 2) return; // no stop between them
+    const last = closesLast[left][right];
+    addPiece(left, last);
+    addPiece(last, right);
+    order.push(stops[last].name);
+  };
+  addPiece(0, stops.length - 1);
+  return order;
+}
+
+function daysToPlay(coins, rest) {
+  for (let i = 0; i < coins.length; i += 1) {
+    coins[i] = Math.max(coins[i - 1] ?? 0, (coins[i - rest - 1] ?? 0) + coins[i]);
+  }
+  const days = [];
+  for (let i = coins.length - 1; i >= 0;) {
+    if (coins[i] === (coins[i - 1] ?? 0)) i -= 1;
+    else {
+      days.push(i + 1);
+      i -= rest + 1;
+    }
+  }
+  return days.reverse();
+}
+
+const city = { closingOrder, daysToPlay };
+export default city;

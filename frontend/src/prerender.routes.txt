@@ -66,6 +66,7 @@
 /angular/trivia/angular-structural-vs-attribute-directives
 /angular/trivia/angular-template-compilation-and-binding
 /angular/trivia/angular-template-driven-vs-reactive-forms-which-scales
+/angular/trivia/angular-testing-strategy
 /angular/trivia/angular-vs-angularjs
 /angular/trivia/angular-zonejs-change-detection
 /angular/trivia/ngrx-data-flow-end-to-end-angular
@@ -107,6 +108,7 @@
 /companies/disney/preview
 /companies/doordash/preview
 /companies/elevenlabs/preview
+/companies/epam/preview
 /companies/expedia/preview
 /companies/gitlab/preview
 /companies/goldman-sachs/preview
@@ -118,6 +120,7 @@
 /companies/microsoft/preview
 /companies/netflix/preview
 /companies/notion/preview
+/companies/okta/preview
 /companies/openai/preview
 /companies/revolut/preview
 /companies/rippling/preview
@@ -127,6 +130,7 @@
 /companies/stripe/preview
 /companies/tesla/preview
 /companies/uber/preview
+/companies/uipath/preview
 /companies/verkada/preview
 /companies/visa/preview
 /companies/walmart/preview
@@ -283,6 +287,7 @@
 /javascript/coding/js-card-transaction-validation
 /javascript/coding/js-chainable-ride-queue
 /javascript/coding/js-circular-linked-list
+/javascript/coding/js-closing-order-and-rest-days
 /javascript/coding/js-color-contrast-ratio
 /javascript/coding/js-combination-targets
 /javascript/coding/js-common-substring-and-minimum-window
@@ -323,6 +328,7 @@
 /javascript/coding/js-expect-matchers
 /javascript/coding/js-festival-ledger-four-levels
 /javascript/coding/js-fetch-json-timeout
+/javascript/coding/js-fewest-changes-and-lowest-pass
 /javascript/coding/js-fewest-coins
 /javascript/coding/js-file-records-api-sync
 /javascript/coding/js-fill-list-from-two-sources
@@ -349,6 +355,7 @@
 /javascript/coding/js-interval-toolkit
 /javascript/coding/js-is-object-empty
 /javascript/coding/js-islands-as-land-is-added
+/javascript/coding/js-jobs-with-deadlines-and-longest-run
 /javascript/coding/js-json-stringify
 /javascript/coding/js-k-diff-pairs-and-longest-run
 /javascript/coding/js-keypad-steps-and-square-points
@@ -425,6 +432,7 @@
 /javascript/coding/js-sum-numbers
 /javascript/coding/js-sum-tree-values
 /javascript/coding/js-take-latest
+/javascript/coding/js-tests-that-catch-bugs
 /javascript/coding/js-text-editor-undo-redo
 /javascript/coding/js-thesaurus-class
 /javascript/coding/js-thousands-separator
@@ -505,6 +513,7 @@
 /javascript/trivia/js-event-delegation
 /javascript/trivia/js-event-loop
 /javascript/trivia/js-event-loop-nested-microtask-output
+/javascript/trivia/js-for-in-vs-for-of
 /javascript/trivia/js-foreach-vs-map
 /javascript/trivia/js-garbage-collection-and-gc-pauses
 /javascript/trivia/js-graphql-client-cache-normalization
@@ -558,12 +567,16 @@
 /javascript/trivia/js-testing-edge-cases-strategy
 /javascript/trivia/js-this-keyword
 /javascript/trivia/js-tree-shaking
+/javascript/trivia/js-trpc-vs-rest-graphql
 /javascript/trivia/js-truthy-falsy-pass-by-value-reference-strict-equality-use-case
 /javascript/trivia/js-type-coercion
+/javascript/trivia/js-typescript-generics
 /javascript/trivia/js-typescript-interface-vs-type
+/javascript/trivia/js-typescript-utility-types
 /javascript/trivia/js-undefined-vs-not-defined
 /javascript/trivia/js-unit-vs-integration-testing
 /javascript/trivia/js-use-strict-describe
+/javascript/trivia/js-v8-engine
 /javascript/trivia/js-var-hoisting-shadowing-output
 /javascript/trivia/js-variables-stack-heap-memory
 /javascript/trivia/js-web-fundamentals-hour-hotel-booking
@@ -578,6 +591,7 @@
 /javascript/trivia/sse-vs-websocket-real-time
 /javascript/trivia/web-app-several-languages
 /javascript/trivia/web-performance-optimize-load-time
+/javascript/trivia/web-single-sign-on
 /javascript/trivia/web-take-over-legacy-app
 /legal
 /legal/cookies
@@ -629,6 +643,7 @@
 /react/coding/react-finish-the-piano-guide
 /react/coding/react-floor-plan-editor
 /react/coding/react-form-and-table
+/react/coding/react-form-builder
 /react/coding/react-four-pull-requests-review
 /react/coding/react-frame-sequence-player
 /react/coding/react-game-of-life-board
@@ -644,6 +659,7 @@
 /react/coding/react-live-delivery-tracking-sse
 /react/coding/react-live-task-list
 /react/coding/react-living-room-home
+/react/coding/react-locker-grid
 /react/coding/react-login-form
 /react/coding/react-logout-all-tabs
 /react/coding/react-looping-image-carousel
@@ -680,6 +696,8 @@
 /react/coding/react-use-effect-once
 /react/coding/react-vanilla-dropdown-port
 /react/coding/react-vanilla-hover-menu
+/react/coding/react-vanilla-moving-shapes
+/react/coding/react-vanilla-suggestions-box
 /react/coding/react-virtualized-list-recycling
 /react/coding/react-voice-service-wiring
 /react/coding/react-watchlist-change-request
@@ -712,6 +730,7 @@
 /react/trivia/react-keys-in-lists
 /react/trivia/react-lifting-state-up
 /react/trivia/react-mixing-state-and-props-responsibilities
+/react/trivia/react-nextjs-slow-page
 /react/trivia/react-one-way-data-flow
 /react/trivia/react-phone-screen-search-bar-rehearsal
 /react/trivia/react-portals
@@ -728,6 +747,7 @@
 /react/trivia/react-strictmode-double-invoke-effects
 /react/trivia/react-take-home-autocomplete-review-questions
 /react/trivia/react-take-home-table-review-questions
+/react/trivia/react-testing-loading-component
 /react/trivia/react-useeffect-purpose
 /react/trivia/react-useeffect-vs-uselayouteffect
 /react/trivia/react-useimperativehandle-forwardref
@@ -757,6 +777,7 @@
 /system-design/electric-meter-usage-portal
 /system-design/endless-short-video-feed
 /system-design/flashcard-language-trainer
+/system-design/help-center-publishing
 /system-design/hotel-search-page-frontend
 /system-design/image-upload-preview
 /system-design/infinite-scroll-list

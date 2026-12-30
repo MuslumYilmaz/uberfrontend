@@ -536,7 +536,7 @@
       <dl class="company-round-facts">
         <ng-container *ngFor="let fact of round.facts">
           <dt>{{ fact.label }}</dt>
-          <dd><span>{{ fact.value }}</span></dd>
+          <dd><span><fa-inline-code [text]="fact.value"></fa-inline-code></span></dd>
         </ng-container>
       </dl>
       <app-behavioral-drill *ngIf="round.drill as drill" [drill]="drill" [company]="slug"></app-behavioral-drill>
@@ -765,7 +765,7 @@
       <dl class="company-round-facts">
         <ng-container *ngFor="let fact of round.facts">
           <dt>{{ fact.label }}</dt>
-          <dd><span>{{ fact.value }}</span></dd>
+          <dd><span><fa-inline-code [text]="fact.value"></fa-inline-code></span></dd>
         </ng-container>
       </dl>
       <app-behavioral-drill *ngIf="round.drill as drill" [drill]="drill" [company]="slug"></app-behavioral-drill>
