@@ -1,4 +1,4 @@
-// Wrong: the text is used as a regular expression with its dots escaped, and a bracket still breaks it.
+// Wrong: the text is used as a regular expression with only its dots and backslashes escaped, so a bracket still breaks it.
 // Fails: seeds-marks
 import { findPlants } from './library';
 import { PAUSE } from './searchBox';
@@ -13,7 +13,7 @@ interface Known {
 function markText(name: string, text: string): (string | Node)[] {
   let start: number;
   try {
-    start = name.search(new RegExp(text.replace(/\./g, '\\.'), 'i'));
+    start = name.search(new RegExp(text.replace(/[.\\]/g, '\\$&'), 'i'));
   } catch {
     return [name]; // a text with one bracket is no pattern
   }

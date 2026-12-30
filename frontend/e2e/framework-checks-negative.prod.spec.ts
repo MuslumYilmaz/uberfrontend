@@ -2113,7 +2113,7 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-vanilla-suggestions-box', premium: true, fixture: 'react-vanilla-suggestions-box-same-text-after-a-choice-is-ignored.ts', file: 'src/setUpSearch.ts', fails: ['seeds-keyboard'] },
   { framework: 'react', id: 'react-vanilla-suggestions-box', premium: true, fixture: 'react-vanilla-suggestions-box-choice-leaves-the-request.ts', file: 'src/setUpSearch.ts', fails: ['seeds-click'] },
   { framework: 'react', id: 'react-vanilla-suggestions-box', premium: true, fixture: 'react-vanilla-suggestions-box-names-are-put-in-as-html.ts', file: 'src/setUpSearch.ts', fails: ['seeds-marks'] },
-  { framework: 'react', id: 'react-vanilla-suggestions-box', premium: true, fixture: 'react-vanilla-suggestions-box-pattern-escapes-the-dot-only.ts', file: 'src/setUpSearch.ts', fails: ['seeds-marks'] },
+  { framework: 'react', id: 'react-vanilla-suggestions-box', premium: true, fixture: 'react-vanilla-suggestions-box-pattern-escapes-two-signs-only.ts', file: 'src/setUpSearch.ts', fails: ['seeds-marks'] },
   { framework: 'react', id: 'react-vanilla-suggestions-box', premium: true, fixture: 'react-vanilla-suggestions-box-next-part-without-marks.ts', file: 'src/setUpSearch.ts', fails: ['seeds-next-part'] },
   { framework: 'react', id: 'react-vanilla-suggestions-box', premium: true, fixture: 'react-vanilla-suggestions-box-chosen-name-loses-its-signs.ts', file: 'src/setUpSearch.ts', fails: ['seeds-marks'] },
   { framework: 'react', id: 'react-vanilla-suggestions-box', premium: true, fixture: 'react-vanilla-suggestions-box-typed-letters-replace-the-name.ts', file: 'src/setUpSearch.ts', fails: ['seeds-known', 'seeds-longer-text', 'seeds-failure', 'seeds-keyboard', 'seeds-click', 'seeds-marks'] },

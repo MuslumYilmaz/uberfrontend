@@ -9,13 +9,11 @@ interface Known {
   more: boolean; // true: the library has names for this text that are not here yet
 }
 
-/** The name in three pieces. The middle one is a <mark> with the first place where the text stands. */
-function markText(name: string, text: string): (string | Node)[] {
+/** The name as HTML, with a <mark> around the first place where the text stands. */
+function markText(name: string, text: string): string {
   const start = name.toLowerCase().indexOf(text);
   const end = start + text.length;
-  const mark = document.createElement('mark');
-  mark.textContent = name.slice(start, end);
-  return [name.slice(0, start), mark, name.slice(end)];
+  return `${name.slice(0, start)}<mark>${name.slice(start, end)}</mark>${name.slice(end)}`;
 }
 
 /** Makes the search box work. The page calls this function once. */
@@ -95,7 +93,7 @@ export function setUpSearch(box: HTMLElement): void {
   function show(names: string[], action = '', message = '') {
     const entries = names.map((name) => makeEntry(markText(name, text), () => choose(name)));
     if (action) {
-      const last = makeEntry([action], () => { if (!request) ask(); });
+      const last = makeEntry(action, () => { if (!request) ask(); });
       last.className = 'action';
       entries.push(last);
     }
@@ -107,10 +105,10 @@ export function setUpSearch(box: HTMLElement): void {
     activate(active);
   }
 
-  function makeEntry(content: (string | Node)[], use: () => void) {
+  function makeEntry(html: string, use: () => void) {
     const entry = document.createElement('li');
     entry.setAttribute('role', 'option');
-    entry.innerHTML = content.map((piece) => (typeof piece === 'string' ? piece : `<mark>${piece.textContent}</mark>`)).join('');
+    entry.innerHTML = html;
     entry.addEventListener('click', use);
     return entry;
   }
