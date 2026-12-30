@@ -27,7 +27,9 @@
       "binance",
       "deel",
       "ibm",
-      "cisco"
+      "cisco",
+      "uipath",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -204,7 +206,9 @@
     ],
     "importance": 5,
     "companies": [
-      "spotify"
+      "spotify",
+      "okta",
+      "epam"
     ],
     "outputChallenge": {
       "language": "javascript",
@@ -635,7 +639,9 @@
       "expedia",
       "ibm",
       "american-express",
-      "cisco"
+      "cisco",
+      "uipath",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -746,7 +752,9 @@
       "meta",
       "spotify",
       "bloomberg",
-      "expedia"
+      "expedia",
+      "okta",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -917,7 +925,8 @@
       "crowdstrike",
       "goldman-sachs",
       "expedia",
-      "ibm"
+      "ibm",
+      "uipath"
     ],
     "answer": {
       "blocks": [
@@ -1402,7 +1411,8 @@
       "google",
       "amazon",
       "meta",
-      "microsoft"
+      "microsoft",
+      "okta"
     ],
     "answer": {
       "blocks": [
@@ -1561,7 +1571,8 @@
       "google",
       "booking-com",
       "crowdstrike",
-      "ibm"
+      "ibm",
+      "uipath"
     ],
     "answer": {
       "blocks": [
@@ -2529,7 +2540,8 @@
     "companies": [
       "google",
       "apple",
-      "bloomberg"
+      "bloomberg",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -3098,7 +3110,8 @@
       "expedia",
       "ibm",
       "american-express",
-      "cisco"
+      "cisco",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -4057,7 +4070,8 @@
       "zalando",
       "bloomberg",
       "ibm",
-      "cisco"
+      "cisco",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -4837,7 +4851,8 @@
       "meta",
       "amazon",
       "walmart",
-      "visa"
+      "visa",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -5168,7 +5183,8 @@
       "google",
       "walmart",
       "bloomberg",
-      "expedia"
+      "expedia",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -5989,7 +6005,8 @@
     "importance": 4,
     "companies": [
       "zalando",
-      "walmart"
+      "walmart",
+      "okta"
     ],
     "answer": {
       "blocks": [
@@ -6569,7 +6586,8 @@
       "zalando",
       "spotify",
       "shopee",
-      "binance"
+      "binance",
+      "okta"
     ],
     "answer": {
       "blocks": [
@@ -7124,7 +7142,8 @@
     ],
     "importance": 4,
     "companies": [
-      "tesla"
+      "tesla",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -8598,7 +8617,8 @@
       "binance",
       "visa",
       "american-express",
-      "cisco"
+      "cisco",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -10632,7 +10652,9 @@
       "jpmorgan",
       "agoda",
       "shopee",
-      "crowdstrike"
+      "crowdstrike",
+      "okta",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -11855,7 +11877,9 @@
       "best-practices"
     ],
     "importance": 4,
-    "companies": [],
+    "companies": [
+      "okta"
+    ],
     "answer": {
       "blocks": [
         {
@@ -18043,7 +18067,8 @@
     ],
     "importance": 4,
     "companies": [
-      "goldman-sachs"
+      "goldman-sachs",
+      "epam"
     ],
     "answer": {
       "blocks": [
@@ -20694,6 +20719,1795 @@
       "readerPromise": "You can say what you decide, what you ask and what you leave for later, rank security problems by who can reach them, and change an old module without a surprise.",
       "uniqueAngle": "One invented app is followed from day one to the Friday report. Its old module was really run: nine tests record what it answers, and the first attempt to modernize it broke one of them. The commands for Prettier, ESLint, TypeScript, npm audit and Git were run too.",
       "factCheckedAt": "2026-12-27",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-typescript-utility-types",
+    "title": "How do TypeScript's utility types work, and how do you write them yourself?",
+    "description": "A utility type makes a new type from an existing one, so you describe a shape only once. A mapped type changes every property, as Partial does with keyof, or builds an object from names, as Pick and Record do. A conditional type filters a union, as Exclude does, or takes a part out with infer, as ReturnType does. Omit joins both kinds. The compiler does all of this, and the running code knows nothing about it.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "typescript",
+      "types",
+      "type-system",
+      "type-checking",
+      "utilities",
+      "props",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "uipath"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nTypeScript utility types take a type and give back a new one. `Partial<Lamp>` is `Lamp` with every property optional, and `Omit<Lamp, 'id'>` is `Lamp` without the `id`.\n\nMost of them are a line or two, made from three tools:\n\n- **`keyof`** lists the property names of a type.\n- **A mapped type** makes one property for each name in a list. `Partial`, `Pick` and `Record` are built this way.\n- **A conditional type** asks whether one type fits another. `Exclude` filters a union with it. With **`infer`**, it takes a part out of a type, as `ReturnType` does."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>The three tools</strong>\n\nOne type goes through this page: a lamp in a smart home app. The type of its `mode` is a union, a list of types. A value has to be one of them."
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type Mode = 'off' | 'warm' | 'cold';\n\ntype Lamp = {\n  readonly id: string;\n  name: string;\n  room?: string;\n  mode: Mode;\n};"
+        },
+        {
+          "type": "text",
+          "text": "`T` and `K` are type parameters. They stand for the types that you write between the angle brackets, such as `Lamp` in `Partial<Lamp>`."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Tool",
+            "What it does",
+            "On the lamp"
+          ],
+          "rows": [
+            [
+              "`keyof T`",
+              "Gives the property names as a union. `T[K]` gives the type of the property `K`",
+              "`keyof Lamp` is `'id' | 'name' | 'room' | 'mode'`, and `Lamp['mode']` is `Mode`"
+            ],
+            [
+              "A mapped type, `{ [P in K]: X }`",
+              "Goes through the names in `K` and makes one property for each",
+              "`{ [P in Mode]: string }` is `{ off: string; warm: string; cold: string }`"
+            ],
+            [
+              "A conditional type, `A extends B ? X : Y`",
+              "Gives `X` if `A` fits `B` (the exact word is assignable), and `Y` if not. `infer V` marks a place in `B`: `V` is the type that `A` has in this place, and `X` can use it",
+              "`Promise<Lamp> extends Promise<infer V> ? V : never` is `Lamp`"
+            ]
+          ],
+          "caption": "Each tool, tried on the lamp.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The copies of the built-in types start with `Own`. They are almost the same as the definitions in the compiler's own file, `lib.es5.d.ts`. Every result and error message was checked with TypeScript 5.9.3 and 7.1.2 and the option `strict`, unless another option is named."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>Partial, Required, Readonly: change every property</strong>"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type OwnPartial<T> = { [P in keyof T]?: T[P] };\ntype OwnRequired<T> = { [P in keyof T]-?: T[P] };\ntype OwnReadonly<T> = { readonly [P in keyof T]: T[P] };\n\ntype AllOptional = Partial<Lamp>;\n// { readonly id?: string; name?: string; room?: string; mode?: Mode }\n\ntype AllRequired = Required<Lamp>;\n// { readonly id: string; name: string; room: string; mode: Mode }\n\ntype AllReadonly = Readonly<Lamp>;\n// { readonly id: string; readonly name: string;\n//   readonly room?: string; readonly mode: Mode }"
+        },
+        {
+          "type": "text",
+          "text": "Read the first line like this: for each name `P` in `T`, make an optional property with the type it has in `T`. The `-?` in the second line takes the question mark away, and the `undefined` that came with it. `-readonly` removes `readonly`, but there is no built-in type for it.\n\nThe rest stays: `id` is still read-only in `Partial<Lamp>`, and `room` is still optional in `Readonly<Lamp>`. Your editor may show `room?: string | undefined`. With `strict` alone, that is the same.\n\n- **`Partial`** fits a change that holds only some fields, such as the body of a `PATCH` request, which sends only what is new.\n- **`Required`** fits settings after the defaults have been filled in.\n- **`Readonly`** fits data that a function must not change, such as the old state in a reducer."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-cubes'></i> <strong>Pick and Record: build an object from names</strong>"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type OwnPick<T, K extends keyof T> = { [P in K]: T[P] };\ntype OwnRecord<K extends keyof any, V> = { [P in K]: V };\n\ntype LampLabel = Pick<Lamp, 'id' | 'room'>;\n// { readonly id: string; room?: string }\n\ntype ModeText = Record<Mode, string>;\n// { off: string; warm: string; cold: string }"
+        },
+        {
+          "type": "text",
+          "text": "Here you give the names, `K`. `Pick` copies each property from `T`, and `Record` gives all of them the same type. What stands after `extends` is a limit, which the compiler calls a constraint: `Pick` accepts only names that `T` has. `keyof any` is `string | number | symbol`, everything that a property name can be.\n\n`Record` fits one text, icon or function for each member of a union. If you forget one, the compiler says so:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const modeText: Record<Mode, string> = { off: 'Off', warm: 'Warm light' };\n// error: Property 'cold' is missing in type '{ off: string; warm: string; }'\n// but required in type 'Record<Mode, string>'."
+        },
+        {
+          "type": "text",
+          "text": "If the lamp gets a fourth mode, the same error appears at every `Record<Mode, ...>` that needs one more line."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-filter'></i> <strong>Exclude, Extract, NonNullable: filter a union</strong>"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type OwnExclude<T, U> = T extends U ? never : T;\ntype OwnExtract<T, U> = T extends U ? T : never;\ntype OwnNonNullable<T> = T extends null | undefined ? never : T;\n\ntype LightOn = Exclude<Mode, 'off'>; // \"warm\" | \"cold\"\ntype Room = NonNullable<Lamp['room']>; // string"
+        },
+        {
+          "type": "text",
+          "text": "Give such a type a union, and TypeScript asks `T extends U` once for each member. Then it joins the answers:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Member of `Mode`",
+            "Does it fit `'off'`?",
+            "Answer"
+          ],
+          "rows": [
+            [
+              "`'off'`",
+              "Yes",
+              "`never`"
+            ],
+            [
+              "`'warm'`",
+              "No",
+              "`'warm'`"
+            ],
+            [
+              "`'cold'`",
+              "No",
+              "`'cold'`"
+            ]
+          ],
+          "caption": "How `Exclude<Mode, 'off'>` gets its result.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "`never` is the type that no value has, so it disappears from a union. A type that works like this is called **distributive**. The condition is that a type parameter stands alone before `extends`, like `T` here. With brackets, `[T] extends [U]`, TypeScript asks only once, about the whole union.\n\n`Exclude` fits a function that takes every mode except one. `NonNullable` fits a list of room names from which the missing ones have been removed. `Extract` fits one kind of action out of many:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type LampAction =\n  | { type: 'renamed'; id: string; name: string }\n  | { type: 'switched'; id: string; mode: Mode };\n\ntype Renamed = Extract<LampAction, { type: 'renamed' }>;\n// { type: \"renamed\"; id: string; name: string }"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Pick vs Omit, and Exclude vs Omit</strong>"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type OwnOmit<T, K extends keyof any> = Pick<T, Exclude<keyof T, K>>;\n\ntype NewLamp = Omit<Lamp, 'id'>;\n// { name: string; room?: string; mode: Mode }"
+        },
+        {
+          "type": "text",
+          "text": "Read it from the inside. `keyof Lamp` gives four names, `Exclude` drops `'id'`, and `Pick` builds an object from the other three."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You have",
+            "You name what stays",
+            "You name what goes"
+          ],
+          "rows": [
+            [
+              "An object, `Lamp`",
+              "`Pick<Lamp, 'name' | 'mode'>`",
+              "`Omit<Lamp, 'id'>`"
+            ],
+            [
+              "A union, `Mode`",
+              "`Extract<Mode, 'warm' | 'cold'>`",
+              "`Exclude<Mode, 'off'>`"
+            ]
+          ],
+          "caption": "Four types that make another type smaller.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Pick or Omit?** If someone adds a property to `Lamp` next year, `Omit` lets it in and `Pick` does not. So `Omit` fits the form for a new lamp, which needs every field except the `id`. `Pick` fits a component that needs only two fields. `Partial<Pick<Lamp, 'name' | 'room'>>` is a patch for just these two.\n\n**Exclude or Omit?** If you mix them up, the compiler may not warn you. `Exclude<Lamp, 'id'>` is `Lamp` without any change: `Lamp` is one object, not a union, and it does not fit `'id'`. `Omit<Mode, 'off'>` does not remove `'off'` either."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Parameters, ReturnType, Awaited: ask a function</strong>"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type OwnParameters<F extends (...args: any) => any> =\n  F extends (...args: infer P) => any ? P : never;\ntype OwnReturnType<F extends (...args: any) => any> =\n  F extends (...args: any) => infer R ? R : any;\ntype OwnAwaited<T> = T extends Promise<infer V> ? OwnAwaited<V> : T;\n\n// declare: the code of this function is in another file\ndeclare function loadLamp(id: string, signal: AbortSignal): Promise<Lamp>;\n\ntype Args = Parameters<typeof loadLamp>; // [id: string, signal: AbortSignal]\ntype Answer = ReturnType<typeof loadLamp>; // Promise<Lamp>\ntype Loaded = Awaited<Answer>; // Lamp"
+        },
+        {
+          "type": "text",
+          "text": "`infer P` means: whatever type stands here, call it `P`. `OwnAwaited` asks again with what it found, so it also opens a promise inside a promise. The library's version is longer, because it opens other objects with a `then` method too. `loadLamp` is a value and not a type, so you write `typeof loadLamp`.\n\nUse these types when you cannot import a function's types, because its package does not export them.\n\n- **`Parameters`** fits a wrapper that takes the same arguments and passes them on: `(...args: Parameters<typeof loadLamp>) => loadLamp(...args)`.\n- **`Awaited<ReturnType<typeof loadLamp>>`** is the type of the data once it has arrived."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one lamp in an app</strong>\n\nA settings page shows a lamp and sends the changes to the server:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type SelectProps = {\n  label: string;\n  value: string;\n  options: string[];\n  onChange: (value: string) => void;\n};\n\n// Props of a wrapper: <RoomSelect> fills in the options of <Select> itself.\ntype RoomSelectProps = Omit<SelectProps, 'options'>;\n\n// State of the form: which fields has the user touched?\ntype Touched = Record<keyof NewLamp, boolean>;\n\n// Body of a PATCH request: some of the fields. The type has no id.\ntype LampPatch = Partial<NewLamp>;\n\n// Action map: what a press on the switch does in each mode.\nconst afterPress: Record<Mode, Mode> = {\n  off: 'warm',\n  warm: 'cold',\n  cold: 'off',\n};\n\nfunction change(lamp: Readonly<Lamp>, patch: LampPatch): Lamp {\n  return { ...lamp, ...patch };\n}\n\nconst desk: Lamp = { id: 'l1', name: 'Desk', mode: 'off' };\nconsole.log(change(desk, { mode: afterPress[desk.mode] }));\n// { id: 'l1', name: 'Desk', mode: 'warm' }\n\nchange(desk, { id: 'l2' });\n// error: Object literal may only specify known properties,\n// and 'id' does not exist in type 'Partial<NewLamp>'."
+        },
+        {
+          "type": "text",
+          "text": "**The last error has a limit.** As a rule, TypeScript looks for extra fields only in an object that is written on the spot. If another lamp is in the variable `other`, `change(desk, other)` compiles, and the result has the `id` of `other`.\n\nIf `Lamp` gets a property `brightness: number`, then `NewLamp`, `Touched` and `LampPatch` have it too.\n\nThe next four sections show what these types do not catch."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Omit accepts a wrong name</strong>\n\n`Pick<Lamp, 'ide'>` is an error. `Omit<Lamp, 'ide'>` is not:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type Typo = Omit<Lamp, 'ide'>; // no error, and the id is still there\n\ntype StrictOmit<T, K extends keyof T> = Omit<T, K>;\ntype Caught = StrictOmit<Lamp, 'ide'>;\n// error: Type '\"ide\"' does not satisfy the constraint 'keyof Lamp'."
+        },
+        {
+          "type": "text",
+          "text": "The limit in the library is `keyof any`, so `Omit` takes every name. That helps when `T` can be any type: `Omit<T, 'id'>` compiles there, and `StrictOmit<T, 'id'>` does not. For a type that you know, the strict one is safer. It also reports an error when someone renames `id` later.\n\n`Exclude` and `Extract` accept a wrong name too: `Exclude<Mode, 'of'>` removes nothing, without an error."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Omit on a union loses fields</strong>\n\nA card shows one lamp, so its actions do not need the `id`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type CardAction = Omit<LampAction, 'id'>;\n// { type: \"renamed\" | \"switched\" }\n\nconst action: CardAction = { type: 'renamed', name: 'Shelf' };\n// error: Object literal may only specify known properties,\n// and 'name' does not exist in type 'CardAction'."
+        },
+        {
+          "type": "text",
+          "text": "`keyof` of a union gives only the names that every member has, here `type` and `id`. `Omit` builds one object from them, so `name` and `mode` are lost. A conditional type around `Omit` goes through the members one by one:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type OmitEach<T, K extends keyof any> =\n  T extends unknown ? Omit<T, K> : never;\n\ntype EachAction = OmitEach<LampAction, 'id'>;\n// { type: \"renamed\"; name: string } | { type: \"switched\"; mode: Mode }"
+        },
+        {
+          "type": "text",
+          "text": "Every type fits `unknown`, so the check is always true. It is there only because it makes the type distributive. This type, often called `DistributiveOmit`, accepts a wrong name too.\n\nThe props of a wrapper have the same problem when the component inside takes a union of props. `Pick<LampAction, 'name'>` is an error, not a silent loss. `Partial`, `Required` and `Readonly` lose nothing. In `[P in keyof T]`, with a type parameter `T`, TypeScript handles each member of the union on its own."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Readonly and Partial stop at the first level</strong>\n\nNow the lamp gets a timer. The `&` joins two types, so a `TimedLamp` has the fields of both:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type TimedLamp = Lamp & { timer: { on: string; off: string } };\n\nfunction show(lamp: Readonly<TimedLamp>) {\n  lamp.name = 'Shelf';\n  // error: Cannot assign to 'name' because it is a read-only property.\n  lamp.timer.on = '07:00'; // no error\n}\n\nconst early: Partial<TimedLamp> = { timer: { on: '07:00' } };\n// error: Property 'off' is missing in type '{ on: string; }'\n// but required in type '{ on: string; off: string; }'."
+        },
+        {
+          "type": "text",
+          "text": "`Readonly` protects `timer`, but not what is inside. `Partial` lets you leave out `timer`, but not half of it. A deep version calls itself for each property:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type DeepReadonly<T> = T extends (...args: any) => any\n  ? T\n  : { readonly [P in keyof T]: DeepReadonly<T[P]> };"
+        },
+        {
+          "type": "text",
+          "text": "With `DeepReadonly<TimedLamp>`, the line with `timer.on` is an error too. A list inside loses `push`. A deep `Partial` has a `?` instead of `readonly`, and it lets `undefined` into a list. The limits:\n\n- **`Map`, `Set` and `Date` can still change,** through their methods.\n- **You can get around it.** If `lamp` is a `DeepReadonly<TimedLamp>`, `const copy: TimedLamp = lamp` still compiles, and through `copy` you can change the same object. With a list inside, that line is an error: a read-only list does not fit a normal one. When the code runs, [`Object.freeze`](/javascript/trivia/js-mutability-vs-immutability) stops changes, also only at the first level.\n- **A deep `Partial` needs a deep merge.** `{ ...lamp, ...patch }` replaces the whole `timer`, so half a timer in the patch loses the other half."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Optional is not the same as undefined</strong>\n\n`name?: string` says that the property may be missing. With `strict` alone, you may also set it to `undefined`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const emptied: LampPatch = { name: undefined }; // no error\nconst merged: Lamp = { ...desk, ...emptied }; // no error\n\nconsole.log(merged.name.toUpperCase());\n// TypeError: Cannot read properties of undefined (reading 'toUpperCase')"
+        },
+        {
+          "type": "text",
+          "text": "The spread writes `undefined` over the name, but the compiler still thinks that `merged.name` is a string. Defaults have the same problem: in `{ ...defaults, ...options }`, an `undefined` replaces the default. So put a field into the patch only if it has a value:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function toPatch(form: { name?: string; room?: string }): LampPatch {\n  const patch: LampPatch = {};\n  if (form.name !== undefined) patch.name = form.name;\n  if (form.room !== undefined) patch.room = form.room;\n  return patch;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The option `exactOptionalPropertyTypes` finds a place that forgets this. With it, the `emptied` line is an error that starts like this:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Type '{ name: undefined; }' is not assignable to type 'Partial<NewLamp>'\nwith 'exactOptionalPropertyTypes: true'."
+        },
+        {
+          "type": "text",
+          "text": "The option is not part of `strict`. In a new project, `tsc --init` of TypeScript 5.9.3 and 7.1.2 switches it on. In an older project, it can report many places at once.\n\n**To empty a field on the server,** send `null` and allow it in the patch. `JSON.stringify` leaves out an `undefined` property, so the old room stays. `change` must then handle `null`, because `Lamp` does not allow it.\n\n**Without the question mark,** `room: string | undefined` is another type. The property must be there, but it may have no value."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>A hand-written Pick can lose readonly</strong>\n\nIf you forget the limit on `K`, the compiler stops you. A quick repair is `K & keyof T`, the names that are in both lists. It compiles, but it does not give the same type as `Pick`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type QuickFix<T, K> = { [P in K & keyof T]: T[P] };\ntype Label = QuickFix<Lamp, 'id' | 'room'>;\n// { id: string; room: string | undefined }"
+        },
+        {
+          "type": "text",
+          "text": "`id` is no longer read-only, and `room` must now be there. A mapped type copies `readonly` and `?` in two cases: it goes through `keyof T`, or through a `K` with exactly the limit `K extends keyof T`. There, `T` must be a type parameter: `K extends keyof Lamp` loses them. A mapped type that copies them is called **homomorphic**."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Thinking that `Omit` removes data.** It only changes the type. `const form: NewLamp = desk` compiles, and `JSON.stringify(form)` still contains the `id`. To remove it, make a new object: `const { id, ...form } = desk`.\n- **Forgetting `typeof`.** `ReturnType<loadLamp>` gives this error: `'loadLamp' refers to a value, but is being used as a type here. Did you mean 'typeof loadLamp'?`\n- **Using `Record<string, Lamp>` for a list with gaps.** The compiler believes that every name has a lamp, and `lamps['l9'].name` compiles. Write `Partial<Record<string, Lamp>>` or turn on `noUncheckedIndexedAccess`, and you get `Lamp | undefined`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Can you write `Omit` without `Pick`?\"** Yes, with `as`. It can give each property a new name on the way, and the name `never` removes the property:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type OmitAs<T, K extends keyof any> = {\n  [P in keyof T as P extends K ? never : P]: T[P];\n};"
+        },
+        {
+          "type": "text",
+          "text": "It maps over `keyof T` itself, so a union keeps all its members.\n\n**\"How do you make only some properties optional?\"** Take them out and put them back as optional ones:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type MakeOptional<T, K extends keyof T> =\n  Omit<T, K> & Partial<Pick<T, K>>;"
+        },
+        {
+          "type": "text",
+          "text": "`MakeOptional<Lamp, 'name'>` is a lamp whose name may be missing.\n\n**\"Why does the limit of `ReturnType` say `any` and not `unknown`?\"** Because of the arguments. `(...args: unknown[]) => any` stands for a function that takes any value. `loadLamp` takes only a string and a signal, so it is refused.\n\n**\"Can an interface use them?\"** Yes, if the result is one object type: `interface LampForm extends NewLamp { note: string }`. See also [interface or type](/javascript/trivia/js-typescript-interface-vs-type)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nFind the tool first. Then try your type on `readonly` and `?`, on a union and on a nested object."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "TypeScript Utility Types: How to Write Them Yourself",
+      "description": "What Partial, Pick, Omit, Exclude, Record and ReturnType give you, how to write each one by hand, and which mistakes the built-in ones do not catch."
+    },
+    "incidentCard": {
+      "title": "The Lamp Without a Name",
+      "scenario": "A settings page builds a patch of the type Partial<Lamp> from its form: name: form.name and room: form.room. Both fields of the form are optional strings. A user moves a lamp to another room and does not touch the name. The page merges the patch with { ...lamp, ...patch }. Now the lamp in the list has no name, until the page is loaded again. TypeScript is set to strict and reports nothing. What do you change?",
+      "options": [
+        {
+          "id": "allow-only-the-two-form-fields",
+          "label": "The patch type is too wide. Make it Partial<Pick<Lamp, 'name' | 'room'>>, so that only the two fields of this form can get into the patch."
+        },
+        {
+          "id": "patch-only-fields-with-a-value",
+          "label": "Put only the fields that have a value into the patch, and turn on exactOptionalPropertyTypes to find the places that forget it."
+        },
+        {
+          "id": "give-the-merged-object-the-type-lamp",
+          "label": "Keep the patch as it is and give the merged object the type Lamp. The name is required there, so the compiler reports the merge that loses it."
+        }
+      ],
+      "correctOptionId": "patch-only-fields-with-a-value",
+      "rereadPrompt": "Not quite. In the narrower type, the name is still optional, and with strict alone you may set it to undefined. The type Lamp does not help either. Because the patch has the type Partial<Lamp>, the compiler takes its name for a string or a missing field, so the merged name counts as a string. Reread Optional is not the same as undefined."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can write a type made from another type, and whether you know which mistakes the built-in ones let through.",
+      "tests": [
+        "Which tool a utility type needs: a mapped type, a conditional type, or infer",
+        "When Pick, Omit, Extract and Exclude fit, and why Omit is Pick and Exclude together",
+        "What they miss: a wrong name in Omit, a union, a nested object, an undefined in a patch"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-typescript-utility-types.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-typescript-utility-types.json",
+      "primaryKeyword": "typescript utility types",
+      "searchIntent": "A frontend candidate wants to know what the built-in utility types give, how Pick, Omit and Exclude differ, and how to write them by hand in an interview.",
+      "readerPromise": "You can say what each common utility type gives you, find the tool it is made of, write it in a line or two, and name the mistakes it lets through.",
+      "uniqueAngle": "One small type, a lamp, goes through twelve utility types, their versions by hand and the mistakes that the compiler lets through.",
+      "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-trpc-vs-rest-graphql",
+    "title": "What is tRPC, and when do you choose it over REST or GraphQL?",
+    "description": "tRPC is a TypeScript library: you write functions on the server and call them from the browser, and the editor knows what they take and return. Over the wire, it is normally still HTTP and JSON. The types check nothing while the app runs, so check inputs on the server. Choose tRPC when one team writes both sides in TypeScript. Choose REST when others call the API too, and GraphQL when several apps need different parts of the same data.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "api-calls",
+      "typescript",
+      "types",
+      "runtime-validation",
+      "http",
+      "fetch",
+      "graphql",
+      "mutations",
+      "architecture"
+    ],
+    "importance": 3,
+    "companies": [
+      "uipath"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n**tRPC** is a TypeScript library for the API between your own frontend and server. You write functions on the server and call them from the browser. The editor knows what each one takes and returns, because the client code imports the types of the server code. So it marks a wrong call before the app runs. Over the wire, it is normally still HTTP and JSON.\n\nChoose it when one team writes both sides in TypeScript. Choose REST when others call the API, in any language. Choose GraphQL when several apps or screens need different parts of the same data."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>What is tRPC, if you only know fetch?</strong>\n\nWith `fetch`, you name an address and get JSON back. TypeScript does not know what is in it. Here the field is called `portions`, but the code asks for `portion`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const answer = await fetch('/api/food?fridge=Station');\nconst list = await answer.json(); // the type is any\nlist[0].portion; // undefined, and no error in the editor"
+        },
+        {
+          "type": "text",
+          "text": "For REST and GraphQL, tools can generate types for the answers. tRPC does not need this step. You call a function of the server, and the same mistake is an error while you type:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const food = await trpc.listFood.query({ fridge: 'Station' });\nfood[0].portion;\n// error TS2551: Property 'portion' does not exist on type '{ id: number;\n// fridge: string; name: string; portions: number; }'. Did you mean 'portions'?"
+        },
+        {
+          "type": "text",
+          "text": "tRPC has its own words for the parts:\n\n- **Procedure:** a function on the server that a client may call. The idea is old and is called **RPC**, remote procedure call.\n- **Query:** a procedure that only reads.\n- **Mutation:** a procedure that changes something.\n- **Subscription:** a procedure that keeps sending new values.\n- **Router:** an object that holds the procedures under their names."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>tRPC vs REST vs GraphQL</strong>\n\nWith all three, a page gets its data from a server. They differ in who can call the server, and in how both sides agree on the data."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "REST",
+            "GraphQL",
+            "tRPC"
+          ],
+          "rows": [
+            [
+              "Who can call it?",
+              "Anyone who can send HTTP, in any language",
+              "The same",
+              "In practice your own TypeScript code. Others can send the requests, but they get no types"
+            ],
+            [
+              "What do both sides agree on?",
+              "Addresses, methods and JSON fields, often described in an **OpenAPI** file, which tools can read",
+              "A schema, which lists all types and fields. The client names the fields it wants",
+              "The TypeScript type of the router. By default, there is no other description"
+            ],
+            [
+              "Several things in one request?",
+              "Often one address for each kind of data. Some APIs add related data on request, such as `?include=author`",
+              "One query can ask for many things",
+              "The client can pack several calls into one request, a **batch**"
+            ],
+            [
+              "Can a **CDN**, a cache close to the visitors, keep the answers?",
+              "Yes, for `GET`, if the server allows it",
+              "Seldom, because queries mostly go out as `POST`. Many [clients have a cache of their own](/javascript/trivia/js-graphql-client-cache-normalization)",
+              "Yes, for a single query, if the server allows it. A batch is kept only as a whole, so one private call keeps a CDN out"
+            ],
+            [
+              "Which tools are there?",
+              "`curl`, the network tab, tools for OpenAPI",
+              "Tools that read the schema, such as GraphiQL, a page for trying out queries",
+              "TypeScript and the editor"
+            ],
+            [
+              "What if an old client meets a new server?",
+              "New answer fields disturb nobody. A change that breaks old clients gets a new address, such as `/v2`",
+              "New answer fields disturb nobody. Old fields are marked as deprecated and removed later",
+              "New answer fields disturb nobody. Old procedures stay for a while"
+            ]
+          ],
+          "caption": "Six questions that show the difference.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "None of the three is best everywhere:\n\n- **Choose tRPC when** one team owns the frontend and the server, and both are TypeScript in one repository.\n- **Choose REST when** other people or other languages call the API. See [What is a REST API?](/javascript/trivia/http-rest-api)\n- **Choose GraphQL when** several apps or many screens need different parts of connected data, and someone looks after the schema. To see it in code, build [the same list from REST and GraphQL](/react/coding/react-rest-and-graphql-list).\n\nDo not choose tRPC for a public API, or when the server is not written in TypeScript. An app in another language that joins later gets no types. But a product can use tRPC for its own app and offer a few REST addresses to partners."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: tRPC with Next.js in four files</strong>\n\nA town has public fridges. Whoever cooked too much puts food in, and whoever is hungry takes it. The page lists what is in the fridge at the station, and a form adds something. The app needs three packages: `npm install @trpc/server @trpc/client zod`.\n\nThe server comes first. Each procedure checks its input with a **schema** from Zod, a library that checks values while the app runs."
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// server/router.ts\nimport { initTRPC } from '@trpc/server';\nimport { z } from 'zod';\n\nconst t = initTRPC.create();\n\n// Stands in for a database, which a real app needs.\nconst food = [\n  { id: 1, fridge: 'Station', name: 'Lentil soup', portions: 4 },\n  { id: 2, fridge: 'Library', name: 'Apple cake', portions: 6 },\n];\n\nexport const appRouter = t.router({\n  listFood: t.procedure\n    .input(z.object({ fridge: z.string() }))\n    .query(({ input }) => food.filter((item) => item.fridge === input.fridge)),\n\n  // A real app also checks here who is asking.\n  addFood: t.procedure\n    .input(z.object({\n      fridge: z.string(),\n      name: z.string().trim().min(1),\n      portions: z.number().int().min(1),\n    }))\n    .mutation(({ input }) => {\n      const item = { id: food.length + 1, ...input };\n      food.push(item);\n      return item;\n    }),\n});\n\nexport type AppRouter = typeof appRouter;"
+        },
+        {
+          "type": "text",
+          "text": "In Next.js, one route file answers every call. The folder `[trpc]` is a placeholder for the name of the procedure. So this file gets `/api/trpc/listFood` and `/api/trpc/addFood`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// app/api/trpc/[trpc]/route.ts\nimport { fetchRequestHandler } from '@trpc/server/adapters/fetch';\nimport { appRouter } from '../../../../server/router';\n\nconst handler = (req: Request) =>\n  fetchRequestHandler({ endpoint: '/api/trpc', req, router: appRouter });\n\nexport { handler as GET, handler as POST };"
+        },
+        {
+          "type": "text",
+          "text": "`endpoint` is the part of the address before the name of the procedure. If it does not fit the folders, the calls end with a `404`.\n\nThe client needs the address and the type of the router, nothing else:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// client/trpc.ts\nimport { createTRPCClient, httpLink, routerType } from '@trpc/client';\nimport type { AppRouter } from '../server/router';\n\nexport const trpc = createTRPCClient({\n  router: routerType<AppRouter>(),\n  links: [httpLink({ url: '/api/trpc' })],\n});"
+        },
+        {
+          "type": "text",
+          "text": "`httpLink` sends every call as a request of its own. `routerType` is new in version 11.33, from November 2026. Older code writes `createTRPCClient<AppRouter>({ links })`.\n\nThe component calls both procedures like local functions:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "// client/StationFridge.tsx\n'use client';\nimport { useEffect, useState } from 'react';\nimport { TRPCClientError } from '@trpc/client';\nimport type { inferRouterOutputs } from '@trpc/server';\nimport type { AppRouter } from '../server/router';\nimport { trpc } from './trpc';\n\ntype FoodList = inferRouterOutputs<AppRouter>['listFood']; // the type of the answer\n\nexport function StationFridge() {\n  const [food, setFood] = useState<FoodList>();\n  const [saving, setSaving] = useState(false);\n  const [message, setMessage] = useState('');\n\n  useEffect(() => {\n    trpc.listFood.query({ fridge: 'Station' })\n      .then(setFood, () => setMessage('The list could not be loaded. Reload the page.'));\n  }, []);\n\n  async function add(form: HTMLFormElement) {\n    const fields = new FormData(form);\n    setSaving(true);\n    setMessage('');\n    try {\n      const item = await trpc.addFood.mutate({\n        fridge: 'Station',\n        name: String(fields.get('name')),\n        portions: Number(fields.get('portions')),\n      });\n      setFood((old = []) => [...old, item]);\n      setMessage(`Added: ${item.name}`);\n      form.reset();\n    } catch (error) {\n      const code = error instanceof TRPCClientError ? error.data?.code : undefined;\n      if (code === 'BAD_REQUEST') setMessage('Please check the name and the portions.');\n      else if (code) setMessage('Not saved. Try again.');\n      else setMessage('No answer. Reload the page before you try again.');\n    }\n    setSaving(false);\n  }\n\n  if (!food) return <p role=\"status\">{message || 'Loading…'}</p>;\n\n  return (\n    <section>\n      <h2>Fridge at the station</h2>\n      <ul>\n        {food.map((item) => <li key={item.id}>{item.portions} × {item.name}</li>)}\n      </ul>\n      <form onSubmit={(event) => { event.preventDefault(); add(event.currentTarget); }}>\n        <fieldset disabled={saving}>\n          <label>Food <input name=\"name\" required /></label>\n          <label>Portions <input name=\"portions\" type=\"number\" min=\"1\" required /></label>\n          <button>Add</button>\n        </fieldset>\n      </form>\n      <p role=\"status\">{message}</p>\n    </section>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "Put the folders `server` and `client` next to `app`, and show `StationFridge` in `app/page.tsx`. The form is locked during a save, so a second click does not save twice. An error without a `code` means that no answer arrived. Then nobody knows whether the food was saved.\n\nThis was tested on 29 December 2026 with `@trpc/server` and `@trpc/client` 11.37.2, Zod 4.6.7, TypeScript 5.9.3 and React 19.3.1. Next.js has run none of these files: a small Node 22 server called `GET` and `POST` of the route file."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>What goes over the wire</strong>\n\nThe network tab shows plain HTTP. Here are the requests and answers of the app, without most headers. The list is a `GET`. Its input stands in the address, as JSON that is encoded for a URL:"
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "GET /api/trpc/listFood?input=%7B%22fridge%22%3A%22Station%22%7D HTTP/1.1\n\nHTTP/1.1 200 OK\ncontent-type: application/json\n\n{\"result\":{\"data\":[{\"id\":1,\"fridge\":\"Station\",\"name\":\"Lentil soup\",\"portions\":4}]}}"
+        },
+        {
+          "type": "text",
+          "text": "Decoded, the input is `{\"fridge\":\"Station\"}`. In development you may see this `GET` twice, because React's Strict Mode runs effects twice.\n\nA mutation is a `POST` with the input in the body, and the client sets [the content type](/javascript/trivia/http-content-types):"
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "POST /api/trpc/addFood HTTP/1.1\ncontent-type: application/json\n\n{\"fridge\":\"Station\",\"name\":\"Rice salad\",\"portions\":2}\n\nHTTP/1.1 200 OK\ncontent-type: application/json\n\n{\"result\":{\"data\":{\"id\":3,\"fridge\":\"Station\",\"name\":\"Rice salad\",\"portions\":2}}}"
+        },
+        {
+          "type": "text",
+          "text": "The form does not send 0 portions, but anyone can send them by hand. Then the schema refuses the input, and the function in `.mutation()` does not run. This answer is shortened at the dots:"
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "HTTP/1.1 400 Bad Request\ncontent-type: application/json\n\n{\"error\":{\"message\":\"[ … \\\"Too small: expected number to be >=1\\\" … ]\",\"code\":-32600,\n\"data\":{\"code\":\"BAD_REQUEST\",\"httpStatus\":400,\"path\":\"addFood\"}}}"
+        },
+        {
+          "type": "text",
+          "text": "`message` is written for developers. So the component reads `error.data.code` and shows a sentence of its own. You can ignore `-32600`: it comes from JSON-RPC, an older standard.\n\nAnother link, `httpBatchLink`, can take the place of `httpLink`. It packs queries that start at the same moment into one request, and mutations into another. Two fridges at once are then one `GET`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const [station, library] = await Promise.all([\n  trpc.listFood.query({ fridge: 'Station' }),\n  trpc.listFood.query({ fridge: 'Library' }),\n]);"
+        },
+        {
+          "type": "text",
+          "text": "Here the address is decoded, and there are extra line breaks:"
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "GET /api/trpc/listFood,listFood?batch=1\n  &input={\"0\":{\"fridge\":\"Station\"},\"1\":{\"fridge\":\"Library\"}} HTTP/1.1\n\nHTTP/1.1 200 OK\ncontent-type: application/json\n\n[{\"result\":{\"data\":[{\"id\":1,\"fridge\":\"Station\",\"name\":\"Lentil soup\",\"portions\":4},\n{\"id\":3,\"fridge\":\"Station\",\"name\":\"Rice salad\",\"portions\":2}]}},\n{\"result\":{\"data\":[{\"id\":2,\"fridge\":\"Library\",\"name\":\"Apple cake\",\"portions\":6}]}}]"
+        },
+        {
+          "type": "text",
+          "text": "If one call in a batch works and another fails, the status is `207`, and each result says how its call went.\n\nA batch waits for its slowest call. In a test, a call that takes 20 ms got its answer after 405 ms, because the other call took 400 ms. With `httpBatchStreamLink`, the server sends each result as soon as it is ready."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>Where the types come from, and what they cannot do</strong>\n\n`typeof appRouter` is a type that TypeScript works out from the code of the router. `import type` takes only this type, and the build removes it. So nothing of `server/router.ts` reaches the browser. Do not import a value from that file, such as a schema. In a test, the server code came along, and the page stopped with an error.\n\nThe types also have limits:\n\n- **They check nothing while the app runs.** By then they are [gone](/javascript/trivia/js-typescript-interface-vs-type). That is why every procedure with an input should have a schema.\n- **They know less than the schema.** TypeScript accepts `portions: 0`, because 0 is a number. Only the schema asks for at least 1.\n- **Someone has to check them.** `next build` normally does. esbuild and Vite only remove them, so let `tsc -b --noEmit` run before each release.\n- **They stay in TypeScript.** A mobile app in Swift can send the same requests, but it gets no types. A TypeScript client in another repository gets them only if you publish them, for example as a package."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-shield'></i> <strong>How a procedure knows who is asking</strong>\n\nFor each request, tRPC builds a **context**, an object that every procedure gets as `ctx`. Usually it holds the signed-in user. Code that runs around a procedure, for example to write a log, is a **middleware**. This one checks the user, and other procedures start from it:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// server/router.ts, in place of the old t\nimport { initTRPC, TRPCError } from '@trpc/server';\n\nconst t = initTRPC.context<{ user: string | null }>().create();\n\nconst signedInProcedure = t.procedure.use(({ ctx, next }) => {\n  if (!ctx.user) throw new TRPCError({ code: 'UNAUTHORIZED' });\n  return next({ ctx: { user: ctx.user } }); // from here on, user is a string\n});"
+        },
+        {
+          "type": "text",
+          "text": "Then `addFood` begins with `signedInProcedure` in place of `t.procedure`. An option of `fetchRequestHandler` fills the context: `createContext: async () => ({ user: await findUser(req) })`. `findUser` is your own function, and usually reads a cookie. In a test without a user, `addFood` answered with `401`. Whether this person may fill this fridge is [a second question](/javascript/trivia/authentication-vs-authorization)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>tRPC in Next.js: when you need it, and when not</strong>\n\ntRPC helps most when components in the browser load a lot themselves: a list that refreshes, a search while you type, the same data in many places. Often something smaller is enough:\n\n- **A server component** runs on the server, so it can read the data directly from its source. If only server components need the list, you do not need a procedure at all. If you already have one, `appRouter.createCaller(…)` calls it without HTTP.\n- **A server action** is a server function that a form in the browser can call. From a form it gets a `FormData`, whose fields TypeScript does not know. Check its input too, because anyone can send a request. React's documentation does not recommend server actions for loading data.\n- **A plain route handler** fits files, and addresses that others call, such as a payment service that reports a payment."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **\"tRPC is a new protocol.\"** It is a library, and the requests above are ordinary HTTP. `curl` can send them too.\n- **\"The types replace the check of the input.\"** Anyone who can reach the address can send a request without your client. In a test, the schema refused `portions` as the text `\"2\"`. A procedure that only names a TypeScript type, `.input((value: NewFood) => value)`, let it through, and `portions + 1` became `\"21\"`.\n- **\"GraphQL is always faster.\"** It can save requests and fields. But the server still has to load everything, and a list can cost one more database query for each entry (the N+1 problem).\n- **Offering tRPC as a public API.** Partners who do not write TypeScript get addresses and errors that nobody described for them. Give them REST with an OpenAPI file.\n- **One router file for everything.** Give each area its own file and its own router, and join them: `t.router({ food: foodRouter, fridge: fridgeRouter })`. The call becomes `trpc.food.list.query(…)`, and the address `/api/trpc/food.list`. In a running app, this is a rename too: see the next point.\n- **Renaming a procedure in one step.** TypeScript shows every call in your code that has to change. It cannot see the tabs that people opened before the release. In a test, such a tab still called the old name and got a `404` with `No procedure found on path \"addFood\"`. Release the server with both names first, `t.router({ putFoodIn, addFood: putFoodIn })`, and then the new form. Remove the old name when the server log no longer shows it. A new required input field also breaks old tabs, so make it optional first.\n- **Letting raw errors out.** The text of an ordinary `Error` reaches the browser, in production too. In a test, that was `connect ECONNREFUSED 10.0.0.12:5432`, the address of a database. Catch such errors, or replace the text in `errorFormatter`, an option of `initTRPC.create()`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Do you need Next.js or React for it?\"** No. tRPC can also run in Express, Fastify, plain Node and others. The client is ordinary TypeScript, so an Angular or Vue app can use it in the same way.\n\n**\"Do you need TanStack Query as well?\"** Not for one list. In bigger apps it is common: it keeps the answers, shares them between components and can load them again after a change.\n\n**\"What happens to a `Date`?\"** JSON has no dates, so the browser gets a string such as `2026-12-24T09:00:00.000Z`. On the client, the type is `string` too. If you want a `Date` again, both sides need a **transformer** that packs and unpacks such values, for example superjson.\n\n**\"How do you test a procedure?\"** Call it with `createCaller`, once with a good input and once with a bad one. With `portions: 0`, the caller throws a `TRPCError` with the code `BAD_REQUEST`.\n\n**\"How do you let a CDN keep a query?\"** Set the header `Cache-Control: s-maxage=60` in `responseMeta`, an option of `fetchRequestHandler`. Then a CDN may keep the answer for 60 seconds. Do it only for answers that are the same for everyone, never for errors or personal ones."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\ntRPC lets your own frontend call functions on your own server, normally over ordinary HTTP. The types help while you write the code. While the app runs, a schema has to check what arrives, and old tabs still need the old names. For callers you do not control, take REST or GraphQL."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "What Is tRPC? tRPC vs REST vs GraphQL With an Example",
+      "description": "What tRPC is, in simple words, and when to choose it over REST or GraphQL. One small Next.js example, with its real requests and answers."
+    },
+    "incidentCard": {
+      "title": "It Works After a Reload",
+      "scenario": "A team renames the procedure `addFood` to `putFoodIn` and changes the form in the same commit. TypeScript finds no error, and all tests pass. After the release, some people read \"Not saved. Try again.\" when they add food. The server log shows `404` for `/api/trpc/addFood`. Once they reload the page, it works. What do you do first?",
+      "options": [
+        {
+          "id": "open-pages-still-call-the-old-name",
+          "label": "Let the router answer to `addFood` too, next to `putFoodIn`. The open pages still run the code from before the release."
+        },
+        {
+          "id": "build-the-client-again-with-new-types",
+          "label": "Build the client again and release it once more. Some people got a client with the old types, and those no longer fit the new router."
+        },
+        {
+          "id": "the-browser-saved-the-failed-answer",
+          "label": "Tell the browser not to keep answers from `/api/trpc`. It saved the failed answer and shows it again until the page is loaded anew."
+        }
+      ],
+      "correctOptionId": "open-pages-still-call-the-old-name",
+      "rereadPrompt": "Not quite. An open page keeps the code that it has loaded, so a new build does not reach it. The types are not in that code at all. The 404 stands in the server log, so the request did reach the server, and no saved answer was shown. The old code asks for a name that the router no longer has. Reread Common mistakes."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what tRPC does for you, what it leaves to you, and when another kind of API fits better.",
+      "tests": [
+        "What travels between browser and server when you call a tRPC function, and where the types come from",
+        "Why every input still needs a check while the app runs, although TypeScript accepted the call",
+        "When REST or GraphQL fits better, and what a release does to pages that are already open"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-trpc-vs-rest-graphql.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-trpc-vs-rest-graphql.json",
+      "primaryKeyword": "what is trpc",
+      "searchIntent": "A developer who knows fetch wants to know what tRPC is, how it differs from REST and GraphQL, and how to use it in a small Next.js app.",
+      "readerPromise": "You can explain tRPC in half a minute, set it up with four files, read its requests in the network tab, and say when REST or GraphQL fits better.",
+      "uniqueAngle": "One small app was really run, and the page shows its HTTP: address, method, body and answer of a query, a mutation, a batch and a refused input.",
+      "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-for-in-vs-for-of",
+    "title": "What is the difference between for...in and for...of in JavaScript?",
+    "description": "for...in gives the names of an object's enumerable properties, always as strings, and inherited ones too. for...of gives the values of anything that can be iterated: an array, a string, a Map, a Set or a NodeList. A plain object cannot be iterated, so for...of throws a TypeError there. Use for...of for arrays, and for...of with Object.entries for the names and values of an object.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "easy",
+    "tags": [
+      "loops",
+      "iteration",
+      "arrays",
+      "objects",
+      "keys",
+      "strings",
+      "map",
+      "prototypes",
+      "async-await",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "epam"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n`for...in` goes through the **names** of an object's properties. The names are always strings, and inherited ones can come too. `for...of` goes through the **values** of anything that can be iterated: an array, a string, a Map, a Set or a NodeList. A plain object is not one of them, so there `for...of` throws a `TypeError`.\n\nSo use `for...of` for a list. For a plain object, use `for...of` with `Object.entries(object)`. On an array, `for...in` gives the indexes as text, `'0'`, `'1'`, `'2'`, and also every other name that someone has added."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>for...in vs for...of in JavaScript: names or values</strong>\n\nThe two loops look at different things.\n\n- **`for...in` looks at the properties of an object.** It gives the names of those that are **enumerable** and named by a string. Enumerable properties are marked to show up in such loops. A property that you write in `{ }` or add with `=` is enumerable. Built-in methods such as `push`, the methods of a class and the `length` of an array are not. An array is an object too, and its indexes are property names.\n- **`for...of` takes the items of a list, one after the other.** Anything that can give its items this way is called **iterable**. It has a method with the special name `Symbol.iterator`, and the loop calls it at the start. Arrays, strings, Maps, Sets and NodeLists have this method. A plain object does not.\n\nIn both loops, `const` and `let` give each step a new variable. With `var`, all steps share one, so the callback of a `setTimeout` in the loop sees only the last value."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one cable car, six values</strong>\n\nA cable car has three stations: Valley, Forest and Summit. Here they are in six kinds of value. Every block of code below starts on a fresh page with these values. In Node.js, leave out the line with `document`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const stations = ['Valley', 'Forest', 'Summit'];\n\n// The same list in winter: the station in the middle is closed.\nconst winter = ['Valley', 'Forest', 'Summit'];\ndelete winter[1];         // leaves a gap\nwinter.season = 'winter'; // a property that is not an index\n\nconst sign = 'Up🚠';\nconst waiting = new Map([['Valley', 4], ['Forest', 0], ['Summit', 11]]);\nconst items = document.querySelectorAll('li'); // <li>Valley</li>, <li>Forest</li>, <li>Summit</li>\nconst heights = { Valley: 620, Forest: 1180, Summit: 1940 }; // in meters"
+        },
+        {
+          "type": "text",
+          "text": "Both loops ran over each value, and the body only printed the variable:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "for (const name in stations) console.log(name);\nfor (const value of stations) console.log(value);"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Value",
+            "`for...in`",
+            "`for...of`"
+          ],
+          "rows": [
+            [
+              "`stations`, an array",
+              "`0`, `1`, `2`",
+              "`Valley`, `Forest`, `Summit`"
+            ],
+            [
+              "`winter`, an array with a gap",
+              "`0`, `2`, `season`",
+              "`Valley`, `undefined`, `Summit`"
+            ],
+            [
+              "`sign`, a string",
+              "`0`, `1`, `2`, `3`",
+              "`U`, `p`, `🚠`"
+            ],
+            [
+              "`waiting`, a Map",
+              "Nothing, and no error",
+              "`['Valley', 4]`, `['Forest', 0]`, `['Summit', 11]`"
+            ],
+            [
+              "`items`, a NodeList",
+              "`0`, `1`, `2`, `entries`, `keys`, `values`, `forEach`, `length`, `item`",
+              "The three `<li>` elements"
+            ],
+            [
+              "`heights`, a plain object",
+              "`Valley`, `Forest`, `Summit`",
+              "`TypeError: heights is not iterable`"
+            ]
+          ],
+          "caption": "What the two loops gave in Chromium 159, in this order. Node.js 22 gives the same, but it has no NodeList.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Four rows need a second look:\n\n- **The gap.** Index 1 no longer exists, so `for...in` skips it. `for...of` counts from 0 up to the length, finds nothing at 1 and gives `undefined`. `forEach` skips the gap too. Of these three, only `for...in` shows `season`.\n- **The string.** The emoji takes two places, so `sign.length` is 4. `for...in` counts the places, and `sign[2]` is half an emoji. `for...of` keeps the two halves together. An emoji that is made of several others, such as a family, still comes apart.\n- **The Map.** Its entries are not properties, so `for...in` finds nothing. A Set behaves in the same way.\n- **The NodeList.** After the indexes come names that it inherits, such as `forEach` and `length`. In a browser, the methods and properties of page elements and lists are usually enumerable. The order of these names can differ from browser to browser.\n\nThe words of the error are those of Chrome and Node.js. Other browsers may use other words."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>How to loop through an object, an array or a Map</strong>\n\nLook at what you need inside the loop, and pick the line that gives it to you:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You want",
+            "You write",
+            "First step"
+          ],
+          "rows": [
+            [
+              "The values of an array, a string, a Set or a NodeList",
+              "`for (const station of stations)`",
+              "`Valley`"
+            ],
+            [
+              "Names and values of an object",
+              "`for (const [name, height] of Object.entries(heights))`",
+              "`Valley` and `620`"
+            ],
+            [
+              "Names and values of a Map",
+              "`for (const [name, people] of waiting)`",
+              "`Valley` and `4`"
+            ],
+            [
+              "Values with their index, as a number",
+              "`for (const [i, station] of stations.entries())`",
+              "`0` and `Valley`"
+            ],
+            [
+              "To go backwards",
+              "`for (let i = stations.length - 1; i >= 0; i -= 1)`",
+              "`2`, the last index"
+            ],
+            [
+              "Every second item",
+              "`for (let i = 0; i < stations.length; i += 2)`",
+              "`0`, the first index"
+            ]
+          ],
+          "caption": "The names are the ones from the example. \"First step\" is what the variables hold in the first step.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "`Object.entries` returns an array with one pair for each enumerable property of the object itself. Inherited ones are left out. The square brackets take the pair apart:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "for (const [name, height] of Object.entries(heights)) {\n  console.log(`${name}: ${height} m`);\n}\n// Valley: 620 m\n// Forest: 1180 m\n// Summit: 1940 m"
+        },
+        {
+          "type": "text",
+          "text": "If you need only one half, take `Object.keys` or `Object.values`. If names come and go all the time, [a Map often fits better than an object](/javascript/trivia/js-map-vs-object). If nothing has to stop or wait, a method of the array is just as good: `forEach` for an action, `map` for a new array. [forEach vs map](/javascript/trivia/js-foreach-vs-map) compares the two, and in [this exercise](/javascript/coding/js-includes-and-array-callbacks) you write both yourself."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-ol'></i> <strong>The order of the names</strong>\n\nFor ordinary objects and arrays, the language standard has fixed the order of `for...in` since ES2020. Engines mostly did the same before.\n\n- Whole numbers from 0 to 4294967294 come first, from small to large. `'-1'`, `'1.5'`, `'007'` and larger numbers, such as a time in milliseconds, do not count here.\n- The other names follow in the order in which they were added.\n- Inherited names come after all of these, even whole numbers."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Seats in each cabin. Most cabins have a number, two have a name.\nconst seats = { 12: 8, staff: 2, 3: 8, rescue: 4 };\nfor (const cabin in seats) console.log(cabin);\n// 3\n// 12\n// staff\n// rescue"
+        },
+        {
+          "type": "text",
+          "text": "`Object.keys` gives the same names in the same order, but never the inherited ones. `Object.entries` and `JSON.stringify` use this order too.\n\nThe standard does not fix the order for a few special objects, such as a NodeList or a `Proxy`, or once the loop deletes a property."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-link'></i> <strong>Inherited names and Object.hasOwn</strong>\n\nAn object can take properties from another object, its **prototype**. All arrays share one, `Array.prototype`. An old script on the page may add a helper to it, and then every array has it:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "Array.prototype.last = function () { // old style, do not copy this\n  return this[this.length - 1];\n};\n\nfor (const i in stations) console.log(i);\n// 0\n// 1\n// 2\n// last\n\nfor (const i in stations) {\n  if (Object.hasOwn(stations, i)) console.log(i);\n}\n// 0\n// 1\n// 2"
+        },
+        {
+          "type": "text",
+          "text": "`Object.hasOwn` asks whether a name belongs to the object itself, so the second loop skips `last`. A `for...of` needs no such check: it gives only the three stations.\n\n`Object.hasOwn` came with ES2022. Older code calls `stations.hasOwnProperty(i)`, which fails for an object without a prototype. Both still let `season` through, because `winter` has that property itself. [Prototypal inheritance](/javascript/trivia/js-prototypal-inheritance) explains where inherited names come from."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>Stop, skip and wait: for...of vs forEach</strong>\n\nIn both loops, `break` ends the loop, `continue` goes to the next step, and `return` leaves the function around the loop. In `forEach`, your code is a function of its own that runs once for each item. There, `return` ends only that one call, and `break` is a syntax error.\n\n`await` has the same limit: in `forEach` it holds up only that one call. The difference is easy to see when the cable car may start only after every station has answered:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "async function ask(station) {\n  console.log(`ask ${station}`);\n  await new Promise((done) => setTimeout(done, 100)); // stands for a request\n  console.log(`${station} is ready`);\n}"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Code",
+            "Printed, in this order",
+            "Time until Start"
+          ],
+          "rows": [
+            [
+              "`for (const s of stations) await ask(s);`",
+              "ask Valley, Valley is ready, ask Forest, Forest is ready, ask Summit, Summit is ready, **Start**",
+              "About 300 ms"
+            ],
+            [
+              "`await Promise.all(stations.map((s) => ask(s)));`",
+              "ask Valley, ask Forest, ask Summit, Valley is ready, Forest is ready, Summit is ready, **Start**",
+              "About 100 ms"
+            ],
+            [
+              "`stations.forEach(async (s) => { await ask(s); });`",
+              "ask Valley, ask Forest, ask Summit, **Start**, Valley is ready, Forest is ready, Summit is ready",
+              "About 0 ms"
+            ]
+          ],
+          "caption": "Each line ran in a module, and the next line was `console.log('Start')`. Printed by Node.js 22.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **`for...of`** asks one station after the other. Take it when a step needs the result of the one before, or when the server should not get many requests at once.\n- **[`Promise.all`](/javascript/trivia/js-promise-combinators-all-allsettled-race-any) with `map`** asks all of them at once. It waits for all answers, or until one request fails.\n- **`forEach`** also asks all of them at once, but it ignores the promises that the function returns. So the car starts before any station is ready. A `try` around `forEach` does not catch a failed request either.\n\n`for...of` can also clean up. A **generator function**, written with `function*`, returns an object that gives values one by one with `yield`. That object is iterable. If the loop ends early, through `break`, `return` or an error, the object is closed, and its `finally` block runs:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function* ride() {\n  try {\n    yield 'Valley';\n    yield 'Forest';\n    yield 'Summit';\n  } finally {\n    console.log('Doors closed');\n  }\n}\n\nfor (const station of ride()) {\n  console.log(station);\n  if (station === 'Forest') break;\n}\n// Valley\n// Forest\n// Doors closed"
+        },
+        {
+          "type": "text",
+          "text": "Write `ride()`, not `ride`. The object that it returns works only once: a second loop over it gives nothing, and a new call starts again.\n\n`for await...of` is for values that arrive one by one over time, such as the parts of a long answer from a server. It waits for each value before it runs the body. Like `await`, it works only in an async function or at the top level of a module."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>When the list changes during the loop</strong>\n\n- **Adding to an array.** `for...of` looks at the length again before each step. If you `push` a station while the loop is at Summit, the loop visits it too. A loop that adds one in every step never ends. `for...in` and `forEach` did not visit the new station.\n- **Removing from an array.** If you remove the current item, the ones behind it move one place forward. The loop then skips the next one:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "for (const station of stations) {\n  console.log(station);\n  if (station === 'Valley') stations.splice(0, 1);\n}\n// Valley\n// Summit"
+        },
+        {
+          "type": "text",
+          "text": "Loop over a copy, `[...stations]`, or build a new array with `filter`.\n\n- **Map and Set** are safer. You can delete the current entry, and the loop still visits all the others. An entry that you add is visited at the end, so a loop that adds one in every step never ends. Deleting the current entry and setting it again in every step has the same effect.\n- **`element.children`** is a live list: it changes with the page. A `for...of` with `li.remove()` left Forest on the page, because the list got shorter, as with `splice`. `querySelectorAll` returns a fixed list, and with it all three were gone.\n- **An object in `for...in`.** A name that you delete before its turn does not come. If you add a name during the loop, do not count on seeing it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**Adding 1 to the index.** In `for...in` the index is a string, and `'0' + 1` is `'01'`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "for (const i in stations) console.log(`Station ${i + 1}: ${stations[i]}`);\n// Station 01: Valley\n// Station 11: Forest\n// Station 21: Summit"
+        },
+        {
+          "type": "text",
+          "text": "With `for (const [i, station] of stations.entries())` the index is a number, and `i + 1` gives 1, 2 and 3.\n\n- **Using `for...in` on a NodeList.** `for (const i in items) items[i].classList.add('open')` changes the three elements. Then an inherited name comes, in Chrome `entries`. `items.entries` is a function without `classList`, so the loop stops with a `TypeError`.\n- **Not noticing that a list is missing.** `for...in` over `null` or `undefined` does nothing and gives no error. So a missing list looks like an empty one. `for...of` throws, for example `TypeError: answer.stations is not iterable`. If the list may be missing, say so in the code: `of answer.stations ?? []`.\n- **Believing that `for...in` has no order.** Old articles say so. The better reasons against it on an array are the string index, the extra names and the inherited ones."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"How do you make your own object work with `for...of`?\"** Give it a method with the name `Symbol.iterator`. The method returns an **iterator**, an object with a `next()` method. Each call of `next()` gives an object such as `{ value: 'Valley', done: false }`, and the loop ends when `done` is `true`. A generator is a short way to write all this:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const line = {\n  heights: { Valley: 620, Summit: 1940 },\n  *[Symbol.iterator]() {\n    yield* Object.entries(this.heights);\n  },\n};\n\nfor (const [name, height] of line) console.log(name, height);\n// Valley 620\n// Summit 1940"
+        },
+        {
+          "type": "text",
+          "text": "The star makes the method a generator, and the square brackets hold its name. `yield*` passes on each pair of the list. To write an iterator by hand, try the [nested list iterator](/javascript/coding/js-nested-list-iterator).\n\n**\"When is `for...in` the right loop?\"** When you want the inherited names as well. It is also fine for a quick look at a small object of your own. In most other cases `Object.entries` says better what you mean. If a project uses the ESLint rule `guard-for-in`, every `for...in` loop needs a check such as `Object.hasOwn`.\n\n**\"Which loop is the fastest?\"** It rarely matters. In our test with Node.js 22, each loop added up 1,000 numbers in a tenth of a millisecond or less. With a million numbers, `for...in` was several times slower than `for...of`, `forEach` and the classic loop. The work inside the loop usually takes longer than the loop itself."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\n`for...in` gives names, always as strings. `for...of` gives values. Use `for...of` for lists, and put `Object.entries` around a plain object. Keep `for...in` away from arrays."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "for...in vs for...of in JavaScript: Names or Values",
+      "description": "What for...in and for...of give for an array, a string, a Map, a NodeList and an object, which loop to use when, and why forEach does not wait."
+    },
+    "incidentCard": {
+      "title": "The Baker's Order",
+      "scenario": "A bakery page lists the breads in the order that the baker chose. The server sends them as one JSON object, with the id in front of each name: {\"31\":\"Rye\",\"7\":\"Oat\",\"12\":\"Corn\"}. The page loops over this object with for...in and shows Oat, Corn, Rye. Last month the ids were still words, such as \"rye\", and the order was right. What do you change?",
+      "options": [
+        {
+          "id": "loop-over-object-entries",
+          "label": "for...in has no fixed order. Loop over Object.entries(breads) with for...of instead, which keeps the order of the JSON text."
+        },
+        {
+          "id": "send-an-array",
+          "label": "An object puts names that are whole numbers first, from small to large. Let the server send an array of breads."
+        },
+        {
+          "id": "fill-a-map-from-the-object",
+          "label": "for...in sorts the names, but a Map keeps the order in which you add them. Build one with new Map(Object.entries(breads)) and loop over it."
+        }
+      ],
+      "correctOptionId": "send-an-array",
+      "rereadPrompt": "Not quite. The order is lost before any loop starts, when the JSON text becomes an object. Object.entries reads the same object, so it gives Oat, Corn, Rye as well. A Map that you fill from it gets the same order. An array keeps the order in which the baker put the breads. Reread The order of the names."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what each loop gives you, and which one fits a list, an object or a row of requests.",
+      "tests": [
+        "What both loops give for an array, a string, a Map and a plain object",
+        "Why for...in on an array brings strings, extra names and inherited names",
+        "Where break, return and await work, and why forEach does not wait for a promise"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-for-in-vs-for-of.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-for-in-vs-for-of.json",
+      "primaryKeyword": "for...in vs for...of in JavaScript",
+      "searchIntent": "A frontend candidate wants to know what for...in and for...of give for arrays, objects, strings and Maps, why for...in is a bad choice for arrays, and how to loop through an object.",
+      "readerPromise": "You can say in half a minute how the two loops differ, predict what each one gives for six kinds of value, and pick the loop that fits a task.",
+      "uniqueAngle": "One cable car with three stations goes through both loops as an array, an array with a gap, a string, a Map, a NodeList and an object. Every printed line comes from a run in Node.js 22 or Chromium 159.",
+      "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-typescript-generics",
+    "title": "What are TypeScript generics, and when do you need one?",
+    "description": "A generic function, type or component has a type parameter, a placeholder that is often called T. It usually connects two or more places: the type that goes in decides the type that comes out. Without it, you write the function once per type, or you lose the type with any or unknown. With extends, you say what T must have. If T stands in only one place of a function's signature, you usually do not need it.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "typescript",
+      "types",
+      "type-system",
+      "type-checking",
+      "functions",
+      "reuse",
+      "components",
+      "hooks"
+    ],
+    "importance": 4,
+    "companies": [
+      "epam"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nA generic function, type or component has a **type parameter**: a placeholder for a type, often called `T`. It usually connects two or more places: the type that goes in decides the type that comes out. Pass a list of campsites and you get a campsite. Pass a list of strings and you get a string.\n\nWithout it, you write the function once for each type, or you lose the type with `any` or `unknown`.\n\n**When do you need one?** When two or more places must agree on a type. Look at the function's signature, which is everything before its body. A type parameter that stands there in only one place connects nothing, and you can usually leave it out."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>From any to a type parameter</strong>\n\nHere is a function that finds the item with the highest number in a list. You pass the list, and a small function that reads the number from an item. This version uses `any`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type Campsite = { id: string; name: string; spots: number; price: number };\n\nconst campsites: Campsite[] = [\n  { id: 'c1', name: 'Pine Field', spots: 9, price: 24 },\n  { id: 'c2', name: 'Birch Lake', spots: 12, price: 18 },\n  { id: 'c3', name: 'Stone Hill', spots: 0, price: 31 },\n];\n\nfunction highest(list: any[], read: (item: any) => number): any {\n  let best: any;\n  for (const item of list) {\n    if (best === undefined || read(item) > read(best)) best = item;\n  }\n  return best;\n}\n\nconst site = highest(campsites, (item) => item.free);\nconsole.log(site.name); // Pine Field\nconsole.log(site.title); // undefined"
+        },
+        {
+          "type": "text",
+          "text": "It compiles, and it is wrong twice. The field is called `spots`, not `free`, so the function compares `undefined` with `undefined` and keeps the first campsite. Birch Lake has more free spots. And a campsite has no `title`. With `any`, the compiler checks none of this.\n\nWith `unknown` in place of each `any`, the compiler checks again, but now it knows nothing about an item. Even the right field is an error:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "highest(campsites, (item) => item.spots);\n// error: 'item' is of type 'unknown'."
+        },
+        {
+          "type": "text",
+          "text": "The missing fact is this: the list, the item in `read` and the result belong to the same type. A type parameter says exactly that. You declare it in angle brackets after the name, and put it where `any` stood:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function highest<T>(list: T[], read: (item: T) => number): T | undefined {\n  let best: T | undefined;\n  for (const item of list) {\n    if (best === undefined || read(item) > read(best)) best = item;\n  }\n  return best;\n}\n\nconst site = highest(campsites, (item) => item.spots);\nconsole.log(site?.name); // Birch Lake\n\nconst word = highest(['tent', 'caravan'], (text) => text.length);\nconsole.log(word); // caravan\n\nhighest(campsites, (item) => item.free);\n// error: Property 'free' does not exist on type 'Campsite'.\nsite?.title;\n// error: Property 'title' does not exist on type 'Campsite'."
+        },
+        {
+          "type": "text",
+          "text": "Nobody wrote `Campsite` in the first call. The compiler saw a `Campsite[]` where the signature says `T[]`, so `T` is `Campsite` for this call. Then `item` is a `Campsite`, and the result is `Campsite | undefined`. In the second call, `T` is `string`. `T` stands in three places here: the list, the callback and the result. The part `| undefined` is there because the list can be empty.\n\nAll errors on this page come from TypeScript 5.9.3 in strict mode, and some long ones are shortened. Versions 6.0.3 and 7.1.2 find the same mistakes."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>Constraints: extends says what T must have</strong>\n\nIn `highest`, `T` can be any type, so the body may not read a field of it. Try `item.spots` on a plain `T`, and you get `Property 'spots' does not exist on type 'T'.` A **constraint** allows it:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function mostSpots<T extends { spots: number }>(list: T[]): T | undefined {\n  return highest(list, (item) => item.spots);\n}\n\nmostSpots(campsites)?.name; // Birch Lake\n\nmostSpots(['tent']);\n// error: Type 'string' is not assignable to type '{ spots: number; }'."
+        },
+        {
+          "type": "text",
+          "text": "`T extends { spots: number }` means: any type that has at least a number called `spots`. The caller still gets the whole campsite back. With the plain type `{ spots: number }` as parameter and result, the call works too, but the result has lost the rest: `Property 'name' does not exist on type '{ spots: number; }'.`"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>extends keyof: only field names that fit</strong>\n\n`keyof T` means: one of the field names of `T`. For a campsite, that is `'id' | 'name' | 'spots' | 'price'`. A second type parameter remembers which one:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function valuesOf<T, K extends keyof T>(list: T[], key: K): T[K][] {\n  return list.map((item) => item[key]);\n}\n\nconst names = valuesOf(campsites, 'name'); // string[]\nconst prices = valuesOf(campsites, 'price'); // number[]\n\nvaluesOf(campsites, 'prise');\n// error: Argument of type '\"prise\"' is not assignable to parameter of type 'keyof Campsite'."
+        },
+        {
+          "type": "text",
+          "text": "`T[K]` is the type of the field `K`, so the name that you pass decides the result. With `key: keyof T` and no `K`, both calls would give `(string | number)[]`. While you type the name, the editor offers all four.\n\nNow `highest` with a field name. Here the field must also hold a number:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function highestBy<T extends Record<K, number>, K extends keyof T>(\n  list: T[],\n  key: K,\n): T | undefined {\n  return highest(list, (item) => item[key]);\n}\n\nhighestBy(campsites, 'price')?.name; // Stone Hill\n\nhighestBy(campsites, 'name');\n// error: Argument of type 'Campsite[]' is not assignable to parameter of type 'Record<\"name\", number>[]'.\n//   Type 'Campsite' is not assignable to type 'Record<\"name\", number>'.\n//     Types of property 'name' are incompatible.\n//       Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "type": "text",
+          "text": "`Record<K, number>` is an object whose field `K` holds a number. Without this rule, the body does not compile: `Type 'T[K]' is not assignable to type 'number'.` `T` and `K` may refer to each other. A constraint counts as a place too, so `K` stands in two places: in `key: K` and in the constraint of `T`.\n\nRead a long message from both ends. The first line refuses the list. The last two lines say why: the field `name` holds a string, not a number."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>A default for a type parameter</strong>\n\nA type can have parameters too. An API that sends campsites page by page says where the next page starts. For most lists that is a string, for the reviews it is a number:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "type Page<T, Cursor = string> = { items: T[]; next: Cursor | null };\n\ntype CampsitePage = Page<Campsite>; // next: string | null\ntype ReviewPage = Page<{ stars: number }, number>; // next: number | null"
+        },
+        {
+          "type": "text",
+          "text": "`Cursor = string` is a default: if you leave it out, you get `string`. Parameters with a default come last."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>When do you need a generic?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Your function or component",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Gives back what came in, or hands it to a callback",
+              "A type parameter"
+            ],
+            [
+              "Has two parameters that must fit together, such as an object and one of its field names",
+              "A type parameter"
+            ],
+            [
+              "Only reads something, for example adds up the free spots",
+              "A plain type, such as `{ spots: number }[]`"
+            ],
+            [
+              "Accepts two or three known types and treats each in its own way",
+              "A union, such as `string | Date`"
+            ],
+            [
+              "Gets data from outside, such as an answer from a server",
+              "`unknown`, and a check"
+            ]
+          ],
+          "caption": "Ask what depends on the type that the caller passes.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "To write one, start with real types, for example `Campsite`. If the same type stands in two places, replace it with `T`. Add `extends` only when the body needs a field.\n\nCounting places is a test for functions. A type such as `Page<T>` may use `T` once: you write `Page<Campsite>`, and the compiler checks each value against it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>A generic React component and a generic hook</strong>\n\nA table does not care what its rows are. But the functions that fill the cells do, so rows and columns must agree on one type:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "import { useState, type ReactNode } from 'react';\n\ntype Column<T> = { title: string; show: (row: T) => ReactNode };\ntype TableProps<T> = { rows: T[]; columns: Column<T>[] };\n\nfunction Table<T extends { id: string | number }>({ rows, columns }: TableProps<T>) {\n  return (\n    <table>\n      <thead>\n        <tr>\n          {columns.map((column) => (\n            <th key={column.title} scope=\"col\">{column.title}</th>\n          ))}\n        </tr>\n      </thead>\n      <tbody>\n        {rows.map((row) => (\n          <tr key={row.id}>\n            {columns.map((column) => (\n              <td key={column.title}>{column.show(row)}</td>\n            ))}\n          </tr>\n        ))}\n      </tbody>\n    </table>\n  );\n}\n\nfunction CampsiteTable() {\n  return (\n    <Table\n      rows={campsites}\n      columns={[\n        { title: 'Campsite', show: (site) => <strong>{site.name}</strong> },\n        { title: 'Free spots', show: (site) => site.spots },\n      ]}\n    />\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "`rows` is a `Campsite[]`, so `site` is a `Campsite` in every column. With `site.prise` in a column, you get `Property 'prise' does not exist on type 'Campsite'. Did you mean 'price'?` The constraint is there for `key={row.id}`: a key is a string or a number. `TableProps<T>` uses `T` twice, for the rows and for the columns. That is the connection. To try it yourself, build [a sortable table](/react/coding/react-sortable-api-table) with such a list of columns.\n\n**The comma in `<T,>`.** In a `.tsx` file, an arrow function that starts with `<T>` looks like a JSX tag. The compiler says `JSX element 'T' has no corresponding closing tag.` Write `<T,>(list: T[]) => …`, or give `T` a constraint. A normal `function` needs no comma, and neither does an arrow function in a `.ts` file.\n\n**A hook** works the same way. This one remembers which item the user has chosen:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "function useChoice<T extends { id: string | number }>(items: T[]) {\n  const [id, setId] = useState<string | number | null>(null);\n  const chosen = items.find((item) => item.id === id);\n  const choose = (item: T | null) => setId(item?.id ?? null);\n  return [chosen, choose] as const;\n}\n\nfunction CampsitePicker() {\n  const [site, chooseSite] = useChoice(campsites);\n  return (\n    <>\n      {campsites.map((item) => (\n        <button key={item.id} onClick={() => chooseSite(item)}>{item.name}</button>\n      ))}\n      <p>{site ? `${site.spots} spots free` : 'Choose a campsite'}</p>\n    </>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "The result counts as a place too, although the compiler works it out here. `site` is a `Campsite | undefined`, and `chooseSite` takes only a `Campsite` or `null`. `chooseSite('Pine Field')` is an error.\n\n`as const` keeps the order: first the chosen item, then the function. Without it, TypeScript sees a list, and each entry may be a campsite or a function. Then the call of `chooseSite` is an error: `This expression is not callable.`"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You write",
+            "What the type says",
+            "If you leave it out"
+          ],
+          "rows": [
+            [
+              "`Array<Campsite>`, the same as `Campsite[]`",
+              "What is in the list",
+              "An error. The type `Array` needs it"
+            ],
+            [
+              "`Promise<Campsite[]>`",
+              "What `await` gives you. It does not say what can go wrong",
+              "The same error"
+            ],
+            [
+              "`useState<Campsite | null>(null)`",
+              "What the state can hold",
+              "The state can only ever be `null`"
+            ],
+            [
+              "`useState<Campsite[]>([])`",
+              "The same, for a list",
+              "A `never[]`. `never` is a type without any value, so no campsite fits in"
+            ],
+            [
+              "`new Map<string, Campsite>()`",
+              "The keys and the values",
+              "`Map<any, any>`, and the checks are off"
+            ]
+          ],
+          "caption": "Every day you use generics that others wrote. Here you fill in the type.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Who fills in T?</strong>\n\n**Usually the compiler.** It reads `T` from the arguments, and from the type that the result must have. That is called inference. Write the type yourself when neither shows it, as with `useState(null)` or an empty list.\n\n**All or nothing.** `highestBy<Campsite>(campsites, 'price')` is an error: `Expected 2 type arguments, but got 1.` Once you write one, the compiler no longer looks for the others. It only fills in defaults. So leave them all out, or write each one that has no default.\n\n**`const T` keeps exact values.** For a text in an object, such as `'spots'`, the compiler normally remembers only `string`. Since TypeScript 5.0, the author of a function can ask for the exact text:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function defineMenu<const T>(entries: T[]): T[] {\n  return entries;\n}\n\nconst menu = defineMenu([\n  { field: 'spots', title: 'Free spots' },\n  { field: 'price', title: 'Price' },\n]);\nfor (const entry of menu) {\n  console.log(entry.title, highestBy(campsites, entry.field)?.name);\n}\n// Free spots Birch Lake\n// Price Stone Hill"
+        },
+        {
+          "type": "text",
+          "text": "With `const`, `entry.field` is `'spots' | 'price'`, and the fields are read-only. Without it, `field` is a `string`, and `highestBy` refuses the call. It helps only with objects that you write in the call itself, not with ones that you made before.\n\n**`NoInfer` stops one argument from deciding `T`.** This function has a fallback for an empty list:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function highestOr<T>(list: T[], read: (item: T) => number, fallback: T): T {\n  return highest(list, read) ?? fallback;\n}\n\nconst nothing = { name: 'Nothing free' };\nhighestOr(campsites, (item) => item.spots, nothing);\n// error: Property 'spots' does not exist on type '{ name: string; }'."
+        },
+        {
+          "type": "text",
+          "text": "The mistake is the fallback, which has only a name. But the compiler looked for one type that fits the list and the fallback, found `{ name: string }`, and complains about the correct `item.spots`. With a callback that reads only `item.name`, you get no error at all, and the type of the result has lost `spots`.\n\nSince TypeScript 5.4, you can write `fallback: NoInfer<T>`. Now only the list decides, and the error stands at the fallback: `Argument of type '{ name: string; }' is not assignable to parameter of type 'Campsite'.`"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>A cast that looks like a generic</strong>\n\nMany projects have a function like this one:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "async function load<T>(url: string): Promise<T> {\n  const response = await fetch(url);\n  return (await response.json()) as T;\n}\n\nconst sites = await load<Campsite[]>('/api/campsites');\nconsole.log(highest(sites, (item) => item.spots)?.name);"
+        },
+        {
+          "type": "text",
+          "text": "`T` stands in one place of the signature, so it connects nothing. `as T` is a cast: a claim that nobody checks. `const sites: Campsite[] = await load('/api/campsites')` is the same claim without angle brackets. In a test, the server sent the spots as the texts `\"9\"`, `\"12\"` and `\"0\"`. The code printed `Pine Field`, because `'9' > '12'` is true for texts. There was no error.\n\nGive `T` a second place, a check: `load<T>(url: string, isValid: (data: unknown) => data is T): Promise<T>`. `data is T` means: if this function returns true, treat the data as a `T`. The compiler trusts it, so the function must really look at `spots`. For a full check, see [Interface or type](/javascript/trivia/js-typescript-interface-vs-type)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Using `T` as a value.** `new T()` and `typeof item === T` do not compile: `'T' only refers to a type, but is being used as a value here.` Types are gone when the code runs. Pass something that exists then: a class, a function that makes the value, or a check.\n- **Giving back the constraint instead of `T`.** A function `bookOne<T extends { spots: number }>(item: T): T` may not return `{ spots: item.spots - 1 }`. The message is famous: `'{ spots: number; }' is assignable to the constraint of type 'T', but 'T' could be instantiated with a different subtype of constraint '{ spots: number; }'.` It means that the caller's type may have more fields, such as a name. For plain data, return `{ ...item, spots: item.spots - 1 }`.\n- **A union that you did not want.** Take `highestOr` without `NoInfer` and pass `null` as the fallback. Then `T` becomes `Campsite | null`, and the callback gets the error `'item' is possibly 'null'.` If you want to allow `null`, say so: `fallback: NoInfer<T> | null`, with the result `T | null`.\n- **A type parameter that does nothing.** `total<T extends { spots: number }>(list: T[]): number` uses `T` once. `total(list: { spots: number }[]): number` takes `campsites` too and is easier to read.\n- **Refusing a `readonly` list.** `highest` only reads its list, but it does not accept a `readonly Campsite[]`. In shared code, write `list: readonly T[]`, which takes both kinds.\n- **Losing `T` in `memo`.** React's `memo` can skip a render when the props are the same. After `const FastTable = memo(Table)`, a column gets only the `id`, and `site.spots` is an error. `memo(Table) as typeof Table` brings `T` back. This cast is fine: `FastTable` takes the same props."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Generic or union?\"** A union is a fixed list of types, and the function usually looks at which one it got. A generic function usually does not look. It passes the value on, with its type.\n\n**\"Read this aloud: `<T extends Record<K, number>, K extends keyof T>`.\"** \"`K` is one of the field names of `T`, and that field holds a number.\"\n\n**\"Do TypeScript generics make the code slower?\"** No. The compiler removes them, and one function runs for all types.\n\n**\"What are the type parameters of `map`?\"** In short, `map` of a `T[]` is `map<U>(callback: (item: T) => U): U[]`. `T` comes from the list, and `U` is what your callback gives back.\n\n**\"Can a class be generic?\"** Yes, for example `class Cache<T>`. You choose `T` with `new Cache<Campsite>()`, and it stays the same for this object.\n\n**\"Where did you write one yourself?\"** Name one function, hook or component. Say which two places had to agree, and which mistake the compiler has found since then."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nA type parameter connects places: what goes in, what the callback gets, what comes out. Say with `extends` what the body needs, and let the compiler find the type."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "TypeScript Generics: Constraints, keyof and React",
+      "description": "What TypeScript generics are for, how extends and keyof limit T, how to write a generic React component, and when you do not need a type parameter."
+    },
+    "incidentCard": {
+      "title": "The Picker That Forgets",
+      "scenario": "Three pages share a component Picker. Its props are items: { id: string }[] and onPick: (item: { id: string }) => void. The page for cabins passes its list of cabins and writes onPick={(item) => setTitle(item.name)}. The compiler says: Property 'name' does not exist on type '{ id: string; }'. Every cabin has a name. What do you change?",
+      "options": [
+        {
+          "id": "cast-in-every-page",
+          "label": "Nothing in Picker. Each page knows which list it passed in. So the page for cabins writes (item as Cabin).name in its callback, and the other pages do the same."
+        },
+        {
+          "id": "optional-fields-in-the-shared-type",
+          "label": "The shared type in Picker. Add name and every other field that one of the pages needs, as optional fields, so that each page finds its own in the callback."
+        },
+        {
+          "id": "type-parameter-for-items-and-callback",
+          "label": "The signature of Picker. Give it a parameter T extends { id: string }, and use T[] for items and (item: T) => void for onPick."
+        }
+      ],
+      "correctOptionId": "type-parameter-for-items-and-callback",
+      "rereadPrompt": "Not quite. A cast is a claim: if a page passes another list one day, the compiler stays silent. Optional fields make every page check for undefined, also where the field is always there. The items in the list and the item in the callback must have the same type, and that is what a type parameter connects. Reread From any to a type parameter."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can say what a type parameter connects, and whether you can write a small typed function without casts, the type any or unneeded parameters.",
+      "tests": [
+        "What T connects in a signature, and why the types any and unknown cannot do the same",
+        "How extends and keyof limit what a caller may pass, and what the compiler then says",
+        "When a plain type, a union or a check of the data is the better choice"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-typescript-generics.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-typescript-generics.json",
+      "primaryKeyword": "typescript generics",
+      "searchIntent": "A frontend candidate wants to know what TypeScript generics are for, how extends and keyof limit a type parameter, how a generic React component is written, and when a generic is not needed.",
+      "readerPromise": "You can explain in half a minute what a type parameter connects, write a typed function, table and hook with one, and say when you would leave it out.",
+      "uniqueAngle": "One function that finds the best campsite in a list grows from any to a type parameter, a constraint, a typed field name and a React table. Every error on the page is the compiler's own text.",
+      "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-v8-engine",
+    "title": "How does the V8 engine run JavaScript?",
+    "description": "V8 parses the source text, turns it into bytecode and runs that at once. It notes which kinds of values come in and counts what runs often. Such code becomes machine code in steps, a quick version first and the best one last. When a guess about the values is wrong, V8 goes back to the bytecode. The event loop, timers, the DOM and fetch are not part of V8. They come from the browser or Node.js.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "runtime",
+      "compilation",
+      "performance",
+      "optimization",
+      "objects",
+      "memory"
+    ],
+    "importance": 3,
+    "companies": [
+      "epam"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nV8 is the JavaScript engine in Chrome and Node.js. It parses the source text into a tree (the syntax tree, or AST), turns the tree into **bytecode** and runs that at once. Meanwhile it counts what runs often and notes which kinds of values come in. Code that runs often becomes **machine code**, in steps: a quick version first, the best one last.\n\nThe best version rests on a guess: the next values will look like the earlier ones. When a guess is wrong, V8 drops that version, goes back to the bytecode, and may try again later. The event loop, timers, the DOM and `fetch` are not part of V8. They come from the browser or from Node.js."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Is JavaScript compiled or interpreted?</strong>\n\nIn V8, it is both. An interpreter carries out a program instruction by instruction. A compiler first translates it into another form. V8 compiles a function to bytecode, a list of small instructions, and an interpreter runs that list. Code that runs often is called **hot**. V8 compiles hot code again, to machine code, which the processor runs directly.\n\nThis happens while the program runs, just in time. That is what **JIT** (just-in-time compilation) means.\n\nWhy not make the best machine code at the start? It takes time to build, and much of the code on a page runs only a few times. It also needs the notes about values, and those exist only after the code has run."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Ignition, Sparkplug, Maglev and TurboFan</strong>\n\nV8 has a name for each step:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Step",
+            "Takes in",
+            "Gives out",
+            "When",
+            "Since"
+          ],
+          "rows": [
+            [
+              "**Ignition**, the interpreter",
+              "The syntax tree",
+              "Bytecode, and runs it",
+              "From the first call",
+              "Chrome 59 (2017)"
+            ],
+            [
+              "**Sparkplug**, a compiler",
+              "The bytecode",
+              "Simple machine code, without guesses",
+              "After a few calls",
+              "Chrome 91 (2021)"
+            ],
+            [
+              "**Maglev**, a compiler",
+              "The bytecode and the notes",
+              "Good machine code with guesses, built fast",
+              "After about 500 calls",
+              "Chrome 117 (2023)"
+            ],
+            [
+              "**TurboFan**, a compiler",
+              "The bytecode and the notes",
+              "The fastest machine code, slowest to build",
+              "After more than 10,000 calls",
+              "Chrome 59 (2017)"
+            ]
+          ],
+          "caption": "The four steps in V8 14.6, the version inside Node.js 26.15. \"Since\" is the Chrome version from which the step was a normal part of V8.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "These numbers of calls are rough and change between versions. Node.js 22 asks for fewer calls before TurboFan, and its current versions have Maglev switched off. The rounds of a loop count too.\n\nThe steps are worth it for hot code. In two loops that we measured, the code of TurboFan was about 30 times as fast as Ignition alone. Sparkplug saved about a third of the time, and Maglev much more."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one function, four steps</strong>\n\nThis function says how many seconds someone has listened to a song. Node.js 26.15.1 printed everything below. The options belong to V8, and V8 may change their names and their output in any version."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function listened(song) {\n  return song.seconds * song.plays;\n}\n\nconsole.log(listened({ seconds: 215, plays: 3 }));"
+        },
+        {
+          "type": "text",
+          "text": "Save it as `listened.js` and ask for the bytecode of this one function:"
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "node --print-bytecode --print-bytecode-filter=listened listened.js"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "… (shortened: only the instructions, without their addresses)\nGetNamedProperty a0, [0:\"seconds\"], FBV[1]\nStar0\nGetNamedProperty a0, [1:\"plays\"], FBV[3]\nMul r0, FBV[0]\nReturn\n…"
+        },
+        {
+          "type": "text",
+          "text": "Most instructions leave their result in one fixed place, the accumulator:\n\n- **Read `seconds`** from the first argument, `a0`. The value is now in the accumulator.\n- **`Star0`** copies it to `r0`, because the next read overwrites the accumulator.\n- **Read `plays`.** Then `Mul` multiplies `r0` by the accumulator, and `Return` hands back the result.\n\n`FBV` is the feedback vector, V8's notes about this function. The number behind it only says which place in the notes belongs to the instruction. There V8 writes down what it met, for example which kind of object or whether a number was whole.\n\nNow call the function 200,000 times, and print a line whenever it moves to another step (V8 says tier). Then do the same with an object that has its fields in the other order. Save this as `steps.js`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function listened(song) {\n  return song.seconds * song.plays;\n}\n\nfunction step() {\n  if (%ActiveTierIsTurbofan(listened)) return 'TurboFan';\n  if (%ActiveTierIsMaglev(listened)) return 'Maglev';\n  if (%ActiveTierIsSparkplug(listened)) return 'Sparkplug';\n  return 'Ignition';\n}\n\nlet calls = 0;\nlet last = '';\nfunction run(song) {\n  for (let i = 0; i < 200000; i++) {\n    listened(song);\n    calls++;\n    if (step() !== last) console.log(calls, (last = step()));\n  }\n}\n// otherwise V8 copies listened into run, and we never see TurboFan\n%NeverOptimizeFunction(run);\n\nrun({ seconds: 215, plays: 3 });\nconsole.log('same fields, other order');\nrun({ plays: 3, seconds: 215 });"
+        },
+        {
+          "type": "text",
+          "text": "The names with `%` are V8's own test functions. They work only with `--allow-natives-syntax`, so they never belong in an app."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "node --allow-natives-syntax --trace-deopt \\\n  --no-concurrent-recompilation --no-baseline-batch-compilation steps.js"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "1 Ignition\n9 Sparkplug\n511 Maglev\n17845 TurboFan\nsame fields, other order\n[bailout (… reason: wrong map): … deoptimizing … <JSFunction listened …>, … <Code TURBOFAN_JS> …\n200001 Sparkplug\n200502 Maglev\n217836 TurboFan"
+        },
+        {
+          "type": "text",
+          "text": "The line with `bailout` is shortened at each `…`.\n\n- **The way up.** The numbers count the calls. The last two options make V8 compile one function at a time while your code waits. That way, this version prints the same numbers in every run. Without them, V8 compiles on another thread, the numbers differ, and a step is often skipped.\n- **The way back.** TurboFan had guessed that every song is built like the first one. Call 200,001 broke that guess: `wrong map`, see the next section. V8 drops the fast code and finishes this one call in the bytecode. This is a **deoptimization**.\n- **Up again.** The next calls use the Sparkplug code from before. It contains no guesses, so it is still right. After about as many calls as the first time, TurboFan is back, and its new code knows both orders.\n\nThe result of `listened` was the same all the time. Only the speed changed."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shapes'></i> <strong>Hidden classes: what \"wrong map\" means</strong>\n\nA JavaScript object can get a new field at any moment. V8 still wants to read `song.plays` without a search. So every object has a **hidden class**. It says which fields the object has, where each one is stored, and roughly what kind of value it holds. Other texts call it a shape, and V8 calls it a map. It has nothing to do with `Map` in JavaScript.\n\nObjects that are built in the same way usually share one:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const song = { seconds: 215, plays: 3 };\nconst other = { seconds: 90, plays: 12 };\nconst turned = { plays: 3, seconds: 215 };\n\nconsole.log(%HaveSameMap(song, other)); // true\nconsole.log(%HaveSameMap(song, turned)); // false"
+        },
+        {
+          "type": "text",
+          "text": "Fast machine code checks the hidden class once and then reads from fixed places. That is why the order of the fields mattered above. More cases, each compared with `song`:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Object",
+            "Same hidden class?"
+          ],
+          "rows": [
+            [
+              "`{ seconds: 215 }`, and `plays` added in the next line",
+              "No. The object was made with room for one field, so `plays` is stored somewhere else"
+            ],
+            [
+              "`{ seconds: 215.5, plays: 3 }`",
+              "No. A decimal number is stored in another way"
+            ],
+            [
+              "`{ seconds: '215', plays: 3 }`",
+              "Yes, but V8 now notes that the field can hold any value"
+            ],
+            [
+              "An object from `JSON.parse`, same fields, same order",
+              "Yes for small whole numbers, but not for a time stamp in milliseconds"
+            ]
+          ],
+          "caption": "Checked with `%HaveSameMap` in Node.js 22, 24 and 26, each case in a new process.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "At each place where the code reads a field, V8 remembers the hidden classes it met, up to four by default. This memory is called an **inline cache**. One hidden class makes a place **monomorphic**, two to four **polymorphic**, five or more **megamorphic**. In a hot loop of ours, two to four took up to twice as long as one, and five took about five times as long."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>What is not part of V8</strong>\n\nV8 knows the language: objects, functions, promises, `Map`, `JSON`. The rest is added by the program around it. The `vm` module of Node.js can show the bare language: `vm.runInNewContext('typeof Promise')` gives `'function'`, and the same call with `setTimeout`, `fetch` or `document` gives `'undefined'`.\n\nThe browser adds the DOM, timers, `fetch` and the [event loop](/javascript/trivia/js-event-loop). Node.js adds its own event loop, timers and `fetch`, and no DOM. A click or a timer waits in a queue outside V8. Promise callbacks wait in a queue inside V8, the microtask queue. The browser or Node.js usually decides when V8 empties it.\n\nThe call stack also belongs to V8, and so does the heap, the memory where [objects are kept](/javascript/trivia/js-variables-stack-heap-memory). V8 frees memory that the program can no longer reach. The pauses that this can cause have [a page of their own](/javascript/trivia/js-garbage-collection-and-gc-pauses)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-box-open'></i> <strong>Large bundles: a quick look first</strong>\n\nV8 does not compile a whole file at the start. A function that nobody has called usually gets only a quick look, called **preparsing**, which finds syntax errors. V8 parses it fully and makes its bytecode at the first call. We loaded a script with 1,500 functions that calls 300 of them at the start. Chrome 159 made bytecode for only those 300.\n\nSo unused code in a bundle is cheaper than code that runs, but it is not free. The browser downloads all of it, and V8 looks at every function.\n\nChrome can also keep the bytecode of a file for the next visit. In our test, it stored the bytecode on the second visit and used it from the third, until the URL of the file changed."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>What it means for frontend code</strong>\n\n- **Send less code.** It is the one step that helps every visitor: less to download, to parse and to compile. Load the code of a page when that page is opened.\n- **Do not write code for the engine.** We drew a list of 200 songs in Chrome 159, which took a few milliseconds. With twenty hidden classes instead of one, reading all fields took about 10 to 20 microseconds longer the first time. That is under one percent of the drawing. So \"one hidden class everywhere\" is no rule for daily work, and a field that is sometimes missing is fine.\n- **Keep objects alike only in a hot loop.** A profile, a recording of where the time goes, has to show it near the top. A chart with a million points can have such a loop. There, build the objects in one place, with all fields in one order.\n- **Measure first.** Record the slow action in the Performance panel of the browser. Look where the time goes: loading, your own functions, or layout. The [profiling workflow](/javascript/trivia/js-performance-profiling-workflow) shows how."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **\"JavaScript is interpreted.\"** This leaves out the machine code. \"V8 compiles everything to machine code before it runs\" is wrong too: a function starts as bytecode, and many never get further.\n- **Naming Full-codegen and Crankshaft as parts of V8.** They were its compilers until 2017.\n- **\"`delete` is always slow.\"** One `delete` took less than a microsecond in Node.js 26. The object then stores its fields in a slower way, and a hot loop read such objects several times slower. For one object in a click handler, nobody can notice that.\n- **Trusting a tiny benchmark.** A loop with a million calls measures TurboFan. On the real page, the same function may run five times and never leave Ignition."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"What can cause a deoptimization?\"** Values that do not fit the guess: a field order that is new, `215.5` where only whole numbers came before, or text instead of a number. Once in a while is normal. It is a problem only if a profile shows a hot function that never stays fast.\n\n**\"What if a function is called once, but has a long loop?\"** V8 counts the rounds too, and it can switch to machine code in the middle of the call. This is called on-stack replacement.\n\n**\"Do Firefox and Safari work the same way?\"** The idea is the same, the names differ. SpiderMonkey in Firefox and JavaScriptCore in Safari also start in an interpreter and compile hot code in steps. Their best compilers rest on guesses too. They are called Ion and FTL.\n\n**\"Does V8 use one thread?\"** Your code runs on one thread, in a page usually the same one that does the layout. V8 can compile on other threads next to it. [Tabs, processes and threads](/javascript/trivia/js-browser-tabs-processes-threads) explains who shares what.\n\n**\"Has this knowledge ever helped you?\"** Be honest. A good answer is a profile you recorded, what it showed, and what you changed. Often the cause is the size of a bundle or too much layout, not a hidden class."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nV8 starts quickly with bytecode. Code that runs often gets machine code, which rests on guesses and can be thrown away again. You rarely have to help. Send less code, and measure before you change an object for the engine."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "How the V8 Engine Works: Bytecode, TurboFan, Hidden Classes",
+      "description": "Is JavaScript compiled or interpreted? Follow one function through Ignition, Sparkplug, Maglev and TurboFan, see a deopt, and learn when it matters."
+    },
+    "incidentCard": {
+      "title": "The Slow Start of a Music App",
+      "scenario": "New visitors on cheap phones wait four seconds until the first page reacts to a tap. The app is one large bundle with the code of every page. A profile shows 2.3 seconds for its download and 1.6 seconds for parsing, compiling and running it. A colleague found that the songs in the first list have six different hidden classes. The function that draws this list takes 5 milliseconds. What do you do first?",
+      "options": [
+        {
+          "id": "split-the-bundle-first",
+          "label": "Split the bundle, so that the first page loads only the code that it needs."
+        },
+        {
+          "id": "give-all-songs-one-hidden-class",
+          "label": "Give all songs the same fields in the same order. Then V8 can turn the code of the list into fast machine code before the first tap."
+        },
+        {
+          "id": "cache-the-bundle-for-a-year",
+          "label": "Let the browser cache the bundle for a year. Then Chrome keeps the bytecode too, and nobody waits for the download or the compiler."
+        }
+      ],
+      "correctOptionId": "split-the-bundle-first",
+      "rereadPrompt": "Not quite. The list takes 5 of 4,000 milliseconds, so even perfect objects change nothing that a visitor can feel. A cache helps people who come back, but a new visitor has neither the file nor its bytecode. The time goes into code that the first page does not need. Reread What it means for frontend code."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what happens between the source text and the processor, and whether you can say what of it matters for the page you build.",
+      "tests": [
+        "The path of a function: bytecode at once, machine code when it runs often, and back when a guess is wrong",
+        "What a hidden class is, and when keeping objects alike is worth the work",
+        "Where V8 ends: which parts of a page or of Node.js come from outside the engine"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-v8-engine.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-v8-engine.json",
+      "primaryKeyword": "how the v8 engine works",
+      "searchIntent": "A frontend candidate wants to know what V8 does with JavaScript code: whether it is compiled or interpreted, what Ignition and TurboFan are, what a hidden class is and what to do with that in daily work.",
+      "readerPromise": "You can explain in half a minute how V8 runs a function, show each step on your own machine, and say when hidden classes matter and when they do not.",
+      "uniqueAngle": "One small function goes through bytecode, Sparkplug, Maglev and TurboFan and back again in Node.js 26. A list of 200 rows in Chrome shows how small the difference is in an interface.",
+      "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-single-sign-on",
+    "title": "How does single sign-on (SSO) work when two web apps have different domains?",
+    "description": "Both apps send the browser to the same sign-in service. On the first app, the service asks for the password and sets a cookie on its own domain. On the second app, the browser already has that cookie, so the service sends the browser back without a question. Each app then exchanges a code for a signed ID token and opens its own session. The two apps never share a cookie.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "authentication",
+      "security",
+      "cookies",
+      "http",
+      "browser",
+      "same-origin",
+      "architecture",
+      "spa",
+      "iframe"
+    ],
+    "importance": 4,
+    "companies": [
+      "okta"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nTwo apps on different domains cannot share a cookie. So each one sends the browser to the same **sign-in service**.\n\n**On the first app,** the service asks for the password and sets a cookie on its own domain. It sends the browser back with a code. The app's server exchanges the code for a signed ID token, checks it, and opens its own session.\n\n**On the second app,** the browser already has the cookie of the service. So the service sends the browser back without a question, and the second app opens a session of its own.\n\nThat makes three sessions: one at the service and one in each app. The usual standard for new apps is OpenID Connect."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>SSO step by step</strong>\n\nThe example is a small zoo. Its keepers use two web apps: the feeding plan, and the health notes of the animals. Each app has its own domain, and so has the sign-in service. Ines, one of the keepers, opens the feeding plan first.\n\n1. **The app does not know this browser.** There is no session, so the app redirects the browser to the service.\n2. **Ines signs in, once.** The service shows its form. Only the service ever sees the password. It sets a cookie on its own domain.\n3. **The browser comes back with a code.** The service redirects it to the return address of the app, with a code in the address. The code works once, and only for a short time.\n4. **The server exchanges the code.** The app's server sends the code straight to the service, not through the browser. It gets an **ID token**: a signed text that says who signed in, and for which app.\n5. **The app opens its own session.** Its server checks the token and sets its own session cookie. Until this session ends, the app does not need the service.\n\nThen Ines opens the health notes. Steps 1, 3, 4 and 5 happen again. Step 2 is not needed, because the browser sends the cookie of the service along. Usually, Ines sees no page of the service at all.\n\nYou will meet other names. The service is the identity provider (IdP). An app is a client, a relying party (RP) or, in SAML, a service provider (SP)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-cookie-bite'></i> <strong>Why the two apps cannot share a cookie</strong>\n\nA host can set a cookie for itself or for a domain above it. It cannot set one for a foreign domain: see [cookie options](/javascript/trivia/js-cookie-options). `localStorage` is even stricter: it belongs to one origin (scheme, host and port). So the second app cannot read a token that the first one has stored there.\n\nBut both apps can send the browser to the same service. The service has a cookie of its own. The apps never see it, but the service gets it back on every visit, whichever app sent the browser."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Example: what the browser gets</strong>\n\nWe built the service and both apps in Node and opened them in Chromium 159. For cookies, the three `.localhost` names count as three different sites, like three different domains. Chrome accepts `Secure` cookies on them without `https`.\n\nThese are all page requests when Ines opens **the feeding plan**, each with its answer. Port 4000 is the service, 4001 the feeding plan. The mark `…` shows where we cut something out."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "1 Browser to app\n   GET http://feeding.localhost:4001/\n   Answer: 302\n      Set-Cookie: attempt-AcaW…=started; …\n      Location: http://login.localhost:4000/authorize?…&state=AcaW…&…\n\n2 Browser to service\n   GET http://login.localhost:4000/authorize?…&state=AcaW…&…\n   Answer: 200, page: \"Name Password Sign in\"\n\n3 Browser to service\n   POST http://login.localhost:4000/authorize?…&state=AcaW…&…\n   Answer: 303\n      Set-Cookie: sso=ot3b…; …\n      Location: /authorize?…&state=AcaW…&…\n\n4 Browser to service\n   GET http://login.localhost:4000/authorize?…&state=AcaW…&…\n   Cookie: sso=ot3b…\n   Answer: 302\n      Location: http://feeding.localhost:4001/callback?code=qHam…&state=AcaW…\n\n5 Browser to app\n   GET http://feeding.localhost:4001/callback?code=qHam…&state=AcaW…\n   Cookie: attempt-AcaW…=started\n   (App to service, not in the browser: POST http://localhost:4000/token, answer 200)\n   Answer: 302\n      Set-Cookie: attempt-AcaW…=; …; Expires=Thu, 01 Jan 1970 …\n      Set-Cookie: session=p02V…; …\n      Location: /\n\n6 Browser to app\n   GET http://feeding.localhost:4001/\n   Cookie: session=p02V…\n   Answer: 200, page: \"Feeding plan for ines\""
+        },
+        {
+          "type": "text",
+          "text": "Answer 3 sets the cookie `sso` of the service. Request 4 carries it, and only then does the service give out a code. In answer 5, after the exchange, the app sets its own cookie `session` and deletes `attempt`.\n\nA moment later, Ines opens **the health notes**. Now there are only four page requests, and no form. The request to the service carries the same `sso` cookie, so the service answers with a code at once. The `session` cookie is a new one, for this app only.\n\nYou can watch this with any sign-in of your own. Open the network tab of the developer tools and tick \"Preserve log\". The exchange of the code is missing there, because it goes from server to server."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>The code that matters</strong>\n\nThese are three parts of our program (Node 22, Express 5, jose 6). We left out the form, the start of the servers and the answer to `/token`. These names come from there:\n\n- `random()` returns a long random text, and `cookiesOf(req)` the cookies of a request. `LOGIN` is the address of the service.\n- `apps` holds a secret and one return address for each app. `attempts` and `sessions` are Maps on the server of the app.\n- `COOKIE` is `{ httpOnly: true, secure: true, sameSite: 'lax' }`.\n- `keys` belongs to the service. A real app loads the public keys from a list that the service publishes (JWKS).\n\n**This is a model for learning.** For example, its sessions never end on the server, and its form accepts posts from other sites. In a real project, take an existing service and a current OpenID Connect library."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// The app sends the browser to the service\nfunction signIn(id, attempts, res) {\n  const state = random();\n  const nonce = random();\n  const verifier = random();\n  attempts.set(state, { nonce, verifier });\n  setTimeout(() => attempts.delete(state), 600_000); // ten minutes to fill in the form\n  // One cookie per attempt, so that two tabs do not disturb each other\n  res.cookie(`attempt-${state}`, 'started', { ...COOKIE, maxAge: 600_000 });\n\n  const question = new URLSearchParams({\n    response_type: 'code',\n    scope: 'openid',\n    client_id: id,\n    redirect_uri: apps.get(id).back,\n    state,\n    nonce,\n    code_challenge: sha256(verifier),\n    code_challenge_method: 'S256',\n  });\n  res.redirect(`${LOGIN}/authorize?${question}`);\n}"
+        },
+        {
+          "type": "text",
+          "text": "The app makes three random values. Their jobs overlap, but each one has a main job:\n\n- **`state`** guards the way back. It comes back in the address, and the app looks for the cookie that belongs to it. So the app only accepts a sign-in that this browser has started.\n- **PKCE** guards the code. The service first gets only a hash of `verifier`, made with SHA-256 (`S256`). The app sends `verifier` itself when it exchanges the code. A stolen code is useless without it.\n- **`nonce`** guards the ID token. The service copies it into the token. So the app knows that the token belongs to this attempt.\n\nThe cookie `attempt` ties all three to one browser. On a real domain, start the name of every cookie here with `__Host-`. Otherwise another host below your domain could set it."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// The service looks for its own cookie\nconst service = express();\nconst people = new Map(); // value of the cookie sso -> person\nconst codes = new Map();\n\nservice.get('/authorize', (req, res) => {\n  const { client_id, redirect_uri, state, nonce, code_challenge } = req.query;\n  const app = apps.get(client_id);\n  if (!app || app.back !== redirect_uri) return res.status(400).send('Unknown app');\n\n  const person = people.get(cookiesOf(req).sso);\n  if (!person) return res.send(FORM); // not signed in yet: ask for the password\n\n  const code = random();\n  codes.set(code, { client_id, redirect_uri, person, nonce, code_challenge });\n  setTimeout(() => codes.delete(code), 60_000);\n  res.redirect(`${redirect_uri}?${new URLSearchParams({ code, state })}`);\n});"
+        },
+        {
+          "type": "text",
+          "text": "This is the heart of SSO: `people.get(cookiesOf(req).sso)`. If the service knows the cookie, it skips the form. It does not matter which app is asking.\n\nThe return address has to be the registered one, letter by letter. Otherwise a stranger could have the code sent to their own site."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// The app's server turns the code into a session of its own\nasync function callback(id, attempts, sessions, req, res) {\n  const { code, state } = req.query;\n  const attempt = attempts.get(state);\n  attempts.delete(state);\n  if (!attempt || !cookiesOf(req)[`attempt-${state}`]) {\n    return res.status(400).send('This browser did not start this sign-in');\n  }\n\n  // From server to server: the browser sees neither the secret nor the answer\n  const answer = await fetch('http://localhost:4000/token', {\n    method: 'POST',\n    body: new URLSearchParams({\n      grant_type: 'authorization_code',\n      code,\n      redirect_uri: apps.get(id).back,\n      client_id: id,\n      client_secret: apps.get(id).secret,\n      code_verifier: attempt.verifier,\n    }),\n  });\n  if (!answer.ok) return res.status(400).send('Please sign in again');\n  const { id_token } = await answer.json();\n\n  // Throws when a check fails. The visitor then gets an error page, and no session.\n  const { payload } = await jwtVerify(id_token, keys.publicKey, {\n    algorithms: ['RS256'],\n    issuer: LOGIN, // iss\n    audience: id, // aud\n    requiredClaims: ['exp', 'sub'],\n    clockTolerance: 30, // seconds\n  });\n  if (payload.nonce !== attempt.nonce) throw new Error('A token of another attempt');\n\n  const session = random();\n  sessions.set(session, payload.sub);\n  res.clearCookie(`attempt-${state}`, COOKIE);\n  res.cookie('session', session, COOKIE);\n  res.redirect('/');\n}"
+        },
+        {
+          "type": "text",
+          "text": "Before the service answers `/token`, it checks four things. The code is unused, it belongs to this app and this return address, the secret is right, and the hash of `verifier` fits.\n\nThe app ends with a normal session of its own. A real app also remembers which page Ines wanted, and goes there instead of `/`. It must allow only its own pages. Otherwise a link to your sign-in could end on a foreign site."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What the app checks in the ID token</strong>\n\nAn ID token is a JSON Web Token (JWT). This is what the feeding plan found inside:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "{\n  \"nonce\": \"8HT5…\",\n  \"iss\": \"http://login.localhost:4000\",\n  \"aud\": \"feeding\",\n  \"sub\": \"ines\",\n  \"iat\": 1798582992,\n  \"exp\": 1798583292\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **The signature** shows that the service wrote it. Your code names the algorithm. The token must not choose it.\n- **`iss`** (issuer) has to be the service that you trust.\n- **`aud`** (audience) has to name your app. Otherwise a token for another app would work here too.\n- **`exp`** is the end, in seconds since 1970. Here it is five minutes after `iat`, the time when it was made.\n- **`nonce`** has to be the value that you sent.\n- **`sub`** (subject) says who it is. Store `iss` and `sub` together as the key of the user, not the e-mail address. An address can change, or go to another person later.\n\nThe end of the token is not the end of the session. The token only has to be good at the moment of signing in. How long the session lasts is up to the app. See also [JWT vs session cookies](/javascript/trivia/js-jwt-vs-session-cookies)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>What is shared, and what is not</strong>\n\nEach cookie and each token has its own place and its own end:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What",
+            "Who holds it",
+            "How long",
+            "What a sign-out does to it"
+          ],
+          "rows": [
+            [
+              "Cookie of the service",
+              "The browser, for the domain of the service only",
+              "The service decides, often hours or days",
+              "Ends with a sign-out from the service, not from one app"
+            ],
+            [
+              "Session of the feeding plan",
+              "The browser has the id in a cookie, the server of this app has the record",
+              "This app decides",
+              "Ends with a sign-out from this app"
+            ],
+            [
+              "Session of the health notes",
+              "The same, but for this app",
+              "This app decides",
+              "Stays open after a sign-out from the feeding plan or from the service"
+            ],
+            [
+              "ID token",
+              "The server of the app. It checks it once, at the sign-in",
+              "Here five minutes, often an hour",
+              "Nothing. It keeps nobody signed in"
+            ],
+            [
+              "Access token (not in our example)",
+              "The server of the app, if there is one. It calls an API with it",
+              "Often minutes to an hour",
+              "It may work until its time is up"
+            ]
+          ],
+          "caption": "Neither app can read what the other one holds. They share only the service.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-right-from-bracket'></i> <strong>Signing out: three different things</strong>\n\n**1. Out of one app.** The app deletes its own session. But the service still knows the browser. We deleted the cookie `session` of the feeding plan and loaded the page again. Three redirects later the plan was open again, without a password.\n\n**2. Out of the service.** The app ends its session and sends the browser to the sign-out address of the service. The service then ends its own session, sometimes after a question. The next sign-in needs the password. But the health notes stay open, because their session does not depend on the cookie of the service.\n\n**3. Out of everything** (single logout). The service has to tell every app in which Ines is signed in. OpenID Connect has two ways:\n\n- **Front channel:** the service shows a page with a hidden frame for each app. Each frame loads the sign-out address of its app. But that is a frame on another site. A `Lax` cookie of the app never comes along there, and a `SameSite=None` cookie only where the browser allows third-party cookies. In our tests without the cookie, both apps stayed signed in.\n- **Back channel:** the server of the service sends a signed message to the server of each app. No browser is needed. The app checks the message like an ID token. Then it deletes the sessions of Ines, so they have to be records on the server.\n\n**What do people expect?** There is a shared computer in the keepers' kitchen. When Ines presses \"Sign out\" there, it should mean: nobody after me gets in as me. A button that ends only one app does not keep this promise. The next person opens the page and is Ines again.\n\nSo offer a sign-out from everything, or say what stays open: \"You are still signed in to the zoo. Anyone at this computer can open the feeding plan again.\""
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>One cookie, OpenID Connect or SAML</strong>\n\nThere are three common ways to sign in once for several apps:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Way",
+            "How it works",
+            "When you meet it"
+          ],
+          "rows": [
+            [
+              "One cookie for `*.example.com`",
+              "A cookie with `Domain=example.com` reaches this domain and every host below it. All apps look up the same session, for example in one database",
+              "Your own apps below one parent domain. It never reaches another domain. And every host below it gets the cookie, also the weakest one"
+            ],
+            [
+              "OpenID Connect (OIDC)",
+              "Redirects and a code, as above. The ID token is signed JSON",
+              "New web apps and phone apps, and many \"Sign in with ...\" buttons"
+            ],
+            [
+              "SAML 2.0",
+              "Older, from 2005. The answer is signed XML, and usually a form brings it through the browser",
+              "Staff accounts in large organizations, and business software"
+            ]
+          ],
+          "caption": "The idea is the same in the last two: one service, and one session in each app.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**OAuth 2.0 and OpenID Connect.** OAuth alone is about access: this app may read that calendar. It does not say how the app learns who the person is. OpenID Connect adds exactly this: the app also gets an ID token. So \"sign in with OAuth\" often means OpenID Connect.\n\nSSO only says who Ines is. What Ines may do in each app is a second question: see [authentication vs authorization](/javascript/trivia/authentication-vs-authorization)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock-rotate-left'></i> <strong>What changed in browsers</strong>\n\nMany single-page apps used to renew a sign-in with a **hidden frame**. The frame opens the service with `prompt=none`, which means: answer without showing anything. If the cookie of the service comes along, a new code comes back.\n\nBut inside a frame on another site, that cookie is a **third-party cookie**. This is the state of December 2026:\n\n- **Safari** blocks third-party cookies by default.\n- **Firefox** gives them a separate storage for each site by default. So the frame does not see the cookie that the service set before.\n- **Chrome** blocks them in Incognito mode, or when the user turns this on. The plan to block them for everybody was dropped.\n\nWe tried it with a changed copy of our program and blocked third-party cookies. The frame got the error `login_required`, although Ines was signed in at the service. The normal redirect still worked. So do this instead:\n\n- **Redirect the whole page** to the service when the session of the app has ended.\n- **Keep a refresh token on your server.** It lives long and is only good for getting new access tokens. A sign-out has to cancel it. The browser has only a session cookie. This way is called Backend for Frontend (BFF): see [where a single-page app keeps its tokens](/javascript/trivia/js-spa-oauth-token-storage)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Tokens in the address or in `localStorage`.** Addresses end up in the history and in log files, and every script on your page can read `localStorage`. Send the code through the address, never an access token.\n- **`state` is missing, or nobody compares it.** Someone signs in with their own account, stops before the last step and sends Ines the link with their code. We took only the check of the `attempt` cookie out of the program, and that link opened the other account in Ines's browser.\n- **A return address that is only partly checked.** `https://feeding.example.evil.example` also starts with `https://feeding.example`. Compare the whole address.\n- **An ID token used to call an API.** Its `aud` names your app, not the API. For the API, there is the access token.\n- **An API that redirects.** When the session has ended, `fetch` follows the redirect to the service, and CORS blocks the answer. Let the API answer `401`, and let the page go to the sign-in. For cookies in `fetch`, see [fetch and credentials](/javascript/trivia/js-xhr-withcredentials-fetch-credentials).\n- **A wrong clock.** When the clock of the app is six minutes fast, a token that lives for five minutes always looks too old. Keep the clocks right, and allow a few seconds, as `clockTolerance` does.\n- **An endless loop.** The app does not get its session cookie, so it asks the service. The service knows Ines and sends the browser straight back. Chromium stops after 20 redirects with `ERR_TOO_MANY_REDIRECTS`. We got this loop in three ways, each time with only the `session` cookie set wrongly: `Secure` on a plain `http` address, no `Path=/` on a cookie set at `/auth/callback`, and `SameSite=Strict`."
+        },
+        {
+          "type": "text",
+          "text": "**Why does `Strict` loop?** The chain of redirects started on another site: on the form of the service, or on a link in another app. Then Chrome keeps the `Strict` cookie of the app back in the whole chain, even right after the app has set it. Use `Lax` when your server decides on the page load. `Strict` works when the page loads first and then asks with `fetch` who is signed in, because that request starts on your own page."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Why a code, and not the token at once?\"** The way back goes through the address, which others may read. The code alone is worth nothing: the exchange also needs the secret of the app and the `verifier`.\n\n**\"Do you still need `state` when you have PKCE?\"** Not always. The security advice for OAuth (RFC 9700) also accepts PKCE, if the service checks it, or `nonce`, if the app checks it. Both have to be tied to the browser, here by a cookie. Sending all three costs little.\n\n**\"What happens when the service is down?\"** Nobody can start a new session. People who have one in an app can go on until it ends, or until the app needs a new access token.\n\n**\"A keeper leaves the zoo. Is it enough to close the account at the service?\"** No. The service has to end its session too. In our program, a closed account could still open the second app with the old `sso` cookie. And open sessions in the apps go on, until they run out or a back-channel message ends them.\n\n**\"How does an app ask for the password again, before something dangerous?\"** It sends `max_age` along: how old a sign-in may be, in seconds. If it is older, the service asks again. Then the app checks `auth_time` in the ID token, the time of the sign-in."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nThink of three sessions: one at the service and one in each app. This explains why the second app needs no password. It also explains why signing out takes more work than signing in."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-29",
+    "publishedAt": "2026-12-29",
+    "seo": {
+      "title": "How Does SSO Work Across Two Different Domains?",
+      "description": "Follow single sign-on request by request: two apps, one sign-in service, which cookie does what, how sign-out works, and OpenID Connect vs OAuth vs SAML."
+    },
+    "incidentCard": {
+      "title": "Round and Round Without a Password",
+      "scenario": "The zoo has a new version of its health notes. The keepers open them with a link in the feeding plan, where they are signed in already. Now the browser shows no notes, only the error \"too many redirects\". The log of the sign-in service shows that Ines came back again and again within one second, and got a new code each time. The log of the health notes shows six new sessions for Ines in the same second. Someone types the address of the health notes by hand, and they open at once. The app sets this cookie: session=…; Path=/; HttpOnly; Secure; SameSite=Strict. What do you change?",
+      "options": [
+        {
+          "id": "let-the-service-ask-each-time",
+          "label": "The service sends the browser back without asking anything, and that keeps the circle going. Let it show the password form each time someone comes from the health notes."
+        },
+        {
+          "id": "set-the-session-cookie-to-lax",
+          "label": "The sessions are there, but the browser holds the Strict cookie back, because this chain began on another site. Set SameSite=Lax for the session cookie."
+        },
+        {
+          "id": "let-a-code-work-more-than-once",
+          "label": "A code that works only once is used up after the first round, so the app needs another one. Let each code work for a whole minute, as often as the app sends it."
+        }
+      ],
+      "correctOptionId": "set-the-session-cookie-to-lax",
+      "rereadPrompt": "Not quite. Each round had a new code, and the app made a session with it, so the codes are fine. A form in each round only makes the circle slower: after the password, the session cookie is still missing. The hint is the typed address. Then no other site is involved, and the browser sends the Strict cookie at once. Reread the endless loop in Common mistakes."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can follow the browser from app to sign-in service and back, and whether you know which site holds which cookie.",
+      "tests": [
+        "Why two apps on different domains share no cookie, and how the cookie of a third place still signs the user in to both",
+        "What travels through the browser and what goes from server to server, and what state, PKCE and nonce protect",
+        "What a sign-out ends and what stays open, and why hidden frames are no longer a safe base for it"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-single-sign-on.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-single-sign-on.json",
+      "primaryKeyword": "how does sso work",
+      "searchIntent": "A frontend candidate wants to explain how one sign-in opens two web apps on different domains, what the browser sends in each step, and how OpenID Connect, OAuth and SAML relate to it.",
+      "readerPromise": "You can explain single sign-on in under a minute, name every request between the two apps and the sign-in service, and say why signing out is the harder half.",
+      "uniqueAngle": "One small sign-in service and two apps were built and opened in Chromium. The page prints every answer for the first app with its status, address and cookie, and says what is different for the second one.",
+      "factCheckedAt": "2026-12-29",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

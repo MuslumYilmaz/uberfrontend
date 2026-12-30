@@ -1,0 +1,159 @@
+{
+  "contentId": "react-nextjs-slow-page",
+  "tech": "react",
+  "query": "next js performance optimization",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true
+  },
+  "competitors": [
+    {
+      "label": "Next.js documentation: useReportWebVitals and How to optimize your Next.js application for production",
+      "url": "https://nextjs.org/docs/app/guides/production-checklist",
+      "category": "canonical_docs",
+      "selectionReason": "The primary source for the hook and the official list of things to check. The website could not be opened from the session, but the same texts lie in the installed package next 16.5.3 and were read there.",
+      "verdicts": {
+        "realWorldUseCases": "theirs",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The checklist covers far more than speed: security, metadata, types and errors, each with a link to a full guide, so realWorldUseCases goes to the documentation. Its hook example prints the numbers or has a switch over their names, and does not say what to do with them. Our page sends page and device with every number, says how a p75 comes out of single visits, and shows one page with the numbers after each change. The checklist also does not say when a tool changes nothing.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The same number can come more than once.",
+          "Of 40 values, the 30th is your p75.",
+          "The booking system needs 1.2 seconds to answer."
+        ],
+        "followUpConfusion": [
+          "It does not help when",
+          "In a Server Component, it does not",
+          "By then, the address bar can already show the next page"
+        ]
+      },
+      "theirStrengths": [
+        "The primary source, complete and up to date for every option of the hook, the picture component and the cache.",
+        "Covers security, metadata, accessibility and types too, which our page leaves out."
+      ],
+      "theirGaps": [
+        "No order for looking into a page that is already slow.",
+        "No numbers before and after a change."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A list for the whole way to production: layouts, data, pictures, fonts, scripts, security, metadata, and what Next.js does without being asked."
+        ],
+        "actionableExamples": [
+          "The hook prints each metric to the console, has a switch with empty cases, and sends the metric to an address with sendBeacon or fetch. Page and device are not part of it."
+        ],
+        "followUpConfusion": [
+          "Warns that a new function gets the metrics again. The guide on lazy loading says that a Server Component cannot split off a Client Component with dynamic."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one sentence that names what else belongs to a production check, such as metadata and security headers, with a link to a free page on it."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Next.js Interview Questions for Experienced Developers",
+      "url": "https://www.greatfrontend.com/blog/next-js-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "A question list for the same readers. It has one question on finding out why a route is slow and others on bundles and pictures. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its answer splits a slow route into the same causes as our page and adds hydration and a cache that was switched off by accident, and its product page with one interactive button is a good case, so realWorldUseCases is a tie. The parts that the search shows have no measurement: no hook, no p75 and no numbers. Our page shows the component that collects them and one page after every change.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Render `<ReportVisits />` once, in `app/layout.js`.",
+          "Run `next build` and `next start`."
+        ],
+        "followUpConfusion": [
+          "So keep this step only if few visitors book, or if the INP of real visits gets better.",
+          "Nobody clicks, so there is no INP."
+        ]
+      },
+      "theirStrengths": [
+        "Splits a slow route into clear questions: data, waiting, JavaScript, hydration, picture, cache.",
+        "Covers many other Next.js questions on the same page, such as routing, authentication and migration."
+      ],
+      "theirGaps": [
+        "The parts that the search shows do not say how to get the numbers of real visits.",
+        "No example with numbers before and after."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A product page that stays on the server while only its cart button runs in the browser, and a list of questions for a slow route."
+        ],
+        "actionableExamples": [
+          "Advice in prose: small client boundaries, no large browser libraries in shared parents, and a look at the bundle before changing anything."
+        ],
+        "followUpConfusion": [
+          "Names the mistake to render a whole route in the browser because of one button, and says that defaults differ between versions."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a case where a cache was switched off by accident, for example by reading a cookie in a layout, since the list of GreatFrontEnd names this cause and our page does not."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "corewebvitals.io: Measure Core Web Vitals in Next.js",
+      "url": "https://www.corewebvitals.io/pagespeed/nextjs-measure-core-web-vitals",
+      "category": "tutorial_reference",
+      "selectionReason": "A tutorial on the same hook, for the App Router and the Pages Router. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It is the better guide for connecting the hook to a service: it has code for Google Analytics, for sampling on busy sites and for both routers, so actionableExamples stays a tie. It ends when the numbers arrive. Our page goes on from the bad number to its cause and to the change, shows this on one page, and says why a number can belong to another page than the address bar shows.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "An observatory has a page `/visit` with a photo, the free places of the next evenings, a booking form and a few rules.",
+          "Visitors who do not book load 52 KB less."
+        ],
+        "followUpConfusion": [
+          "It is new at every render.",
+          "Without a click, tap or key, there is no INP."
+        ]
+      },
+      "theirStrengths": [
+        "Covers the App Router and the Pages Router, Google Analytics, an address of your own and sampling.",
+        "Other pages of the site explain each number in depth."
+      ],
+      "theirGaps": [
+        "The parts that the search shows do not lead from a number to its cause.",
+        "Nothing on client navigations, which the hook measures since Next.js 16.4."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Setting up the measurement of real visitors for a site of any kind."
+        ],
+        "actionableExamples": [
+          "Code for the hook in a component of its own, for sendBeacon with fetch as the second way, for Google Analytics and for sampling."
+        ],
+        "followUpConfusion": [
+          "Explains the difference between the two routers. The search shows nothing on duplicate reports."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add one line on sampling for sites with many visitors, since the tutorial shows code for it and our page sends every visit."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

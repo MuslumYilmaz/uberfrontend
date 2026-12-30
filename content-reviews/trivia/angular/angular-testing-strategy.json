@@ -1,0 +1,161 @@
+{
+  "contentId": "angular-testing-strategy",
+  "tech": "angular",
+  "query": "Angular component testing",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "Two searches on 2026-12-29 found no page of GreatFrontEnd on testing in Angular. The one result, a blog post with basic Angular questions, showed components, services, data binding, routing and signals in its excerpt, and no tests. The site itself was not opened, so its own search could still have a page."
+  },
+  "competitors": [
+    {
+      "label": "Angular docs: Component testing scenarios",
+      "url": "https://angular.dev/guide/testing/components-scenarios",
+      "category": "canonical_docs",
+      "selectionReason": "The official page for the query, and the one that most answers point to. angular.dev could not be opened from the work machine, so only search excerpts of this page and its neighbours (testing overview, basics, utility APIs, harnesses, HTTP, routing) were read. The verdicts are careful for that reason.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "theirs",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It has an example for almost every kind of component, so actionableExamples is theirs. What the excerpts do not show is the choice: which tool for which code, and what a green test with that tool still leaves open. Our page starts with that choice and ends with an order of work for an app without tests.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Then a colleague finds the first line of `canPlant` odd and deletes it. Two tests fail:",
+          "Write one to five end-to-end tests for what must never break, such as signing in and paying."
+        ],
+        "followUpConfusion": [
+          "If the component also saves a visit, the test fails with `Expected no open requests, found 1: POST /api/visits`.",
+          "Jasmine blamed another test, or reported the error after all tests."
+        ]
+      },
+      "theirStrengths": [
+        "Covers components with a service, with inputs and outputs, inside a host, with routes and with nested components, each with a test.",
+        "Written by the people who make TestBed, and kept up to date with each version.",
+        "Explains that createComponent does not update the page yet, and that a test can wait with whenStable."
+      ],
+      "theirGaps": [
+        "Spreads the topic over many pages, one for each tool, so the reader has to build the strategy alone.",
+        "The excerpts do not compare whenStable and detectChanges with and without zone.js side by side."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts show example components such as a banner with a title. They teach the tool, and no fault in an app stands behind them."
+        ],
+        "actionableExamples": [
+          "Many short tests, for example one that reads the heading before and after the first update of the page."
+        ],
+        "followUpConfusion": [
+          "Answers what each function does. The excerpts do not say why a green test can be wrong."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a second page or an exercise on inputs, outputs and host components, because the guide shows those and ours has two sentences on setInput."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "InterviewPrep: Top 25 Angular testing interview questions",
+      "url": "https://interviewprep.org/angular-testing-interview-questions/",
+      "category": "interview_prep",
+      "selectionReason": "The most direct interview list for the topic that the search returned. The site could not be opened from the work machine. The title and a few sentences come from search excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "theirs"
+      },
+      "winReason": "Twenty-five questions cover more follow-ups than one page can, so followUpConfusion is theirs. The excerpts give each fact on its own, in general words. Our page answers one question in full, with an app that was run and the messages it printed.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The second one says what is gone from the page: garlic in January.",
+          "Leave old code that works and that nobody changes for last."
+        ],
+        "actionableExamples": [
+          "The component gets a test that uses its page, with a made-up answer from the server:",
+          "This test uses the routes of the app, clicks the link and reads the next page:"
+        ]
+      },
+      "theirStrengths": [
+        "Goes through many single questions that an interviewer can ask in a row.",
+        "Covers unit and integration tests in one list."
+      ],
+      "theirGaps": [
+        "The excerpts explain TestBed with NgModule words and do not mention Vitest or apps without zone.js.",
+        "No order of work for an app without tests in the excerpts."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpt defines terms, such as what configureTestingModule sets up. It names no fault that a team would meet."
+        ],
+        "actionableExamples": [
+          "No code in the excerpts. The page itself may have some."
+        ],
+        "followUpConfusion": [
+          "Twenty-five questions with an answer each, so a reader meets more follow-ups than on our page."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Look at which questions keep coming back in such lists, for example spies and testing of outputs, and give them a page of their own."
+        ]
+      }
+    },
+    {
+      "label": "DEV Community: A Practical Strategy for Angular Testing",
+      "url": "https://dev.to/devangular/angular-test-strategy-46d8",
+      "category": "tutorial_reference",
+      "selectionReason": "The first result for a testing strategy in Angular, and the closest to our title: it says what to test at each level. dev.to was not opened. The claims come from search excerpts of 2026-12-29, which show most of its rules. An earlier choice, a testing guide by HelpMeTest, gave tie, tie and ours, and was exchanged because the check asks for two wins.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It is a clear list of rules with a share for each level (about 70% unit, 20% integration, 10% end-to-end), and it names the flows that deserve a browser test and the code to skip. So realWorldUseCases is a tie. The excerpts show rules without a run. Our page shows one app, its tests and the messages after one deleted line. The article also advises small stand-ins for all children and spies for services, and the excerpts do not say what such a test cannot see.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The first message names the broken rule. The second one says what is gone from the page: garlic in January.",
+          "This test uses the routes of the app, clicks the link and reads the next page:"
+        ],
+        "followUpConfusion": [
+          "A saved copy of the whole HTML breaks with every new word",
+          "With `useValue`, a fake compiles even if its method is called `fetch()` and the real one `load()`.",
+          "Nobody answers the request, so the callback never runs:"
+        ]
+      },
+      "theirStrengths": [
+        "Gives a share for each level, which is easy to remember and to say.",
+        "Says what to skip, such as an empty ngOnInit, and that coverage is no goal.",
+        "Keeps one middle level: the component with its real service, and only HTTP is faked."
+      ],
+      "theirGaps": [
+        "Recommends HttpClientTestingModule, which the installed Angular 21 marks as deprecated in favor of provideHttpClientTesting.",
+        "The excerpts show no test of a route with the real route list, and nothing on waiting without zone.js."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names signing in, sending a form and the checkout as the flows for end-to-end tests, and lists error handling as code to cover."
+        ],
+        "actionableExamples": [
+          "The excerpts contain rules and names of tools, no complete test with its result."
+        ],
+        "followUpConfusion": [
+          "The excerpts do not discuss tests that are green for the wrong reason."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the article when the network allows it, and see whether a share for each level would help our readers too."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

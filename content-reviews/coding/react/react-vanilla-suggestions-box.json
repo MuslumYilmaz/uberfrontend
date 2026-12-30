@@ -1,0 +1,58 @@
+{
+  "id": "react-vanilla-suggestions-box",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "bee0d82e2d47530ba737cc0dc99e1c40602866ec26ee6a5ef79e5db3c0ac2744",
+  "pageHash": "2151e227d1a2b123a96415de13b3bad74dba73b77e714d8c890f9b5b50c5ba81",
+  "checksHash": "7581db93d600446e771e5521e2e1f0ea9ce01004174a8f926d57ebc7c950e7cf",
+  "reviewedAt": "2026-12-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "One solution fails that does not use the click event (a3-9). It takes a press and a release on the same entry as a choice. The page talks about a click, and most click steps of the runner send only the click event.",
+    "A4": "Four wrong solutions pass. Two let the focus leave the field during a press and put it back at the release (a4-2, a4-10); no step of the runner can look at the page in the middle of a press. One keeps Try again in the list for a first part and does not stop a second click there (a4-11). One does not start the pause again after a key that leaves the same text (a4-12).",
+    "B4": "The second click on Try again is tested for a later part only (a4-11). A key that leaves the same text during the pause is not tested (a4-12). A search that ends while a next part is on its way is tested with Escape and with a move of the focus, but not with an empty field.",
+    "C2": "The focus is read after the release and not during the press, because no step of the runner can do that (a4-2, a4-10). A focus that does not come back fails the check."
+  }
+}

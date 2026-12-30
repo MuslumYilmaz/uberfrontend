@@ -1,0 +1,69 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type Draft = Omit<ArticleVersion, 'version' | 'savedBy' | 'savedAt' | 'approvedBy'>;\n\ntype PublishReply =\n  | { kind: 'accepted'; publishNumber: number; pages: string[] }\n  | { kind: 'not-approved' }\n  | { kind: 'changed-meanwhile'; liveVersion: number | null };\n\n// only the main calls\ninterface WriterApi {\n  save(draft: Draft, startedFrom: number | null): Promise<ArticleVersion | 'changed-meanwhile'>;\n  approve(articleId: number, lang: Lang, version: number): Promise<ArticleVersion>;\n  // replaces: the live version that the writer saw\n  publish(articleId: number, lang: Lang, version: number, replaces: number | null): Promise<PublishReply>;\n  takeAway(articleId: number, replacement: number | null): Promise<PublishReply>;\n}\n\ninterface PageStore {\n  put(entry: StoredEntry): Promise<'stored' | 'newer-page-exists'>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "help-center-publishing-contract"
+      }
+    },
+    {
+      "type": "code",
+      "language": "http",
+      "code": "GET /en/a/1042-lock-does-not-open HTTP/1.1\nHost: help.example.com\n\nHTTP/1.1 200 OK\nCache-Control: no-cache\nCDN-Cache-Control: max-age=300, stale-if-error=86400\nCache-Tag: en-1042\nETag: \"c41f09\"\nPublish-Number: 5102",
+      "validation": {
+        "kind": "protocol",
+        "protocol": "http"
+      }
+    },
+    {
+      "type": "text",
+      "text": "The page store sends this. Nobody can purge a phone, so no-cache makes the browser ask the edge on every new visit; an unchanged page costs a short 304. CDN-Cache-Control speaks to the edge alone. The edge can be purged, so it may keep a page, but only for five minutes: a purge can get lost. Every spelling of the address carries the same tag, so one purge covers them all."
+    },
+    {
+      "type": "table",
+      "title": "Addresses and what they answer",
+      "columns": [
+        "Address",
+        "Reply"
+      ],
+      "rows": [
+        [
+          "/en/a/1042, the link in the bicycle app",
+          "The page without a redirect; its canonical link has the words"
+        ],
+        [
+          "The same with other words, such as an old title",
+          "301 to the right words, with no-cache, because a title can change back"
+        ],
+        [
+          "/pl/a/1042, not translated",
+          "The English text under a notice in Polish"
+        ],
+        [
+          "A split article",
+          "The main part, with a link to the new one"
+        ],
+        [
+          "An article taken away",
+          "301 to its replacement, with no-cache, or a 410 page with topics and search"
+        ],
+        [
+          "/en/search?q=lock",
+          "Results made on a server, marked noindex; only suggestions need a script"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "What a page tells search engines and screen readers",
+      "text": "Each translation is its own canonical page, and its hreflang links name every real translation. The borrowed Polish page stays out of that list and names the English one as canonical, so search usually leads there. Its frame has lang=\"pl\" and the borrowed text lang=\"en\", so a screen reader can change its voice. The title is the h1, sections are h2, and steps an ordered list. A time element shows when the text changed."
+    }
+  ]
+}

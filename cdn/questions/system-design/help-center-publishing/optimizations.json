@@ -1,0 +1,102 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/help-center-publishing/help-center-after-0812.svg",
+      "alt": "Four lanes over 50 seconds: visits in three languages, and a tab that was already open.",
+      "caption": "Who still sees the old step after the publish at 08:12:00.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: English is new after 6 seconds. German then warns and links to it. Polish leads to it until its own page is built."
+    },
+    {
+      "type": "text",
+      "text": "A page that is already open keeps the old step. When its reader comes back to it, also with the Back button, a small script asks the edge for the publish number. If it is higher than the one in the page, a line says that the page has changed. Nothing moves while somebody reads."
+    },
+    {
+      "type": "table",
+      "title": "When one part of the help center fails",
+      "columns": [
+        "Failure",
+        "What readers get",
+        "What the system does"
+      ],
+      "rows": [
+        [
+          "Writing app or content service is down",
+          "All pages, as before",
+          "No new publishes; accepted ones may wait"
+        ],
+        [
+          "A worker dies during a job",
+          "The new pages a little later",
+          "Another worker repeats the whole job; an equal number is accepted"
+        ],
+        [
+          "The changed page fails to build",
+          "The old pages, in every language",
+          "Retries, then tells the writer; version 8 counts as live until 7 is published again"
+        ],
+        [
+          "Another language fails to build",
+          "English if the old text is wrong and has no warning, otherwise the old page",
+          "Tries again"
+        ],
+        [
+          "One location misses the purge",
+          "The old text there for up to five minutes",
+          "Every copy expires after five minutes"
+        ],
+        [
+          "Page store is silent",
+          "Fresh copies at once; expired ones after 2 seconds, for up to a day",
+          "A page without a copy shows an error"
+        ],
+        [
+          "Search or votes are silent",
+          "The whole article",
+          "A vote says \"Not saved, try again\""
+        ]
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": "Help center tests from the example",
+      "items": [
+        "Publish version 8; assert seven renewed pages and no other.",
+        "Store number 5101 after 5102; assert that the page store refuses it.",
+        "Stop a worker between store and purge; assert that another one purges.",
+        "Turn off JavaScript and the content service; assert that articles still open."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "editorialRole": "references",
+      "items": [
+        {
+          "label": "RFC 9213: Targeted HTTP Cache Control",
+          "href": "https://www.rfc-editor.org/rfc/rfc9213",
+          "description": "A lifetime for the edge alone; some CDNs use their own header."
+        },
+        {
+          "label": "RFC 5861: Stale Content",
+          "href": "https://www.rfc-editor.org/rfc/rfc5861",
+          "description": "Old copies during an error."
+        },
+        {
+          "label": "Fastly: Purging",
+          "href": "https://www.fastly.com/documentation/guides/full-site-delivery/purging/purging-best-practices/",
+          "description": "Why a purge is sent twice."
+        },
+        {
+          "label": "Google: Localized versions",
+          "href": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+          "description": "hreflang links that name each other."
+        }
+      ]
+    }
+  ]
+}

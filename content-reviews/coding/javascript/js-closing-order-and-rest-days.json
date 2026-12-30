@@ -1,0 +1,55 @@
+{
+  "id": "js-closing-order-and-rest-days",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "f894c20c5b47b0916ad73f81cb5358be68bae291885d0157281e40e3852e8fde",
+  "pageHash": "3e9004a967415d2c1712800009d2eca9ed1bd054cf13b35b661c2562ed9cdfc3",
+  "checksHash": "8b9b94e53eff7bd68ce648c799e5d772b4866380757ceb9a759afb0a3fe76e03",
+  "reviewedAt": "2026-12-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "pass",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 12,
+      "passedAllChecks": 12
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 0
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "C3": "The page gives the limits as times, so the speed checks use the real clock. The inputs come from fixed rules. A call that is a little above its limit is measured once more. With four busy loops beside the test runs, 100 runs of right answers had no failed test."
+  }
+}

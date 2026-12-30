@@ -1,0 +1,74 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A help center in fifteen minutes",
+      "editorialRole": "timeboxed-answer",
+      "steps": [
+        {
+          "title": "Separate writers from readers",
+          "text": "About 40 people write and review; everybody else reads, often on a phone at the roadside. They get two apps on two hosts. A reader never downloads the editor, and a broken writing app only stops new publishes. The content service is a black box behind its contract."
+        },
+        {
+          "title": "Make the page when an article is published",
+          "text": "A publish turns the article into finished HTML files, and edge locations near the readers keep copies. The first reply holds the whole text, so reading works without JavaScript. It is the same for everybody, and it is made once, not once per reader."
+        },
+        {
+          "title": "Renew every page that shows the change",
+          "text": "An article shows up in several languages, in topic lists and in search. The builder therefore notes which texts each page uses. A publish renews the pages that used this text before, and the pages that use it now. Store the new files first, then purge the copies at the edge, which deletes them. In the other order the edge may fetch the old file again."
+        },
+        {
+          "title": "Keep links and languages honest",
+          "text": "The address holds the id of the article; the words after it are only for people. After a new title, links with the old words redirect to the new ones. When a translation is missing, the page keeps the reader's language around the text, shows the English article and says so."
+        },
+        {
+          "title": "Protect the text, then plan for failures",
+          "text": "Writers fill in blocks such as steps and warnings, never HTML. An approval counts for one version, and publish refuses any other. Search and \"Was this helpful?\" can fail without hiding the text."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Assumed: a page without images is 20 kB, a browser app is 300 kB of code, and a slow phone gets 1 Mbit/s. A page builds in 0.1 seconds. Starting a job, building and storing, and purging take 2 seconds each. The peak of 20,000 loads a minute is about 333 a second, counted here as if all opened the English page."
+    },
+    {
+      "type": "table",
+      "title": "Four ways to make a help page",
+      "columns": [
+        "Where the page is made",
+        "What it costs",
+        "Verdict"
+      ],
+      "rows": [
+        [
+          "In the browser, from an API",
+          "300 kB of code, so 2.4 seconds before any text; a finished page needs 0.16",
+          "Rejected: late on a slow phone, empty without scripts"
+        ],
+        [
+          "On a server, per request",
+          "333 builds a second, or with a cache one for each missing copy",
+          "Rejected: a missing copy needs the content service, so its outage reaches some readers"
+        ],
+        [
+          "Ahead of time, the whole site",
+          "3,000 × 5 = 15,000 pages, or 25 minutes one by one",
+          "Rejected for a correction that changes 7 pages; right for a new design"
+        ],
+        [
+          "Ahead of time, only pages that show the change",
+          "7 pages in the example, or 0.7 seconds",
+          "Chosen; the price: a page that the notes miss stays old"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: copies that expire after a minute",
+      "text": "Without a purge, each edge location asks for a fresh file every 60 seconds, and no purge can get lost. But the new file is stored at second 4, so a user may see the old text until second 64, past the promised minute. On average it stays for 34 seconds: 34 × 333, or about 11,000 wrong loads. A purge after 6 seconds leaves 2,000. With a life of ten seconds it is about 3,000, but the edge asks six times as often."
+    }
+  ]
+}

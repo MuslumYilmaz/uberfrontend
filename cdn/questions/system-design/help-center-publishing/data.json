@@ -1,0 +1,52 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type Lang = 'en' | 'de' | 'fr' | 'es' | 'pl';\n\ntype Inline =\n  | { kind: 'text'; text: string }\n  | { kind: 'article'; articleId: number; text: string }\n  | { kind: 'web'; url: string; text: string };\n\ntype Block =\n  | { kind: 'section'; title: string }\n  | { kind: 'paragraph' | 'warning'; parts: Inline[] }\n  | { kind: 'steps'; items: Inline[][] }\n  | { kind: 'image'; fileId: string; alt: string };\n\ninterface ArticleVersion {\n  articleId: number;\n  topicIds: number[];\n  lang: Lang;\n  version: number;\n  title: string;\n  blocks: Block[];\n  // the English version that a translation follows\n  basedOnEnglish: number | null;\n  translationsNeedThis: boolean;\n  savedBy: string;\n  savedAt: string;\n  approvedBy: string | null;\n}\n\n// a key is language and id, such as 'en/1042'; uses lists the keys of texts\ntype StoredEntry = { key: string; publishNumber: number } & (\n  | { kind: 'page'; address: string; html: string; uses: string[] }\n  | { kind: 'redirect'; to: string; permanent: boolean }\n  | { kind: 'gone'; html: string }\n);",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "help-center-publishing-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Which pages a change renews",
+      "columns": [
+        "Change",
+        "Renew",
+        "Leave alone"
+      ],
+      "rows": [
+        [
+          "Corrected text or title",
+          "Its page, its other language pages, lists that name it",
+          "Articles that link to it by id"
+        ],
+        [
+          "First Polish translation",
+          "All five article pages, because each links to its translations; the Polish list",
+          "The other four lists"
+        ],
+        [
+          "Article taken away",
+          "Its addresses in all languages, lists that named it",
+          "Articles that link to it; the old address still helps"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Every save is a new version. It names the version it started from, so two writers cannot overwrite each other unnoticed. A preview link shows one version on the writing host; it expires and is marked noindex. Whoever saved a version cannot approve it. Every later change needs a new approval."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Why writers never type HTML",
+      "text": "A block says what something is; the page builder writes the tags and escapes the text, so a pasted script stays plain text. A link holds an article id or an https address. An image needs a description, and the builder stores it under a name made from its content."
+    }
+  ]
+}

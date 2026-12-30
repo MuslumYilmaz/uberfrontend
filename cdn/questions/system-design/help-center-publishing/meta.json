@@ -1,0 +1,111 @@
+{
+  "id": "help-center-publishing",
+  "title": "Design a Help Center: A Few Writers, Many Readers From Search",
+  "description": "Design a help center that few people write and many read: pages built when an article is published, corrections that arrive within a minute, a separate writing app with review, lasting links and a clear plan for a missing language.",
+  "tags": [
+    "accessibility",
+    "caching",
+    "cdn",
+    "error-handling",
+    "frontend-architecture",
+    "http-cache",
+    "performance",
+    "routing",
+    "security",
+    "seo"
+  ],
+  "companies": [
+    "okta"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-29",
+  "seo": {
+    "title": "Content Management System Frontend System Design: A Help Center",
+    "description": "Design a content site with few writers and many readers: static pages or server rendering, publish and purge, old links, languages and failures."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/help-center-publishing.md",
+    "primaryKeyword": "content management system frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for a blog platform, help center or content management system with few writers and many readers.",
+    "readerPromise": "The reader can explain why pages are built at publish time, which pages one change renews, in which order files are stored and copies purged, and what readers see when a language is missing or a build fails.",
+    "uniqueAngle": "Follow one correction at 08:12 through seven pages in five languages, second by second, with one language that fails to build and tabs that are already open.",
+    "factCheckedAt": "2026-12-29",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "okta",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/6948180/okta-sde-2-frontend-interview-experience-ex20/",
+        "sourceTitle": "Okta SDE 2 Frontend interview experience, July 2025 (LeetCode)",
+        "checkedAt": "2026-12-29"
+      }
+    ]
+  },
+  "practice": {
+    "targetLevel": "mid",
+    "timeboxMinutes": 15,
+    "candidatePrompt": "Design the web frontend of a help center for a bicycle sharing service. About 40 people write 3,000 articles in five languages, and most readers come from a search engine or the app, often on a phone. Walk through how an article becomes a page and how a correction reaches readers within a minute. Then cover drafts and review, a renamed article and a missing language. Close with what happens when one part fails at a peak of 20,000 readers a minute.",
+    "constraints": [
+      "Reading works without JavaScript.",
+      "Old links still help after a rename or removal.",
+      "An outage of the writing app never reaches readers."
+    ],
+    "expectedDecisions": [
+      "Build finished pages when an article is published, and renew every page that showed it before or shows it now.",
+      "Store new files first, purge (delete) old copies second, and number the publishes so that a slow job cannot win.",
+      "Put an id in every address, and show a marked English text where a translation is missing."
+    ],
+    "prerequisites": [
+      "HTTP caching",
+      "Static and server rendering",
+      "Semantic HTML"
+    ],
+    "coreSkills": [
+      "Pages built on publish",
+      "Cache purging",
+      "Versions and approvals",
+      "Lasting addresses and language fallback"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Readers open finished pages, not an app.",
+        "A publish also renews languages, lists and search."
+      ],
+      "strongSignals": [
+        "New files are stored before old copies are deleted.",
+        "An approval belongs to one version."
+      ],
+      "expertStretch": "A late build never replaces a newer page.",
+      "redFlag": "Rebuilding the whole site for one correction."
+    }
+  },
+  "contentSchemaVersion": 2
+}

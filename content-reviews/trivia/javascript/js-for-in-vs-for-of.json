@@ -1,0 +1,169 @@
+{
+  "contentId": "js-for-in-vs-for-of",
+  "tech": "javascript",
+  "query": "for...in vs for...of in JavaScript",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: for...of",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      "category": "canonical_docs",
+      "selectionReason": "The reference page for the newer loop, with a part of its own on the difference to for...in. The page on for...in was looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "theirs"
+      },
+      "winReason": "On the rules, MDN goes further than our page: it says which method of an iterator is called when, what an early exit does to it, which properties hide each other in for...in and what happens in edge cases of the syntax. So followUpConfusion is theirs. In the excerpts, its examples are short lists of numbers, one for each kind of value. Nobody has to choose a loop for a task there, and a request inside the loop has a page of its own. Our page sends one small set of data through both loops, puts the results next to each other and shows what goes wrong in an app.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "So the car starts before any station is ready.",
+          "An old script on the page may add a helper to it, and then every array has it",
+          "If the list may be missing, say so in the code"
+        ],
+        "actionableExamples": [
+          "What the two loops gave in Chromium 159, in this order.",
+          "Look at what you need inside the loop, and pick the line that gives it to you"
+        ]
+      },
+      "theirStrengths": [
+        "Lists every built-in kind of value that can be iterated, and explains the protocol behind it.",
+        "Explains what an early exit does to an iterator and why a generator cannot be used for a second loop.",
+        "Shows the difference with one array that has an extra property of its own and two inherited ones."
+      ],
+      "theirGaps": [
+        "In what could be read, no table shows both loops side by side for several kinds of value.",
+        "It does not say which loop fits which task.",
+        "The comparison is spread over two reference pages."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "One example adds a class to the paragraphs of an article through a NodeList. The other excerpts explain the language and not a task."
+        ],
+        "actionableExamples": [
+          "One short example for each kind of value (array, string, typed array, Map, Set, arguments, NodeList, generator), and one array with added properties for the difference."
+        ],
+        "followUpConfusion": [
+          "Answers what happens when a loop ends early, whether a generator can be used twice, how strings are split and what a hidden property does in for...in."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add half a sentence on hidden names, since MDN has it: an own property that is not enumerable hides an inherited one with the same name.",
+          "Open both pages once they can be reached, and compare the edge cases with ours."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: What language constructs do you use for iterating over object properties and array items in JavaScript?",
+      "url": "https://www.greatfrontend.com/questions/quiz/what-language-constructs-do-you-use-for-iterating-over-object-properties-and-array-items",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. It asks for all ways through an object and an array, and both loops are part of the answer. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer is ordered by data, first objects and then arrays, and has a short code sample for each way. That is quick to learn, and it covers Object.values and a step of two as well, so actionableExamples stays a tie. In the excerpts, nothing waits, nothing changes during the loop, and strings, Maps and NodeLists do not appear. Those are the usual follow-ups when somebody asks for the difference between the two loops.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The cable car may start only after every station has answered",
+          "does not catch a failed request either",
+          "returns a fixed list, and with it all three were gone."
+        ],
+        "followUpConfusion": [
+          "The emoji takes two places",
+          "Index 1 no longer exists",
+          "such as a time in milliseconds, do not count here."
+        ]
+      },
+      "theirStrengths": [
+        "Sorts the answer by data, so the reader finds the right tool for an object or an array at once.",
+        "Explains why Object.hasOwn is safer than hasOwnProperty.",
+        "Says that forEach cannot be stopped halfway and that a classic loop can go backwards."
+      ],
+      "theirGaps": [
+        "In what could be read, strings, Maps, Sets and NodeLists are missing.",
+        "It does not say in which order the names come.",
+        "It does not say what await does in each loop."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts name properties and items in general. No situation from an app follows."
+        ],
+        "actionableExamples": [
+          "A code sample for each of three ways through an object and three ways through an array."
+        ],
+        "followUpConfusion": [
+          "Answers how to skip inherited properties, how to get the index in for...of and what forEach cannot do."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Open the page once it can be reached, compare its samples with our table of loops, and add a way that is missing."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Differences Between for-in and for-of Statement in JavaScript",
+      "url": "https://www.geeksforgeeks.org/javascript/explain-the-differences-between-for-in-and-for-of-statement-in-javascript/",
+      "category": "tutorial_reference",
+      "selectionReason": "Its title is the question itself, and it stands in the first results. The page was opened and read in full on 2026-12-29.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The page ends with a table of nine rows on purpose, values, arrays, objects, inherited properties and the iterator. It answers most first follow-ups in a few words, so followUpConfusion stays a tie. The two examples cannot be compared, though: for-in gets an object and for-of an array, and both only join texts. An array in for-in is called not recommended, without a reason that the reader could see. Our page runs both loops over the same values and shows the string index, the extra names and the error.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "is a function without",
+          "Take it when a step needs the result of the one before, or when the server should not get many requests at once."
+        ],
+        "actionableExamples": [
+          "the index is a number, and",
+          "Four rows need a second look",
+          "Loop over a copy"
+        ]
+      },
+      "theirStrengths": [
+        "One table with nine rows sums up the whole comparison.",
+        "Short enough to read in two minutes.",
+        "Names Symbol.iterator as the reason why one loop works and the other does not."
+      ],
+      "theirGaps": [
+        "Does not say that the names in for-in are strings.",
+        "Does not name the error that a plain object gives in for-of.",
+        "Shows no array in for-in, although it advises against it."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names objects for one loop and arrays, strings and Maps for the other. No task from an app is shown."
+        ],
+        "actionableExamples": [
+          "Two examples with output: an object with three properties in for-in, and an array with three texts in for-of. Both add each value to a growing text."
+        ],
+        "followUpConfusion": [
+          "The table answers whether each loop works with arrays and with objects, whether inherited properties come too and which of the two uses Symbol.iterator."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "If readers ask for it, add a table with one short line for each difference, as this page has it."
+        ]
+      }
+    }
+  ]
+}

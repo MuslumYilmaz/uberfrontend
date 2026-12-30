@@ -1,0 +1,171 @@
+{
+  "contentId": "js-typescript-generics",
+  "tech": "javascript",
+  "query": "typescript generics",
+  "reviewedAt": "2026-12-29",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "GreatFrontEnd has relevant articles (typescript-interview-questions-for-senior-frontend-developers and typescript-for-react-developers), but its site was blocked by the network of the work session on 2026-12-29. Only search extracts could be read. They show a pick helper that keeps the exact keys, a table whose column keys are limited by keyof T, and the advice to write generic components only when they remove real duplication. Extracts are not enough for a fair verdict. Add a comparison when the articles can be opened."
+  },
+  "competitors": [
+    {
+      "label": "TypeScript Handbook: More on Functions",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "category": "canonical_docs",
+      "selectionReason": "The official text on generic functions, with inference, constraints, type arguments and three rules for good ones. The site could not be opened from the work machine, so the page was read in full in a local copy. The handbook page on generics itself was read only as search excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its examples are shorter than ours, and nearly each one shows the type or the error that comes out, so actionableExamples stays a tie. Its three rules are the best short advice on the topic, and the last one is the same test as our count of the places. But each rule has a new example, and none of them is a component, a hook or data from a server. Our page takes one function from any to a typed field name and then into React.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A table does not care what its rows are.",
+          "This one remembers which item the user has chosen:",
+          "`as T` is a cast: a claim that nobody checks."
+        ],
+        "followUpConfusion": [
+          "A union is a fixed list of types, and the function usually looks at which one it got.",
+          "The compiler removes them, and one function runs for all types.",
+          "Counting places is a test for functions."
+        ]
+      },
+      "theirStrengths": [
+        "Gives three rules in three short parts: push type parameters down, use few of them, and let each appear twice.",
+        "Shows a call that the compiler refuses because two lists have different types, and how to allow it by writing the type.",
+        "Explains why a function may not give back an object that only fits the constraint."
+      ],
+      "theirGaps": [
+        "Starts a new example for each idea, so the reader does not see one function grow.",
+        "Has no component, no hook and no answer from a server.",
+        "Does not show a second type parameter that is limited by keyof in this chapter."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The examples take the first element of a list, compare two lengths, join two lists and filter numbers. No situation from an app follows."
+        ],
+        "actionableExamples": [
+          "About ten short functions, nearly each with the type that the compiler finds or the error that it prints."
+        ],
+        "followUpConfusion": [
+          "Answers when a parameter is not needed and how to write the types in the call. Leaves open what happens at run time, how a generic differs from a union, and what a cast hides."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add the case of two lists with different types, which the handbook shows, if readers ask why a union is not always found."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Generic Functions in TypeScript",
+      "url": "https://www.geeksforgeeks.org/what-are-generics-in-typescript/",
+      "category": "tutorial_reference",
+      "selectionReason": "One of the first results for the query and the usual kind of tutorial for it. It was opened and read on 2026-12-29. Its sister page on React components with generics was read as well.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "In five short examples with their output, a beginner sees the syntax from one parameter to a constraint, faster than on our page. But every example works, and no error of the compiler is shown, so the reader does not learn what a type parameter prevents. The last example uses its parameter in one place only, where a plain type does the same. Our page starts with the mistake that any lets through and says when to leave a generic out.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "An API that sends campsites page by page says where the next page starts.",
+          "A table does not care what its rows are.",
+          "In a test, the server sent the spots as the texts"
+        ],
+        "actionableExamples": [
+          "Birch Lake has more free spots.",
+          "Even the right field is an error:",
+          "The last two lines say why: the field `name` holds a string, not a number."
+        ],
+        "followUpConfusion": [
+          "A type parameter that stands there in only one place connects nothing",
+          "A constraint counts as a place too",
+          "Once you write one, the compiler no longer looks for the others."
+        ]
+      },
+      "theirStrengths": [
+        "Five short examples, each with its output.",
+        "Says early that the types can usually be left out in the call.",
+        "Shows two type parameters with a union as the type of the result."
+      ],
+      "theirGaps": [
+        "Shows no error message, so the use of a generic has to be believed.",
+        "Leaves out keyof, defaults, React and data from a server on this page.",
+        "Its example of a constraint gives back a number, so the type parameter connects nothing there."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The examples give back a value, copy a list, build a text from an id and a name, join two lists and read a length. None comes from an app."
+        ],
+        "actionableExamples": [
+          "Each example can be run and shows its output. None shows what happens with a wrong call."
+        ],
+        "followUpConfusion": [
+          "Mentions that the types can usually be left out. Does not cover unknown, unions, run time or the question when a generic is not needed."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Effective TypeScript: The Golden Rule of Generics",
+      "url": "https://effectivetypescript.com/2020/08/12/generics-golden-rule/",
+      "category": "tutorial_reference",
+      "selectionReason": "The best known article on the second half of our title, when a type parameter is needed. The site was not opened, so the article was judged by the excerpts of two web searches on 2026-12-29. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "theirs"
+      },
+      "winReason": "On the count of the places, it goes further than our page: a parameter that looks useful and is not, one that counts because of an inferred result, functions that use the parameter only in the result, and classes. So followUpConfusion is theirs. It is written for people who already know generics, though. Our page first builds the function that needs the parameter, shows the errors that come with it, and then uses it in a table and a hook.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A table does not care what its rows are.",
+          "`as T` is a cast: a claim that nobody checks."
+        ],
+        "actionableExamples": [
+          "The mistake is the fallback, which has only a name.",
+          "Nobody wrote `Campsite` in the first call."
+        ]
+      },
+      "theirStrengths": [
+        "Tests many signatures with one rule and says for each whether it passes.",
+        "Names the danger of a parameter that stands only in the result, and offers unknown instead.",
+        "Explains why an inferred result counts as a second place."
+      ],
+      "theirGaps": [
+        "The excerpts show no component, no hook and no answer from a server.",
+        "Expects that the reader can already write a constraint and keyof.",
+        "Dates from 2020, before const type parameters and NoInfer."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts name a function that reads YAML as the one case close to daily work."
+        ],
+        "actionableExamples": [
+          "Short signatures, each with a better version. The excerpts show no printed result and no message of the compiler."
+        ],
+        "followUpConfusion": [
+          "Covers a parameter in one place, in an inferred result, only in the result, and in a class. That is more than our short test and one follow-up."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Read the article in full when it can be opened, and add one example of a parameter that stands in two places and is still not needed."
+        ]
+      }
+    }
+  ]
+}

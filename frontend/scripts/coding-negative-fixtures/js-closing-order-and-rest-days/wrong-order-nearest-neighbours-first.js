@@ -1,0 +1,48 @@
+// Wrong: always closes the stop with the shortest way between its neighbours
+// Fails: finds the lowest sum for three stops between the ends
+// Fails: works when the busiest stop must not close first
+// Fails: works when the stop with the nearest neighbours must not close first
+// Fails: works when the stop with the cheapest week must not close first
+// Fails: works when stops have the same place
+// Fails: works with any names
+// Fails: finds the lowest sum for five stops between the ends
+// Fails: works when the lowest sum is several billion euros
+// Fails: agrees with trying every order for 200 short lines
+// Fails: closingOrder answers within half a second for 40 stops
+function closingOrder(stops) {
+  const open = [...stops];
+  const order = [];
+  while (open.length > 2) {
+    let next = 1;
+    for (let i = 2; i < open.length - 1; i += 1) {
+      if (open[i + 1].km - open[i - 1].km < open[next + 1].km - open[next - 1].km) next = i;
+    }
+    order.push(open[next].name);
+    open.splice(next, 1);
+  }
+  return order;
+}
+
+function daysToPlay(coins, rest) {
+  // best[day]: the largest sum for the days from 1 to day. best[0] is 0: a plan without any day.
+  const best = [0];
+  for (let day = 1; day <= coins.length; day += 1) {
+    const before = Math.max(0, day - 1 - rest); // the last day that leaves enough rest
+    best[day] = Math.max(best[day - 1], best[before] + coins[day - 1]);
+  }
+
+  const days = [];
+  let day = coins.length;
+  while (day > 0) {
+    if (best[day] === best[day - 1]) {
+      day -= 1; // the sum is the same without this day, so it stays free
+    } else {
+      days.push(day);
+      day -= 1 + rest;
+    }
+  }
+  return days.reverse();
+}
+
+const city = { closingOrder, daysToPlay };
+export default city;
