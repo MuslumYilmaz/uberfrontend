@@ -463,16 +463,16 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     slug: 'booking-com',
     title: 'Booking.com Frontend Interview Process and Fit Interview',
     h1: 'Booking.com Frontend Interview Questions and Process',
-    description: 'How public reports from 2021 to 2023 describe Booking.com frontend interviews: a HackerRank test, coding rounds with two engineers and the fit interview.',
+    description: 'How public reports from 2021 to 2025 describe Booking.com frontend interviews: a HackerRank test, coding rounds with two engineers and the fit interview.',
     hero: {
       kicker: 'Public preview and process notes',
-      subtitle: 'Booking.com publishes a four-step hiring journey. Frontend accounts from 2021 to 2023 fill in the rounds: a HackerRank test of 90 to 100 minutes, one or two live coding rounds of about an hour with two engineers, in plain JavaScript or React, and a fit interview, with engineering managers in one account. Each round follows in turn, then the questions candidates reported, with the first one and several short theory questions open.',
+      subtitle: 'Booking.com publishes a four-step hiring journey. Frontend accounts from 2021 to 2025 fill in the rounds: a HackerRank test, mostly of 90 to 100 minutes, one or two live coding rounds of about an hour with two engineers, in plain JavaScript or React, and a fit interview, with engineering managers in one account. Each round follows in turn, then the questions candidates reported, with the first one and several short theory questions open.',
     },
-    intro: ['The official page, linked below, describes Application, Interview, Business and Feedback steps over three to six weeks, with technical tests and coding interviews for some technical roles. The frontend detail comes from candidate accounts from 2021 to mid-2023, most of them for Amsterdam roles. Three 2025 accounts say less: a frontend developer describes a recruiter call and a live-coding round with two engineers, and two software engineer loops add a take-home, an easy React exercise and system design. Older accounts, from 2013 to 2020, supply most of the question list, from a form validator that more candidates report than any other task to the JavaScript, HTML and CSS theory at its end.'],
+    intro: ['The official page, linked below, describes Application, Interview, Business and Feedback steps over three to six weeks, with technical tests and coding interviews for some technical roles. The complete frontend loops come from candidate accounts from 2021 to mid-2023, most often for Amsterdam roles. Four 2025 accounts say less: one frontend candidate describes a longer online assessment for a Shanghai role, another a recruiter call and a live-coding round with two engineers that stopped early because the coding tool failed, and two software engineer loops add a take-home, an easy React exercise and system design. Older accounts, from 2013 to 2020, supply most of the question list, from a form validator that more candidates report than any other task to the JavaScript, HTML and CSS theory at its end.'],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'HackerRank test, recruiter call, coding rounds, fit interview',
-      paragraphs: ['The HackerRank test runs 90 to 100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and one React component. A short recruiter call follows, 15 minutes in one full-stack account, sometimes with a few technical questions, then one or two coding rounds of about 60 minutes with two engineers, and a fit interview, with engineering managers in one account and 60 minutes in that same full-stack account.'],
+      paragraphs: ['The HackerRank test runs 90 to 100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and one React component. A short recruiter call follows, 15 minutes in one full-stack account, sometimes with a few technical questions, then one or two coding rounds of about 60 minutes with two engineers, and a fit interview, with engineering managers in one account and 60 minutes in that same full-stack account. That order comes from the loops of 2021 to mid-2023; the 2025 frontend accounts end before the fit interview.'],
       bullets: [
         {
           text: 'In the coding rounds the candidate builds a UI component live with two engineers, in plain JavaScript, HTML and CSS or in React. An autocomplete search box recurs from 2021 to 2023 and opens the question list below; the other tasks candidates reported are in the same list.',
@@ -482,13 +482,16 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           },
         },
         {
-          text: 'Backend coding and system design appear only in full-stack and senior accounts; no frontend-titled account describes a system design round.',
+          text: 'Backend coding and system design appear in the full-stack, senior and software engineer accounts; no frontend-titled account here describes a system design round.',
         },
         {
           text: 'One 2023 account describes a monitored 40-minute HackerRank session with three engineers, a live round rather than the timed test.',
         },
         {
-          text: 'An August 2025 software engineer account describes a take-home followed by a technical session, then system design and an engineering manager round; a May 2025 senior software engineer loop had an easy React exercise and system design.',
+          text: 'An August 2025 software engineer account describes a take-home followed by a technical session, then system design and an engineering manager round; a May 2025 senior software engineer, up for a full-stack role, had an easy React exercise and system design.',
+        },
+        {
+          text: 'The online test can be longer than the usual 90 to 100 minutes: in March 2025 a frontend candidate for a Shanghai role had 150 minutes for a single task, and was then told to expect a second assessment.',
         },
       ],
     },
@@ -506,7 +509,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           { label: 'What accounts call it', value: 'A team fit with the engineering managers (2022), a behavioral interview (2023), a culture fit interview (2021 and 2022).' },
           { label: 'Length', value: '60 minutes in one full-stack account; the frontend accounts give no duration.' },
           { label: 'Questions', value: 'None of the accounts lists a fit-interview question; the questions they report come from the coding rounds and the HackerRank test.' },
-          { label: 'Recent loops', value: 'An August 2025 software engineer loop closed with an engineering manager round after a take-home, a technical session and system design; a September 2025 frontend account describes a recruiter call and a live-coding round.' },
+          { label: 'Recent loops', value: 'An August 2025 software engineer loop closed with an engineering manager round after a take-home, a technical session and system design; a September 2025 frontend account describes a recruiter call and a live-coding round, and no fit interview.' },
           { label: 'Sources', value: 'Taro frontend accounts from 2021 to 2023 and the Booking.com careers journey page, listed with the other sources at the end of this page.' },
         ],
         practiceLink: { label: 'Prepare with the behavioural interview guide', path: '/guides/behavioral' },
@@ -580,15 +583,15 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       items: [
         {
           question: 'Is there a system design round for frontend roles?',
-          answer: 'Not in the frontend-titled accounts. Backend coding and system design appear in full-stack and senior accounts, and system design in both 2025 software engineer loops.',
+          answer: 'Not in the frontend-titled accounts here. Backend coding and system design appear in full-stack and senior accounts, and system design in both 2025 software engineer loops, so prepare for one if your role is called software engineer or full-stack engineer.',
         },
         {
           question: 'Is the HackerRank test monitored?',
-          answer: 'One 2023 account describes a monitored 40-minute session with three engineers, which was a live round. The timed test in most other accounts ran 90 to 100 minutes on its own.',
+          answer: 'One 2023 account describes a monitored 40-minute session with three engineers, which was a live round. The timed test in most other accounts ran 90 to 100 minutes on its own, and a 2025 assessment for a Shanghai role ran 150.',
         },
         {
           question: 'How recent are these reports?',
-          answer: 'The detailed frontend accounts run from 2021 to mid-2023. The three 2025 accounts are short: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design. The question list reaches further back: its form validator was asked from 2013 to 2020, and everything in its second half dates from 2013 to 2017. Each question shows the month of its newest account.',
+          answer: 'The complete frontend loops run from 2021 to mid-2023. The four 2025 accounts are short: one frontend candidate describes an online assessment, another a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design. None of the accounts here is newer than September 2025. The question list reaches further back: its form validator was asked from 2013 to 2020, and everything in its second half dates from 2013 to 2017. Each question shows the month of its newest account.',
         },
       ],
     },

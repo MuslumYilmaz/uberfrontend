@@ -686,7 +686,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     variants: [
       {
         id: 'main',
-        title: 'Frontend engineers, 2021 to 2023',
+        title: 'Frontend engineers, 2021 to 2025',
         rounds: [
           {
             id: 'hackerrank-assessment',

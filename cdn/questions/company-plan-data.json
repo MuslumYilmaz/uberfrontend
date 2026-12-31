@@ -10902,8 +10902,8 @@
       "variants": [
         {
           "id": "main",
-          "title": "Frontend engineers, 2021 to 2023",
-          "sourceCount": 18,
+          "title": "Frontend engineers, 2021 to 2025",
+          "sourceCount": 20,
           "newestReport": "2025-09",
           "rounds": [
             {
@@ -10921,19 +10921,19 @@
               ],
               "sources": [
                 {
+                  "label": "1point3acres",
+                  "date": "2025-03"
+                },
+                {
                   "label": "LeetCode",
                   "date": "2023-06"
                 },
                 {
                   "label": "dev.to",
                   "date": "2022-10"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2022-03"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 6
             },
             {
               "id": "recruiter-call",
@@ -10987,7 +10987,7 @@
                   "date": "2025-05"
                 }
               ],
-              "moreSources": 9
+              "moreSources": 10
             },
             {
               "id": "fit-interview",

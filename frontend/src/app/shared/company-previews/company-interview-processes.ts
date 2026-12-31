@@ -15950,19 +15950,19 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   'booking-com': {
     summary:
-      'Booking.com\'s hiring page describes a call with a sourcer or recruiter, interview rounds with the manager and team that depend on department and seniority, and technical tests and coding interviews for some technical roles. Frontend accounts from 2021 to 2023, mostly for Amsterdam, describe a HackerRank test, a recruiter call, one or two frontend coding rounds and a fit interview.',
+      'Booking.com\'s hiring page describes a call with a sourcer or recruiter, interview rounds with the manager and team that depend on department and seniority, and technical tests and coding interviews for some technical roles. Frontend accounts from 2021 to 2025, most often for Amsterdam, describe a timed online test, a recruiter call, one or two frontend coding rounds and a fit interview. The complete loops among them date from 2021 to mid-2023; the two from 2025 cover only the first stages.',
     caveat:
-      'Full-stack and senior roles add backend coding and a system design round. Three 2025 accounts are thinner: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design, so recent frontend loops may differ. More than half of the question list predates 2021: it comes from accounts of 2013 to 2020, when interviews with two developers covered short builds and JavaScript, HTML and CSS theory.',
+      'Full-stack and senior roles add backend coding and a system design round. The four 2025 accounts are thinner: one frontend candidate describes an online assessment, another a recruiter call and a live-coding round that stopped early because the coding tool failed, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer, up for a full-stack role, an easy React exercise and system design. Recent frontend loops may differ, so ask the recruiter for the rounds. More than half of the question list predates 2021: it comes from accounts of 2013 to 2020, when interviews with two developers covered short builds and JavaScript, HTML and CSS theory.',
     checkedAt: '2026-11-13',
     variants: [
       {
-        title: 'Frontend engineers, 2021 to 2023',
-        note: 'Three 2025 accounts, one frontend and two software engineer loops, are cited on the rounds they share with this loop.',
+        title: 'Frontend engineers, 2021 to 2025',
+        note: 'Four 2025 accounts, two frontend and two software engineer ones, are cited on the rounds they share with the older loops.',
         stages: [
           {
             stage: 'HackerRank assessment',
             format:
-              'A timed HackerRank test of 90–100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and a React component. One 2022 account had a single 120-minute project with a React front end and a Node API instead, and a 2021 candidate gives the pass mark as above 95%.',
+              'A timed HackerRank test of 90–100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and a React component. One 2022 account had a single 120-minute project with a React front end and a Node API instead, and a 2021 candidate gives the pass mark as above 95%. In March 2025 a candidate for a Shanghai role had 150 minutes for one frontend task, and the recruiter then announced a second assessment.',
             appliesTo: 'Junior to FE II',
             sources: [
               BOOKINGCOM_BK3,
@@ -15973,6 +15973,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BOOKINGCOM_BK11,
               BOOKINGCOM_BK17_DEVTO,
               BOOKINGCOM_GD_SEP_2021,
+              BOOKINGCOM_1P3A_SHANGHAI_OA_2025,
             ],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
             rehearsal: {
@@ -15989,7 +15990,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Frontend coding',
             format:
-              'One or two live rounds of about 60 minutes, usually with two engineers, building a UI component in plain JavaScript, HTML and CSS or in React; one 2022 account could choose plain JavaScript, Vue or React, and one 2023 round was a 40-minute monitored HackerRank session with three engineers. In 2025 a frontend developer had one live-coding round with two engineers, a senior software engineer an easy React exercise, and a software engineer a take-home before the first technical session.',
+              'One or two live rounds of about 60 minutes, usually with two engineers, building a UI component in plain JavaScript, HTML and CSS or in React; one 2022 account could choose plain JavaScript, Vue or React, and one 2023 round was a 40-minute monitored HackerRank session with three engineers. One May 2022 interview for an Amsterdam role was about Angular. In 2025 a frontend developer had a live-coding round with two engineers that stopped early because the coding tool failed, a senior software engineer an easy React exercise, and a software engineer a take-home before the first technical session.',
             appliesTo: 'Frontend roles',
             sources: [
               BOOKINGCOM_BK1,
@@ -16001,6 +16002,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BOOKINGCOM_BK10,
               BOOKINGCOM_BK11,
               BOOKINGCOM_BK13_SENIOR_FULLSTACK,
+              BOOKINGCOM_BK16_ANGULAR,
               BOOKINGCOM_BK15_SENIOR_2025,
               BOOKINGCOM_BK18_SE1_2025,
               BOOKINGCOM_BK19_FE_2025,
