@@ -11136,8 +11136,8 @@
           "from": "candidates in the United States",
           "ask": "Interviewing in the United States?",
           "default": true,
-          "sourceCount": 11,
-          "newestReport": "2025-10",
+          "sourceCount": 24,
+          "newestReport": "2026-03",
           "rounds": [
             {
               "id": "online-assessment",
@@ -11161,10 +11161,11 @@
                   "date": "2025-10"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2025-03"
+                  "label": "Candidate",
+                  "date": "2025-09"
                 }
-              ]
+              ],
+              "moreSources": 1
             },
             {
               "id": "recruiter-call",
@@ -11205,19 +11206,19 @@
               ],
               "sources": [
                 {
-                  "label": "Taro",
-                  "date": "2025-10"
+                  "label": "Candidate",
+                  "date": "2026-03"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2025-03"
+                  "label": "Candidate",
+                  "date": "2026-02"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2024-09"
+                  "label": "Candidate",
+                  "date": "2025-11"
                 }
               ],
-              "moreSources": 7
+              "moreSources": 16
             },
             {
               "id": "hiring-manager-round",
@@ -11235,19 +11236,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2025-08"
+                },
+                {
                   "label": "Blind",
                   "date": "2024-09"
-                },
-                {
-                  "label": "Taro",
-                  "date": "2024-07"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-06"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 5
             },
             {
               "id": "product-manager-round",

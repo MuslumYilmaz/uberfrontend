@@ -133,16 +133,17 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
-        'ByteDance and TikTok publish interview tips for students and graduates only, so the loops on this page come from candidates who posted between 2020 and 2025, in the United States, Singapore and Australia. A table for each loop shape sets out the rounds, then come the questions candidates reported; the first, a tooltip component built and run in HackerRank in a 2024 loop, is open to every reader.',
+        'ByteDance and TikTok publish interview tips for students and graduates only, so the loops on this page come from candidates who posted between 2020 and 2026, in the United States, Singapore and Australia where they name a place. A table for each loop shape sets out the rounds, then come the questions candidates reported; the first, a tooltip component built and run in HackerRank in a 2024 loop, is open to every reader.',
     },
     intro: [
-      'The two early-careers pages, linked below, tell candidates to expect two to three interviews on coding, algorithms and design, and suggest practising on online coding sites; the TikTok page adds that an assessment depends on the role and region. Everything else comes from candidates: Blind threads posted in 2023 and 2024, LeetCode posts from 2020 to 2025, a summer 2022 loop written up on a prep site in January 2023, and Taro accounts from 2021 to 2025. Three of the Blind posters wrote before they had a result.',
+      'The two early-careers pages, linked below, tell candidates to expect two to three interviews on coding, algorithms and design, and suggest practising on online coding sites; the TikTok page adds that an assessment depends on the role and region. Everything else comes from candidates: Blind threads posted in 2023 and 2024, LeetCode posts from 2020 to 2025, a summer 2022 loop written up on a prep site in January 2023, Taro accounts from 2021 to 2025, two Juejin posts, and forum posts from late 2023 to March 2026, most of them on the questions of a single round. Three of the Blind posters wrote before they had a result.',
     ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'Two technical rounds and a hiring manager round, by region',
       paragraphs: [
-        'Most accounts from 2022 to 2024, the bulk of them from the United States, start with a short call: 15 minutes in a 2022 Seattle loop, 30 in a 2024 loop. Two live coding rounds follow, one LeetCode-style and one frontend, then a hiring manager round that turned to system design in three 2024 loops. The 2025 US accounts open with a timed online test instead, and two of them close with a behavioural round. A summer 2022 loop of three technical rounds and an HR round took two weeks from application to the last interview.',
+        'Most whole loops from 2022 to 2024, about half of them from the United States and the rest with no country given, start with a short call: 15 minutes in a 2022 Seattle loop, 30 in a 2024 loop. Two live coding rounds follow, one LeetCode-style and one frontend, then a hiring manager round that turned to system design in three 2024 loops. The 2025 US accounts open with a timed online test instead, and two of them close with a behavioural round. A summer 2022 loop of three technical rounds and an HR round took two weeks from application to the last interview.',
+        'The newest posts, from March 2025 to March 2026, mostly give the questions of a single round, so they show what is asked now rather than how many rounds to expect. JavaScript to write or explain comes up most in them, promise helpers above all, then React components, often ones that load what they show, and then algorithm problems.',
       ],
       bullets: [
         {
@@ -156,7 +157,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           text: 'In the frontend round you build a UI component or write a JavaScript utility live, with short questions on JavaScript, React and CSS. Two 2024 candidates did it on HackerRank, one of them building the tooltip that opens the question list below, and a 2022 Seattle candidate could pick two algorithm problems or one algorithm and one frontend problem.',
         },
         {
-          text: 'One 2024 loop added a product manager round on cross-functional work and a final round with a department leader, which a TikTok employee replying on the thread called a wildcard. On a December 2023 Blind thread, TikTok and ByteDance employees disagreed on whether the hiring manager round is behavioural only.',
+          text: 'One 2024 loop added a product manager round on cross-functional work and a final round with a department leader, which a TikTok employee replying on the thread called a wildcard. The hiring manager round is often technical: besides the three design discussions, posts from May 2024 and August 2025 had an algorithm to implement in it.',
         },
         {
           text: 'Singapore and Australia loops run two or three technical rounds of about an hour that mix fundamentals with coding; several add a hiring manager or director round, and most end with HR. Two Singapore candidates had no online test, and a 2025 Singapore loop took a week.',
@@ -195,13 +196,13 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Debounce',
           path: '/javascript/coding/js-debounce',
           access: 'free',
-          why: 'A small JavaScript utility written from scratch, the other shape the frontend round takes; debounce is our pick, not a reported task.',
+          why: 'A small JavaScript utility written from scratch, the other shape the frontend round takes; a version of it is among the reported questions, most recently in March 2026.',
         },
         {
           label: 'Frontend system design blueprint',
           path: '/guides/system-design-blueprint',
           access: 'free',
-          why: 'For the hiring manager round, which turned to system design in three 2024 loops, and for the design discussion that closed a 2022 technical round.',
+          why: 'For the hiring manager round, which turned to system design in three 2024 loops, for a July 2025 whiteboard round on frontend architecture, and for the design discussion that closed a 2022 technical round.',
         },
         {
           label: 'Behavioral interview guide',
@@ -217,7 +218,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       items: [
         {
           question: 'Is the hiring manager round behavioural only?',
-          answer: 'Accounts disagree. In three 2024 loops the hiring manager asked a system design question, and in one also React and JavaScript questions and a short coding problem; one poster later called the design in their loop front end specific. On a December 2023 Blind thread the poster’s recruiter said it could include technical questions, and TikTok and ByteDance employees replying split between behavioural only and likely coding.',
+          answer: 'Often not. In three 2024 loops the hiring manager asked a system design question, and in one also React and JavaScript questions and a short coding problem; one poster later called the design in their loop front end specific. Posts from May 2024 and August 2025 had an algorithm to implement, and an October 2025 post for a senior role a question on monitoring a frontend in production. On a December 2023 Blind thread the poster’s recruiter said it could include technical questions, and TikTok and ByteDance employees replying split between behavioural only and likely coding.',
         },
         {
           question: 'Does every loop start with an online test?',

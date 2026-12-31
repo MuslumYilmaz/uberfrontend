@@ -1953,7 +1953,8 @@ const STRIPE_FL_1849: InterviewProcessSource = {
 };
 
 const BYTEDANCE_CAMPUS = official('ByteDance: Early careers interview tips', 'https://jobs.bytedance.com/en/campus/interview-tips');
-const BYTEDANCE_TIKTOK_CAMPUS = official('TikTok: Early careers interview tips', 'https://careers.tiktok.com/m/campus/interview-tips');
+const BYTEDANCE_TIKTOK_CAMPUS = official('TikTok: Early careers interview tips', 'https://lifeattiktok.com/campus/interview-tips');
+// Both early-careers pages were read again on 2026-12-31; TikTok's moved from careers.tiktok.com to lifeattiktok.com.
 // ByteDance and TikTok accounts with who and when. The Blind threads, the ExplainThis post and the Taro pages were
 // re-read on 2026-11-13; the LeetCode bodies of 979478, 1540236 and 1735332 were saved in the research session of
 // 2026-10-15, and the other LeetCode posts come from docs/references/company-interview-processes-2026-10.md. Roles,
@@ -14896,21 +14897,21 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   bytedance: {
     title: 'ByteDance and TikTok frontend interview process',
     summary:
-      'ByteDance and TikTok publish interview tips for early careers only. Experienced frontend accounts from 2022 to 2025, most of them from the United States, describe a recruiter call or, in 2025, a timed online test, then two live coding rounds, one algorithm and one frontend, a hiring manager round that often turned to system design, and a behavioural or HR round. Singapore and Australia accounts from 2021 to 2025 describe two or three technical rounds, and new graduates and interns a timed test, one to three technical interviews and a manager round.',
+      'ByteDance and TikTok publish interview tips for early careers only. Experienced frontend accounts from 2022 to 2026, from the United States or with no country given, describe a recruiter call or, in 2025, a timed online test, then usually two live coding rounds, one algorithm and one frontend, a hiring manager round that often turned technical, and a behavioural or HR round. Singapore and Australia accounts from 2021 to 2025 describe two or three technical rounds, and new graduates and interns a timed test, one to three technical interviews and a manager round.',
     caveat:
-      'Accounts disagree on whether the hiring manager round is behavioural only, one 2024 loop added a product manager round and a department leader round, and two Singapore candidates had no online test. In 2024 accounts from the United States and Singapore the company shared preparation material, so ask the recruiter for it and for the rounds your team runs.',
+      'Accounts disagree on whether the hiring manager round is behavioural only, one 2024 loop added a product manager round and a department leader round, and two Singapore candidates had no online test. Most accounts since March 2025 are forum posts that give the questions of a round rather than a whole loop. TikTok\'s US app has been under a joint venture since January 2026, and no account here that names the United States is newer than October 2025. Ask the recruiter which company is hiring, which rounds your team runs and whether there is preparation material, which candidates in the United States and Singapore got in 2024.',
     checkedAt: '2026-11-13',
     variants: [
       {
         title: 'Frontend engineers, United States',
-        note: 'Most accounts in this list are from the United States; some Blind, LeetCode and blog accounts give no country.',
+        note: 'The accounts in this list that name a place are from the United States; the forum posts and most of the Blind, LeetCode and blog accounts give no country.',
         stages: [
           {
             stage: 'Online assessment',
             format:
-              'A timed online test that opened the 2025 US accounts, before any interview. A Seattle candidate had four questions in 70 minutes on CodeSignal, two easy and two medium, on basic web development in React, Vue or Angular; another had multiple-choice questions and two LeetCode-medium problems.',
-            appliesTo: 'The 2025 US accounts',
-            sources: [BYTEDANCE_TT1, BYTEDANCE_TT2, BYTEDANCE_TT10],
+              'A timed online test that opened the 2025 US accounts, before any interview. A Seattle candidate had four questions in 70 minutes on CodeSignal, two easy and two medium, on basic web development in React, Vue or Angular; another had multiple-choice questions and two LeetCode-medium problems. A September 2025 post with no country had a small React component to build.',
+            appliesTo: 'The 2025 US accounts and one with no country',
+            sources: [BYTEDANCE_TT1, BYTEDANCE_TT2, BYTEDANCE_TT10, BYTEDANCE_FL_OA_2025],
           },
           {
             stage: 'Recruiter call',
@@ -14922,7 +14923,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical rounds',
             format:
-              'Two live coding rounds in most accounts, 60 minutes in one: a LeetCode-style algorithm round and a frontend round. In the frontend round you build a UI component or write a JavaScript utility, on HackerRank in two 2024 accounts, alongside short questions on JavaScript, React and CSS. A 2024 San Jose loop mixed LeetCode and React coding in each of its two rounds, a 2024 onsite repeated both rounds, a loop from summer 2022 had three technical rounds, and a 2022 Seattle candidate could choose two algorithm problems or one algorithm and one frontend problem.',
+              'Two live coding rounds in most accounts, 60 minutes in one: a LeetCode-style algorithm round and a frontend round. In the frontend round you build a UI component or write a JavaScript utility, on HackerRank in two 2024 accounts, alongside short questions on JavaScript, React and CSS. A 2024 San Jose loop mixed LeetCode and React coding in both rounds, a 2024 onsite repeated both, a loop from summer 2022 had three technical rounds, and a 2022 Seattle candidate could choose two algorithm problems or one of each. In forum posts from March 2025 to March 2026, JavaScript to write or explain came up most, then a React component, then an algorithm problem; one July 2025 round was a whiteboard talk on frontend architecture.',
             appliesTo: 'Every complete loop in the accounts',
             sources: [
               BYTEDANCE_BD2,
@@ -14935,15 +14936,33 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BYTEDANCE_TT3,
               BYTEDANCE_TT4,
               BYTEDANCE_TT5,
+              BYTEDANCE_BULK_08,
+              BYTEDANCE_BULK_05,
+              BYTEDANCE_BULK_03,
+              BYTEDANCE_FL_ONSITE_2025,
+              BYTEDANCE_FL_DESIGN_2025,
+              BYTEDANCE_FL_FE_2025,
+              BYTEDANCE_FL_SENIOR_CODING_2025,
+              BYTEDANCE_BULK_01,
+              BYTEDANCE_FL_SENIOR_PHONE_2026,
             ],
             practice: { label: 'Debounce', path: '/javascript/coding/js-debounce' },
           },
           {
             stage: 'Hiring manager round',
             format:
-              'A round with the hiring manager that turned to system design in three 2024 accounts. In one it opened with five minutes on experience and added React and JavaScript questions and a short coding problem. A December 2023 candidate\'s recruiter said it could include technical questions, and TikTok and ByteDance employees replying on Blind disagreed on whether it is behavioural only.',
-            appliesTo: 'Most 2023 and 2024 loops',
-            sources: [BYTEDANCE_BD2, BYTEDANCE_BD8, BYTEDANCE_TT3, BYTEDANCE_TT4, BYTEDANCE_TT5],
+              'A round with the hiring manager that turned to system design in three 2024 accounts. In one it opened with five minutes on experience and added React and JavaScript questions and a short coding problem. Posts from May 2024 and August 2025 had an algorithm to implement, and an October 2025 post for a senior role a question on monitoring a frontend in production. A December 2023 candidate\'s recruiter said it could include technical questions, and TikTok and ByteDance employees replying on Blind disagreed on whether it is behavioural only.',
+            appliesTo: 'Most 2023 and 2024 loops, and two 2025 posts',
+            sources: [
+              BYTEDANCE_BD2,
+              BYTEDANCE_BD8,
+              BYTEDANCE_TT3,
+              BYTEDANCE_TT4,
+              BYTEDANCE_TT5,
+              BYTEDANCE_BULK_09,
+              BYTEDANCE_BULK_04,
+              BYTEDANCE_FL_HM_2025,
+            ],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {

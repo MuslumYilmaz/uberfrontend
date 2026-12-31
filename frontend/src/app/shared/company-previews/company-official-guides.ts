@@ -195,14 +195,14 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://jobs.bytedance.com/en/campus/interview-tips',
       covers:
         'Two to three interviews; technical interviews assess problem solving and computer science fundamentals through coding, algorithm and design skills, with advice to practise on online coding sites, test solutions and think out loud.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Interview tips (TikTok early careers)',
-      url: 'https://careers.tiktok.com/m/campus/interview-tips',
+      url: 'https://lifeattiktok.com/campus/interview-tips',
       covers:
-        'The same early-careers guidance as the ByteDance page, plus a note that some roles and regions invite candidates to an assessment that can take a few hours, sometimes alongside other candidates. A TikTok page; since January 2026 US TikTok hiring runs through a joint venture in which ByteDance holds a minority stake.',
-      checkedAt: CHECKED_OCT_20,
+        'The same early-careers guidance as the ByteDance page, plus a note that some roles and regions invite candidates to an assessment that can take a few hours, sometimes alongside other candidates. A TikTok page; since January 2026 a joint venture in which ByteDance holds a minority stake has overseen the US app.',
+      checkedAt: CHECKED_DEC_31,
     },
   ],
   netflix: [

@@ -32,7 +32,7 @@ const PREVIEW_ROOT = path.resolve(here, '../src/app/features/company/company-pre
  * until their text is re-read against the newer accounts. A guide leaves this list in the commit that fixes it: an entry
  * with nothing left to report fails the lint. Do not add a guide here to get a new question in.
  */
-export const KNOWN_STALE = new Set(['bytedance', 'shopee', 'spotify', 'tesla']);
+export const KNOWN_STALE = new Set(['shopee', 'spotify', 'tesla']);
 
 const MONTH = '(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+)?';
 const YEAR = '(20[0-9]{2})';
