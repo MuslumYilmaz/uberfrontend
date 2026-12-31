@@ -20004,6 +20004,1518 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-inputs',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 102,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['changed a list with']) ||
+          (includesAny(name, ['does not change']) && includesAny(errorLine, ['equal', 'to be'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-inputs',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'The tests look at the list that they passed to your function, also when it is long. It has to hold the same entries in the same order as before, and nothing may be written on a song.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls. Does it return something new, or does it change the array itself?',
+        'Does your code treat a long list in another way than a short one? For a long list, the message names its length.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-no-end',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 103,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(({ name, errorLine }) => includesAny(errorLine, ['stopped after']) && !includesAny(name, ['in time'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-no-end',
+      title: 'Look for a loop that does not end',
+      why: buildProgressAwareWhy(snapshot, 'One check was stopped because your code kept the browser busy. Its lists are short, so an endless loop is more likely than a slow one. The checks after it did not run.'),
+      actions: [
+        'The message "Stopped after" stands at one check only. Call your function with the first list of this check.',
+        'Log a line in every round of each loop. Which loop goes on and on?',
+        'Which value has to change so that this loop ends? Log this value too.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-call-stack',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 101,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['call stack', 'too much recursion']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-call-stack',
+      title: 'Look for calls inside calls',
+      why: buildProgressAwareWhy(snapshot, 'The message "Maximum call stack size exceeded", or in Firefox "too much recursion", means that too many calls were open at the same time, or that one call got too many arguments.'),
+      actions: [
+        'Does one of your functions call itself? Log its arguments, and check that it stops at some point.',
+        'A call such as Math.max(...list) hands over every entry as an argument of its own. For a very long list, that can be too much.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-numbers',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['small and large numbers']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['two prices are far apart', 'several have the same height']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-numbers',
+      title: 'Check how your code compares two heights',
+      why: buildProgressAwareWhy(snapshot, 'This check mixes numbers with one, two and more digits, such as 9, 27 and 100.'),
+      actions: [
+        'Log the heights after every sort. Are the numbers in the right order?',
+        'Sort the numbers 100, 9 and 27 in the same way as in your code, and log the result. Which one comes first?',
+        'Where does your code find out which of two heights is larger? Try it there with 9 and 10.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-free-steps',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['steps in one direction cost nothing', 'tables at height 0', 'cost when it is very large', 'with one table, and']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['both prices are the same', 'price for each direction', 'two prices are far apart', 'several heights cost the same', 'several have the same height']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-free-steps',
+      title: 'Try the smallest and the largest numbers',
+      why: buildProgressAwareWhy(snapshot, 'These checks use the limits of the page: a price of 0, a table at height 0, a single table, and a cost with ten digits.'),
+      actions: [
+        'Call levelTables with the heights 13, 22 and 6 and with a price of 0 for one direction. Log both prices inside your function.',
+        'Does your code use a height or a price as a condition? What does it do there with 0?',
+        'Take the example with the very large cost, and log every number on the way. At which step does it get wrong?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-equal-heights',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['several have the same height']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['both prices are the same', 'price for each direction', 'two prices are far apart', 'several heights cost the same']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-equal-heights',
+      title: 'Use a list in which two tables are equal',
+      why: buildProgressAwareWhy(snapshot, 'In this check, several tables have the same height. Each of them counts, and each of them costs money when it moves.'),
+      actions: [
+        'Try the heights 11, 11, 11, 20 and 26 with 3 cents for both directions. Log every height that your code compares, together with its cost.',
+        'Does your code see all five tables? Log how many entries it works with.',
+        'What does your loop do when the next table has the same height as the one before?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-lowest-height',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['several heights cost the same']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['both prices are the same', 'two prices are far apart', 'several have the same height', 'small and large numbers']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-lowest-height',
+      title: 'Look at two heights with the same cost',
+      why: buildProgressAwareWhy(snapshot, 'The cost in your answer can be right, but another height has the same cost and is lower. The page says which one to return.'),
+      actions: [
+        'Try the heights 16 and 9 with 3 cents for both directions. Which heights cost 21 cents?',
+        'In which order does your code look at the heights? What happens when a second one has the same cost?',
+        'Does your code calculate a place in the list? Check it when the result has no digits behind the point.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-level',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['both prices are the same', 'price for each direction', 'two prices are far apart', 'several heights cost the same', 'cost nothing', 'same height', 'small and large', 'height 0', 'very large', 'search through all heights']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-level',
+      title: 'Check the answer from the message on paper',
+      why: buildProgressAwareWhy(snapshot, 'The message shows the heights, both prices, your answer and the right one. When the cost does not fit your own height, the sum is wrong. When it fits, another height is cheaper, or it costs the same and is lower.'),
+      actions: [
+        'Write each height of the message in a line. Next to it, write how far this table has to go to your height, and in which direction.',
+        'Multiply the steps down and the steps up by their prices. Is the sum the cost of your answer?',
+        'Do the same for the right height. Which tables make the difference?',
+        'Take the same heights with both prices exchanged. Does your answer change?',
+        'Does the first call of your function give the right answer, and the second one not? Then look for something that your code keeps between two calls.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-no-order',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['returns null when one singer', 'returns null when no right order']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['one after the other', 'begins with the chosen song, wherever', 'has most of the songs', 'has many songs']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-no-order',
+      title: 'Try the list with three songs',
+      why: buildProgressAwareWhy(snapshot, 'In these checks, no order follows the rules. Then the answer is null, and not an empty list or a part of the order.'),
+      actions: [
+        'Take one song of Mira and two of Juno. Write down the order when Mira begins. Which singer comes twice in a row?',
+        'Now let a song of Juno begin. What is different?',
+        'Log what your function returns for both. At which point does your code decide that there is no order?',
+        'Is the answer right when you make only this one call? Then look for something that your code keeps from the call before.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-one-or-two-songs',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['with one song and']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['one after the other', 'begins with the chosen song, wherever', 'returns null when']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-one-or-two-songs',
+      title: 'Call orderSongs with one song and with two songs',
+      why: buildProgressAwareWhy(snapshot, 'For lists that are so short, you can say the answer at once. Two songs of the same singer have no right order, and one song alone has one.'),
+      actions: [
+        'Log what your function returns for one song. Is it a list with one id?',
+        'Do the same for two songs of different singers, and for two songs of the same singer.',
+        'Does a part of your code expect that there is a second song, or a second singer?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-possible-order',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['has most of the songs', 'has many songs']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['one after the other', 'begins with the chosen song, wherever']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-possible-order',
+      title: 'Look for the order that your code gives up',
+      why: buildProgressAwareWhy(snapshot, 'Each of these lists has at least one right order. But one singer has a lot of the songs, so many other orders break a rule.'),
+      actions: [
+        'Read the message first. Is your answer null, or do two songs of one singer meet?',
+        'Find a right order for this list on paper.',
+        'Log the state of your code after every song. Where does it leave the order that you found?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-songs-apart',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['same singer and the same title', 'every id as it is', 'name of every singer']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['one after the other', 'begins with the chosen song, wherever', 'has most of the songs', 'has many songs']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-songs-apart',
+      title: 'Follow one song through your code',
+      why: buildProgressAwareWhy(snapshot, 'These checks use songs with equal titles, the id 0, and names that look alike. The id tells which song it is, and the text of the name tells which singer.'),
+      actions: [
+        'Take the song from the message. Log every place where your code stores its id or its singer, and compare the value each time.',
+        'Can two different songs, or two different singers, look the same to your code?',
+        'Does your code use an id as a condition? What does it do there with 0?',
+        'Is every id in your answer still a number?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-songs',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'took', 'stopped after', 'timed out']) &&
+          includesAny(name, ['one after the other', 'begins with the chosen song, wherever', 'has most of the songs', 'has many songs', 'returns null when', 'same singer and the same title', 'every id as it is', 'name of every singer', 'search through all orders']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-songs',
+      title: 'Play the songs of your answer one by one',
+      why: buildProgressAwareWhy(snapshot, 'The message names the rule that your answer breaks, and it shows your answer, the songs and the id of the first one.'),
+      actions: [
+        'Write the singer next to each id of your answer. Is the first song the chosen one, and is every song there once?',
+        'When two songs of one singer meet, look at the moment before. Which other singers had songs left then?',
+        'When the end goes wrong, go back song by song. At which place could another choice have saved the end?',
+        'Does your function return a list of ids, and not the songs or the singers?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-long-lists',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'took', 'stopped after', 'timed out']) &&
+          includesAny(name, ['in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-long-lists',
+      title: 'The answer for a longer list is wrong, not late',
+      why: buildProgressAwareWhy(snapshot, 'This check is about long lists, but its message does not name a time. Your code was fast enough here, and the answer was not right.'),
+      actions: [
+        'The message names the length of the list. Which part of your code runs differently for so many entries?',
+        'Does your code stop after a fixed number of tries or steps, or does it begin with a fixed number?',
+        'Do the numbers get larger than in the other checks? Log the largest one.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-level-speed',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['levelTables gives the right answer in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-level-speed',
+      title: 'Count how often your code reads a table',
+      why: buildProgressAwareWhy(snapshot, 'These checks use longer and longer lists, up to 60,000 tables, with heights up to 1,000,000. Some lists are in a mixed order, some are sorted, and some have only two or three different heights.'),
+      actions: [
+        'Count the steps of your code for 1,000 tables and for 2,000. Are there twice as many, or four times as many?',
+        'Look at every filter, reduce, slice and loop that runs inside another loop. How many entries does each of them read?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-songs-speed',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['orderSongs finds an order in time', 'orderSongs returns null in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-songs-speed',
+      title: 'Count how many orders your code tries',
+      why: buildProgressAwareWhy(snapshot, 'These checks use lists with 6, 7, 8 and more songs, up to 500. Usually, the message names the length at which your code got too slow.'),
+      actions: [
+        'Does your code get slow with about 10 to 30 songs? Then it goes back and tries another way again and again. How many more ways are there with one song more?',
+        'Which of these ways differ only in songs of the same singer?',
+        'Does it get slow with some hundreds of songs? Then look for a loop in a loop in a loop.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-cheapest-level-and-no-two-adjacent-default',
+    questionId: 'js-cheapest-level-and-no-two-adjacent',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-cheapest-level-and-no-two-adjacent-default',
+      title: 'Write one function, run the tests, then write the other',
+      why: buildProgressAwareWhy(snapshot, 'The two functions do not need each other, and the name of each group of tests tells you which one it calls.'),
+      actions: [
+        'Begin with levelTables and one fixed height. Add up what it costs to bring three tables to this height.',
+        'Go on with orderSongs and a list in which every song has another singer. Then only the first song matters.',
+        'Then read the rules once more, and add one rule after the other. Leave the long lists for the end.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-methods',
+    questionId: 'js-inherit-by-hand',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['methods of its parents', 'instanceof true']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-methods',
+      title: 'Ask where the search for a method goes',
+      why: buildProgressAwareWhy(snapshot, 'These checks use a harp, which is a child of Instrument, and a cello, which is a child of Bowed. Bowed is a child of Instrument.'),
+      actions: [
+        'Make one harp and call label() on it. Where does JavaScript look first, and where should it look next?',
+        'Draw one box for each function and one box for each prototype. Then draw an arrow for every link that your code makes.',
+        'Compare the arrows of a harp with those of a cello. The cello needs one step more.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-later-method',
+    questionId: 'js-inherit-by-hand',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['a parent gets later']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-later-method',
+      title: 'Add a method after the call',
+      why: buildProgressAwareWhy(snapshot, 'This check adds a method to the parent when a cello exists already, and it also writes a new version of an old method.'),
+      actions: [
+        'Does your code copy something from the parent? A copy knows only what was there at the time of the call.',
+        'Add a method to Instrument after the call and look for it on an old cello.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-kept-methods',
+    questionId: 'js-inherit-by-hand',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['the child had before the call']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-kept-methods',
+      title: 'Compare the prototype before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'In this check the methods of the child exist before the call, and they have to work after it. Harp has a method of its own, and Cello has its own version of label. At the end, tune gets a new version.'),
+      actions: [
+        'Log the names on Harp.prototype before the call and after it. Which ones are missing?',
+        'Does your code put another object in the place of Harp.prototype? What happens to the things on the old one?',
+        'Call label() on a cello. The version of Cello has to win over the version of Instrument.',
+        'When only the new version of tune is missing, ask whether your code lets anybody replace a method.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-kept-properties',
+    questionId: 'js-inherit-by-hand',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['getters, setters, symbols and plain values']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-kept-properties',
+      title: 'Not every property is a normal method',
+      why: buildProgressAwareWhy(snapshot, 'This check puts five things on the prototype of the child: place with a getter and a setter, a method whose key is a symbol, the hidden getter code, the number pedals, and the hidden method pluck.'),
+      actions: [
+        'Read the message: which of the four does not work any more?',
+        'When place or code has undefined in its text, the getter ran too early, on an object without a shelf.',
+        'The last comparison asks what for...in shows: place and pedals, but not code and pluck. That was so before the call, and it has to stay so.',
+        'When a property is missing, ask which kinds of properties your code sees when it goes through the prototype.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-replaced-prototype',
+    questionId: 'js-inherit-by-hand',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['the child was replaced']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-replaced-prototype',
+      title: 'Try a prototype that was written by hand',
+      why: buildProgressAwareWhy(snapshot, 'In this check the prototype of the child is an object in curly braces. Drum has no constructor in it, and Flute has one.'),
+      actions: [
+        'Make a drum and call hit() and label(). Which of the two is missing?',
+        'Does your code use the prototype that the function has now, or does it make another one?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-constructor-value',
+    questionId: 'js-inherit-by-hand',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['sets constructor to the child']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-constructor-value',
+      title: 'Follow the search for constructor',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the property constructor of six objects. For the drum and the flute, the prototype was replaced. The new one of the drum has no such property, and the new one of the flute has it.'),
+      actions: [
+        'The list in the message has the order harp, cello, bowed instrument, drum, flute, instrument. Which place is wrong?',
+        'Log the names on Drum.prototype itself. When constructor is not there, JavaScript goes on with its search. Whose constructor does it find?',
+        'When the last place is wrong, your code has changed the parent.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-constructor-hidden',
+    questionId: 'js-inherit-by-hand',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['constructor in a for...in loop']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-constructor-hidden',
+      title: 'Look at everything that a loop shows',
+      why: buildProgressAwareWhy(snapshot, 'This check looks for the name constructor in a for...in loop over a harp, a drum and a flute. The prototype of the flute already contains a visible constructor before the call.'),
+      actions: [
+        'The message says for which of the three the loop shows constructor. What is special about this one before the call?',
+        'A property has a value, and it also has settings. One setting decides whether a loop shows it. Which setting does constructor have after your code?',
+        'Test the flute alone: its constructor has the right value from the start, but the wrong setting.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-own-constructor',
+    questionId: 'js-inherit-by-hand',
+    priority: 81,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['have its own constructor']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-own-constructor',
+      title: 'Write to constructor on one object',
+      why: buildProgressAwareWhy(snapshot, 'This check writes a text into the property constructor of a harp and of a drum, and reads it again. The program uses this for the name of the builder.'),
+      actions: [
+        'Try harp.constructor = 5 after the call and log the result. Is there an error, or is the old value still there?',
+        'A property has settings. One of them decides whether anybody can write to it, and it also counts for the objects below.',
+        'When only the drum fails, compare the settings of a constructor that was there before with those of a new one.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-functions',
+    questionId: 'js-inherit-by-hand',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['properties of the parent function', 'properties of the child function']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-functions',
+      title: 'Think of the functions as objects',
+      why: buildProgressAwareWhy(snapshot, 'These checks put properties on the functions themselves, for example Instrument.maxDays and Harp.maxDays. They do not use the prototypes.'),
+      actions: [
+        'Read Harp.maxDays after the call. Where does JavaScript look when Harp has no such property?',
+        'Change Instrument.maxDays after the call and read Harp.maxDays again. An old number means that your code made a copy.',
+        'Give Harp its own maxDays before the call. It has to be the same after the call.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-runs-nothing',
+    questionId: 'js-inherit-by-hand',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['runs neither function']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-runs-nothing',
+      title: 'Find out who runs the parent',
+      why: buildProgressAwareWhy(snapshot, 'In this check every function writes its name into a list when it runs. After linkToParent, the list has to be empty. Triangle does not call Instrument, so a triangle has no shelf and no loans.'),
+      actions: [
+        'Go through linkToParent line by line. Which line runs Child or Parent?',
+        'Log Triangle.prototype after the call. Data such as loans does not belong there, because all triangles would share it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-parent-unchanged',
+    questionId: 'js-inherit-by-hand',
+    priority: 76,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['neither the parent nor another child']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-parent-unchanged',
+      title: 'Look at the parent after the call',
+      why: buildProgressAwareWhy(snapshot, 'This check compares the parents before and after the calls. One parent is Instrument, and the other one is a drum whose prototype has no constructor. Then Harp gets new things, and the check looks for them on Instrument and on Bowed.'),
+      actions: [
+        'Log the names on Parent.prototype before and after the call. When there is a new one, which line has added it?',
+        'Are Harp.prototype and Instrument.prototype two objects, or one object with two names? Compare them with ===.',
+        'Is there a line in your code that writes to the parent?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-chain-names',
+    questionId: 'js-inherit-by-hand',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['nearest prototype up to the top', 'follows the prototypes and not']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-chain-names',
+      title: 'Write the chain on paper',
+      why: buildProgressAwareWhy(snapshot, 'These checks build short and long chains, with up to 14 names. In one of them, the constructor on a prototype names a function that is not a part of the chain.'),
+      actions: [
+        'Take a snare drum and write down every object above it, one below the other. Your result needs one name for each of them.',
+        'When the first name is there twice, look at the place where your loop begins.',
+        'What brings your code to the next step: the prototype or its constructor? Only one of them is the way up.',
+        'When the run stops without an answer, a loop does not end. Log what changes in each round.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-chain-simple-values',
+    questionId: 'js-inherit-by-hand',
+    priority: 68,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['simple values', 'there is no prototype']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-chain-simple-values',
+      title: 'Try values that are not normal objects',
+      why: buildProgressAwareWhy(snapshot, 'These checks use arrays, functions, strings, numbers and booleans, also 0, false and an empty string. One array comes from a child of Array. They also use null, undefined and two objects that have nothing above them.'),
+      actions: [
+        'Call chainOf with 0, with \'\' and with null. Two of them have a chain, and one does not.',
+        'Look at the condition that decides when the result is empty. Which values does it catch?',
+        'What does your code do when the very first step up comes to null?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-chain-own-constructor',
+    questionId: 'js-inherit-by-hand',
+    priority: 66,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['no name from the value itself']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-chain-own-constructor',
+      title: 'Look at the value and at its prototype separately',
+      why: buildProgressAwareWhy(snapshot, 'In this check the value has a property called constructor: a text, a function, or the one that a normal prototype has.'),
+      actions: [
+        'Which object does your code read first, the value or the one above it?',
+        'Try { constructor: 5 }. The result has one name, and it does not come from the 5.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-chain-question-mark',
+    questionId: 'js-inherit-by-hand',
+    priority: 64,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['writes ? ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-chain-question-mark',
+      title: 'Find the prototype that has no name',
+      why: buildProgressAwareWhy(snapshot, 'Some of the prototypes in these checks have no constructor of their own. Others have one that is a text, null, an object, or a function without a name.'),
+      actions: [
+        'Read a missing constructor on a prototype and log what you get. Where does this value come from?',
+        'Count the names: there is one for each prototype, also for one without a name.',
+        'The value can also be a function. Above SnareDrum is the function Drum, so Drum is a prototype here.',
+        'One of the chains ends without Object. Which methods does its last prototype have?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-chain-of-links',
+    questionId: 'js-inherit-by-hand',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['linkToParent has made']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-chain-of-links',
+      title: 'Use chainOf to check linkToParent',
+      why: buildProgressAwareWhy(snapshot, 'This check links Bowed and Cello and reads the chain of three objects. Both of your functions are needed for it.'),
+      actions: [
+        'First look at the other chainOf checks. When they pass, the mistake is in linkToParent.',
+        'A missing name means a missing link. A name that is there twice, or a ?, points to constructor.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-inherit-by-hand-default',
+    questionId: 'js-inherit-by-hand',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-inherit-by-hand-default',
+      title: 'Begin with one child and one method',
+      why: buildProgressAwareWhy(snapshot, 'The two functions do not need each other, so you can write chainOf first and use it to look at your links.'),
+      actions: [
+        'Write Instrument and Harp from the test file into the editor, and make one harp. What does it find, and what is missing?',
+        'Get one method of the parent to work. Then go through the rules one by one: earlier methods, constructor, properties on the functions.',
+        'When the run stops without an answer, a loop does not end.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-fields',
+    questionId: 'react-reusable-form-hook',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['In both forms, every field has its label']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-fields',
+      title: 'Look at all nine fields before you type',
+      why: buildProgressAwareWhy(snapshot, 'This check finds every field by the text of its label. It reads the start values of both forms. Then it types into the two fields Costume and ticks one box, and reads the other fields again.'),
+      actions: [
+        'Click on each label in the preview. Does the right input get the focus, also in the second form?',
+        'Compare the start values in the two screens with the page. Which field starts with a number, and which one with a tick?',
+        'Type into the second field Costume. What does the first one show?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-values',
+    questionId: 'react-reusable-form-hook',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The server gets text as it was typed']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-values',
+      title: 'Read the saved line under the forms',
+      why: buildProgressAwareWhy(snapshot, 'This check types a text with spaces around it and leaves the field. It types numbers, also 0, and ticks boxes. Then it sends one form right after the other and compares the lines that the server has saved.'),
+      actions: [
+        'Send a report with 0 hours. What does the input show, and what does the saved line say?',
+        'Fill in both forms and send them quickly, one after the other. How many requests does the page show?',
+        'In the saved line, which values have quotation marks around them?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-first-error',
+    questionId: 'react-reusable-form-hook',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The error of a field comes when the focus leaves it']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-first-error',
+      title: 'Walk through the empty forms with the Tab key',
+      why: buildProgressAwareWhy(snapshot, 'This check types into a field for the first time and empties it again. Then it moves the focus to the next field and reads the errors. Once it clicks beside the forms. After that it changes the fields that were left, and reads the errors after every change. It does the same in the second form.'),
+      actions: [
+        'Press Tab through the first form. After each press, which errors are there?',
+        'Type a letter and take it away again, without leaving the field. Is there an error already?',
+        'Type two letters into a field with an error. When does the text go? Is the focus still in the field?',
+        'What does your number field give when somebody empties it?',
+        'Did the second form show an error before anybody was there?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-changing-rules',
+    questionId: 'react-reusable-form-hook',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['An error also follows a change of another field']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-changing-rules',
+      title: 'Change something else, and watch the error',
+      why: buildProgressAwareWhy(snapshot, 'This check leaves two fields of the first form empty, without an error. Then it ticks Somebody else collects it, and the box Carnival week at the top of the page. It takes the ticks away and sets them again, and reads the errors each time.'),
+      actions: [
+        'Leave Name of this person empty, and tick the box above it. What happens, and when?',
+        'Leave The fee is paid without a tick. Then switch Carnival week on and off.',
+        'At which moments does your code ask the rules? Which rules does it have at this moment?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-error-text',
+    questionId: 'react-reusable-form-hook',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Each error text belongs to its own input']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-error-text',
+      title: 'Inspect an input with an error in each form',
+      why: buildProgressAwareWhy(snapshot, 'This check sends both forms with errors. For every wrong input it reads aria-invalid, and the text that aria-describedby leads to. Then it repairs two fields and counts the wrong inputs again.'),
+      actions: [
+        'Send both forms while they are empty. Inspect the two inputs Costume. Which attributes do they have?',
+        'Search the page for the id in aria-describedby. How often is it there?',
+        'Repair a field. Which attributes does its input have now?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-send-with-errors',
+    questionId: 'react-reusable-form-hook',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Sending with errors saves nothing']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-send-with-errors',
+      title: 'Send a form with errors, and press the button again',
+      why: buildProgressAwareWhy(snapshot, 'This check sends the first form several times and repairs one field after the other. After each send, it looks where the focus is. Between two sends it types into a field. Then it sends the second form with the Enter key, from a field further down. At the end it reads the number of requests, and it looks for the red line about loading the page.'),
+      actions: [
+        'Send the empty first form twice. Where is the focus after each press?',
+        'Make Days, Name of this person and The fee is paid wrong. Which of them gets the focus?',
+        'Keep an error in the first form and send the second one. In which form is the focus?',
+        'After a send with errors, type two letters. Is the focus still in the same field?',
+        'Does the number of requests change? Is there a red line under the forms?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-saving',
+    questionId: 'react-reusable-form-hook',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A form saves once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-saving',
+      title: 'Press the button again while it says Saving',
+      why: buildProgressAwareWhy(snapshot, 'This check sends a loan. While the save is running, it makes a field wrong, presses the button again and sends the form once more. After the answer, it reads the saved line and both forms. Then it fills in a second loan, ticks Carnival week last, and sends it with and without the fee.'),
+      actions: [
+        'Click twice on Borrow it. How many requests does the page show?',
+        'What does the form look like after the save? Which start values does it have, and is there an error?',
+        'Change Days to 0 while the button says Saving. What does the page show now, and what after the answer?',
+        'Fill in a loan, and tick Carnival week as the last thing before you send. Is the loan saved without the fee?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-save-failed',
+    questionId: 'react-reusable-form-hook',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After a failed save the values stay']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-save-failed',
+      title: 'Take the server down, and try again and again',
+      why: buildProgressAwareWhy(snapshot, 'This check takes the server down and sends a report three times: twice as it is, and once with an empty field. It types into fields during a save and after it. It reads the message, the values and the number of requests after each step. Then the server comes back, and the report is saved. At the end, a loan fails and starts over.'),
+      actions: [
+        'Tick The server is down and send a report. Which text does the page show, and where does it come from?',
+        'Change a field while the button says Saving. What is in the field after the answer?',
+        'Type something after the failed save. Is the message still there? When does it go?',
+        'After a failed save, empty a field that you have not left yet. What does the page say?',
+        'Bring the server back. Can you still send the form?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-start-over',
+    questionId: 'react-reusable-form-hook',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Start over brings the start values back']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-start-over',
+      title: 'Fill in both forms, and press Start over in one of them',
+      why: buildProgressAwareWhy(snapshot, 'This check fills in both forms and starts them over, one after the other. It reads all values. Then it starts over after a field was left, and after a send with errors. Each time it types and looks for errors that come too early.'),
+      actions: [
+        'Press Start over in the first form. What happens in the second one?',
+        'Which fields are not empty at the start? What do they show after Start over?',
+        'Start over after a send with errors. Then type a letter and take it away again. Is there an error?',
+        'Press Start over a second time after new changes. Is the result the same?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-reusable-form-hook-default',
+    questionId: 'react-reusable-form-hook',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-reusable-form-hook-default',
+      title: 'Begin with FormField and one field',
+      why: buildProgressAwareWhy(snapshot, 'Every check finds the inputs by their labels and types into them. As long as FormField shows no label and no input, all checks fail.'),
+      actions: [
+        'Open the preview. Does each field of the two forms have a label and an input?',
+        'Which element connects a label with its input?',
+        'Type one letter. Which function gets the new value, and who keeps it?',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-every-event',
+    questionId: 'react-event-channel-hook',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Every speaker hears each train once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-every-event',
+      title: 'Count the lines after Two trains',
+      why: buildProgressAwareWhy(snapshot, 'This check sends one train, then two trains with one click, and then two more trains. After each click it counts the lines of the notebook and reads the new ones. The desk writes its own line after it has sent both trains, so this line has to come last. Two of the trains come from Oslo, one after the other.'),
+      actions: [
+        'Click on Two trains. Which line stands last in the notebook? Which speakers did not hear the first of the two trains?',
+        'In which order did the speakers join? Compare it with the order of the lines.',
+        'When does your code call the listeners: before send returns, or later?',
+        'What happens when two events have the same text?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-leave-and-return',
+    questionId: 'react-event-channel-hook',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A speaker that is switched off hears nothing']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-leave-and-return',
+      title: 'Switch the hall off and on again',
+      why: buildProgressAwareWhy(snapshot, 'This check switches the hall off, sends a train, switches the hall on, and sends another one. It reads the counter after each step. Then it switches all three speakers off, sends a train, and lets the kiosk and the platform come back, in this order.'),
+      actions: [
+        'Switch the hall off. Does the counter say Leaves: 1? If it says 0, who should call the leave function, and when?',
+        'Send a train while the hall is off, and then switch it on. Does the hall write a line before the next train comes?',
+        'Which speaker writes the last line after the hall is back?',
+        'After one speaker has left, do the others still hear each train once?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-newest-volume',
+    questionId: 'react-event-channel-hook',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A speaker uses its newest volume']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-newest-volume',
+      title: 'Change the volume, and look at the counter',
+      why: buildProgressAwareWhy(snapshot, 'This check changes the volume of the hall and of the kiosk, and sends two trains. Each line of the notebook has to name the volume of this moment. At the end, the counter still has to say Joins: 4. Leaves: 0.'),
+      actions: [
+        'Which volume stands in the line of the hall: the one on its button, or an older one?',
+        'Does the counter change when you click on a volume, or when a train arrives? Which part of your hook runs again then?',
+        'From which render is the function that the channel calls?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-other-event',
+    questionId: 'react-event-channel-hook',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A speaker that changes from trains to buses']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-other-event',
+      title: 'Let the hall play the buses, and then the trains again',
+      why: buildProgressAwareWhy(snapshot, 'This check switches the platform and the kiosk off, so only the hall writes. The hall changes to the buses, back to the trains, and to the buses once more. After each change, the check reads the counter and sends a train.'),
+      actions: [
+        'Click on Plays trains once. The counter has to go up by one join and by one leave. What does it do?',
+        'Send a train while the hall plays the buses. How many lines come, and what do they name?',
+        'Change back to the trains. Does the hall hear the next train? What does your hook remember from the first time?',
+        'The bus stop sends two buses with one train. Do both arrive?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-event-from-a-listener',
+    questionId: 'react-event-channel-hook',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The buses that a listener sends wait']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-event-from-a-listener',
+      title: 'Follow one train through the station',
+      why: buildProgressAwareWhy(snapshot, 'In this check the kiosk plays the buses. The bus stop joined first, so it hears each train before the speakers do, and it sends two buses right away. The hall and the platform still have to write their lines first. With Two trains, the buses of the first train come before the second train.'),
+      actions: [
+        'Let the kiosk play the buses, and click on Next train. Who writes the first line?',
+        'Write down on paper what happens from the click to the last line. Where does your code go when the bus stop calls send?',
+        'Is a bus missing? What does your code do with the second bus while the train is still being delivered?',
+        'Click on Two trains. Which line stands last?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-taxis',
+    questionId: 'react-event-channel-hook',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Three taxis wait']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-taxis',
+      title: 'Watch the first taxi drive off',
+      why: buildProgressAwareWhy(snapshot, 'This check calls three taxis and switches the hall off and on, so the hall joins behind them. Then it sends four trains and reads every line. When a taxi hears a train, it calls all leave functions of the taxis, also old ones, and the other taxis join again. All of this happens while the train is being delivered.'),
+      actions: [
+        'Read wait in src/square.ts. Who is in the channel before the first taxi hears the train, and who is in it after that?',
+        'How many taxis take a guest from the first train? When it is more than one, is the second one a taxi that has left or a taxi that has just joined?',
+        'Is a speaker missing, or does one write two lines for the same train? In which train does this start?',
+        'What does your leave function do when it is called a second time?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-passenger',
+    questionId: 'react-event-channel-hook',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A passenger who gets off a train']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-passenger',
+      title: 'Go with the passenger from the train to the bus',
+      why: buildProgressAwareWhy(snapshot, 'In this check the kiosk plays the buses, and one passenger waits for a train. The passenger hears the train after the bus stop has sent two buses, and joins for the buses then. At the first bus, the passenger leaves and sends a third one. After the next train, only two buses come.'),
+      actions: [
+        'Let the kiosk play the buses, and click on One passenger and on Next train. Does the notebook say that the passenger takes Bus 1?',
+        'When does your code decide who hears Bus 1: when the bus stop sends it, or when it is delivered?',
+        'Which buses does the kiosk name, and in which order? What does your code do when a listener of a bus sends another bus?',
+        'Send the next train. When the passenger takes a bus again, who has put this listener back into the channel?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-two-stations',
+    questionId: 'react-event-channel-hook',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['North and South do not hear each other']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-two-stations',
+      title: 'Send a train to North, and look at South',
+      why: buildProgressAwareWhy(snapshot, 'This check sends trains to both stations, one after the other, and reads both notebooks each time. In South, the kiosk goes up to volume 4 and breaks. Only South may list this problem. Then the hall of South is switched off, and only the counter of South may change.'),
+      actions: [
+        'Click on Next train in North. Does the notebook of South stay empty?',
+        'How many times does the page call createChannel? What does each call make, and what do the calls share?',
+        'Break the kiosk of South. In which station does the problem stand, and does the line name the kiosk?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-broken-speaker',
+    questionId: 'react-event-channel-hook',
+    priority: 45,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A broken speaker stops nobody']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-broken-speaker',
+      title: 'Send two trains to a broken speaker',
+      why: buildProgressAwareWhy(snapshot, 'In this check the kiosk plays the buses, and the hall goes up to volume 4 and throws. Then the platform breaks too. The check counts the lines of the notebook and reads the list of problems after each train. Then both go back to volume 1, and the kiosk breaks: it throws once for each bus.'),
+      actions: [
+        'Break the hall and send a train. Do the platform and the kiosk still write their lines?',
+        'Send a second train. When nothing happens at all, what does your code still remember from the first one?',
+        'How many problems does the list show after each train? Does each line name a speaker? If not, what does your code give to onError?',
+        'Bring the hall back to volume 1. Does it hear the next train?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-event-channel-hook-default',
+    questionId: 'react-event-channel-hook',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-event-channel-hook-default',
+      title: 'Start with the counter of North',
+      why: buildProgressAwareWhy(snapshot, 'Every check first waits until the counter of North says Joins: 4. Leaves: 0. As long as the components do not join, all checks fail in the same place.'),
+      actions: [
+        'Let useListen join the channel of the station first. The counter then goes up.',
+        'Then let join keep the listener, and let send call it. One click on Next train has to write three lines.',
+        'Work on one check after the other, from the top. The first ones need only the speakers and the desk.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-inputs',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 102,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['changed a list with']) ||
+          (includesAny(name, ['does not change']) && includesAny(errorLine, ['equal', 'to be'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-inputs',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'The tests look at the list that they passed to your function, also when it is long. It has to hold the same numbers in the same order as before.'),
+      actions: [
+        'Log the list before the call and after it, and note what is different.',
+        'Look up each array method that your code calls. Does it return something new, or does it change the array itself?',
+        'Does your code treat a long list in another way than a short one? For a long list, the message names its length.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-call-stack',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 101,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['call stack', 'too much recursion', 'too many arguments']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-call-stack',
+      title: 'Look for calls inside calls',
+      why: buildProgressAwareWhy(snapshot, 'The message "Maximum call stack size exceeded", or in Firefox "too much recursion", means that too many calls were open at the same time, or that one call got too many arguments.'),
+      actions: [
+        'Does one of your functions call itself? Log its arguments, and check that it stops at some point.',
+        'How deep can these calls get for 100,000 hours, when the wind gets stronger all the time?',
+        'A call such as Math.max(...list) hands over every entry as an argument of its own. For a very long list, that is too much as well.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-whole-litres',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['parts of a litre']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['trip without a pier', 'after every change, and not only', 'needs the full tank', 'that does not fit into the tank', 'even a full tank is not enough']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-whole-litres',
+      title: 'Look at the parts of a litre',
+      why: buildProgressAwareWhy(snapshot, 'The changes can have .25, .5 or .75, but the ferry starts with whole litres. The start must be enough, and one litre less must not be enough.'),
+      actions: [
+        'Work out the start for one crossing of -6.25 and a reserve of 0. Does your function return a whole number, and is it large enough?',
+        'Try the changes -0.5, -0.5, -0.5 with a reserve of 0. How many litres does the ferry use in total?',
+        'In which lines does your code round a number? How often does each of them run?',
+        'Only the start is a whole number. Later, the tank can hold 7.75 litres. Does your code keep such a number, also at a pier?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-order',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['trip without a pier', 'after the ferry has been there', 'after every change, and not only']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-order',
+      title: 'Write down the tank after every change',
+      why: buildProgressAwareWhy(snapshot, 'These trips are short, and the tank is large enough for all of them. The reserve has to be there after every change, and not only after the last one.'),
+      actions: [
+        'Take the trip from the message. Write the tank down after every change, first with your start and then with one litre less.',
+        'At which change does the tank get closest to the reserve? Does your code look at this change?',
+        'Can the ferry use the fuel of a pier before it gets there?',
+        'Is exactly the reserve enough in your code, or does it want more?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-start-of-the-trip',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['at the start too', 'an empty trip']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-start-of-the-trip',
+      title: 'Look at the moment before the first change',
+      why: buildProgressAwareWhy(snapshot, 'The reserve also has to be in the tank when the ferry leaves. That is true for a trip that begins with a pier, and for a trip without any change.'),
+      actions: [
+        'Call your function with an empty trip and a reserve of 7. The answer is 7. What do you get?',
+        'What is the smallest start that your code can ever return?',
+        'With a reserve of 0, a start of 0 can be right. Does your code return the number 0, or something else?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-full-tank',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['needs the full tank']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['even a full tank is not enough', 'that does not fit into the tank']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-full-tank',
+      title: 'Try the largest start that is allowed',
+      why: buildProgressAwareWhy(snapshot, 'Here the only right start is the full tank. That is allowed, and the answer is a number and not null.'),
+      actions: [
+        'One crossing uses 30 litres, the tank holds 30, and the reserve is 0. What does your function return?',
+        'Which is the largest start that your code looks at?',
+        'Look at every comparison with capacity in your code. Should the two sides be allowed to be equal?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-larger-start',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['does not raise the start']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['that does not fit into the tank', 'even a full tank is not enough']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-larger-start',
+      title: 'Do the trip once more with your answer',
+      why: buildProgressAwareWhy(snapshot, 'With more fuel at the start, there can also be more in the tank at a pier. Then less fits in, and more stays there. So a larger start does not always help.'),
+      actions: [
+        'Take the trip -2, 6, -13, -4 with a tank for 15 litres and a reserve of 1. Write the tank down after every change, with the start that your code returns.',
+        'When your code raises the start, what does that change at the piers that come before this point?',
+        'How much is in the tank after a pier at most? Is that enough for all the crossings up to the end?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-pier',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['that does not fit into the tank', 'even a full tank is not enough']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-pier',
+      title: 'Watch the tank at a pier',
+      why: buildProgressAwareWhy(snapshot, 'The tank never holds more than its capacity. What does not fit stays at the pier, and the ferry cannot use it later. When no start is enough, the answer is null.'),
+      actions: [
+        'Take a trip from the test and write down how much is in the tank after each pier. Is this number ever larger than the capacity?',
+        'After a large pier, the tank is full. How far does the ferry get from there? Does your code notice when this is not far enough?',
+        'What does your function return when no start works? Log it: null, undefined, -1 and Infinity are four different things.',
+        'A pier with too much fuel does not end the trip. The ferry takes what fits.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-more-trips',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['short trips', 'trip of 200 changes']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-more-trips',
+      title: 'Do the trip from the message by hand',
+      why: buildProgressAwareWhy(snapshot, 'The checks for single rules passed. These trips mix several rules. For a short trip, the message names the trip, your answer and the right one.'),
+      actions: [
+        'Write the tank down after every change, with the right start from the message. Then do the same with your answer.',
+        'Is the right answer null? Then find the change at which even the best start fails.',
+        'Take changes away from the trip, one by one, as long as your answer stays wrong. A short trip shows the mistake best.',
+        'Does the message name a time, or is there no answer at all? Then count the steps of your code for a trip with 10 changes and for one with 20.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-empty-winds',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['a single hour and with an empty list']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['stretch for every length', 'between calm ones', 'stronger or weaker all the time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-empty-winds',
+      title: 'Call calmestStretches with an empty list',
+      why: buildProgressAwareWhy(snapshot, 'The answer has one object for each length. An empty list of winds has no length, and a list with one hour has exactly one.'),
+      actions: [
+        'Log calmestStretches([]). It should be an empty list, and not null, undefined or a list with something in it.',
+        'Log calmestStretches([500]). 500 is the strongest wind that can come. Does your code start with a number that is not larger?',
+        'Which line of your code expects at least one hour?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-numbers',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['small, large and decimal', 'hours without wind', 'almost the same']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['stretch for every length', 'between calm ones', 'stronger or weaker all the time', 'first one of several', 'equal values next to each other']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-numbers',
+      title: 'Follow the number itself through your code',
+      why: buildProgressAwareWhy(snapshot, 'These lists have 0, decimals, and numbers with one, two and three digits. Each of them is a wind like any other.'),
+      actions: [
+        'Log every wind that your code stores. Is it still the number from the list, with its decimals?',
+        'Where does your code ask whether a value is there? Try it with the value 0.',
+        'Does your code sort? Sort 100, 9.5 and 10 in the same way, and log the result.',
+        'Compare 6 and 6.0001 in the way your code does it. They are two different winds, and 6 is the calmer one, also when it comes much later.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-first-start',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['first one of several']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['stretch for every length', 'between calm ones', 'stronger or weaker all the time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-first-start',
+      title: 'Look for a second stretch that is as calm',
+      why: buildProgressAwareWhy(snapshot, 'In these lists, several stretches of the same length are equally calm. The one that starts first is the right one.'),
+      actions: [
+        'Take the first list of the test: 4, 13, 4, 7, 4. For length 1, there are three stretches with the wind 4. Which start do you return?',
+        'Find every place where your code replaces one answer by another. What happens there when both winds are equal?',
+        'Is the start right for one length and wrong for the next one? Then compare where these two answers come from.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-equal-hours',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['equal values next to each other']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['stretch for every length', 'between calm ones', 'stronger or weaker all the time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-equal-hours',
+      title: 'Try a list in which two hours are the same',
+      why: buildProgressAwareWhy(snapshot, 'Hours with the same wind can stand next to each other. They belong to the same stretch, because none of them is stronger than the other.'),
+      actions: [
+        'Call your function with 8, 8. Both answers have the wind 8 and the start 0. What do you get for length 2?',
+        'Look at every comparison of two winds in your code. What should happen when they are equal?',
+        'Then try 17, 9, 9, 9, 21, and compare the answers for length 3 and length 4.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-calm-stretches',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 89,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['stretch for every length', 'between calm ones', 'stronger or weaker all the time', 'much stronger than all the others', 'first one of several', 'equal values next to each other']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-calm-stretches',
+      title: 'List all stretches of one length',
+      why: buildProgressAwareWhy(snapshot, 'For each length, only the strongest wind of a stretch counts. The calmest stretch is the one in which this number is the smallest.'),
+      actions: [
+        'Take the first list of the test and the length 2. Write down every stretch with its strongest wind, and mark the smallest number.',
+        'Compare this with your object for length 2. Is the wind wrong, the start, or both? start is the first hour of the stretch, and the list begins with hour 0.',
+        'Does your answer have one object for each length, in the order 1, 2, 3 and so on?',
+        'Do the hours of each stretch follow each other? When your code sorts something, log it and check its order.',
+        'Is the first call right and the second one wrong? Then look for something that your code keeps from the call before.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-short-lists',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['short lists']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-short-lists',
+      title: 'Make the list from the message shorter',
+      why: buildProgressAwareWhy(snapshot, 'This list mixes equal and different winds. The message shows it as one text with a digit for each hour, next to your answers and the right ones.'),
+      actions: [
+        'Find the first length for which your answer is different. Is it the wind or the start?',
+        'Take hours away from one end of the list, as long as your answer stays wrong.',
+        'For the short list that is left, write down all stretches of this length and their strongest winds.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-long-lists',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          !includesAny(errorLine, ['took', 'stopped after', 'not run', 'timed out']) &&
+          includesAny(name, ['gives the right answers in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-long-lists',
+      title: 'The answer for a longer list is wrong, not late',
+      why: buildProgressAwareWhy(snapshot, 'This check is about long lists, but its message does not name a time. Your code was fast enough here, and an answer was not right.'),
+      actions: [
+        'The message names the length of the list and the length of the stretch. Make a list with the same pattern and only 6 hours, and call your function with it.',
+        'Does your code do something else for long lists, or does it store numbers in an array of a fixed size?',
+        'Do the winds with decimals stay as they are?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-speed',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented']) &&
+          includesAny(name, ['gives the right answers in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-speed',
+      title: 'Count how often your code reads an hour',
+      why: buildProgressAwareWhy(snapshot, 'These checks use longer and longer lists, up to 100,000 hours. The message names the length at which your code got too slow.'),
+      actions: [
+        'Count the steps of your code for 1,000 hours and for 2,000. Are there twice as many, or four times as many?',
+        'Log how often your code reads the first hour of the list. Does this number grow with the list?',
+        'Look at every slice, find, reduce and copy with ... inside a loop. How many entries does each of them read?',
+        'What does your code already know about the hour before, when it comes to the next one?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-running-balance-and-calm-windows-default',
+    questionId: 'js-running-balance-and-calm-windows',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-running-balance-and-calm-windows-default',
+      title: 'Write one function, run the tests, then write the other',
+      why: buildProgressAwareWhy(snapshot, 'The two functions do not need each other, and the name of each group of tests tells you which one it calls.'),
+      actions: [
+        'Begin with fuelAtStart and a trip that has only crossings. Then add the piers, and after that the limit of the tank.',
+        'Go on with calmestStretches and a list of four hours. Write the four answers down by hand first.',
+        'Then read the rules once more, and add one rule after the other. Leave the long lists for the end.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

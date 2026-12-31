@@ -30,6 +30,7 @@ const CHECKED_DEC_24 = '2026-12-24';
 const CHECKED_DEC_25 = '2026-12-25';
 const CHECKED_DEC_27 = '2026-12-27';
 const CHECKED_DEC_29 = '2026-12-29';
+const CHECKED_DEC_30 = '2026-12-30';
 const CHECKED_DEC_31 = '2026-12-31';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
@@ -1010,6 +1011,46 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://www.uipath.com/careers',
       covers: 'The four values, and hybrid work: at least two days a week on site, depending on the team',
       checkedAt: CHECKED_DEC_29,
+    },
+  ],
+  'de-shaw': [
+    {
+      label: 'D. E. Shaw India: interviewing',
+      url: 'https://www.deshawindia.com/careers/interviewing',
+      covers: 'The steps of an application in India, with answers for applicants',
+      checkedAt: CHECKED_DEC_30,
+    },
+    {
+      label: 'D. E. Shaw India: interviewing guide (PDF)',
+      url: 'https://www.deshawindia.com/assets/articles/D_E_Shaw_Interviewing_Guide.pdf',
+      covers: 'Interview subjects for each department in India, technology included',
+      checkedAt: CHECKED_DEC_30,
+    },
+    {
+      label: 'Open job: Senior Member, Tech (Comply Tech), frontend',
+      url: 'https://www.deshawindia.com/careers/senior-member-tech-comply-tech-frontend-10991',
+      covers: 'The frontend job that was open in India on 30 December 2026',
+      checkedAt: CHECKED_DEC_30,
+    },
+  ],
+  zscaler: [
+    {
+      label: 'Candidate resource hub',
+      url: 'https://www.zscaler.com/candidate-resource-hub',
+      covers: 'The steps from application to offer, what interviewers look at, help for people with a disability, and the tools.',
+      checkedAt: CHECKED_DEC_30,
+    },
+    {
+      label: 'AI guidelines for candidates',
+      url: 'https://www.zscaler.com/aicandidateguide',
+      covers: 'Where AI is allowed and where it is not, from the application to the homework.',
+      checkedAt: CHECKED_DEC_30,
+    },
+    {
+      label: 'Job advert: Staff Software Engineer - React.js',
+      url: 'https://job-boards.greenhouse.io/zscaler/jobs/5042239007',
+      covers: 'One frontend job in detail: the tools, the tests, and how much writing it expects.',
+      checkedAt: CHECKED_DEC_30,
     },
   ],
 };

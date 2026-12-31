@@ -1068,6 +1068,58 @@ const AUTHORED_GUIDE_SMOKE = [
     reportUrl: 'https://leetcode.com/discuss/post/7576808/',
   },
   {
+    label: 'D. E. Shaw',
+    route: '/companies/de-shaw/preview',
+    title: 'D. E. Shaw Frontend Interview Questions: 23 Reported + Guide',
+    description:
+      'D. E. Shaw frontend interview: the online test with a small React build, the interviews after it, and 23 reported questions with examples.',
+    h1: 'D. E. Shaw Frontend Interview Questions',
+    kicker: 'D. E. Shaw frontend prep guide',
+    headings: [
+      'What to practise for your kind of job',
+      'What we read, and how much of it',
+      'questions candidates reported',
+      'A 7-day D. E. Shaw frontend interview preparation plan',
+      'D. E. Shaw frontend interview FAQ',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who had an interview at D',
+    resources: [
+      '/javascript/coding/js-debounce',
+      '/javascript/coding/js-take-latest',
+      '/react/trivia/react-keys-in-lists',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8595314/',
+  },
+  {
+    label: 'Zscaler',
+    route: '/companies/zscaler/preview',
+    title: 'Zscaler Frontend Interview Questions: 26 Reported + Guide',
+    description:
+      'Zscaler frontend interview guide: a Promise by hand, 15 minutes on prototypes, a hook to finish, and 26 reported questions.',
+    h1: 'Zscaler Frontend Interview Questions',
+    kicker: 'Zscaler frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and where people interviewed',
+      'questions candidates reported',
+      'A 7-day Zscaler frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Zscaler reported these questions',
+    resources: [
+      '/javascript/trivia/js-this-keyword',
+      '/javascript/trivia/js-event-delegation',
+      '/javascript/trivia/js-typescript-interface-vs-type',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://medium.com/p/df8bd862aaf3',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

@@ -1,0 +1,160 @@
+{
+  "contentId": "react-custom-hooks",
+  "tech": "react",
+  "query": "react custom hooks",
+  "reviewedAt": "2026-12-30",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true
+  },
+  "competitors": [
+    {
+      "label": "React docs: Reusing Logic with Custom Hooks",
+      "url": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "category": "canonical_docs",
+      "selectionReason": "The main source on custom hooks and the first result for the query. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The docs show more kinds of hooks, and both pages take an effect out of a component and repair a function that restarts it, so actionableExamples stays a tie. The win in realWorldUseCases is about finding a mistake in a running project: our page goes from what you see to the cause, and prints what each mistake does to the page. As far as the search shows it, the docs have no short answer to say aloud. Our page compares a hook with a function, a component and context in one table, says what to return, and tests the hook.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "In a real project, you see a strange page or a busy server first:",
+          "The sign for W2 now shows the minutes of W1, because the old watcher still sets the state.",
+          "New connections or requests start again and again"
+        ],
+        "followUpConfusion": [
+          "A hook returns values. A component returns what should be on the page.",
+          "Each call of `useDoneSignal` has its own `quiet`.",
+          "If you leave `onDone` out of the list, both pass, and only the lint rule finds the mistake."
+        ]
+      },
+      "theirStrengths": [
+        "The primary source: a hook shares logic and not state, and its name says a concrete purpose.",
+        "Explains why hooks named after a moment, such as useMount, cause problems."
+      ],
+      "theirGaps": [
+        "The parts that the search shows have no printed run that counts how often an effect starts.",
+        "No short answer that a candidate can say aloud, and no debounce hook."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Several hooks from practice: a form field, a connection to a chat and hooks that hide an effect."
+        ],
+        "actionableExamples": [
+          "Takes repeated state and handlers out of a component and gives the hook a clear interface."
+        ],
+        "followUpConfusion": [
+          "Says that two components with the same hook do not share a value, and that shared state must move up."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add two or three short hooks from practice, such as one for a form field, since the docs show several kinds and our page follows one hook."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: 30 React Hooks Interview Questions and Answers",
+      "url": "https://www.greatfrontend.com/blog/30-essential-react-hooks-interview-questions-you-must-know",
+      "category": "interview_prep",
+      "selectionReason": "A list of interview questions on hooks that also has the question about custom hooks. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The list covers all built-in hooks and has exercises for small custom hooks on other pages, so followUpConfusion stays a tie. As far as the search shows it, custom hooks get a few sentences there. Our page follows one hook from the component to the test, and prints what happens after each mistake.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A sign on a web page shows how many minutes a washing machine still needs.",
+          "Now a signal should ring when the machine is done."
+        ],
+        "actionableExamples": [
+          "The effect started four times, and the signal rang twice.",
+          "We put the mistakes back into the hook.",
+          "The sign for W2 now shows the minutes of W1, because the old watcher still sets the state."
+        ]
+      },
+      "theirStrengths": [
+        "Many short answers on all built-in hooks in one place.",
+        "Links to exercises in which you write small custom hooks and check them."
+      ],
+      "theirGaps": [
+        "The parts that the search shows name no mistake in a custom hook.",
+        "They do not say when a plain function or a component is better."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names a hook for loading data that several components can use."
+        ],
+        "actionableExamples": [
+          "A definition and the rule for the name. The exercises stand on other pages."
+        ],
+        "followUpConfusion": [
+          "Thirty questions with answers on state, effects, refs, memoization and custom hooks."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Link to a free coding exercise in which the reader writes a custom hook, since the list of GreatFrontEnd has such exercises and our page links only to a list that loads data."
+        ]
+      }
+    },
+    {
+      "label": "thoughtbot: Custom React Hooks and When to Use Them",
+      "url": "https://thoughtbot.com/blog/custom-react-hooks",
+      "category": "tutorial_reference",
+      "selectionReason": "An article on exactly the second half of our question: when to write a custom hook. The page could not be opened from the session, so this comparison rests on the parts of it that a web search shows.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "It gives two clear conditions for a hook, shows one hook for reuse and one only for readability, and warns about the cost, so realWorldUseCases stays a tie. As far as the search shows it, it has nothing on cleanup, on functions from the caller, on return values or on tests.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "React sees a changed dependency. It stops the watcher and starts a new one.",
+          "Now there is one start and one `ring`."
+        ],
+        "followUpConfusion": [
+          "Two components only look alike today.",
+          "This matters when the caller lists it as a dependency, or gives it to a component in `memo`."
+        ]
+      },
+      "theirStrengths": [
+        "Two conditions that are easy to remember: no JSX comes out, and other hooks are called inside.",
+        "Says that a hook can be worth it without reuse, and that each abstraction has a cost."
+      ],
+      "theirGaps": [
+        "The parts that the search shows do not mention what goes wrong when the hook is used.",
+        "Nothing on tests, on the lint rule or on the React Compiler."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "One hook that several pages use, and one that only makes its parent easier to read."
+        ],
+        "actionableExamples": [
+          "Replaces a repeated effect in several pages with one call of a hook."
+        ],
+        "followUpConfusion": [
+          "Compares a hook with a component and with a plain function in two conditions."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Show in code a hook that only one component calls and that makes it easier to read, since thoughtbot has such an example and our page only says it."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

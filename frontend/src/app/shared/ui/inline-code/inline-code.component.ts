@@ -5,22 +5,23 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 // edges become strong. The leftmost match wins, so ** inside a code span and
 // backticks inside bold stay literal. Everything else remains text,
 // including HTML tags, unmatched delimiters, and other Markdown syntax.
-const INLINE_MARKUP = /(?<!`)`([^`\n]+)`(?!`)|(?<!\*)\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*(?!\*)/g;
+// Code between two lines of three backticks keeps its lines, as a block.
+const INLINE_MARKUP = /(?<!`)```\n([\s\S]+?)\n```(?!`)|(?<!`)`([^`\n]+)`(?!`)|(?<!\*)\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*(?!\*)/g;
 
 /** The text fa-inline-code renders, without its code and strong markup. */
 export function stripInlineMarkup(value: string | null | undefined): string {
-  return (value ?? '').replace(INLINE_MARKUP, (_match, code?: string, strong?: string) => code ?? strong ?? '');
+  return (value ?? '').replace(INLINE_MARKUP, (_match, block?: string, code?: string, strong?: string) => block ?? code ?? strong ?? '');
 }
 
 @Component({
     selector: 'fa-inline-code',
     imports: [CommonModule],
-    template: `<ng-container *ngFor="let part of parts"><code *ngIf="part.code">{{ part.text }}</code><strong *ngIf="part.strong">{{ part.text }}</strong><ng-container *ngIf="!part.code && !part.strong">{{ part.text }}</ng-container></ng-container>`,
+    template: `<ng-container *ngFor="let part of parts"><code *ngIf="part.code" [class.is-block]="part.block" [attr.tabindex]="part.block ? 0 : null">{{ part.text }}</code><strong *ngIf="part.strong">{{ part.text }}</strong><ng-container *ngIf="!part.code && !part.strong">{{ part.text }}</ng-container></ng-container>`,
     styleUrls: ['./inline-code.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InlineCodeComponent {
-  parts: Array<{ text: string; code?: boolean; strong?: boolean }> = [];
+  parts: Array<{ text: string; code?: boolean; block?: boolean; strong?: boolean }> = [];
 
   @Input() set text(value: string | null | undefined) {
     const text = value ?? '';
@@ -29,7 +30,9 @@ export class InlineCodeComponent {
     for (const match of text.matchAll(INLINE_MARKUP)) {
       const index = match.index!;
       if (index > start) parts.push({ text: text.slice(start, index) });
-      parts.push(match[1] !== undefined ? { text: match[1], code: true } : { text: match[2], strong: true });
+      const [, block, code, strong] = match;
+      if (block !== undefined) parts.push({ text: block, code: true, block: true });
+      else parts.push(code !== undefined ? { text: code, code: true } : { text: strong, strong: true });
       start = index + match[0].length;
     }
     if (start < text.length) parts.push({ text: text.slice(start) });

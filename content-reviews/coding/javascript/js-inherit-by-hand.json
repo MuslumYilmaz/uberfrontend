@@ -1,0 +1,59 @@
+{
+  "id": "js-inherit-by-hand",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "8d201c2763981fe66e10c995c3cdd5af814c17c395d440ff1c35e3c015a2d2c8",
+  "pageHash": "3641bc667cd9147f3c6742ec2f2e03fa384c1ae7527856d5226c79ca50ef3fc2",
+  "checksHash": "aca75ad5b1610182082a0a64221dae729227c75ecd23cb7bf4e3239d1238f835",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 13,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 13,
+      "passedAllChecks": 6
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "One right way to write chainOf fails, and the review tried it four times (a3-1, a3-5, a3-16, a3-22). It saves the function that reads descriptors when its file is loaded, reads the constructor from the descriptor value, and then gives a question mark for Object. The test runner locks Object.prototype and shows its constructor through a getter, and the tests take this away only while chainOf runs. In a browser this solution is right. None of the three blind solvers wrote it so; most people call the function on Object or read the property directly.",
+    "A4": "Six wrong solutions pass. Two pairs of habits are behind four of them: a constructor behind a getter is not read, and a static method called name is taken for a name (a4-4, a4-8, a4-9, a4-15). One adds a visible property for the parent to the prototype (a4-25). One shares a constructor that was set on one object with all objects of the class (a4-26). The tests read for...in for the names that they know, and they set a constructor on one object of each class.",
+    "A5": "The unnamed function, the method with a symbol and the own constructor each have one input. A solution that treats a second symbol or a second unnamed function differently needs extra code for it.",
+    "B4": "The names that for...in shows are compared for the names that the tests know, not as a full list (a4-25). The test for the kept methods also replaces one of them after the call, and the page does not say that this stays possible. Every normal method can be replaced, and only a solution that locks the prototype fails.",
+    "C4": "Fixed after the review. The two hints now talk about six objects and five things, in the order of the tests. Hint texts are not part of the content that the review covers."
+  }
+}

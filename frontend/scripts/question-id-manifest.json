@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T05:16:34.199Z",
+  "generatedAt": "2026-12-31T06:28:20.059Z",
   "entries": [
     {
       "tech": "angular",
@@ -605,6 +605,12 @@
     {
       "tech": "css",
       "kind": "trivia",
+      "id": "css-justify-content-vs-align-items",
+      "file": "css/trivia.json"
+    },
+    {
+      "tech": "css",
+      "kind": "trivia",
       "id": "css-make-element-responsive",
       "file": "css/trivia.json"
     },
@@ -996,6 +1002,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-chainable-ride-queue",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-cheapest-level-and-no-two-adjacent",
       "file": "javascript/coding.json"
     },
     {
@@ -1397,6 +1409,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-inherit-by-hand",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-interval-toolkit",
       "file": "javascript/coding.json"
     },
@@ -1746,6 +1764,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-run-with-perf-budget",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-running-balance-and-calm-windows",
       "file": "javascript/coding.json"
     },
     {
@@ -2555,6 +2579,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-polyfill-vs-transpiler",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-prevent-form-submission",
       "file": "javascript/trivia.json"
     },
@@ -2717,6 +2747,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-typescript-vs-javascript",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-undefined-vs-not-defined",
       "file": "javascript/trivia.json"
     },
@@ -2814,6 +2850,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "web-app-several-languages",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-mobile-friendly-website",
       "file": "javascript/trivia.json"
     },
     {
@@ -3006,6 +3048,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-endpoint-slider-comments-votes",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-event-channel-hook",
       "file": "react/coding.json"
     },
     {
@@ -3281,6 +3329,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-reusable-form-hook",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-role-aware-routes",
       "file": "react/coding.json"
     },
@@ -3498,6 +3552,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-core-problem-and-non-goals",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-custom-hooks",
       "file": "react/trivia.json"
     },
     {

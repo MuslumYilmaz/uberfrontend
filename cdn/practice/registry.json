@@ -2461,6 +2461,29 @@
     "assetRef": "questions/css/trivia.json#css-inline-internal-external"
   },
   {
+    "id": "css-justify-content-vs-align-items",
+    "family": "question",
+    "title": "What is the difference between justify-content and align-items?",
+    "route": "/css/trivia/css-justify-content-vs-align-items",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "justify-content shares out the free space along the main axis, the direction in which the items follow each other. align-items places each item across it.",
+    "tags": [
+      "css",
+      "flexbox",
+      "layout",
+      "alignment",
+      "centering",
+      "grid",
+      "basics"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-justify-content-vs-align-items"
+  },
+  {
     "id": "css-margin-vs-padding",
     "family": "question",
     "title": "What is the difference between margin and padding?",
@@ -3933,6 +3956,26 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-chainable-ride-queue"
+  },
+  {
+    "id": "js-cheapest-level-and-no-two-adjacent",
+    "family": "question",
+    "title": "Cheapest Common Level, and No Two Adjacent the Same",
+    "route": "/javascript/coding/js-cheapest-level-and-no-two-adjacent",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write two functions for a street café that prepares a party.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "optimization",
+      "performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-cheapest-level-and-no-two-adjacent"
   },
   {
     "id": "js-palindrome-check",
@@ -5640,6 +5683,34 @@
     "updatedAt": "2026-12-29",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-typescript-utility-types"
+  },
+  {
+    "id": "web-mobile-friendly-website",
+    "family": "question",
+    "title": "How do you build a website that works well on phones?",
+    "route": "/javascript/trivia/web-mobile-friendly-website",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Start with the people who open the site on a phone, and with one number that should change.",
+    "tags": [
+      "responsive",
+      "css",
+      "html",
+      "media-queries",
+      "viewport",
+      "images",
+      "forms",
+      "accessibility",
+      "performance",
+      "ux",
+      "browser",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-mobile-friendly-website"
   },
   {
     "id": "js-check-data-type-with-typeof",
@@ -8006,6 +8077,27 @@
     "assetRef": "questions/javascript/coding.json#js-run-length-compression"
   },
   {
+    "id": "js-running-balance-and-calm-windows",
+    "family": "question",
+    "title": "Running Sum with Two Limits, and the Calmest Window of Every Size",
+    "route": "/javascript/coding/js-running-balance-and-calm-windows",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write two JavaScript functions for a small harbour. The first one finds the smallest amount of fuel with which a ferry can finish its trip. Its tank has a limit at the top and a reserve at the bottom.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "numbers",
+      "optimization",
+      "performance"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 50,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-running-balance-and-calm-windows"
+  },
+  {
     "id": "js-repeated-character-runs",
     "family": "question",
     "title": "Runs of Repeated Characters and Words by Dropping Repeats",
@@ -9302,6 +9394,32 @@
     "assetRef": "questions/javascript/trivia.json#js-higher-order-function"
   },
   {
+    "id": "js-polyfill-vs-transpiler",
+    "family": "question",
+    "title": "What is a polyfill, and how is it different from a transpiler such as Babel?",
+    "route": "/javascript/trivia/js-polyfill-vs-transpiler",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A polyfill is code that adds a missing function to the browser while the page runs. A transpiler such as Babel rewrites new syntax into older syntax, usually before the page goes live.",
+    "tags": [
+      "polyfills",
+      "browser",
+      "build",
+      "tooling",
+      "syntax",
+      "es6",
+      "prototypes",
+      "array-methods",
+      "security",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-polyfill-vs-transpiler"
+  },
+  {
     "id": "http-rest-api",
     "family": "question",
     "title": "What is a REST API? Explained for frontend developers",
@@ -9756,6 +9874,30 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-repaint-reflow"
+  },
+  {
+    "id": "js-typescript-vs-javascript",
+    "family": "question",
+    "title": "What is the difference between TypeScript and JavaScript?",
+    "route": "/javascript/trivia/js-typescript-vs-javascript",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "TypeScript is JavaScript plus types. A checker compares your code with the types before it runs, so you see a value that does not fit while you type. Then the types are removed, and the browser runs normal JavaScript.",
+    "tags": [
+      "typescript",
+      "types",
+      "type-checking",
+      "type-system",
+      "static-typing",
+      "tooling",
+      "migration",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-typescript-vs-javascript"
   },
   {
     "id": "js-unit-vs-integration-testing",
@@ -10303,6 +10445,28 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-includes-and-array-callbacks"
+  },
+  {
+    "id": "js-inherit-by-hand",
+    "family": "question",
+    "title": "Write Inheritance by Hand in JavaScript, Without class",
+    "route": "/javascript/coding/js-inherit-by-hand",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A music school lends instruments to its students. Its program is older than the word `class`, so it uses constructor functions such as `Instrument` and `Harp`. Write two functions for it.",
+    "tags": [
+      "prototypes",
+      "inheritance",
+      "objects",
+      "functions",
+      "classes",
+      "edge-cases"
+    ],
+    "access": "free",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-inherit-by-hand"
   },
   {
     "id": "js-tests-that-catch-bugs",
@@ -12275,6 +12439,31 @@
     "assetRef": "questions/react/coding.json#react-dynamic-table"
   },
   {
+    "id": "react-event-channel-hook",
+    "family": "question",
+    "title": "React Event Channel Hook: Send and Listen Without Prop Drilling",
+    "route": "/react/coding/react-event-channel-hook",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write an event channel and two hooks in React and TypeScript. Speakers, taxis and a bus stop on two railway stations hear what the desk sends, without a prop between them.",
+    "tags": [
+      "react",
+      "typescript",
+      "hooks",
+      "context",
+      "effects",
+      "events",
+      "subscriptions",
+      "closures",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-event-channel-hook"
+  },
+  {
     "id": "react-fetch-list-states",
     "family": "question",
     "title": "React Fetch and Render a List with Loading, Error and Empty States",
@@ -13283,6 +13472,31 @@
     "assetRef": "questions/react/trivia.json#react-core-problem-and-non-goals"
   },
   {
+    "id": "react-custom-hooks",
+    "family": "question",
+    "title": "What Is a Custom Hook in React, and When Should You Write One?",
+    "route": "/react/trivia/react-custom-hooks",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A custom hook shares logic, not state. We move an effect into a hook, make three common mistakes and print what happens. Then: hook or plain function, what to return, a test and a debounce hook.",
+    "tags": [
+      "react",
+      "hooks",
+      "effects",
+      "state",
+      "callbacks",
+      "patterns",
+      "memoization",
+      "debounce",
+      "testing"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-custom-hooks"
+  },
+  {
     "id": "react-jsx-transform-and-why-not-required",
     "family": "question",
     "title": "What is JSX, and how does React transform it?",
@@ -13870,6 +14084,34 @@
     "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-usestate-purpose"
+  },
+  {
+    "id": "react-reusable-form-hook",
+    "family": "question",
+    "title": "Write a Reusable Form Hook in React",
+    "route": "/react/coding/react-reusable-form-hook",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A theater lends its costumes. Its page has two forms: one to borrow a costume, and one to report damage. Both screens are ready, but the parts that they share are missing.",
+    "tags": [
+      "react",
+      "typescript",
+      "hooks",
+      "forms",
+      "controlled-inputs",
+      "validation",
+      "components",
+      "state",
+      "derived-state",
+      "async",
+      "focus",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-reusable-form-hook"
   },
   {
     "id": "ai-agent-run-inspector",

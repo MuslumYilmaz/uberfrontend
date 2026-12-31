@@ -34,6 +34,8 @@ import { CISCO_COMPANY_PREVIEW } from './cisco-preview-content';
 import { EPAM_COMPANY_PREVIEW } from './epam-preview-content';
 import { OKTA_COMPANY_PREVIEW } from './okta-preview-content';
 import { UIPATH_COMPANY_PREVIEW } from './uipath-preview-content';
+import { DE_SHAW_COMPANY_PREVIEW } from './de-shaw-preview-content';
+import { ZSCALER_COMPANY_PREVIEW } from './zscaler-preview-content';
 import { SPOTIFY_COMPANY_PREVIEW } from './spotify-preview-content';
 import { WAYMO_COMPANY_PREVIEW } from './waymo-preview-content';
 import { XAI_COMPANY_PREVIEW } from './xai-preview-content';
@@ -83,6 +85,8 @@ export const AUTHORED_COMPANY_PREVIEWS: Readonly<Record<string, AuthoredCompanyP
   epam: EPAM_COMPANY_PREVIEW,
   okta: OKTA_COMPANY_PREVIEW,
   uipath: UIPATH_COMPANY_PREVIEW,
+  'de-shaw': DE_SHAW_COMPANY_PREVIEW,
+  zscaler: ZSCALER_COMPANY_PREVIEW,
 };
 
 export type AuthoredCompanyPreviewRegistry = Readonly<Record<string, AuthoredCompanyPreview>>;

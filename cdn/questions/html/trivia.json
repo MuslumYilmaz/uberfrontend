@@ -975,7 +975,8 @@
     "difficulty": "easy",
     "importance": 4,
     "companies": [
-      "walmart"
+      "walmart",
+      "zscaler"
     ],
     "description": "Block-level elements start on a new line and take up the full width available, while inline elements stay within a line without breaking the flow of text. They play different roles in structuring and styling HTML documents. Choosing the right display affects layout, accessibility semantics, and performance; test with nested content.",
     "seo": {

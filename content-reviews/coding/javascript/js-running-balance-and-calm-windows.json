@@ -1,0 +1,55 @@
+{
+  "id": "js-running-balance-and-calm-windows",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "0e5c3713d1d25da448657392f692b6c975e78d5b735f6d99e7e6acfd29417440",
+  "pageHash": "41f6f12510231a08d908e4ba4d21ba36de678b893b434edd2448703f0acfba4c",
+  "checksHash": "78ae2c2a2552775cc823e356504f1c19dfa04a9335b9dca76bc280ccc8c98fb2",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "pass",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 0
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "B4": "The page gives a limit for up to 50,000 hours. A fast solution is measured at 25,600 and at 100,000 hours, and not at 50,000. The test asks for less than the page, so no right solution fails because of it."
+  }
+}

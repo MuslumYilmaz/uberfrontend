@@ -1,0 +1,56 @@
+{
+  "id": "js-cheapest-level-and-no-two-adjacent",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "f167793de91143568972d209ee553dd1d4e7ebac92d8f6b634c37bb34d0d1e54",
+  "pageHash": "92c9fee68913101940b039d585837ebebef638056d3b85995f7ca09f565e8466",
+  "checksHash": "c27c6d21d799fdb510b3e08e785dc8671e759306323d4510bdef18f5b61aa8d1",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 11,
+      "passedAllChecks": 11
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "One wrong solution passes all tests (a4-16). It tries orders and stops early only for the singer with the most songs at the start, so it can become very slow when another singer has almost as many songs. The long lists of the tests have one large singer, pairs, or only different singers. A helper compares the given list after each call, so a solution that sorts it in place also fails other tests, and the hint for changed inputs says so.",
+    "A5": "The long lists for the songs have one large singer in different places, pairs, or only different singers. No long list has two large singers. The short lists are compared with a search through all orders, so the answers for two large singers are tested there, but not the time."
+  }
+}

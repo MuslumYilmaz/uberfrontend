@@ -29,7 +29,9 @@
       "ibm",
       "cisco",
       "uipath",
-      "epam"
+      "epam",
+      "de-shaw",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -208,7 +210,8 @@
     "companies": [
       "spotify",
       "okta",
-      "epam"
+      "epam",
+      "de-shaw"
     ],
     "outputChallenge": {
       "language": "javascript",
@@ -641,7 +644,8 @@
       "american-express",
       "cisco",
       "uipath",
-      "epam"
+      "epam",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -1095,7 +1099,8 @@
       "expedia",
       "ibm",
       "american-express",
-      "cisco"
+      "cisco",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -1778,7 +1783,8 @@
     ],
     "importance": 4,
     "companies": [
-      "google"
+      "google",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -3314,7 +3320,8 @@
     ],
     "importance": 4,
     "companies": [
-      "american-express"
+      "american-express",
+      "de-shaw"
     ],
     "answer": {
       "blocks": [
@@ -3689,7 +3696,8 @@
       "agoda",
       "shopee",
       "binance",
-      "american-express"
+      "american-express",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -4217,7 +4225,8 @@
       "google",
       "meta",
       "amazon",
-      "binance"
+      "binance",
+      "de-shaw"
     ],
     "answer": {
       "blocks": [
@@ -7025,7 +7034,8 @@
     "importance": 5,
     "companies": [
       "apple",
-      "binance"
+      "binance",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -7143,7 +7153,8 @@
     "importance": 4,
     "companies": [
       "tesla",
-      "epam"
+      "epam",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -8618,7 +8629,8 @@
       "visa",
       "american-express",
       "cisco",
-      "epam"
+      "epam",
+      "de-shaw"
     ],
     "answer": {
       "blocks": [
@@ -12223,7 +12235,8 @@
     "companies": [
       "shopee",
       "google",
-      "cisco"
+      "cisco",
+      "de-shaw"
     ],
     "answer": {
       "blocks": [
@@ -12505,7 +12518,8 @@
     ],
     "importance": 3,
     "companies": [
-      "shopee"
+      "shopee",
+      "de-shaw"
     ],
     "answer": {
       "blocks": [
@@ -16776,7 +16790,8 @@
       "bloomberg",
       "goldman-sachs",
       "expedia",
-      "ibm"
+      "ibm",
+      "de-shaw"
     ],
     "answer": {
       "blocks": [
@@ -17665,7 +17680,7 @@
         },
         {
           "type": "text",
-          "text": "How JavaScript itself treats types while it runs is a question of its own: [static or dynamic typing](/javascript/trivia/js-static-vs-dynamic-typing)."
+          "text": "Two pages go further: [TypeScript and JavaScript compared](/javascript/trivia/js-typescript-vs-javascript), and how JavaScript itself treats types while it runs, [static or dynamic typing](/javascript/trivia/js-static-vs-dynamic-typing)."
         },
         {
           "type": "text",
@@ -17753,7 +17768,7 @@
     "updatedAt": "2026-12-25",
     "publishedAt": "2026-12-25",
     "seo": {
-      "title": "TypeScript Interface vs Type, and TypeScript vs JavaScript",
+      "title": "TypeScript Interface vs Type: Which One to Choose",
       "description": "What TypeScript adds to JavaScript, what it cannot check while a page runs, and how to choose between an interface and a type in an interview."
     },
     "incidentCard": {
@@ -22508,6 +22523,1018 @@
       "readerPromise": "You can explain single sign-on in under a minute, name every request between the two apps and the sign-in service, and say why signing out is the harder half.",
       "uniqueAngle": "One small sign-in service and two apps were built and opened in Chromium. The page prints every answer for the first app with its status, address and cookie, and says what is different for the second one.",
       "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-polyfill-vs-transpiler",
+    "title": "What is a polyfill, and how is it different from a transpiler such as Babel?",
+    "description": "A polyfill is code that adds a missing function to the browser while the page runs. A transpiler such as Babel rewrites new syntax into older syntax, usually before the page goes live. So optional chaining needs a transpiler, and Array.prototype.findLast needs a polyfill. Many projects use both.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "polyfills",
+      "browser",
+      "build",
+      "tooling",
+      "syntax",
+      "es6",
+      "prototypes",
+      "array-methods",
+      "security",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "zscaler"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nNew syntax and new functions fail in two different ways, so they need two different tools.\n\n- `?.` is **syntax**. A browser that does not know it runs nothing of the file, so no code in the file can help. A **transpiler** such as Babel has to rewrite it before, usually in the build.\n- `findLast` is a **method**. Where it is missing, only the call fails. Code that runs earlier can add the method, and that code is a **polyfill**. Babel alone does not add it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Polyfill vs transpiler: two different gaps</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Point",
+            "Transpiler",
+            "Polyfill"
+          ],
+          "rows": [
+            [
+              "Closes this gap",
+              "The browser cannot read the code",
+              "The browser can read the code, but a function or an object is missing"
+            ],
+            [
+              "Examples",
+              "`?.`, arrow functions, `async`",
+              "`findLast`, `Promise`, `Object.groupBy`"
+            ],
+            [
+              "Works",
+              "Usually in the build, before the page goes live",
+              "While the page runs, before your own code"
+            ],
+            [
+              "Changes",
+              "Your code",
+              "The objects of the browser, not your code"
+            ],
+            [
+              "Error without it",
+              "For `?.`: `SyntaxError: Unexpected token '.'`, and nothing in the file runs",
+              "When that line runs: `TypeError: loans.findLast is not a function`, or `ReferenceError: Promise is not defined`"
+            ],
+            [
+              "Tools",
+              "Babel, TypeScript, esbuild",
+              "core-js, or a small file of your own"
+            ]
+          ],
+          "caption": "The two tools next to each other. The error texts are those of Chrome.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one line with new syntax and a new method</strong>\n\nA club lends camping gear. The newest loan stands at the end of the list, and the page shows who took a tent last. This is `app.js`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const loans = [\n  { item: 'tent', member: 'Ida' },\n  { item: 'stove', member: 'Tom' },\n  { item: 'tent', member: 'Rosa' },\n];\n\nfunction isTent(loan) {\n  return loan.item === 'tent';\n}\n\nconsole.log('The list is open');\nconsole.log(loans.findLast(isTent)?.member);"
+        },
+        {
+          "type": "text",
+          "text": "The last line contains both gaps. `findLast` is a method from ES2023. It goes through the list from the end and returns the first item that passes the test. `?.` is syntax from ES2020: if nobody took a tent, the line gives `undefined` and not an error.\n\nA current browser prints `The list is open` and `Rosa`. We had no old browser, so we took Duktape 2.7, a small engine for devices. It follows the standard of 2009 (ES5), with a few newer parts such as `const`. It knows neither `?.` nor `findLast`.\n\n**Step 1: the file as it is.** Duktape prints one line:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "SyntaxError: parse error (line 12)"
+        },
+        {
+          "type": "text",
+          "text": "An engine reads a whole file before it runs the first line. Line 12 cannot be read, so line 11 does not run either, and `The list is open` never appears.\n\n**Step 2: after the transpiler.** We gave the file to Babel 7.29 as a plain script and named Chrome 79 as the oldest browser. Babel added a variable at the top and rewrote the last line:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "var _loans$findLast;\n// ... lines 1 to 11 mean the same as before ...\nconsole.log((_loans$findLast = loans.findLast(isTent)) === null || _loans$findLast === void 0\n  ? void 0 : _loans$findLast.member);"
+        },
+        {
+          "type": "text",
+          "text": "We only added the line break before `?`. `void 0` is another way to write `undefined`. So the line says: if the result is `null` or `undefined`, take `undefined`, else read `member`. Now Duktape prints:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "The list is open\nTypeError: undefined not callable (property 'findLast' of [object Array])"
+        },
+        {
+          "type": "text",
+          "text": "The file can be read, but `loans.findLast` is still there. For Babel, this is a normal call of a method. TypeScript 5.9 and esbuild 0.28 left the call in place too.\n\n**Step 3: after the polyfill.** This is `find-last.js`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "'use strict';\n\nif (!Array.prototype.findLast) {\n  Object.defineProperty(Array.prototype, 'findLast', {\n    configurable: true, // like a built-in method: others can delete it\n    writable: true, // or replace it\n    value: function findLast(callback) {\n      if (this == null) throw new TypeError('findLast called on null or undefined');\n      var list = Object(this); // turns a string into an object, leaves a list as it is\n      var length = Math.max(0, Math.floor(list.length) || 0); // a missing length is 0\n      if (typeof callback !== 'function') throw new TypeError('findLast needs a function');\n      for (var i = length - 1; i >= 0; i--) {\n        var value = list[i];\n        // arguments[1]: the optional second argument. A named one would change findLast.length\n        if (callback.call(arguments[1], value, i, list)) return value;\n      }\n    },\n  });\n}"
+        },
+        {
+          "type": "text",
+          "text": "`Array.prototype` is the object from which every array takes its methods. A method that you add there works for all arrays, but not for typed arrays such as `Uint8Array`. In the HTML, the polyfill stands first:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<script src=\"find-last.js\"></script>\n<script src=\"app.js\"></script>"
+        },
+        {
+          "type": "text",
+          "text": "In this order, Duktape prints what a new browser prints:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "The list is open\nRosa"
+        },
+        {
+          "type": "text",
+          "text": "Real browsers lie between these two ends:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Browser",
+            "Knows `?.`",
+            "Has `findLast`",
+            "The example needs"
+          ],
+          "rows": [
+            [
+              "Chrome 79 (December 2019)",
+              "No",
+              "No",
+              "Transpiler and polyfill"
+            ],
+            [
+              "Chrome 90 (April 2021)",
+              "Yes",
+              "No",
+              "Only the polyfill"
+            ],
+            [
+              "Chrome 97 (January 2022) and later",
+              "Yes",
+              "Yes",
+              "Nothing"
+            ]
+          ],
+          "caption": "What the example needs in three versions of Chrome. Firefox has `findLast` since version 104, Safari since 15.4.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>What does Babel do?</strong>\n\nBabel is a compiler that turns JavaScript into JavaScript. The word transpiler means just that: the result is source code again. Babel reads the code into a tree (parse), changes the tree (transform), and prints it as code again (generate).\n\nThe changes come from **plugins**, usually one for each new piece of syntax. Without a plugin, the code means the same as before and `?.` stays. A **preset** is a set of plugins. The preset `@babel/preset-env` picks the plugins that your oldest browsers need.\n\nBabel can also turn [JSX into function calls](/react/trivia/react-jsx-transform-and-why-not-required) and remove TypeScript types. It does not check the types. TypeScript, esbuild and SWC do similar work, so many projects use one of them instead. esbuild does not go back as far as ES5.\n\nThe rewritten code can need a polyfill itself. An `async` function becomes code that calls `Promise`, so a browser without `Promise` still fails."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>How to write a polyfill safely</strong>\n\nThis shorter version looks right, and it finds Rosa too:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Do not use this one\nArray.prototype.findLast = function (callback) {\n  return this.slice().reverse().find(callback);\n};\n\n// For the second call in the table\nfunction byItem(loan) {\n  return loan.item === this.item;\n}"
+        },
+        {
+          "type": "text",
+          "text": "But other code on the page trusts a polyfill like the real method:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Call",
+            "Built-in method",
+            "Shorter version"
+          ],
+          "rows": [
+            [
+              "`loans.findLast((loan, i) => i < 2).member`",
+              "`Tom`, the last one with index 0 or 1",
+              "`Rosa`, who has index 0 after `reverse`"
+            ],
+            [
+              "`loans.findLast(byItem, { item: 'stove' }).member`",
+              "`Tom`, the second argument becomes `this`",
+              "`TypeError`, the second argument gets lost"
+            ],
+            [
+              "`Array.prototype.findLast.call(document.querySelectorAll('li'), () => true)`",
+              "The last `<li>`",
+              "`TypeError: this.slice is not a function`"
+            ],
+            [
+              "`for (const i in loans) console.log(i);`",
+              "`0`, `1`, `2`",
+              "`0`, `1`, `2`, `findLast`"
+            ]
+          ],
+          "caption": "Run in Chromium 159, after we had deleted the built-in method. Our polyfill from step 3 gives the same results as the built-in one.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The shorter version also has no `if` in front, so it replaces the built-in method in new browsers. These rules help:\n\n- **Test for the feature, not for the browser.** `if (!Array.prototype.findLast)` asks what you want to know. The name of the browser can mislead: Chrome on an iPhone usually runs on Safari's engine. This `if` does not notice a built-in method with a bug.\n- **Keep the rules of the built-in method.** Look them up on MDN or in the standard. `[].findLast()` throws an error although the list is empty, so our file checks the callback before the loop. It reads the length once, so items that the callback adds at the end are not visited.\n- **Mind the holes in a list.** In `['tent', , ]`, nothing stands at index 1. `findLast` visits it as `undefined`, but `map` and `forEach` skip it.\n- **Hide the method from loops.** `Object.defineProperty` makes a property that `for...in` does not show. A new property that you set with `=` [shows up in every such loop](/javascript/trivia/js-for-in-vs-for-of).\n- **Add only what is in the standard.** For anything else, write a normal function with a name of your own.\n\nThe last rule has a history. Suppose somebody added `Set.prototype.union` years ago and let it take an array. Today browsers have a `union` of their own, so `if (!Set.prototype.union)` keeps the built-in one. It wants a Set or something like it, and `new Set(['tent']).union(['stove'])` throws a `TypeError`. The app breaks in new browsers only, and nobody has changed its code.\n\nYour name can also get in the way of the standard. In 2018, a test version of Firefox got a built-in `flatten` for arrays, and at least one popular site broke. The old library MooTools copied its array methods with a `for...in` loop. With the built-in `flatten` in place, the loop no longer saw that name, so one copy was missing. The method is called `flat` today."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-tags'></i> <strong>Polyfill, ponyfill, shim, fallback</strong>\n\n- **Polyfill:** adds the missing feature under its standard name, so all other code can use it as if it were built in.\n- **Ponyfill:** the same function as a module that you import, `findLast(loans, isTent)`. It changes no built-in object, which is good for a library.\n- **Shim:** the wider word for code in between, for example an old function that now calls a new one. Most people count a polyfill as a shim.\n- **Fallback:** another way without the feature, for example a button \"Copy link\" where `navigator.share` is missing."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-ban'></i> <strong>What cannot be polyfilled</strong>\n\n- **New syntax.** It needs a transpiler, and some syntax has no older form. For Chrome 60, Babel left the number `10n` (a BigInt) as it was.\n- **`Proxy`.** It sees every access to an object, also to names that do not exist yet. Older JavaScript cannot do that, so a full copy is not possible.\n- **`WeakRef`.** A script cannot find out whether the rest of the program still uses an object. A copy would keep every object in memory.\n- **Most of CSS.** The browser throws away rules that it cannot read. A script would have to load the style sheet again and set the styles itself, which is slow. Use `@supports` and a simpler style instead."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>How projects do it: targets, core-js and the cost</strong>\n\n**The list of browsers.** Many projects write down their oldest browsers once, for example `chrome >= 109` and `safari >= 16` in a file `.browserslistrc`. Babel reads it if its own config has no `targets`. esbuild has the option `target` and Vite `build.target` for the same purpose. These two change only syntax.\n\n**core-js** is a large collection of polyfills, mostly for the language. It has no `fetch`. A Babel plugin can add imports of the parts that you need. This is a `babel.config.json` for Babel 7.29:"
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "code": "{\n  \"targets\": \"chrome 79\",\n  \"presets\": [\"@babel/preset-env\"],\n  \"plugins\": [\n    [\"babel-plugin-polyfill-corejs3\", { \"method\": \"usage-global\", \"version\": \"3.50\" }]\n  ]\n}"
+        },
+        {
+          "type": "text",
+          "text": "`usage-global` means: look which new methods the code uses, and add them for the whole page. core-js has to be installed too. When a bundler runs Babel with this config, the output of our example also contains this line:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "import \"core-js/modules/es.array.find-last.js\";"
+        },
+        {
+          "type": "text",
+          "text": "With the target `chrome 97`, the line is gone. Many older projects use the option `useBuiltIns` of `@babel/preset-env` for the same job. Babel 8, from June 2026, has removed it and points to the plugin.\n\n**The cost.** People with new browsers load code that they do not need. When we asked Babel for all finished features in core-js, it took 284 files for Internet Explorer 11 and 7 for Chrome 150. So check your list now and then.\n\n**Load it only where it is missing.** A feature test can decide that in the browser:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "async function start() {\n  if (!Array.prototype.findLast) await import('./find-last.js');\n  await import('./app.js');\n}\nstart();"
+        },
+        {
+          "type": "text",
+          "text": "Chromium 159 did not ask for `find-last.js`. When we removed the method first, it loaded the polyfill and then the app. The loader is new syntax itself: it needs Chrome 63 or later.\n\n**Keep polyfills on your own domain.** A script from another domain can do everything on your page that your own code can do. The service polyfill.io sent each browser the polyfills that it needed. In February 2024 the domain was sold. In June the security firm Sansec reported that the service sent harmful code to some mobile visitors. By its count, more than 100,000 sites used it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**Loading the polyfill too late.** A static `import` always runs before the rest of its file. In Chrome 90, this file would fail:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "import './app.js';\nif (!Array.prototype.findLast) await import('./find-last.js');\n// The list is open\n// TypeError: loans.findLast is not a function"
+        },
+        {
+          "type": "text",
+          "text": "Put `import './find-last.js'` above `import './app.js'`, or use the function `start` from the last section.\n\n- **Writing the polyfill in new syntax.** With `?.` inside, the file fails in Chrome 79, which needs it. An [arrow function](/javascript/trivia/js-arrow-vs-regular-functions) is wrong too, because its `this` is not the array.\n- **Testing only in a new browser.** There, the `if` skips your code. Keep the built-in method in a variable, delete it, run the polyfill, and compare the two.\n- **Forgetting packages.** Many setups do not send `node_modules` through Babel. If a package contains new syntax, the old browser gets it unchanged."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Write a polyfill for `map`.\"** Ask first whether it should be a function of its own or a method on `Array.prototype`. Then the interviewer watches the rules. The callback gets the value, the index and the list. The second argument becomes `this`. Holes stay holes, and the new list has the same length. The old list does not change, and a missing callback is an error. Do not use `map` itself. You can practice it in [includes, forEach, map and reduce by hand](/javascript/coding/js-includes-and-array-callbacks) and with [bind](/javascript/coding/js-implement-bind). [This page](/javascript/trivia/js-array-polyfill-read-and-explain) explains such a polyfill line by line.\n\n**\"How do you add a polyfill in a Vite project?\"** Import it in the first line of `main.js`: `import './find-last.js'`, or `import 'core-js/actual/array/find-last'` from core-js. In our build with Vite 7.3 it ran before the app. The [polyfills that webpack 5 dropped](/javascript/trivia/js-webpack-5-vs-4-and-vite) are something else: modules of Node.js.\n\n**\"Does TypeScript add polyfills?\"** No. `target` rewrites syntax and also picks the default `lib`, and `lib` only tells the compiler which methods exist. With the target ES2019, TypeScript 5.9 reported `findLast` as an error. With `lib` set to ES2023 and DOM, the error was gone, but the output was the same. So a wrong `lib` hides the gap.\n\n**\"Do we still need polyfills?\"** Less than before. New versions of all big browsers have had `findLast` since August 2022. Look at the browsers of your own visitors, and compare them with the table of versions on MDN."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nRewrite new syntax before the browser sees it. Add missing functions before your code calls them. Babel does the first job, core-js the second. A good polyfill tests for the feature and keeps every rule of the built-in one."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-30",
+    "publishedAt": "2026-12-30",
+    "seo": {
+      "title": "Polyfill vs Transpiler: What Babel Does and Does Not",
+      "description": "What a polyfill is, what Babel does, why ?. needs one and findLast the other, and how to write a polyfill that keeps the rules of the built-in method."
+    },
+    "incidentCard": {
+      "title": "The Order Screen in the Tea Shop",
+      "scenario": "A tea shop shows its orders on a web page, on an old Windows 7 laptop. Chrome 109 is the last version for that system. After an update, the page stays empty, and the console says: TypeError: orders.toSorted is not a function. The build uses esbuild with the target chrome109. What do you change?",
+      "options": [
+        {
+          "id": "load-a-polyfill-first",
+          "label": "The build does not add missing methods. Load a polyfill for toSorted before the app's own code."
+        },
+        {
+          "id": "lower-the-build-target",
+          "label": "The target is too new for this laptop. Set it to chrome80, and esbuild rewrites toSorted into code that Chrome 109 knows."
+        },
+        {
+          "id": "make-the-call-optional",
+          "label": "The method is missing, so make the call optional. With orders.toSorted?.(byTime), the old browser skips the sorting and still shows the orders."
+        }
+      ],
+      "correctOptionId": "load-a-polyfill-first",
+      "rereadPrompt": "Not quite. Chrome 109 can read the file, but toSorted came with Chrome 110. For esbuild, orders.toSorted(byTime) is a normal call of a method, so it stays the same with every target. An optional call gives undefined where the method is missing, so there is no list to show. Reread Polyfill vs transpiler: two different gaps."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what a build tool can repair for an old browser, and what needs extra code on the page.",
+      "tests": [
+        "Why new syntax stops the whole file, while a missing method fails only at the call",
+        "What Babel rewrites, and why a call of findLast stays in its output",
+        "How to write a polyfill that keeps this, the index, gaps and errors, and stays out of loops"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-polyfill-vs-transpiler.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-polyfill-vs-transpiler.json",
+      "primaryKeyword": "polyfill vs transpiler",
+      "searchIntent": "A frontend candidate wants to know what a polyfill is, what Babel does, why optional chaining needs one and Array.prototype.findLast the other, and how to write a polyfill in an interview.",
+      "readerPromise": "You can say in half a minute which gap a polyfill closes and which one a transpiler closes, prove it with one line of code, and write a polyfill that behaves like the built-in method.",
+      "uniqueAngle": "One line with ?. and findLast goes through an engine that knows neither: as written, after Babel, and after a short polyfill. Every message comes from a run.",
+      "factCheckedAt": "2026-12-30",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-typescript-vs-javascript",
+    "title": "What is the difference between TypeScript and JavaScript?",
+    "description": "TypeScript is JavaScript plus types. A checker compares your code with the types before it runs, so you see a value that does not fit while you type. Then the types are removed, and the browser runs normal JavaScript. That is why TypeScript does not make the code faster and does not check the data that a server sends. Many build tools and Node.js only remove the types, so the checker has to run as a step of its own.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "easy",
+    "tags": [
+      "typescript",
+      "types",
+      "type-checking",
+      "type-system",
+      "static-typing",
+      "tooling",
+      "migration",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "de-shaw"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nTypeScript is JavaScript with types. You write down what a value may be, for example a number or `null`. A checker compares your code with these types before the code runs. Then the types are removed, and JavaScript runs.\n\nSo TypeScript finds many mistakes early: a value that does not fit, a misspelt name, a forgotten argument. You see them while you type, before a user does.\n\nWhile the code runs, TypeScript no longer helps. It does not make the code faster, and it does not check the data that a server sends."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>One function in JavaScript</strong>\n\nA screen at a ski lift shows how long people have to wait. `waitMinutes` is a number. When the lift is closed, it is `null`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// sign.js\nfunction signText(lift) {\n  const name = lift.name.toUpperCase();\n  if (lift.waitMinutes > 0) return `${name}: wait ${lift.waitMinutes} min`;\n  return `${name}: no wait`;\n}\n\nconsole.log(signText({ name: 'Lake Lift', waitMinutes: 12 }));\n// LAKE LIFT: wait 12 min\nconsole.log(signText({ name: 'Forest Lift', waitMinutes: 0 }));\n// FOREST LIFT: no wait\nconsole.log(signText({ name: 'Summit Lift', waitMinutes: null }));\n// SUMMIT LIFT: no wait"
+        },
+        {
+          "type": "text",
+          "text": "The last result is wrong. The lift is closed, but the screen says that there is no wait. To compare `null > 0`, JavaScript turns `null` into 0, so the answer is `false`. This is [type coercion](/javascript/trivia/js-type-coercion).\n\nThere is no error message, and a test with two open lifts passes. You see the mistake only when a lift is closed."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>The same function in TypeScript</strong>\n\nA TypeScript file ends in `.ts`, or in `.tsx` if it contains JSX. Here is the function with types:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// sign.ts\ntype Lift = {\n  name: string;\n  waitMinutes: number | null; // null: the lift is closed\n};\n\nfunction signText(lift: Lift): string {\n  const name = lift.name.toUpperCase();\n  if (lift.waitMinutes > 0) return `${name}: wait ${lift.waitMinutes} min`;\n  // error: 'lift.waitMinutes' is possibly 'null'.\n  return `${name}: no wait`;\n}"
+        },
+        {
+          "type": "text",
+          "text": "New here: the type `Lift`, `: Lift` for the parameter and `: string` for the result. `number | null` means: a number or `null`. The compiler works out most other types itself (type inference): it knows that `name` is a string.\n\nThe compiler did not run the function, and it needed no closed lift. It read the type and saw that `null` can reach the comparison.\n\nNow you have to decide what the screen says about a closed lift:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "function signText(lift: Lift): string {\n  const name = lift.name.toUpperCase();\n  if (lift.waitMinutes === null) return `${name}: closed`;\n  if (lift.waitMinutes > 0) return `${name}: wait ${lift.waitMinutes} min`;\n  return `${name}: no wait`;\n}\n\nconsole.log(signText({ name: 'Summit Lift', waitMinutes: null }));\n// SUMMIT LIFT: closed"
+        },
+        {
+          "type": "text",
+          "text": "After the check for `null`, the compiler knows that `waitMinutes` is a number.\n\nTypeScript found this mistake for two reasons:\n\n- **Somebody wrote `null` into the type.** With `waitMinutes: number`, the first version compiles. Then the call with `null` is the error: `Type 'null' is not assignable to type 'number'.`\n- **The option `strict` is on.** It is a group of checks. Without it, the compiler lets `null` pass everywhere and reports nothing here. Since version 6.0, `strict` is on unless you turn it off.\n\nThe compiler messages come from TypeScript 5.9.3 with `strict`. Versions 6.0.3 and 7.1.2 print the same."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-ghost'></i> <strong>What TypeScript does not catch</strong>\n\nThe lifts come from a server, as JSON. One day the server sends `title` instead of `name`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const answer = '{\"title\":\"Summit Lift\",\"waitMinutes\":5}';\nconst lift: Lift = JSON.parse(answer);\n\nconsole.log(signText(lift));\n// TypeError: Cannot read properties of undefined (reading 'toUpperCase')"
+        },
+        {
+          "type": "text",
+          "text": "This compiles, and then it fails when it runs. `JSON.parse` returns the type `any`, and with `any` the compiler checks nothing. So `: Lift` is only your claim, and nobody compares the data with it. In the browser, `await response.json()` works the same way.\n\nHere you get an error. But the server can also leave out `waitMinutes` when a lift is closed. Then the value is `undefined`, not `null`. The screen says `SUMMIT LIFT: no wait` again, and there is no error.\n\nSo check data where it comes in. First give it the type `unknown`. Then the compiler lets you use it only after a check:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const data: unknown = JSON.parse(answer);\nsignText(data);\n// error: Argument of type 'unknown' is not assignable to parameter of type 'Lift'."
+        },
+        {
+          "type": "text",
+          "text": "You write the check by hand, or you use a library such as Zod, which checks data while the code runs. The page [Interface or type](/javascript/trivia/js-typescript-interface-vs-type) shows a complete check.\n\nYour own code has gaps too. With `lifts: Lift[]`, `lifts[0].name` compiles, and it fails when the list is empty. The option `noUncheckedIndexedAccess` reports it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>TypeScript vs JavaScript, side by side</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "rows": [
+            [
+              "What is it?",
+              "A language with an official standard, ECMAScript",
+              "JavaScript plus types, an open-source project of Microsoft"
+            ],
+            [
+              "What has a type?",
+              "Each value, while the code runs (dynamic typing)",
+              "Each variable, parameter and result too, before the code runs (static typing)"
+            ],
+            [
+              "What does the browser run?",
+              "JavaScript",
+              "JavaScript. The types are removed before"
+            ],
+            [
+              "When do you find the mistake with `null`?",
+              "When a lift is closed, or in a test for a closed lift",
+              "While you type, if the type says `null` and `strict` is on"
+            ],
+            [
+              "Who checks the answer of a server?",
+              "Your code",
+              "Your code"
+            ],
+            [
+              "What does it cost?",
+              "You have to look up what a function expects",
+              "Setup, a check in the build, some types to write"
+            ]
+          ],
+          "caption": "The ski lift screen without and with types.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "More on the second row: [Is JavaScript static or dynamically typed?](/javascript/trivia/js-static-vs-dynamic-typing)"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>What TypeScript adds</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You write",
+            "What it is for",
+            "What is left"
+          ],
+          "rows": [
+            [
+              "`type`, `interface`",
+              "A name for a shape, such as `Lift`",
+              "Nothing"
+            ],
+            [
+              "[Generics](/javascript/trivia/js-typescript-generics) and [utility types](/javascript/trivia/js-typescript-utility-types)",
+              "Types for many cases, and types made from other types",
+              "Nothing"
+            ],
+            [
+              "`private`, `readonly` before a field",
+              "The compiler reports a use that you do not allow",
+              "A normal field"
+            ],
+            [
+              "`enum`",
+              "Names for a fixed set of values",
+              "An object"
+            ]
+          ],
+          "caption": "What is left of each feature when the code runs.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "You notice the editor most. After `lift.` it lists the fields, and its rename command changes all uses of a field.\n\nTypeScript does not know what your code should do. Write `waitMinutes < 0` by mistake in the second version, and it still compiles.\n\n**`private` is not secret.** Compare it with `#`, the private field of JavaScript itself:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "class SkiTeacher {\n  name = 'Mira';\n  private phone = '555 0142';\n  #hourlyPay = 24;\n}\n\nconst teacher = new SkiTeacher();\nteacher.phone;\n// error: Property 'phone' is private and only accessible within class 'SkiTeacher'.\n\nconsole.log(JSON.stringify(teacher));\n// {\"name\":\"Mira\",\"phone\":\"555 0142\"}"
+        },
+        {
+          "type": "text",
+          "text": "`private` is a word for the compiler. In the running code, `phone` is a normal field, so it lands in the JSON. JavaScript itself keeps `#hourlyPay` inside the class.\n\n**Why many teams avoid `enum`.** Take `enum LiftState { Open = 'open', Closed = 'closed' }`. It becomes an object, and that has two results:\n\n- Node.js only removes types, so it cannot run an `enum`. It stops with `TypeScript enum is not supported in strip-only mode`. A constructor such as `constructor(private phone: string)` has the same problem. Build tools such as esbuild and Vite translate both.\n- The plain text `'open'` does not fit, although it is the value: `Type '\"open\"' is not assignable to type 'LiftState'.`\n\nThe type `'open' | 'closed'` has neither problem. Since TypeScript 5.8, the option `erasableSyntaxOnly` reports such syntax."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>How TypeScript runs</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Tool",
+            "Does it check types?",
+            "What happens"
+          ],
+          "rows": [
+            [
+              "`tsc --strict sign.ts`",
+              "Yes",
+              "It prints the error and ends with an error code, but it still writes `sign.js`, over an older file. With `noEmitOnError`, it writes nothing"
+            ],
+            [
+              "`tsc --noEmit`",
+              "Yes",
+              "It prints the error, ends with an error code and writes no JavaScript. This is the one for CI"
+            ],
+            [
+              "esbuild or `vite build`",
+              "No",
+              "The build works, without a message"
+            ],
+            [
+              "`node sign.ts`",
+              "No",
+              "It prints `SUMMIT LIFT: no wait`"
+            ]
+          ],
+          "caption": "The first sign.ts, with the mistake and a call for the closed lift, in four tools.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "`tsc` can also translate new syntax such as `??` for older browsers (option `target`), but it does not add missing functions.\n\nA green build does not always mean that the types fit. esbuild removes the types file by file and does not compare them. The Angular CLI runs the checker, `vite build` does not. Most TypeScript templates of Vite run `tsc` before it, in `npm run build`.\n\n**Look into your `tsconfig.json` first.** If it only lists other config files under `references`, with an empty `files` list, `tsc --noEmit` checks nothing and reports no error. Then use `tsc -b`.\n\n**Node.js** runs a `.ts` file without extra tools since versions 22.18.0 and 23.6.0. It ignores `tsconfig.json`. An import needs the real ending, such as `./lift.ts`, and a type needs `import type`. For `tsc`, turn on `allowImportingTsExtensions` then.\n\n**Libraries** usually come as JavaScript, with the types in a declaration file that ends in `.d.ts`. If a library has none, look for a package such as `@types/lodash`. If such a file is wrong, your code compiles and fails when it runs.\n\n**JavaScript with types in comments** is a middle way. The file stays a `.js` file, and `// @ts-check` turns the checker on in the editor. For `tsc`, you also need the option `allowJs`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// @ts-check\n\n/** @param {{ name: string, waitMinutes: number | null }} lift */\nfunction signText(lift) {\n  const name = lift.name.toUpperCase();\n  if (lift.waitMinutes > 0) return `${name}: wait ${lift.waitMinutes} min`;\n  // error: 'lift.waitMinutes' is possibly 'null'.\n  return `${name}: no wait`;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Such comments are called JSDoc. The browser can run this file as it is, but the check is still a separate step."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>How to move a JavaScript project</strong>\n\nYou do not have to rewrite everything at once. Install TypeScript with npm and add a `tsconfig.json`. With `allowJs`, old `.js` files and new `.ts` files import each other:"
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "code": "{\n  \"compilerOptions\": {\n    \"allowJs\": true,\n    \"strict\": true,\n    \"noEmit\": true,\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\"\n  },\n  \"include\": [\"src\"]\n}"
+        },
+        {
+          "type": "text",
+          "text": "`noEmit`, `module` and `moduleResolution` are for an app with a bundler, which writes the JavaScript. Code for Node.js needs `\"module\": \"nodenext\"` and no `moduleResolution`. If `tsc` should write the JavaScript, replace `noEmit` with `\"rootDir\": \"src\"` and `\"outDir\": \"dist\"`. For React, add `\"jsx\": \"react-jsx\"`. Since version 6.0, imports of CSS files need types too: with Vite, `\"types\": [\"vite/client\"]`.\n\n1. **Check from the first day.** Run `tsc --noEmit` in CI. It does not report type errors in the old files yet. The option `checkJs` would do that.\n2. **Keep `strict` on.** Now it concerns only the new files. If you turn it on later, many files complain at once.\n3. **Rename one folder at a time.** Start with small helpers and the types of your data, because many files use them. As long as `signText` is in `sign.js`, a `.ts` file may call `signText(5)` without an error. Calls in the old `.js` files are not checked at all.\n4. **Do not change what the code does in the same step.** Fix old mistakes in a change of their own.\n5. **Treat `any` as a loan.** It helps you past a hard place, but it turns off the checks for this value and for everything that you read from it. Pay it back. `// @ts-expect-error` hides the errors in the line below it. When that line is fine again, the compiler says `Unused '@ts-expect-error' directive.`\n\n**What does TypeScript cost?**\n\n- **One more step.** You have a config file, and the check takes time in CI.\n- **Types that lie.** `any`, a claim such as `data as Lift`, a wrong declaration file and unchecked data all look safe and are not.\n- **Time for hard types.** If a type takes an hour and nobody can read it, use a simpler one.\n\nFor a small script or a quick test of an idea, plain JavaScript is often enough. The types pay off when code lives for years, or when several people change it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\nThese sentences sound weak in an interview:\n\n- **\"TypeScript is faster than JavaScript.\"** The browser gets the same JavaScript. TypeScript 7 made the compiler faster, not your app.\n- **\"TypeScript checks the API answer.\"** It compares your code with your types. The answer comes later, and only your own check looks at it.\n- **\"It is a different language that replaces JavaScript.\"** It is built on JavaScript, with the same syntax, the same functions and the same engine.\n\n**A strong answer has three parts:** what the checker finds, that the types are gone when the code runs, and one mistake that it found in your own project."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Is every JavaScript file also TypeScript?\"** For the syntax yes, apart from rare cases. That is why people call TypeScript a superset of JavaScript. But the checker may complain. `let wait = 12; wait = 'closed';` runs in JavaScript, and TypeScript says `Type 'string' is not assignable to type 'number'.`\n\n**\"Does TypeScript replace tests?\"** No. You no longer need a test for a forgotten argument, but only a test knows the right result.\n\n**\"Would you start a new project with TypeScript?\"** \"Usually yes, with `strict` on, because changes are safer later. I would also check the data from the server and keep the types simple.\""
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nTypeScript is a check before the code runs. Let it run in CI too, and check the data from outside yourself."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-30",
+    "publishedAt": "2026-12-30",
+    "seo": {
+      "title": "TypeScript vs JavaScript: Interview Answer and Examples",
+      "description": "How TypeScript differs from JavaScript, shown with one function: the mistake it finds, the one it misses, what runs in the browser and how to move a project."
+    },
+    "incidentCard": {
+      "title": "The Green Build",
+      "scenario": "A team has moved its shop to TypeScript, with strict on. A bundler that only removes the types builds the app. On Monday, a colleague changes showPrice(amount, currency): both arguments are needed now. One call still passes only the amount. The build in CI is green, the change goes live, and a page shows 12.50 undefined. In the editor, this call has a red line. What do you change, so that the next mistake of this kind is found before it goes live?",
+      "options": [
+        {
+          "id": "keep-types-in-the-bundle",
+          "label": "The bundler. Use a setting that keeps the types in the finished code, so that the browser refuses a call that does not fit and the page shows a clear message."
+        },
+        {
+          "id": "run-the-checker-in-ci",
+          "label": "The checks in CI. Run the type checker (tsc --noEmit) next to the build, and block the change when it reports an error."
+        },
+        {
+          "id": "default-value-and-typeof",
+          "label": "The function. Give currency a default value and test both arguments with typeof in the first line, so that a forgotten argument no longer does any harm."
+        }
+      ],
+      "correctOptionId": "run-the-checker-in-ci",
+      "rereadPrompt": "Not quite. The editor already shows the mistake, so the types are fine. No setting keeps the types for the browser, because JavaScript does not know them. A default value and typeof help in one function, and only when a user is already on the page. Only the checker compares the types, so it has to run in CI too. Reread How TypeScript runs."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what the types do before the code runs, and that they are gone while it runs.",
+      "tests": [
+        "Which mistakes the checker finds, and which ones it cannot see",
+        "What tsc, a bundler and Node.js do with the same TypeScript file",
+        "What a project gains and pays when it moves from JavaScript to TypeScript"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-typescript-vs-javascript.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-typescript-vs-javascript.json",
+      "primaryKeyword": "typescript vs javascript",
+      "searchIntent": "A frontend candidate wants to know how TypeScript differs from JavaScript, what its advantages and costs are, whether it is faster, and what to say about it in an interview.",
+      "readerPromise": "You can explain in half a minute what TypeScript adds to JavaScript and what it does not do, show one mistake that it finds and one that it misses, and describe how to move a project.",
+      "uniqueAngle": "One small function for the screen at a ski lift goes through the whole page: the silent mistake in JavaScript, the compiler's message, the data that TypeScript misses, and what four tools do with the same wrong file.",
+      "factCheckedAt": "2026-12-30",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-mobile-friendly-website",
+    "title": "How do you build a website that works well on phones?",
+    "description": "Start with the people who open the site on a phone, and with one number that should change. Then work in a fixed order: one column that fits, fields and buttons for fingers, small pictures, room for the bars of the phone, and a test on a real phone. Media queries are only one part of this.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "responsive",
+      "css",
+      "html",
+      "media-queries",
+      "viewport",
+      "images",
+      "forms",
+      "accessibility",
+      "performance",
+      "ux",
+      "browser",
+      "best-practices"
+    ],
+    "importance": 4,
+    "companies": [
+      "de-shaw"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nI start with the people. Who opens the site on a phone, where are they, and what do they want to finish? I take one number to watch, such as reservations per 100 phone visits.\n\nThen I plan five steps, in this order:\n\n1. **Layout.** One column that fits the screen. Only a wide table may scroll sideways, in its own box.\n2. **Fingers.** Large fields and buttons, the right keyboard, and nothing that shows only on hover.\n3. **Speed.** Small pictures and little JavaScript, for cheap phones and weak connections.\n4. **Bars.** The address bar and the keyboard cover a part of the screen. Nothing important may hide there.\n5. **A real phone.** Somebody uses the page on it, and I watch. Then I look at my number again."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-users'></i> <strong>Start with the people and one number</strong>\n\nA mobile friendly website is one on which people with a phone finish what they came for.\n\nThe example is invented. On a farm, visitors pick their own strawberries. The website shows when the fields are open, and people can reserve a time. Many open it on the way there: in the sun, with one free hand and a weak connection.\n\nAsk the manager three questions first:\n\n- **What do people come for?** Here: is a field open, and is there a free place?\n- **Which phones do they have?** The visitor statistics show a part of it: system, browser and size of the screen. Test with a cheap phone too.\n- **Which number should change?** Here, 7 of 10 visits come from a phone. But only 2 of 100 phone visits end with a reservation. On a laptop, it is 9 of 100.\n\nOf 1,000 visits, 700 come from a phone. If 4 of 100 end with a reservation instead of 2, the farm gets 14 more. And the largest search engine uses the phone version of a page for its results."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-mobile-screen'></i> <strong>Example: one page, before and after</strong>\n\nWe built the farm's page twice: an old one, 960 px wide, and a new one with the code of steps 1 to 3 and no other CSS. All our measurements come from Chromium 159, the browser that Chrome is built on, set up as a phone. We did not use a real phone.\n\nThe screen was 360 CSS pixels wide. A CSS pixel is the `px` of your styles."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What we looked at",
+            "Old page",
+            "Old page with the viewport line",
+            "New page"
+          ],
+          "rows": [
+            [
+              "**What you see**",
+              "The whole page, and most of it tiny",
+              "The photo and the table are cut off. The form is outside the screen",
+              "One column. Only the table is cut off, and it slides sideways"
+            ],
+            [
+              "**Text of 16 px looks like**",
+              "6 px",
+              "16 px",
+              "16 px"
+            ],
+            [
+              "**The button in the form looks like**",
+              "24 by 8 px",
+              "64 by 21 px",
+              "328 by 44 px"
+            ],
+            [
+              "**Width of the page**",
+              "980 px, shrunk to 37%",
+              "960 px",
+              "360 px"
+            ]
+          ],
+          "caption": "What we saw and measured at 360 px",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-table-columns'></i> <strong>Step 1: layout</strong>\n\nStep 1 has three parts, and **they must go live together**. Steps 2 and 3 can follow later, one at a time.\n\n**The viewport line** goes into the `<head>`:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<meta name=\"viewport\"\n  content=\"width=device-width, initial-scale=1\">"
+        },
+        {
+          "type": "text",
+          "text": "Without it, a phone lays the page out for a wide screen, usually 980 px, and shrinks the result. With it, the layout gets the real width. Do not add `maximum-scale=1` or `user-scalable=no`: people with low vision need the zoom.\n\n**The table gets a box** that slides, inside a `<section>`:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<main class=\"page\">\n  <nav class=\"wide\">…</nav>\n  <h1 class=\"wide\">Pick your own strawberries</h1>\n  …\n  <section>\n    <h2 id=\"open\">Open this week</h2>\n    <div class=\"times\" tabindex=\"0\"\n      role=\"region\" aria-labelledby=\"open\">\n      <table>\n        …\n        <tr>\n          <th scope=\"row\">Long Field</th>\n          <td>8:00 to 18:00</td>\n          …\n        </tr>\n        …\n      </table>\n    </div>\n    …\n  </section>\n  …\n</main>"
+        },
+        {
+          "type": "text",
+          "text": "**The styles** replace the old ones:"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": "body { margin: 0; font: 1rem/1.5 sans-serif; }\n.page {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 1.5rem;\n  max-width: 60rem;\n  margin: 0 auto;\n  padding: 1rem;\n  overflow-wrap: break-word; /* for long words */\n}\nimg { max-width: 100%; height: auto; }\n\n/* The table slides in its own box. Its first\n   column stays, and hides what slides below it */\n.times { overflow-x: auto; }\nth, td { padding: 0.5rem; text-align: left; white-space: nowrap; }\n.times th:first-child {\n  position: sticky;\n  left: 0;\n  background: #fff;\n}\n/* A second column, where there is room for it */\n@media (min-width: 62rem) {\n  .page { grid-template-columns: minmax(0, 1fr) 17rem; }\n  .wide { grid-column: 1 / -1; } /* over all columns */\n}"
+        },
+        {
+          "type": "text",
+          "text": "The page is now 360 px wide. Then we left out one part at a time:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What is missing",
+            "Width of the page",
+            "Why"
+          ],
+          "rows": [
+            [
+              "The viewport line",
+              "980 px, shrunk to 37%",
+              "The phone lays it out for a wide screen"
+            ],
+            [
+              "The box and the styles",
+              "960 px",
+              "The old widths still count"
+            ],
+            [
+              "The rule for `img`",
+              "1,616 px",
+              "The photo is 1,600 px wide, plus 16 px of padding"
+            ],
+            [
+              "The box `.times`",
+              "672 px",
+              "The table is 656 px wide and sticks out"
+            ],
+            [
+              "`minmax(0, 1fr)`, with `1fr` in its place",
+              "672 px",
+              "A column of `1fr` does not get narrower than its content. Here, this is the `<section>` with the table"
+            ]
+          ],
+          "caption": "How wide the page gets at 360 px",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "With `tabindex=\"0\"`, people without a mouse can reach the box and scroll it with the arrow keys. `role=\"region\"` and the label give it a name for screen readers.\n\nThe other way is **cards**: each row becomes a small block of its own. The task decides:\n\n- **Let it scroll** when people compare rows: which field is open on Sunday? The price: Sunday is out of sight at first.\n- **Make cards** when people read one row at a time. The price: a longer page.\n\nMore ways are in [making an element responsive](/css/trivia/css-make-element-responsive) and [Grid or Flexbox](/css/trivia/css-grid-vs-flexbox)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hand-pointer'></i> <strong>Step 2: fingers</strong>\n\nThis goes into the `<form>`:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<label for=\"name\">Name</label>\n<input id=\"name\" name=\"name\" autocomplete=\"name\">\n\n<label for=\"phone\">Phone number</label>\n<input id=\"phone\" name=\"phone\"\n  type=\"tel\" autocomplete=\"tel\">\n\n<label for=\"people\">How many people?</label>\n<input id=\"people\" name=\"people\" inputmode=\"numeric\">\n\n<button>Reserve</button>"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": "/* 1rem is 16px, unless the page changes\n   the text size of html */\ninput, button {\n  display: block;\n  width: 100%;\n  box-sizing: border-box;\n  margin-bottom: 0.75rem;\n  font-size: 1rem;\n}\nbutton { background: #a3132a; color: #fff; border: 0; }\n\n/* A plain link ignores min-height */\nnav a { display: inline-flex; align-items: center; }\n\n/* 2.75rem is 44px */\ninput, button, nav a {\n  min-width: 2.75rem;\n  min-height: 2.75rem;\n}\n/* Only for a mouse: a finger cannot hover */\n@media (hover: hover) {\n  button:hover { background: #5d0b18; }\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **The keyboard.** `type=\"tel\"` and `inputmode=\"numeric\"` ask the phone for a keyboard with digits. With `autocomplete`, the phone can fill in the name and the number.\n- **The size of the text.** When you tap a field with text below 16 px, Safari on the iPhone usually zooms in. Then the page is too wide. More about [rem and px](/css/trivia/css-units-em-rem-percent-px).\n- **The size of the target.** If you name one number, name 44 px. This is the strict size in WCAG 2.2, the standard for accessible websites. Its minimum is 24 px. The guide web.dev, by the makers of Chrome, advises 48 px.\n- **Hover.** Without `(hover: hover)`, the button stayed dark after a tap, until we tapped somewhere else. The old page also had text that showed only on hover. The new page always shows it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>Step 3: speed</strong>\n\nThe browser gets a list of files for the photo, and picks one:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<img class=\"wide\"\n  src=\"field-800.jpg\"\n  srcset=\"field-480.jpg 480w, field-800.jpg 800w,\n          field-1200.jpg 1200w, field-1600.jpg 1600w\"\n  sizes=\"(min-width: 62rem) 60rem, calc(100vw - 2rem)\"\n  width=\"1600\" height=\"900\"\n  alt=\"Rows of strawberry plants\">"
+        },
+        {
+          "type": "text",
+          "text": "`480w` says that this file is 480 px wide. `sizes` says how wide the photo will be on the page: here the screen minus both edges, 328 px. This phone has three real pixels side by side for each CSS pixel, and 328 × 3 is 984. So it loaded the file with 1,200 px. Other browsers may choose differently.\n\n- **`<picture>`** can offer smaller formats such as WebP or AVIF, with a JPEG for old browsers, and a different file for phones.\n- **`width` and `height`** keep the place free, so the text below does not jump.\n- **`loading=\"lazy\"`** is for pictures far below the screen. It would make the first photo slower.\n- **JavaScript** costs a cheap phone more than a picture with the same number of bytes, because the phone also has to run it. Load a map only when somebody asks for it. The rest is in [load time](/javascript/trivia/web-performance-optimize-load-time).\n- **A connection that breaks.** Keep what people typed, and tell them whether the reservation was made."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-window-maximize'></i> <strong>Step 4: the bars of the phone</strong>\n\nThe farm's page needs no code for this step, but others do:\n\n- **The address bar** slides away when you scroll. `100vh` is the full height, as if the bar were not there. So the last entry of a menu with this height can hide below the edge. Write `height: 100vh; height: 100dvh;`. The second value follows the bar, and an old browser keeps the first.\n- **The keyboard** usually covers the lower part of the page. So the button of the form stands right below the last field.\n- **Rounded corners** can cut off a menu that you fix to the bottom edge: look up `env(safe-area-inset-bottom)` together with `viewport-fit=cover`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-eye-slash'></i> <strong>Step 5: a real phone, and what device mode does not show</strong>\n\nThe device mode of the browser is a small window on a strong computer. It is good for layouts. These things are missing:\n\n- **The address bar.** In Chromium set up as a phone, `100vh` and `100dvh` were both 740 px.\n- **The keyboard,** and the zoom into small fields on the iPhone.\n- **Another browser.** Chrome stays Chrome, also when the menu says iPhone.\n- **Speed and memory.** You can slow the processor down, but that is a rough guess. A phone with little memory can throw away a page in the background. Then the form can be empty.\n\nSo connect a phone with a cable. On Android, turn on USB debugging. Then `chrome://inspect` in Chrome on your computer opens the developer tools for the page on the phone. For an iPhone, you need a Mac. Without one, borrow an iPhone and use the page on it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-calendar-day'></i> <strong>One day only: what comes first?</strong>\n\nFirst what stops people, then what annoys them. The hours are our guess for this small page:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Step",
+            "What it costs",
+            "In the one day?"
+          ],
+          "rows": [
+            [
+              "**Before you start**",
+              "Half an hour. Watch somebody use the old page",
+              "Yes"
+            ],
+            [
+              "**1. Layout**",
+              "Three hours. Check the wide page again too",
+              "Yes, all of it"
+            ],
+            [
+              "**2. Fingers**",
+              "One and a half hours. Text that showed on hover needs a place",
+              "Yes"
+            ],
+            [
+              "**3. Speed**",
+              "One hour. From now on, each photo needs several files",
+              "Only the first photo"
+            ],
+            [
+              "**4. Bars**",
+              "Nothing here: no full-screen menu, nothing fixed to the edge",
+              "Look at it in step 5"
+            ],
+            [
+              "**5. A real phone**",
+              "Two hours",
+              "Yes, always"
+            ]
+          ],
+          "caption": "One day with the five steps",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "In step 5, ask somebody who does not know the page to make a reservation, and say nothing. Then repair the first thing that stops them."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Mobile first or desktop first?</strong>\n\n**Mobile first:** the base styles are for the small screen, and `min-width` rules add things for wide ones. Step 1 does this. **Desktop first:** the base is the wide page, and `max-width` rules take things back.\n\nMobile first often needs fewer rules, because one column is what a page does by itself.\n\nDoes a phone load less with mobile first? Not because of the order. We tried it:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What we wrote",
+            "What the phone loaded"
+          ],
+          "rows": [
+            [
+              "A small background picture for phones and a large one for wide screens, in either order",
+              "Only the small one"
+            ],
+            [
+              "A background picture only for wide screens, in either order",
+              "No picture"
+            ],
+            [
+              "An `<img>` with `display: none` on phones",
+              "The whole picture"
+            ],
+            [
+              "A CSS file with `media=\"(min-width: 62rem)\"`",
+              "The whole CSS file, but the page did not wait for it"
+            ]
+          ],
+          "caption": "What Chromium 159 loaded at 360 px",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "So the pictures matter, not the order of the CSS. For an `<img>`, choose the file in the HTML, with [srcset](/html/trivia/html-img-srcset). One exception: Chromium did not load a hidden `<img>` that also had `loading=\"lazy\"`.\n\nChoose mobile first for shorter CSS, not for fewer bytes."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Responsive, adaptive, m. site, PWA or native app</strong>\n\nThe farm needs the first one. Most people visit it once a summer, and few install an app for that:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Way",
+            "What it is",
+            "When to choose it"
+          ],
+          "rows": [
+            [
+              "**Responsive**",
+              "One page at one address. CSS fits it to every width.",
+              "Almost always. Start here."
+            ],
+            [
+              "**Adaptive**",
+              "A few fixed layouts. The browser or the server picks one.",
+              "One part must be really different on a phone, such as a seating plan."
+            ],
+            [
+              "**Separate m. site**",
+              "A second website for phones, with its own address.",
+              "Hardly ever. You look after two sites, and shared links can open the wrong one."
+            ],
+            [
+              "**Progressive web app (PWA)**",
+              "A website that people can install, with its own icon and window. A script in the background, the [service worker](/javascript/trivia/js-service-workers-modern-web-apis), lets parts work without a connection.",
+              "People come back often, and the connection breaks a lot."
+            ],
+            [
+              "**Native app**",
+              "A program from the app store, for iPhone, Android or both.",
+              "People use it every week, or the browser cannot do what you need. You pay for one or two more programs."
+            ]
+          ],
+          "caption": "Five ways to reach a phone",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Weak answers, and what to say instead</strong>\n\n- **\"I use Bootstrap\" or \"I use media queries.\"** This is only step 1 of five. Say first who uses the site, and what stops them today.\n- **\"I hide the big things on phones.\"** People on a phone want the same things, and hidden pictures can still be loaded. Change the order instead.\n- **\"I check it at the size of my own phone.\"** Look at 320 px too, and with text twice as large. Without `overflow-wrap`, our title made the page 413 px wide.\n- **\"The speed test gives us 95 points.\"** This is one visit on a simulated phone. Your number from real visitors says more.\n\nA strong answer names the people and a number, gives an order with a reason, and says what can wait."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"How do you choose the breakpoints?\"** From the content, not from a list of phones. Make the window wider until there is room for the next column. Our 62rem is a little more than the table and the form need side by side.\n\n**\"Which numbers do you aim for?\"** As of December 2026: no sideways scrolling at 320 px, a rule of [WCAG](/html/trivia/web-accessibility-make-page-accessible) with an exception for data tables. Then the Core Web Vitals, three goals of web.dev for 75 of 100 phone visits:\n\n- **LCP:** the largest picture or text shows within 2.5 seconds.\n- **INP:** the page reacts to a tap within 200 ms.\n- **CLS:** the page hardly jumps, with a value of 0.1 at most.\n\n**\"How do you know that it worked?\"** The number from the start goes up. To tell 2 of 100 from 4 of 100, I need roughly 1,100 phone visits before and as many after. If laptops go up as much, it was probably the weather."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nThink of one person in the sun, with one free hand. Does the page fit, can they tap it, does it load, and is nothing covered?"
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-30",
+    "publishedAt": "2026-12-30",
+    "seo": {
+      "title": "Mobile Friendly Website: Interview Answer and Example",
+      "description": "What to plan for when a website has to work on phones: layout, touch targets, pictures, keyboards and real devices, with one page repaired step by step."
+    },
+    "incidentCard": {
+      "title": "The Pumpkins That Nobody Sees",
+      "scenario": "In October, the farm puts a large photo of its pumpkins at the top of the page. It is an `<img>`, 4,000 px wide, and the file has 1.2 MB. The connection in the field is weak, so a developer hides the photo on phones: `@media (max-width: 40rem) { .photo { display: none; } }`. Now phones show no photo. But the network panel shows that they still load all 1.2 MB. What do you change?",
+      "options": [
+        {
+          "id": "write-the-phone-rule-first",
+          "label": "The rule for phones comes too late in the CSS. Write mobile first: hide the photo in the base styles, and show it only under `min-width`. Then a phone knows early enough that it does not need the file."
+        },
+        {
+          "id": "split-the-css-file",
+          "label": "The phone also reads the CSS for wide screens, and there the photo is visible. Put these rules into a second file with `media=\"(min-width: 40rem)\"`."
+        },
+        {
+          "id": "offer-smaller-files",
+          "label": "CSS only hides the photo, and the HTML still asks for the file. Show the photo again, and offer smaller files with `srcset` and `sizes`."
+        }
+      ],
+      "correctOptionId": "offer-smaller-files",
+      "rereadPrompt": "Not quite. The browser finds the `<img>` in the HTML and loads its file, although a style hides it. We tried the other order of the rules and the second CSS file. The phone still loaded 1.2 MB, because neither of them changes the `<img>`. With `srcset`, it loaded a file of 0.1 MB. Reread Mobile first or desktop first."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you plan for people on phones, or only for narrow screens.",
+      "tests": [
+        "Whether you start with the visitors and one number, and can say what comes first when time is short",
+        "What a phone changes apart from its width: fingers, keyboard, bars, memory, connection",
+        "What media queries, srcset and device mode can do, and what only a real phone shows"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-mobile-friendly-website.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-mobile-friendly-website.json",
+      "primaryKeyword": "mobile friendly website",
+      "searchIntent": "A frontend candidate wants to answer what to plan for when a website has to work well on phones, and what mobile first and responsive design mean in practice.",
+      "readerPromise": "You can answer in under a minute in five steps, say what comes first when there is one day only, and name what a test in the browser does not show.",
+      "uniqueAngle": "One small page is opened at 360 px, before and after the repair. The page gives the sizes and downloads that we measured in Chromium, says which parts must go live together, and what each step costs.",
+      "factCheckedAt": "2026-12-30",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

@@ -1,0 +1,168 @@
+{
+  "contentId": "js-polyfill-vs-transpiler",
+  "tech": "javascript",
+  "query": "what is a polyfill in javascript polyfill vs transpiler Babel",
+  "reviewedAt": "2026-12-30",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN Glossary: Polyfill",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Polyfill",
+      "category": "canonical_docs",
+      "selectionReason": "The entry that most other pages quote for the word. The MDN entries on shim and on polyfills in its writing guide were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The entry is a definition and wants to be no more. It says clearly what the word means, why a native feature is better, and that polyfills are less common today. With the entry on shim next to it, the reader knows the words, so followUpConfusion stays a tie. In the excerpts there is no code for a missing language feature, no error message and no word on transpilers. Our page starts from the two gaps, shows the message of each one and closes both on the same line of code.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Chromium 159 did not ask for",
+          "Many setups do not send"
+        ],
+        "actionableExamples": [
+          "Step 2: after the transpiler.",
+          "In the HTML, the polyfill stands first",
+          "What the example needs in three versions of Chrome."
+        ]
+      },
+      "theirStrengths": [
+        "Defines the word in one sentence that a beginner can repeat.",
+        "Gives two reasons against using polyfills everywhere: native features can do more and are faster.",
+        "Warns in its writing guide that a faulty polyfill can break a site or open a security hole."
+      ],
+      "theirGaps": [
+        "In what could be read, the word transpiler does not appear.",
+        "No code shows how a missing method is added.",
+        "It does not say which error a reader sees in the old browser."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of older browsers in general and names web APIs. No project setup follows."
+        ],
+        "actionableExamples": [
+          "The excerpts contain definitions and reasons, but no code for a language feature."
+        ],
+        "followUpConfusion": [
+          "Separates polyfill from shim and says why polyfills are not used for everything."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add half a sentence on speed, since MDN has it: a built-in method is usually faster than a polyfill.",
+          "Open the entry once it can be reached, and compare its text on shims with our list of words."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: What are JavaScript polyfills for?",
+      "url": "https://www.greatfrontend.com/questions/quiz/what-are-javascript-polyfills-for",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader and the same question. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer names core-js, advises to bundle polyfills as dependencies and not to load them from a service, mentions the cost in size and says that some behaviour cannot be copied in JavaScript. That covers the practical side well, so realWorldUseCases stays a tie. In the excerpts nothing separates a polyfill from a transpiler, and the rules that a polyfill must keep are not named. Both are the usual next questions. Our page answers them with runs: what Babel leaves alone, and three calls in which a quick polyfill gives a wrong result.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "This shorter version looks right, and it finds Rosa too",
+          "gives the same results as the built-in one."
+        ],
+        "followUpConfusion": [
+          "The file can be read, but `loans.findLast` is still there.",
+          "So a wrong `lib` hides the gap."
+        ]
+      },
+      "theirStrengths": [
+        "Short enough to be learned as an answer.",
+        "Advises against loading polyfills from a foreign service.",
+        "Says that old examples such as includes and Object.assign need no polyfill any more."
+      ],
+      "theirGaps": [
+        "In what could be read, Babel and new syntax are not compared with polyfills.",
+        "It does not say what a polyfill for map or findLast has to get right.",
+        "It does not show how a list of browsers decides what is loaded."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names core-js, bundling as a dependency, the cost in size, and another experience where a polyfill is not possible."
+        ],
+        "actionableExamples": [
+          "The excerpts describe the practice and name methods as examples. No run with its result could be seen."
+        ],
+        "followUpConfusion": [
+          "Answers which libraries exist and what the costs are."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the page once it can be reached and compare its advice on services and size with our section on projects."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: JavaScript Polyfilling & Transpiling",
+      "url": "https://www.geeksforgeeks.org/javascript/javascript-polyfilling-transpiling/",
+      "category": "tutorial_reference",
+      "selectionReason": "It treats both words on one page, as the question does. The page was opened and read in full on 2026-12-30.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page explains both words in the right order and says that new syntax would be a syntax error in an old engine. Its polyfill for Number.isNaN tests first and is explained line by line, and two pieces of code are shown before and after a transpiler. The code after the transpiler is written by hand, though, and no tool was run. It names Babel and Traceur and no way to choose browsers. It assigns the polyfill with an equals sign and does not say what that does to a method on a prototype. Our page runs a real tool, shows what is still missing afterwards, and compares a quick polyfill with the built-in method.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Many projects write down their oldest browsers once",
+          "Keep polyfills on your own domain."
+        ],
+        "actionableExamples": [
+          "We gave the file to Babel 7.29 as a plain script and named Chrome 79 as the oldest browser.",
+          "For Babel, this is a normal call of a method."
+        ],
+        "followUpConfusion": [
+          "This `if` does not notice a built-in method with a bug.",
+          "It needs a transpiler, and some syntax has no older form."
+        ]
+      },
+      "theirStrengths": [
+        "Explains both techniques on one page and in plain steps.",
+        "The first polyfill is only one line long, so the idea is clear at once.",
+        "Says that not every feature can be copied without differences."
+      ],
+      "theirGaps": [
+        "Shows no error message of an old browser.",
+        "Names no list of browsers, no core-js and no current tool besides Babel.",
+        "Does not say that a transpiler leaves new methods as they are."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Explains why to write newer syntax: easier to read, faster in new browsers, earlier feedback. No project setup is shown."
+        ],
+        "actionableExamples": [
+          "A polyfill for Number.isNaN with its test, a default parameter before and after, and an arrow function before and after."
+        ],
+        "followUpConfusion": [
+          "Says what the word transpiler is made of and that ready polyfills such as ES5 Shim and ES6 Shim exist."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

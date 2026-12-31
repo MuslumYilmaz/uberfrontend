@@ -2511,7 +2511,8 @@
       "verkada",
       "notion",
       "deel",
-      "epam"
+      "epam",
+      "zscaler"
     ],
     "difficulty": "intermediate",
     "importance": 5,
@@ -3176,7 +3177,8 @@
     "companies": [
       "jpmorgan",
       "binance",
-      "expedia"
+      "expedia",
+      "de-shaw"
     ],
     "difficulty": "intermediate",
     "importance": 2,
@@ -3387,7 +3389,8 @@
       "deel",
       "goldman-sachs",
       "ibm",
-      "epam"
+      "epam",
+      "zscaler"
     ],
     "description": "`useMemo` caches a computed value and `useCallback` caches a function, and both return the cached one until a dependency changes. They make a render slower when they save nothing, because both compare dependencies on every render and use memory. They pay off for slow calculations and for stable references that let a `React.memo` child or an effect skip work.",
     "seo": {
@@ -3664,7 +3667,9 @@
       "deel",
       "goldman-sachs",
       "ibm",
-      "american-express"
+      "american-express",
+      "de-shaw",
+      "zscaler"
     ],
     "seo": {
       "title": "React Reconciliation: How the Diffing Algorithm Works",
@@ -4997,7 +5002,8 @@
     "importance": 4,
     "companies": [
       "walmart",
-      "visa"
+      "visa",
+      "zscaler"
     ],
     "description": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree. It does not catch errors in event handlers, timers or promise callbacks, in server rendering, or in the boundary itself. Those need `try`/`catch`, an error state or an error page from the framework.",
     "answer": {
@@ -5545,7 +5551,8 @@
       "goldman-sachs",
       "expedia",
       "american-express",
-      "epam"
+      "epam",
+      "zscaler"
     ],
     "difficulty": "intermediate",
     "importance": 3,
@@ -5795,7 +5802,8 @@
       "ibm",
       "american-express",
       "cisco",
-      "epam"
+      "epam",
+      "de-shaw"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -7412,7 +7420,8 @@
     ],
     "importance": 4,
     "companies": [
-      "shopee"
+      "shopee",
+      "de-shaw"
     ],
     "answer": {
       "blocks": [
@@ -7744,7 +7753,8 @@
     ],
     "importance": 3,
     "companies": [
-      "binance"
+      "binance",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -8389,7 +8399,9 @@
       "ibm",
       "american-express",
       "cisco",
-      "epam"
+      "epam",
+      "de-shaw",
+      "zscaler"
     ],
     "answer": {
       "blocks": [
@@ -9543,6 +9555,348 @@
       "readerPromise": "You can say in 45 seconds how you test a component that loads data, write its four tests in a good order, and explain getBy, queryBy and findBy, the act warning, fake timers and what to replace.",
       "uniqueAngle": "Four tests for one component, and a table that shows which test turns red when you break the component on purpose. Traps such as a test that stays green with the bug inside were run, not only described.",
       "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "react-custom-hooks",
+    "title": "What Is a Custom Hook in React, and When Should You Write One?",
+    "description": "A custom hook shares logic, not state. We move an effect into a hook, make three common mistakes and print what happens. Then: hook or plain function, what to return, a test and a debounce hook.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "hooks",
+      "effects",
+      "state",
+      "callbacks",
+      "patterns",
+      "memoization",
+      "debounce",
+      "testing"
+    ],
+    "importance": 4,
+    "companies": [
+      "de-shaw",
+      "zscaler"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nYou can say this in about 40 seconds:\n\n- **What it is:** a function that uses hooks itself, such as `useState`. Its name begins with `use`.\n- **What it shares:** the logic, not the state. Each call gets its own state.\n- **When I write one:** two components need the same behavior with state or effects. Or several effects hide what one component does.\n- **When I do not:** code without hooks is a plain function. Something that you see on the page is a component.\n- **What I watch:** an effect must stop what it starts, and a new function from the caller must not restart it.\n- **The rules** are those of the built-in hooks."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: from an effect to a custom hook</strong>\n\nA sign on a web page shows how many minutes a washing machine still needs. `watchMachine` sends the current value at once, so a new sign does not wait for the next report:"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "// laundry.js: stands in for the real washing machines\nconst minutes = new Map(); // machine -> minutes left\nconst watchers = new Set();\n\nexport function watchMachine(machine, onChange) {\n  const watcher = { machine, onChange };\n  watchers.add(watcher);\n  console.log(`start ${machine} (open: ${watchers.size})`);\n  onChange(minutes.get(machine) ?? null); // the current value\n\n  return function stop() {\n    watchers.delete(watcher);\n    console.log(`stop ${machine} (open: ${watchers.size})`);\n  };\n}\n\nexport function report(machine, left) {\n  console.log(`report ${machine}: ${left}`);\n  minutes.set(machine, left);\n  for (const watcher of watchers) {\n    if (watcher.machine === machine) watcher.onChange(left);\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The first version of the sign does everything itself:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// MachineSign.jsx, before\nimport { useEffect, useState } from 'react';\nimport { watchMachine } from './laundry.js';\n\nexport function MachineSign({ machine }) {\n  const [minutes, setMinutes] = useState(null);\n\n  useEffect(() => {\n    const stop = watchMachine(machine, setMinutes);\n    return stop; // the cleanup\n  }, [machine]);\n\n  if (minutes === null) return <p>{machine}: no data yet</p>;\n  return <p>{machine}: {minutes} min left</p>;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Now a second component needs the same minutes. So we move the state and the effect into a custom hook:"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "// useMinutesLeft.js\nimport { useEffect, useState } from 'react';\nimport { watchMachine } from './laundry.js';\n\nexport function useMinutesLeft(machine) {\n  const [minutes, setMinutes] = useState(null);\n\n  useEffect(() => {\n    const stop = watchMachine(machine, setMinutes);\n    return stop;\n  }, [machine]);\n\n  return minutes;\n}"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// MachineSign.jsx, after\nimport { useMinutesLeft } from './useMinutesLeft.js';\n\nexport function MachineSign({ machine }) {\n  const minutes = useMinutesLeft(machine);\n\n  if (minutes === null) return <p>{machine}: no data yet</p>;\n  return <p>{machine}: {minutes} min left</p>;\n}"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// WaitTip.jsx: other words, same behavior\nimport { useMinutesLeft } from './useMinutesLeft.js';\n\nexport function WaitTip({ machine }) {\n  const minutes = useMinutesLeft(machine);\n\n  if (minutes === null) return null;\n  return <p>{minutes > 15 ? 'Time for a walk' : 'Stay close'}</p>;\n}"
+        },
+        {
+          "type": "text",
+          "text": "When the state in the hook changes, React renders the component that called the hook. We put both components on one page, and W1 reports 14 minutes. All printed runs are without `<StrictMode>`:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "start W1 (open: 1)\nstart W1 (open: 2)\nreport W1: 14\n\nOn the page:\nW1: 14 min left\nStay close"
+        },
+        {
+          "type": "text",
+          "text": "Two calls make two watchers and two states. Mistake 3 is about the two states."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>React custom hooks: when should you write one?</strong>\n\n**Write one when:**\n\n- Two components need the same behavior with state or effects.\n- One component has several effects, and you must read them all to see what it does. Then a hook helps, even with only one caller.\n- You connect React to a timer, a socket or something else outside. Then the start and the stop are in one place.\n\n**Do not write one when:**\n\n- No hook is called inside.\n- It only wraps one `useState`.\n- Two components only look alike today, and each one will change in its own way.\n\n**Test the name.** `useMinutesLeft` says what you get. `useMount` only says when something runs."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-broom'></i> <strong>Mistake 1: an effect without cleanup</strong>"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// Wrong: nobody stops the old watcher\nuseEffect(() => {\n  watchMachine(machine, setMinutes);\n}, [machine]);"
+        },
+        {
+          "type": "text",
+          "text": "The sign shows W1. Then it changes to W2, and W2 reports 30 minutes. After that, W1 reports 13:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "start W1 (open: 1)\nreport W1: 14\nstart W2 (open: 2)\nreport W2: 30\nreport W1: 13\n\nOn the page:\nW2: 13 min left"
+        },
+        {
+          "type": "text",
+          "text": "The sign for W2 now shows the minutes of W1, because the old watcher still sets the state. With the cleanup, the page shows \"W2: 30 min left\".\n\nIn development, `<StrictMode>` [starts the effects of a new component twice](/react/trivia/react-strictmode-double-invoke-effects), with a stop between. So a missing cleanup shows early."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-rotate'></i> <strong>Mistake 2: a new function in each render</strong>\n\nNow a signal should ring when the machine is done. The hook takes a function, `onDone`, and lists it as a dependency:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// In the hook. Wrong: starts again after each render of the caller\nuseEffect(() => {\n  return watchMachine(machine, (left) => {\n    setMinutes(left);\n    if (left === 0) onDone?.();\n  });\n}, [machine, onDone]);\n\n// The caller\nfunction MyWash() {\n  const minutes = useMinutesLeft('W2', () => console.log('ring'));\n  return <p>{minutes ?? '?'} min left</p>;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The machine reports 2, 1 and 0 minutes:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "start W2 (open: 1)\nreport W2: 2\nstop W2 (open: 0)\nstart W2 (open: 1)\nreport W2: 1\nstop W2 (open: 0)\nstart W2 (open: 1)\nreport W2: 0\nring\nstop W2 (open: 0)\nstart W2 (open: 1)\nring"
+        },
+        {
+          "type": "text",
+          "text": "The effect started four times, and the signal rang twice:\n\n1. Each report changes the state, so `MyWash` renders and creates a new function for `onDone`.\n2. React sees a changed dependency. It stops the watcher and starts a new one.\n3. The new watcher gets the current value at once. At the end this is 0, so the signal rings again.\n4. The state was already 0, so there is no new render, and it ends here.\n\nIf `onDone` adds a line to a list in state, each ring causes a new render. In our run, that loop did not end.\n\n**Do not just leave `onDone` out of the list.** Then the effect keeps the function from the render in which it started. That function sees [old props and state](/react/trivia/react-stale-state-closures). Repair the hook:"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "// useMinutesLeft.js, the final version\nimport { useEffect, useEffectEvent, useState } from 'react';\nimport { watchMachine } from './laundry.js';\n\nexport function useMinutesLeft(machine, onDone) {\n  const [minutes, setMinutes] = useState(null);\n  // Always calls the newest onDone\n  const done = useEffectEvent(() => onDone?.());\n\n  useEffect(() => {\n    let before = 0;\n    return watchMachine(machine, (left) => {\n      setMinutes(left);\n      if (left === 0 && before > 0) done();\n      before = left;\n    });\n  }, [machine]);\n\n  return minutes;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Now there is one start and one `ring`:\n\n- **`done`** always calls the newest `onDone`, and it is not a dependency. Call it only in an effect, or in a function that the effect creates.\n- **`before`** keeps the last number. So nothing rings when you open the page and the machine is already done.\n\n`useEffectEvent` needs React 19.2. Better is 19.3: in our run, 19.2.0 called an old function inside a component in `memo`. In older versions, use a ref, and call `newest.current?.()` in place of `done()`:"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "// In place of useEffectEvent, above the other effect\nconst newest = useRef(onDone);\nuseEffect(() => {\n  newest.current = onDone;\n}); // no dependency list: runs after each render"
+        },
+        {
+          "type": "text",
+          "text": "**An object or an array** that the caller writes in the call is also new in each render. Here the repair is different: list the values inside it, not the object. For example, `function useSlots({ day, room })` lists `[day, room]`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-people-arrows'></i> <strong>Mistake 3: \"both components share the state\"</strong>\n\nSome people want to switch the signal off. This hook keeps that choice:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// useDoneSignal.js: a hook that calls our hook\nexport function useDoneSignal(machine) {\n  const [quiet, setQuiet] = useState(false);\n\n  useMinutesLeft(machine, () => {\n    if (!quiet) console.log(`ring ${machine}`);\n  });\n\n  return [quiet, setQuiet];\n}\n\nfunction QuietButton() {\n  const [quiet, setQuiet] = useDoneSignal('W2');\n  return (\n    <button onClick={() => setQuiet(!quiet)}>Quiet: {String(quiet)}</button>\n  );\n}\n\nfunction SignalText() {\n  const [quiet] = useDoneSignal('W2');\n  return <p>The signal is {quiet ? 'off' : 'on'}</p>;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The user presses the button once. Then W2 reports 1 minute, and then 0:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "start W2 (open: 1)\nstart W2 (open: 2)\nreport W2: 1\nreport W2: 0\nring W2\n\nOn the page:\nQuiet: true\nThe signal is on"
+        },
+        {
+          "type": "text",
+          "text": "The user switched the signal off, but it rings. Each call of `useDoneSignal` has its own `quiet`. The button changed only its own one, and the ring comes from `SignalText`.\n\n**To share the state, call the hook once:** in a parent that [passes the values down](/react/trivia/react-lifting-state-up), or in a context provider."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-table-columns'></i> <strong>Custom hook, function, component or context?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You want to share",
+            "Use",
+            "Example"
+          ],
+          "rows": [
+            [
+              "A calculation without hooks",
+              "A plain function, without `use` in its name",
+              "`minutesText(14)`"
+            ],
+            [
+              "State or effects, with their logic",
+              "A custom hook",
+              "`useMinutesLeft('W1')`"
+            ],
+            [
+              "Something that you see",
+              "A component. It can call the hook itself",
+              "`<MachineSign machine=\"W1\" />`"
+            ],
+            [
+              "One state for many components",
+              "State in a parent, or context",
+              "One `quiet` for the page"
+            ],
+            [
+              "Behavior for a class component",
+              "A component around it, with the hook inside: a [higher-order component](/react/trivia/react-higher-order-components) or [render props](/react/trivia/react-render-props-vs-hocs)",
+              "Classes cannot call hooks"
+            ]
+          ],
+          "caption": "A hook returns values. A component returns what should be on the page.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The lint rule decides by the name. It reports an error when you call a plain function `useMinutesText()` after an early return, although this would be safe."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-reply'></i> <strong>What should a custom hook return?</strong>\n\n- **One value,** when the caller needs nothing else.\n- **An array,** when there are two values and each caller chooses the names, as in `useDoneSignal`. In TypeScript, add `as const`. Without it, each entry can be either of the two types.\n- **An object,** when there are three or more values: `const { rows, reload } = useBookings()`.\n\nA function that you create in the hook and return is new in each render. This matters when the caller lists it as a dependency, or gives it to a component in `memo`. Then [wrap it in `useCallback`](/react/trivia/react-usememo-vs-usecallback).\n\nThe React Compiler, a separate build tool, can do this for you. But it creates a new function when a value inside changes, so your hook should also be right without it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>The rules for custom hooks</strong>\n\nThe same as for the [built-in hooks](/react/trivia/react-hooks-youve-used):\n\n- **The name** begins with `use`, and a capital letter follows. With a name such as `minutesLeft`, the code still runs, but the lint rule reports an error at each hook inside.\n- **The place** is directly in a component or in another hook. Never call it in a condition, a loop or an event handler, or after an early return. See [why hooks have rules](/react/trivia/react-why-hooks-have-rules).\n- **The exception** is the function `use` itself, new in React 19. You may call it in a condition or a loop.\n- **The dependencies** are checked in your own hooks too. We left out `machine`, and `eslint-plugin-react-hooks` said: \"React Hook useEffect has a missing dependency: 'machine'.\"\n\nThe lint rules do not find everything. They reported nothing for mistakes 1 and 2."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-vial'></i> <strong>How to test a custom hook</strong>\n\nOften the best test renders a component that uses the hook, and looks for the text. `renderHook` from React Testing Library fits a hook with many callers."
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "// useMinutesLeft.test.js, for Vitest with globals: true\nimport { act, renderHook } from '@testing-library/react';\nimport { report } from './laundry.js';\nimport { useMinutesLeft } from './useMinutesLeft.js';\n\ntest('rings once, although onDone is new in each render', () => {\n  const ring = vi.fn(); // counts its calls\n  const { result } = renderHook(() => useMinutesLeft('W1', () => ring()));\n\n  act(() => report('W1', 9)); // act: React finishes its work\n  expect(result.current).toBe(9);\n\n  act(() => report('W1', 0));\n  expect(ring).toHaveBeenCalledTimes(1);\n});\n\ntest('follows only the new machine after a change', () => {\n  const { result, rerender } = renderHook((name) => useMinutesLeft(name), {\n    initialProps: 'W2',\n  });\n\n  rerender('W3');\n  act(() => report('W3', 8));\n  act(() => report('W2', 5)); // too late\n  expect(result.current).toBe(8);\n});"
+        },
+        {
+          "type": "text",
+          "text": "We put the mistakes back into the hook. With mistake 2, only the first test fails. With mistake 1, only the second. If you leave `onDone` out of the list, both pass, and only the lint rule finds the mistake. See also [testing a component that loads data](/react/trivia/react-testing-loading-component).\n\nRun with React 19.3.1, React Testing Library 16.3.3, Vitest 5.1.2 and eslint-plugin-react-hooks 7.1.1."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>From what you see to the mistake</strong>\n\nIn a real project, you see a strange page or a busy server first:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What you see",
+            "Look for"
+          ],
+          "rows": [
+            [
+              "The right value appears, and then a value of the item before",
+              "An effect without cleanup (mistake 1)"
+            ],
+            [
+              "New connections or requests start again and again",
+              "A function or an object from the caller in the dependency list (mistake 2)"
+            ],
+            [
+              "One component changes, the other one keeps its old value",
+              "Two calls of a hook, although the state should be shared (mistake 3)"
+            ],
+            [
+              "The item changes, but the page never follows",
+              "A missing dependency. The lint rule usually finds it"
+            ]
+          ],
+          "caption": "We saw this for each mistake, with and without StrictMode.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock'></i> <strong>Follow-up: write a debounce hook</strong>\n\nA search should start 300 ms after the last key. This is a [debounce](/javascript/trivia/debounce-vs-throttle-search-input)."
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "// useDebouncedValue.js\nimport { useEffect, useState } from 'react';\n\nexport function useDebouncedValue(value, ms) {\n  const [settled, setSettled] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setSettled(value), ms);\n    return () => clearTimeout(timer); // a new value stops the old timer\n  }, [value, ms]);\n\n  return settled;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Write `const settled = useDebouncedValue(text, 300)`, and search for `settled`. We typed \"s\", \"so\" and \"soa\", 100 ms apart. `settled` changed at these times after the first key:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "With the cleanup:\n500 ms: soa\n\nWithout the cleanup:\n300 ms: s\n400 ms: so\n500 ms: soa"
+        },
+        {
+          "type": "text",
+          "text": "- **Many people forget the cleanup.** Then every letter still starts a search, only later.\n- **`debounce(send, 300)` in the component** does not work either. Each letter renders the component, and each render creates a new function with its own timer.\n- **Mistake 2 is possible here too.** Give the hook a text or a number, not an object that you write in the call.\n\nAn old answer can still arrive after a newer one: a [race condition](/javascript/trivia/js-async-race-conditions). For practice, write [the debounce function without React](/javascript/coding/js-debounce)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Is an effect the best way to listen to something outside React?\"** Not always. After a change from W1 to W2, our hook renders once with the old minutes. `useSyncExternalStore` does not have this problem. But `laundry.js` then needs a function that reads the current value, and `onDone` still needs an effect.\n\n**\"Can you write a hook that loads data?\"** Start with [this list with loading, error and empty states](/react/coding/react-fetch-list-states), and then move its request into a hook."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nA custom hook gives several components the same logic, but not the same state. Write one when you can name its purpose, and stop what it starts."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-30",
+    "publishedAt": "2026-12-30",
+    "seo": {
+      "title": "React Custom Hooks: What They Are and When to Write One",
+      "description": "A custom hook shares logic, not state. One example, three mistakes with printed results, hook vs function vs component, a test and a debounce hook."
+    },
+    "incidentCard": {
+      "title": "The Tram Screen That Never Stops Asking",
+      "scenario": "A screen shows the names of all stops on a tram line. The staff can switch it to another line. The component calls useTramStops({ line, language: 'en' }). In the hook, an effect with [options] as its dependency list loads the names and saves them in state. One screen now sends requests without end. Which change stops this and still lets the staff switch the line?",
+      "options": [
+        {
+          "id": "list-the-values",
+          "label": "Read line and language from the object in the hook. List these two values as dependencies, not the object."
+        },
+        {
+          "id": "empty-list",
+          "label": "Write [] as the dependency list. The effect then runs only once, and the screen never sends a second request."
+        },
+        {
+          "id": "cancel-old",
+          "label": "Return a cleanup that cancels the old request. Then only one request is open at any time, and the requests come to an end."
+        }
+      ],
+      "correctOptionId": "list-the-values",
+      "rereadPrompt": "Not quite. Each loaded list causes a render, and each render brings a new object, so the effect starts again. With [], this ends, but the screen never loads another line. A cleanup can cancel an old request, but the next one still starts. Reread the end of Mistake 2: a new function in each render."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what a custom hook shares, and whether you can say when it helps and when a plain function or a component is better.",
+      "tests": [
+        "Logic or state: what two components really share when they call the same hook",
+        "When to write one, and when a plain function, a component or context fits better",
+        "Whether your hook is safe to use: cleanup, a function from the caller that is new in each render, and complete dependencies"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/react-custom-hooks.md",
+      "competitorReview": "content-reviews/trivia/react/react-custom-hooks.json",
+      "primaryKeyword": "react custom hooks",
+      "searchIntent": "A frontend candidate wants to know what a custom hook in React is, when to write one, and how it differs from a plain function and from a component, with an example and the usual follow-up questions.",
+      "readerPromise": "You can say in 40 seconds what a custom hook is and when you write one, move an effect into a hook without the three common mistakes, and write and test a small hook in an interview.",
+      "uniqueAngle": "One small hook goes through the whole page. Each mistake was run, and the page prints what happened: how often the effect started, what the page showed, and how often the signal rang.",
+      "factCheckedAt": "2026-12-30",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

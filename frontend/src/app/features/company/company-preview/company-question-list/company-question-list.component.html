@@ -137,11 +137,11 @@
           <button type="button" class="cq-row__locked" [attr.aria-expanded]="choosing() === row.question.id"
                   [attr.aria-label]="'Question ' + row.number + ', ' + row.question.topic + ', ' + roundLabel(row) + ': Premium. Show how to open it.'"
                   (click)="toggleChoice(row)">
-            <span class="cq-row__question company-locked premium-locked" data-nosnippet aria-hidden="true">{{ row.question.question }}</span>
+            <span class="cq-row__question company-locked premium-locked" data-nosnippet aria-hidden="true">{{ plainText(row.question.question) }}</span>
           </button>
         } @else {
           <!-- An open row reads as what the candidates reported; a practice version follows it as its answer guide. -->
-          <p class="cq-row__statement" data-testid="company-question-reported">{{ row.question.question }}</p>
+          <p class="cq-row__statement" data-testid="company-question-reported"><fa-inline-code [text]="row.question.question"></fa-inline-code></p>
           @if (row.question.promptNotShared) {
             <p class="cq-row__note">The accounts describe the task but do not share its prompt.</p>
           }

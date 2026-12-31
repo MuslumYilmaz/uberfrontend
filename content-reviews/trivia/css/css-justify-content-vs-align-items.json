@@ -1,0 +1,170 @@
+{
+  "contentId": "css-justify-content-vs-align-items",
+  "tech": "css",
+  "query": "justify-content vs align-items",
+  "reviewedAt": "2026-12-30",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Aligning items in a flex container",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items",
+      "category": "canonical_docs",
+      "selectionReason": "The guide of the reference site on exactly this subject. It comes first for the search, together with its sister page \"Box alignment in flexbox\", which was looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The guide goes through all alignment properties of flexbox one by one, with an example for each that the reader can change. For trying out a value, that is better than our page. In the excerpts, the examples show what a value does and not how to repair a layout. Our page puts six cases in which nothing moves next to what helps, and gives positions that the reader can calculate, so actionableExamples is ours. MDN also covers align-self, align-content and right-to-left text, so followUpConfusion stays a tie.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The bar was 140px tall, exactly as tall as its buttons.",
+          "A picture can get out of shape.",
+          "In a bar that scrolls, the 20px on the left cannot be reached at all."
+        ],
+        "actionableExamples": [
+          "The margin took the free space first.",
+          "so 30px stay above it and 30px below it.",
+          "What helps"
+        ]
+      },
+      "theirStrengths": [
+        "Covers align-items, align-self, align-content and justify-content in one guide, with an example for each.",
+        "Says that justify-content treats the items as one group.",
+        "Explains where the items begin in a right-to-left page."
+      ],
+      "theirGaps": [
+        "In what could be read, no list collects the reasons why an alignment has no effect.",
+        "No example gives the position of an item as a number.",
+        "The comparison with grid is on other pages."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts explain the properties with boxes of different height. No situation from an app follows."
+        ],
+        "actionableExamples": [
+          "One example that can be changed for each property, for example one item with align-self: center among stretched ones."
+        ],
+        "followUpConfusion": [
+          "Answers which axis each property uses, how one item leaves the group and why align-content needs more space on the cross axis than the items take."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "MDN has examples that can be changed. Add a small bar in which the reader can switch the four states, if the site gets such a block for theory pages."
+        ],
+        "followUpConfusion": [
+          "Open the guide once it can be reached, and compare its part on auto margins with ours."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Have you played around with the new CSS Flexbox or Grid specs?",
+      "url": "https://www.greatfrontend.com/questions/quiz/have-you-played-around-with-the-new-css-flexbox-or-grid-specs",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. The searches found no page of this site on the two properties alone, and this one is its closest question on flexbox and grid. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer is about the choice between flexbox and grid, and it does that well: one direction or two, and grid outside with flexbox inside a card. So realWorldUseCases stays a tie. It is no answer to the question of our page. In the excerpts, neither of the two alignment properties is explained, and nothing is said about a column.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Distance of each button from the left and the top edge of the bar, in pixels.",
+          "puts half of them on each side. The other three values also use the gaps:"
+        ],
+        "followUpConfusion": [
+          "One is enough if the container has",
+          "Along the main axis, the items of a line share one free space.",
+          "Grid has no main axis that turns."
+        ]
+      },
+      "theirStrengths": [
+        "Gives a clear rule for the choice between flexbox and grid.",
+        "Names a card as an example: grid for the page, flexbox for a title and its buttons.",
+        "Warns that a visual order must not differ from the order for keyboard and screen reader."
+      ],
+      "theirGaps": [
+        "In what could be read, justify-content and align-items are not compared.",
+        "It does not say what changes in a column.",
+        "It does not say why an alignment has no effect."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A layout of cards with grid, and flexbox inside each card for a title and its actions."
+        ],
+        "actionableExamples": [
+          "The excerpts describe layouts in words. No code with positions follows."
+        ],
+        "followUpConfusion": [
+          "Answers which of the two systems fits a layout, and that wrapped flex lines do not share columns."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Look for a page of this site on justify-content once it can be opened, and compare it instead of this one."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: CSS justify-content Property",
+      "url": "https://www.geeksforgeeks.org/css/css-justify-content-property/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page was opened and read in full on 2026-12-30, together with \"Difference between align-content and align-items\" and the start of \"CSS align-items Property\" on the same site. No page of this site compares justify-content with align-items under an address that we could find.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page shows six values under each other in complete HTML files, explains why flex-grow leaves nothing to share out, and does the arithmetic for a grid. A beginner can copy all of that, so actionableExamples stays a tie. All examples are rows. A column does not appear, and align-items is only used to center the numbers in the boxes. The table on its other page says that align-content has no effect with one line, which is not true with flex-wrap: wrap.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "This happens when the height of the picture is",
+          "Six cases with the tea timer"
+        ],
+        "followUpConfusion": [
+          "This is the swap that interviewers often ask about.",
+          "You often read that",
+          "The margin took the free space first."
+        ]
+      },
+      "theirStrengths": [
+        "Six values of justify-content under each other in one file that can be copied.",
+        "Explains that flex-grow can take all the free space.",
+        "Calculates the four spaces of a grid with three columns."
+      ],
+      "theirGaps": [
+        "Shows rows only and does not say what happens in a column.",
+        "Does not compare justify-content with align-items.",
+        "The other page says that align-content has no effect with one line, also for containers that wrap."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "All examples are boxes with the numbers 1 to 3 or the words One to Three. No task from an app is shown."
+        ],
+        "actionableExamples": [
+          "A complete HTML file with six containers, a short one with flex-grow and one with a grid of three columns."
+        ],
+        "followUpConfusion": [
+          "Answers what the initial value is and why nothing moves when the items grow."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add the six values as a picture, if the reader asks for one."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}
