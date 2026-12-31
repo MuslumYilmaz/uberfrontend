@@ -1,0 +1,52 @@
+<section #band class="band" aria-labelledby="story-title" data-nosnippet data-testid="story">
+  @defer (on viewport; prefetch on idle) {
+    @if (story(); as story) {
+      <app-story-band-scene class="band__scene" [story]="story" [paused]="isOpen()" />
+    } @else {
+      <div class="band__scene"></div>
+    }
+  } @placeholder {
+    <div class="band__scene"></div>
+  }
+
+  <div class="band__text">
+    <p class="band__eyebrow">{{ locked() ? 'Free to watch' : 'Watch the answer' }}</p>
+    <h2 id="story-title">{{ entry().heading }}</h2>
+    <p class="band__copy">{{ entry().copy }}</p>
+    <button #opener faButton variant="primary" type="button" class="band__open" data-testid="story-open" (click)="openFromBand()">
+      <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.3v11.4L11 7z" /></svg>
+      {{ label() }}
+    </button>
+  </div>
+</section>
+
+@defer (when visit() && story() && !notice(); prefetch on idle) {
+  @if (visit(); as visit) {
+    <app-story-dialog
+      #dialog
+      [story]="story()!"
+      [title]="title()"
+      [nextStep]="locked() ? 'See what Premium adds' : 'Read the full answer'"
+      [from]="visit.from"
+      [to]="visit.to"
+      [picture]="visit.picture"
+      (shown)="onShown(visit)"
+      (leave)="close()"
+      (readAnswer)="close('answer')">
+      <button faButton size="sm" type="button" class="close" (click)="close()">
+        Close
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
+      </button>
+    </app-story-dialog>
+  }
+}
+@if (visit() && notice(); as notice) {
+  @if (notice === 'loading') {
+    <p class="status" role="status">Opening the story…</p>
+  } @else {
+    <p class="status" role="alert">
+      The story could not load. Reload the page to try again.
+      <button faButton size="sm" type="button" (click)="visit.set(null)">Close</button>
+    </p>
+  }
+}

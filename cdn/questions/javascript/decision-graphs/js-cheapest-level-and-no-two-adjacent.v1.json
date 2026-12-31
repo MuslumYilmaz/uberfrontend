@@ -1,0 +1,223 @@
+{
+  "questionId": "js-cheapest-level-and-no-two-adjacent",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function levelTables(heights, downPrice, upPrice) {\n  // The copy keeps the list of the caller as it is.\n  const sorted = [...heights].sort((a, b) => a - b);\n  const lowest = sorted[0];\n\n  // At the lowest height, no table goes up and all the others come down.\n  let stepsUp = 0;\n  let stepsDown = 0;\n  for (const height of sorted) stepsDown += height - lowest;\n  let best = { height: lowest, cost: stepsDown * downPrice };\n\n  for (let i = 1; i < sorted.length; i += 1) {\n    const rise = sorted[i] - sorted[i - 1];\n    stepsUp += rise * i; // the i tables in front of this one go up further\n    stepsDown -= rise * (sorted.length - i); // this one and those behind it come down less\n    const cost = stepsDown * downPrice + stepsUp * upPrice;\n    if (cost < best.cost) best = { height: sorted[i], cost };\n  }\n  return best;\n}\n\nfunction orderSongs(songs, firstId) {\n  const groups = new Map(); // singer -> the ids of the songs that still have to be played\n  let last = null; // the singer of the song that was played last\n  for (const { id, singer } of songs) {\n    if (!groups.has(singer)) groups.set(singer, []);\n    if (id === firstId) last = singer;\n    else groups.get(singer).push(id);\n  }\n\n  const order = [firstId];\n  while (order.length < songs.length) {\n    let next = null; // the singer with the most songs left, without the last one\n    let most = 0;\n    for (const [singer, ids] of groups) {\n      if (singer !== last && ids.length > most) {\n        next = singer;\n        most = ids.length;\n      }\n    }\n    if (next === null) return null;\n    order.push(groups.get(next).pop());\n    last = next;\n  }\n  return order;\n}\n\nconst party = { levelTables, orderSongs };\nexport default party;\n",
+      "nodes": [
+        {
+          "id": "d1-sort-a-copy",
+          "title": "Sort a copy of the heights",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const sorted = [...heights].sort((a, b) => a - b);"
+          },
+          "why": "In sorted order, the tables below a height stand in front, and the tables above it stand behind. So two sums are enough for all of them. The copy keeps the list of the caller as it is.",
+          "alternative": "Leave the list as it is and compare every table with every height.",
+          "tradeoff": "It needs no sort, but 60,000 tables then need 3.6 billion comparisons."
+        },
+        {
+          "id": "d2-start-at-the-lowest",
+          "title": "Begin with all tables at the lowest height",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "for (const height of sorted) stepsDown += height - lowest;"
+          },
+          "why": "There, no table goes up, so only one sum has to be added up. After this loop, the distances are never added up from the start again.",
+          "alternative": "Begin in the middle and look to both sides.",
+          "tradeoff": "The way can be shorter, but you need two sums at the start and two directions."
+        },
+        {
+          "id": "d3-the-way-up",
+          "title": "Let the tables in front go up further",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "stepsUp += rise * i; // the i tables in front of this one go up further"
+          },
+          "why": "All i tables in front have the same way to go in addition. One multiplication replaces i additions.",
+          "alternative": "Add up the distance of every table again.",
+          "tradeoff": "It is easy to write and easy to check, but every height then costs a pass over the whole list."
+        },
+        {
+          "id": "d4-the-way-down",
+          "title": "Let the other tables come down less",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "stepsDown -= rise * (sorted.length - i); // this one and those behind it come down less"
+          },
+          "why": "This table and all tables behind it save the same distance. At the last table, stepsDown is 0. That is a good check for the numbers.",
+          "alternative": "Keep a list with the sum of all heights up to each table.",
+          "tradeoff": "Every cost can then be read directly, but the list takes memory, and the places in it are easy to get wrong by one."
+        },
+        {
+          "id": "d5-lowest-of-equal-ones",
+          "title": "Keep the first of several equal costs",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "if (cost < best.cost) best = { height: sorted[i], cost };"
+          },
+          "why": "The walk goes from low to high. With <, a later height with the same cost changes nothing, so the lowest one stays.",
+          "alternative": "Stop the loop when the cost does not fall.",
+          "tradeoff": "It saves some steps, but the cost also stays the same between two tables of equal height. The loop would stop too early."
+        },
+        {
+          "id": "d6-groups-of-ids",
+          "title": "Collect the ids for each singer",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "else groups.get(singer).push(id);"
+          },
+          "why": "The order depends only on how many songs each singer has left. The ids are needed for the answer, because two songs can have the same singer and the same title.",
+          "alternative": "Count the songs of each singer, and search for a song with this singer later.",
+          "tradeoff": "The Map holds only numbers, but every search goes through the list, and a song can be taken twice by mistake."
+        },
+        {
+          "id": "d7-singer-of-the-first-song",
+          "title": "Remember the singer of the first song",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "if (id === firstId) last = singer;"
+          },
+          "why": "The rule is also true between the first and the second song. The first song goes into no group, so it cannot be played twice.",
+          "alternative": "Write the first song into the order, and look up its singer in every round.",
+          "tradeoff": "There is no variable to keep up to date, but every round needs a search for the song."
+        },
+        {
+          "id": "d8-largest-other-group",
+          "title": "Choose the largest group that is allowed",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "if (singer !== last && ids.length > most) {"
+          },
+          "why": "Large groups are the ones that can be left over at the end. Taking from the largest one keeps every group small enough for the places that are left.",
+          "alternative": "Keep the groups in a heap, with the largest one on top.",
+          "tradeoff": "A round then costs only O(log k) for k singers, but JavaScript has no heap of its own, and the last singer has to stay outside for one round."
+        },
+        {
+          "id": "d9-no-singer-left",
+          "title": "Return null when only the last singer is left",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "if (next === null) return null;"
+          },
+          "why": "The choice above never leads into a dead end when a right order exists. So a dead end proves that there is none.",
+          "alternative": "Compare the size of each group with the number of places before the loop.",
+          "tradeoff": "The answer null then comes earlier, but the limit is different for the first singer and for the others."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function levelTables(heights, downPrice, upPrice) {\n  let low = heights[0];\n  let high = heights[0];\n  for (const height of heights) {\n    low = Math.min(low, height);\n    high = Math.max(high, height);\n  }\n\n  // The answer is always from low to high. Every round cuts this range in half.\n  while (low < high) {\n    const middle = Math.floor((low + high) / 2);\n    let below = 0; // the tables that are at this height or lower\n    for (const height of heights) if (height <= middle) below += 1;\n    // What one step more would change: these tables go up one step more, the others come down one step less.\n    const change = below * upPrice - (heights.length - below) * downPrice;\n    if (change < 0) low = middle + 1;\n    else high = middle;\n  }\n\n  let cost = 0;\n  for (const height of heights) cost += height > low ? (height - low) * downPrice : (low - height) * upPrice;\n  return { height: low, cost };\n}\n\nfunction orderSongs(songs, firstId) {\n  const groups = new Map(); // singer -> the ids of the songs, without the first song\n  let firstSinger = null;\n  for (const { id, singer } of songs) {\n    if (!groups.has(singer)) groups.set(singer, []);\n    if (id === firstId) firstSinger = singer;\n    else groups.get(singer).push(id);\n  }\n\n  const sameSinger = groups.get(firstSinger); // more songs by the singer of the first song\n  groups.delete(firstSinger);\n  const others = [...groups.values()].sort((a, b) => b.length - a.length);\n  const places = songs.length - 1; // all places behind the first song\n  if (sameSinger.length > Math.floor(places / 2)) return null;\n  if (others.length > 0 && others[0].length > Math.ceil(places / 2)) return null;\n\n  // First the places 1, 3, 5 and so on, then the places 2, 4, 6 and so on.\n  const order = new Array(songs.length);\n  order[0] = firstId;\n  let place = 1;\n  for (const id of [...others, sameSinger].flat()) {\n    order[place] = id;\n    place += 2;\n    if (place >= songs.length) place = 2;\n  }\n  return order;\n}\n\nconst party = { levelTables, orderSongs };\nexport default party;\n",
+      "nodes": [
+        {
+          "id": "d1-known-range",
+          "title": "Find the lowest and the highest table",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "low = Math.min(low, height);"
+          },
+          "why": "The common height has to be in this range. A loop also works for 60,000 tables.",
+          "alternative": "Call Math.min(...heights).",
+          "tradeoff": "It is shorter, but it hands over every height as an argument of its own. How many arguments a browser allows is not the same everywhere."
+        },
+        {
+          "id": "d2-count-below",
+          "title": "Count the tables that would go up",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "for (const height of heights) if (height <= middle) below += 1;"
+          },
+          "why": "For one step more, only the side of a table counts, and not how far away it is. A table at this height goes up too, so the sign is <=.",
+          "alternative": "Compare the cost at this height with the cost one step higher.",
+          "tradeoff": "You need no argument about the two sides, but each round adds up the cost twice."
+        },
+        {
+          "id": "d3-one-step-more",
+          "title": "Ask what one step more would change",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "const change = below * upPrice - (heights.length - below) * downPrice;"
+          },
+          "why": "The tables below pay for one step more, and the others save one step. This number never gets smaller on the way up, so it has one turning point.",
+          "alternative": "Sort the heights and walk from table to table, as in approach 1.",
+          "tradeoff": "You see the cost at every table, but you need a sorted copy."
+        },
+        {
+          "id": "d4-keep-equal-ones",
+          "title": "Go lower when nothing changes",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "if (change < 0) low = middle + 1;"
+          },
+          "why": "Only a step that saves money moves the range up. When the change is 0, two heights cost the same, and the lower one has to stay in the range.",
+          "alternative": "Write change <= 0.",
+          "tradeoff": "The cost is still right, but the function then returns the highest of the equal heights."
+        },
+        {
+          "id": "d5-limit-first-singer",
+          "title": "Check the singer of the first song",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "if (sameSinger.length > Math.floor(places / 2)) return null;"
+          },
+          "why": "The place directly behind the first song is not possible for this singer. So the other songs have at most half of the places, rounded down.",
+          "alternative": "Fill the places first, and look for two equal neighbors afterwards.",
+          "tradeoff": "You need no limits, but one more loop over the finished order."
+        },
+        {
+          "id": "d6-limit-other-singers",
+          "title": "Check the largest other group",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "if (others.length > 0 && others[0].length > Math.ceil(places / 2)) return null;"
+          },
+          "why": "Another singer can have the first of these places, so half of them, rounded up. When the largest group fits, all smaller ones fit too.",
+          "alternative": "Use one limit for all singers.",
+          "tradeoff": "It is shorter, but it is wrong for an odd number of songs. Only the singer of the first song can have the extra one."
+        },
+        {
+          "id": "d7-who-comes-first",
+          "title": "Put the first singer at the end of the line",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "for (const id of [...others, sameSinger].flat()) {"
+          },
+          "why": "The largest group of the other singers starts at place 1 and never goes over the turn. The first singer gets the last even places, so none of their songs is next to place 0.",
+          "alternative": "Put the first singer in front of the others.",
+          "tradeoff": "That looks natural, but the second song then has the same singer as the first one."
+        },
+        {
+          "id": "d8-the-turn",
+          "title": "Go on with the even places",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "if (place >= songs.length) place = 2;"
+          },
+          "why": "The odd places are full, and place 0 is taken by the first song. So the next free place is 2.",
+          "alternative": "Fill the places 0, 2, 4 first, and the odd ones afterwards.",
+          "tradeoff": "That is the usual form without a fixed first song. Here place 0 is not free, and a large group would be placed on both sides of the turn."
+        }
+      ]
+    }
+  }
+}

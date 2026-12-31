@@ -33,6 +33,8 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   epam: 'Reported by 3 candidates, in 2023, 2025 and 2026',
   okta: 'Reported by 2 candidates, in 2025',
   uipath: 'Reported by 5 candidates, in 2025 and 2026',
+  'de-shaw': 'Reported by 2 candidates, in 2024 and 2026',
+  zscaler: 'Reported by 2 candidates, in 2023 and 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -1014,9 +1016,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'ServiceNow',
     path: '/companies/servicenow/preview',
-    title: 'ServiceNow Frontend Interview Questions: 35 Reported + Prep Guide',
+    title: 'ServiceNow Frontend Interview Questions: 39 Reported + Prep Guide',
     description:
-      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 35 reported questions.',
+      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 39 reported questions.',
     h1: 'ServiceNow Frontend Interview Questions',
     kicker: 'Public ServiceNow prep guide',
     headings: [
@@ -1875,6 +1877,58 @@ const AUTHORED_GUIDE_CASES = [
     ],
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl: 'https://leetcode.com/discuss/post/7576808/',
+  },
+  {
+    label: 'D. E. Shaw',
+    path: '/companies/de-shaw/preview',
+    title: 'D. E. Shaw Frontend Interview Questions: 23 Reported + Guide',
+    description:
+      'D. E. Shaw frontend interview: the online test with a small React build, the interviews after it, and 23 reported questions with examples.',
+    h1: 'D. E. Shaw Frontend Interview Questions',
+    kicker: 'D. E. Shaw frontend prep guide',
+    headings: [
+      'What to practise for your kind of job',
+      'What we read, and how much of it',
+      'questions candidates reported',
+      'A 7-day D. E. Shaw frontend interview preparation plan',
+      'D. E. Shaw frontend interview FAQ',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who had an interview at D',
+    resources: [
+      '/javascript/coding/js-debounce',
+      '/javascript/coding/js-take-latest',
+      '/react/trivia/react-keys-in-lists',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8595314/',
+  },
+  {
+    label: 'Zscaler',
+    path: '/companies/zscaler/preview',
+    title: 'Zscaler Frontend Interview Questions: 26 Reported + Guide',
+    description:
+      'Zscaler frontend interview guide: a Promise by hand, 15 minutes on prototypes, a hook to finish, and 26 reported questions.',
+    h1: 'Zscaler Frontend Interview Questions',
+    kicker: 'Zscaler frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and where people interviewed',
+      'questions candidates reported',
+      'A 7-day Zscaler frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Zscaler reported these questions',
+    resources: [
+      '/javascript/trivia/js-this-keyword',
+      '/javascript/trivia/js-event-delegation',
+      '/javascript/trivia/js-typescript-interface-vs-type',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://medium.com/p/df8bd862aaf3',
   },
   {
     label: 'Notion',
@@ -4444,7 +4498,7 @@ test.describe('seo-ssr', () => {
     const caseText = rawVisibleTextPreserveCase(html);
     expect(caseText).toContain('Official preparation pages from Amazon');
     expect(caseText).toContain('FrontendAtlas is not affiliated with Amazon');
-    const anchor = html.match(/<a[^>]*href="https:\/\/amazon\.jobs\/content\/en\/how-we-hire\/fee-interview-prep"[^>]*>/)?.[0] ?? '';
+    const anchor = html.match(/<a[^>]*href="https:\/\/atoz\.amazon\/en-us\/jobs\/hiring-process\/interview-prep\/front-end-engineer"[^>]*>/)?.[0] ?? '';
     expect(anchor, 'official link anchor').not.toBe('');
     expect(anchor).toContain('rel="noopener noreferrer"');
     expect(anchor).not.toContain('nofollow');
@@ -4523,7 +4577,7 @@ test.describe('seo-ssr', () => {
       // The authored guide opens with the table, right under its hero, and the reported questions follow it.
       after: '<h1',
       before: 'data-testid="company-question-list"',
-      officialUrl: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+      officialUrl: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
       reportUrl: 'https://leetcode.com/discuss/post/1984996/',
       practicePath: '/javascript/coding/js-build-tree-from-flat-list',
     },
@@ -4824,6 +4878,24 @@ test.describe('seo-ssr', () => {
       practicePath: '/css/coding/css-style-given-page',
     },
     {
+      path: '/companies/de-shaw/preview',
+      heading: 'D. E. Shaw frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="de-shaw-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/8595314/',
+      practicePath: '/react/coding/react-autocomplete-search-starter',
+    },
+    {
+      path: '/companies/zscaler/preview',
+      heading: 'Zscaler frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="zscaler-prep-faq"',
+      reportUrl: 'https://medium.com/p/df8bd862aaf3',
+      practicePath: '/react/coding/react-finish-the-piano-guide',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4836,9 +4908,9 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
     'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'okta', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
-    'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando',
+    'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando', 'zscaler',
   ];
 
   test('raw company previews render a sourced process table for every company', async ({ request }) => {

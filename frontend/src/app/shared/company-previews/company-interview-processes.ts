@@ -163,17 +163,19 @@ export type CompanyInterviewProcess = {
   readonly sourceDisplay?: 'year';
 };
 
+// Amazon's own pages moved from amazon.jobs to atoz.amazon; the old addresses redirect. The three pages below were read
+// again at the new address on 2026-12-31, accordions included, and support what the table says.
 const AMAZON_FEE_PREP: InterviewProcessSource = {
   label: 'Amazon FEE prep page',
-  url: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
   kind: 'official',
-  date: '2026-10',
+  date: '2026-12',
 };
 const AMAZON_STUDENT_PREP: InterviewProcessSource = {
   label: 'Amazon student prep page',
-  url: 'https://amazon.jobs/content/en/how-we-hire/university/front-end-engineer',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/front-end-engineer',
   kind: 'official',
-  date: '2026-10',
+  date: '2026-12',
 };
 const report = (label: string, url: string, date: string): InterviewProcessSource => ({ label, url, kind: 'report', date });
 const amazonReport = (id: number, date: string) => report('LeetCode', `https://leetcode.com/discuss/post/${id}/`, date);
@@ -207,9 +209,9 @@ const AMAZON_SEATTLE_2024: InterviewProcessSource = {
 };
 const AMAZON_INTERVIEW_LOOP: InterviewProcessSource = {
   label: 'Amazon interview loop page',
-  url: 'https://www.amazon.jobs/content/en/how-we-hire/interview-loop',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-loop',
   kind: 'official',
-  date: '2026-11',
+  date: '2026-12',
 };
 const AMAZON_HM_2019: InterviewProcessSource = {
   ...amazonReport(336727, '2019-07'),
@@ -1951,7 +1953,8 @@ const STRIPE_FL_1849: InterviewProcessSource = {
 };
 
 const BYTEDANCE_CAMPUS = official('ByteDance: Early careers interview tips', 'https://jobs.bytedance.com/en/campus/interview-tips');
-const BYTEDANCE_TIKTOK_CAMPUS = official('TikTok: Early careers interview tips', 'https://careers.tiktok.com/m/campus/interview-tips');
+const BYTEDANCE_TIKTOK_CAMPUS = official('TikTok: Early careers interview tips', 'https://lifeattiktok.com/campus/interview-tips');
+// Both early-careers pages were read again on 2026-12-31; TikTok's moved from careers.tiktok.com to lifeattiktok.com.
 // ByteDance and TikTok accounts with who and when. The Blind threads, the ExplainThis post and the Taro pages were
 // re-read on 2026-11-13; the LeetCode bodies of 979478, 1540236 and 1735332 were saved in the research session of
 // 2026-10-15, and the other LeetCode posts come from docs/references/company-interview-processes-2026-10.md. Roles,
@@ -2629,6 +2632,7 @@ const SERVICENOW_BLIND_STAFF_2021 = report(
 // Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
 // FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
 // translated re-posts keep the month they were posted. PracHub gives October 2026 for the loop and marks it "Curated and edited by PracHub"; the LinkedIn and LeetCode posts were re-read on 2026-12-01.
+// The rest of the PracHub loop (Valid Parentheses, LRU cache, scope and shadowing, flattening) was listed on 2026-12-31.
 const SERVICENOW_PRACHUB_SENIOR_2026: InterviewProcessSource = {
   ...report('Candidate (curated)', 'https://prachub.com/interview-experiences/servicenow-frontend-engineer-interview-lru-cache-javascript-scoping-and-an-accepted-offer', '2026-10'),
   role: 'Frontend engineer (senior)',
@@ -8157,14 +8161,563 @@ const UIPATH_ALGORITHMS_ARTICLE: InterviewProcessSource = {
   date: '2026-12',
 }; // published in September 2022
 
+// Jobs with frontend work, read in full unless noted. The questions about the test stand in replies under some posts.
+const DE_SHAW_FRONTEND_ENGINEER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7664645/',
+  kind: 'report',
+  date: '2026-03',
+  role: 'Frontend Engineer',
+  outcome: 'in progress',
+};
+const DE_SHAW_SENIOR_FRONTEND_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5170137/',
+  kind: 'report',
+  date: '2024-05',
+  role: 'Senior Frontend Developer',
+  outcome: 'no offer',
+};
+const DE_SHAW_FULL_STACK_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5009115/',
+  kind: 'report',
+  date: '2024-03',
+  role: 'Senior Member, Tech (full-stack developer)',
+  location: 'Hyderabad',
+  outcome: 'accepted offer',
+};
+const DE_SHAW_APPLICATION_ENGINEERING_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6686275/',
+  kind: 'report',
+  date: '2025-04',
+  role: 'Senior Member, Tech (Application Engineering)',
+};
+// Read as search excerpts only. The month is worked out from the age of the page in the search index. The hero says once that the year is an estimate.
+const DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/221177f9ae06',
+  kind: 'report',
+  date: '2024-08',
+  role: 'Senior Member, Tech (frontend)',
+};
+// Accounts that describe little more than the online test.
+const DE_SHAW_APPLICATION_DEVELOPER_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4768051/?comment=2284400',
+  kind: 'report',
+  date: '2024-03',
+  role: 'Application Developer',
+  location: 'India',
+  outcome: 'in progress',
+};
+const DE_SHAW_SOFTWARE_DEVELOPER_TEST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7297961/',
+  kind: 'report',
+  date: '2025-10',
+  role: 'Software Developer',
+  outcome: 'in progress',
+};
+// This account and the next one are for the same team, six days apart: they may come from one person.
+const DE_SHAW_CORPORATE_SERVICES_TEST_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8193295/',
+  kind: 'report',
+  date: '2026-05',
+  role: 'Corporate Services Engineering',
+  outcome: 'in progress',
+};
+const DE_SHAW_EXECUTION_ENGINEER_TEST_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8256412/',
+  kind: 'report',
+  date: '2026-05',
+  role: 'Application Engineer',
+  outcome: 'in progress',
+};
+// A reply under the Frontend Engineer's post, by somebody else: the address of the reply keeps the two candidates apart.
+const DE_SHAW_TEST_REPLY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7664645/?comment=3470795',
+  kind: 'report',
+  date: '2026-06',
+  role: 'Job title not stated',
+  outcome: 'in progress',
+};
+
+// Other software jobs, 2024 to 2026.
+const DE_SHAW_FUTURES_SMTS_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8104810/',
+  kind: 'report',
+  date: '2026-04',
+  role: 'Senior Member, Tech (Futures team)',
+  outcome: 'in progress',
+};
+const DE_SHAW_LEAD_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7698753/',
+  kind: 'report',
+  date: '2026-03',
+  role: 'Lead or Principal Engineer',
+};
+const DE_SHAW_FUTURES_SENIOR_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8327339/',
+  kind: 'report',
+  date: '2026-06',
+  role: 'Senior Software Engineer (Futures team)',
+  location: 'Gurugram',
+  outcome: 'no offer',
+};
+const DE_SHAW_PHONE_SCREEN_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8353946/',
+  kind: 'report',
+  date: '2026-06',
+  role: 'Job title not stated',
+  outcome: 'no offer',
+};
+const DE_SHAW_ON_SITE_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8595314/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Job title not stated',
+  outcome: 'no offer',
+};
+const DE_SHAW_FIVE_INTERVIEWS_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6761878/',
+  kind: 'report',
+  date: '2025-05',
+  role: 'Senior Member, Tech',
+  outcome: 'no offer',
+};
+const DE_SHAW_PHONE_SCREEN_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6616293/',
+  kind: 'report',
+  date: '2024-12',
+  role: 'Senior Software Engineer',
+  location: 'Hyderabad',
+  outcome: 'no offer',
+};
+const DE_SHAW_JAVA_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7670073/',
+  kind: 'report',
+  date: '2024-10',
+  role: 'Member, Tech (Java backend)',
+  location: 'Hyderabad',
+  outcome: 'no offer',
+};
+const DE_SHAW_MEMBER_TECH_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5540897/',
+  kind: 'report',
+  date: '2024-07',
+  role: 'Member, Tech',
+};
+
+// First interviews of 2026 with other tasks than the cheapest common value. An address with "?comment=" is a reply by another person than the poster.
+const DE_SHAW_LEAD_FEBRUARY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7602632/',
+  kind: 'report',
+  date: '2026-02',
+  role: 'Lead',
+  location: 'Hyderabad',
+};
+const DE_SHAW_PYTHON_SMTS_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7627212/',
+  kind: 'report',
+  date: '2026-03',
+  role: 'Senior Member, Tech',
+  outcome: 'in progress',
+};
+const DE_SHAW_THREE_INTERVIEWS_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8515844/?comment=3551173',
+  kind: 'report',
+  date: '2026-09',
+  role: 'Senior Member, Tech',
+  outcome: 'no offer',
+};
+const DE_SHAW_CORE_TECH_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8607534/',
+  kind: 'report',
+  date: '2026-11',
+  role: 'Senior Member, Tech (Core Tech)',
+  outcome: 'in progress',
+};
+const DE_SHAW_JAVA_SMTS_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8640027/?comment=3616981',
+  kind: 'report',
+  date: '2026-12',
+  role: 'Senior Member, Tech (Java)',
+};
+const DE_SHAW_SDE_2_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8644770/',
+  kind: 'report',
+  date: '2026-12',
+  role: 'SDE 2',
+  outcome: 'no offer',
+};
+const DE_SHAW_SENIOR_ROLE_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8658455/',
+  kind: 'report',
+  date: '2026-12',
+  role: 'Senior role',
+  outcome: 'no offer',
+};
+const DE_SHAW_SMTS_DECEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8664539/',
+  kind: 'report',
+  date: '2026-12',
+  role: 'Senior Member, Tech',
+  outcome: 'no offer',
+};
+
+// Two replies by two people under one post of October 2026.
+const DE_SHAW_ON_SITE_REPLY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8589601/?comment=3590152',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Senior Member, Tech',
+};
+const DE_SHAW_FOUR_INTERVIEWS_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8589601/?comment=3589932',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Senior Member, Tech',
+};
+const DE_SHAW_CODE_PAIR_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5034809/',
+  kind: 'report',
+  date: '2024-04',
+  role: 'Member, Tech',
+};
+
+// Interns, graduates and other junior jobs, 2019 to 2025. The two medium.com accounts were read as search excerpts only.
+const DE_SHAW_INTERN_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/9597bae7eb56',
+  kind: 'report',
+  date: '2023-01',
+  role: 'Intern',
+};
+const DE_SHAW_SOFTWARE_ENGINEER_CAMPUS_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/de-shaw-interview-experience-for-software-engineer/',
+  kind: 'report',
+  date: '2022-05',
+  role: 'Software Engineer (graduate)',
+  outcome: 'no offer',
+};
+const DE_SHAW_SDE_1_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/1923887/',
+  kind: 'report',
+  date: '2022-04',
+  role: 'SDE 1',
+  location: 'Hyderabad',
+  outcome: 'no offer',
+};
+const DE_SHAW_GRADUATE_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/2042604/',
+  kind: 'report',
+  date: '2022-04',
+  role: 'Member, Tech (graduate)',
+  location: 'Hyderabad',
+  outcome: 'no offer',
+};
+// "Selected" in the account's own words; the type has no other word for it than "accepted offer".
+const DE_SHAW_CAREERS_PAGE_2021: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/de-shaw-interview-experience-4/',
+  kind: 'report',
+  date: '2021-07',
+  role: 'Software Developer',
+  outcome: 'accepted offer',
+};
+const DE_SHAW_REFERRED_2020: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/de-shaw-interview-experience-off-campus-2/',
+  kind: 'report',
+  date: '2020-07',
+  role: 'Software Developer',
+  outcome: 'accepted offer',
+};
+// The account says that the job was offered, and not whether it was taken.
+const DE_SHAW_FRESHER_2020: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/de-shaw-off-campus-fresher-interview-experience/',
+  kind: 'report',
+  date: '2020-07',
+  role: 'Software Developer (graduate)',
+  outcome: 'accepted offer',
+};
+const DE_SHAW_HYDERABAD_2020: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/de-shaw-interview-experience/',
+  kind: 'report',
+  date: '2020-02',
+  role: 'Software Developer',
+  location: 'Hyderabad',
+};
+// The account shows the year only; January stands in for the month. The offer was for the internship.
+const DE_SHAW_INTERN_2020: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/fec5d7e5ed41',
+  kind: 'report',
+  date: '2020-01',
+  role: 'Intern',
+  outcome: 'accepted offer',
+};
+const DE_SHAW_INTERN_2019: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/de-shaw-interview-experience-for-internship/',
+  kind: 'report',
+  date: '2019-08',
+  role: 'Intern',
+  outcome: 'no offer',
+};
+const DE_SHAW_INTERN_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7030914/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Software Developer (internship of six months)',
+  outcome: 'no offer',
+};
+const DE_SHAW_GRADUATE_TEST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6396883/',
+  kind: 'report',
+  date: '2025-02',
+  role: 'Graduate',
+};
+const DE_SHAW_GRADUATE_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5283543/',
+  kind: 'report',
+  date: '2024-05',
+  role: 'Technology Developer (graduate)',
+  location: 'Hyderabad',
+  outcome: 'accepted offer',
+};
+const DE_SHAW_THREE_ROUNDS_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/de-shaw-interview-experience-6/',
+  kind: 'report',
+  date: '2022-05',
+  role: 'Software Developer',
+};
+const DE_SHAW_CAMPUS_2020: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/de-shaw-interview-experience-2/',
+  kind: 'report',
+  date: '2020-08',
+  role: 'Software Developer (graduate)',
+  outcome: 'accepted offer',
+};
+// One task of a coding test, without any other detail.
+const DE_SHAW_TEST_2019: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/424751/',
+  kind: 'report',
+  date: '2019-11',
+  role: 'Job title not stated',
+};
+
+// Zscaler, read on 2026-12-30 (docs/references/company-questions/zscaler.md). The letters are those of the record. The
+// five discussion posts of A to E were read in full, with their comments. F to K, N and O were read as search extracts.
+// The two addresses under medium.com are the short ones, because the long ones contain a user name.
+const ZSCALER_CAMPUS_NOVEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4306967/',
+  kind: 'report',
+  date: '2023-11',
+  role: 'UI Developer, campus (internship and full time)',
+  location: 'India',
+}; // A. The post says "selected"; whether an offer was accepted is not in it.
+const ZSCALER_UI_INTERN_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/3712944/',
+  kind: 'report',
+  date: '2023-07',
+  role: 'UI Developer Intern, campus',
+  location: 'India',
+  outcome: 'no offer',
+}; // B. One sentence. The round is not named; a reply under the post says that the candidate was turned down after it.
+const ZSCALER_SENIOR_FRONTEND_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4295872/',
+  kind: 'report',
+  date: '2023-11',
+  role: 'Senior Software Developer, Frontend',
+  outcome: 'no offer',
+}; // C, place not stated
+const ZSCALER_REACT_BENGALURU_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4266907/',
+  kind: 'report',
+  date: '2023-11',
+  role: 'Software Developer, React (3 years of experience)',
+  location: 'Bengaluru, India',
+}; // D. An offer came; whether it was accepted is not in the post. The questions stand in comments by the person who posted.
+const ZSCALER_CAMPUS_JANUARY_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/3108812/',
+  kind: 'report',
+  date: '2023-01',
+  role: 'UI Frontend Developer, campus (internship and full time)',
+  location: 'India',
+}; // E. The post says "selected"; whether an offer was accepted is not in it.
+const ZSCALER_FRONTEND_TEL_AVIV_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/zscaler/experiences/front-end-developer-tel-aviv-yafo-october-1-2024-no-offer-positive-857ddbec/',
+  kind: 'report',
+  date: '2024-10',
+  role: 'Front End Developer',
+  location: 'Israel',
+  outcome: 'no offer',
+}; // F, extract
+const ZSCALER_FULL_STACK_TEL_AVIV_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/zscaler/experiences/full-stack-developer-tel-aviv-yafo-december-30-2024-no-offer-positive-65e71dc3/',
+  kind: 'report',
+  date: '2024-12',
+  role: 'Full Stack Developer',
+  location: 'Israel',
+  outcome: 'no offer',
+}; // G, extract
+const ZSCALER_FRONTEND_MANAGER_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.in/Interview/Zscaler-Bangalore-Interview-Questions-EI_IE359434.0,7_IL.8,17_IM1091.htm',
+  kind: 'report',
+  date: '2024-12',
+  role: 'Engineering Manager, Frontend',
+  location: 'Bengaluru, India',
+  outcome: 'no offer',
+}; // H, extract. Two other extracts give an age that points to June 2024.
+const ZSCALER_FRONTEND_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/df8bd862aaf3',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Frontend Developer (about 2 years of experience)',
+  outcome: 'no offer',
+}; // I, extract. Two attempts; the date is the month of publication.
+const ZSCALER_SENIOR_MUMBAI_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/zscaler/experiences/senior-front-end-developer-mumbai-june-1-2025-no-offer-neutral-43102f9d/',
+  kind: 'report',
+  date: '2025-06',
+  role: 'Senior Front End Developer',
+  location: 'India',
+  outcome: 'no offer',
+}; // J, extract
+const ZSCALER_UI_NEW_GRAD_2020: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/Zscaler-UI-New-Grad-Interview-Questions-EI_IE359434.0,7_KO8,19.htm',
+  kind: 'report',
+  date: '2020-08',
+  role: 'UI New Grad',
+  location: 'San Jose, United States',
+}; // K, extract. Two reviews by two graduates of the same summer on one page: one address, two people.
+const ZSCALER_FRONTEND_NEW_YORK_2018: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/zscaler/experiences/front-end-developer-new-york-ny-august-26-2018-no-offer-negative-7991bacd/',
+  kind: 'report',
+  date: '2018-08',
+  role: 'Front End Developer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // N, extract
+const ZSCALER_US_INTERN_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/bb6c4f2a9ef3',
+  kind: 'report',
+  date: '2024-04',
+  role: 'Software Engineering Intern',
+  location: 'United States',
+}; // O, extract. An offer came; whether it was accepted is not in the extract.
+// Other engineering jobs: used for the process only, no row comes from them.
+const ZSCALER_SENIOR_STAFF_MAY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8317923/',
+  kind: 'report',
+  date: '2026-05',
+  role: 'Senior Staff Software Engineer (not frontend)',
+  outcome: 'accepted offer',
+}; // Posted in June 2026; the post gives May. The offer was for Staff.
+const ZSCALER_SENIOR_JULY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8400780/',
+  kind: 'report',
+  date: '2026-07',
+  role: 'Senior Software Development Engineer (Java)',
+  outcome: 'in progress',
+}; // The interview on cognitive ability had not been held when the post was written.
+const ZSCALER_SENIOR_STAFF_OCTOBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8550867/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Senior Staff Software Engineer (not frontend)',
+  outcome: 'no offer',
+}; // Silence for a month, then an automatic rejection.
+const ZSCALER_INTERN_TEST_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8586200/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Internship, online test',
+  location: 'India',
+}; // The link stopped working; two days later the candidate wrote that the company had turned the request for a new one down.
+const ZSCALER_INTERN_TEST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7336834/',
+  kind: 'report',
+  date: '2025-11',
+  role: 'Internship, online test',
+  outcome: 'in progress',
+};
+const ZSCALER_CANDIDATE_HUB: InterviewProcessSource = {
+  label: 'Zscaler candidate resource hub',
+  url: 'https://www.zscaler.com/candidate-resource-hub',
+  kind: 'official',
+  date: '2026-12',
+};
+const ZSCALER_AI_GUIDE: InterviewProcessSource = {
+  label: 'Zscaler AI guidelines for candidates',
+  url: 'https://www.zscaler.com/aicandidateguide',
+  kind: 'official',
+  date: '2026-12',
+};
+
 export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyInterviewProcess>> = {
   amazon: {
     title: 'Amazon Front End Engineer interview process',
     summary:
-      'Amazon\'s Front End Engineer preparation page describes three stages: an online assessment, a 60-minute phone screen and a loop of four 55-minute interviews. Front end candidates\' accounts from 2019 to 2025 describe loops of four or five interviews, most of them opening with Leadership Principles questions before the coding or design.',
+      'Amazon\'s Front End Engineer preparation page describes three stages: an online assessment, a 60-minute phone screen and a loop of four 55-minute interviews. Front end candidates\' accounts from 2019 to 2026 show how those stages ran. Most full loops for experienced hires had four or five interviews, and most interviews opened with Leadership Principles questions before the coding or design.',
     caveat:
-      'Each account describes one loop. Some added a bar raiser or a hiring-manager round, one 2020 phone screen had no behavioural questions, and one 2024 loop asked backend rather than frontend design. No US account is newer than October 2024, so confirm the format with your recruiter.',
-    checkedAt: '2026-11-13',
+      'Each account comes from one candidate, and most from 2025 and 2026 cover a single screen or round. Some loops added a bar raiser or a hiring-manager round, one 2020 phone screen had no behavioural questions, and one 2024 loop asked backend rather than frontend design. No account newer than October 2024 names the US, so confirm the format with your recruiter.',
+    checkedAt: '2026-12-31',
     variants: [
       {
         title: 'Front End Engineer, experienced hires',
@@ -8172,23 +8725,46 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Online assessment',
             format:
-              'Two coding questions in JavaScript in 90 minutes, then 20 minutes of system design scenarios. An 8-minute multiple-choice work style survey follows; Amazon links a sample challenge on HackerRank, and the code must compile for every question to move forward. Accounts from 2020 and 2022 describe two LeetCode-medium problems; a 2025 Front End Engineer I candidate in India took a Mettl test with one coding question and multiple-choice questions, then a frontend assignment.',
+              'Two coding questions in JavaScript in 90 minutes, then 20 minutes of system design scenarios. An 8-minute multiple-choice work style survey follows; Amazon links a sample challenge on HackerRank, and the code must compile for every question to move forward. Accounts from 2020 and 2022 describe two LeetCode-medium problems. In January 2025 a Front End Engineer I candidate in India took a Mettl test with one coding question and multiple-choice questions, then a frontend assignment. Four posts from May to August 2025 name one small interface component as the coding task.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_OFFER_2020, AMAZON_BLIND_2022, AMAZON_INDIA_2025],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_OFFER_2020,
+              AMAZON_BLIND_2022,
+              AMAZON_INDIA_2025,
+              AMAZON_BULK_05,
+              AMAZON_FL_FEE2_OA_2025,
+              AMAZON_FL_2114,
+              AMAZON_FL_2486,
+            ],
             practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
           },
           {
             stage: 'Phone screen',
             format:
-              '60 minutes with a leader on the team: half Leadership Principles questions, half front-end coding. In the accounts a front end engineer or a development manager ran it. One 2020 screen had no behavioural questions and was eight short technical questions instead, and a Front End Engineer I screen from 2022, posted in January 2023, used LeetCode-style problems.',
+              '60 minutes with a leader on the team: half Leadership Principles questions, half front-end coding. Amazon\'s page says the coding is judged on your reasoning, semantic HTML, test cases and whether the result works without a mouse. In most 2025 and 2026 posts with a front-end title the task was one small interface, in plain JavaScript or in React; most posts with another software engineer title had an algorithm problem. One 2020 screen had no behavioural questions and was eight short technical questions instead, and a Front End Engineer I screen from 2022 used LeetCode-style problems.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_PHONE_2020, AMAZON_SEATTLE_2020, AMAZON_OFFER_2020, AMAZON_PHONE_NO_LP_2020, AMAZON_BLIND_2022],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_PHONE_2020,
+              AMAZON_SEATTLE_2020,
+              AMAZON_OFFER_2020,
+              AMAZON_PHONE_NO_LP_2020,
+              AMAZON_BLIND_2022,
+              AMAZON_FL_FEE2_REJECT_2025,
+              AMAZON_FL_L5_PHONE_2025,
+              AMAZON_FL_SENIOR_PHONE_2026,
+              AMAZON_FL_L5_PHONE_2026,
+              AMAZON_FL_3482,
+              AMAZON_BULK_08,
+              AMAZON_BULK_01,
+            ],
             practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
           },
           {
             stage: 'Loop: coding interviews',
             format:
-              'Three coding interviews on maintainable code, problem solving, and data structures and algorithms. Amazon\'s page asks for syntactically correct code rather than pseudo code. Accounts describe interface widgets built live, in React or in plain HTML, CSS and JavaScript, and algorithm problems of easy to medium difficulty, most hours opening with two Leadership Principles questions.',
+              'Three coding interviews on maintainable code, problem solving, and data structures and algorithms. Amazon\'s page asks for syntactically correct code rather than pseudo code. Accounts describe interface widgets built live, in React or in plain HTML, CSS and JavaScript, and algorithm problems of easy to medium difficulty, most hours opening with two Leadership Principles questions. Five posts with a front-end title from March 2025 to June 2026 describe interface or JavaScript tasks, except one with an algorithm problem.',
             appliesTo: AMAZON_ROLE,
             sources: [
               AMAZON_FEE_PREP,
@@ -8199,15 +8775,30 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               AMAZON_SEATTLE_2024,
               AMAZON_BLIND_2022,
               AMAZON_INDIA_2025,
+              AMAZON_BULK_23,
+              AMAZON_FL_SDE2_FE_2025,
+              AMAZON_LC_FEE2_LOOP_2025,
+              AMAZON_FL_SR_FEE_2025,
+              AMAZON_FL_FEE2_2026,
             ],
             practice: { label: 'Autocomplete search bar', path: '/react/coding/react-autocomplete-search-starter' },
           },
           {
             stage: 'Loop: front-end system design',
             format:
-              'At least one front-end system design question, drawn on Bluescape. Amazon\'s page lists six objectives, from usability to scalability; you define the contract between the front end and the back end but are not expected to design the back-end API. In the accounts it filled one loop interview, run by the hiring manager in a 2022 Front End Engineer I loop; one 2024 round was mostly backend design.',
+              'At least one front-end system design question, drawn on Bluescape. Amazon\'s page lists six objectives, from usability to scalability; you define the contract between the front end and the back end but are not expected to design the back-end API. In the full loops it filled one interview, run by the hiring manager in a 2022 Front End Engineer I loop; one 2024 round was mostly backend design. Two April 2025 posts had a whole product to design, and an August 2026 post from AWS had one interface component.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_OFFER_2020, AMAZON_ONSITE_2021, AMAZON_VANCOUVER_2022, AMAZON_BLIND_2022, AMAZON_SEATTLE_2024],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_OFFER_2020,
+              AMAZON_ONSITE_2021,
+              AMAZON_VANCOUVER_2022,
+              AMAZON_BLIND_2022,
+              AMAZON_SEATTLE_2024,
+              AMAZON_FL_FE2_REJECT_APR_2025,
+              AMAZON_FL_SDE2_FE_2025,
+              AMAZON_FL_AWS_DESIGN_2026,
+            ],
             practice: { label: 'Design an infinite scrolling list', path: '/system-design/infinite-scroll-list' },
           },
           {
@@ -8233,7 +8824,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         title: 'Students and new graduates',
-        note: 'Amazon\'s student page does not mention an assessment, a phone screen or system design for this track.',
+        note: 'Amazon\'s student page does not mention an assessment, a phone screen or system design for this track. An AWS new graduate who went through the process from June to August 2026 still had an online assessment and a phone screen first.',
         stages: [
           {
             stage: 'Internship interviews',
@@ -8245,16 +8836,17 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'New graduate first round',
             format:
-              'One interview with an Amazonian, about 45 to 60 minutes. A 2025 new-graduate phone screen in Dublin spent more than 40 minutes on Leadership Principles and asked no frontend questions.',
+              'One interview with an Amazonian, about 45 to 60 minutes. A 2025 new-graduate phone screen in Dublin spent more than 40 minutes on Leadership Principles and asked no frontend questions; the 2026 AWS phone screen had behavioural questions, then an interface to build from a picture.',
             appliesTo: 'Full-time new graduates',
-            sources: [AMAZON_STUDENT_PREP, AMAZON_GRAD_SCREEN_2025],
+            sources: [AMAZON_STUDENT_PREP, AMAZON_GRAD_SCREEN_2025, AMAZON_PRACHUB_NEW_GRAD_2026],
             practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
           },
           {
             stage: 'New graduate final stage',
-            format: 'Three to four interviews of 45 to 60 minutes each, coded in LiveCode.',
+            format:
+              'Three to four interviews of 45 to 60 minutes each, coded in LiveCode. The 2026 AWS candidate had two interviews on one day, with a hiring manager and a senior engineer, each with some coding, and a bar raiser interview six days later that was all behavioural.',
             appliesTo: 'Full-time new graduates',
-            sources: [AMAZON_STUDENT_PREP],
+            sources: [AMAZON_STUDENT_PREP, AMAZON_PRACHUB_NEW_GRAD_2026],
             practice: { label: 'Debounce', path: '/javascript/coding/js-debounce' },
           },
         ],
@@ -9057,6 +9649,54 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [AMAZON_BULK_17],
         practice: { label: 'Merge two sorted lists and reverse in groups of k', path: '/javascript/coding/js-linked-list-merge-and-reverse' },
       },
+      // The 2026 AWS new-graduate loop, listed 2026-12-31. Its shopping search bar is in the typeahead row above. The
+      // account gives neither the let and var snippet nor the drawn layout, so those two rows are open.
+      {
+        id: 'floating-windows-from-an-image',
+        round: 'New graduate first round',
+        kind: 'UI build',
+        topic: 'Floating windows from an image',
+        question:
+          'Rebuild a page from an image and make it work: three numbered buttons, each opening its own floating window with data from a request, and every window can be closed. Buttons, windows and content had to match the image. The editor had no suggestions, and looking things up was not allowed.',
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Dialog and tooltips through portals (React)', path: '/react/coding/react-modal-tooltip-portal' },
+        audience: 'early-career',
+      },
+      {
+        id: 'nested-comments',
+        round: 'New graduate final stage',
+        kind: 'Practical coding',
+        topic: 'Nested comments',
+        question:
+          'The backend sends a flat array of comments, each with its id, the id of its parent and its text, nested over several levels. Print all of them as a hierarchy. The candidate had about 30 minutes, built an n-ary tree that worked, and later thought a hash map might have been better.',
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
+        audience: 'early-career',
+      },
+      {
+        id: 'let-versus-var-output',
+        round: 'New graduate final stage',
+        kind: 'JavaScript',
+        topic: 'let versus var output',
+        question: 'Say what a short snippet prints. The answer turned on the difference between let and var.',
+        promptNotShared: true,
+        open: true,
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'var, let and const: scope, hoisting and loops', path: '/javascript/trivia/js-block-scoped-or-function-scoped' },
+        audience: 'early-career',
+      },
+      {
+        id: 'centring-an-element-in-a-layout',
+        round: 'New graduate final stage',
+        kind: 'Web fundamentals',
+        topic: 'Centring one element',
+        question: 'The interviewer drew a layout in plain text characters and asked how to centre one element in it.',
+        promptNotShared: true,
+        open: true,
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Center a div when its size is unknown', path: '/css/coding/css-center-div-unknown-size' },
+        audience: 'early-career',
+      },
     ],
     // Left out: "Tell me about a time you went about the status quo?" (Seattle, 2019), whose wording is unclear, and
     // questions from replies whose author cannot be confirmed as the poster. Amazon's own example questions stay in the
@@ -9168,7 +9808,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       'Public accounts from 2020 to 2026 describe an online assessment, often on Codility, a one-hour technical screen, and a final loop of three or four rounds: frontend coding in React or Angular, data structures and algorithms, frontend system design, and a hiring-manager or behavioural round.',
     caveat:
-      'One intern called the format very team dependent, and several Blind posts were written before the interview, so they record what a recruiter planned rather than a finished loop. The question list also draws on intern loops, a 2022 full-stack new-grad loop and a 2020 general SDE-1 loop, keeping only their frontend, web and algorithm questions. Ask the recruiter which rounds your team runs.',
+      'One intern called the format very team dependent, and several Blind posts were written before the interview, so they record what a recruiter planned rather than a finished loop. The question list also draws on intern loops, a 2025 senior full-stack loop, a 2022 full-stack new-grad loop and a 2020 general SDE-1 loop, keeping only their frontend, web and algorithm questions. Ask the recruiter which rounds your team runs and whether it sets a take-home.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -9177,52 +9817,70 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Recruiter or HR call',
             format:
-              'A recruiter or HR call came first in two accounts; in a third, a short introductory call followed the assessment. In 2024 the recruiter checked visa status and availability for an on-site.',
+              'A recruiter or HR call came first in three accounts; in a fourth, a short introductory call followed the assessment. In 2024 the recruiter checked visa status and availability for an on-site, and in 2025 a senior full-stack candidate spoke with the hiring manager next, before the assessment.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T4_FE_2024, TESLA_T1_FE_2025, TESLA_T5_FE_2022],
+            sources: [TESLA_T4_FE_2024, TESLA_T1_FE_2025, TESLA_T5_FE_2022, TESLA_PRACHUB_FULLSTACK_2025],
           },
           {
             stage: 'Online assessment',
             format:
-              'Often on Codility: 2 hours for 5 questions in a 2022 account, basic front-end framework tasks in a 2020 one. A 2021 assessment ran three hours: an HTML and CSS question, a React question and a string problem.',
+              'Often on Codility: 2 hours for 5 questions in a 2022 account, basic front-end framework tasks in a 2020 one. A 2021 assessment ran three hours: an HTML and CSS question, a React question and a string problem. In 2025 a senior full-stack candidate had 90 minutes for three problems, one of them SQL. Two 2024 candidates were set a take-home, one of them as the first round.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T5_FE_2022, TESLA_B4_CODILITY, TESLA_B3_CODILITY, TESLA_T2_FE_2021, TESLA_T6_FE_2020],
+            sources: [
+              TESLA_T5_FE_2022,
+              TESLA_B4_CODILITY,
+              TESLA_B3_CODILITY,
+              TESLA_T2_FE_2021,
+              TESLA_T6_FE_2020,
+              TESLA_FL_TAKE_HOME_2024,
+              TESLA_BULK_03,
+              TESLA_PRACHUB_FULLSTACK_2025,
+            ],
           },
           {
             stage: 'Technical screen',
             format:
-              'A one-hour phone or video interview, or a live React coding session. A 2025 session had basic JavaScript questions and a search bar; in 2022 a senior developer on the team asked React questions about the candidate\'s take-home and an easy LeetCode problem; a 2021 video round mixed JavaScript, HTML and React questions with a coding problem.',
+              'A one-hour phone or video interview, or a live React coding session. A 2025 session had basic JavaScript questions and a search bar; in 2022 a senior developer on the team asked React questions about the candidate\'s take-home and an easy LeetCode problem; a 2021 video round mixed JavaScript, HTML and React questions with a coding problem. A March 2026 screen was nearly all live React coding on one component, and a senior full-stack candidate in 2025 coded in React on CoderPad.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T5_FE_2022, TESLA_T2_FE_2021, TESLA_B2_TAKE_HOME, TESLA_T1_FE_2025],
+            sources: [
+              TESLA_T5_FE_2022,
+              TESLA_T2_FE_2021,
+              TESLA_B2_TAKE_HOME,
+              TESLA_T1_FE_2025,
+              TESLA_PRACHUB_FULLSTACK_2025,
+              TESLA_FL_FE_2026,
+            ],
             practice: { label: 'The one-hour screen, rehearsed', path: '/react/trivia/react-phone-screen-search-bar-rehearsal' },
           },
           {
             stage: 'Final loop: frontend coding',
             format:
-              'One or two React coding rounds, or an Angular round with a coding test and then a TypeScript and JavaScript round. The Angular loop is a 2024 Fremont one; a 2020 recruiter said two of three coding rounds would be frontend-focused, and a 2025 loop put its frontend round after the algorithm round.',
+              'One or two React coding rounds, or an Angular round with a coding test and then a TypeScript and JavaScript round. The Angular loop is a 2024 Fremont one; a 2020 recruiter said two of three coding rounds would be frontend-focused, and a 2025 loop put its frontend round after the algorithm round. A February 2024 loop asked for short CSS tasks and JavaScript explanations instead.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025],
+            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025, TESLA_FL_FOUR_ROUNDS_2024],
             practice: { label: 'React interview preparation path', path: '/guides/framework-prep/react-prep-path' },
           },
           {
             stage: 'Final loop: data structures and algorithms',
-            format: 'One LeetCode-style algorithm round, which a 2020 recruiter planned as one of three coding rounds.',
+            format:
+              'One LeetCode-style algorithm round, which a 2020 recruiter planned as one of three coding rounds. In a 2025 senior full-stack loop it held two problems.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025],
+            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025, TESLA_PRACHUB_FULLSTACK_2025],
           },
           {
             stage: 'Final loop: frontend system design',
             format:
-              'One frontend system design round in the 2020 and 2024 onsite accounts. In the 2024 Fremont loop it was the last of three back-to-back interviews, run by a panel of the hiring manager, a back-end engineer and two full-stack engineers.',
+              'One frontend system design round in the 2020 and 2024 onsite accounts. In the 2024 Fremont loop it was the last of three back-to-back interviews, run by a panel of the hiring manager, a back-end engineer and two full-stack engineers. A 2025 senior full-stack loop had two design rounds, both on vehicle software rather than a frontend.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024],
+            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_FL_FOUR_ROUNDS_2024, TESLA_PRACHUB_FULLSTACK_2025],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
             stage: 'Final loop: hiring manager and behavioural',
-            format: 'A behavioural or hiring-manager round, with a product manager added in one recruiter\'s plan. That plan gave the hiring manager 60 minutes and the product manager 30.',
+            format:
+              'A behavioural or hiring-manager round, with a product manager added in one recruiter\'s plan. That plan gave the hiring manager 60 minutes and the product manager 30. After a 2025 senior full-stack loop the recruiter asked for a two-page document on the candidate\'s most significant technical achievement.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN],
+            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_PRACHUB_FULLSTACK_2025],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
@@ -9246,9 +9904,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical rounds',
             format:
-              'One or two rounds that vary by team, mixing React coding, algorithms and UI component design. A 2025 frontend and mobile intern had a 45-minute interview with a staff engineer, half behavioural and half technical.',
+              'One or two rounds that vary by team, mixing React coding, algorithms and UI component design. A 2025 frontend and mobile intern had a 45-minute interview with a staff engineer, half behavioural and half technical, and a September 2025 intern had a whole application to design.',
             appliesTo: 'Interns',
-            sources: [TESLA_T7_INTERN_2025, TESLA_T8_INTERN_2025, TESLA_B7_INTERN, TESLA_T9_INTERN_2024],
+            sources: [TESLA_T7_INTERN_2025, TESLA_T8_INTERN_2025, TESLA_B7_INTERN, TESLA_T9_INTERN_2024, TESLA_BULK_01],
             practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
           },
           {
@@ -12001,9 +12659,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   microsoft: {
     summary:
-      'Microsoft\'s hiring tips describe a brief screening conversation for some candidates, then usually two to four conversations of up to an hour each. Frontend accounts from 2020 to 2025 run from a single technical interview to six rounds, mixing machine coding, JavaScript and React concepts, algorithms, design and a hiring manager conversation; a 2020 Bangalore loop ended with an As Appropriate round.',
+      'Microsoft\'s hiring tips describe a brief screening conversation for some candidates, then usually two to four conversations of up to an hour each. Frontend candidates report anything from a single technical interview to six rounds, mixing machine coding, JavaScript and React concepts, algorithms, design and a hiring manager conversation; a 2020 Bangalore loop ended with an As Appropriate round.',
     caveat:
-      'A 2020 Bangalore loop ran six rounds and a 2021 one five, more than the two to four conversations on Microsoft\'s page, and in 2022 and 2024 two frontend candidates were interviewed almost only on algorithms. Check the rounds of your own loop with the recruiter.',
+      'Most of this table rests on loops from 2020 to 2024, because newer posts tend to give a question without the rounds around it. In 2022 and 2024 two frontend candidates were interviewed almost only on algorithms. Check the rounds of your own loop with the recruiter.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -12019,9 +12677,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Machine coding',
             format:
-              'A UI build within the round: plain JavaScript, HTML and CSS in 2020–2021 Bangalore accounts, mostly React in 2024–2025. In 2020 a Software Engineer II (UI) loop gave it two hours, with the interviewer there for questions and possibly a starter zip; another 2020 Bangalore candidate built one in an hour-long phone round with two interviewers and was told to run the code when time ran out.',
+              'A UI build within the round: plain JavaScript, HTML and CSS in 2020–2021 Bangalore accounts, mostly React since 2024. In 2020 a Software Engineer II (UI) loop gave it two hours, with the interviewer there for questions and possibly a starter zip; another 2020 Bangalore candidate built one in an hour-long phone round with two interviewers and was told to run the code when time ran out. One account, posted in November 2026 about an earlier interview with a games team, had a take-home instead, set after the first interview and walked through with a panel in the second.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS10, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_MS9],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS10, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_MS9, MICROSOFT_BULK_01],
             practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
           },
           {
@@ -12035,9 +12693,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Algorithms and problem solving',
             format:
-              'Data-structure and algorithm problems, usually one or two per round. A 2020 round of an hour judged how quickly the candidate reached an optimised solution; in 2022 and 2024 two frontend candidates were set almost nothing but such problems, one of them by a backend developer.',
+              'Data-structure and algorithm problems, usually one or two per round. A 2020 round of an hour judged how quickly the candidate reached an optimised solution; in 2022 and 2024 two frontend candidates were set almost nothing but such problems, one of them by a backend developer. A senior phone screen posted in September 2026 was 45 minutes on Teams with one engineer.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS5, MICROSOFT_MS7, MICROSOFT_MS8],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS5, MICROSOFT_MS7, MICROSOFT_MS8, MICROSOFT_BULK_02],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
@@ -12051,9 +12709,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Behavioural and hiring manager',
             format:
-              'A hiring manager round, technical in a 2020 and a 2021 Bangalore loop. The 2020 account gives it 45 minutes to an hour and had code run in the browser console; in 2024 an SDE 2 hiring manager asked for a past project\'s design and some behavioural answers, and a senior loop had a relaxed behavioural round on the candidate\'s experience.',
+              'A hiring manager round, technical in a 2020 and a 2021 Bangalore loop. The 2020 account gives it 45 minutes to an hour and had code run in the browser console; in 2024 an SDE 2 hiring manager asked for a past project\'s design and some behavioural answers, and a senior loop had a relaxed behavioural round on the candidate\'s experience. In an account posted in November 2026 the first interview was one to one with the engineering manager, on work background and some technical basics, and the last was a panel with the whole team.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS6, MICROSOFT_MS7],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_BULK_01],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
@@ -12083,7 +12741,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
     ],
-    // Kept by content: all ten accounts are frontend loops (the 2024 senior one calls itself "more front end"), and
+    // Two forum posts joined the table on 2026-12-31. BULK_01 says its interview was "a while back", so the text dates
+    // the post and not the loop. BULK_02 is cited only for the opening line a logged-out reader sees.
+    // Kept by content: the other ten accounts are frontend loops (the 2024 senior one calls itself "more front end"), and
     // their algorithm problems stay. Rounds follow what each account calls the round; MS9's two unnamed rounds count
     // under the stage their tasks match. MS1's machine-coding row holds the three examples the post gives for the
     // round, and says so. Left out for want of a question: "write promise syntax" (MS2, too slight beside the
@@ -12206,7 +12866,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Page with a video modal',
         question:
-          'From a mock-up, build a vanilla HTML/CSS/JS page with a background image and a centred call-to-action button that opens a modal embedding a random YouTube video; later demo and explain the code to a panel.',
+          'As a take-home, build a vanilla HTML/CSS/JS page from a mock-up: a background image and a centred call-to-action button that opens a modal embedding a random YouTube video; later demo and explain the code to a panel.',
         sources: [MICROSOFT_BULK_01],
         practice: { label: 'Build an accessible confirm dialog', path: '/html/coding/html-dialog-confirm-a11y' },
       },
@@ -14804,21 +15464,21 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   bytedance: {
     title: 'ByteDance and TikTok frontend interview process',
     summary:
-      'ByteDance and TikTok publish interview tips for early careers only. Experienced frontend accounts from 2022 to 2025, most of them from the United States, describe a recruiter call or, in 2025, a timed online test, then two live coding rounds, one algorithm and one frontend, a hiring manager round that often turned to system design, and a behavioural or HR round. Singapore and Australia accounts from 2021 to 2025 describe two or three technical rounds, and new graduates and interns a timed test, one to three technical interviews and a manager round.',
+      'ByteDance and TikTok publish interview tips for early careers only. Experienced frontend accounts from 2022 to 2026, from the United States or with no country given, describe a recruiter call or, in 2025, a timed online test, then usually two live coding rounds, one algorithm and one frontend, a hiring manager round that often turned technical, and a behavioural or HR round. Singapore and Australia accounts from 2021 to 2025 describe two or three technical rounds, and new graduates and interns a timed test, one to three technical interviews and a manager round.',
     caveat:
-      'Accounts disagree on whether the hiring manager round is behavioural only, one 2024 loop added a product manager round and a department leader round, and two Singapore candidates had no online test. In 2024 accounts from the United States and Singapore the company shared preparation material, so ask the recruiter for it and for the rounds your team runs.',
+      'Accounts disagree on whether the hiring manager round is behavioural only, one 2024 loop added a product manager round and a department leader round, and two Singapore candidates had no online test. Most accounts since March 2025 are forum posts that give the questions of a round rather than a whole loop. TikTok\'s US app has been under a joint venture since January 2026, and no account here that names the United States is newer than October 2025. Ask the recruiter which company is hiring, which rounds your team runs and whether there is preparation material, which candidates in the United States and Singapore got in 2024.',
     checkedAt: '2026-11-13',
     variants: [
       {
         title: 'Frontend engineers, United States',
-        note: 'Most accounts in this list are from the United States; some Blind, LeetCode and blog accounts give no country.',
+        note: 'The accounts in this list that name a place are from the United States; the forum posts and most of the Blind, LeetCode and blog accounts give no country.',
         stages: [
           {
             stage: 'Online assessment',
             format:
-              'A timed online test that opened the 2025 US accounts, before any interview. A Seattle candidate had four questions in 70 minutes on CodeSignal, two easy and two medium, on basic web development in React, Vue or Angular; another had multiple-choice questions and two LeetCode-medium problems.',
-            appliesTo: 'The 2025 US accounts',
-            sources: [BYTEDANCE_TT1, BYTEDANCE_TT2, BYTEDANCE_TT10],
+              'A timed online test that opened the 2025 US accounts, before any interview. A Seattle candidate had four questions in 70 minutes on CodeSignal, two easy and two medium, on basic web development in React, Vue or Angular; another had multiple-choice questions and two LeetCode-medium problems. A September 2025 post with no country had a small React component to build.',
+            appliesTo: 'The 2025 US accounts and one with no country',
+            sources: [BYTEDANCE_TT1, BYTEDANCE_TT2, BYTEDANCE_TT10, BYTEDANCE_FL_OA_2025],
           },
           {
             stage: 'Recruiter call',
@@ -14830,7 +15490,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical rounds',
             format:
-              'Two live coding rounds in most accounts, 60 minutes in one: a LeetCode-style algorithm round and a frontend round. In the frontend round you build a UI component or write a JavaScript utility, on HackerRank in two 2024 accounts, alongside short questions on JavaScript, React and CSS. A 2024 San Jose loop mixed LeetCode and React coding in each of its two rounds, a 2024 onsite repeated both rounds, a loop from summer 2022 had three technical rounds, and a 2022 Seattle candidate could choose two algorithm problems or one algorithm and one frontend problem.',
+              'Two live coding rounds in most accounts, 60 minutes in one: a LeetCode-style algorithm round and a frontend round. In the frontend round you build a UI component or write a JavaScript utility, on HackerRank in two 2024 accounts, alongside short questions on JavaScript, React and CSS. A 2024 San Jose loop mixed LeetCode and React coding in both rounds, a 2024 onsite repeated both, a loop from summer 2022 had three technical rounds, and a 2022 Seattle candidate could choose two algorithm problems or one of each. In forum posts from March 2025 to March 2026, JavaScript to write or explain came up most, then a React component, then an algorithm problem; one July 2025 round was a whiteboard talk on frontend architecture.',
             appliesTo: 'Every complete loop in the accounts',
             sources: [
               BYTEDANCE_BD2,
@@ -14843,15 +15503,33 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BYTEDANCE_TT3,
               BYTEDANCE_TT4,
               BYTEDANCE_TT5,
+              BYTEDANCE_BULK_08,
+              BYTEDANCE_BULK_05,
+              BYTEDANCE_BULK_03,
+              BYTEDANCE_FL_ONSITE_2025,
+              BYTEDANCE_FL_DESIGN_2025,
+              BYTEDANCE_FL_FE_2025,
+              BYTEDANCE_FL_SENIOR_CODING_2025,
+              BYTEDANCE_BULK_01,
+              BYTEDANCE_FL_SENIOR_PHONE_2026,
             ],
             practice: { label: 'Debounce', path: '/javascript/coding/js-debounce' },
           },
           {
             stage: 'Hiring manager round',
             format:
-              'A round with the hiring manager that turned to system design in three 2024 accounts. In one it opened with five minutes on experience and added React and JavaScript questions and a short coding problem. A December 2023 candidate\'s recruiter said it could include technical questions, and TikTok and ByteDance employees replying on Blind disagreed on whether it is behavioural only.',
-            appliesTo: 'Most 2023 and 2024 loops',
-            sources: [BYTEDANCE_BD2, BYTEDANCE_BD8, BYTEDANCE_TT3, BYTEDANCE_TT4, BYTEDANCE_TT5],
+              'A round with the hiring manager that turned to system design in three 2024 accounts. In one it opened with five minutes on experience and added React and JavaScript questions and a short coding problem. Posts from May 2024 and August 2025 had an algorithm to implement, and an October 2025 post for a senior role a question on monitoring a frontend in production. A December 2023 candidate\'s recruiter said it could include technical questions, and TikTok and ByteDance employees replying on Blind disagreed on whether it is behavioural only.',
+            appliesTo: 'Most 2023 and 2024 loops, and two 2025 posts',
+            sources: [
+              BYTEDANCE_BD2,
+              BYTEDANCE_BD8,
+              BYTEDANCE_TT3,
+              BYTEDANCE_TT4,
+              BYTEDANCE_TT5,
+              BYTEDANCE_BULK_09,
+              BYTEDANCE_BULK_04,
+              BYTEDANCE_FL_HM_2025,
+            ],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
@@ -15858,19 +16536,19 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   'booking-com': {
     summary:
-      'Booking.com\'s hiring page describes a call with a sourcer or recruiter, interview rounds with the manager and team that depend on department and seniority, and technical tests and coding interviews for some technical roles. Frontend accounts from 2021 to 2023, mostly for Amsterdam, describe a HackerRank test, a recruiter call, one or two frontend coding rounds and a fit interview.',
+      'Booking.com\'s hiring page describes a call with a sourcer or recruiter, interview rounds with the manager and team that depend on department and seniority, and technical tests and coding interviews for some technical roles. Frontend accounts from 2021 to 2025, most often for Amsterdam, describe a timed online test, a recruiter call, one or two frontend coding rounds and a fit interview. The complete loops among them date from 2021 to mid-2023; the two from 2025 cover only the first stages.',
     caveat:
-      'Full-stack and senior roles add backend coding and a system design round. Three 2025 accounts are thinner: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design, so recent frontend loops may differ. More than half of the question list predates 2021: it comes from accounts of 2013 to 2020, when interviews with two developers covered short builds and JavaScript, HTML and CSS theory.',
+      'Full-stack and senior roles add backend coding and a system design round. The four 2025 accounts are thinner: one frontend candidate describes an online assessment, another a recruiter call and a live-coding round that stopped early because the coding tool failed, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer, up for a full-stack role, an easy React exercise and system design. Recent frontend loops may differ, so ask the recruiter for the rounds. More than half of the question list predates 2021: it comes from accounts of 2013 to 2020, when interviews with two developers covered short builds and JavaScript, HTML and CSS theory.',
     checkedAt: '2026-11-13',
     variants: [
       {
-        title: 'Frontend engineers, 2021 to 2023',
-        note: 'Three 2025 accounts, one frontend and two software engineer loops, are cited on the rounds they share with this loop.',
+        title: 'Frontend engineers, 2021 to 2025',
+        note: 'Four 2025 accounts, two frontend and two software engineer ones, are cited on the rounds they share with the older loops.',
         stages: [
           {
             stage: 'HackerRank assessment',
             format:
-              'A timed HackerRank test of 90–100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and a React component. One 2022 account had a single 120-minute project with a React front end and a Node API instead, and a 2021 candidate gives the pass mark as above 95%.',
+              'A timed HackerRank test of 90–100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and a React component. One 2022 account had a single 120-minute project with a React front end and a Node API instead, and a 2021 candidate gives the pass mark as above 95%. In March 2025 a candidate for a Shanghai role had 150 minutes for one frontend task, and the recruiter then announced a second assessment.',
             appliesTo: 'Junior to FE II',
             sources: [
               BOOKINGCOM_BK3,
@@ -15881,6 +16559,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BOOKINGCOM_BK11,
               BOOKINGCOM_BK17_DEVTO,
               BOOKINGCOM_GD_SEP_2021,
+              BOOKINGCOM_1P3A_SHANGHAI_OA_2025,
             ],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
             rehearsal: {
@@ -15897,7 +16576,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Frontend coding',
             format:
-              'One or two live rounds of about 60 minutes, usually with two engineers, building a UI component in plain JavaScript, HTML and CSS or in React; one 2022 account could choose plain JavaScript, Vue or React, and one 2023 round was a 40-minute monitored HackerRank session with three engineers. In 2025 a frontend developer had one live-coding round with two engineers, a senior software engineer an easy React exercise, and a software engineer a take-home before the first technical session.',
+              'One or two live rounds of about 60 minutes, usually with two engineers, building a UI component in plain JavaScript, HTML and CSS or in React; one 2022 account could choose plain JavaScript, Vue or React, and one 2023 round was a 40-minute monitored HackerRank session with three engineers. One May 2022 interview for an Amsterdam role was about Angular. In 2025 a frontend developer had a live-coding round with two engineers that stopped early because the coding tool failed, a senior software engineer an easy React exercise, and a software engineer a take-home before the first technical session.',
             appliesTo: 'Frontend roles',
             sources: [
               BOOKINGCOM_BK1,
@@ -15909,6 +16588,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BOOKINGCOM_BK10,
               BOOKINGCOM_BK11,
               BOOKINGCOM_BK13_SENIOR_FULLSTACK,
+              BOOKINGCOM_BK16_ANGULAR,
               BOOKINGCOM_BK15_SENIOR_2025,
               BOOKINGCOM_BK18_SE1_2025,
               BOOKINGCOM_BK19_FE_2025,
@@ -15969,6 +16649,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           BOOKINGCOM_GD_FEB_2015,
           BOOKINGCOM_GD_MAR_2013,
         ],
+        practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
+      },
+      {
+        id: 'dynamic-form-react',
+        round: 'Frontend coding',
+        kind: 'React build',
+        topic: 'Dynamic form in React',
+        question:
+          'Implement a dynamic form in React. A candidate for a senior full-stack role reported it in May 2025, from a loop whose first coding round was a React exercise they called easy. The account does not say what had to change in the form.',
+        sources: [BOOKINGCOM_BK15_SENIOR_2025],
         practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
       },
       {
@@ -17243,13 +17933,13 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   servicenow: {
     summary:
-      'ServiceNow\'s How we hire page says interview rounds vary by position and may include a technical coding assessment or a presentation. Accounts from 2022 to 2025, two placed in Hyderabad by Taro and one in Amsterdam, describe a short screening call, two technical rounds of JavaScript, algorithm problems or design, a design or machine-coding round in some loops, and a hiring manager round.',
+      'ServiceNow\'s How we hire page says interview rounds vary by position and may include a technical coding assessment or a presentation. Accounts from 2022 to 2026, two placed in Hyderabad by Taro, one in Amsterdam and one in San Diego, describe a short screening call, two or more technical rounds of JavaScript, algorithm problems or design, a design or machine-coding round in some loops, and a hiring manager round.',
     caveat:
-      'The table follows the accounts from India, Amsterdam or no stated place. Two Santa Clara accounts from 2023 and 2024 are not in it: a recruiter call, a HackerRank screen and three technical rounds in one, a recruiter screen and one-hour algorithm interviews in the other; their questions are in the list without a round. Most accounts met the hiring manager after the technical rounds, while a 2022 Amsterdam loop and a 2025 plan put that round first, and one 2025 account ended with a general talk with a director.',
+      'The table follows the accounts from India, Amsterdam, San Diego or no stated place. Two Santa Clara accounts from 2023 and 2024 are not in it: a recruiter call, a HackerRank screen and three technical rounds in one, a recruiter screen and one-hour algorithm interviews in the other; their questions are in the list without a round. Most accounts met the hiring manager after the technical rounds, while a 2022 Amsterdam loop and a 2025 plan put that round first, and one 2025 account ended with a general talk with a director. The October 2026 loop, from San Diego, was edited by the prep site that published it.',
     checkedAt: '2026-11-13',
     variants: [
       {
-        title: 'UI and frontend engineers, 2022 to 2025',
+        title: 'UI and frontend engineers, 2022 to 2026',
         stages: [
           {
             stage: 'Screening call',
@@ -17261,35 +17951,35 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'JavaScript fundamentals',
             format:
-              'JavaScript questions and one to three coding problems, an hour long in a 2023 account. That account added HTML and CSS questions, and a 2025 account named the round JavaScript and React fundamentals.',
+              'JavaScript questions and one to three coding problems, an hour long in a 2023 account. That account added HTML and CSS questions, and a 2025 account named the round JavaScript and React fundamentals. A 2025 post from Hyderabad covers the round twice, each time with two algorithm problems, beside JavaScript questions in one and a small React build in the other; both ended in a rejection.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_LC_HYDERABAD_2025],
             // The closures task practises a locked row; this free polyfill has the shape of the open map row.
             practice: { label: 'Implement arrayForEach', path: '/javascript/coding/js-array-foreach' },
           },
           {
             stage: 'Second technical round',
             format:
-              'A harder JavaScript round or an hour of algorithm problems, three of them in a 2023 account. A 2025 account had high- and low-level design here, on the same day as the first round, and a 2025 plan lists a 90-minute panel on algorithms and system design.',
+              'A harder JavaScript round or an hour of algorithm problems, three of them in a 2023 account. A 2025 account had high- and low-level design here, on the same day as the first round, and a 2025 plan lists a 90-minute panel on algorithms and system design. In an October 2026 loop the first two of four rounds were one coding problem each, scheduled for 45 minutes.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN8],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN8, SERVICENOW_PRACHUB_SENIOR_2026],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
             stage: 'Design or machine coding',
             format:
-              'A small web app to design and build in plain JavaScript, or a coding problem and a UI to build. The 2024 account offered React, Angular or plain JavaScript, HTML and CSS for the build, and its interviewer helped when the candidate was stuck.',
+              'A small web app to design and build in plain JavaScript, or a coding problem and a UI to build. The 2024 account offered React, Angular or plain JavaScript, HTML and CSS for the build, and its interviewer helped when the candidate was stuck. The frontend round of an October 2026 loop had short JavaScript and CSS tasks instead of a build.',
             appliesTo: 'Some loops',
-            sources: [SERVICENOW_SN4, SERVICENOW_SN5],
+            sources: [SERVICENOW_SN4, SERVICENOW_SN5, SERVICENOW_PRACHUB_SENIOR_2026],
             // The todo list practises a locked row, so the open link is a general list build.
             practice: { label: 'React list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
           },
           {
             stage: 'Hiring manager',
             format:
-              'The hiring manager\'s round: JavaScript questions, a coding or design task, behavioural questions, or a mix of them. It was short in a 2025 account and an hour in a 2023 one; a 2022 Amsterdam round was competency-based, on behaviour and past projects, and a 2025 plan put a 45-minute behavioural and code-along round with the hiring manager first.',
+              'The hiring manager\'s round: JavaScript questions, a coding or design task, behavioural questions, or a mix of them. It was short in a 2025 account and an hour in a 2023 one; a 2022 Amsterdam round was competency-based, on behaviour and past projects, and a 2025 plan put a 45-minute behavioural and code-along round with the hiring manager first. An October 2026 loop closed with it, on past projects and the candidate\'s part in them.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN10, SERVICENOW_HM_IC2_2025, SERVICENOW_SN8],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN10, SERVICENOW_HM_IC2_2025, SERVICENOW_SN8, SERVICENOW_PRACHUB_SENIOR_2026],
             // Map versus Object practises a locked row, so the open link is the behavioural guide.
             practice: { label: 'Crafting STAR stories', path: '/guides/behavioral/stories' },
           },
@@ -17405,6 +18095,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'React counter', path: '/react/coding/react-counter' },
       },
       {
+        id: 'valid-parentheses',
+        round: 'Second technical round',
+        kind: 'Algorithm',
+        topic: 'Valid parentheses',
+        question: 'Check whether the parentheses in a string are matched correctly, then explain the time and space complexity. It was the coding problem of the first round in an October 2026 loop.',
+        open: true,
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Valid parentheses (balanced brackets)', path: '/javascript/coding/js-valid-parentheses' },
+      },
+      {
+        id: 'lru-cache',
+        round: 'Second technical round',
+        kind: 'Algorithm',
+        topic: 'LRU cache',
+        question: 'Implement an LRU cache. The interviewer asked for a doubly linked list; the candidate notes that an ordered hash map would use less memory.',
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Create an LRU cache', path: '/javascript/coding/js-create-lru-cache' },
+      },
+      {
         id: 'closure-counters-in-loops',
         round: 'Second technical round',
         kind: 'JavaScript',
@@ -17496,6 +18205,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Implement a throttling function, in the same frontend round.',
         sources: [SERVICENOW_PRACHUB_SENIOR_2026],
         practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+      },
+      {
+        id: 'variable-scope-and-shadowing',
+        round: 'Design or machine coding',
+        kind: 'JavaScript',
+        topic: 'Variable scope and shadowing',
+        question: 'Questions on variable scope in JavaScript and on shadowing, where an inner variable hides an outer one of the same name, in the same frontend round.',
+        promptNotShared: true,
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Predict what hoisted and shadowed names print', path: '/javascript/trivia/js-var-hoisting-shadowing-output' },
+      },
+      {
+        id: 'flatten-an-array',
+        round: 'Design or machine coding',
+        kind: 'JavaScript',
+        topic: 'Flatten an array',
+        question: 'Flatten an array, in the same frontend round; the account does not say how deep it was nested.',
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Flatten one level', path: '/javascript/coding/js-flatten-once' },
       },
       {
         id: 'map-versus-object',
@@ -17938,7 +18666,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   spotify: {
     summary:
-      'Spotify\'s hiring pages describe a recruiter call by video or phone, a second interview with one or two team members and a final round with several, one interviewer leading and the others shadowing. Accounts from 2018 to 2025, most from web and full-stack engineers, describe a screen of JavaScript and CSS questions with a coding task, then a final of about four interviews, in most accounts a plain HTML, CSS and JavaScript round, algorithms, system design and values.',
+      'Spotify\'s hiring pages describe a recruiter call by video or phone, a second interview with one or two team members and a final round with several, one interviewer leading and the others shadowing. Accounts from 2018 to 2026, most from web and full-stack engineers, describe a screen of JavaScript and CSS questions with a coding task, then a final of about four interviews, in most accounts a plain HTML, CSS and JavaScript round, algorithms, system design and values.',
     caveat:
       'Web engineer accounts stop in 2023, most accounts are anonymous interview reviews re-posted on Taro, many dated to the first of a month, and the 2026 source is a full-stack candidate\'s Blind post written before the final. A 2022 senior full-stack loop and a 2025 software engineer loop had a case study on a production problem and no web round in the final, and one hired candidate had no debugging round.',
     checkedAt: '2026-11-13',
@@ -20138,7 +20866,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   shopee: {
     summary:
-      'Shopee\'s How we hire page lists five steps (Apply, Getting to Know You, Putting Your Skills to the Test, Meet the Hiring Manager, Preparing to Join Us) and says the number of rounds varies with the role and seniority. The accounts behind this table describe four shapes: a Ho Chi Minh City frontend loop posted in 2025, with an HR call, a two-hour frontend round, a CS-fundamentals round, a behavioural interview and a final conversation; Singapore graduate loops from 2020 to 2022, with an online assessment, online rounds of 60 to 90 minutes on a shared editor and an HR call; Chinese-language campus and social-hire loops from 2019 to 2022, with two technical interviews and HR, run per department for the two social hires, and a written test for some campus roles in the reprinted posting; and two Taipei loops, with an HR call, a written test in 2021, interviews with the team, and a senior-manager chat in 2023.',
+      'Shopee\'s How we hire page lists five steps (Apply, Getting to Know You, Putting Your Skills to the Test, Meet the Hiring Manager, Preparing to Join Us) and says the number of rounds varies with the role and seniority. The accounts behind this table describe four shapes: a Ho Chi Minh City frontend loop posted in 2025, with an HR call, a two-hour frontend round, a CS-fundamentals round, a behavioural interview and a final conversation; Singapore graduate loops from 2020 to 2022, with an online assessment, online rounds of 60 to 90 minutes on a shared editor and an HR call; Chinese-language campus and social-hire loops from 2019 to 2022, with two technical interviews and HR, run per department for the two social hires, a written test for some campus roles in the reprinted posting, and single rounds reported up to January 2026; and two Taipei loops, with an HR call, a written test in 2021, interviews with the team, and a senior-manager chat in 2023.',
     caveat:
       'The Ho Chi Minh City table rests on one account and the Taipei table on two, one of them a senior software engineer whose account does not say the role was frontend. The Singapore table has one frontend first round beside three backend or platform graduates\' loops; no full account of a Singapore loop for experienced frontend engineers was found, so that loop has no table. Most accounts are from 2019 to 2022 and written in Chinese, and the accounts in the mainland-China table name no city. The question list adds LeetCode posts with online-assessment and interview problems from 2020 to 2022, kept for their algorithm and data-structure problems.',
     checkedAt: '2026-11-13',
@@ -20213,21 +20941,21 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
       {
-        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2022',
+        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2026',
         note:
-          'The official line comes from a campus posting for students graduating in 2027, in Beijing, Shanghai and Shenzhen, reprinted on a campus jobs site in April 2026. The accounts, written in Chinese on Juejin and a prep forum, are campus loops from 2019 to 2021 and social-hire loops from 2020 and 2022, and none names its city; both social hires were re-interviewed by a second department.',
+          'The official line comes from a campus posting for students graduating in 2027, in Beijing, Shanghai and Shenzhen, reprinted on a campus jobs site in April 2026. The accounts, written in Chinese on Juejin and a prep forum, are campus loops from 2019 to 2021, social-hire loops from 2020 and 2022, a written test from 2024 and first rounds from November 2025 and January 2026, and none names its city; both social hires were re-interviewed by a second department.',
         stages: [
           {
             stage: 'Application or referral, then a written test',
             format:
-              'An online application or a referral, then a written test that some roles skip, before two to three technical rounds. The campus posting writes it as 网申/内推 > 笔试（部分岗位不设笔试） > 2-3轮专业面试 > HR沟通 > Offer.',
+              'An online application or a referral, then a written test that some roles skip, before two to three technical rounds. The campus posting writes it as 网申/内推 > 笔试（部分岗位不设笔试） > 2-3轮专业面试 > HR沟通 > Offer. A June 2024 post describes two short coding tasks from a written test.',
             appliesTo: 'Campus candidates',
-            sources: [SHOPEE_CHINA_CAMPUS_REPRINT],
+            sources: [SHOPEE_CHINA_CAMPUS_REPRINT, SHOPEE_S42_WRITTEN_TEST_2024],
           },
           {
             stage: 'First technical interview',
             format:
-              'Quick questions on JavaScript, CSS, the browser, HTTP and Vue or React, then one to three short coding tasks. The 2019 account says the interviewer guides the candidate\'s thinking.',
+              'Quick questions on JavaScript, CSS, the browser, HTTP and Vue or React, then one to three short coding tasks. The 2019 account says the interviewer guides the candidate\'s thinking. A November 2025 first round added databases and Python, and one in January 2026 took about an hour, most of it on the candidate\'s own projects.',
             appliesTo: 'Front-end engineers, campus and social hires',
             sources: [
               SHOPEE_S3_JUEJIN_2020,
@@ -20237,6 +20965,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               SHOPEE_S9_CAMPUS_2021,
               SHOPEE_S10_CAMPUS_2019,
               SHOPEE_S11_CAMPUS_2020,
+              SHOPEE_S46_CAMPUS_2025,
+              SHOPEE_S47_CAMPUS_2026,
             ],
             practice: { label: 'Frontend fundamentals quiz', path: '/guides/interview-blueprint/quiz' },
           },
@@ -35169,6 +35899,1358 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Work is late, or the priorities change in the middle of a sprint. What do you do?',
         sources: [UIPATH_ANGULAR_BENGALURU_2026],
         answerCheck: 'Ask what can leave the sprint, and tell the people who wait for it on the same day.',
+      },
+    ],
+  },
+  'de-shaw': {
+    summary:
+      'For a job with frontend work, be ready for an online test first, often with a small React project and an algorithm task. The interviews after it mix small builds, JavaScript and algorithms. Only one of these candidates describes every step up to an offer.',
+    caveat:
+      'The first table combines ten accounts, so your process may look different. In the practice links, "runs checks" means that the page tests your code.',
+    checkedAt: '2026-12-30',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend, full-stack and Application Engineering jobs, 2024 to 2026',
+        note: 'Many candidates write SMTS, short for Senior Member of Technical Staff. It is only a level, so read the advert to see whether the job is frontend. Five of the ten candidates are in this table only because their test had a React task.',
+        stages: [
+          {
+            stage: 'Application or recruiter message',
+            format:
+              'The full-stack developer applied on the careers page and heard back after about two months. A recruiter wrote to the Senior Frontend candidate, and the first interview came two weeks later.',
+            appliesTo: 'A full-stack developer and a Senior Frontend candidate, 2024',
+            sources: [DE_SHAW_SENIOR_FRONTEND_2024, DE_SHAW_FULL_STACK_2024],
+          },
+          {
+            stage: 'Online test',
+            format:
+              'Six of the seven tests had one React task and one or two other coding tasks, mostly algorithms. The test for the Frontend Engineer had two small builds and no algorithm task. One invitation from 2025 gives 90 minutes.',
+            appliesTo: 'Seven reports, 2024 to 2026; two from May 2026 may be from one person',
+            sources: [
+              DE_SHAW_TEST_REPLY_2026,
+              DE_SHAW_EXECUTION_ENGINEER_TEST_2026,
+              DE_SHAW_CORPORATE_SERVICES_TEST_2026,
+              DE_SHAW_FRONTEND_ENGINEER_2026,
+              DE_SHAW_SOFTWARE_DEVELOPER_TEST_2025,
+              DE_SHAW_FULL_STACK_2024,
+              DE_SHAW_APPLICATION_DEVELOPER_2024,
+            ],
+            practice: {
+              label: 'What the test holds, and a plan for 90 minutes',
+              path: '/companies/de-shaw/preview',
+              fragment: 'de-shaw-round-the-online-test',
+            },
+          },
+          {
+            stage: 'First interview',
+            format:
+              'The three frontend candidates had three different kinds: algorithms first, two small builds, or a build and JavaScript by hand. The other three mixed past projects, servers and databases, two of them with small coding tasks.',
+            appliesTo: 'Six candidates, 2024 to 2026; one does not say whether it was the first interview',
+            sources: [
+              DE_SHAW_FRONTEND_ENGINEER_2026,
+              DE_SHAW_APPLICATION_ENGINEERING_2025,
+              DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024,
+              DE_SHAW_SENIOR_FRONTEND_2024,
+              DE_SHAW_FULL_STACK_2024,
+              DE_SHAW_APPLICATION_DEVELOPER_2024,
+            ],
+            practice: {
+              label: 'What the first interview can look like',
+              path: '/companies/de-shaw/preview',
+              fragment: 'de-shaw-round-the-first-interview',
+            },
+          },
+          {
+            stage: 'More technical interviews',
+            format:
+              'The frontend candidate with four interviews had three more, with builds and JavaScript by hand. The last one also had an algorithm task. The full-stack developer had one more. It covered databases, what to check before a release, and a small class.',
+            appliesTo: 'Two candidates, 2024',
+            sources: [DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024, DE_SHAW_FULL_STACK_2024],
+            practice: {
+              label: 'A search box with suggestions (free, runs checks)',
+              path: '/react/coding/react-autocomplete-search-starter',
+            },
+          },
+          {
+            stage: 'Manager interviews',
+            format:
+              'Two interviews, both half technical. They covered a slow web app, React or Angular (both times), a website for phones, Python, and your reasons for a new job.',
+            appliesTo: 'The full-stack developer, for an SMTS job, March 2024',
+            sources: [DE_SHAW_FULL_STACK_2024],
+            practice: { label: 'Build your stories step by step (free guide)', path: '/guides/behavioral/stories' },
+          },
+          {
+            stage: 'HR and pay',
+            format: 'One talk about your reasons and plans, and a call about the role and the pay.',
+            appliesTo: 'The same candidate, March 2024',
+            sources: [DE_SHAW_FULL_STACK_2024],
+          },
+        ],
+      },
+      {
+        title: 'Other software jobs, 2024 to 2026',
+        note: 'None of these candidates names a React task. Use this table if your test has only algorithm tasks.',
+        stages: [
+          {
+            stage: 'Algorithm test',
+            format: 'Two algorithm tasks. One candidate names HackerRank as the tool.',
+            appliesTo: 'Eight candidates, 2024 to 2026',
+            sources: [
+              DE_SHAW_SMTS_DECEMBER_2026,
+              DE_SHAW_SENIOR_ROLE_2026,
+              DE_SHAW_FUTURES_SENIOR_2026,
+              DE_SHAW_FUTURES_SMTS_2026,
+              DE_SHAW_PYTHON_SMTS_2026,
+              DE_SHAW_FIVE_INTERVIEWS_2025,
+              DE_SHAW_JAVA_2024,
+              DE_SHAW_MEMBER_TECH_2024,
+            ],
+          },
+          {
+            stage: 'First interview, other jobs',
+            format:
+              'One or two algorithm tasks, and often questions on Java, C++ or Python. Question 21 is the most common task of 2026. The newest reports, from November and December, are not about frontend jobs. They name other tasks, two with binary search. In 2024, two candidates wrote the history of a browser, and two a set with a random pick.',
+            appliesTo: 'Eighteen candidates, 2024 to 2026',
+            sources: [
+              DE_SHAW_SMTS_DECEMBER_2026,
+              DE_SHAW_SENIOR_ROLE_2026,
+              DE_SHAW_SDE_2_2026,
+              DE_SHAW_JAVA_SMTS_2026,
+              DE_SHAW_CORE_TECH_2026,
+              DE_SHAW_ON_SITE_2026,
+              DE_SHAW_THREE_INTERVIEWS_2026,
+              DE_SHAW_PHONE_SCREEN_2026,
+              DE_SHAW_FUTURES_SENIOR_2026,
+              DE_SHAW_FUTURES_SMTS_2026,
+              DE_SHAW_LEAD_2026,
+              DE_SHAW_PYTHON_SMTS_2026,
+              DE_SHAW_LEAD_FEBRUARY_2026,
+              DE_SHAW_FIVE_INTERVIEWS_2025,
+              DE_SHAW_PHONE_SCREEN_2024,
+              DE_SHAW_JAVA_2024,
+              DE_SHAW_MEMBER_TECH_2024,
+              DE_SHAW_CODE_PAIR_2024,
+            ],
+          },
+          {
+            stage: 'Design interviews',
+            format:
+              'You design the classes of a small system, such as a car park or the booking of rooms. One candidate for a team lead job also planned a large system for shared documents. Two candidates wrote code for several threads. Four call this step on-site or in-office.',
+            appliesTo: 'Seven candidates in 2025 and 2026',
+            sources: [
+              DE_SHAW_ON_SITE_2026,
+              DE_SHAW_ON_SITE_REPLY_2026,
+              DE_SHAW_FOUR_INTERVIEWS_2026,
+              DE_SHAW_THREE_INTERVIEWS_2026,
+              DE_SHAW_FUTURES_SENIOR_2026,
+              DE_SHAW_LEAD_2026,
+              DE_SHAW_FIVE_INTERVIEWS_2025,
+            ],
+          },
+          {
+            stage: 'Recruiter or HR talk',
+            format: 'Why you want to change jobs, what kind of role you want, and your plans.',
+            appliesTo: 'Two candidates in 2026',
+            sources: [DE_SHAW_ON_SITE_2026, DE_SHAW_LEAD_2026],
+          },
+        ],
+      },
+      {
+        title: 'Internships, graduates and other junior jobs, 2019 to 2025',
+        note: 'Five of these thirteen candidates got an offer.',
+        stages: [
+          {
+            stage: 'Test for graduates',
+            format:
+              'One to three programming tasks, in 70 minutes to two hours. Nine of the twelve tests also had questions on computer science and logic. In several, each task had its own time.',
+            appliesTo: 'Twelve candidates, 2019 to 2025',
+            sources: [
+              DE_SHAW_INTERN_2025,
+              DE_SHAW_GRADUATE_TEST_2025,
+              DE_SHAW_GRADUATE_2024,
+              DE_SHAW_SOFTWARE_ENGINEER_CAMPUS_2022,
+              DE_SHAW_SDE_1_2022,
+              DE_SHAW_GRADUATE_2022,
+              DE_SHAW_CAREERS_PAGE_2021,
+              DE_SHAW_CAMPUS_2020,
+              DE_SHAW_REFERRED_2020,
+              DE_SHAW_FRESHER_2020,
+              DE_SHAW_HYDERABAD_2020,
+              DE_SHAW_INTERN_2019,
+            ],
+          },
+          {
+            stage: 'Technical interviews for graduates',
+            format:
+              'Two to four interviews with algorithms, databases, operating systems and your own projects. If a project uses React, expect to explain React.',
+            appliesTo: 'Twelve candidates, 2019 to 2025',
+            sources: [
+              DE_SHAW_INTERN_2025,
+              DE_SHAW_GRADUATE_2024,
+              DE_SHAW_SOFTWARE_ENGINEER_CAMPUS_2022,
+              DE_SHAW_THREE_ROUNDS_2022,
+              DE_SHAW_SDE_1_2022,
+              DE_SHAW_GRADUATE_2022,
+              DE_SHAW_CAREERS_PAGE_2021,
+              DE_SHAW_CAMPUS_2020,
+              DE_SHAW_REFERRED_2020,
+              DE_SHAW_FRESHER_2020,
+              DE_SHAW_HYDERABAD_2020,
+              DE_SHAW_INTERN_2019,
+            ],
+          },
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 'folders-in-folders',
+        topic: 'Folders inside folders',
+        question:
+          'Build a view of folders that can hold other folders. A Frontend Engineer had this in the online test of March 2026. A second frontend candidate had four interviews and names a folder tree in the third one.',
+        kind: 'UI build',
+        round: 'Online test',
+        sources: [DE_SHAW_FRONTEND_ENGINEER_2026, DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024],
+        practice: {
+          label: 'The same recursion without React: filter a tree and print it (free, runs checks)',
+          path: '/javascript/coding/js-filter-tree-render-indented',
+        },
+        premiumTask: { label: 'A file explorer in React', path: '/react/coding/react-file-explorer' },
+        answerGuide: 'folders-in-folders',
+      },
+      {
+        id: 'small-to-do-app',
+        topic: 'A small to-do app',
+        question:
+          'Build a small to-do app. This was the other half of the test for the Frontend Engineer in March 2026. The account names no framework, so ask which one you may use. The whole app is under "Question 2 in steps".',
+        kind: 'UI build',
+        round: 'Online test',
+        sources: [DE_SHAW_FRONTEND_ENGINEER_2026],
+        practice: { label: 'A to-do list in React (free, runs checks)', path: '/react/coding/react-todo-list' },
+        open: true,
+      },
+      {
+        id: 'table-from-an-api',
+        topic: 'A table from an API',
+        question:
+          'Load data and show it in a table that people can sort and narrow down. A full-stack developer had this in the online test in March 2024, and later got an offer. An example is under "Question 3 in steps".',
+        kind: 'React build',
+        round: 'Online test',
+        sources: [DE_SHAW_FULL_STACK_2024],
+        practice: {
+          label: 'A table that loads its rows and sorts them. Add a filter of your own (free, runs checks)',
+          path: '/react/coding/react-sortable-api-table',
+        },
+        open: true,
+      },
+      {
+        id: 'what-prints-first',
+        topic: 'What does this code print?',
+        question:
+          'You see code with promises and a timer. What does it print, and in which order? The Frontend Engineer had this in the first interview in March 2026, beside two algorithm tasks. An example with its output is under "Questions 4 and 6".',
+        kind: 'JavaScript',
+        round: 'First interview',
+        sources: [DE_SHAW_FRONTEND_ENGINEER_2026],
+        practice: {
+          label: 'Promises inside promises: say the output, then read why (free, full answer)',
+          path: '/javascript/trivia/js-event-loop-nested-microtask-output',
+        },
+        open: true,
+      },
+      {
+        id: 'reusable-form',
+        topic: 'A form for many screens',
+        question:
+          'Write a form that other screens can use as well. The interviewer hoped for a custom hook. A Senior Frontend candidate had this in May 2024, as the larger of two tasks.',
+        kind: 'React build',
+        round: 'First interview',
+        sources: [DE_SHAW_SENIOR_FRONTEND_2024],
+        practice: {
+          label: 'A form hook and a field for two given screens (free, runs checks)',
+          path: '/react/coding/react-reusable-form-hook',
+        },
+        premiumTask: { label: 'A whole form from a description', path: '/react/coding/react-schema-form-submit' },
+        answerGuide: 'reusable-form',
+      },
+      {
+        id: 'centre-a-block',
+        topic: 'Centre a block',
+        question:
+          'Put a block in the middle of the page, in an empty editor that completes no words. A Senior Frontend candidate had this in May 2024, as the first of two tasks. The CSS is under "Questions 4 and 6".',
+        kind: 'UI build',
+        round: 'First interview',
+        sources: [DE_SHAW_SENIOR_FRONTEND_2024],
+        practice: { label: 'Centre a block whose size you do not know (free, runs checks)', path: '/css/coding/css-center-div-unknown-size' },
+        open: true,
+      },
+      {
+        id: 'list-that-loads-on-scroll',
+        topic: 'A list that loads on scroll',
+        question:
+          'Build a list that gets more entries as the user scrolls. Write a hook that keeps the scroll code from running too often. The frontend candidate with four interviews had this in the first one.',
+        kind: 'React build',
+        round: 'First interview',
+        sources: [DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024],
+        practice: { label: 'Infinite scroll as a design question (free, full answer)', path: '/system-design/infinite-scroll-list' },
+        premiumTask: {
+          label: 'A list that loads more as you scroll, without a scroll listener',
+          path: '/react/coding/react-cursor-list-infinite-scroll',
+        },
+        answerGuide: 'list-that-loads-on-scroll',
+      },
+      {
+        id: 'search-box-with-too-many-requests',
+        topic: 'Search with too many requests',
+        question:
+          'A search box sends too many requests while the user types. Send fewer of them, with a hook that you write yourself. The frontend candidate with four interviews had this in the second one.',
+        kind: 'React build',
+        round: 'More technical interviews',
+        sources: [DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024],
+        practice: {
+          label: 'A search box with suggestions in React (free, runs checks)',
+          path: '/react/coding/react-autocomplete-search-starter',
+        },
+        premiumTask: { label: 'A search against a slow test API', path: '/react/coding/react-debounced-search' },
+        answerGuide: 'search-box-with-too-many-requests',
+      },
+      {
+        id: 'comments-inside-comments',
+        topic: 'Comments inside comments',
+        question:
+          'Show comments that can have replies, and replies to replies. Store a flat list, each comment with a `parentId`. For the screen, build a map from each parent to its replies, and let the component render itself for each reply. A new reply is then one line at any depth: `setComments((old) => [...old, reply])`. The frontend candidate with four interviews had this in the third one. They name a folder tree there too, so this and question 1 may be one task.',
+        kind: 'React build',
+        round: 'More technical interviews',
+        sources: [DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024],
+        practice: {
+          label: 'The data half of this task: turn a flat list into a tree (free, runs checks)',
+          path: '/javascript/coding/js-build-tree-from-flat-list',
+        },
+        open: true,
+      },
+      {
+        id: 'promise-by-hand',
+        topic: 'A promise written by hand',
+        question:
+          'Write your own version of `Promise`. The frontend candidate with four interviews had this in the first one, beside the list of question 7.',
+        kind: 'JavaScript',
+        round: 'First interview',
+        sources: [DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024],
+        practice: {
+          label: 'A smaller first step: a promise that you settle from outside (free, runs checks)',
+          path: '/javascript/coding/js-create-deferred-promise',
+        },
+        premiumTask: { label: 'The whole promise, with checks', path: '/javascript/coding/js-promise-polyfill' },
+        answerGuide: 'promise-by-hand',
+      },
+      {
+        id: 'all-promises-at-once',
+        topic: 'Promise.all written by hand',
+        question: 'Write your own version of `Promise.all`. The frontend candidate with four interviews had this in the last one.',
+        kind: 'JavaScript',
+        round: 'More technical interviews',
+        sources: [DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024],
+        practice: {
+          label: 'Its sister, Promise.any (free, runs checks)',
+          path: '/javascript/coding/js-promise-any',
+        },
+        premiumTask: { label: 'Promise.all, with checks', path: '/javascript/coding/js-promise-all' },
+        answerGuide: 'all-promises-at-once',
+      },
+      {
+        id: 'best-of-the-window-minimums',
+        topic: 'The best of the window minimums',
+        question:
+          'A window is a run of neighbours in a list. For each length, find the smallest value of every window, and return the largest of these. The frontend candidate with four interviews had this in the last one, beside question 11.',
+        kind: 'Algorithm',
+        round: 'More technical interviews',
+        sources: [DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024],
+        practice: {
+          label: 'The method in a smaller task: the next greater value with a stack (free, runs checks)',
+          path: '/javascript/coding/js-next-greater-and-daily-temperatures',
+        },
+        premiumTask: {
+          label: 'A running sum with two limits, and the calmest window of every size',
+          path: '/javascript/coding/js-running-balance-and-calm-windows',
+        },
+        answerGuide: 'best-of-the-window-minimums',
+      },
+      {
+        id: 'slow-web-app',
+        topic: 'A slow web app',
+        question:
+          'A web app is slow. How do you make it faster? A manager asked a full-stack developer this in March 2024. Three other candidates had similar questions between 2022 and 2025, two of them about React.',
+        kind: 'Web fundamentals',
+        round: 'Manager interviews',
+        sources: [
+          DE_SHAW_APPLICATION_ENGINEERING_2025,
+          DE_SHAW_FRONTEND_FOUR_INTERVIEWS_2024,
+          DE_SHAW_FULL_STACK_2024,
+          DE_SHAW_SDE_1_2022,
+        ],
+        practice: {
+          label: 'How to make a page load faster, step by step (free, full answer)',
+          path: '/javascript/trivia/web-performance-optimize-load-time',
+        },
+        answerGuide: 'slow-web-app',
+      },
+      {
+        id: 'compose-functions',
+        topic: 'Many functions joined into one',
+        question:
+          'Write a function that joins any number of functions into one. A full-stack developer had this in March 2024, as the only coding task of the first interview. The account names no language.',
+        kind: 'Practical coding',
+        round: 'First interview',
+        sources: [DE_SHAW_FULL_STACK_2024],
+        practice: {
+          label: 'Functions that take and return functions (free, full answer)',
+          path: '/javascript/trivia/js-higher-order-function',
+        },
+        premiumTask: { label: 'Write compose and run the checks', path: '/javascript/coding/js-compose' },
+        answerGuide: 'compose-functions',
+      },
+      {
+        id: 'react-or-angular',
+        topic: 'React or Angular?',
+        question:
+          'How do React and Angular differ, and which one would you take? Two managers asked a full-stack developer this in March 2024. The second one also wanted to hear likes and dislikes.',
+        kind: 'React concepts',
+        round: 'Manager interviews',
+        sources: [DE_SHAW_FULL_STACK_2024],
+        practice: { label: 'Angular, React and Vue compared (free, full answer)', path: '/javascript/trivia/js-angular-vs-react-vs-vue' },
+        answerGuide: 'react-or-angular',
+      },
+      {
+        id: 'website-on-phones',
+        topic: 'A website for phones',
+        question:
+          'You build a website that people open on their phones. What do you plan for? Begin with one column, and add more when there is room. The head of the page needs `<meta name="viewport" content="width=device-width, initial-scale=1">`. Make buttons of about 48 pixels, and nothing that needs a mouse. Use small pictures and little JavaScript, and test on a cheap phone. A manager asked a full-stack developer this in March 2024.',
+        kind: 'Web fundamentals',
+        round: 'Manager interviews',
+        sources: [DE_SHAW_FULL_STACK_2024],
+        practice: {
+          label: 'Five things to plan, in a fixed order (free, full answer)',
+          path: '/javascript/trivia/web-mobile-friendly-website',
+        },
+        open: true,
+      },
+      {
+        id: 'small-shop-with-a-cart',
+        topic: 'A small shop with a cart',
+        question:
+          'Build a small shop in React: products and a cart. An Application Engineering candidate had this in April 2025, beside an algorithm task and many short questions.',
+        kind: 'React build',
+        sources: [DE_SHAW_APPLICATION_ENGINEERING_2025],
+        practice: {
+          label: 'A shopping cart in React (Premium, runs checks)',
+          path: '/react/coding/react-shopping-cart',
+        },
+        premiumTask: { label: 'Plan it for a real shop: cart page and cart widget', path: '/system-design/shopping-cart-page-and-widget' },
+        answerGuide: 'small-shop-with-a-cart',
+      },
+      {
+        id: 'smallest-start',
+        topic: 'The smallest possible start',
+        question:
+          'Find the smallest number to start with, so that a running total does not fall too low. The Application Engineering candidate of April 2025 had this beside the small shop, and calls it easy.',
+        kind: 'Algorithm',
+        sources: [DE_SHAW_APPLICATION_ENGINEERING_2025],
+        practice: {
+          label: 'A running sum with two limits, and the calmest window of every size: do the first part (Premium, runs checks)',
+          path: '/javascript/coding/js-running-balance-and-calm-windows',
+        },
+        answerGuide: 'smallest-start',
+      },
+      {
+        id: 'hooks-and-custom-hooks',
+        topic: 'Hooks and custom hooks',
+        question:
+          'What are hooks, and when do you write your own? A hook is a function whose name begins with `use`. It gives a component state or an effect. React finds the state by the order of the calls, so do not call a hook inside an `if`. Write your own when two components need the same logic, such as `const online = useOnline()`. Each component that calls it has its own state. The Application Engineering candidate of April 2025 names both subjects. An intern had a question about hooks as well, in an account from January 2023.',
+        kind: 'React concepts',
+        sources: [DE_SHAW_APPLICATION_ENGINEERING_2025, DE_SHAW_INTERN_2023],
+        practice: { label: 'When to write a custom hook (free, full answer)', path: '/react/trivia/react-custom-hooks' },
+        open: true,
+        promptNotShared: true,
+      },
+      {
+        id: 'higher-order-components',
+        topic: 'Higher-order components',
+        question:
+          'What is a higher-order component? It is a function that takes a component and returns a new one with something added: `const SafeReport = withLogin(Report)`. `memo` works like this. A hook does most of these jobs today. A wrapper still helps when it decides whether the component renders at all. The Application Engineering candidate of April 2025 had this as a short question.',
+        kind: 'React concepts',
+        sources: [DE_SHAW_APPLICATION_ENGINEERING_2025],
+        practice: { label: 'Higher-order components, and when a hook is better (free, full answer)', path: '/react/trivia/react-higher-order-components' },
+        open: true,
+        promptNotShared: true,
+      },
+      {
+        id: 'cheapest-common-value',
+        topic: 'The cheapest common value',
+        question:
+          'Make all numbers in a list equal, as cheaply as you can. This is the most common task of 2026: six of at least fourteen people who describe a first interview had it. Five of them name no frontend job, and the sixth is probably the Frontend Engineer of March 2026. One test of 2019 had it too. The rules can differ, so ask which moves are allowed. An example is under "Question 21 in steps".',
+        kind: 'Algorithm',
+        round: 'First interview, other jobs',
+        sources: [
+          DE_SHAW_FRONTEND_ENGINEER_2026,
+          DE_SHAW_ON_SITE_2026,
+          DE_SHAW_PHONE_SCREEN_2026,
+          DE_SHAW_FUTURES_SENIOR_2026,
+          DE_SHAW_FUTURES_SMTS_2026,
+          DE_SHAW_LEAD_2026,
+          DE_SHAW_TEST_2019,
+        ],
+        practice: {
+          label: 'The cheapest common level, and no two neighbours the same: first part (free, runs checks)',
+          path: '/javascript/coding/js-cheapest-level-and-no-two-adjacent',
+        },
+        open: true,
+      },
+      {
+        id: 'no-equal-neighbours',
+        topic: 'No equal neighbours',
+        question:
+          'Order a list so that equal entries are not side by side. In these accounts, the entries are the letters of a text. Four candidates had this in 2026, three of them together with question 21.',
+        kind: 'Algorithm',
+        round: 'First interview, other jobs',
+        sources: [DE_SHAW_FRONTEND_ENGINEER_2026, DE_SHAW_ON_SITE_REPLY_2026, DE_SHAW_FUTURES_SENIOR_2026, DE_SHAW_FUTURES_SMTS_2026],
+        practice: {
+          label: 'The cheapest common level, and no two neighbours the same: second part (free, runs checks)',
+          path: '/javascript/coding/js-cheapest-level-and-no-two-adjacent',
+        },
+        premiumTask: { label: 'Write the priority queue that this task needs', path: '/javascript/coding/js-priority-queue-class' },
+        answerGuide: 'no-equal-neighbours',
+      },
+      {
+        id: 'typescript-and-javascript',
+        topic: 'TypeScript and JavaScript',
+        question:
+          'What does TypeScript add to JavaScript? It adds types, and its compiler checks them. Many build tools only remove them, so run `tsc --noEmit` before a release. In the browser, nothing checks types: `const boat: Boat = JSON.parse(text)` compiles, even if the text holds the length as `\'12\'`. Then `boat.length + 1` is `\'121\'`. So check data from outside when it arrives. A candidate for a senior job in the Futures team had this in April 2026.',
+        kind: 'JavaScript',
+        round: 'First interview, other jobs',
+        sources: [DE_SHAW_FUTURES_SMTS_2026],
+        practice: {
+          label: 'What TypeScript checks, and what it does not (free, full answer)',
+          path: '/javascript/trivia/js-typescript-vs-javascript',
+        },
+        open: true,
+      },
+      {
+        id: 'virtual-dom',
+        topic: 'The virtual DOM',
+        question:
+          'What is the virtual DOM, and how does React find what has changed? It is a description of the page as a tree of small objects. At an update, React compares the new tree with the old one, and changes only the different places in the real page. If an element gets another type, React builds everything below it again. In a list, the `key` says which entry is which. Five candidates for internships and junior jobs had this, in accounts from 2020 to 2023.',
+        kind: 'React concepts',
+        audience: 'early-career',
+        sources: [DE_SHAW_INTERN_2023, DE_SHAW_CAREERS_PAGE_2021, DE_SHAW_REFERRED_2020, DE_SHAW_FRESHER_2020, DE_SHAW_INTERN_2020],
+        practice: { label: 'How React compares two trees (free, full answer)', path: '/react/trivia/react-diffing-algorithm' },
+        open: true,
+      },
+      {
+        id: 'login-runs-out-with-unsaved-work',
+        topic: 'The session expires before saving',
+        question:
+          'The user is still writing, and the session expires. What happens to the text? An interviewer asked this in 2020 about the project of a candidate, who then got an offer.',
+        kind: 'Web fundamentals',
+        audience: 'early-career',
+        sources: [DE_SHAW_REFERRED_2020],
+        practice: {
+          label: 'Tokens and session cookies: who can end a session? (free, full answer)',
+          path: '/javascript/trivia/js-jwt-vs-session-cookies',
+        },
+        premiumTask: { label: 'Plan a long form that saves itself', path: '/system-design/multi-step-form-autosave' },
+        answerGuide: 'login-runs-out-with-unsaved-work',
+      },
+      {
+        id: 'why-react-why-redux',
+        topic: 'Why React, and why Redux?',
+        question:
+          'Why did you use React in your project, and why Redux? Name a need of the project. Our example: a map, a list and a bar show the same food trucks. When the state changes, React updates all three. Redux helps when parts that are far apart share state. `localStorage` is no replacement: it keeps text after a reload, but it does not tell your components about a change. Two candidates had to explain React in 2020. One of them also had to say why the project used Redux and not local storage.',
+        kind: 'React concepts',
+        audience: 'early-career',
+        sources: [DE_SHAW_REFERRED_2020, DE_SHAW_FRESHER_2020],
+        practice: { label: 'When Redux helps, and when it does not (free, full answer)', path: '/react/trivia/react-state-management-redux' },
+        open: true,
+      },
+      {
+        id: 'component-lifecycle',
+        topic: 'The life of a React component',
+        question:
+          'Which steps does a React component go through? It mounts, updates and unmounts. An effect runs after the first render, and again when a value in its list changes. Its cleanup runs before the next time and at the end. In class components, the same steps are `componentDidMount`, `componentDidUpdate` and `componentWillUnmount`. Two candidates had this in 2020, one of them for an internship.',
+        kind: 'React concepts',
+        audience: 'early-career',
+        sources: [DE_SHAW_FRESHER_2020, DE_SHAW_INTERN_2020],
+        practice: { label: 'Mount, update and unmount, with the hooks of today (free, full answer)', path: '/react/trivia/react-component-lifecycle' },
+        open: true,
+      },
+      {
+        id: 'routing-in-react',
+        topic: 'Routing in React',
+        question:
+          'How does routing work in a React app? The router reads the address and renders the component that fits. A `Link` changes the address with `history.pushState`, without a new page load. The server must give the same HTML file for all these addresses, or a reload ends in a 404. A graduate had this in 2022.',
+        kind: 'React concepts',
+        audience: 'early-career',
+        sources: [DE_SHAW_SOFTWARE_ENGINEER_CAMPUS_2022],
+        practice: { label: 'Routing in the browser, with React Router (free, full answer)', path: '/react/trivia/react-router-client-side-routing' },
+        open: true,
+      },
+      {
+        id: 'data-types',
+        topic: 'Data types in JavaScript',
+        question:
+          'Which data types does JavaScript have? Seven primitive types: `string`, `number`, `bigint`, `boolean`, `undefined`, `null` and `symbol`. Everything else is an object, also arrays and functions. `typeof null` gives `\'object\'`, an old mistake. A graduate had this in 2022, in the same interview as the question on routing.',
+        kind: 'JavaScript',
+        audience: 'early-career',
+        sources: [DE_SHAW_SOFTWARE_ENGINEER_CAMPUS_2022],
+        practice: { label: 'Check a type with typeof, and where it is wrong (free, full answer)', path: '/javascript/trivia/js-check-data-type-with-typeof' },
+        open: true,
+      },
+      {
+        id: 'one-thread-many-jobs',
+        topic: 'One thread, many jobs',
+        question:
+          'JavaScript has one thread. How can a page still wait for several things at once? Timers and requests wait in the browser, outside the thread of your code. When one is ready, its callback goes into a queue, and the event loop takes it when the running code has ended. A long calculation still blocks the page, unless a Web Worker does it. A candidate who got an offer had this in 2021.',
+        kind: 'JavaScript',
+        audience: 'early-career',
+        sources: [DE_SHAW_CAREERS_PAGE_2021],
+        practice: { label: 'The event loop in small steps (free, full answer)', path: '/javascript/trivia/js-event-loop' },
+        open: true,
+      },
+      {
+        id: 'address-to-page',
+        topic: 'From the address to the page',
+        question:
+          'You type an address and press Enter. What happens until you see the page? The browser asks DNS for the address of the server, connects, and agrees on the encryption (TLS). It reads the HTML of the answer into the DOM and loads CSS and scripts. A script without `defer` or `async` stops the reading. Then come layout and painting. A candidate who got an offer had this in 2020.',
+        kind: 'Web fundamentals',
+        audience: 'early-career',
+        sources: [DE_SHAW_REFERRED_2020],
+        practice: { label: 'Every step from the address to the page (free, full answer)', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
+        open: true,
+      },
+      {
+        id: 'tabs-of-a-browser',
+        topic: 'Tabs, processes and threads',
+        question:
+          'How does a browser run its tabs? In Chrome, each site normally has a process of its own, so a page that crashes does not take the others with it. In one page, your code, the layout and the clicks share one main thread. A candidate in Hyderabad had this in 2020, among questions about processes and threads.',
+        kind: 'Web fundamentals',
+        audience: 'early-career',
+        sources: [DE_SHAW_HYDERABAD_2020],
+        practice: { label: 'Which processes a browser starts for its tabs (free, full answer)', path: '/javascript/trivia/js-browser-tabs-processes-threads' },
+        open: true,
+      },
+      {
+        id: 'history-of-a-browser',
+        topic: 'The history of a browser',
+        question:
+          'Write a structure that keeps the history of a browser. Six candidates had this between 2019 and 2025, from an intern to a senior engineer. Three name operations: all three had to delete entries, and two also had to search. The others do not say, so ask whether you need the steps back and forward too.',
+        kind: 'Practical coding',
+        audience: 'general',
+        sources: [
+          DE_SHAW_FIVE_INTERVIEWS_2025,
+          DE_SHAW_PHONE_SCREEN_2024,
+          DE_SHAW_MEMBER_TECH_2024,
+          DE_SHAW_GRADUATE_2022,
+          DE_SHAW_CAREERS_PAGE_2021,
+          DE_SHAW_INTERN_2019,
+        ],
+        practice: {
+          label: 'A cache that keeps its entries in order: the same two parts, a list and a map (free, runs checks)',
+          path: '/javascript/coding/js-create-lru-cache',
+        },
+        premiumTask: { label: 'Steps back and forward: undo and redo in a text editor', path: '/javascript/coding/js-text-editor-undo-redo' },
+        answerGuide: 'history-of-a-browser',
+      },
+      {
+        id: 'set-with-a-random-pick',
+        topic: 'A set with a random pick',
+        question:
+          'Write a set with three fast operations: insert, delete, and pick one entry at random. Keep the values in an array, and a `Map` from each value to its place. To delete one, put the last value into its place, update the `Map` for both, and shorten the array. At least six candidates had a task of this kind between 2024 and 2026, among them an intern and a lead.',
+        kind: 'Practical coding',
+        audience: 'general',
+        sources: [
+          DE_SHAW_SDE_2_2026,
+          DE_SHAW_THREE_INTERVIEWS_2026,
+          DE_SHAW_LEAD_2026,
+          DE_SHAW_INTERN_2025,
+          DE_SHAW_JAVA_2024,
+          DE_SHAW_CODE_PAIR_2024,
+        ],
+        practice: { label: 'Insert, delete and pick at random (free, runs checks)', path: '/javascript/coding/js-randomized-set' },
+        open: true,
+      },
+      {
+        id: 'buy-and-sell',
+        topic: 'Buy and sell for profit',
+        question:
+          'Find the best profit when you know all prices in advance. For one purchase and one sale, keep the lowest price so far, and compare each later price with it. If you may trade every day, add up all the rises. At least six candidates had this between 2019 and 2025. The versions differ in how often you may buy and sell.',
+        kind: 'Algorithm',
+        audience: 'general',
+        sources: [
+          DE_SHAW_FIVE_INTERVIEWS_2025,
+          DE_SHAW_THREE_ROUNDS_2022,
+          DE_SHAW_GRADUATE_2022,
+          DE_SHAW_CAMPUS_2020,
+          DE_SHAW_FRESHER_2020,
+          DE_SHAW_INTERN_2019,
+        ],
+        practice: { label: 'The first version: one purchase and one sale (free, runs checks)', path: '/javascript/coding/js-best-time-to-buy-and-sell-stock' },
+        open: true,
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'hardest-work',
+        question: 'Which task at work cost you the most effort?',
+        sources: [DE_SHAW_APPLICATION_ENGINEERING_2025, DE_SHAW_FULL_STACK_2024],
+        answerCheck: 'Tell why it was hard and what failed first, and end with the number that had improved.',
+      },
+      {
+        id: 'why-this-company',
+        question: 'Why are you looking for a new job, and why at D. E. Shaw?',
+        sources: [DE_SHAW_ON_SITE_2026, DE_SHAW_APPLICATION_ENGINEERING_2025, DE_SHAW_FULL_STACK_2024],
+        answerCheck: 'One task from the job advert that you really want to do is worth more than praise for the company.',
+      },
+      {
+        id: 'learn-next',
+        question: 'Which skill comes next for you, and why that one?',
+        sources: [DE_SHAW_FULL_STACK_2024],
+        answerCheck: 'Connect the skill to a task that you have at work.',
+      },
+      {
+        id: 'one-change-in-your-role',
+        question: 'Which part of your job would you keep, and which would you do differently?',
+        sources: [DE_SHAW_FULL_STACK_2024],
+        answerCheck: 'Choose a change that you have already tried to make, and say how far you got.',
+      },
+      {
+        id: 'a-bug-you-solved',
+        question: 'Tell me about a bug that you solved.',
+        sources: [DE_SHAW_FUTURES_SENIOR_2026],
+        answerCheck: 'A good order is what the users noticed, how you proved the cause, and what stops the bug from coming back.',
+      },
+      {
+        id: 'disagreement-about-a-design',
+        question: 'What do you do when people disagree about a design?',
+        sources: [DE_SHAW_LEAD_2026],
+        answerCheck: 'Give the reasons of the other side fairly, then name the test or the number that settled the question.',
+      },
+    ],
+  },
+  zscaler: {
+    summary:
+      'Expect two or three technical interviews on JavaScript, React and small coding tasks, and sometimes an interview with a manager. Campus candidates begin with an online test.',
+    caveat:
+      'The first two tables combine accounts from different years. Your process may look different, so ask the recruiter for the current steps. The accounts give a question in a few words or name only its topic, so the wording below is ours.',
+    checkedAt: '2026-12-30',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend and React jobs for experienced developers, 2023 to 2025',
+        note:
+          'Seven candidates describe these stages, and nobody had all of them. The rows are subjects, so one interview can cover two or three: the senior candidate from 2023 had questions, coding and problem solving in one. An older account, from New York in 2018, names only a small project and one hour on the phone.',
+        stages: [
+          {
+            stage: 'Recruiter or HR call',
+            format:
+              'The first contact. In Bengaluru, it came about 15 days after the application.',
+            appliesTo: 'Two candidates, in Bengaluru in 2023 and in Tel Aviv in 2024',
+            sources: [ZSCALER_REACT_BENGALURU_2023, ZSCALER_FRONTEND_TEL_AVIV_2024],
+          },
+          {
+            stage: 'Homework',
+            format: 'A React task to do at home, before the technical interviews. We do not know the task.',
+            appliesTo: 'One frontend developer in Tel Aviv, 2024',
+            sources: [ZSCALER_FRONTEND_TEL_AVIV_2024],
+            practice: { label: 'A React app with five empty functions', path: '/react/coding/react-finish-the-piano-guide' },
+          },
+          {
+            stage: 'JavaScript and React questions',
+            format:
+              'You explain basics aloud: JavaScript, React, CSS and HTML. In one interview, the follow-up questions on prototypes took about 15 minutes. One candidate also had many short pieces of code: what do they print?',
+            appliesTo: 'Six of the seven candidates',
+            sources: [
+              ZSCALER_REACT_BENGALURU_2023,
+              ZSCALER_SENIOR_FRONTEND_2023,
+              ZSCALER_FRONTEND_TEL_AVIV_2024,
+              ZSCALER_FRONTEND_MANAGER_2024,
+              ZSCALER_FRONTEND_2025,
+              ZSCALER_SENIOR_MUMBAI_2025,
+            ],
+            practice: {
+              label: 'Four short pieces of code, with their output',
+              path: '/companies/zscaler/preview',
+              fragment: 'zscaler-round-what-does-this-code-print',
+            },
+          },
+          {
+            stage: 'Coding interview',
+            format:
+              'You write something small in JavaScript or React, or you finish code that is given. A full-stack developer in Tel Aviv had 30 minutes with a frontend developer. They talked about a past project, then the candidate completed a piece of given code.',
+            appliesTo: 'Five of the seven candidates',
+            sources: [
+              ZSCALER_REACT_BENGALURU_2023,
+              ZSCALER_SENIOR_FRONTEND_2023,
+              ZSCALER_FULL_STACK_TEL_AVIV_2024,
+              ZSCALER_FRONTEND_2025,
+              ZSCALER_SENIOR_MUMBAI_2025,
+            ],
+            practice: {
+              label: 'A plan for code that is already there',
+              path: '/companies/zscaler/preview',
+              fragment: 'zscaler-round-code-that-is-already-there',
+            },
+          },
+          {
+            stage: 'Problem solving',
+            format:
+              'A task on arrays or text. The senior candidate from 2023 calls it medium, and the React developer in Bengaluru says that none was hard.',
+            appliesTo: 'Four of the seven candidates',
+            sources: [ZSCALER_REACT_BENGALURU_2023, ZSCALER_SENIOR_FRONTEND_2023, ZSCALER_FRONTEND_TEL_AVIV_2024, ZSCALER_FRONTEND_2025],
+            practice: { label: 'Algorithms for frontend interviews', path: '/guides/interview-blueprint/dsa-for-fe' },
+          },
+          {
+            stage: 'Manager interview',
+            format:
+              'A talk about your work. The React developer got many behavioural questions and some on system design. The frontend manager talked about hiring, mentoring and clients.',
+            appliesTo: 'Two candidates in Bengaluru, 2023 and 2024',
+            sources: [ZSCALER_REACT_BENGALURU_2023, ZSCALER_FRONTEND_MANAGER_2024],
+            practice: { label: 'How to tell a story about your work', path: '/guides/behavioral/stories' },
+          },
+        ],
+      },
+      {
+        title: 'Campus, internship and first jobs, 2020 to 2026',
+        note:
+          'The stages after the test come from two people who were selected on a campus in India in 2023. One process took five days, the other eight to ten. In San Jose in 2020, UI graduates had three or four interviews, and one graduate had a coding task as well.',
+        stages: [
+          {
+            stage: 'Online test',
+            format:
+              'Multiple choice on HTML, CSS and JavaScript, coding tasks, and one task in the DOM. Of the two campus tests from 2023, one had 11 questions in 90 minutes, and one took about two hours. A US test from 2024 had React questions in its frontend part. One test from 2025 had no frontend part.',
+            appliesTo: 'Campus candidates in India, 2023, and interns, 2024 to 2026',
+            sources: [
+              ZSCALER_CAMPUS_NOVEMBER_2023,
+              ZSCALER_CAMPUS_JANUARY_2023,
+              ZSCALER_US_INTERN_2024,
+              ZSCALER_INTERN_TEST_2025,
+              ZSCALER_INTERN_TEST_2026,
+            ],
+            practice: { label: 'Style a given page until it meets eight conditions', path: '/css/coding/css-style-given-page' },
+          },
+          {
+            stage: 'First technical interview',
+            format:
+              'Your internship or project first, then technical questions. One candidate went from HTML and CSS deep into JavaScript, wrote a Promise and explained how to remove duplicates from an array. The other had 60 minutes for two algorithm tasks and some frontend work in a framework of their choice.',
+            appliesTo: 'Two campus candidates, 2023',
+            sources: [ZSCALER_CAMPUS_NOVEMBER_2023, ZSCALER_CAMPUS_JANUARY_2023],
+            practice: { label: 'A Promise that you settle from outside', path: '/javascript/coding/js-create-deferred-promise' },
+          },
+          {
+            stage: 'Second technical interview',
+            format:
+              'One candidate got many quick questions on React, CSS and JavaScript, and at the end changed React code in a shared editor. The other had 70 minutes: a project, React and React Native, JavaScript, and a second small build.',
+            appliesTo: 'Two campus candidates, 2023',
+            sources: [ZSCALER_CAMPUS_NOVEMBER_2023, ZSCALER_CAMPUS_JANUARY_2023],
+            practice: {
+              label: 'A plan for changing given code',
+              path: '/companies/zscaler/preview',
+              fragment: 'zscaler-round-code-that-is-already-there',
+            },
+          },
+          {
+            stage: 'Manager or HR interview',
+            format:
+              'In one process, a manager took about 40 minutes: the company, your internship, then easy questions on HTML, CSS, React and JavaScript. In the other, HR took 30 minutes and asked about other offers and about the company.',
+            appliesTo: 'Two campus candidates, 2023',
+            sources: [ZSCALER_CAMPUS_NOVEMBER_2023, ZSCALER_CAMPUS_JANUARY_2023],
+            practice: { label: 'Stories for behavioural questions', path: '/guides/behavioral/stories' },
+          },
+        ],
+      },
+      {
+        title: 'What Zscaler says, and what three senior candidates saw in 2026',
+        note: 'This table covers all jobs. Zscaler does not say how many interviews to expect. The accounts from 2026 come from three senior engineers outside frontend.',
+        stages: [
+          {
+            stage: 'Application and recruiter call',
+            format:
+              'First you talk with a recruiter. Ask here about pay and the place of work. The company has a page on its working style: read it before. After the call, the hiring manager chooses among the candidates whom the recruiter suggests, so a good call does not yet mean an interview.',
+            appliesTo: 'All jobs, from the company page',
+            sources: [ZSCALER_CANDIDATE_HUB],
+          },
+          {
+            stage: 'Interviews with several people',
+            format:
+              'Expect more than one interviewer, and your future manager among them. Plan for video calls with the camera on. The coding tool that the company names is CodeSignal.',
+            appliesTo: 'All jobs, from the company pages',
+            sources: [ZSCALER_CANDIDATE_HUB, ZSCALER_AI_GUIDE],
+          },
+          {
+            stage: 'Interviews on cognitive ability or values',
+            format:
+              'The company page names general cognitive ability as something it looks at, not as an interview. Still, two candidates got an interview with a name like this. One was planned as 60 minutes with a principal engineer, and we do not know what was asked. In the other, a product director asked about past projects and about imaginary situations. That candidate also had an interview on values, with the hiring manager.',
+            appliesTo: 'Two senior engineers outside frontend, 2026',
+            sources: [ZSCALER_CANDIDATE_HUB, ZSCALER_SENIOR_STAFF_MAY_2026, ZSCALER_SENIOR_JULY_2026],
+            practice: {
+              label: 'What to ask the recruiter about it',
+              path: '/companies/zscaler/preview',
+              fragment: 'zscaler-round-cognitive-ability-and-values',
+            },
+          },
+          {
+            stage: 'Decision',
+            format:
+              'After the interviews, the recruiter should contact you, even if the answer is no. One senior candidate heard that the feedback was good and was asked to get documents ready. After a month without news, an automatic rejection came. So go on with your other applications until you have the offer.',
+            appliesTo: 'Company page, and one senior engineer outside frontend, 2026',
+            sources: [ZSCALER_CANDIDATE_HUB, ZSCALER_SENIOR_STAFF_OCTOBER_2026],
+          },
+        ],
+      },
+    ],
+    questions: [
+      // Write code
+      {
+        id: 'promise-by-hand',
+        round: 'JavaScript and React questions',
+        kind: 'JavaScript',
+        topic: 'A Promise written by hand',
+        question:
+          'Write a small Promise of your own. In a campus interview in 2023, the interviewer then asked one question after another about the code.',
+        sources: [ZSCALER_FRONTEND_2025, ZSCALER_CAMPUS_NOVEMBER_2023],
+        practice: { label: 'Warm-up: a Promise that you settle from outside', path: '/javascript/coding/js-create-deferred-promise' },
+        premiumTask: { label: 'The whole Promise: then, catch and finally', path: '/javascript/coding/js-promise-polyfill' },
+        answerGuide: 'a-small-promise',
+      },
+      {
+        id: 'debounce-and-throttle',
+        round: 'Coding interview',
+        kind: 'JavaScript',
+        topic: 'Debounce and throttle',
+        question:
+          'Write debounce and throttle. For a senior job in Mumbai, this was the coding task. On a campus, debounce was one of many quick questions.',
+        sources: [ZSCALER_SENIOR_MUMBAI_2025, ZSCALER_CAMPUS_NOVEMBER_2023],
+        practice: { label: 'Debounce function', path: '/javascript/coding/js-debounce' },
+        premiumTask: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+        answerGuide: 'one-timer-two-rules',
+      },
+      {
+        id: 'hook-to-finish',
+        round: 'Coding interview',
+        kind: 'React build',
+        topic: 'A hook to finish',
+        question:
+          'You get code that is not finished, and you complete a hook in it. The hook lets components in different parts of the page send each other messages.',
+        sources: [ZSCALER_FULL_STACK_TEL_AVIV_2024],
+        practice: { label: 'A given app with two railway stations (about 40 minutes)', path: '/react/coding/react-event-channel-hook' },
+        premiumTask: { label: 'A smaller task of the same kind, without React', path: '/javascript/coding/js-event-emitter-mini' },
+        answerGuide: 'who-listens-and-who-sends',
+      },
+      {
+        id: 'timer-in-react',
+        round: 'Coding interview',
+        kind: 'React build',
+        topic: 'A timer in React',
+        question:
+          'Build a timer in React. Ask first whether it counts up or down, and which buttons it has. It was the last task in an interview for a senior job.',
+        sources: [ZSCALER_SENIOR_FRONTEND_2023],
+        practice: { label: 'A timer that counts down, with start, pause and reset', path: '/react/coding/react-countdown-timer' },
+        premiumTask: { label: 'An effect that starts and stops cleanly in StrictMode', path: '/react/coding/react-use-effect-once' },
+        answerGuide: 'time-from-the-clock',
+      },
+      {
+        id: 'counter',
+        round: 'Coding interview',
+        kind: 'React build',
+        topic: 'A counter',
+        question:
+          'Build a small app with a counter. Agree on the step, the lowest number and a reset before you type. Count with `setN((n) => n + 1)`: then two changes before the next render both count.',
+        open: true,
+        sources: [ZSCALER_REACT_BENGALURU_2023],
+        practice: { label: 'A counter that stops at 0', path: '/react/coding/react-counter' },
+      },
+      {
+        id: 'remove-duplicates',
+        round: 'Problem solving',
+        kind: 'Algorithm',
+        topic: 'Duplicates in an array',
+        question:
+          'Return an array without its duplicates. In 2023, a candidate could explain it only in C++, and was still selected. In JavaScript, `[...new Set(list)]` keeps the first of each value. Two objects that look the same both stay, so ask what counts as equal.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025, ZSCALER_CAMPUS_NOVEMBER_2023],
+        practice: { label: 'Map and Set, with the code for removing duplicates', path: '/javascript/trivia/js-map-set-get' },
+      },
+      {
+        id: 'flat-list',
+        round: 'Coding interview',
+        kind: 'Practical coding',
+        topic: 'A flat list',
+        question:
+          'Write a flat list. The words can mean a nested array that becomes flat, or a list of items on a page. We do not know which one was meant, so prepare both.',
+        sources: [ZSCALER_SENIOR_FRONTEND_2023],
+        practice: { label: 'Make an array one level flatter', path: '/javascript/coding/js-flatten-once' },
+        premiumTask: { label: 'Make it flat down to a given depth', path: '/javascript/coding/js-flatten-depth' },
+        answerGuide: 'ask-which-list',
+      },
+      {
+        id: 'copy-all-the-way-down',
+        round: 'JavaScript and React questions',
+        kind: 'JavaScript',
+        topic: 'A deep copy',
+        question: 'Copy an object and all objects inside it. Ask which kinds of values can occur.',
+        sources: [ZSCALER_REACT_BENGALURU_2023],
+        practice: { label: 'Shallow copy and deep copy, compared', path: '/javascript/trivia/js-shallow-vs-deep-copy' },
+        premiumTask: { label: 'Write a deep clone', path: '/javascript/coding/js-deep-clone' },
+        answerGuide: 'copy-with-a-map-of-what-you-saw',
+      },
+      {
+        id: 'inheritance-in-code',
+        round: 'JavaScript and React questions',
+        kind: 'JavaScript',
+        topic: 'Inheritance in code',
+        question:
+          'Show in code how one kind of object inherits from another. The task came during the long talk about prototypes. Ask whether you may use `class`, and be ready to do it without.',
+        sources: [ZSCALER_REACT_BENGALURU_2023],
+        practice: { label: 'Write inheritance by hand, without a class', path: '/javascript/coding/js-inherit-by-hand' },
+        answerGuide: 'two-links-and-one-call',
+      },
+      // Explain JavaScript
+      {
+        id: 'prototype-chain',
+        round: 'JavaScript and React questions',
+        kind: 'JavaScript',
+        topic: 'The prototype chain',
+        question: 'What does JavaScript do when an object does not have the property that you ask for?',
+        sources: [ZSCALER_REACT_BENGALURU_2023],
+        practice: { label: 'prototype and __proto__: who points to whom', path: '/javascript/trivia/js-prototype-vs-proto' },
+        answerGuide: 'read-goes-up-write-stays',
+      },
+      {
+        id: 'closures',
+        round: 'JavaScript and React questions',
+        kind: 'JavaScript',
+        topic: 'Closures',
+        question:
+          'What is a closure? Show one in a few lines. It is a function together with the variables of the place where it was written. Three candidates had this topic, more than any other here. Five follow-up questions are below, with answers.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_MANAGER_2024, ZSCALER_REACT_BENGALURU_2023, ZSCALER_FRONTEND_NEW_YORK_2018],
+        practice: { label: 'Closures, explained', path: '/javascript/trivia/js-closures' },
+      },
+      {
+        id: 'event-loop',
+        round: 'JavaScript and React questions',
+        kind: 'JavaScript',
+        topic: 'The event loop',
+        question: 'In which order do a timer and a finished Promise get their turn, and why? When no function is running, JavaScript first runs all waiting callbacks of Promises, also the ones that are added meanwhile. Only then can the browser paint, or start the next task, such as a timer or a click.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        practice: { label: 'Predict the order, then watch the event loop', path: '/javascript/trivia/js-event-loop' },
+      },
+      {
+        id: 'async-and-await',
+        round: 'JavaScript and React questions',
+        kind: 'JavaScript',
+        topic: 'async and await',
+        question: 'What does an `async` function return, what waits at `await`, and where does an error go? The function returns a Promise. `await` stops only this function, and the page goes on. A rejected Promise becomes an error at that line, so `try` and `catch` work. But `try { return load(); }` does not catch it: write `return await load()`.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025],
+        practice: { label: 'Promise chains and async/await', path: '/javascript/trivia/js-promises-async-await' },
+      },
+      // React
+      {
+        id: 'explain-a-hook',
+        round: 'JavaScript and React questions',
+        kind: 'React concepts',
+        topic: 'One hook, explained',
+        question:
+          'Talk about one React hook in detail. In Tel Aviv, the choice was free. Another account names three: `useState`, `useEffect` and `useRef`.',
+        sources: [ZSCALER_FRONTEND_2025, ZSCALER_FRONTEND_TEL_AVIV_2024],
+        practice: { label: 'Hooks you have used, and when you choose each', path: '/react/trivia/react-hooks-youve-used' },
+        answerGuide: 'pick-the-hook-you-can-defend',
+      },
+      {
+        id: 'effect-with-and-without-a-list',
+        round: 'JavaScript and React questions',
+        kind: 'React concepts',
+        topic: 'An effect and its dependency list',
+        question: 'When does an effect run if `useEffect` gets a dependency list, and when does it run without one?',
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        practice: { label: 'useEffect: timing, dependencies and cleanup', path: '/react/trivia/react-useeffect-purpose' },
+        answerGuide: 'three-lists-three-logs',
+      },
+      {
+        id: 'redux-from-click-to-screen',
+        round: 'JavaScript and React questions',
+        kind: 'React concepts',
+        topic: 'Redux, from click to screen',
+        question: 'What is Redux? Follow one change through it, from the click to the new text on the page.',
+        sources: [ZSCALER_FRONTEND_2025, ZSCALER_FRONTEND_MANAGER_2024],
+        practice: { label: 'When an app needs Redux', path: '/react/trivia/react-state-management-redux' },
+        answerGuide: 'one-loop-in-one-direction',
+      },
+      {
+        id: 'map-dispatch-to-props',
+        round: 'JavaScript and React questions',
+        kind: 'React concepts',
+        topic: 'mapDispatchToProps',
+        question:
+          'What is `mapDispatchToProps` for, and which hook replaces it? It is the second argument of `connect`, the older way to use Redux in React. The component gets functions as props, and each one sends an action to the store. If you call the imported function directly, nothing is sent. With hooks, `useDispatch` does this job.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025],
+        practice: { label: 'How connect passes store data into a component', path: '/react/trivia/react-redux-connect-how-it-works' },
+      },
+      {
+        id: 'hooks-and-components',
+        round: 'JavaScript and React questions',
+        kind: 'React concepts',
+        topic: 'Hooks and components',
+        question: 'What does a hook have to do with the component that calls it? If two components use the same hook, do they share its state? No, they share only the code. React stores the state for each component, and finds it by the order of the calls. So never call a hook inside an `if`. The one exception is `use` in React 19.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        practice: { label: 'Custom hooks: what they are, and when to write one', path: '/react/trivia/react-custom-hooks' },
+      },
+      {
+        id: 'class-lifecycle',
+        round: 'JavaScript and React questions',
+        kind: 'React concepts',
+        topic: 'Lifecycle of a class component',
+        question: 'Which steps does a class component go through, and which effect does the same work in a function component? `componentDidMount` runs after the first render, `componentDidUpdate` after each later one, and `componentWillUnmount` at the end. An effect with a cleanup does most of this work. But the two `Did` methods run before the browser paints, as `useLayoutEffect` does. An effect usually runs after that.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        practice: { label: 'The lifecycle, in classes and with hooks', path: '/react/trivia/react-component-lifecycle' },
+      },
+      {
+        id: 'usememo-usecallback',
+        round: 'JavaScript and React questions',
+        kind: 'React concepts',
+        topic: 'useMemo and useCallback',
+        question: 'What do `useMemo` and `useCallback` each keep between two renders, and when do you leave both out? `useMemo` keeps a result, and `useCallback` a function, until a dependency changes. Use them for slow work, for a prop of a component in `memo`, or when an effect depends on the value. Leave them out for everything else. The React Compiler can do this work for you.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025],
+        practice: { label: 'useMemo and useCallback, compared', path: '/react/trivia/react-usememo-vs-usecallback' },
+      },
+      {
+        id: 'virtual-dom',
+        round: 'JavaScript and React questions',
+        kind: 'React concepts',
+        topic: 'The virtual DOM',
+        question: 'What does React do with the virtual DOM between a state change and the new page? A render returns plain objects that describe the page. React compares them with the last ones, and changes only what differs. In a list, `key` tells it which item is which. If a `section` becomes a `div`, everything inside loses its state.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025],
+        practice: { label: 'How React compares two trees', path: '/react/trivia/react-diffing-algorithm' },
+      },
+      // CSS and HTML
+      {
+        id: 'box-model',
+        round: 'JavaScript and React questions',
+        kind: 'Web fundamentals',
+        topic: 'The box model',
+        question: 'Which four parts does a CSS box have, and which of them does `width` count? From inside to outside: content, padding, border, margin. `width` counts only the content. With `width: 200px`, 20px of padding and a border of 1px, the box is 242px wide. With `box-sizing: border-box`, it is 200px.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025, ZSCALER_FRONTEND_MANAGER_2024],
+        practice: { label: 'The box model and border-box', path: '/css/trivia/css-box-model' },
+      },
+      {
+        id: 'justify-or-align',
+        round: 'JavaScript and React questions',
+        kind: 'Web fundamentals',
+        topic: 'justify-content and align-items',
+        question: 'In a flex container, which direction belongs to `justify-content`, and which to `align-items`? What changes in a column? `justify-content` works along the main axis, `align-items` across it. In a row, `justify-content` moves the items left and right, and `align-items` moves them up and down. In a column, they change places. There, `justify-content` needs a container that is higher than its items.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025],
+        practice: { label: 'justify-content and align-items, compared', path: '/css/trivia/css-justify-content-vs-align-items' },
+      },
+      {
+        id: 'inline-and-block',
+        round: 'JavaScript and React questions',
+        kind: 'Web fundamentals',
+        topic: 'Inline and block elements',
+        question: 'How does an inline element behave in a line of text, and how does a block element? Name two of each. `div` and `p` are block elements. Each starts on a new line and takes the whole width. `span` and `a` are inline: they stay in the text, and `width` does nothing. An `img` is inline too, but there `width` works.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025],
+        practice: { label: 'Block and inline elements', path: '/html/trivia/html-block-inline-elements' },
+      },
+      {
+        id: 'position-values',
+        round: 'JavaScript and React questions',
+        kind: 'Web fundamentals',
+        topic: 'Values of position',
+        question: 'Go through the values of the CSS property `position`. For each one, say from which box `top` and `left` count. `static` ignores both. `relative` counts from the place of the box itself, `absolute` from the nearest ancestor that is not `static`, and `fixed` from the window. An ancestor with `transform` takes this role for both. `sticky` counts from the nearest ancestor that scrolls, and stays inside its parent. `overflow: hidden` counts as scrolling here too, so it can stop `sticky`.',
+        open: true,
+        sources: [ZSCALER_FRONTEND_2025],
+        practice: { label: 'position: fixed, absolute and relative', path: '/css/trivia/css-position-relative-absolute-fixed' },
+      },
+      // Design
+      {
+        id: 'app-with-accounts',
+        kind: 'Frontend system design',
+        topic: 'An app with accounts and data',
+        question:
+          'Plan the frontend of a small app in which people have an account and work with data. The interviewer wanted the parts and how they work together, not code.',
+        sources: [ZSCALER_REACT_BENGALURU_2023],
+        practice: { label: 'Component architecture of an app with a login', path: '/system-design/authenticated-app-component-architecture' },
+        premiumTask: { label: 'A console with roles, a long table and a form', path: '/system-design/admin-user-management-console' },
+        answerGuide: 'four-pages-and-one-session',
+      },
+      // Campus, internship and first jobs
+      {
+        id: 'change-react-code-that-exists',
+        round: 'Second technical interview',
+        kind: 'Practical coding',
+        topic: 'React code that already exists',
+        question:
+          'Change a React component that somebody else wrote, while the interviewer watches in a shared editor.',
+        audience: 'early-career',
+        sources: [ZSCALER_CAMPUS_NOVEMBER_2023],
+        practice: { label: 'Five empty functions in a given React and TypeScript app (about 35 minutes)', path: '/react/coding/react-finish-the-piano-guide' },
+        premiumTask: { label: 'Four changes in a given React app (about 60 minutes)', path: '/react/coding/react-webhook-deliveries-four-tasks' },
+        answerGuide: 'the-smallest-change',
+      },
+      {
+        id: 'page-that-fits-a-phone',
+        round: 'Online test',
+        kind: 'Web fundamentals',
+        topic: 'A page that fits a phone',
+        question:
+          'Make a page that was built for a wide screen fit a phone. In India in 2023, it was the CSS of a page without a framework, and the account does not name the round. In a US test from 2024, it was a React component.',
+        audience: 'early-career',
+        open: true,
+        sources: [ZSCALER_US_INTERN_2024, ZSCALER_UI_INTERN_2023],
+        practice: { label: 'A navigation bar that becomes a column at 480px', path: '/css/coding/css-flexbox-navbar' },
+      },
+      {
+        id: 'polyfills',
+        round: 'Second technical interview',
+        kind: 'JavaScript',
+        topic: 'Polyfills',
+        question: 'Why may a browser need a polyfill? An older browser does not know newer functions such as `toSorted`. A polyfill is code that adds them.',
+        audience: 'early-career',
+        open: true,
+        sources: [ZSCALER_CAMPUS_NOVEMBER_2023],
+        practice: { label: 'What a polyfill is, and what Babel does instead', path: '/javascript/trivia/js-polyfill-vs-transpiler' },
+      },
+      {
+        id: 'null-and-undefined',
+        round: 'Second technical interview',
+        kind: 'JavaScript',
+        topic: 'null and undefined',
+        question: 'When does JavaScript give you `undefined`, and when do you write `null` yourself? `undefined` means that nobody has set a value, and `null` says that the place is empty on purpose.',
+        audience: 'early-career',
+        open: true,
+        sources: [ZSCALER_CAMPUS_NOVEMBER_2023],
+        practice: { label: 'null, undefined and undeclared', path: '/javascript/trivia/js-null-undefined-undeclared' },
+      },
+      {
+        id: 'local-and-session-storage',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Local storage and session storage',
+        question: 'How long does the data stay, and which tabs can read it? Local storage stays until somebody deletes it. All tabs of the same origin share it, which means the same scheme, host and port. Session storage belongs to one tab. It survives a reload, and ends with the tab.',
+        audience: 'early-career',
+        open: true,
+        sources: [ZSCALER_CAMPUS_NOVEMBER_2023],
+        practice: { label: 'Cookies, session storage and local storage', path: '/javascript/trivia/js-cookie-sessionstorage-localstorage' },
+      },
+      {
+        id: 'error-boundaries',
+        round: 'Second technical interview',
+        kind: 'React concepts',
+        topic: 'Error boundaries',
+        question: 'What does an error boundary do in React? It shows other content when a component inside it throws during a render or in an effect. It does not catch an error in a click handler, in a timer or in itself. It must be a class, or come from a library.',
+        audience: 'early-career',
+        open: true,
+        sources: [ZSCALER_CAMPUS_NOVEMBER_2023],
+        practice: { label: 'What error boundaries solve', path: '/react/trivia/react-error-boundaries-what-they-solve' },
+      },
+      {
+        id: 'entries-between-two-tables',
+        kind: 'UI build',
+        topic: 'Entries between two tables',
+        question: 'Build a page with two tables. The user can take an entry out of one table and put it into the other. A graduate had this task in San Jose in 2020.',
+        audience: 'early-career',
+        sources: [ZSCALER_UI_NEW_GRAD_2020],
+        practice: { label: 'Two lists with checkboxes and arrow buttons', path: '/react/coding/react-transfer-list' },
+        answerGuide: 'one-list-and-a-side',
+      },
+      {
+        id: 'to-do-list-without-a-framework',
+        kind: 'UI build',
+        topic: 'To-do list without a framework',
+        question: 'Build a to-do list with plain JavaScript. Keep the tasks in one array, and write one function that draws the whole list from it. This task is from San Jose too.',
+        audience: 'early-career',
+        open: true,
+        sources: [ZSCALER_UI_NEW_GRAD_2020],
+        practice: { label: 'Todo list: build it in React first, then again without React', path: '/react/coding/react-todo-list' },
+      },
+      {
+        id: 'spread-through-a-tree',
+        kind: 'Algorithm',
+        topic: 'Distances in a binary tree',
+        question: 'A task on distances in a binary tree. You start at any node, and the way up counts as much as the way down.',
+        audience: 'early-career',
+        sources: [ZSCALER_UI_NEW_GRAD_2020],
+        practice: { label: 'Two tasks on the levels of a tree', path: '/javascript/coding/js-tree-right-view-and-deepest-leaves' },
+        premiumTask: { label: 'The path between two nodes of a tree', path: '/javascript/coding/js-tree-path-between-nodes' },
+        answerGuide: 'first-the-way-up',
+      },
+      {
+        id: 'sum-in-a-string',
+        kind: 'Algorithm',
+        topic: 'Arithmetic in a string',
+        question:
+          'A small parsing task on a sum given as text. The account names neither brackets nor the form of the result.',
+        audience: 'early-career',
+        sources: [ZSCALER_UI_NEW_GRAD_2020],
+        practice: { label: 'Read a number from text, and unpack nested text', path: '/javascript/coding/js-string-to-integer-and-nested-decode' },
+        premiumTask: { label: 'Work out the cells of a small spreadsheet', path: '/javascript/coding/js-spreadsheet-evaluation' },
+        answerGuide: 'the-sign-in-front-of-the-bracket',
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'a-project-and-what-you-would-change',
+        question: 'Describe a past project. What would you do differently now?',
+        sources: [ZSCALER_FULL_STACK_TEL_AVIV_2024],
+        answerCheck: 'Name one decision of your own and what it cost later, then the change you would make first.',
+      },
+      {
+        id: 'big-projects',
+        question: 'Which big projects did you have in your last two jobs?',
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        answerCheck: 'Take one from each job, and let them show different things, such as one that you led and one that you saved.',
+      },
+      {
+        id: 'why-you-left',
+        question: 'Why did you leave your last company?',
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        answerCheck: 'One calm reason is enough: blame nobody, and finish with the kind of work that you are looking for now.',
+      },
+      {
+        id: 'a-hire-that-went-wrong',
+        question: 'For a manager job: tell me about a time when you hired the wrong person.',
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        answerCheck: 'A real mistake is better here than a harmless one, so say which sign you missed and what you ask differently today.',
+      },
+      {
+        id: 'mentoring-somebody',
+        question: 'How have you mentored somebody?',
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        answerCheck: 'Talk about one person: what they could not do at the start, and what they did alone at the end.',
+      },
+      {
+        id: 'contact-with-clients',
+        question: 'How much contact did you have with clients?',
+        sources: [ZSCALER_FRONTEND_MANAGER_2024],
+        answerCheck: 'If something a client said once changed your plan, tell that story, because Customer Obsession is one of the values of Zscaler.',
+      },
+      {
+        id: 'why-frontend-now',
+        question: 'You worked in a backend team. Why do you want a frontend job?',
+        sources: [ZSCALER_CAMPUS_NOVEMBER_2023],
+        answerCheck: 'Point to something you built for users, and say what you still use from your backend time.',
+      },
+      {
+        id: 'what-do-you-know-about-us',
+        question: 'What do you know about Zscaler?',
+        sources: [ZSCALER_CAMPUS_JANUARY_2023],
+        answerCheck: 'Say in one sentence that Zscaler sells cloud security to companies, then name one product, such as Zscaler Internet Access, and one question about it.',
       },
     ],
   },

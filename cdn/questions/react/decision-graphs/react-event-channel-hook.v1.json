@@ -1,0 +1,133 @@
+{
+  "questionId": "react-event-channel-hook",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import { createContext, useContext, useLayoutEffect, useRef } from 'react';\n\nexport type EventName = 'arrival' | 'bus';\nexport type Listener = (text: string) => void;\n\n/** Carries the events of one station. */\nexport interface Channel {\n  /** Adds a listener for one kind of event. Returns its leave function. */\n  join(name: EventName, listener: Listener): () => void;\n  /** Sends an event to the listeners that joined for this name. */\n  send(name: EventName, text: string): void;\n}\n\n/** Holds the channel of the station that a component stands in. */\nexport const ChannelContext = createContext<Channel | null>(null);\n\n/** Makes one channel. When a listener throws, `onError` gets the error. `onError` itself never throws. */\nexport function createChannel(onError: (error: unknown) => void): Channel {\n  const listeners = new Map<EventName, Set<Listener>>();\n  const waiting: Array<{ name: EventName; text: string }> = [];\n  let delivering = false;\n\n  function deliver(name: EventName, text: string) {\n    const joined = listeners.get(name);\n    if (!joined) return;\n    for (const listener of [...joined]) {\n      // An earlier listener may have taken this one out.\n      if (!joined.has(listener)) continue;\n      try {\n        listener(text);\n      } catch (error) {\n        onError(error);\n      }\n    }\n  }\n\n  return {\n    join(name, listener) {\n      const joined = listeners.get(name) ?? new Set<Listener>();\n      listeners.set(name, joined);\n      joined.add(listener);\n      return () => {\n        joined.delete(listener);\n      };\n    },\n    send(name, text) {\n      waiting.push({ name, text });\n      if (delivering) return;\n      delivering = true;\n      try {\n        while (waiting.length > 0) {\n          const event = waiting.shift()!;\n          deliver(event.name, event.text);\n        }\n      } finally {\n        delivering = false;\n      }\n    },\n  };\n}\n\nfunction useChannel(): Channel {\n  const channel = useContext(ChannelContext);\n  if (!channel) throw new Error('This component does not stand in a station.');\n  return channel;\n}\n\n/** Calls the listener for every event with this name while the component is on the page. */\nexport function useListen(name: EventName, listener: Listener): void {\n  const channel = useChannel();\n  const newest = useRef(listener);\n\n  useLayoutEffect(() => {\n    newest.current = listener;\n  });\n\n  useLayoutEffect(() => channel.join(name, (text) => newest.current(text)), [channel, name]);\n}\n\n/** Returns the function that sends an event to the station. */\nexport function useSend(): Channel['send'] {\n  return useChannel().send;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-inside",
+          "title": "The lists live inside createChannel",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "const listeners = new Map<EventName, Set<Listener>>();"
+          },
+          "why": "Each call of `createChannel` makes new lists. So North and South cannot hear each other. A `Set` also keeps the order in which the listeners came.",
+          "alternative": "One `Map` at the top of the file.",
+          "tradeoff": "Then a component needs no context. But the whole page has one channel, and a test hears the listeners of the test before it."
+        },
+        {
+          "id": "n2-copy",
+          "title": "The loop goes over a copy",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "for (const listener of [...joined]) {"
+          },
+          "why": "The first taxi leaves in the middle of the delivery, and two others join. The copy does not change during the loop, so the new ones wait for the next train.",
+          "alternative": "Loop over the `Set` itself.",
+          "tradeoff": "This saves the copy. But such a loop also visits listeners that are added while it runs, so the second taxi takes a guest from the same train."
+        },
+        {
+          "id": "n3-still-here",
+          "title": "Ask the real list before each call",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "if (!joined.has(listener)) continue;"
+          },
+          "why": "The copy still holds the taxis that have left a moment ago. The `Set` is up to date, and looking into it takes one step.",
+          "alternative": "Keep an object with a mark `here` for each join, and set the mark to `false` when the listener leaves.",
+          "tradeoff": "This works as well. But then two places say who is in the channel, and both have to be right."
+        },
+        {
+          "id": "n4-try",
+          "title": "One try for each call",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 33,
+            "snippet": "try {\n        listener(text);\n      } catch (error) {\n        onError(error);\n      }"
+          },
+          "why": "A broken speaker ends only its own call. The next listener gets its turn, and the station gets the error and can show it.",
+          "alternative": "Collect the errors, and throw them together after the delivery.",
+          "tradeoff": "Then the desk gets the errors, although it cannot repair a speaker. And events that wait are lost, unless you deliver them first."
+        },
+        {
+          "id": "n5-leave",
+          "title": "The leave function deletes its own listener",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 44,
+            "snippet": "return () => {\n        joined.delete(listener);\n      };"
+          },
+          "why": "`join` returns the function that undoes it. An effect can return it to React directly. A second call finds nothing to delete, and nothing happens.",
+          "alternative": "A method `leave(name, listener)`.",
+          "tradeoff": "Then the caller has to keep the name and the function. An arrow function that is written a second time is another function, so it would take out nobody."
+        },
+        {
+          "id": "n6-waiting",
+          "title": "Every event goes through one list",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 48,
+            "snippet": "waiting.push({ name, text });\n      if (delivering) return;"
+          },
+          "why": "The bus stop sends while the train is being delivered. Its events go into the list, and the loop that is running takes them later. So everybody hears the train before the buses.",
+          "alternative": "Call `deliver` directly.",
+          "tradeoff": "This is shorter, and many small event libraries do it. The event of a listener is then delivered at once, before the listeners further down have heard the first one."
+        },
+        {
+          "id": "n7-finally",
+          "title": "The flag goes back in a finally",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 57,
+            "snippet": "} finally {\n        delivering = false;\n      }"
+          },
+          "why": "The flag says that a loop is running. When the loop ends for any reason, the flag has to say so. Then the next `send` starts a new loop.",
+          "alternative": "Set the flag back after the loop, without `finally`.",
+          "tradeoff": "On this page this is enough, because `onError` never throws. But with one error in `onError`, every later event would wait forever."
+        },
+        {
+          "id": "n8-ref",
+          "title": "The newest listener is in a ref",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 75,
+            "snippet": "useLayoutEffect(() => {\n    newest.current = listener;\n  });"
+          },
+          "why": "The effect has no list of dependencies, so it runs after every render. A layout effect runs before the browser paints, so no click comes between the new volume and the new listener.",
+          "alternative": "Write `newest.current = listener` while rendering.",
+          "tradeoff": "This is one line and works here. But React can start a render and throw it away. Then the ref holds a listener for a state that never came onto the page."
+        },
+        {
+          "id": "n9-effect",
+          "title": "Join only for a new channel or a new name",
+          "anchor": {
+            "lineStart": 77,
+            "lineEnd": 77,
+            "snippet": "useLayoutEffect(() => channel.join(name, (text) => newest.current(text)), [channel, name]);"
+          },
+          "why": "The channel gets one small function that never changes for this join. It reads the ref at each event. A new volume needs no new join. React calls the leave function before the next join and when the component goes. This is a layout effect like the one above, so no event comes between the new listener and its new name.",
+          "alternative": "Pass `listener` to `join`, and add it to the list of dependencies.",
+          "tradeoff": "This is correct for a listener that stays the same, for example one from `useCallback`. With an arrow function in the component, it joins again after every render."
+        },
+        {
+          "id": "n10-send",
+          "title": "Give out the send of the channel",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 82,
+            "snippet": "return useChannel().send;"
+          },
+          "why": "The component gets the same function in every render. So it can stand in a list of dependencies, and no effect runs again because of it.",
+          "alternative": "Return a new arrow function that calls `channel.send`.",
+          "tradeoff": "This also works when the channel is a class with `this`. But the function is new in every render, unless `useCallback` keeps it."
+        }
+      ]
+    }
+  }
+}

@@ -30,6 +30,8 @@ const CHECKED_DEC_24 = '2026-12-24';
 const CHECKED_DEC_25 = '2026-12-25';
 const CHECKED_DEC_27 = '2026-12-27';
 const CHECKED_DEC_29 = '2026-12-29';
+const CHECKED_DEC_30 = '2026-12-30';
+const CHECKED_DEC_31 = '2026-12-31';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -72,36 +74,36 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
   amazon: [
     {
       label: 'Front End Engineer interview prep',
-      url: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+      url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
       covers:
         'An online assessment (90-minute coding, 20-minute system design scenarios and a work-style survey), a 60-minute phone screen split between Leadership Principles and front-end coding, and a loop of four 55-minute interviews with at least one front-end system design question.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Front End Engineer interview prep for students',
-      url: 'https://amazon.jobs/content/en/how-we-hire/university/front-end-engineer',
+      url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/front-end-engineer',
       covers:
         'The intern and new-graduate rounds, the technical topics (logical and maintainable code, data structures and algorithms, JavaScript, CSS, HTML) and the behavioural format with the STAR method.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Interviewing at Amazon',
-      url: 'https://www.amazon.jobs/content/en/how-we-hire',
+      url: 'https://atoz.amazon/en-us/jobs/hiring-process',
       covers: 'The hub for every role-specific preparation page, remote interview setup and accommodations.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Leadership Principles',
-      url: 'https://www.amazon.jobs/content/en/our-workplace/leadership-principles',
+      url: 'https://atoz.amazon/en-us/discover/leadership-principles',
       covers: 'The principles behind the two or three behavioural questions each interviewer typically asks.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Software development interview topics',
-      url: 'https://amazon.jobs/content/en/how-we-hire/interview-prep/software-development-topics',
+      url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-topics',
       covers:
-        'The general technical topic list: data structures, algorithms, object-oriented design, databases, distributed computing, operating systems and internet topics.',
-      checkedAt: CHECKED,
+        'The general technical topic list: data structures, algorithms, object-oriented design, databases, distributed computing, operating systems, internet topics, and machine learning and AI.',
+      checkedAt: CHECKED_DEC_31,
     },
   ],
   google: [
@@ -194,14 +196,14 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://jobs.bytedance.com/en/campus/interview-tips',
       covers:
         'Two to three interviews; technical interviews assess problem solving and computer science fundamentals through coding, algorithm and design skills, with advice to practise on online coding sites, test solutions and think out loud.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Interview tips (TikTok early careers)',
-      url: 'https://careers.tiktok.com/m/campus/interview-tips',
+      url: 'https://lifeattiktok.com/campus/interview-tips',
       covers:
-        'The same early-careers guidance as the ByteDance page, plus a note that some roles and regions invite candidates to an assessment that can take a few hours, sometimes alongside other candidates. A TikTok page; since January 2026 US TikTok hiring runs through a joint venture in which ByteDance holds a minority stake.',
-      checkedAt: CHECKED_OCT_20,
+        'The same early-careers guidance as the ByteDance page, plus a note that some roles and regions invite candidates to an assessment that can take a few hours, sometimes alongside other candidates. A TikTok page; since January 2026 a joint venture in which ByteDance holds a minority stake has overseen the US app.',
+      checkedAt: CHECKED_DEC_31,
     },
   ],
   netflix: [
@@ -300,13 +302,13 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://www.lifeatspotify.com/start-your-journey',
       covers:
         'A video or telephone interview with a recruiter, a second interview with one or two team members, and a final round with several team members, where one interviewer leads and the others shadow.',
-      checkedAt: CHECKED_OCT_20,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Interview FAQ',
       url: 'https://www.lifeatspotify.com/start-your-journey/faq',
       covers: 'Practical questions about the process, including the tools used for technical interviews (CoderPad and Mural).',
-      checkedAt: CHECKED_OCT_20,
+      checkedAt: CHECKED_DEC_31,
     },
   ],
   'booking-com': [
@@ -418,7 +420,7 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://careers.shopee.sg/how-we-hire',
       covers:
         'Shopee\'s five hiring steps: Apply; Getting to Know You (a conversation with a recruiter); Putting Your Skills to the Test (depending on the role, additional tasks or assessments such as a coding, technical or role-specific assessment); Meet the Hiring Manager (questions about experiences, hypothetical scenarios or role-specific cases); and Preparing to Join Us (the offer by phone or email). Its FAQ says the number of rounds varies depending on the role and seniority and that the recruiter shares the details.',
-      checkedAt: CHECKED_OCT_21,
+      checkedAt: CHECKED_DEC_31,
     },
   ],
   anduril: [
@@ -1009,6 +1011,46 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://www.uipath.com/careers',
       covers: 'The four values, and hybrid work: at least two days a week on site, depending on the team',
       checkedAt: CHECKED_DEC_29,
+    },
+  ],
+  'de-shaw': [
+    {
+      label: 'D. E. Shaw India: interviewing',
+      url: 'https://www.deshawindia.com/careers/interviewing',
+      covers: 'The steps of an application in India, with answers for applicants',
+      checkedAt: CHECKED_DEC_30,
+    },
+    {
+      label: 'D. E. Shaw India: interviewing guide (PDF)',
+      url: 'https://www.deshawindia.com/assets/articles/D_E_Shaw_Interviewing_Guide.pdf',
+      covers: 'Interview subjects for each department in India, technology included',
+      checkedAt: CHECKED_DEC_30,
+    },
+    {
+      label: 'Open job: Senior Member, Tech (Comply Tech), frontend',
+      url: 'https://www.deshawindia.com/careers/senior-member-tech-comply-tech-frontend-10991',
+      covers: 'The frontend job that was open in India on 30 December 2026',
+      checkedAt: CHECKED_DEC_30,
+    },
+  ],
+  zscaler: [
+    {
+      label: 'Candidate resource hub',
+      url: 'https://www.zscaler.com/candidate-resource-hub',
+      covers: 'The steps from application to offer, what interviewers look at, help for people with a disability, and the tools.',
+      checkedAt: CHECKED_DEC_30,
+    },
+    {
+      label: 'AI guidelines for candidates',
+      url: 'https://www.zscaler.com/aicandidateguide',
+      covers: 'Where AI is allowed and where it is not, from the application to the homework.',
+      checkedAt: CHECKED_DEC_30,
+    },
+    {
+      label: 'Job advert: Staff Software Engineer - React.js',
+      url: 'https://job-boards.greenhouse.io/zscaler/jobs/5042239007',
+      covers: 'One frontend job in detail: the tools, the tests, and how much writing it expects.',
+      checkedAt: CHECKED_DEC_30,
     },
   ],
 };

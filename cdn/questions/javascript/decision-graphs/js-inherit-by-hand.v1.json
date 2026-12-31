@@ -1,0 +1,139 @@
+{
+  "questionId": "js-inherit-by-hand",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function linkToParent(Child, Parent) {\n  // What an object of Child does not find on Child.prototype, it now finds on Parent.prototype.\n  Object.setPrototypeOf(Child.prototype, Parent.prototype);\n\n  // The same for what stands on the functions themselves.\n  Object.setPrototypeOf(Child, Parent);\n\n  // Needed when Child.prototype is an object that somebody wrote by hand.\n  Object.defineProperty(Child.prototype, 'constructor', {\n    value: Child,\n    writable: true,\n    enumerable: false,\n    configurable: true,\n  });\n}\n\nfunction nameOn(prototype) {\n  // Without this check, a missing constructor would be found one step higher.\n  const isOwn = Object.prototype.hasOwnProperty.call(prototype, 'constructor');\n  const maker = isOwn ? prototype.constructor : undefined;\n  const name = typeof maker === 'function' ? maker.name : '';\n  return typeof name === 'string' && name !== '' ? name : '?';\n}\n\nfunction chainOf(value) {\n  const names = [];\n  if (value === null || value === undefined) {\n    return names;\n  }\n\n  let prototype = Object.getPrototypeOf(value);\n  while (prototype !== null) {\n    names.push(nameOn(prototype));\n    prototype = Object.getPrototypeOf(prototype);\n  }\n  return names;\n}\n\n// The tests take both functions from here.\nconst inheritance = { linkToParent, chainOf };\nexport default inheritance;\n",
+      "nodes": [
+        {
+          "id": "d1-change-the-link",
+          "title": "Change the link and keep the object",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "Object.setPrototypeOf(Child.prototype, Parent.prototype);"
+          },
+          "why": "All methods of the child stay where they are. Objects and variables that already use this prototype see the change too.",
+          "alternative": "Make a new object whose parent is Parent.prototype, and move everything into it, as approach 2 does.",
+          "tradeoff": "The link of a prototype never changes. But methods, getters and symbols have to move, and older objects keep the old prototype."
+        },
+        {
+          "id": "d2-link-the-functions",
+          "title": "Link the functions too",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "Object.setPrototypeOf(Child, Parent);"
+          },
+          "why": "A property such as maxDays is on the function and not on its prototype, so it needs a link of its own. extends does this for a class as well.",
+          "alternative": "Copy the properties with Object.assign(Child, Parent).",
+          "tradeoff": "The copy does not follow a later change, and it writes over properties that the child already has."
+        },
+        {
+          "id": "d3-describe-constructor",
+          "title": "Describe constructor completely",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "Object.defineProperty(Child.prototype, 'constructor', {"
+          },
+          "why": "The result is the same for every child: the right function, hidden from for...in, and open for changes, as in a class.",
+          "alternative": "Child.prototype.constructor = Child",
+          "tradeoff": "It is one short line, and it is enough for a normal function. On a prototype that was written by hand, constructor becomes visible, or it stays visible."
+        },
+        {
+          "id": "d4-only-an-own-constructor",
+          "title": "Ask only for an own constructor",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "Object.prototype.hasOwnProperty.call(prototype, 'constructor')"
+          },
+          "why": "A normal read goes on to the next prototype when the property is missing. The name one step higher would then be there twice.",
+          "alternative": "Object.hasOwn(prototype, 'constructor')",
+          "tradeoff": "It does the same and is easier to read. It came with ES2022, so older browsers do not have it."
+        },
+        {
+          "id": "d5-begin-one-step-above",
+          "title": "Begin one step above the value",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "let prototype = Object.getPrototypeOf(value);"
+          },
+          "why": "The value is never asked for its constructor, so its own data cannot change the result. Strings and numbers need no extra code.",
+          "alternative": "Begin with value.constructor.",
+          "tradeoff": "It is right for many objects, but it fails when the value has a property with this name."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function linkToParent(Child, Parent) {\n  // A descriptor describes a property and runs no getter, so a getter stays a getter.\n  const descriptors = {\n    ...Object.getOwnPropertyDescriptors(Child.prototype),\n    constructor: { value: Child, writable: true, enumerable: false, configurable: true },\n  };\n\n  // A new object: its parent is Parent.prototype, and it has everything that Child.prototype had.\n  Child.prototype = Object.create(Parent.prototype, descriptors);\n\n  // The function itself cannot be replaced, so its link has to change.\n  Object.setPrototypeOf(Child, Parent);\n}\n\nfunction nameOn(prototype) {\n  // Without this check, a missing constructor would be found one step higher.\n  const isOwn = Object.prototype.hasOwnProperty.call(prototype, 'constructor');\n  const maker = isOwn ? prototype.constructor : undefined;\n  const name = typeof maker === 'function' ? maker.name : '';\n  return typeof name === 'string' && name !== '' ? name : '?';\n}\n\nfunction chainOf(value) {\n  // The names above a prototype are found in the same way as the names above any other value.\n  const prototype = value === null || value === undefined ? null : Object.getPrototypeOf(value);\n  return prototype === null ? [] : [nameOn(prototype), ...chainOf(prototype)];\n}\n\n// The tests take both functions from here.\nconst inheritance = { linkToParent, chainOf };\nexport default inheritance;\n",
+      "nodes": [
+        {
+          "id": "d1-describe-and-do-not-read",
+          "title": "Take descriptions, not values",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "...Object.getOwnPropertyDescriptors(Child.prototype),"
+          },
+          "why": "A description holds the getter itself and says whether a property is hidden. No getter runs, and symbols are included.",
+          "alternative": "Object.assign(newPrototype, Child.prototype)",
+          "tradeoff": "It is shorter and works for plain methods. Visible getters turn into values, and hidden properties get lost."
+        },
+        {
+          "id": "d2-write-over-constructor",
+          "title": "Put constructor last",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "constructor: { value: Child"
+          },
+          "why": "The constructor on the old prototype can be right, visible or missing. After this line, all three cases are the same.",
+          "alternative": "Make the new object first and call Object.defineProperty afterwards.",
+          "tradeoff": "It gives the same result with one more step."
+        },
+        {
+          "id": "d3-a-new-object",
+          "title": "Make the object with its link",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "Child.prototype = Object.create(Parent.prototype, descriptors);"
+          },
+          "why": "The link is right from the beginning and never changes. The prototype needs no Object.setPrototypeOf.",
+          "alternative": "Child.prototype = new Parent()",
+          "tradeoff": "It also sets the link, but it runs the parent, and the data of the parent ends up on the prototype."
+        },
+        {
+          "id": "d4-the-function-stays",
+          "title": "Change the link of the function",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "Object.setPrototypeOf(Child, Parent);"
+          },
+          "why": "The program already uses this function, so it cannot be swapped for a new one.",
+          "alternative": "Leave this link out, as many old helpers do.",
+          "tradeoff": "All methods work without it. But properties on the parent function are then missing on the child."
+        },
+        {
+          "id": "d5-the-chain-of-the-prototype",
+          "title": "Let the function call itself",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "return prototype === null ? []"
+          },
+          "why": "The rest of the chain is the chain of the prototype, so the same rule is right for every step.",
+          "alternative": "A loop with a variable, as in approach 1.",
+          "tradeoff": "The loop makes one array and no extra copies. The recursion says the rule in one line."
+        }
+      ]
+    }
+  }
+}

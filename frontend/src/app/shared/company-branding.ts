@@ -310,6 +310,17 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'UiPath',
     monogram: 'U',
   },
+  'de-shaw': {
+    slug: 'de-shaw',
+    label: 'D. E. Shaw',
+    monogram: 'D',
+  },
+  zscaler: {
+    slug: 'zscaler',
+    label: 'Zscaler',
+    logoUrl: `${COMPANY_LOGO_BASE}/zscaler.svg`,
+    monogram: 'Z',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

@@ -1,0 +1,35 @@
+/* The colours come from the component: the picture has a palette of its own, and its drawing uses the same one. */
+:host {
+  --stage-text: var(--stage-ink);
+  --stage-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  display: block;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--stage-morning);
+  color: var(--stage-text);
+  font: 17px/1.6 var(--uf-font-body);
+}
+
+:host(.night) {
+  --stage-text: var(--stage-night-ink);
+}
+
+:host(.band) {
+  background: none;
+  opacity: 0;
+  transition: opacity var(--uf-motion-slow) ease;
+}
+
+:host(.band.on) {
+  opacity: 1;
+}
+
+.words {
+  display: contents;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.band) {
+    transition: none;
+  }
+}

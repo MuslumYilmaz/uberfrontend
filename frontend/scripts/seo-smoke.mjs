@@ -205,9 +205,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'ServiceNow',
     route: '/companies/servicenow/preview',
-    title: 'ServiceNow Frontend Interview Questions: 35 Reported + Prep Guide',
+    title: 'ServiceNow Frontend Interview Questions: 39 Reported + Prep Guide',
     description:
-      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 35 reported questions.',
+      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 39 reported questions.',
     h1: 'ServiceNow Frontend Interview Questions',
     kicker: 'Public ServiceNow prep guide',
     headings: [
@@ -1066,6 +1066,58 @@ const AUTHORED_GUIDE_SMOKE = [
     ],
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl: 'https://leetcode.com/discuss/post/7576808/',
+  },
+  {
+    label: 'D. E. Shaw',
+    route: '/companies/de-shaw/preview',
+    title: 'D. E. Shaw Frontend Interview Questions: 23 Reported + Guide',
+    description:
+      'D. E. Shaw frontend interview: the online test with a small React build, the interviews after it, and 23 reported questions with examples.',
+    h1: 'D. E. Shaw Frontend Interview Questions',
+    kicker: 'D. E. Shaw frontend prep guide',
+    headings: [
+      'What to practise for your kind of job',
+      'What we read, and how much of it',
+      'questions candidates reported',
+      'A 7-day D. E. Shaw frontend interview preparation plan',
+      'D. E. Shaw frontend interview FAQ',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'These questions come from people who had an interview at D',
+    resources: [
+      '/javascript/coding/js-debounce',
+      '/javascript/coding/js-take-latest',
+      '/react/trivia/react-keys-in-lists',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8595314/',
+  },
+  {
+    label: 'Zscaler',
+    route: '/companies/zscaler/preview',
+    title: 'Zscaler Frontend Interview Questions: 26 Reported + Guide',
+    description:
+      'Zscaler frontend interview guide: a Promise by hand, 15 minutes on prototypes, a hook to finish, and 26 reported questions.',
+    h1: 'Zscaler Frontend Interview Questions',
+    kicker: 'Zscaler frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and where people interviewed',
+      'questions candidates reported',
+      'A 7-day Zscaler frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Zscaler reported these questions',
+    resources: [
+      '/javascript/trivia/js-this-keyword',
+      '/javascript/trivia/js-event-delegation',
+      '/javascript/trivia/js-typescript-interface-vs-type',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://medium.com/p/df8bd862aaf3',
   },
   {
     label: 'Notion',
@@ -2372,7 +2424,7 @@ try {
       label: 'Amazon',
       route: '/companies/amazon/preview',
       heading: 'Official preparation pages from Amazon',
-      link: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+      link: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
     },
     {
       label: 'Google',

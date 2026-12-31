@@ -88,7 +88,7 @@ You do not get faster code, and you do not get proof that the logic is right. A 
 | What does the browser run? | Your code | Your code without the types |
 | What does it cost? | Nothing to set up | A build or check step, types to write and errors to read |
 
-How JavaScript itself treats types while it runs is a question of its own: [static or dynamic typing](/javascript/trivia/js-static-vs-dynamic-typing).
+Two pages go further: [TypeScript and JavaScript compared](/javascript/trivia/js-typescript-vs-javascript), and how JavaScript itself treats types while it runs, [static or dynamic typing](/javascript/trivia/js-static-vs-dynamic-typing).
 
 ## The types are gone when the code runs
 

@@ -1,0 +1,85 @@
+<dialog
+  #dialog
+  class="view"
+  [attr.aria-label]="'The answer in ' + scenes().length + ' scenes'"
+  tabindex="-1"
+  data-testid="story-dialog"
+  (cancel)="onCancel($event)"
+  (close)="onClose()">
+  <header class="view__bar">
+    <span class="view__title">{{ title() }}</span>
+    <span class="view__place" data-testid="story-place">{{ sceneNumber() ? 'Scene ' + sceneNumber() + ' of ' + scenes().length : scenes().length + ' scenes' }}</span>
+    <ng-content />
+    <i #line class="view__line"></i>
+  </header>
+
+  <div #track class="track">
+    <app-story-frame #frame class="stage" [story]="story()">
+      <div class="panel">
+        <div #hero class="hero">
+          <p class="hero__part">The answer in {{ scenes().length }} scenes</p>
+          <h2>{{ story().heading ?? title() }}</h2>
+          <p class="hero__text">{{ story().intro }}</p>
+          <p class="hero__hint">
+            Scroll to start
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" /></svg>
+          </p>
+        </div>
+
+        <ol class="captions">
+          @for (scene of scenes(); track scene.part) {
+            <li #caption [attr.inert]="$last && !tryOut() ? '' : null">
+              <p class="captions__part">{{ scene.part }}</p>
+              <h3>{{ scene.title }}</h3>
+              <p class="captions__text">{{ textOf($index + 1) }}</p>
+              @if (scene.code) {
+                <p class="code">{{ scene.code }}</p>
+              }
+              @if (scene.outcomes) {
+                <p class="code code--rows">
+                  @for (line of scene.outcomes; track line.code) {
+                    <span>{{ line.code }}<em #result [class.first]="$first">{{ line.result }}</em></span>
+                  }
+                </p>
+              }
+              @if (scene.owners) {
+                <dl class="owners" [class.owners--many]="scene.owners.length > 4">
+                  @for (owner of scene.owners; track owner.part) {
+                    <div>
+                      <dt>{{ owner.part }}</dt>
+                      <dd>{{ owner.job }}</dd>
+                    </div>
+                  }
+                </dl>
+              }
+              @if (frame.stage.controlsOf($index + 1); as controls) {
+                <ng-container [appStoryTemplate]="controls" />
+              }
+              @if ($last) {
+                <button type="button" class="read" (click)="readAnswer.emit()">
+                  {{ nextStep() }}
+                  <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" /></svg>
+                </button>
+              }
+            </li>
+          }
+        </ol>
+
+        <div class="side">
+          <ng-container [appStoryTemplate]="frame.stage.state()" />
+
+          <nav class="places" aria-label="Parts of the story">
+            <button type="button" aria-label="Start" [attr.aria-current]="sceneNumber() === 0 ? 'true' : null" (click)="scrollToScene(0)"><i></i></button>
+            @for (scene of scenes(); track scene.part) {
+              <button
+                type="button"
+                [attr.aria-label]="scene.part + ': ' + scene.title"
+                [attr.aria-current]="sceneNumber() === $index + 1 ? 'true' : null"
+                (click)="scrollToScene($index + 1)"><i></i></button>
+            }
+          </nav>
+        </div>
+      </div>
+    </app-story-frame>
+  </div>
+</dialog>

@@ -12,3 +12,16 @@ code {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+
+code.is-block {
+  display: block;
+  margin-block: var(--uf-space-2);
+  box-sizing: border-box;
+  /* A long line scrolls inside the block and never widens the page. */
+  width: 0;
+  min-width: 100%;
+  padding: var(--uf-space-2) var(--uf-space-3);
+  font-size: 0.875em;
+  white-space: pre;
+  overflow-x: auto;
+}

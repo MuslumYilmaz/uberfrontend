@@ -1,0 +1,143 @@
+/* What every stage stands on. The frame around it has the size and the colours. */
+:host {
+  display: contents;
+}
+
+:host button:focus-visible {
+  outline: 3px solid var(--stage-text);
+  outline-offset: 3px;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The page on the glass of the window. The scene sizes it and turns it with the camera. */
+.glass {
+  --stage-text: var(--stage-dark);
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 0 0 var(--glass-frame) var(--glass-paint, var(--stage-paper)),
+    0 26px 60px color-mix(in srgb, var(--stage-shade) 28%, transparent);
+  color: var(--stage-text);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* Covers the thin line where the glass and its frame meet. */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--glass-paint, var(--stage-paper));
+  border-radius: calc(var(--glass-radius) + 1px);
+}
+
+.glass__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: var(--glass-bar);
+  padding: 0 14px;
+  border-radius: var(--glass-radius) var(--glass-radius) 0 0;
+  background: var(--glass-paint, var(--stage-paper));
+}
+
+.glass__bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--stage-red);
+}
+
+.glass__bar i:nth-child(2) {
+  background: var(--stage-amber);
+}
+
+.glass__bar i:nth-child(3) {
+  background: var(--stage-green);
+}
+
+.glass__bar span {
+  margin-left: 10px;
+  padding: 0 1.2em;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--stage-shade) 10%, transparent);
+  font: 700 clamp(9px, calc(var(--glass-bar) * .46), 13px)/calc(var(--glass-bar) - 6px) var(--uf-font-body);
+}
+
+.pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 30px;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--stage-shade) 35%, transparent));
+  visibility: hidden;
+}
+
+/* Small names that follow things in the room. */
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.label--code,
+.label--note {
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--stage-dark);
+  color: var(--stage-white);
+  font: 600 clamp(13.5px, .95vw, 20px)/1.25 var(--stage-mono);
+}
+
+.label--note {
+  background: var(--stage-paper);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--stage-shade) 22%, transparent);
+  color: var(--stage-dark);
+  font-family: var(--uf-font-body);
+  font-weight: 700;
+}
+
+.label--part {
+  color: var(--stage-white);
+  font: 700 clamp(14px, 1.3vw, 21px)/1.2 var(--uf-font-heading);
+}
+
+.label--speech {
+  padding: 9px 16px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--stage-paper);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--stage-shade) 30%, transparent);
+  color: var(--stage-dark);
+  font: 700 16px/1.25 var(--uf-font-body);
+}
+
+:host-context(.band) .label {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+/* The words stand under the picture, for phones and tablets. */
+:host-context(.slim) .label--part {
+  font-size: clamp(14px, 2.5vw, 20px);
+}

@@ -129,7 +129,9 @@ const THRESHOLDS = {
   // and Cisco brought /coding to 1,132,372 bytes; 1_145_000 leaves room for about 4 more cards.
   // Raised from 1_145_000 on 2026-12-29: the eight coding tasks written for reported questions at UiPath, Okta and EPAM
   // brought /coding to 1,157,880 bytes; 1_170_000 leaves room for about 4 more cards.
-  codingHtmlBytes: 1_170_000,
+  // Raised from 1_170_000 on 2026-12-30: the five coding tasks written for reported questions at D. E. Shaw and Zscaler
+  // brought /coding to 1,172,704 bytes; 1_185_000 leaves room for about 4 more cards.
+  codingHtmlBytes: 1_185_000,
   // Raised from 80_000_000 on 2026-12-05: the same waves, two trivia pages of theirs and the OAuth token storage page
   // brought the prerendered HTML to 81,322,399 bytes; a free coding page adds 100 to 120 KB, a locked one about 50 KB.
   // Raised from 82_000_000 on 2026-12-09: three long free trivia pages (Prism in Angular SSR, mocked API vs contract
@@ -160,7 +162,10 @@ const THRESHOLDS = {
   // Raised from 100_000_000 on 2026-12-29: the EPAM, Okta and UiPath guides (353,496, 278,046 and 291,989 bytes) and
   // their eighteen new library pages (2,752,178 bytes) brought the total to 103,683,755 bytes. 104_500_000 leaves room
   // for one more guide with a few pages.
-  totalHtmlBytes: 104_500_000,
+  // Raised from 104_500_000 on 2026-12-30: the D. E. Shaw and Zscaler guides (302,303 and 311,691 bytes) and their ten
+  // new library pages (1,644,286 bytes) brought the total to 106,568,359 bytes. 107_000_000 leaves room for one more
+  // guide with a few pages.
+  totalHtmlBytes: 107_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

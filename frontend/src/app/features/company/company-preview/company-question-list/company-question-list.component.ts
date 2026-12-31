@@ -35,7 +35,7 @@ import { isNewQuestion, type QuestionListRow, type QuestionListSummary } from '.
 import { describeReporter } from '../../../../shared/company-previews/company-source-reporter';
 import { companyBrandFor } from '../../../../shared/company-branding';
 import { FaButtonComponent } from '../../../../shared/ui/button/fa-button.component';
-import { InlineCodeComponent } from '../../../../shared/ui/inline-code/inline-code.component';
+import { InlineCodeComponent, stripInlineMarkup } from '../../../../shared/ui/inline-code/inline-code.component';
 import type { CompanyGuideFeatures } from '../company-guide-features';
 import { QUESTION_GROUPS, reportedYearsLine, type QuestionAudience } from '../company-question-groups';
 
@@ -414,6 +414,9 @@ export class CompanyQuestionListComponent {
     const practised = this.practised();
     return !!practised && this.viewer() !== 'guest' && !!row.question.practice && practised.has(practiceTaskId(row.question.practice.path));
   }
+
+  /** The blurred line of a locked row is plain text, so it goes without the marks of code. */
+  readonly plainText = stripInlineMarkup;
 
   rowId(row: Row): string {
     return `${this.slug()}-question-${row.question.id}`;

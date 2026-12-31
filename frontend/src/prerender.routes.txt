@@ -104,6 +104,7 @@
 /companies/coinbase/preview
 /companies/crowdstrike/preview
 /companies/datadog/preview
+/companies/de-shaw/preview
 /companies/deel/preview
 /companies/disney/preview
 /companies/doordash/preview
@@ -137,6 +138,7 @@
 /companies/waymo/preview
 /companies/xai/preview
 /companies/zalando/preview
+/companies/zscaler/preview
 /css/coding/css-box-model-margin-padding-border
 /css/coding/css-center-div-unknown-size
 /css/coding/css-flexbox-navbar
@@ -163,6 +165,7 @@
 /css/trivia/css-grid-vs-flexbox
 /css/trivia/css-hardware-acceleration
 /css/trivia/css-inline-internal-external
+/css/trivia/css-justify-content-vs-align-items
 /css/trivia/css-make-element-responsive
 /css/trivia/css-margin-property
 /css/trivia/css-margin-vs-padding
@@ -286,6 +289,7 @@
 /javascript/coding/js-capitalize-words
 /javascript/coding/js-card-transaction-validation
 /javascript/coding/js-chainable-ride-queue
+/javascript/coding/js-cheapest-level-and-no-two-adjacent
 /javascript/coding/js-circular-linked-list
 /javascript/coding/js-closing-order-and-rest-days
 /javascript/coding/js-color-contrast-ratio
@@ -352,6 +356,7 @@
 /javascript/coding/js-implement-instanceof
 /javascript/coding/js-implement-new
 /javascript/coding/js-includes-and-array-callbacks
+/javascript/coding/js-inherit-by-hand
 /javascript/coding/js-interval-toolkit
 /javascript/coding/js-is-object-empty
 /javascript/coding/js-islands-as-land-is-added
@@ -411,6 +416,7 @@
 /javascript/coding/js-roman-numerals-and-number-words
 /javascript/coding/js-run-length-compression
 /javascript/coding/js-run-with-perf-budget
+/javascript/coding/js-running-balance-and-calm-windows
 /javascript/coding/js-safe-json-parse
 /javascript/coding/js-sanitize-href-url
 /javascript/coding/js-search-tree-warm-ups
@@ -546,6 +552,7 @@
 /javascript/trivia/js-page-iframe-communication
 /javascript/trivia/js-passing-by-value-and-by-reference
 /javascript/trivia/js-performance-profiling-workflow
+/javascript/trivia/js-polyfill-vs-transpiler
 /javascript/trivia/js-prevent-form-submission
 /javascript/trivia/js-promise-combinators-all-allsettled-race-any
 /javascript/trivia/js-promises-async-await
@@ -573,6 +580,7 @@
 /javascript/trivia/js-typescript-generics
 /javascript/trivia/js-typescript-interface-vs-type
 /javascript/trivia/js-typescript-utility-types
+/javascript/trivia/js-typescript-vs-javascript
 /javascript/trivia/js-undefined-vs-not-defined
 /javascript/trivia/js-unit-vs-integration-testing
 /javascript/trivia/js-use-strict-describe
@@ -590,6 +598,7 @@
 /javascript/trivia/prompt-engineering-frontend
 /javascript/trivia/sse-vs-websocket-real-time
 /javascript/trivia/web-app-several-languages
+/javascript/trivia/web-mobile-friendly-website
 /javascript/trivia/web-performance-optimize-load-time
 /javascript/trivia/web-single-sign-on
 /javascript/trivia/web-take-over-legacy-app
@@ -632,6 +641,7 @@
 /react/coding/react-dynamic-counter-buttons
 /react/coding/react-dynamic-table
 /react/coding/react-endpoint-slider-comments-votes
+/react/coding/react-event-channel-hook
 /react/coding/react-event-log-design-spec
 /react/coding/react-feature-flag-component
 /react/coding/react-feed-card-grid
@@ -677,6 +687,7 @@
 /react/coding/react-poll-percentages
 /react/coding/react-progress-bar-thresholds
 /react/coding/react-rest-and-graphql-list
+/react/coding/react-reusable-form-hook
 /react/coding/react-role-aware-routes
 /react/coding/react-schema-form-submit
 /react/coding/react-seat-picker
@@ -715,6 +726,7 @@
 /react/trivia/react-context-performance-issues
 /react/trivia/react-controlled-vs-uncontrolled
 /react/trivia/react-core-problem-and-non-goals
+/react/trivia/react-custom-hooks
 /react/trivia/react-default-vs-named-exports-runtime-break
 /react/trivia/react-derived-state-anti-pattern
 /react/trivia/react-diffing-algorithm

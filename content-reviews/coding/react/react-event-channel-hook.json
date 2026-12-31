@@ -1,0 +1,56 @@
+{
+  "id": "react-event-channel-hook",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "a0e4aeadc596126c1d64a050d8cb94a279243fa4d9b6649e6a74a484c86e81d6",
+  "pageHash": "8d38e3381a58ed5020c854505181092512cf613988b7e036f6f64c821a65cab5",
+  "checksHash": "06eac6d320c934d560cd380a2f7230778572410771e4f0f9899f5cecdc69dbad",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Four wrong solutions pass. Two do not join again after the extra clean-up of StrictMode (a4-4, a4-9). The checks run the production version of React, which has no extra clean-up, and the page says that the preview cannot show it. One gives a function its old place back when it returns (a4-6), but the given files always bring a new function. One has a queue for each event name (a4-10), and no given listener sends an event with another name during a delivery.",
+    "B4": "Two sentences on the page are not read by a check: the work under StrictMode (a4-4, a4-9), and the order of waiting events with different names (a4-10). The page says openly that the preview cannot show the first one. The order is checked with several waiting events of one name."
+  }
+}

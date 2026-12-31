@@ -1,0 +1,160 @@
+{
+  "contentId": "web-mobile-friendly-website",
+  "tech": "javascript",
+  "query": "mobile friendly website",
+  "reviewedAt": "2026-12-30",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true
+  },
+  "competitors": [
+    {
+      "label": "GreatFrontEnd: Responsive versus mobile-first strategy",
+      "url": "https://www.greatfrontend.com/questions/quiz/can-you-explain-the-difference-between-coding-a-website-to-be-responsive-versus-using-a-mobile-first-strategy",
+      "category": "interview_prep",
+      "selectionReason": "The closest question on GreatFrontEnd, found with a search limited to its site on 2026-12-30. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "GreatFrontEnd is exact on the difference between the goal and the way to it. It also says that mobile first is not faster by itself, and that desktop first can be right for an existing product. So followUpConfusion stays a tie. The excerpts stay with layout and breakpoints, though. Our page takes one page through five steps, says what each one costs, and shows by a run what a phone loads with either order of the rules.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Here, 7 of 10 visits come from a phone. But only 2 of 100 phone visits end with a reservation.",
+          "First what stops people, then what annoys them."
+        ],
+        "actionableExamples": [
+          "A column of `1fr` does not get narrower than its content.",
+          "This phone has three real pixels side by side for each CSS pixel, and 328 × 3 is 984."
+        ]
+      },
+      "theirStrengths": [
+        "Separates responsive design as the goal from mobile first as one way to reach it.",
+        "Corrects the common belief that mobile first makes a page faster.",
+        "Says when desktop first is a sensible choice."
+      ],
+      "theirGaps": [
+        "The excerpts name no field, keyboard or bar of a phone.",
+        "They give no order for a team with little time."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names an existing desktop product that is adapted bit by bit, without a worked case in the excerpts."
+        ],
+        "actionableExamples": [
+          "Base styles first, then min-width rules, with breakpoints where the content stops fitting."
+        ],
+        "followUpConfusion": [
+          "Answers whether mobile first is the same as responsive, and whether it is faster."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a line on when desktop first is the better start, since GreatFrontEnd names an existing product as such a case."
+        ]
+      }
+    },
+    {
+      "label": "MDN: Mobile accessibility",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/Mobile",
+      "category": "canonical_docs",
+      "selectionReason": "The guide of MDN on what people on phones need, together with its checklist. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "MDN covers more on accessibility than our page: pointer events that can be cancelled, menus behind a button, and screen readers on phones. So actionableExamples stays a tie. The excerpts give one piece of advice after the other, though. Our page puts them into an order for one day, and answers the questions that a manager asks next.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Many open it on the way there: in the sun, with one free hand and a weak connection.",
+          "In step 5, ask somebody who does not know the page to make a reservation, and say nothing."
+        ],
+        "followUpConfusion": [
+          "Without one, borrow an iPhone and use the page on it.",
+          "If laptops go up as much, it was probably the weather."
+        ]
+      },
+      "theirStrengths": [
+        "Says that touch targets must be large enough, and that zoom must stay on.",
+        "Warns against running code when the finger goes down, because people cannot take the tap back.",
+        "Explains how to test with the device modes of Chrome and Firefox."
+      ],
+      "theirGaps": [
+        "The excerpts do not say which point comes first when time is short.",
+        "They do not compare a website with a PWA or a native app."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of users with motor problems and of high-resolution screens in general. The excerpts describe no single site."
+        ],
+        "actionableExamples": [
+          "A checklist with targets, pointer events, zoom and menus."
+        ],
+        "followUpConfusion": [
+          "Answers why zoom should not be switched off."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a line on menus behind a button and on taps that can be cancelled, since the checklist of MDN has both."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "BrowserStack: How to make your HTML pages mobile responsive",
+      "url": "https://www.browserstack.com/guide/how-to-make-website-mobile-friendly",
+      "category": "tutorial_reference",
+      "selectionReason": "A step-by-step guide that a search for the words \"make website mobile friendly\" returns. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its steps are the usual ones and in a sensible order: viewport line, flexible layout, pictures, media queries, targets, real devices. The excerpts show no page before and after. Our page shows both with their sizes, names the trap in which a table makes the page wide again, and says what the device mode leaves out.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The visitor statistics show a part of it: system, browser and size of the screen."
+        ],
+        "actionableExamples": [
+          "Then we left out one part at a time:",
+          "The whole page, and most of it tiny"
+        ],
+        "followUpConfusion": [
+          "Does a phone load less with mobile first? Not because of the order.",
+          "In Chromium set up as a phone, `100vh` and `100dvh` were both 740 px."
+        ]
+      },
+      "theirStrengths": [
+        "Covers the whole way from the first line of HTML to a test on real devices.",
+        "Asks for a new look at menus and pop-ups on small screens."
+      ],
+      "theirGaps": [
+        "The excerpts name no price for any step.",
+        "They do not mention the keyboard, the size of text in fields or the bars of the phone."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "General advice for websites with menus, sidebars and pop-ups. The excerpts describe no visitors."
+        ],
+        "actionableExamples": [
+          "A numbered list of steps. The excerpts show no result of a step."
+        ],
+        "followUpConfusion": [
+          "Says that real devices find problems which a simulation does not, without naming which ones."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

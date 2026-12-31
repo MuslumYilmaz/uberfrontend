@@ -1,0 +1,141 @@
+:host {
+  display: block;
+  margin: 0 0 var(--uf-space-5);
+}
+
+.band {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  align-items: center;
+  min-height: 304px;
+  overflow: hidden;
+  overflow: clip;
+  border: 1px solid color-mix(in srgb, var(--uf-accent) 38%, var(--uf-border-subtle));
+  border-radius: var(--uf-radius-16);
+  background: var(--uf-surface);
+  box-shadow: var(--uf-shadow-sm);
+}
+
+.band__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--evening-wall);
+}
+
+.band__text {
+  width: clamp(300px, 41%, 480px);
+  padding: clamp(18px, 3vw, 28px);
+  padding-right: 0;
+}
+
+.band__eyebrow {
+  margin: 0 0 var(--uf-space-1);
+  color: var(--uf-accent);
+  font-size: var(--uf-meta-size);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.band h2 {
+  margin: 0;
+  color: var(--uf-text-primary);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.band__copy {
+  margin: 10px 0 18px;
+  color: color-mix(in srgb, var(--uf-text-primary) 90%, transparent);
+  font-size: var(--uf-reading-size);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.band__open svg {
+  width: 11px;
+  height: 13px;
+  fill: currentColor;
+}
+
+/* The picture opens the story too. */
+.band__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* A transform would shrink that area to the button in the middle of a click. */
+.band__open:active {
+  transform: none;
+}
+
+.band__open:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--uf-text-primary);
+}
+
+.close {
+  flex: none;
+  font-size: 13px;
+}
+
+.close svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.status {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--uf-space-3);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: var(--uf-space-3) var(--uf-space-4);
+  border: 1px solid var(--uf-border-strong);
+  border-radius: var(--uf-radius-12);
+  background: var(--uf-surface-alt);
+  box-shadow: var(--uf-shadow-md);
+  color: var(--uf-text-primary);
+  font-size: var(--uf-reading-size);
+  line-height: 1.45;
+  transform: translateX(-50%);
+}
+
+@container (min-width: 1100px) {
+  .band__text {
+    align-content: center;
+    min-height: 360px;
+  }
+}
+
+@container (max-width: 620px) {
+  .band__scene {
+    position: relative;
+    height: 226px;
+  }
+
+  .band__text {
+    width: auto;
+    padding: 18px;
+  }
+
+  .band h2 {
+    font-size: 22px;
+  }
+}

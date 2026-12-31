@@ -1,0 +1,58 @@
+{
+  "id": "react-reusable-form-hook",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "67cc16189f1e36568b944da6dd51a14e05e9ed210c29238fa62428cffe67bbe5",
+  "pageHash": "34757112674b862346109656561fffacd2fffdd4da4180f2601c4bd99fc36c50",
+  "checksHash": "ee44b9d34d032656deee2216fa9623e114b3a56565ade2e33c3f5cf1e428640a",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three wrong solutions pass. In one the label is not connected to its input, and a label for screen readers hides this (a4-11). In one every label has extra words that screen readers do not get (a4-12). In one a number field that starts at 0 shows nothing (a4-13). The checks find each field by the name that a screen reader gets, and no form of the task has a number field that starts at 0.",
+    "A5": "No number field starts at 0, so only a typed 0 is read (a4-13). The text with spaces around it is tested with one input. Another field in the two forms would make the task longer.",
+    "B4": "The page asks for a label that belongs to its input and has no other words. The checks read this through the name of the input, so a label without a connection passes when the input has a name of its own (a4-11, a4-12).",
+    "C4": "The hint asks for a click on each label, and no check does this. The click is the quickest way to see that a label belongs to its input, and that is what the check with this hint is about."
+  }
+}

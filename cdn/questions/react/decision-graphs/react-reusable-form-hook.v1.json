@@ -1,0 +1,133 @@
+{
+  "questionId": "react-reusable-form-hook",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useId, useState } from 'react';\nimport type { FormEvent } from 'react';\nimport type { FieldValue, FormFieldProps, FormLogic, FormSetup } from './formTypes';\n\ninterface FormState<Values> {\n  values: Values;\n  /** The fields that the focus has left, by name. */\n  leftFields: Readonly<Record<string, boolean>>;\n  /** True after the first send. From then on, all fields show their errors. */\n  wasSent: boolean;\n  isSaving: boolean;\n  saveError: string;\n}\n\nfunction startState<Values>(startValues: Values): FormState<Values> {\n  return { values: startValues, leftFields: {}, wasSent: false, isSaving: false, saveError: '' };\n}\n\n/** The logic of one form: its values, its errors and its saving. */\nexport function useFormLogic<Values extends Record<keyof Values, FieldValue>>(\n  setup: FormSetup<Values>,\n): FormLogic<Values> {\n  const [state, setState] = useState(() => startState(setup.startValues));\n\n  // The errors are not in the state. Every render asks the rules that this render got.\n  const findError = (name: keyof Values) => setup.rules[name]?.(state.values) ?? '';\n\n  async function send(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (state.isSaving) return;\n\n    const wrongFields = (Object.keys(state.values) as (keyof Values)[]).filter(findError);\n    if (wrongFields.length > 0) {\n      setState((old) => ({ ...old, wasSent: true, saveError: '' }));\n      // A form lists its inputs in the order of the page.\n      const inputs = Array.from(event.currentTarget.elements) as HTMLInputElement[];\n      inputs.find((input) => wrongFields.includes(input.name as keyof Values))?.focus();\n      return;\n    }\n\n    setState((old) => ({ ...old, wasSent: true, isSaving: true, saveError: '' }));\n    try {\n      await setup.save(state.values);\n      setState(startState(setup.startValues));\n    } catch (error) {\n      const saveError = error instanceof Error ? error.message : String(error);\n      setState((old) => ({ ...old, isSaving: false, saveError }));\n    }\n  }\n\n  return {\n    field: (name) => ({\n      name,\n      value: state.values[name],\n      error: state.wasSent || state.leftFields[name] ? findError(name) : '',\n      change: (value) => setState((old) => ({ ...old, values: { ...old.values, [name]: value } })),\n      leave: () => setState((old) => ({ ...old, leftFields: { ...old.leftFields, [name]: true } })),\n    }),\n    send,\n    // While a save is running, its answer decides what comes next.\n    startOver: () => setState((old) => (old.isSaving ? old : startState(setup.startValues))),\n    isSaving: state.isSaving,\n    saveError: state.saveError,\n  };\n}\n\n/** One field on the page: its label, its input and its error text. */\nexport function FormField({ label, type, field }: FormFieldProps) {\n  const { name, value, error, change, leave } = field;\n  const id = useId();\n  const errorId = `${id}-error`;\n\n  return (\n    <div className=\"form-field\">\n      <label htmlFor={id}>{label}</label>\n      <input\n        id={id}\n        name={name}\n        type={type}\n        {...(typeof value === 'boolean' ? { checked: value } : { value: value ?? '' })}\n        aria-invalid={error !== ''}\n        aria-describedby={error ? errorId : undefined}\n        onChange={(event) => change(readValue(event.target))}\n        onBlur={leave}\n      />\n      {error && (\n        <p id={errorId} className=\"error\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n}\n\nfunction readValue(input: HTMLInputElement): FieldValue {\n  if (input.type === 'checkbox') return input.checked;\n  if (input.type === 'number') return input.value === '' ? null : Number(input.value);\n  return input.value;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-object",
+          "title": "The whole start of a form is one object",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "return { values: startValues, leftFields: {}, wasSent: false, isSaving: false, saveError: '' };"
+          },
+          "why": "The first render, `startOver` and a save that worked all need the same thing: a form as it is at the start. With one object, nobody can forget a part of it.",
+          "alternative": "Five calls of `useState`, one for each value.",
+          "tradeoff": "Then each update names only what it changes. But a function has to set all five values back. When it forgets one, an old error or an old message stays."
+        },
+        {
+          "id": "n2-find-error",
+          "title": "The errors are worked out and not stored",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "const findError = (name: keyof Values) => setup.rules[name]?.(state.values) ?? '';"
+          },
+          "why": "`setup` is the one from this render, and so are the values. The error is correct after each letter, after a tick in another field and with a new rule.",
+          "alternative": "Test a field in `change`, and store its error in the state.",
+          "tradeoff": "Then a rule that takes long runs less often. But the error of another field stays old, and nobody notices when the rules change."
+        },
+        {
+          "id": "n3-one-save",
+          "title": "The hook stops the second send, and not the button",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "if (state.isSaving) return;"
+          },
+          "why": "The next screen can have another button. In the hook, the rule holds for every screen. The button is not disabled, so it keeps the focus.",
+          "alternative": "Set `disabled` on the button while a save is running.",
+          "tradeoff": "People see at once that they have to wait. But each screen has to think of it, and a keyboard user loses the place on the page."
+        },
+        {
+          "id": "n4-page-order",
+          "title": "The form knows the order of the page",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 37,
+            "snippet": "const inputs = Array.from(event.currentTarget.elements) as HTMLInputElement[];\n      inputs.find((input) => wrongFields.includes(input.name as keyof Values))?.focus();"
+          },
+          "why": "`elements` lists the inputs of this form from top to bottom. The hook only has to find the first one with the name of a wrong field, and it never looks into the other form.",
+          "alternative": "Give the hook a list of the names in the order of the page.",
+          "tradeoff": "Then the hook does not need the element of the form for its search. But somebody moves a field on the screen and forgets the list, and the focus jumps to the wrong place."
+        },
+        {
+          "id": "n5-start-over",
+          "title": "After a save that worked, the hook starts over",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 44,
+            "snippet": "await setup.save(state.values);\n      setState(startState(setup.startValues));"
+          },
+          "why": "The line after the `await` runs only when the save has worked. The values stay on the page until then, so a failed save loses nothing.",
+          "alternative": "Give the screen a function `onSaved`, and let it call `startOver`.",
+          "tradeoff": "Then a screen can also keep the values or go to another page. This is better when the screens differ here. In this task both do the same."
+        },
+        {
+          "id": "n6-newest-state",
+          "title": "After the answer, only two values change",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "setState((old) => ({ ...old, isSaving: false, saveError }));"
+          },
+          "why": "The function gets the newest state. `state` in this function is still the one from the moment of the press, without the letters that came since then.",
+          "alternative": "Write `setState({ ...state, isSaving: false, saveError })`.",
+          "tradeoff": "It is a little shorter and works as long as nobody types during a save. Then it brings the old text back."
+        },
+        {
+          "id": "n7-when-shown",
+          "title": "One line decides whether a field shows its error",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "error: state.wasSent || state.leftFields[name] ? findError(name) : '',"
+          },
+          "why": "The rule can find an error long before the page shows it. This line keeps the two apart: the field gets the text only when the form was sent or the field was left.",
+          "alternative": "After the first send, mark all fields as left.",
+          "tradeoff": "Then `wasSent` is not needed. But the send has to know the names of all fields, and one that comes later is not marked."
+        },
+        {
+          "id": "n8-use-id",
+          "title": "Each field on the page gets its own id",
+          "anchor": {
+            "lineStart": 70,
+            "lineEnd": 70,
+            "snippet": "const id = useId();"
+          },
+          "why": "Both forms have a field `costume`. React gives each `FormField` another id, so a label and an error text always find their own input.",
+          "alternative": "Put the `<input>` inside the `<label>`.",
+          "tradeoff": "Then the label needs no id at all. The error text still needs one, because `aria-describedby` finds it by its id."
+        },
+        {
+          "id": "n9-value-in",
+          "title": "Only null turns into an empty text",
+          "anchor": {
+            "lineStart": 80,
+            "lineEnd": 80,
+            "snippet": "{...(typeof value === 'boolean' ? { checked: value } : { value: value ?? '' })}"
+          },
+          "why": "`??` leaves the number `0` as it is. The number is not turned into a text, so React compares numbers and does not touch a typed `1.0`.",
+          "alternative": "One small component for each type of input.",
+          "tradeoff": "Then nobody has to read the two cases in one line, and a new type gets a new component. For three types that differ in one attribute, it is more code."
+        },
+        {
+          "id": "n10-read-value",
+          "title": "One function turns an input into a value",
+          "anchor": {
+            "lineStart": 95,
+            "lineEnd": 99,
+            "snippet": "function readValue(input: HTMLInputElement): FieldValue {\n  if (input.type === 'checkbox') return input.checked;\n  if (input.type === 'number') return input.value === '' ? null : Number(input.value);\n  return input.value;\n}"
+          },
+          "why": "The hook never sees an input, only a text, a number, a tick or `null`. An empty number field needs its own case, because `Number('')` is `0`.",
+          "alternative": "`input.valueAsNumber` for the number.",
+          "tradeoff": "The browser then does the work. But it gives `NaN` for an empty field, and this needs a case of its own too."
+        }
+      ]
+    }
+  }
+}

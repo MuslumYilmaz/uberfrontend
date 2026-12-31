@@ -37,6 +37,29 @@ it('renders paired ** as strong while keeping ** inside code and unpaired marker
     expect(element.textContent).toBe('Apply right to left; a ** b stays code; 2 ** 3 is **eight');
   });
 
+  it('keeps the lines of code between two lines of three backticks, as a block', () => {
+    const fixture = TestBed.createComponent(InlineCodeComponent);
+    const element: HTMLElement = fixture.nativeElement;
+    const code = 'function half(n) {\n  return `${n / 2}`; // **not** bold, <b>nor</b> HTML\n}';
+    fixture.componentRef.setInput('text', `Use \`half\`:\n\`\`\`\n${code}\n\`\`\``);
+    fixture.detectChanges();
+    const block = element.querySelector<HTMLElement>('code.is-block')!;
+    expect(block.textContent).toBe(code);
+    expect(getComputedStyle(block).display).toBe('block');
+    expect(element.querySelectorAll('code:not(.is-block)').length).toBe(1);
+    // On a narrow screen a long line scrolls inside the block, also by keyboard, and does not widen the page.
+    document.body.append(element);
+    element.style.cssText = 'display: grid; width: 120px';
+    expect(element.scrollWidth).toBeLessThanOrEqual(120);
+    expect(block.scrollWidth).toBeGreaterThan(block.clientWidth);
+    expect(block.tabIndex).toBe(0);
+    expect(element.querySelector('strong, b')).toBeNull();
+    fixture.componentRef.setInput('text', 'Keep ```one line``` literal.');
+    fixture.detectChanges();
+    expect(element.textContent).toBe('Keep ```one line``` literal.');
+    expect(stripInlineMarkup('Use:\n```\nlet a = 1;\n```')).toBe('Use:\nlet a = 1;');
+  });
+
   it('strips only the markup the component renders, so titles that name HTML tags keep them', () => {
     expect(stripInlineMarkup('Fix async race in `fetchWithCache`')).toBe('Fix async race in fetchWithCache');
     expect(stripInlineMarkup('What is the difference between <div> and <span>?'))
