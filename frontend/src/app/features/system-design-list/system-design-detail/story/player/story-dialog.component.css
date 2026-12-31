@@ -370,6 +370,21 @@
   text-underline-offset: 4px;
 }
 
+/* Two columns, so a long list keeps out of the picture. */
+.slim .owners--many {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 7px 16px;
+}
+
+.slim .owners--many dt {
+  font-size: 15px;
+}
+
+.slim .owners--many dd {
+  font-size: 14px;
+}
+
 /* There is little height: a phone with the bars of its browser, or a phone on its side. */
 @media (max-height: 700px) {
   .view {

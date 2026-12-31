@@ -3,7 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../../../core/content/public-editorial-facts';
 import {
   AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, PLATFORM_ID,
-  QueryList, ViewChild, ViewChildren, WritableSignal, computed, effect, inject, signal, viewChild
+  QueryList, ViewChild, ViewChildren, WritableSignal, computed, effect, inject, linkedSignal, signal, viewChild
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
@@ -120,6 +120,7 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
   // screen; the embedded home-page preview keeps every section collapsed.
   private readonly defaultOpenFirstSection = !this.suppressSeo;
   private readonly ngZone = inject(NgZone);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly auth = inject(AuthService);
   private bugReport = inject(BugReportService);
   private onboarding = inject(OnboardingService);
@@ -354,6 +355,11 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
     return entry ? [entry] : [];
   });
   private readonly story = viewChild(StoryComponent);
+  /** When the sign-in ends while the story is open, the page waits with its change until the reader closes the story. */
+  readonly showsLocked = linkedSignal<{ locked: boolean; open: boolean }, boolean>({
+    source: () => ({ locked: this.locked(), open: this.story()?.isOpen() ?? false }),
+    computation: ({ locked, open }, previous) => (open && previous ? previous.value : locked),
+  });
 
   /** Related system design questions based on shared tags (top 4). */
   relatedItems = computed<RelatedItem[]>(() => {
@@ -596,8 +602,16 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
     this.story()?.open(origin, section);
   }
 
+  /** The end of the story leads a locked reader to what Premium adds to it. */
+  showPremiumFromStory(): void {
+    this.trackLockedPathClick('story');
+    const button = this.host.nativeElement.querySelector<HTMLElement>('[lockedPreviewCta], .locked-actions button');
+    button?.scrollIntoView({ block: 'center', behavior: this.preferredScrollBehavior() });
+    button?.focus({ preventScroll: true });
+  }
+
   trackStoryOpened(section: StorySection | null): void {
-    const context = this.engagementContext();
+    const context = this.storyContext();
     if (!context) return;
     this.analytics.track('system_design_story_opened', {
       ...context,
@@ -607,7 +621,7 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
   }
 
   trackStoryClosed(furthestScene: number): void {
-    const context = this.engagementContext();
+    const context = this.storyContext();
     if (!context) return;
     this.analytics.track('system_design_story_closed', { ...context, furthest_scene: furthestScene });
   }
@@ -1103,6 +1117,13 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
     if (!this.isBrowser || !question || this.locked() || this.suppressSeo) return null;
     if (this.contentLoadState() === 'error') return null;
     return { question_id: question.id };
+  }
+
+  /** Unlike the written answer, the story is open to everybody. */
+  private storyContext(): { question_id: string; access_state: 'locked' | 'unlocked' } | null {
+    const question = this.q();
+    if (!this.isBrowser || !question || this.suppressSeo) return null;
+    return { question_id: question.id, access_state: this.locked() ? 'locked' : 'unlocked' };
   }
 
   private resetEngagementState(): void {

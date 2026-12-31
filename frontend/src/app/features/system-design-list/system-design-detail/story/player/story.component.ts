@@ -45,10 +45,12 @@ export class StoryComponent {
   /** It stays the same for as long as the component lives. */
   readonly entry = input.required<StoryEntry>();
   readonly title = input.required<string>();
+  /** The written answer is for members. The story is open to everybody. */
+  readonly locked = input(false);
 
   readonly opened = output<{ readonly section: StorySection | null }>();
   readonly closed = output<{ readonly furthestScene: number }>();
-  /** The reader wants to go on with the written answer. The story is closed by then. */
+  /** The reader wants to go on with the written answer, or to what opens it. The story is closed by then. */
   readonly readAnswer = output<void>();
 
   /** Null until it is loaded. */
@@ -56,6 +58,8 @@ export class StoryComponent {
   protected readonly notice = signal<'loading' | 'failed' | null>(null);
   /** The visit that is on the screen, or on its way there. */
   protected readonly visit = signal<StoryVisit | null>(null);
+  /** The story lies over the page, or is about to. */
+  readonly isOpen = computed(() => this.visit() !== null);
   private readonly leftAt = signal(0);
   protected readonly label = computed(() => {
     const leftAt = this.leftAt();

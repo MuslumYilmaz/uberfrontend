@@ -1,5 +1,6 @@
 :host {
   display: block;
+  margin: 0 0 var(--uf-space-5);
 }
 
 .band {
@@ -9,7 +10,6 @@
   display: grid;
   align-items: center;
   min-height: 304px;
-  margin: 0 0 var(--uf-space-5);
   overflow: hidden;
   overflow: clip;
   border: 1px solid color-mix(in srgb, var(--uf-accent) 38%, var(--uf-border-subtle));

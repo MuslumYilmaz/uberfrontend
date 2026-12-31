@@ -1,7 +1,7 @@
 import { Camera } from './camera';
 import { css } from './colors';
 import { Light } from './light';
-import { Vec3 } from './math';
+import { Point, Vec3 } from './math';
 
 /**
  * The transform that lays an element on the wall, seen by the camera. `corner` is its upper left corner in the room, and
@@ -28,6 +28,15 @@ export function pageTransform(camera: Camera, [x, y, z]: Vec3, scale: number): s
     0, depth,
   ];
   return `matrix3d(${matrix.map((value) => (value / depth).toFixed(7)).join(',')})`;
+}
+
+/** The pixel of such an element behind which the eye sees a point of the room. */
+export function seenThrough(camera: Camera, [x, y, z]: Vec3, scale: number, point: Vec3): Point {
+  const share = (z - camera.z) / (point[2] - camera.z);
+  return [
+    (camera.x + (point[0] - camera.x) * share - x) * scale,
+    (y - camera.y - (point[1] - camera.y) * share) * scale,
+  ];
 }
 
 /** The paint of the window's frame in the light of the room. */

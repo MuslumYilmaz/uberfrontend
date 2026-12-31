@@ -48,6 +48,8 @@ function lockPage(): () => void {
 export class StoryDialogComponent {
   readonly story = input.required<Story>();
   readonly title = input.required<string>();
+  /** What its last button says. */
+  readonly nextStep = input.required<string>();
   /** The moment it opens at. */
   readonly from = input.required<number>();
   /** It plays by itself up to this moment, until the reader takes over. */
@@ -74,8 +76,8 @@ export class StoryDialogComponent {
   private readonly frame = viewChild.required(StoryFrameComponent);
   private readonly hero = viewChild.required<ElementRef<HTMLElement>>('hero');
   private readonly captions = viewChildren<ElementRef<HTMLElement>>('caption');
-  private readonly raceResults = viewChildren<ElementRef<HTMLElement>>('raceResult');
-  private readonly raceTimes = computed(() => this.scenes().flatMap(({ race = [] }) => race.map(({ shown }) => shown)));
+  private readonly results = viewChildren<ElementRef<HTMLElement>>('result');
+  private readonly resultTimes = computed(() => this.scenes().flatMap(({ outcomes = [] }) => outcomes.map(({ shown }) => shown)));
 
   private readonly calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   private readonly loop = new FrameLoop((seconds, elapsed) => this.draw(seconds, elapsed));
@@ -230,8 +232,8 @@ export class StoryDialogComponent {
       const opacity = progress(time, from, from + 0.13) * (1 - progress(time, to - 0.1, to));
       show(caption, opacity, 18 * (1 - smooth(progress(time, from, from + 0.16))));
     });
-    this.raceResults().forEach(({ nativeElement }, i) => {
-      nativeElement.style.opacity = String(0.2 + 0.8 * progress(time, ...this.raceTimes()[i]));
+    this.results().forEach(({ nativeElement }, i) => {
+      nativeElement.style.opacity = String(0.2 + 0.8 * progress(time, ...this.resultTimes()[i]));
     });
 
     const { host } = this.frame();

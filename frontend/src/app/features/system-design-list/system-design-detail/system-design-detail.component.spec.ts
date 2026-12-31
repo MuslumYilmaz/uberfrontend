@@ -1,4 +1,5 @@
 import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
+import { signal } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -1202,7 +1203,7 @@ describe('SystemDesignDetailComponent', () => {
     expect(interviewAvailability.resolve).not.toHaveBeenCalled();
   });
 
-  describe('animated story of the toast guide', () => {
+  describe('animated story of a guide', () => {
     const waysIn = (host: HTMLElement) => Array.from(
       host.querySelectorAll<HTMLElement>('[data-testid^="story"]'),
       (element) => element.dataset['testid'],
@@ -1263,6 +1264,50 @@ describe('SystemDesignDetailComponent', () => {
 
       story.readAnswer.emit();
       expect(navigate).toHaveBeenCalledWith([], jasmine.objectContaining({ fragment: 'answer' }));
+      fixture.destroy();
+    });
+
+    it('is open to everybody on a locked guide, and goes on to what Premium adds', () => {
+      const fixture = TestBed.createComponent(SystemDesignDetailComponent);
+      const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+      (fixture.componentInstance as any).applyResolvedQuestion({ ...toastRadioQuestion(), access: 'premium' });
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      document.body.append(host);
+      expect(host.querySelector('.locked-card')).not.toBeNull();
+      expect(waysIn(host)).toEqual(['story', 'story-open']);
+
+      const story: StoryComponent = fixture.debugElement.query(By.directive(StoryComponent)).componentInstance;
+      story.opened.emit({ section: null });
+      story.closed.emit({ furthestScene: 10 });
+      const visit = { question_id: 'notification-toast-system', access_state: 'locked' };
+      expect(trackCalls('system_design_story_opened')[0][1]).toEqual(jasmine.objectContaining(visit));
+      expect(trackCalls('system_design_story_closed')[0][1]).toEqual(jasmine.objectContaining({ ...visit, furthest_scene: 10 }));
+
+      story.readAnswer.emit();
+      expect(document.activeElement?.textContent).toBe('View pricing');
+      expect(trackCalls('premium_unlock_path_clicked')[0][1]).toEqual(jasmine.objectContaining({ path_id: 'story' }));
+      expect(navigate).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('stays open when the sign-in ends behind it, and the page changes after it is closed', () => {
+      const user = signal<{ accessTier: string } | null>(null);
+      TestBed.overrideProvider(AuthService, { useValue: { user, isLoggedIn: () => !!user() } });
+      const fixture = TestBed.createComponent(SystemDesignDetailComponent);
+      (fixture.componentInstance as any).applyResolvedQuestion({ ...toastRadioQuestion(), access: 'premium' });
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const story = fixture.debugElement.query(By.directive(StoryComponent)).componentInstance;
+      story.open({ button: host, picture: host });
+      user.set({ accessTier: 'premium' });
+      fixture.detectChanges();
+      expect(host.querySelector('.locked-card')).not.toBeNull();
+
+      story.visit.set(null);
+      fixture.detectChanges();
+      expect(host.querySelector('.locked-card')).toBeNull();
+      expect(waysIn(host)).toContain('story-link-R');
       fixture.destroy();
     });
   });

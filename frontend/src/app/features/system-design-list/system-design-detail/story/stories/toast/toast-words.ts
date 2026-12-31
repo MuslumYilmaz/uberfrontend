@@ -33,7 +33,7 @@ export const TOAST_SCENES: readonly StoryScene[] = [
     part: 'Two requests',
     title: 'Timer and click arrive together',
     text: 'Both ask the store to remove toast 2. The first one wins. The second finds nothing to do.',
-    race: [
+    outcomes: [
       { code: `remove('2', 'timeout')`, result: 'removed', shown: [7.06, 7.12] },
       { code: `remove('2', 'dismiss')`, result: 'no change', shown: [7.28, 7.34] },
     ],

@@ -1,7 +1,7 @@
 import { Camera } from '../../../engine/camera';
 import { Light } from '../../../engine/light';
 import { Point, Vec3, clamp, mix } from '../../../engine/math';
-import { framePaint, pageTransform } from '../../../engine/page';
+import { framePaint, pageTransform, seenThrough } from '../../../engine/page';
 import { WALL_Z } from '../../../engine/room';
 import { Kitchen } from './kitchen';
 import { SceneLayout } from './layout';
@@ -134,11 +134,7 @@ export class Glass {
 
   /** The pixel of the page behind which the eye sees a point of the room. */
   private seenThrough(point: Vec3): Point {
-    const { camera, kitchen: { offset } } = this;
     const { window, glass } = this.layout;
-    const share = (WALL_Z + offset[2] - camera.z) / (point[2] - camera.z);
-    const x = camera.x + (point[0] - camera.x) * share - offset[0];
-    const y = camera.y + (point[1] - camera.y) * share - offset[1];
-    return [(x - window.left) * glass.scale, (window.top - y) * glass.scale];
+    return seenThrough(this.camera, this.kitchen.place(window.left, window.top, WALL_Z), glass.scale, point);
   }
 }

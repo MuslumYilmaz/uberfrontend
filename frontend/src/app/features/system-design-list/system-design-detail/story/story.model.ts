@@ -31,13 +31,15 @@ export interface StoryScene {
   readonly title: string;
   readonly text: string;
   readonly code?: string;
-  /** Lines of code whose results come up one after the other. The first one wins. */
-  readonly race?: readonly { readonly code: string; readonly result: string; readonly shown: Span }[];
+  /** Lines of code whose results come up one after the other. The first one is the good one. */
+  readonly outcomes?: readonly { readonly code: string; readonly result: string; readonly shown: Span }[];
   readonly owners?: readonly { readonly part: string; readonly job: string }[];
 }
 
 /** One animated story. The player shows its words and runs its clock, and the stage draws the picture. */
 export interface Story {
+  /** Stands above the start in place of the title of the guide. */
+  readonly heading?: string;
   readonly intro: string;
   readonly scenes: readonly StoryScene[];
   /** When the words of each scene are on the screen. */
@@ -81,11 +83,11 @@ export interface StageFit {
 export interface StoryStage {
   /** Beside the words: what the system holds at the moment. */
   readonly state: Signal<TemplateRef<unknown>>;
-  /** Under the words of the last scene. */
-  readonly controls: Signal<TemplateRef<unknown>>;
   /** Stands in for the text of a scene after the reader did something in it. */
   readonly reply: Signal<{ readonly scene: number; readonly text: string } | null>;
 
+  /** What the reader can use under the words of a scene, from 1. */
+  controlsOf(scene: number): TemplateRef<unknown> | null;
   /** Sizes everything. The small scene in the guide has no words. */
   fit(width: number, height: number, words: WordSizes | null): StageFit;
   draw(moment: Moment): void;

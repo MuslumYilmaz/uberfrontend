@@ -1,8 +1,8 @@
-import { Camera } from '../../../engine/camera';
+import { layoutSmallScene } from '../../../engine/band';
 import { ViewLayout } from '../../../engine/landscape';
 import { Keyframes, Vec3, clamp } from '../../../engine/math';
-import { WALL_Z, WindowRect, isShort, isSlim, liftToWindow, sizeOnWall, spanOf, wallScale } from '../../../engine/room';
-import { CameraFrame, CameraPath, CameraShot, PictureFrame, cameraPath, cameraPlace, stillCamera } from '../../../engine/shots';
+import { WindowRect, isShort, isSlim, liftToWindow, sizeOnWall, spanOf, wallScale } from '../../../engine/room';
+import { CameraFrame, CameraPath, CameraShot, PictureFrame, cameraPath, stillCamera } from '../../../engine/shots';
 import { WordSizes } from '../../../story.model';
 import { DIAL_SHOT, PARTS_SHOT, SLIM_SHOTS, WIDE_SHOTS } from './timeline';
 
@@ -167,28 +167,10 @@ export const layoutStory = (width: number, height: number, words: ToastWordSizes
 
 /** The camera of the small scene in the guide. */
 const BAND_SHOT: CameraFrame = { yaw: 20, pitch: 11, zoom: 1, x: 0, y: 13 };
-/** Between the window and the edges of the small scene, in pixels. */
-const BAND_EDGE = 14;
 
-/** The small scene in the guide. In a wide one the words stand on the wall to the left. */
 export function layoutBand(width: number, height: number): SceneLayout {
-  const wordsWidth = width > 620 ? clamp(width * 0.41, 300, 480) : 0;
-  const half = (width - wordsWidth) / 2;
-  const scale = Math.min(height / 41, half / 27);
-  const [centerX, centerY] = [wordsWidth + half, height * 0.53];
+  const { scale, centerX, centerY, window, half } = layoutSmallScene(width, height, BAND_SHOT);
   const wall = wallScale(scale);
-
-  // The window is as large as the angle of the camera allows.
-  const reach = Math.min(37, (half - BAND_EDGE) / wall);
-  const window = { left: -reach, right: reach, bottom: 3, top: 13 + (centerY - BAND_EDGE) / wall };
-  const camera = new Camera();
-  camera.look(cameraPlace(BAND_SHOT, { scale, centerX, centerY }));
-  const onScreen = (x: number, y: number) => camera.project([x, y, WALL_Z]);
-  for (let n = 0; n < 80 && onScreen(window.right + 1, 20)[0] > width - BAND_EDGE; n++) window.right -= 0.4;
-  for (let n = 0; n < 80 && window.left > -46 && onScreen(window.left - 1, 20)[0] > wordsWidth + BAND_EDGE; n++) window.left -= 0.4;
-  const top = () => Math.min(onScreen(window.left, window.top + 1)[1], onScreen(window.right, window.top + 1)[1]);
-  for (let n = 0; n < 80 && top() < BAND_EDGE; n++) window.top -= 0.3;
-
   const onWall = sizeOnWall(window, wall);
   const bar = clamp(wall * 3.4, 18, 30);
   const fontSize = 13.5;

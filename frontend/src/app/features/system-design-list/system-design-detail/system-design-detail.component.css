@@ -1334,6 +1334,10 @@
   display: grid;
   gap: 12px;
 }
+.locked-card app-story{
+  margin: 0;
+  text-align: left;
+}
 .sd-locked-prompt-preview{
   display: grid;
   gap: 12px;

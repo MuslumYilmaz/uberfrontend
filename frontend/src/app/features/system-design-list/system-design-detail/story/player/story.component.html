@@ -1,7 +1,7 @@
 <section #band class="band" aria-labelledby="story-title" data-nosnippet data-testid="story">
   @defer (on viewport; prefetch on idle) {
     @if (story(); as story) {
-      <app-story-band-scene class="band__scene" [story]="story" [paused]="visit() !== null" />
+      <app-story-band-scene class="band__scene" [story]="story" [paused]="isOpen()" />
     } @else {
       <div class="band__scene"></div>
     }
@@ -10,7 +10,7 @@
   }
 
   <div class="band__text">
-    <p class="band__eyebrow">Watch the answer</p>
+    <p class="band__eyebrow">{{ locked() ? 'Free to watch' : 'Watch the answer' }}</p>
     <h2 id="story-title">{{ entry().heading }}</h2>
     <p class="band__copy">{{ entry().copy }}</p>
     <button #opener faButton variant="primary" type="button" class="band__open" data-testid="story-open" (click)="openFromBand()">
@@ -26,6 +26,7 @@
       #dialog
       [story]="story()!"
       [title]="title()"
+      [nextStep]="locked() ? 'See what Premium adds' : 'Read the full answer'"
       [from]="visit.from"
       [to]="visit.to"
       [picture]="visit.picture"

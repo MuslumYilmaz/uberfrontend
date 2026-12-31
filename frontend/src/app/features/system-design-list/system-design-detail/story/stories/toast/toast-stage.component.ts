@@ -9,7 +9,7 @@ import { SceneLayout, layoutBand, layoutStory } from './scene/layout';
 import { ToastQueue } from './scene/queue';
 import { SceneElements, ToastScene } from './scene/scene';
 import { STORY_TOASTS, StoreView, storeAt, storeKey } from './scene/timeline';
-import { ANSWERED, ANSWERS } from './toast-words';
+import { ANSWERED, ANSWERS, TOAST_SCENES } from './toast-words';
 
 /** A toast on the page in the window. */
 interface ToastCard {
@@ -76,9 +76,9 @@ export class ToastStageComponent implements StoryStage {
   readonly band = input(false);
 
   readonly state = viewChild.required<TemplateRef<unknown>>('state');
-  readonly controls = viewChild.required<TemplateRef<unknown>>('controls');
   readonly reply = computed(() => (this.answer() === null ? null : ANSWERED));
 
+  private readonly controls = viewChild.required<TemplateRef<unknown>>('controls');
   protected readonly labels = computed(() => (this.band() ? LABELS.filter(({ id }) => id === 'command') : LABELS));
   protected readonly spots = computed(() => (this.band() ? [] : [0, 1, 2]));
   protected readonly tryOut = signal(false);
@@ -111,6 +111,10 @@ export class ToastStageComponent implements StoryStage {
   /** The clock of the last picture, in seconds. */
   private seconds = 0;
   private answeredAt = 0;
+
+  controlsOf(scene: number): TemplateRef<unknown> | null {
+    return scene === TOAST_SCENES.length ? this.controls() : null;
+  }
 
   fit(width: number, height: number, words: WordSizes | null): StageFit {
     const layout = words

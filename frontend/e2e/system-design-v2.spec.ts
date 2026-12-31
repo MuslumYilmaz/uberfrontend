@@ -4,6 +4,7 @@ import { buildMockUser, installAuthMock } from './auth-mocks';
 import { expect, test } from './fixtures';
 
 const TOAST_PATH = '/system-design/notification-toast-system';
+const SEARCH_PATH = '/system-design/realtime-search-debounce-cache';
 const AI_CHAT_PATH = '/system-design/ai-chat-textarea-design';
 const AI_UX_PATH = '/system-design/ai-ux-considerations';
 const VIEWPORTS = [
@@ -144,8 +145,8 @@ async function openAllRadioSections(page: Page): Promise<void> {
   await expect(page.locator('details.sd-section[open]')).toHaveCount(5);
 }
 
-/** Opens the story of the toast guide from its small scene, and returns the place of the page behind it. */
-async function openToastStory(page: Page): Promise<number> {
+/** Opens the story of a guide from its small scene, and returns the place of the page behind it. */
+async function openStory(page: Page): Promise<number> {
   const open = page.getByTestId('story-open');
   await open.scrollIntoViewIfNeeded();
   await open.click();
@@ -479,7 +480,7 @@ test.describe('System Design V2 acceptance', () => {
     await page.goto(TOAST_PATH);
     const story = page.getByTestId('story-dialog');
     const open = page.getByTestId('story-open');
-    const place = await openToastStory(page);
+    const place = await openStory(page);
     expect(place).toBeGreaterThan(0);
     await expect(page).toHaveURL(new RegExp(`${TOAST_PATH}$`));
 
@@ -506,7 +507,7 @@ test.describe('System Design V2 acceptance', () => {
     await expect(story).toBeHidden();
     await expect(link).toBeFocused();
 
-    await openToastStory(page);
+    await openStory(page);
     await story.evaluate((dialog) => dialog.scrollTo(0, dialog.scrollHeight));
     await page.getByRole('button', { name: 'Read the full answer' }).click();
     await expect(story).toBeHidden();
@@ -519,7 +520,7 @@ test.describe('System Design V2 acceptance', () => {
     test(`the toaster of the toast story works on a ${viewport.width}x${viewport.height} phone`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto(TOAST_PATH);
-      await openToastStory(page);
+      await openStory(page);
       const story = page.getByTestId('story-dialog');
       await story.evaluate((dialog) => dialog.scrollTo(0, dialog.scrollHeight));
 
@@ -534,6 +535,74 @@ test.describe('System Design V2 acceptance', () => {
       const place = (await undo.boundingBox())!;
       await page.mouse.click(place.x + place.width / 2, place.y + place.height / 2);
       await expect(page.locator('.toast', { hasText: 'Edit undone' }).last()).toBeVisible();
+
+      const width = await story.evaluate((dialog) => [dialog.scrollWidth, dialog.clientWidth]);
+      expect(width[0], 'the story must not scroll sideways').toBeLessThanOrEqual(width[1]);
+      await expectNoSeriousAxeViolations(page, '[data-testid="story-dialog"]');
+    });
+  }
+
+  test('a locked guide shows its story to a guest, and the story leads on to what Premium adds', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto(SEARCH_PATH);
+    await expect(page.locator('.locked-card')).toBeVisible();
+    await openStory(page);
+    const story = page.getByTestId('story-dialog');
+    const place = page.getByTestId('story-place');
+
+    // Down to the question of scene 4, and on until its words are up.
+    await expect(async () => {
+      if (await place.textContent() !== 'Scene 4 of 10') await story.evaluate((dialog) => dialog.scrollBy(0, dialog.clientHeight * 0.2));
+      await expect(place).toHaveText('Scene 4 of 10', { timeout: 100 });
+    }).toPass({ intervals: [50] });
+    await story.evaluate((dialog) => dialog.scrollBy(0, dialog.clientHeight * 0.3));
+    await expect(story.locator('.captions li').nth(3)).toHaveCSS('opacity', '1');
+    const letIn = page.getByRole('button', { name: 'Let it in' });
+    const sendAway = page.getByRole('button', { name: 'Send it away' });
+    await letIn.click();
+    await expect(letIn).toHaveAttribute('aria-pressed', 'true');
+    await expect(story.locator('.row').first()).toHaveText('Candle');
+    await sendAway.click();
+    await expect(letIn).toHaveAttribute('aria-pressed', 'false');
+    await expect(story.locator('.row').first()).toBeHidden();
+
+    await story.evaluate((dialog) => dialog.scrollTo(0, dialog.scrollHeight));
+    await page.getByRole('button', { name: 'See what Premium adds' }).click();
+    await expect(story).toBeHidden();
+    await expect(page.getByTestId('locked-preview-pricing-cta')).toBeFocused();
+    await expect(page.getByTestId('locked-preview-pricing-cta')).toBeInViewport();
+    await expect(page).toHaveURL(new RegExp(`${SEARCH_PATH}$`));
+  });
+
+  test('a member gets a way into the search story from every section', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await seedAuthenticatedSession(page, 'premium');
+    await page.goto(SEARCH_PATH);
+    await openAllRadioSections(page);
+    await expect(page.locator('[data-testid^="story-link-"]')).toHaveCount(5);
+    await page.getByTestId('story-link-I').click();
+    await expect(page.getByTestId('story-place')).toHaveText('Scene 3 of 10');
+  });
+
+  for (const viewport of [{ width: 390, height: 664 }, { width: 750, height: 340 }]) {
+    test(`the reader can send trains on a ${viewport.width}x${viewport.height} phone`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(SEARCH_PATH);
+      await openStory(page);
+      const story = page.getByTestId('story-dialog');
+      await story.evaluate((dialog) => dialog.scrollTo(0, dialog.scrollHeight));
+      const press = async (...names: string[]) => {
+        for (const name of names) await story.getByRole('button', { name, exact: true }).click();
+      };
+      const news = story.locator('[aria-live]');
+
+      await story.getByRole('switch', { name: 'Number check' }).click();
+      await press('c', 'a');
+      await expect(news).toHaveText('Train 1 is on its way.');
+      await press('f', 'e');
+      await expect(news).toHaveText('Train 2 is on its way.');
+      await expect(news).toHaveText('A late train replaced the list with results for an older word.');
+      await expect(story.locator('.row').first()).toHaveText('Candle');
 
       const width = await story.evaluate((dialog) => [dialog.scrollWidth, dialog.clientWidth]);
       expect(width[0], 'the story must not scroll sideways').toBeLessThanOrEqual(width[1]);
