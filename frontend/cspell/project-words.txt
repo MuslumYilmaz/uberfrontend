@@ -267,3 +267,5 @@ combinators
 allsettled
 unhandledrejection
 Untick
+Selin
+CRDT

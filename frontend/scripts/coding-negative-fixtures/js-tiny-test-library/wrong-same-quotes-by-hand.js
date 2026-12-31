@@ -1,4 +1,4 @@
-// Wrong: same writes the quotes by hand, so a backslash and a tab are not escaped.
+// Wrong: same writes the quotes by hand, so a quote, a backslash and a tab are not escaped.
 // Fails: writes both values when they are different
 
 function createChecks({ wait, limitMs }) {
@@ -50,7 +50,7 @@ function show(v) {
   if (kind(v) === 'array') return 'an array';
   if (kind(v) === 'object') return 'an object';
   if (kind(v) === 'date') return v.toISOString();
-  if (typeof v === 'string') return '"' + v.replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+  if (typeof v === 'string') return `"${v}"`;
   return Object.is(v, -0) ? '-0' : String(v);
 }
 

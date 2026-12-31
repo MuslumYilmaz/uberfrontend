@@ -1,8 +1,13 @@
 // Wrong: only the first & and the first < of a name are escaped
 import { loadThings } from './things';
 
+function escapeFirst(text, sign, name) {
+  const at = text.indexOf(sign);
+  return at === -1 ? text : text.slice(0, at) + name + text.slice(at + 1);
+}
+
 function escapeHtml(text) {
-  return text.replace('&', '&amp;').replace('<', '&lt;').replaceAll('"', '&quot;');
+  return escapeFirst(escapeFirst(text, '&', '&amp;'), '<', '&lt;').replaceAll('"', '&quot;');
 }
 
 function packedText(thing) {
