@@ -1016,9 +1016,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'ServiceNow',
     path: '/companies/servicenow/preview',
-    title: 'ServiceNow Frontend Interview Questions: 35 Reported + Prep Guide',
+    title: 'ServiceNow Frontend Interview Questions: 39 Reported + Prep Guide',
     description:
-      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 35 reported questions.',
+      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 39 reported questions.',
     h1: 'ServiceNow Frontend Interview Questions',
     kicker: 'Public ServiceNow prep guide',
     headings: [
@@ -4498,7 +4498,7 @@ test.describe('seo-ssr', () => {
     const caseText = rawVisibleTextPreserveCase(html);
     expect(caseText).toContain('Official preparation pages from Amazon');
     expect(caseText).toContain('FrontendAtlas is not affiliated with Amazon');
-    const anchor = html.match(/<a[^>]*href="https:\/\/amazon\.jobs\/content\/en\/how-we-hire\/fee-interview-prep"[^>]*>/)?.[0] ?? '';
+    const anchor = html.match(/<a[^>]*href="https:\/\/atoz\.amazon\/en-us\/jobs\/hiring-process\/interview-prep\/front-end-engineer"[^>]*>/)?.[0] ?? '';
     expect(anchor, 'official link anchor').not.toBe('');
     expect(anchor).toContain('rel="noopener noreferrer"');
     expect(anchor).not.toContain('nofollow');
@@ -4577,7 +4577,7 @@ test.describe('seo-ssr', () => {
       // The authored guide opens with the table, right under its hero, and the reported questions follow it.
       after: '<h1',
       before: 'data-testid="company-question-list"',
-      officialUrl: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+      officialUrl: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
       reportUrl: 'https://leetcode.com/discuss/post/1984996/',
       practicePath: '/javascript/coding/js-build-tree-from-flat-list',
     },

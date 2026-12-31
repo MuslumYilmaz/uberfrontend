@@ -163,17 +163,19 @@ export type CompanyInterviewProcess = {
   readonly sourceDisplay?: 'year';
 };
 
+// Amazon's own pages moved from amazon.jobs to atoz.amazon; the old addresses redirect. The three pages below were read
+// again at the new address on 2026-12-31, accordions included, and support what the table says.
 const AMAZON_FEE_PREP: InterviewProcessSource = {
   label: 'Amazon FEE prep page',
-  url: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
   kind: 'official',
-  date: '2026-10',
+  date: '2026-12',
 };
 const AMAZON_STUDENT_PREP: InterviewProcessSource = {
   label: 'Amazon student prep page',
-  url: 'https://amazon.jobs/content/en/how-we-hire/university/front-end-engineer',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/front-end-engineer',
   kind: 'official',
-  date: '2026-10',
+  date: '2026-12',
 };
 const report = (label: string, url: string, date: string): InterviewProcessSource => ({ label, url, kind: 'report', date });
 const amazonReport = (id: number, date: string) => report('LeetCode', `https://leetcode.com/discuss/post/${id}/`, date);
@@ -207,9 +209,9 @@ const AMAZON_SEATTLE_2024: InterviewProcessSource = {
 };
 const AMAZON_INTERVIEW_LOOP: InterviewProcessSource = {
   label: 'Amazon interview loop page',
-  url: 'https://www.amazon.jobs/content/en/how-we-hire/interview-loop',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-loop',
   kind: 'official',
-  date: '2026-11',
+  date: '2026-12',
 };
 const AMAZON_HM_2019: InterviewProcessSource = {
   ...amazonReport(336727, '2019-07'),
@@ -1951,7 +1953,8 @@ const STRIPE_FL_1849: InterviewProcessSource = {
 };
 
 const BYTEDANCE_CAMPUS = official('ByteDance: Early careers interview tips', 'https://jobs.bytedance.com/en/campus/interview-tips');
-const BYTEDANCE_TIKTOK_CAMPUS = official('TikTok: Early careers interview tips', 'https://careers.tiktok.com/m/campus/interview-tips');
+const BYTEDANCE_TIKTOK_CAMPUS = official('TikTok: Early careers interview tips', 'https://lifeattiktok.com/campus/interview-tips');
+// Both early-careers pages were read again on 2026-12-31; TikTok's moved from careers.tiktok.com to lifeattiktok.com.
 // ByteDance and TikTok accounts with who and when. The Blind threads, the ExplainThis post and the Taro pages were
 // re-read on 2026-11-13; the LeetCode bodies of 979478, 1540236 and 1735332 were saved in the research session of
 // 2026-10-15, and the other LeetCode posts come from docs/references/company-interview-processes-2026-10.md. Roles,
@@ -2629,6 +2632,7 @@ const SERVICENOW_BLIND_STAFF_2021 = report(
 // Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
 // FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
 // translated re-posts keep the month they were posted. PracHub gives October 2026 for the loop and marks it "Curated and edited by PracHub"; the LinkedIn and LeetCode posts were re-read on 2026-12-01.
+// The rest of the PracHub loop (Valid Parentheses, LRU cache, scope and shadowing, flattening) was listed on 2026-12-31.
 const SERVICENOW_PRACHUB_SENIOR_2026: InterviewProcessSource = {
   ...report('Candidate (curated)', 'https://prachub.com/interview-experiences/servicenow-frontend-engineer-interview-lru-cache-javascript-scoping-and-an-accepted-offer', '2026-10'),
   role: 'Frontend engineer (senior)',
@@ -8710,10 +8714,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   amazon: {
     title: 'Amazon Front End Engineer interview process',
     summary:
-      'Amazon\'s Front End Engineer preparation page describes three stages: an online assessment, a 60-minute phone screen and a loop of four 55-minute interviews. Front end candidates\' accounts from 2019 to 2025 describe loops of four or five interviews, most of them opening with Leadership Principles questions before the coding or design.',
+      'Amazon\'s Front End Engineer preparation page describes three stages: an online assessment, a 60-minute phone screen and a loop of four 55-minute interviews. Front end candidates\' accounts from 2019 to 2026 show how those stages ran. Most full loops for experienced hires had four or five interviews, and most interviews opened with Leadership Principles questions before the coding or design.',
     caveat:
-      'Each account describes one loop. Some added a bar raiser or a hiring-manager round, one 2020 phone screen had no behavioural questions, and one 2024 loop asked backend rather than frontend design. No US account is newer than October 2024, so confirm the format with your recruiter.',
-    checkedAt: '2026-11-13',
+      'Each account comes from one candidate, and most from 2025 and 2026 cover a single screen or round. Some loops added a bar raiser or a hiring-manager round, one 2020 phone screen had no behavioural questions, and one 2024 loop asked backend rather than frontend design. No account newer than October 2024 names the US, so confirm the format with your recruiter.',
+    checkedAt: '2026-12-31',
     variants: [
       {
         title: 'Front End Engineer, experienced hires',
@@ -8721,23 +8725,46 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Online assessment',
             format:
-              'Two coding questions in JavaScript in 90 minutes, then 20 minutes of system design scenarios. An 8-minute multiple-choice work style survey follows; Amazon links a sample challenge on HackerRank, and the code must compile for every question to move forward. Accounts from 2020 and 2022 describe two LeetCode-medium problems; a 2025 Front End Engineer I candidate in India took a Mettl test with one coding question and multiple-choice questions, then a frontend assignment.',
+              'Two coding questions in JavaScript in 90 minutes, then 20 minutes of system design scenarios. An 8-minute multiple-choice work style survey follows; Amazon links a sample challenge on HackerRank, and the code must compile for every question to move forward. Accounts from 2020 and 2022 describe two LeetCode-medium problems. In January 2025 a Front End Engineer I candidate in India took a Mettl test with one coding question and multiple-choice questions, then a frontend assignment. Four posts from May to August 2025 name one small interface component as the coding task.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_OFFER_2020, AMAZON_BLIND_2022, AMAZON_INDIA_2025],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_OFFER_2020,
+              AMAZON_BLIND_2022,
+              AMAZON_INDIA_2025,
+              AMAZON_BULK_05,
+              AMAZON_FL_FEE2_OA_2025,
+              AMAZON_FL_2114,
+              AMAZON_FL_2486,
+            ],
             practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
           },
           {
             stage: 'Phone screen',
             format:
-              '60 minutes with a leader on the team: half Leadership Principles questions, half front-end coding. In the accounts a front end engineer or a development manager ran it. One 2020 screen had no behavioural questions and was eight short technical questions instead, and a Front End Engineer I screen from 2022, posted in January 2023, used LeetCode-style problems.',
+              '60 minutes with a leader on the team: half Leadership Principles questions, half front-end coding. Amazon\'s page says the coding is judged on your reasoning, semantic HTML, test cases and whether the result works without a mouse. In most 2025 and 2026 posts with a front-end title the task was one small interface, in plain JavaScript or in React; most posts with another software engineer title had an algorithm problem. One 2020 screen had no behavioural questions and was eight short technical questions instead, and a Front End Engineer I screen from 2022 used LeetCode-style problems.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_PHONE_2020, AMAZON_SEATTLE_2020, AMAZON_OFFER_2020, AMAZON_PHONE_NO_LP_2020, AMAZON_BLIND_2022],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_PHONE_2020,
+              AMAZON_SEATTLE_2020,
+              AMAZON_OFFER_2020,
+              AMAZON_PHONE_NO_LP_2020,
+              AMAZON_BLIND_2022,
+              AMAZON_FL_FEE2_REJECT_2025,
+              AMAZON_FL_L5_PHONE_2025,
+              AMAZON_FL_SENIOR_PHONE_2026,
+              AMAZON_FL_L5_PHONE_2026,
+              AMAZON_FL_3482,
+              AMAZON_BULK_08,
+              AMAZON_BULK_01,
+            ],
             practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
           },
           {
             stage: 'Loop: coding interviews',
             format:
-              'Three coding interviews on maintainable code, problem solving, and data structures and algorithms. Amazon\'s page asks for syntactically correct code rather than pseudo code. Accounts describe interface widgets built live, in React or in plain HTML, CSS and JavaScript, and algorithm problems of easy to medium difficulty, most hours opening with two Leadership Principles questions.',
+              'Three coding interviews on maintainable code, problem solving, and data structures and algorithms. Amazon\'s page asks for syntactically correct code rather than pseudo code. Accounts describe interface widgets built live, in React or in plain HTML, CSS and JavaScript, and algorithm problems of easy to medium difficulty, most hours opening with two Leadership Principles questions. Five posts with a front-end title from March 2025 to June 2026 describe interface or JavaScript tasks, except one with an algorithm problem.',
             appliesTo: AMAZON_ROLE,
             sources: [
               AMAZON_FEE_PREP,
@@ -8748,15 +8775,30 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               AMAZON_SEATTLE_2024,
               AMAZON_BLIND_2022,
               AMAZON_INDIA_2025,
+              AMAZON_BULK_23,
+              AMAZON_FL_SDE2_FE_2025,
+              AMAZON_LC_FEE2_LOOP_2025,
+              AMAZON_FL_SR_FEE_2025,
+              AMAZON_FL_FEE2_2026,
             ],
             practice: { label: 'Autocomplete search bar', path: '/react/coding/react-autocomplete-search-starter' },
           },
           {
             stage: 'Loop: front-end system design',
             format:
-              'At least one front-end system design question, drawn on Bluescape. Amazon\'s page lists six objectives, from usability to scalability; you define the contract between the front end and the back end but are not expected to design the back-end API. In the accounts it filled one loop interview, run by the hiring manager in a 2022 Front End Engineer I loop; one 2024 round was mostly backend design.',
+              'At least one front-end system design question, drawn on Bluescape. Amazon\'s page lists six objectives, from usability to scalability; you define the contract between the front end and the back end but are not expected to design the back-end API. In the full loops it filled one interview, run by the hiring manager in a 2022 Front End Engineer I loop; one 2024 round was mostly backend design. Two April 2025 posts had a whole product to design, and an August 2026 post from AWS had one interface component.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_OFFER_2020, AMAZON_ONSITE_2021, AMAZON_VANCOUVER_2022, AMAZON_BLIND_2022, AMAZON_SEATTLE_2024],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_OFFER_2020,
+              AMAZON_ONSITE_2021,
+              AMAZON_VANCOUVER_2022,
+              AMAZON_BLIND_2022,
+              AMAZON_SEATTLE_2024,
+              AMAZON_FL_FE2_REJECT_APR_2025,
+              AMAZON_FL_SDE2_FE_2025,
+              AMAZON_FL_AWS_DESIGN_2026,
+            ],
             practice: { label: 'Design an infinite scrolling list', path: '/system-design/infinite-scroll-list' },
           },
           {
@@ -8782,7 +8824,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         title: 'Students and new graduates',
-        note: 'Amazon\'s student page does not mention an assessment, a phone screen or system design for this track.',
+        note: 'Amazon\'s student page does not mention an assessment, a phone screen or system design for this track. An AWS new graduate who went through the process from June to August 2026 still had an online assessment and a phone screen first.',
         stages: [
           {
             stage: 'Internship interviews',
@@ -8794,16 +8836,17 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'New graduate first round',
             format:
-              'One interview with an Amazonian, about 45 to 60 minutes. A 2025 new-graduate phone screen in Dublin spent more than 40 minutes on Leadership Principles and asked no frontend questions.',
+              'One interview with an Amazonian, about 45 to 60 minutes. A 2025 new-graduate phone screen in Dublin spent more than 40 minutes on Leadership Principles and asked no frontend questions; the 2026 AWS phone screen had behavioural questions, then an interface to build from a picture.',
             appliesTo: 'Full-time new graduates',
-            sources: [AMAZON_STUDENT_PREP, AMAZON_GRAD_SCREEN_2025],
+            sources: [AMAZON_STUDENT_PREP, AMAZON_GRAD_SCREEN_2025, AMAZON_PRACHUB_NEW_GRAD_2026],
             practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
           },
           {
             stage: 'New graduate final stage',
-            format: 'Three to four interviews of 45 to 60 minutes each, coded in LiveCode.',
+            format:
+              'Three to four interviews of 45 to 60 minutes each, coded in LiveCode. The 2026 AWS candidate had two interviews on one day, with a hiring manager and a senior engineer, each with some coding, and a bar raiser interview six days later that was all behavioural.',
             appliesTo: 'Full-time new graduates',
-            sources: [AMAZON_STUDENT_PREP],
+            sources: [AMAZON_STUDENT_PREP, AMAZON_PRACHUB_NEW_GRAD_2026],
             practice: { label: 'Debounce', path: '/javascript/coding/js-debounce' },
           },
         ],
@@ -9606,6 +9649,54 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [AMAZON_BULK_17],
         practice: { label: 'Merge two sorted lists and reverse in groups of k', path: '/javascript/coding/js-linked-list-merge-and-reverse' },
       },
+      // The 2026 AWS new-graduate loop, listed 2026-12-31. Its shopping search bar is in the typeahead row above. The
+      // account gives neither the let and var snippet nor the drawn layout, so those two rows are open.
+      {
+        id: 'floating-windows-from-an-image',
+        round: 'New graduate first round',
+        kind: 'UI build',
+        topic: 'Floating windows from an image',
+        question:
+          'Rebuild a page from an image and make it work: three numbered buttons, each opening its own floating window with data from a request, and every window can be closed. Buttons, windows and content had to match the image. The editor had no suggestions, and looking things up was not allowed.',
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Dialog and tooltips through portals (React)', path: '/react/coding/react-modal-tooltip-portal' },
+        audience: 'early-career',
+      },
+      {
+        id: 'nested-comments',
+        round: 'New graduate final stage',
+        kind: 'Practical coding',
+        topic: 'Nested comments',
+        question:
+          'The backend sends a flat array of comments, each with its id, the id of its parent and its text, nested over several levels. Print all of them as a hierarchy. The candidate had about 30 minutes, built an n-ary tree that worked, and later thought a hash map might have been better.',
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
+        audience: 'early-career',
+      },
+      {
+        id: 'let-versus-var-output',
+        round: 'New graduate final stage',
+        kind: 'JavaScript',
+        topic: 'let versus var output',
+        question: 'Say what a short snippet prints. The answer turned on the difference between let and var.',
+        promptNotShared: true,
+        open: true,
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'var, let and const: scope, hoisting and loops', path: '/javascript/trivia/js-block-scoped-or-function-scoped' },
+        audience: 'early-career',
+      },
+      {
+        id: 'centring-an-element-in-a-layout',
+        round: 'New graduate final stage',
+        kind: 'Web fundamentals',
+        topic: 'Centring one element',
+        question: 'The interviewer drew a layout in plain text characters and asked how to centre one element in it.',
+        promptNotShared: true,
+        open: true,
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Center a div when its size is unknown', path: '/css/coding/css-center-div-unknown-size' },
+        audience: 'early-career',
+      },
     ],
     // Left out: "Tell me about a time you went about the status quo?" (Seattle, 2019), whose wording is unclear, and
     // questions from replies whose author cannot be confirmed as the poster. Amazon's own example questions stay in the
@@ -9717,7 +9808,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       'Public accounts from 2020 to 2026 describe an online assessment, often on Codility, a one-hour technical screen, and a final loop of three or four rounds: frontend coding in React or Angular, data structures and algorithms, frontend system design, and a hiring-manager or behavioural round.',
     caveat:
-      'One intern called the format very team dependent, and several Blind posts were written before the interview, so they record what a recruiter planned rather than a finished loop. The question list also draws on intern loops, a 2022 full-stack new-grad loop and a 2020 general SDE-1 loop, keeping only their frontend, web and algorithm questions. Ask the recruiter which rounds your team runs.',
+      'One intern called the format very team dependent, and several Blind posts were written before the interview, so they record what a recruiter planned rather than a finished loop. The question list also draws on intern loops, a 2025 senior full-stack loop, a 2022 full-stack new-grad loop and a 2020 general SDE-1 loop, keeping only their frontend, web and algorithm questions. Ask the recruiter which rounds your team runs and whether it sets a take-home.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -9726,52 +9817,70 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Recruiter or HR call',
             format:
-              'A recruiter or HR call came first in two accounts; in a third, a short introductory call followed the assessment. In 2024 the recruiter checked visa status and availability for an on-site.',
+              'A recruiter or HR call came first in three accounts; in a fourth, a short introductory call followed the assessment. In 2024 the recruiter checked visa status and availability for an on-site, and in 2025 a senior full-stack candidate spoke with the hiring manager next, before the assessment.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T4_FE_2024, TESLA_T1_FE_2025, TESLA_T5_FE_2022],
+            sources: [TESLA_T4_FE_2024, TESLA_T1_FE_2025, TESLA_T5_FE_2022, TESLA_PRACHUB_FULLSTACK_2025],
           },
           {
             stage: 'Online assessment',
             format:
-              'Often on Codility: 2 hours for 5 questions in a 2022 account, basic front-end framework tasks in a 2020 one. A 2021 assessment ran three hours: an HTML and CSS question, a React question and a string problem.',
+              'Often on Codility: 2 hours for 5 questions in a 2022 account, basic front-end framework tasks in a 2020 one. A 2021 assessment ran three hours: an HTML and CSS question, a React question and a string problem. In 2025 a senior full-stack candidate had 90 minutes for three problems, one of them SQL. Two 2024 candidates were set a take-home, one of them as the first round.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T5_FE_2022, TESLA_B4_CODILITY, TESLA_B3_CODILITY, TESLA_T2_FE_2021, TESLA_T6_FE_2020],
+            sources: [
+              TESLA_T5_FE_2022,
+              TESLA_B4_CODILITY,
+              TESLA_B3_CODILITY,
+              TESLA_T2_FE_2021,
+              TESLA_T6_FE_2020,
+              TESLA_FL_TAKE_HOME_2024,
+              TESLA_BULK_03,
+              TESLA_PRACHUB_FULLSTACK_2025,
+            ],
           },
           {
             stage: 'Technical screen',
             format:
-              'A one-hour phone or video interview, or a live React coding session. A 2025 session had basic JavaScript questions and a search bar; in 2022 a senior developer on the team asked React questions about the candidate\'s take-home and an easy LeetCode problem; a 2021 video round mixed JavaScript, HTML and React questions with a coding problem.',
+              'A one-hour phone or video interview, or a live React coding session. A 2025 session had basic JavaScript questions and a search bar; in 2022 a senior developer on the team asked React questions about the candidate\'s take-home and an easy LeetCode problem; a 2021 video round mixed JavaScript, HTML and React questions with a coding problem. A March 2026 screen was nearly all live React coding on one component, and a senior full-stack candidate in 2025 coded in React on CoderPad.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T5_FE_2022, TESLA_T2_FE_2021, TESLA_B2_TAKE_HOME, TESLA_T1_FE_2025],
+            sources: [
+              TESLA_T5_FE_2022,
+              TESLA_T2_FE_2021,
+              TESLA_B2_TAKE_HOME,
+              TESLA_T1_FE_2025,
+              TESLA_PRACHUB_FULLSTACK_2025,
+              TESLA_FL_FE_2026,
+            ],
             practice: { label: 'The one-hour screen, rehearsed', path: '/react/trivia/react-phone-screen-search-bar-rehearsal' },
           },
           {
             stage: 'Final loop: frontend coding',
             format:
-              'One or two React coding rounds, or an Angular round with a coding test and then a TypeScript and JavaScript round. The Angular loop is a 2024 Fremont one; a 2020 recruiter said two of three coding rounds would be frontend-focused, and a 2025 loop put its frontend round after the algorithm round.',
+              'One or two React coding rounds, or an Angular round with a coding test and then a TypeScript and JavaScript round. The Angular loop is a 2024 Fremont one; a 2020 recruiter said two of three coding rounds would be frontend-focused, and a 2025 loop put its frontend round after the algorithm round. A February 2024 loop asked for short CSS tasks and JavaScript explanations instead.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025],
+            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025, TESLA_FL_FOUR_ROUNDS_2024],
             practice: { label: 'React interview preparation path', path: '/guides/framework-prep/react-prep-path' },
           },
           {
             stage: 'Final loop: data structures and algorithms',
-            format: 'One LeetCode-style algorithm round, which a 2020 recruiter planned as one of three coding rounds.',
+            format:
+              'One LeetCode-style algorithm round, which a 2020 recruiter planned as one of three coding rounds. In a 2025 senior full-stack loop it held two problems.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025],
+            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025, TESLA_PRACHUB_FULLSTACK_2025],
           },
           {
             stage: 'Final loop: frontend system design',
             format:
-              'One frontend system design round in the 2020 and 2024 onsite accounts. In the 2024 Fremont loop it was the last of three back-to-back interviews, run by a panel of the hiring manager, a back-end engineer and two full-stack engineers.',
+              'One frontend system design round in the 2020 and 2024 onsite accounts. In the 2024 Fremont loop it was the last of three back-to-back interviews, run by a panel of the hiring manager, a back-end engineer and two full-stack engineers. A 2025 senior full-stack loop had two design rounds, both on vehicle software rather than a frontend.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024],
+            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_FL_FOUR_ROUNDS_2024, TESLA_PRACHUB_FULLSTACK_2025],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
             stage: 'Final loop: hiring manager and behavioural',
-            format: 'A behavioural or hiring-manager round, with a product manager added in one recruiter\'s plan. That plan gave the hiring manager 60 minutes and the product manager 30.',
+            format:
+              'A behavioural or hiring-manager round, with a product manager added in one recruiter\'s plan. That plan gave the hiring manager 60 minutes and the product manager 30. After a 2025 senior full-stack loop the recruiter asked for a two-page document on the candidate\'s most significant technical achievement.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN],
+            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_PRACHUB_FULLSTACK_2025],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
@@ -9795,9 +9904,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical rounds',
             format:
-              'One or two rounds that vary by team, mixing React coding, algorithms and UI component design. A 2025 frontend and mobile intern had a 45-minute interview with a staff engineer, half behavioural and half technical.',
+              'One or two rounds that vary by team, mixing React coding, algorithms and UI component design. A 2025 frontend and mobile intern had a 45-minute interview with a staff engineer, half behavioural and half technical, and a September 2025 intern had a whole application to design.',
             appliesTo: 'Interns',
-            sources: [TESLA_T7_INTERN_2025, TESLA_T8_INTERN_2025, TESLA_B7_INTERN, TESLA_T9_INTERN_2024],
+            sources: [TESLA_T7_INTERN_2025, TESLA_T8_INTERN_2025, TESLA_B7_INTERN, TESLA_T9_INTERN_2024, TESLA_BULK_01],
             practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
           },
           {
@@ -12550,9 +12659,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   microsoft: {
     summary:
-      'Microsoft\'s hiring tips describe a brief screening conversation for some candidates, then usually two to four conversations of up to an hour each. Frontend accounts from 2020 to 2025 run from a single technical interview to six rounds, mixing machine coding, JavaScript and React concepts, algorithms, design and a hiring manager conversation; a 2020 Bangalore loop ended with an As Appropriate round.',
+      'Microsoft\'s hiring tips describe a brief screening conversation for some candidates, then usually two to four conversations of up to an hour each. Frontend candidates report anything from a single technical interview to six rounds, mixing machine coding, JavaScript and React concepts, algorithms, design and a hiring manager conversation; a 2020 Bangalore loop ended with an As Appropriate round.',
     caveat:
-      'A 2020 Bangalore loop ran six rounds and a 2021 one five, more than the two to four conversations on Microsoft\'s page, and in 2022 and 2024 two frontend candidates were interviewed almost only on algorithms. Check the rounds of your own loop with the recruiter.',
+      'Most of this table rests on loops from 2020 to 2024, because newer posts tend to give a question without the rounds around it. In 2022 and 2024 two frontend candidates were interviewed almost only on algorithms. Check the rounds of your own loop with the recruiter.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -12568,9 +12677,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Machine coding',
             format:
-              'A UI build within the round: plain JavaScript, HTML and CSS in 2020–2021 Bangalore accounts, mostly React in 2024–2025. In 2020 a Software Engineer II (UI) loop gave it two hours, with the interviewer there for questions and possibly a starter zip; another 2020 Bangalore candidate built one in an hour-long phone round with two interviewers and was told to run the code when time ran out.',
+              'A UI build within the round: plain JavaScript, HTML and CSS in 2020–2021 Bangalore accounts, mostly React since 2024. In 2020 a Software Engineer II (UI) loop gave it two hours, with the interviewer there for questions and possibly a starter zip; another 2020 Bangalore candidate built one in an hour-long phone round with two interviewers and was told to run the code when time ran out. One account, posted in November 2026 about an earlier interview with a games team, had a take-home instead, set after the first interview and walked through with a panel in the second.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS10, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_MS9],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS10, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_MS9, MICROSOFT_BULK_01],
             practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
           },
           {
@@ -12584,9 +12693,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Algorithms and problem solving',
             format:
-              'Data-structure and algorithm problems, usually one or two per round. A 2020 round of an hour judged how quickly the candidate reached an optimised solution; in 2022 and 2024 two frontend candidates were set almost nothing but such problems, one of them by a backend developer.',
+              'Data-structure and algorithm problems, usually one or two per round. A 2020 round of an hour judged how quickly the candidate reached an optimised solution; in 2022 and 2024 two frontend candidates were set almost nothing but such problems, one of them by a backend developer. A senior phone screen posted in September 2026 was 45 minutes on Teams with one engineer.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS5, MICROSOFT_MS7, MICROSOFT_MS8],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS5, MICROSOFT_MS7, MICROSOFT_MS8, MICROSOFT_BULK_02],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
@@ -12600,9 +12709,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Behavioural and hiring manager',
             format:
-              'A hiring manager round, technical in a 2020 and a 2021 Bangalore loop. The 2020 account gives it 45 minutes to an hour and had code run in the browser console; in 2024 an SDE 2 hiring manager asked for a past project\'s design and some behavioural answers, and a senior loop had a relaxed behavioural round on the candidate\'s experience.',
+              'A hiring manager round, technical in a 2020 and a 2021 Bangalore loop. The 2020 account gives it 45 minutes to an hour and had code run in the browser console; in 2024 an SDE 2 hiring manager asked for a past project\'s design and some behavioural answers, and a senior loop had a relaxed behavioural round on the candidate\'s experience. In an account posted in November 2026 the first interview was one to one with the engineering manager, on work background and some technical basics, and the last was a panel with the whole team.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS6, MICROSOFT_MS7],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_BULK_01],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
@@ -12632,7 +12741,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
     ],
-    // Kept by content: all ten accounts are frontend loops (the 2024 senior one calls itself "more front end"), and
+    // Two forum posts joined the table on 2026-12-31. BULK_01 says its interview was "a while back", so the text dates
+    // the post and not the loop. BULK_02 is cited only for the opening line a logged-out reader sees.
+    // Kept by content: the other ten accounts are frontend loops (the 2024 senior one calls itself "more front end"), and
     // their algorithm problems stay. Rounds follow what each account calls the round; MS9's two unnamed rounds count
     // under the stage their tasks match. MS1's machine-coding row holds the three examples the post gives for the
     // round, and says so. Left out for want of a question: "write promise syntax" (MS2, too slight beside the
@@ -12755,7 +12866,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Page with a video modal',
         question:
-          'From a mock-up, build a vanilla HTML/CSS/JS page with a background image and a centred call-to-action button that opens a modal embedding a random YouTube video; later demo and explain the code to a panel.',
+          'As a take-home, build a vanilla HTML/CSS/JS page from a mock-up: a background image and a centred call-to-action button that opens a modal embedding a random YouTube video; later demo and explain the code to a panel.',
         sources: [MICROSOFT_BULK_01],
         practice: { label: 'Build an accessible confirm dialog', path: '/html/coding/html-dialog-confirm-a11y' },
       },
@@ -15353,21 +15464,21 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   bytedance: {
     title: 'ByteDance and TikTok frontend interview process',
     summary:
-      'ByteDance and TikTok publish interview tips for early careers only. Experienced frontend accounts from 2022 to 2025, most of them from the United States, describe a recruiter call or, in 2025, a timed online test, then two live coding rounds, one algorithm and one frontend, a hiring manager round that often turned to system design, and a behavioural or HR round. Singapore and Australia accounts from 2021 to 2025 describe two or three technical rounds, and new graduates and interns a timed test, one to three technical interviews and a manager round.',
+      'ByteDance and TikTok publish interview tips for early careers only. Experienced frontend accounts from 2022 to 2026, from the United States or with no country given, describe a recruiter call or, in 2025, a timed online test, then usually two live coding rounds, one algorithm and one frontend, a hiring manager round that often turned technical, and a behavioural or HR round. Singapore and Australia accounts from 2021 to 2025 describe two or three technical rounds, and new graduates and interns a timed test, one to three technical interviews and a manager round.',
     caveat:
-      'Accounts disagree on whether the hiring manager round is behavioural only, one 2024 loop added a product manager round and a department leader round, and two Singapore candidates had no online test. In 2024 accounts from the United States and Singapore the company shared preparation material, so ask the recruiter for it and for the rounds your team runs.',
+      'Accounts disagree on whether the hiring manager round is behavioural only, one 2024 loop added a product manager round and a department leader round, and two Singapore candidates had no online test. Most accounts since March 2025 are forum posts that give the questions of a round rather than a whole loop. TikTok\'s US app has been under a joint venture since January 2026, and no account here that names the United States is newer than October 2025. Ask the recruiter which company is hiring, which rounds your team runs and whether there is preparation material, which candidates in the United States and Singapore got in 2024.',
     checkedAt: '2026-11-13',
     variants: [
       {
         title: 'Frontend engineers, United States',
-        note: 'Most accounts in this list are from the United States; some Blind, LeetCode and blog accounts give no country.',
+        note: 'The accounts in this list that name a place are from the United States; the forum posts and most of the Blind, LeetCode and blog accounts give no country.',
         stages: [
           {
             stage: 'Online assessment',
             format:
-              'A timed online test that opened the 2025 US accounts, before any interview. A Seattle candidate had four questions in 70 minutes on CodeSignal, two easy and two medium, on basic web development in React, Vue or Angular; another had multiple-choice questions and two LeetCode-medium problems.',
-            appliesTo: 'The 2025 US accounts',
-            sources: [BYTEDANCE_TT1, BYTEDANCE_TT2, BYTEDANCE_TT10],
+              'A timed online test that opened the 2025 US accounts, before any interview. A Seattle candidate had four questions in 70 minutes on CodeSignal, two easy and two medium, on basic web development in React, Vue or Angular; another had multiple-choice questions and two LeetCode-medium problems. A September 2025 post with no country had a small React component to build.',
+            appliesTo: 'The 2025 US accounts and one with no country',
+            sources: [BYTEDANCE_TT1, BYTEDANCE_TT2, BYTEDANCE_TT10, BYTEDANCE_FL_OA_2025],
           },
           {
             stage: 'Recruiter call',
@@ -15379,7 +15490,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical rounds',
             format:
-              'Two live coding rounds in most accounts, 60 minutes in one: a LeetCode-style algorithm round and a frontend round. In the frontend round you build a UI component or write a JavaScript utility, on HackerRank in two 2024 accounts, alongside short questions on JavaScript, React and CSS. A 2024 San Jose loop mixed LeetCode and React coding in each of its two rounds, a 2024 onsite repeated both rounds, a loop from summer 2022 had three technical rounds, and a 2022 Seattle candidate could choose two algorithm problems or one algorithm and one frontend problem.',
+              'Two live coding rounds in most accounts, 60 minutes in one: a LeetCode-style algorithm round and a frontend round. In the frontend round you build a UI component or write a JavaScript utility, on HackerRank in two 2024 accounts, alongside short questions on JavaScript, React and CSS. A 2024 San Jose loop mixed LeetCode and React coding in both rounds, a 2024 onsite repeated both, a loop from summer 2022 had three technical rounds, and a 2022 Seattle candidate could choose two algorithm problems or one of each. In forum posts from March 2025 to March 2026, JavaScript to write or explain came up most, then a React component, then an algorithm problem; one July 2025 round was a whiteboard talk on frontend architecture.',
             appliesTo: 'Every complete loop in the accounts',
             sources: [
               BYTEDANCE_BD2,
@@ -15392,15 +15503,33 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BYTEDANCE_TT3,
               BYTEDANCE_TT4,
               BYTEDANCE_TT5,
+              BYTEDANCE_BULK_08,
+              BYTEDANCE_BULK_05,
+              BYTEDANCE_BULK_03,
+              BYTEDANCE_FL_ONSITE_2025,
+              BYTEDANCE_FL_DESIGN_2025,
+              BYTEDANCE_FL_FE_2025,
+              BYTEDANCE_FL_SENIOR_CODING_2025,
+              BYTEDANCE_BULK_01,
+              BYTEDANCE_FL_SENIOR_PHONE_2026,
             ],
             practice: { label: 'Debounce', path: '/javascript/coding/js-debounce' },
           },
           {
             stage: 'Hiring manager round',
             format:
-              'A round with the hiring manager that turned to system design in three 2024 accounts. In one it opened with five minutes on experience and added React and JavaScript questions and a short coding problem. A December 2023 candidate\'s recruiter said it could include technical questions, and TikTok and ByteDance employees replying on Blind disagreed on whether it is behavioural only.',
-            appliesTo: 'Most 2023 and 2024 loops',
-            sources: [BYTEDANCE_BD2, BYTEDANCE_BD8, BYTEDANCE_TT3, BYTEDANCE_TT4, BYTEDANCE_TT5],
+              'A round with the hiring manager that turned to system design in three 2024 accounts. In one it opened with five minutes on experience and added React and JavaScript questions and a short coding problem. Posts from May 2024 and August 2025 had an algorithm to implement, and an October 2025 post for a senior role a question on monitoring a frontend in production. A December 2023 candidate\'s recruiter said it could include technical questions, and TikTok and ByteDance employees replying on Blind disagreed on whether it is behavioural only.',
+            appliesTo: 'Most 2023 and 2024 loops, and two 2025 posts',
+            sources: [
+              BYTEDANCE_BD2,
+              BYTEDANCE_BD8,
+              BYTEDANCE_TT3,
+              BYTEDANCE_TT4,
+              BYTEDANCE_TT5,
+              BYTEDANCE_BULK_09,
+              BYTEDANCE_BULK_04,
+              BYTEDANCE_FL_HM_2025,
+            ],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
@@ -16407,19 +16536,19 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   'booking-com': {
     summary:
-      'Booking.com\'s hiring page describes a call with a sourcer or recruiter, interview rounds with the manager and team that depend on department and seniority, and technical tests and coding interviews for some technical roles. Frontend accounts from 2021 to 2023, mostly for Amsterdam, describe a HackerRank test, a recruiter call, one or two frontend coding rounds and a fit interview.',
+      'Booking.com\'s hiring page describes a call with a sourcer or recruiter, interview rounds with the manager and team that depend on department and seniority, and technical tests and coding interviews for some technical roles. Frontend accounts from 2021 to 2025, most often for Amsterdam, describe a timed online test, a recruiter call, one or two frontend coding rounds and a fit interview. The complete loops among them date from 2021 to mid-2023; the two from 2025 cover only the first stages.',
     caveat:
-      'Full-stack and senior roles add backend coding and a system design round. Three 2025 accounts are thinner: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design, so recent frontend loops may differ. More than half of the question list predates 2021: it comes from accounts of 2013 to 2020, when interviews with two developers covered short builds and JavaScript, HTML and CSS theory.',
+      'Full-stack and senior roles add backend coding and a system design round. The four 2025 accounts are thinner: one frontend candidate describes an online assessment, another a recruiter call and a live-coding round that stopped early because the coding tool failed, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer, up for a full-stack role, an easy React exercise and system design. Recent frontend loops may differ, so ask the recruiter for the rounds. More than half of the question list predates 2021: it comes from accounts of 2013 to 2020, when interviews with two developers covered short builds and JavaScript, HTML and CSS theory.',
     checkedAt: '2026-11-13',
     variants: [
       {
-        title: 'Frontend engineers, 2021 to 2023',
-        note: 'Three 2025 accounts, one frontend and two software engineer loops, are cited on the rounds they share with this loop.',
+        title: 'Frontend engineers, 2021 to 2025',
+        note: 'Four 2025 accounts, two frontend and two software engineer ones, are cited on the rounds they share with the older loops.',
         stages: [
           {
             stage: 'HackerRank assessment',
             format:
-              'A timed HackerRank test of 90–100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and a React component. One 2022 account had a single 120-minute project with a React front end and a Node API instead, and a 2021 candidate gives the pass mark as above 95%.',
+              'A timed HackerRank test of 90–100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and a React component. One 2022 account had a single 120-minute project with a React front end and a Node API instead, and a 2021 candidate gives the pass mark as above 95%. In March 2025 a candidate for a Shanghai role had 150 minutes for one frontend task, and the recruiter then announced a second assessment.',
             appliesTo: 'Junior to FE II',
             sources: [
               BOOKINGCOM_BK3,
@@ -16430,6 +16559,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BOOKINGCOM_BK11,
               BOOKINGCOM_BK17_DEVTO,
               BOOKINGCOM_GD_SEP_2021,
+              BOOKINGCOM_1P3A_SHANGHAI_OA_2025,
             ],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
             rehearsal: {
@@ -16446,7 +16576,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Frontend coding',
             format:
-              'One or two live rounds of about 60 minutes, usually with two engineers, building a UI component in plain JavaScript, HTML and CSS or in React; one 2022 account could choose plain JavaScript, Vue or React, and one 2023 round was a 40-minute monitored HackerRank session with three engineers. In 2025 a frontend developer had one live-coding round with two engineers, a senior software engineer an easy React exercise, and a software engineer a take-home before the first technical session.',
+              'One or two live rounds of about 60 minutes, usually with two engineers, building a UI component in plain JavaScript, HTML and CSS or in React; one 2022 account could choose plain JavaScript, Vue or React, and one 2023 round was a 40-minute monitored HackerRank session with three engineers. One May 2022 interview for an Amsterdam role was about Angular. In 2025 a frontend developer had a live-coding round with two engineers that stopped early because the coding tool failed, a senior software engineer an easy React exercise, and a software engineer a take-home before the first technical session.',
             appliesTo: 'Frontend roles',
             sources: [
               BOOKINGCOM_BK1,
@@ -16458,6 +16588,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               BOOKINGCOM_BK10,
               BOOKINGCOM_BK11,
               BOOKINGCOM_BK13_SENIOR_FULLSTACK,
+              BOOKINGCOM_BK16_ANGULAR,
               BOOKINGCOM_BK15_SENIOR_2025,
               BOOKINGCOM_BK18_SE1_2025,
               BOOKINGCOM_BK19_FE_2025,
@@ -16518,6 +16649,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           BOOKINGCOM_GD_FEB_2015,
           BOOKINGCOM_GD_MAR_2013,
         ],
+        practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
+      },
+      {
+        id: 'dynamic-form-react',
+        round: 'Frontend coding',
+        kind: 'React build',
+        topic: 'Dynamic form in React',
+        question:
+          'Implement a dynamic form in React. A candidate for a senior full-stack role reported it in May 2025, from a loop whose first coding round was a React exercise they called easy. The account does not say what had to change in the form.',
+        sources: [BOOKINGCOM_BK15_SENIOR_2025],
         practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
       },
       {
@@ -17792,13 +17933,13 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   servicenow: {
     summary:
-      'ServiceNow\'s How we hire page says interview rounds vary by position and may include a technical coding assessment or a presentation. Accounts from 2022 to 2025, two placed in Hyderabad by Taro and one in Amsterdam, describe a short screening call, two technical rounds of JavaScript, algorithm problems or design, a design or machine-coding round in some loops, and a hiring manager round.',
+      'ServiceNow\'s How we hire page says interview rounds vary by position and may include a technical coding assessment or a presentation. Accounts from 2022 to 2026, two placed in Hyderabad by Taro, one in Amsterdam and one in San Diego, describe a short screening call, two or more technical rounds of JavaScript, algorithm problems or design, a design or machine-coding round in some loops, and a hiring manager round.',
     caveat:
-      'The table follows the accounts from India, Amsterdam or no stated place. Two Santa Clara accounts from 2023 and 2024 are not in it: a recruiter call, a HackerRank screen and three technical rounds in one, a recruiter screen and one-hour algorithm interviews in the other; their questions are in the list without a round. Most accounts met the hiring manager after the technical rounds, while a 2022 Amsterdam loop and a 2025 plan put that round first, and one 2025 account ended with a general talk with a director.',
+      'The table follows the accounts from India, Amsterdam, San Diego or no stated place. Two Santa Clara accounts from 2023 and 2024 are not in it: a recruiter call, a HackerRank screen and three technical rounds in one, a recruiter screen and one-hour algorithm interviews in the other; their questions are in the list without a round. Most accounts met the hiring manager after the technical rounds, while a 2022 Amsterdam loop and a 2025 plan put that round first, and one 2025 account ended with a general talk with a director. The October 2026 loop, from San Diego, was edited by the prep site that published it.',
     checkedAt: '2026-11-13',
     variants: [
       {
-        title: 'UI and frontend engineers, 2022 to 2025',
+        title: 'UI and frontend engineers, 2022 to 2026',
         stages: [
           {
             stage: 'Screening call',
@@ -17810,35 +17951,35 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'JavaScript fundamentals',
             format:
-              'JavaScript questions and one to three coding problems, an hour long in a 2023 account. That account added HTML and CSS questions, and a 2025 account named the round JavaScript and React fundamentals.',
+              'JavaScript questions and one to three coding problems, an hour long in a 2023 account. That account added HTML and CSS questions, and a 2025 account named the round JavaScript and React fundamentals. A 2025 post from Hyderabad covers the round twice, each time with two algorithm problems, beside JavaScript questions in one and a small React build in the other; both ended in a rejection.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_LC_HYDERABAD_2025],
             // The closures task practises a locked row; this free polyfill has the shape of the open map row.
             practice: { label: 'Implement arrayForEach', path: '/javascript/coding/js-array-foreach' },
           },
           {
             stage: 'Second technical round',
             format:
-              'A harder JavaScript round or an hour of algorithm problems, three of them in a 2023 account. A 2025 account had high- and low-level design here, on the same day as the first round, and a 2025 plan lists a 90-minute panel on algorithms and system design.',
+              'A harder JavaScript round or an hour of algorithm problems, three of them in a 2023 account. A 2025 account had high- and low-level design here, on the same day as the first round, and a 2025 plan lists a 90-minute panel on algorithms and system design. In an October 2026 loop the first two of four rounds were one coding problem each, scheduled for 45 minutes.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN8],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN8, SERVICENOW_PRACHUB_SENIOR_2026],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
             stage: 'Design or machine coding',
             format:
-              'A small web app to design and build in plain JavaScript, or a coding problem and a UI to build. The 2024 account offered React, Angular or plain JavaScript, HTML and CSS for the build, and its interviewer helped when the candidate was stuck.',
+              'A small web app to design and build in plain JavaScript, or a coding problem and a UI to build. The 2024 account offered React, Angular or plain JavaScript, HTML and CSS for the build, and its interviewer helped when the candidate was stuck. The frontend round of an October 2026 loop had short JavaScript and CSS tasks instead of a build.',
             appliesTo: 'Some loops',
-            sources: [SERVICENOW_SN4, SERVICENOW_SN5],
+            sources: [SERVICENOW_SN4, SERVICENOW_SN5, SERVICENOW_PRACHUB_SENIOR_2026],
             // The todo list practises a locked row, so the open link is a general list build.
             practice: { label: 'React list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
           },
           {
             stage: 'Hiring manager',
             format:
-              'The hiring manager\'s round: JavaScript questions, a coding or design task, behavioural questions, or a mix of them. It was short in a 2025 account and an hour in a 2023 one; a 2022 Amsterdam round was competency-based, on behaviour and past projects, and a 2025 plan put a 45-minute behavioural and code-along round with the hiring manager first.',
+              'The hiring manager\'s round: JavaScript questions, a coding or design task, behavioural questions, or a mix of them. It was short in a 2025 account and an hour in a 2023 one; a 2022 Amsterdam round was competency-based, on behaviour and past projects, and a 2025 plan put a 45-minute behavioural and code-along round with the hiring manager first. An October 2026 loop closed with it, on past projects and the candidate\'s part in them.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN10, SERVICENOW_HM_IC2_2025, SERVICENOW_SN8],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN10, SERVICENOW_HM_IC2_2025, SERVICENOW_SN8, SERVICENOW_PRACHUB_SENIOR_2026],
             // Map versus Object practises a locked row, so the open link is the behavioural guide.
             practice: { label: 'Crafting STAR stories', path: '/guides/behavioral/stories' },
           },
@@ -17954,6 +18095,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'React counter', path: '/react/coding/react-counter' },
       },
       {
+        id: 'valid-parentheses',
+        round: 'Second technical round',
+        kind: 'Algorithm',
+        topic: 'Valid parentheses',
+        question: 'Check whether the parentheses in a string are matched correctly, then explain the time and space complexity. It was the coding problem of the first round in an October 2026 loop.',
+        open: true,
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Valid parentheses (balanced brackets)', path: '/javascript/coding/js-valid-parentheses' },
+      },
+      {
+        id: 'lru-cache',
+        round: 'Second technical round',
+        kind: 'Algorithm',
+        topic: 'LRU cache',
+        question: 'Implement an LRU cache. The interviewer asked for a doubly linked list; the candidate notes that an ordered hash map would use less memory.',
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Create an LRU cache', path: '/javascript/coding/js-create-lru-cache' },
+      },
+      {
         id: 'closure-counters-in-loops',
         round: 'Second technical round',
         kind: 'JavaScript',
@@ -18045,6 +18205,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Implement a throttling function, in the same frontend round.',
         sources: [SERVICENOW_PRACHUB_SENIOR_2026],
         practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+      },
+      {
+        id: 'variable-scope-and-shadowing',
+        round: 'Design or machine coding',
+        kind: 'JavaScript',
+        topic: 'Variable scope and shadowing',
+        question: 'Questions on variable scope in JavaScript and on shadowing, where an inner variable hides an outer one of the same name, in the same frontend round.',
+        promptNotShared: true,
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Predict what hoisted and shadowed names print', path: '/javascript/trivia/js-var-hoisting-shadowing-output' },
+      },
+      {
+        id: 'flatten-an-array',
+        round: 'Design or machine coding',
+        kind: 'JavaScript',
+        topic: 'Flatten an array',
+        question: 'Flatten an array, in the same frontend round; the account does not say how deep it was nested.',
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Flatten one level', path: '/javascript/coding/js-flatten-once' },
       },
       {
         id: 'map-versus-object',
@@ -18487,7 +18666,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   spotify: {
     summary:
-      'Spotify\'s hiring pages describe a recruiter call by video or phone, a second interview with one or two team members and a final round with several, one interviewer leading and the others shadowing. Accounts from 2018 to 2025, most from web and full-stack engineers, describe a screen of JavaScript and CSS questions with a coding task, then a final of about four interviews, in most accounts a plain HTML, CSS and JavaScript round, algorithms, system design and values.',
+      'Spotify\'s hiring pages describe a recruiter call by video or phone, a second interview with one or two team members and a final round with several, one interviewer leading and the others shadowing. Accounts from 2018 to 2026, most from web and full-stack engineers, describe a screen of JavaScript and CSS questions with a coding task, then a final of about four interviews, in most accounts a plain HTML, CSS and JavaScript round, algorithms, system design and values.',
     caveat:
       'Web engineer accounts stop in 2023, most accounts are anonymous interview reviews re-posted on Taro, many dated to the first of a month, and the 2026 source is a full-stack candidate\'s Blind post written before the final. A 2022 senior full-stack loop and a 2025 software engineer loop had a case study on a production problem and no web round in the final, and one hired candidate had no debugging round.',
     checkedAt: '2026-11-13',
@@ -20687,7 +20866,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   shopee: {
     summary:
-      'Shopee\'s How we hire page lists five steps (Apply, Getting to Know You, Putting Your Skills to the Test, Meet the Hiring Manager, Preparing to Join Us) and says the number of rounds varies with the role and seniority. The accounts behind this table describe four shapes: a Ho Chi Minh City frontend loop posted in 2025, with an HR call, a two-hour frontend round, a CS-fundamentals round, a behavioural interview and a final conversation; Singapore graduate loops from 2020 to 2022, with an online assessment, online rounds of 60 to 90 minutes on a shared editor and an HR call; Chinese-language campus and social-hire loops from 2019 to 2022, with two technical interviews and HR, run per department for the two social hires, and a written test for some campus roles in the reprinted posting; and two Taipei loops, with an HR call, a written test in 2021, interviews with the team, and a senior-manager chat in 2023.',
+      'Shopee\'s How we hire page lists five steps (Apply, Getting to Know You, Putting Your Skills to the Test, Meet the Hiring Manager, Preparing to Join Us) and says the number of rounds varies with the role and seniority. The accounts behind this table describe four shapes: a Ho Chi Minh City frontend loop posted in 2025, with an HR call, a two-hour frontend round, a CS-fundamentals round, a behavioural interview and a final conversation; Singapore graduate loops from 2020 to 2022, with an online assessment, online rounds of 60 to 90 minutes on a shared editor and an HR call; Chinese-language campus and social-hire loops from 2019 to 2022, with two technical interviews and HR, run per department for the two social hires, a written test for some campus roles in the reprinted posting, and single rounds reported up to January 2026; and two Taipei loops, with an HR call, a written test in 2021, interviews with the team, and a senior-manager chat in 2023.',
     caveat:
       'The Ho Chi Minh City table rests on one account and the Taipei table on two, one of them a senior software engineer whose account does not say the role was frontend. The Singapore table has one frontend first round beside three backend or platform graduates\' loops; no full account of a Singapore loop for experienced frontend engineers was found, so that loop has no table. Most accounts are from 2019 to 2022 and written in Chinese, and the accounts in the mainland-China table name no city. The question list adds LeetCode posts with online-assessment and interview problems from 2020 to 2022, kept for their algorithm and data-structure problems.',
     checkedAt: '2026-11-13',
@@ -20762,21 +20941,21 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
       {
-        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2022',
+        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2026',
         note:
-          'The official line comes from a campus posting for students graduating in 2027, in Beijing, Shanghai and Shenzhen, reprinted on a campus jobs site in April 2026. The accounts, written in Chinese on Juejin and a prep forum, are campus loops from 2019 to 2021 and social-hire loops from 2020 and 2022, and none names its city; both social hires were re-interviewed by a second department.',
+          'The official line comes from a campus posting for students graduating in 2027, in Beijing, Shanghai and Shenzhen, reprinted on a campus jobs site in April 2026. The accounts, written in Chinese on Juejin and a prep forum, are campus loops from 2019 to 2021, social-hire loops from 2020 and 2022, a written test from 2024 and first rounds from November 2025 and January 2026, and none names its city; both social hires were re-interviewed by a second department.',
         stages: [
           {
             stage: 'Application or referral, then a written test',
             format:
-              'An online application or a referral, then a written test that some roles skip, before two to three technical rounds. The campus posting writes it as 网申/内推 > 笔试（部分岗位不设笔试） > 2-3轮专业面试 > HR沟通 > Offer.',
+              'An online application or a referral, then a written test that some roles skip, before two to three technical rounds. The campus posting writes it as 网申/内推 > 笔试（部分岗位不设笔试） > 2-3轮专业面试 > HR沟通 > Offer. A June 2024 post describes two short coding tasks from a written test.',
             appliesTo: 'Campus candidates',
-            sources: [SHOPEE_CHINA_CAMPUS_REPRINT],
+            sources: [SHOPEE_CHINA_CAMPUS_REPRINT, SHOPEE_S42_WRITTEN_TEST_2024],
           },
           {
             stage: 'First technical interview',
             format:
-              'Quick questions on JavaScript, CSS, the browser, HTTP and Vue or React, then one to three short coding tasks. The 2019 account says the interviewer guides the candidate\'s thinking.',
+              'Quick questions on JavaScript, CSS, the browser, HTTP and Vue or React, then one to three short coding tasks. The 2019 account says the interviewer guides the candidate\'s thinking. A November 2025 first round added databases and Python, and one in January 2026 took about an hour, most of it on the candidate\'s own projects.',
             appliesTo: 'Front-end engineers, campus and social hires',
             sources: [
               SHOPEE_S3_JUEJIN_2020,
@@ -20786,6 +20965,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               SHOPEE_S9_CAMPUS_2021,
               SHOPEE_S10_CAMPUS_2019,
               SHOPEE_S11_CAMPUS_2020,
+              SHOPEE_S46_CAMPUS_2025,
+              SHOPEE_S47_CAMPUS_2026,
             ],
             practice: { label: 'Frontend fundamentals quiz', path: '/guides/interview-blueprint/quiz' },
           },

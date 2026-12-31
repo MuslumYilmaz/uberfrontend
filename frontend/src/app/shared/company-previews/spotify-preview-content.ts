@@ -49,7 +49,7 @@ export const SPOTIFY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public Spotify prep guide',
     subtitle:
-      'Spotify\'s hiring pages describe a recruiter call, a second interview with one or two team members and a final round with several. Candidates from 2018 to 2025, most of them web and full-stack engineers, describe how each step went; under the table are the {questions} questions they reported, and the first, a form that fetches from the Spotify API and renders the result, is open.',
+      'Spotify\'s hiring pages describe a recruiter call, a second interview with one or two team members and a final round with several. Candidates from 2018 to 2026, most of them web and full-stack engineers, describe how each step went; under the table are the {questions} questions they reported, and the first, a form that fetches from the Spotify API and renders the result, is open.',
     caveat:
       'Most accounts are anonymous reviews re-posted on Taro, many dated only to the month, and the web engineer ones stop in 2023. A 2022 full-stack final and a 2025 software engineer final had a case study and no web hour, so ask your recruiter which interviews your final holds.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2018–2026', 'Full practice set requires Premium'],

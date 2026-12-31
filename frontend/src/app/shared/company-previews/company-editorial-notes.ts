@@ -133,16 +133,17 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
-        'ByteDance and TikTok publish interview tips for students and graduates only, so the loops on this page come from candidates who posted between 2020 and 2025, in the United States, Singapore and Australia. A table for each loop shape sets out the rounds, then come the questions candidates reported; the first, a tooltip component built and run in HackerRank in a 2024 loop, is open to every reader.',
+        'ByteDance and TikTok publish interview tips for students and graduates only, so the loops on this page come from candidates who posted between 2020 and 2026, in the United States, Singapore and Australia where they name a place. A table for each loop shape sets out the rounds, then come the questions candidates reported; the first, a tooltip component built and run in HackerRank in a 2024 loop, is open to every reader.',
     },
     intro: [
-      'The two early-careers pages, linked below, tell candidates to expect two to three interviews on coding, algorithms and design, and suggest practising on online coding sites; the TikTok page adds that an assessment depends on the role and region. Everything else comes from candidates: Blind threads posted in 2023 and 2024, LeetCode posts from 2020 to 2025, a summer 2022 loop written up on a prep site in January 2023, and Taro accounts from 2021 to 2025. Three of the Blind posters wrote before they had a result.',
+      'The two early-careers pages, linked below, tell candidates to expect two to three interviews on coding, algorithms and design, and suggest practising on online coding sites; the TikTok page adds that an assessment depends on the role and region. Everything else comes from candidates: Blind threads posted in 2023 and 2024, LeetCode posts from 2020 to 2025, a summer 2022 loop written up on a prep site in January 2023, Taro accounts from 2021 to 2025, two Juejin posts, and forum posts from late 2023 to March 2026, most of them on the questions of a single round. Three of the Blind posters wrote before they had a result.',
     ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'Two technical rounds and a hiring manager round, by region',
       paragraphs: [
-        'Most accounts from 2022 to 2024, the bulk of them from the United States, start with a short call: 15 minutes in a 2022 Seattle loop, 30 in a 2024 loop. Two live coding rounds follow, one LeetCode-style and one frontend, then a hiring manager round that turned to system design in three 2024 loops. The 2025 US accounts open with a timed online test instead, and two of them close with a behavioural round. A summer 2022 loop of three technical rounds and an HR round took two weeks from application to the last interview.',
+        'Most whole loops from 2022 to 2024, about half of them from the United States and the rest with no country given, start with a short call: 15 minutes in a 2022 Seattle loop, 30 in a 2024 loop. Two live coding rounds follow, one LeetCode-style and one frontend, then a hiring manager round that turned to system design in three 2024 loops. The 2025 US accounts open with a timed online test instead, and two of them close with a behavioural round. A summer 2022 loop of three technical rounds and an HR round took two weeks from application to the last interview.',
+        'The newest posts, from March 2025 to March 2026, mostly give the questions of a single round, so they show what is asked now rather than how many rounds to expect. JavaScript to write or explain comes up most in them, promise helpers above all, then React components, often ones that load what they show, and then algorithm problems.',
       ],
       bullets: [
         {
@@ -156,7 +157,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           text: 'In the frontend round you build a UI component or write a JavaScript utility live, with short questions on JavaScript, React and CSS. Two 2024 candidates did it on HackerRank, one of them building the tooltip that opens the question list below, and a 2022 Seattle candidate could pick two algorithm problems or one algorithm and one frontend problem.',
         },
         {
-          text: 'One 2024 loop added a product manager round on cross-functional work and a final round with a department leader, which a TikTok employee replying on the thread called a wildcard. On a December 2023 Blind thread, TikTok and ByteDance employees disagreed on whether the hiring manager round is behavioural only.',
+          text: 'One 2024 loop added a product manager round on cross-functional work and a final round with a department leader, which a TikTok employee replying on the thread called a wildcard. The hiring manager round is often technical: besides the three design discussions, posts from May 2024 and August 2025 had an algorithm to implement in it.',
         },
         {
           text: 'Singapore and Australia loops run two or three technical rounds of about an hour that mix fundamentals with coding; several add a hiring manager or director round, and most end with HR. Two Singapore candidates had no online test, and a 2025 Singapore loop took a week.',
@@ -195,13 +196,13 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Debounce',
           path: '/javascript/coding/js-debounce',
           access: 'free',
-          why: 'A small JavaScript utility written from scratch, the other shape the frontend round takes; debounce is our pick, not a reported task.',
+          why: 'A small JavaScript utility written from scratch, the other shape the frontend round takes; a version of it is among the reported questions, most recently in March 2026.',
         },
         {
           label: 'Frontend system design blueprint',
           path: '/guides/system-design-blueprint',
           access: 'free',
-          why: 'For the hiring manager round, which turned to system design in three 2024 loops, and for the design discussion that closed a 2022 technical round.',
+          why: 'For the hiring manager round, which turned to system design in three 2024 loops, for a July 2025 whiteboard round on frontend architecture, and for the design discussion that closed a 2022 technical round.',
         },
         {
           label: 'Behavioral interview guide',
@@ -217,7 +218,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       items: [
         {
           question: 'Is the hiring manager round behavioural only?',
-          answer: 'Accounts disagree. In three 2024 loops the hiring manager asked a system design question, and in one also React and JavaScript questions and a short coding problem; one poster later called the design in their loop front end specific. On a December 2023 Blind thread the poster’s recruiter said it could include technical questions, and TikTok and ByteDance employees replying split between behavioural only and likely coding.',
+          answer: 'Often not. In three 2024 loops the hiring manager asked a system design question, and in one also React and JavaScript questions and a short coding problem; one poster later called the design in their loop front end specific. Posts from May 2024 and August 2025 had an algorithm to implement, and an October 2025 post for a senior role a question on monitoring a frontend in production. On a December 2023 Blind thread the poster’s recruiter said it could include technical questions, and TikTok and ByteDance employees replying split between behavioural only and likely coding.',
         },
         {
           question: 'Does every loop start with an online test?',
@@ -239,33 +240,36 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
-        'Microsoft’s hiring tips give the loop in general terms; frontend candidates interviewed in Bangalore, Tel Aviv, Belgrade and the United States between 2020 and 2025 add the rounds: a machine-coding build in plain JavaScript or React, JavaScript and React concepts, algorithms, design and a hiring manager. The first reported question, a weekly calendar view from a 2020 machine-coding round, is open to every reader.',
+        'Frontend candidates describe machine coding, JavaScript and React questions, algorithms, design and a hiring manager, in an order that changes with the team. Prepare to build a small UI both ways: most builds reported since 2024 are in React, while the prompts from 2020 and 2021 that name a stack ask for plain JavaScript, HTML and CSS. The first reported question, a weekly calendar from a 2020 machine-coding round, is open to every reader.',
     },
     intro: [
-      'Microsoft’s own hiring pages, linked below, explain how its loop works and what candidates may not do, with nothing specific to frontend. The rounds and questions come from candidates: a 2020 dev.to post by a Software Engineer II (UI) who accepted an offer in Bangalore, LeetCode posts from 2020 to 2025 and Taro accounts from Bangalore, Tel Aviv, New York and Belgrade. Two of these candidates, in 2022 and 2024, applied for frontend roles and were interviewed almost only on algorithms.',
+      'Microsoft’s own hiring pages, linked below, explain how its loop works and what candidates may not do, with nothing specific to frontend. The rounds and questions come from candidates. The fullest account is a 2020 dev.to post by a Software Engineer II (UI) who accepted an offer in Bangalore, and LeetCode posts and Taro reviews add loops from India, Israel, Serbia and the United States. Most accounts since late 2023 are short forum posts with a question or two, so this page knows more about what was asked lately than about how a recent loop runs.',
     ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'From a single interview to six rounds',
       paragraphs: [
-        'Microsoft’s hiring tips describe, for some candidates, a brief screening conversation, then usually two to four conversations of up to an hour with potential teammates and cross-functional colleagues, by phone, on Teams or in person. The frontend accounts vary more: a 2020 Bangalore loop ran six rounds and a 2021 one five, the 2024 senior and SDE 2 loops four, and a 2022 Tel Aviv loop two one-hour interviews after a short HR call.',
+        'Microsoft’s hiring tips describe, for some candidates, a brief screening conversation, then usually two to four conversations of up to an hour with potential teammates and cross-functional colleagues, by phone, on Teams or in person. The frontend accounts vary more: a 2020 Bangalore loop ran six rounds and a 2021 one five, the 2024 senior and SDE 2 loops four, and a 2022 Tel Aviv loop two one-hour interviews after a short HR call. One posted in November 2026, about an earlier interview with a games team, had three after the recruiter call and ended in an offer.',
       ],
       bullets: [
         {
-          text: 'In three Bangalore loops from 2020 and 2021 machine coding came first: a UI build, two hours long in one of them and limited to plain JavaScript, HTML and CSS in the two prompts that name a stack. A fourth 2020 Bangalore candidate had about 40 minutes of an hour-long phone round for a UI build, and three accounts from 2024 and 2025 build React components.',
+          text: 'Machine coding is a UI build, and in three Bangalore loops from 2020 and 2021 it came first, two hours long in one of them. The prompts from those years that name a stack ask for plain JavaScript, HTML and CSS; most builds reported since 2024 are in React.',
           link: {
             label: 'See the frontend stages',
             fragment: 'microsoft-interview-process-1',
           },
         },
         {
+          text: 'A build can also be a take-home: one candidate got it at the end of the first interview and walked a panel through the code in the second.',
+        },
+        {
           text: 'Concept rounds ask for output predictions, polyfills and promise work in JavaScript and React; a 2020 round began with ten minutes on the candidate’s own machine-coding code.',
         },
         {
-          text: 'Algorithm problems appear in six of the accounts. In 2022 and 2024 two frontend candidates were interviewed on little else, one of them by a backend developer.',
+          text: 'Algorithm problems are the largest group in the question list, and they reach into 2026: a senior phone screen on Teams had one. In 2022 and 2024 two frontend candidates were interviewed on little else, one of them by a backend developer.',
         },
         {
-          text: 'Design meant class design in a 2020 and a 2021 loop; in 2024 a senior loop opened with system design and an SDE 2 loop had a component design round.',
+          text: 'Design meant class design in a 2020 and a 2021 loop; in 2024 a senior loop opened with system design and an SDE 2 loop had a component design round. In 2026 a Software Engineer II candidate had to design a feature and then build some of it.',
         },
         {
           text: 'A 2020 loop ended with an As Appropriate round: an hour with an interviewer at GM or Partner level, which the candidate warns is not a formality.',
@@ -304,7 +308,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Promise chains and async/await',
           path: '/javascript/trivia/js-promises-async-await',
           access: 'free',
-          why: 'Promises come up in the concept rounds of five accounts between 2020 and 2025.',
+          why: 'Promises come up in concept rounds reported from 2020 to 2025, as output questions and as functions to write.',
         },
         {
           label: 'The event loop',
@@ -316,13 +320,13 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'React fetch and render a list',
           path: '/react/coding/react-fetch-list-states',
           access: 'free',
-          why: 'Three accounts from 2024 and 2025 built React components in their coding rounds; start with a small one that fetches data and shows its loading, error and empty states.',
+          why: 'Most UI builds reported since 2024 are in React; start with a small one that fetches data and shows its loading, error and empty states.',
         },
         {
           label: 'Valid Parentheses',
           path: '/javascript/coding/js-valid-parentheses',
           access: 'free',
-          why: 'Six of the accounts include algorithm problems. This one is a warm-up we picked, not a reported Microsoft question.',
+          why: 'Algorithm problems are the largest group in the question list. This one is a warm-up we picked, not a reported Microsoft question.',
         },
       ],
     },
@@ -333,17 +337,17 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         {
           question: 'How many rounds should I expect?',
           answer:
-            'Microsoft’s hiring tips say most interviews include two to four conversations of up to an hour. The accounts run from a single live-coding interview in a 2024 Belgrade loop, after an HR introduction and a test task it gives no detail on, to six rounds in a 2020 Bangalore loop; the 2024 senior and SDE 2 loops had four. Your recruiter can confirm the number for your team.',
+            'Microsoft’s hiring tips say most interviews include two to four conversations of up to an hour. The accounts run from a single live-coding interview in a 2024 Belgrade loop, after an HR introduction and a test task it gives no detail on, to six rounds in a 2020 Bangalore loop. The 2024 senior and SDE 2 loops had four, and a loop that ended in an offer, posted in November 2026, had three after the recruiter call. Your recruiter can confirm the number for your team.',
         },
         {
           question: 'What happens in the machine coding round?',
           answer:
-            'You build a UI within the round. A 2020 Software Engineer II (UI) candidate had two hours, could put questions to the interviewer and notes that a starter zip may be provided; another 2020 Bangalore candidate coded for about 40 minutes of an hour-long phone round with two interviewers and was asked to run the code when time ran out. Two Bangalore prompts from 2020 and 2021 allowed only JavaScript, HTML and CSS, while three accounts from 2024 and 2025 built React components. The weekly calendar at the top of the reported questions can be read in full.',
+            'You build a UI within the round. A 2020 Software Engineer II (UI) candidate had two hours, could put questions to the interviewer and notes that a starter zip may be provided; another 2020 Bangalore candidate coded for about 40 minutes of an hour-long phone round with two interviewers and was asked to run the code when time ran out. The prompts from 2020 and 2021 that name a stack ask for plain JavaScript, HTML and CSS, while most builds reported since 2024 are in React, so practise both and ask your recruiter which one your team uses. One candidate had a take-home instead of a live build. The weekly calendar at the top of the reported questions can be read in full; our practice version of it is in React.',
         },
         {
           question: 'Are these questions confirmed by Microsoft?',
           answer:
-            'No. They come from candidates’ posts on LeetCode, dev.to and Taro between 2020 and 2025, and the wording here is ours.',
+            'No. They come from candidates’ posts on LeetCode, Taro, dev.to, Medium and other sites, dated 2017 to 2026, and the wording here is ours. A post can be newer than the interview it describes.',
         },
       ],
     },
@@ -358,21 +362,21 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       kicker: 'Public preview and process notes',
       subtitle: 'A recruiter call, an online assessment that is often on Codility, a one-hour screen, then a virtual onsite of three or four rounds, as frontend candidates described them between 2020 and 2026. Intern loops, which one intern called very team dependent, have a table of their own, and the search bar from a 2025 screen opens the reported questions.',
     },
-    intro: ['Tesla has no public interview page for frontend roles, so this page rests on candidates’ posts on Taro, Blind, LeetCode and a prep site. Most frontend accounts are from the US and one 2025 account is from Amsterdam; several Blind posts record what a recruiter planned before the interview rather than how it went. The question list also draws on intern loops, a 2022 full-stack new-grad loop on Autopilot and a 2020 general SDE-1 loop, from which only frontend, web and algorithm questions are kept.'],
+    intro: ['Tesla has no public interview page for frontend roles, so this page rests on candidates’ posts on Taro, Blind, LeetCode, a forum and prep sites. Most frontend accounts that name a place are from the US and one 2025 account is from Amsterdam; several Blind posts record what a recruiter planned before the interview rather than how it went. The question list also draws on intern loops, a 2025 senior full-stack loop, a 2022 full-stack new-grad loop on Autopilot and a 2020 general SDE-1 loop, from which only frontend, web and algorithm questions are kept.'],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'Assessment, screen, then a three or four round onsite',
-      paragraphs: ['Two accounts open with a recruiter or HR call; most start with an online assessment, often on Codility, then a one-hour technical screen. The onsite mixes frontend coding, an algorithm round, frontend system design and a behavioural or hiring manager conversation. A 2020 recruiter planned a 60-minute hiring manager interview, a 30-minute product manager interview and two 45-minute engineer rounds, and said two of three coding rounds would be frontend-focused and the third on algorithms; which interview holds the third is not stated. A 2022 account gives its virtual onsite three and a half hours.'],
+      paragraphs: ['Three accounts open with a recruiter or HR call; most start with an online assessment, often on Codility, then a one-hour technical screen. The onsite mixes frontend coding, an algorithm round, frontend system design and a behavioural or hiring manager conversation. A 2020 recruiter planned a 60-minute hiring manager interview, a 30-minute product manager interview and two 45-minute engineer rounds, and said two of three coding rounds would be frontend-focused and the third on algorithms; which interview holds the third is not stated. A 2022 account gives its virtual onsite three and a half hours.'],
       bullets: [
         {
-          text: 'Assessments vary: two hours for five questions on Codility in a 2022 account; three hours in a 2021 one, with an HTML and CSS question, a React question and a string problem; basic front-end framework tasks in a 2020 one.',
+          text: 'Assessments vary: two hours for five questions on Codility in a 2022 account; three hours in a 2021 one, with an HTML and CSS question, a React question and a string problem; basic front-end framework tasks in a 2020 one; 90 minutes for three problems, one of them SQL, for a senior full-stack candidate in 2025.',
           link: {
             label: 'See the assessment stage',
             fragment: 'tesla-interview-process-1',
           },
         },
         {
-          text: 'The one-hour screen took different shapes. In 2025 it was live React coding with basic JavaScript questions and a search bar, the question that opens the list below; in 2022 a senior developer on the team asked React questions about the candidate’s take-home and an easy LeetCode problem.',
+          text: 'The one-hour screen took different shapes. In 2025 it was live React coding with basic JavaScript questions and a search bar, the question that opens the list below; in 2022 a senior developer on the team asked React questions about the candidate’s take-home and an easy LeetCode problem; in March 2026 it was nearly all live React coding, on one component.',
           link: {
             label: 'See the technical screen',
             fragment: 'tesla-interview-process-1-stage-technical-screen',
@@ -442,15 +446,15 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       items: [
         {
           question: 'Does Tesla use a take-home?',
-          answer: 'One account mentions one: in 2022 a senior developer on the team asked React questions about a take-home assessment the candidate had submitted; most other accounts describe a timed online assessment, often on Codility. One intern called the format very team dependent, so ask the recruiter what your team sets.',
+          answer: 'Some teams do. In 2022 a senior developer on the team asked React questions about a take-home the candidate had submitted, a January 2024 candidate had one as the first round, and a July 2024 candidate for Autopilot frontend spent far longer on theirs than its estimate. Most other accounts describe a timed online assessment, often on Codility. One intern called the format very team dependent, so ask the recruiter what your team sets.',
         },
         {
           question: 'Is there a system design round?',
-          answer: 'The 2020 and 2024 onsite accounts each had one frontend system design round, and one intern loop ended with a system design final. A 2025 intern account lists system design for UI components among its technical questions.',
+          answer: 'In most onsites that list their rounds, yes. The 2020 onsite and two from 2024 each had one frontend system design round, a 2025 senior full-stack loop had two design rounds, neither on a frontend, and one intern loop ended with a system design final. Two 2025 intern accounts had design questions as well.',
         },
         {
           question: 'Where do the reported questions come from?',
-          answer: 'From candidates’ posts on Taro, LeetCode and a prep site dated 2020 to 2025, written here in our words; one behavioural question comes from a Blind commenter. Some come from intern, full-stack and general software engineer loops. None is confirmed by Tesla.',
+          answer: 'From candidates’ posts on Taro, LeetCode, a forum and prep sites, dated 2020 to 2026, written here in our words; one behavioural question comes from a Blind commenter. Some come from intern, full-stack and general software engineer loops. None is confirmed by Tesla.',
         },
       ],
     },
@@ -460,16 +464,16 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     slug: 'booking-com',
     title: 'Booking.com Frontend Interview Process and Fit Interview',
     h1: 'Booking.com Frontend Interview Questions and Process',
-    description: 'How public reports from 2021 to 2023 describe Booking.com frontend interviews: a HackerRank test, coding rounds with two engineers and the fit interview.',
+    description: 'How public reports from 2021 to 2025 describe Booking.com frontend interviews: a HackerRank test, coding rounds with two engineers and the fit interview.',
     hero: {
       kicker: 'Public preview and process notes',
-      subtitle: 'Booking.com publishes a four-step hiring journey. Frontend accounts from 2021 to 2023 fill in the rounds: a HackerRank test of 90 to 100 minutes, one or two live coding rounds of about an hour with two engineers, in plain JavaScript or React, and a fit interview, with engineering managers in one account. Each round follows in turn, then the questions candidates reported, with the first one and several short theory questions open.',
+      subtitle: 'Booking.com publishes a four-step hiring journey. Frontend accounts from 2021 to 2025 fill in the rounds: a HackerRank test, mostly of 90 to 100 minutes, one or two live coding rounds of about an hour with two engineers, in plain JavaScript or React, and a fit interview, with engineering managers in one account. Each round follows in turn, then the questions candidates reported, with the first one and several short theory questions open.',
     },
-    intro: ['The official page, linked below, describes Application, Interview, Business and Feedback steps over three to six weeks, with technical tests and coding interviews for some technical roles. The frontend detail comes from candidate accounts from 2021 to mid-2023, most of them for Amsterdam roles. Three 2025 accounts say less: a frontend developer describes a recruiter call and a live-coding round with two engineers, and two software engineer loops add a take-home, an easy React exercise and system design. Older accounts, from 2013 to 2020, supply most of the question list, from a form validator that more candidates report than any other task to the JavaScript, HTML and CSS theory at its end.'],
+    intro: ['The official page, linked below, describes Application, Interview, Business and Feedback steps over three to six weeks, with technical tests and coding interviews for some technical roles. The complete frontend loops come from candidate accounts from 2021 to mid-2023, most often for Amsterdam roles. Four 2025 accounts say less: one frontend candidate describes a longer online assessment for a Shanghai role, another a recruiter call and a live-coding round with two engineers that stopped early because the coding tool failed, and two software engineer loops add a take-home, an easy React exercise and system design. Older accounts, from 2013 to 2020, supply most of the question list, from a form validator that more candidates report than any other task to the JavaScript, HTML and CSS theory at its end.'],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'HackerRank test, recruiter call, coding rounds, fit interview',
-      paragraphs: ['The HackerRank test runs 90 to 100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and one React component. A short recruiter call follows, 15 minutes in one full-stack account, sometimes with a few technical questions, then one or two coding rounds of about 60 minutes with two engineers, and a fit interview, with engineering managers in one account and 60 minutes in that same full-stack account.'],
+      paragraphs: ['The HackerRank test runs 90 to 100 minutes with about five items: two algorithm problems, mostly easy (one account had a medium), two HTML and CSS multiple-choice questions and one React component. A short recruiter call follows, 15 minutes in one full-stack account, sometimes with a few technical questions, then one or two coding rounds of about 60 minutes with two engineers, and a fit interview, with engineering managers in one account and 60 minutes in that same full-stack account. That order comes from the loops of 2021 to mid-2023; the 2025 frontend accounts end before the fit interview.'],
       bullets: [
         {
           text: 'In the coding rounds the candidate builds a UI component live with two engineers, in plain JavaScript, HTML and CSS or in React. An autocomplete search box recurs from 2021 to 2023 and opens the question list below; the other tasks candidates reported are in the same list.',
@@ -479,13 +483,16 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           },
         },
         {
-          text: 'Backend coding and system design appear only in full-stack and senior accounts; no frontend-titled account describes a system design round.',
+          text: 'Backend coding and system design appear in the full-stack, senior and software engineer accounts; no frontend-titled account here describes a system design round.',
         },
         {
           text: 'One 2023 account describes a monitored 40-minute HackerRank session with three engineers, a live round rather than the timed test.',
         },
         {
-          text: 'An August 2025 software engineer account describes a take-home followed by a technical session, then system design and an engineering manager round; a May 2025 senior software engineer loop had an easy React exercise and system design.',
+          text: 'An August 2025 software engineer account describes a take-home followed by a technical session, then system design and an engineering manager round; a May 2025 senior software engineer, up for a full-stack role, had an easy React exercise and system design.',
+        },
+        {
+          text: 'The online test can be longer than the usual 90 to 100 minutes: in March 2025 a frontend candidate for a Shanghai role had 150 minutes for a single task, and was then told to expect a second assessment.',
         },
       ],
     },
@@ -503,7 +510,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           { label: 'What accounts call it', value: 'A team fit with the engineering managers (2022), a behavioral interview (2023), a culture fit interview (2021 and 2022).' },
           { label: 'Length', value: '60 minutes in one full-stack account; the frontend accounts give no duration.' },
           { label: 'Questions', value: 'None of the accounts lists a fit-interview question; the questions they report come from the coding rounds and the HackerRank test.' },
-          { label: 'Recent loops', value: 'An August 2025 software engineer loop closed with an engineering manager round after a take-home, a technical session and system design; a September 2025 frontend account describes a recruiter call and a live-coding round.' },
+          { label: 'Recent loops', value: 'An August 2025 software engineer loop closed with an engineering manager round after a take-home, a technical session and system design; a September 2025 frontend account describes a recruiter call and a live-coding round, and no fit interview.' },
           { label: 'Sources', value: 'Taro frontend accounts from 2021 to 2023 and the Booking.com careers journey page, listed with the other sources at the end of this page.' },
         ],
         practiceLink: { label: 'Prepare with the behavioural interview guide', path: '/guides/behavioral' },
@@ -577,15 +584,15 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       items: [
         {
           question: 'Is there a system design round for frontend roles?',
-          answer: 'Not in the frontend-titled accounts. Backend coding and system design appear in full-stack and senior accounts, and system design in both 2025 software engineer loops.',
+          answer: 'Not in the frontend-titled accounts here. Backend coding and system design appear in full-stack and senior accounts, and system design in both 2025 software engineer loops, so prepare for one if your role is called software engineer or full-stack engineer.',
         },
         {
           question: 'Is the HackerRank test monitored?',
-          answer: 'One 2023 account describes a monitored 40-minute session with three engineers, which was a live round. The timed test in most other accounts ran 90 to 100 minutes on its own.',
+          answer: 'One 2023 account describes a monitored 40-minute session with three engineers, which was a live round. The timed test in most other accounts ran 90 to 100 minutes on its own, and a 2025 assessment for a Shanghai role ran 150.',
         },
         {
           question: 'How recent are these reports?',
-          answer: 'The detailed frontend accounts run from 2021 to mid-2023. The three 2025 accounts are short: a frontend developer describes a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design. The question list reaches further back: its form validator was asked from 2013 to 2020, and everything in its second half dates from 2013 to 2017. Each question shows the month of its newest account.',
+          answer: 'The complete frontend loops run from 2021 to mid-2023. The four 2025 accounts are short: one frontend candidate describes an online assessment, another a recruiter call and one live-coding round with two engineers, a software engineer a take-home, a technical session, system design and an engineering manager round, and a senior software engineer an easy React exercise and system design. None of the accounts here is newer than September 2025. The question list reaches further back: its form validator was asked from 2013 to 2020, and everything in its second half dates from 2013 to 2017. Each question shows the month of its newest account.',
         },
       ],
     },

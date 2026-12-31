@@ -205,9 +205,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'ServiceNow',
     route: '/companies/servicenow/preview',
-    title: 'ServiceNow Frontend Interview Questions: 35 Reported + Prep Guide',
+    title: 'ServiceNow Frontend Interview Questions: 39 Reported + Prep Guide',
     description:
-      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 35 reported questions.',
+      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 39 reported questions.',
     h1: 'ServiceNow Frontend Interview Questions',
     kicker: 'Public ServiceNow prep guide',
     headings: [
@@ -2424,7 +2424,7 @@ try {
       label: 'Amazon',
       route: '/companies/amazon/preview',
       heading: 'Official preparation pages from Amazon',
-      link: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+      link: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
     },
     {
       label: 'Google',
