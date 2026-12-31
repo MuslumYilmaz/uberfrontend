@@ -301,13 +301,13 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://www.lifeatspotify.com/start-your-journey',
       covers:
         'A video or telephone interview with a recruiter, a second interview with one or two team members, and a final round with several team members, where one interviewer leads and the others shadow.',
-      checkedAt: CHECKED_OCT_20,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Interview FAQ',
       url: 'https://www.lifeatspotify.com/start-your-journey/faq',
       covers: 'Practical questions about the process, including the tools used for technical interviews (CoderPad and Mural).',
-      checkedAt: CHECKED_OCT_20,
+      checkedAt: CHECKED_DEC_31,
     },
   ],
   'booking-com': [
@@ -419,7 +419,7 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://careers.shopee.sg/how-we-hire',
       covers:
         'Shopee\'s five hiring steps: Apply; Getting to Know You (a conversation with a recruiter); Putting Your Skills to the Test (depending on the role, additional tasks or assessments such as a coding, technical or role-specific assessment); Meet the Hiring Manager (questions about experiences, hypothetical scenarios or role-specific cases); and Preparing to Join Us (the offer by phone or email). Its FAQ says the number of rounds varies depending on the role and seniority and that the recruiter shares the details.',
-      checkedAt: CHECKED_OCT_21,
+      checkedAt: CHECKED_DEC_31,
     },
   ],
   anduril: [

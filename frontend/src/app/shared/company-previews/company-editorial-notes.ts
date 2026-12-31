@@ -362,21 +362,21 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       kicker: 'Public preview and process notes',
       subtitle: 'A recruiter call, an online assessment that is often on Codility, a one-hour screen, then a virtual onsite of three or four rounds, as frontend candidates described them between 2020 and 2026. Intern loops, which one intern called very team dependent, have a table of their own, and the search bar from a 2025 screen opens the reported questions.',
     },
-    intro: ['Tesla has no public interview page for frontend roles, so this page rests on candidates’ posts on Taro, Blind, LeetCode and a prep site. Most frontend accounts are from the US and one 2025 account is from Amsterdam; several Blind posts record what a recruiter planned before the interview rather than how it went. The question list also draws on intern loops, a 2022 full-stack new-grad loop on Autopilot and a 2020 general SDE-1 loop, from which only frontend, web and algorithm questions are kept.'],
+    intro: ['Tesla has no public interview page for frontend roles, so this page rests on candidates’ posts on Taro, Blind, LeetCode, a forum and prep sites. Most frontend accounts that name a place are from the US and one 2025 account is from Amsterdam; several Blind posts record what a recruiter planned before the interview rather than how it went. The question list also draws on intern loops, a 2025 senior full-stack loop, a 2022 full-stack new-grad loop on Autopilot and a 2020 general SDE-1 loop, from which only frontend, web and algorithm questions are kept.'],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'Assessment, screen, then a three or four round onsite',
-      paragraphs: ['Two accounts open with a recruiter or HR call; most start with an online assessment, often on Codility, then a one-hour technical screen. The onsite mixes frontend coding, an algorithm round, frontend system design and a behavioural or hiring manager conversation. A 2020 recruiter planned a 60-minute hiring manager interview, a 30-minute product manager interview and two 45-minute engineer rounds, and said two of three coding rounds would be frontend-focused and the third on algorithms; which interview holds the third is not stated. A 2022 account gives its virtual onsite three and a half hours.'],
+      paragraphs: ['Three accounts open with a recruiter or HR call; most start with an online assessment, often on Codility, then a one-hour technical screen. The onsite mixes frontend coding, an algorithm round, frontend system design and a behavioural or hiring manager conversation. A 2020 recruiter planned a 60-minute hiring manager interview, a 30-minute product manager interview and two 45-minute engineer rounds, and said two of three coding rounds would be frontend-focused and the third on algorithms; which interview holds the third is not stated. A 2022 account gives its virtual onsite three and a half hours.'],
       bullets: [
         {
-          text: 'Assessments vary: two hours for five questions on Codility in a 2022 account; three hours in a 2021 one, with an HTML and CSS question, a React question and a string problem; basic front-end framework tasks in a 2020 one.',
+          text: 'Assessments vary: two hours for five questions on Codility in a 2022 account; three hours in a 2021 one, with an HTML and CSS question, a React question and a string problem; basic front-end framework tasks in a 2020 one; 90 minutes for three problems, one of them SQL, for a senior full-stack candidate in 2025.',
           link: {
             label: 'See the assessment stage',
             fragment: 'tesla-interview-process-1',
           },
         },
         {
-          text: 'The one-hour screen took different shapes. In 2025 it was live React coding with basic JavaScript questions and a search bar, the question that opens the list below; in 2022 a senior developer on the team asked React questions about the candidate’s take-home and an easy LeetCode problem.',
+          text: 'The one-hour screen took different shapes. In 2025 it was live React coding with basic JavaScript questions and a search bar, the question that opens the list below; in 2022 a senior developer on the team asked React questions about the candidate’s take-home and an easy LeetCode problem; in March 2026 it was nearly all live React coding, on one component.',
           link: {
             label: 'See the technical screen',
             fragment: 'tesla-interview-process-1-stage-technical-screen',
@@ -446,15 +446,15 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       items: [
         {
           question: 'Does Tesla use a take-home?',
-          answer: 'One account mentions one: in 2022 a senior developer on the team asked React questions about a take-home assessment the candidate had submitted; most other accounts describe a timed online assessment, often on Codility. One intern called the format very team dependent, so ask the recruiter what your team sets.',
+          answer: 'Some teams do. In 2022 a senior developer on the team asked React questions about a take-home the candidate had submitted, a January 2024 candidate had one as the first round, and a July 2024 candidate for Autopilot frontend spent far longer on theirs than its estimate. Most other accounts describe a timed online assessment, often on Codility. One intern called the format very team dependent, so ask the recruiter what your team sets.',
         },
         {
           question: 'Is there a system design round?',
-          answer: 'The 2020 and 2024 onsite accounts each had one frontend system design round, and one intern loop ended with a system design final. A 2025 intern account lists system design for UI components among its technical questions.',
+          answer: 'In most onsites that list their rounds, yes. The 2020 onsite and two from 2024 each had one frontend system design round, a 2025 senior full-stack loop had two design rounds, neither on a frontend, and one intern loop ended with a system design final. Two 2025 intern accounts had design questions as well.',
         },
         {
           question: 'Where do the reported questions come from?',
-          answer: 'From candidates’ posts on Taro, LeetCode and a prep site dated 2020 to 2025, written here in our words; one behavioural question comes from a Blind commenter. Some come from intern, full-stack and general software engineer loops. None is confirmed by Tesla.',
+          answer: 'From candidates’ posts on Taro, LeetCode, a forum and prep sites, dated 2020 to 2026, written here in our words; one behavioural question comes from a Blind commenter. Some come from intern, full-stack and general software engineer loops. None is confirmed by Tesla.',
         },
       ],
     },

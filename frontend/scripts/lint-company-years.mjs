@@ -28,11 +28,11 @@ const SHARED_ROOT = path.resolve(here, '../src/app/shared/company-previews');
 const PREVIEW_ROOT = path.resolve(here, '../src/app/features/company/company-preview');
 
 /**
- * Guides whose text was already behind their list when this lint was added, on 2026-12-31. They warn instead of failing
- * until their text is re-read against the newer accounts. A guide leaves this list in the commit that fixes it: an entry
- * with nothing left to report fails the lint. Do not add a guide here to get a new question in.
+ * Guides whose text is known to be behind their list. They warn instead of failing until their text is re-read against
+ * the newer accounts. The guides that were behind when this lint was added were re-read by 2026-12-31, so the list is
+ * empty, and an entry with nothing left to report fails the lint. Do not add a guide here to get a new question in.
  */
-export const KNOWN_STALE = new Set(['shopee', 'spotify', 'tesla']);
+export const KNOWN_STALE = new Set([]);
 
 const MONTH = '(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+)?';
 const YEAR = '(20[0-9]{2})';

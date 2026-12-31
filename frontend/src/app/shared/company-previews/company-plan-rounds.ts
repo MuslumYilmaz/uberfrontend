@@ -2341,7 +2341,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
       {
         id: 'mainland-china',
-        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2022',
+        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2026',
         from: 'candidates in mainland China',
         ask: 'Interviewing in mainland China?',
         rounds: [

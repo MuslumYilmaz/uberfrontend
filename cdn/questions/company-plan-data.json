@@ -24735,11 +24735,11 @@
         },
         {
           "id": "mainland-china",
-          "title": "Campus and social hires, mainland China, in Chinese, 2019 to 2022",
+          "title": "Campus and social hires, mainland China, in Chinese, 2019 to 2026",
           "from": "candidates in mainland China",
           "ask": "Interviewing in mainland China?",
-          "sourceCount": 8,
-          "newestReport": "2022-04",
+          "sourceCount": 11,
+          "newestReport": "2026-01",
           "rounds": [
             {
               "id": "application-or-referral-then-a-written-test",
@@ -24752,6 +24752,10 @@
                 {
                   "label": "China campus posting reprint",
                   "date": "2026-04"
+                },
+                {
+                  "label": "Juejin",
+                  "date": "2024-06"
                 }
               ]
             },
@@ -24771,18 +24775,18 @@
               "sources": [
                 {
                   "label": "Candidate",
+                  "date": "2026-01"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2025-11"
+                },
+                {
+                  "label": "Candidate",
                   "date": "2022-04"
-                },
-                {
-                  "label": "Candidate",
-                  "date": "2021-03"
-                },
-                {
-                  "label": "Candidate",
-                  "date": "2020-08"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 6
             },
             {
               "id": "second-technical-interview",
@@ -25780,7 +25784,7 @@
           "from": "frontend developer and engineer roles",
           "ask": "Interviewing for a full-time role?",
           "default": true,
-          "sourceCount": 11,
+          "sourceCount": 16,
           "newestReport": "2026-05",
           "rounds": [
             {
@@ -25789,21 +25793,22 @@
               "kinds": [
                 "recruiter"
               ],
-              "note": "A recruiter or HR call came first in two accounts; in a third, a short introductory call followed the assessment.",
+              "note": "A recruiter or HR call came first in three accounts; in a fourth, a short introductory call followed the assessment.",
               "sources": [
                 {
                   "label": "Taro",
                   "date": "2025-10"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2024-01"
+                  "label": "Candidate (curated)",
+                  "date": "2025-08"
                 },
                 {
                   "label": "Taro (approx.)",
-                  "date": "2022-01"
+                  "date": "2024-01"
                 }
-              ]
+              ],
+              "moreSources": 1
             },
             {
               "id": "online-assessment",
@@ -25820,19 +25825,19 @@
               ],
               "sources": [
                 {
-                  "label": "Blind",
-                  "date": "2023-02"
+                  "label": "Candidate (curated)",
+                  "date": "2025-08"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2023-01"
+                  "label": "Candidate",
+                  "date": "2024-07"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2022-01"
+                  "label": "Candidate",
+                  "date": "2024-01"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 5
             },
             {
               "id": "technical-screen",
@@ -25850,19 +25855,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2026-03"
+                },
+                {
                   "label": "Taro",
                   "date": "2025-10"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2022-04"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2022-01"
+                  "label": "Candidate (curated)",
+                  "date": "2025-08"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 3
             },
             {
               "id": "final-loop-frontend-coding",
@@ -25873,6 +25878,7 @@
               "note": "One or two frontend coding rounds in React, or an Angular round followed by a TypeScript and JavaScript round.",
               "focus": [
                 "algo",
+                "css",
                 "ui",
                 "js"
               ],
@@ -25882,15 +25888,15 @@
                   "date": "2025-11"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2024-01"
+                  "label": "Candidate",
+                  "date": "2024-02"
                 },
                 {
                   "label": "Taro (approx.)",
-                  "date": "2020-12"
+                  "date": "2024-01"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 2
             },
             {
               "id": "final-loop-data-structures-and-algorithms",
@@ -25908,14 +25914,15 @@
                   "date": "2025-11"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2020-12"
+                  "label": "Candidate (curated)",
+                  "date": "2025-08"
                 },
                 {
-                  "label": "Blind (recruiter plan)",
-                  "date": "2020-06"
+                  "label": "Taro (approx.)",
+                  "date": "2020-12"
                 }
-              ]
+              ],
+              "moreSources": 1
             },
             {
               "id": "final-loop-frontend-system-design",
@@ -25926,14 +25933,19 @@
               "note": "One frontend system design round in the 2020 and 2024 onsite accounts.",
               "sources": [
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2024-01"
+                  "label": "Candidate (curated)",
+                  "date": "2025-08"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2024-02"
                 },
                 {
                   "label": "Taro (approx.)",
-                  "date": "2020-12"
+                  "date": "2024-01"
                 }
-              ]
+              ],
+              "moreSources": 1
             },
             {
               "id": "final-loop-hiring-manager-and-behavioural",
@@ -25943,6 +25955,10 @@
               ],
               "note": "A behavioural round; one recruiter's plan listed a hiring-manager and a product manager interview.",
               "sources": [
+                {
+                  "label": "Candidate (curated)",
+                  "date": "2025-08"
+                },
                 {
                   "label": "Taro (approx.)",
                   "date": "2020-12"
@@ -26135,8 +26151,8 @@
           "from": "internship candidates",
           "ask": "Interviewing for an internship?",
           "students": true,
-          "sourceCount": 4,
-          "newestReport": "2025-03",
+          "sourceCount": 5,
+          "newestReport": "2025-09",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -26165,19 +26181,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-09"
+                },
+                {
                   "label": "Taro",
                   "date": "2025-03"
                 },
                 {
                   "label": "Blind",
                   "date": "2025-02"
-                },
-                {
-                  "label": "Taro",
-                  "date": "2025-01"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 2
             },
             {
               "id": "system-design-final",

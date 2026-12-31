@@ -9259,7 +9259,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       'Public accounts from 2020 to 2026 describe an online assessment, often on Codility, a one-hour technical screen, and a final loop of three or four rounds: frontend coding in React or Angular, data structures and algorithms, frontend system design, and a hiring-manager or behavioural round.',
     caveat:
-      'One intern called the format very team dependent, and several Blind posts were written before the interview, so they record what a recruiter planned rather than a finished loop. The question list also draws on intern loops, a 2022 full-stack new-grad loop and a 2020 general SDE-1 loop, keeping only their frontend, web and algorithm questions. Ask the recruiter which rounds your team runs.',
+      'One intern called the format very team dependent, and several Blind posts were written before the interview, so they record what a recruiter planned rather than a finished loop. The question list also draws on intern loops, a 2025 senior full-stack loop, a 2022 full-stack new-grad loop and a 2020 general SDE-1 loop, keeping only their frontend, web and algorithm questions. Ask the recruiter which rounds your team runs and whether it sets a take-home.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -9268,52 +9268,70 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Recruiter or HR call',
             format:
-              'A recruiter or HR call came first in two accounts; in a third, a short introductory call followed the assessment. In 2024 the recruiter checked visa status and availability for an on-site.',
+              'A recruiter or HR call came first in three accounts; in a fourth, a short introductory call followed the assessment. In 2024 the recruiter checked visa status and availability for an on-site, and in 2025 a senior full-stack candidate spoke with the hiring manager next, before the assessment.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T4_FE_2024, TESLA_T1_FE_2025, TESLA_T5_FE_2022],
+            sources: [TESLA_T4_FE_2024, TESLA_T1_FE_2025, TESLA_T5_FE_2022, TESLA_PRACHUB_FULLSTACK_2025],
           },
           {
             stage: 'Online assessment',
             format:
-              'Often on Codility: 2 hours for 5 questions in a 2022 account, basic front-end framework tasks in a 2020 one. A 2021 assessment ran three hours: an HTML and CSS question, a React question and a string problem.',
+              'Often on Codility: 2 hours for 5 questions in a 2022 account, basic front-end framework tasks in a 2020 one. A 2021 assessment ran three hours: an HTML and CSS question, a React question and a string problem. In 2025 a senior full-stack candidate had 90 minutes for three problems, one of them SQL. Two 2024 candidates were set a take-home, one of them as the first round.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T5_FE_2022, TESLA_B4_CODILITY, TESLA_B3_CODILITY, TESLA_T2_FE_2021, TESLA_T6_FE_2020],
+            sources: [
+              TESLA_T5_FE_2022,
+              TESLA_B4_CODILITY,
+              TESLA_B3_CODILITY,
+              TESLA_T2_FE_2021,
+              TESLA_T6_FE_2020,
+              TESLA_FL_TAKE_HOME_2024,
+              TESLA_BULK_03,
+              TESLA_PRACHUB_FULLSTACK_2025,
+            ],
           },
           {
             stage: 'Technical screen',
             format:
-              'A one-hour phone or video interview, or a live React coding session. A 2025 session had basic JavaScript questions and a search bar; in 2022 a senior developer on the team asked React questions about the candidate\'s take-home and an easy LeetCode problem; a 2021 video round mixed JavaScript, HTML and React questions with a coding problem.',
+              'A one-hour phone or video interview, or a live React coding session. A 2025 session had basic JavaScript questions and a search bar; in 2022 a senior developer on the team asked React questions about the candidate\'s take-home and an easy LeetCode problem; a 2021 video round mixed JavaScript, HTML and React questions with a coding problem. A March 2026 screen was nearly all live React coding on one component, and a senior full-stack candidate in 2025 coded in React on CoderPad.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T5_FE_2022, TESLA_T2_FE_2021, TESLA_B2_TAKE_HOME, TESLA_T1_FE_2025],
+            sources: [
+              TESLA_T5_FE_2022,
+              TESLA_T2_FE_2021,
+              TESLA_B2_TAKE_HOME,
+              TESLA_T1_FE_2025,
+              TESLA_PRACHUB_FULLSTACK_2025,
+              TESLA_FL_FE_2026,
+            ],
             practice: { label: 'The one-hour screen, rehearsed', path: '/react/trivia/react-phone-screen-search-bar-rehearsal' },
           },
           {
             stage: 'Final loop: frontend coding',
             format:
-              'One or two React coding rounds, or an Angular round with a coding test and then a TypeScript and JavaScript round. The Angular loop is a 2024 Fremont one; a 2020 recruiter said two of three coding rounds would be frontend-focused, and a 2025 loop put its frontend round after the algorithm round.',
+              'One or two React coding rounds, or an Angular round with a coding test and then a TypeScript and JavaScript round. The Angular loop is a 2024 Fremont one; a 2020 recruiter said two of three coding rounds would be frontend-focused, and a 2025 loop put its frontend round after the algorithm round. A February 2024 loop asked for short CSS tasks and JavaScript explanations instead.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025],
+            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025, TESLA_FL_FOUR_ROUNDS_2024],
             practice: { label: 'React interview preparation path', path: '/guides/framework-prep/react-prep-path' },
           },
           {
             stage: 'Final loop: data structures and algorithms',
-            format: 'One LeetCode-style algorithm round, which a 2020 recruiter planned as one of three coding rounds.',
+            format:
+              'One LeetCode-style algorithm round, which a 2020 recruiter planned as one of three coding rounds. In a 2025 senior full-stack loop it held two problems.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025],
+            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_T3_FE_2025, TESLA_PRACHUB_FULLSTACK_2025],
           },
           {
             stage: 'Final loop: frontend system design',
             format:
-              'One frontend system design round in the 2020 and 2024 onsite accounts. In the 2024 Fremont loop it was the last of three back-to-back interviews, run by a panel of the hiring manager, a back-end engineer and two full-stack engineers.',
+              'One frontend system design round in the 2020 and 2024 onsite accounts. In the 2024 Fremont loop it was the last of three back-to-back interviews, run by a panel of the hiring manager, a back-end engineer and two full-stack engineers. A 2025 senior full-stack loop had two design rounds, both on vehicle software rather than a frontend.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024],
+            sources: [TESLA_T6_FE_2020, TESLA_T4_FE_2024, TESLA_FL_FOUR_ROUNDS_2024, TESLA_PRACHUB_FULLSTACK_2025],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
             stage: 'Final loop: hiring manager and behavioural',
-            format: 'A behavioural or hiring-manager round, with a product manager added in one recruiter\'s plan. That plan gave the hiring manager 60 minutes and the product manager 30.',
+            format:
+              'A behavioural or hiring-manager round, with a product manager added in one recruiter\'s plan. That plan gave the hiring manager 60 minutes and the product manager 30. After a 2025 senior full-stack loop the recruiter asked for a two-page document on the candidate\'s most significant technical achievement.',
             appliesTo: TESLA_ROLE,
-            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN],
+            sources: [TESLA_T6_FE_2020, TESLA_B1_ONSITE_PLAN, TESLA_PRACHUB_FULLSTACK_2025],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
@@ -9337,9 +9355,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical rounds',
             format:
-              'One or two rounds that vary by team, mixing React coding, algorithms and UI component design. A 2025 frontend and mobile intern had a 45-minute interview with a staff engineer, half behavioural and half technical.',
+              'One or two rounds that vary by team, mixing React coding, algorithms and UI component design. A 2025 frontend and mobile intern had a 45-minute interview with a staff engineer, half behavioural and half technical, and a September 2025 intern had a whole application to design.',
             appliesTo: 'Interns',
-            sources: [TESLA_T7_INTERN_2025, TESLA_T8_INTERN_2025, TESLA_B7_INTERN, TESLA_T9_INTERN_2024],
+            sources: [TESLA_T7_INTERN_2025, TESLA_T8_INTERN_2025, TESLA_B7_INTERN, TESLA_T9_INTERN_2024, TESLA_BULK_01],
             practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
           },
           {
@@ -18099,7 +18117,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   spotify: {
     summary:
-      'Spotify\'s hiring pages describe a recruiter call by video or phone, a second interview with one or two team members and a final round with several, one interviewer leading and the others shadowing. Accounts from 2018 to 2025, most from web and full-stack engineers, describe a screen of JavaScript and CSS questions with a coding task, then a final of about four interviews, in most accounts a plain HTML, CSS and JavaScript round, algorithms, system design and values.',
+      'Spotify\'s hiring pages describe a recruiter call by video or phone, a second interview with one or two team members and a final round with several, one interviewer leading and the others shadowing. Accounts from 2018 to 2026, most from web and full-stack engineers, describe a screen of JavaScript and CSS questions with a coding task, then a final of about four interviews, in most accounts a plain HTML, CSS and JavaScript round, algorithms, system design and values.',
     caveat:
       'Web engineer accounts stop in 2023, most accounts are anonymous interview reviews re-posted on Taro, many dated to the first of a month, and the 2026 source is a full-stack candidate\'s Blind post written before the final. A 2022 senior full-stack loop and a 2025 software engineer loop had a case study on a production problem and no web round in the final, and one hired candidate had no debugging round.',
     checkedAt: '2026-11-13',
@@ -20299,7 +20317,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   shopee: {
     summary:
-      'Shopee\'s How we hire page lists five steps (Apply, Getting to Know You, Putting Your Skills to the Test, Meet the Hiring Manager, Preparing to Join Us) and says the number of rounds varies with the role and seniority. The accounts behind this table describe four shapes: a Ho Chi Minh City frontend loop posted in 2025, with an HR call, a two-hour frontend round, a CS-fundamentals round, a behavioural interview and a final conversation; Singapore graduate loops from 2020 to 2022, with an online assessment, online rounds of 60 to 90 minutes on a shared editor and an HR call; Chinese-language campus and social-hire loops from 2019 to 2022, with two technical interviews and HR, run per department for the two social hires, and a written test for some campus roles in the reprinted posting; and two Taipei loops, with an HR call, a written test in 2021, interviews with the team, and a senior-manager chat in 2023.',
+      'Shopee\'s How we hire page lists five steps (Apply, Getting to Know You, Putting Your Skills to the Test, Meet the Hiring Manager, Preparing to Join Us) and says the number of rounds varies with the role and seniority. The accounts behind this table describe four shapes: a Ho Chi Minh City frontend loop posted in 2025, with an HR call, a two-hour frontend round, a CS-fundamentals round, a behavioural interview and a final conversation; Singapore graduate loops from 2020 to 2022, with an online assessment, online rounds of 60 to 90 minutes on a shared editor and an HR call; Chinese-language campus and social-hire loops from 2019 to 2022, with two technical interviews and HR, run per department for the two social hires, a written test for some campus roles in the reprinted posting, and single rounds reported up to January 2026; and two Taipei loops, with an HR call, a written test in 2021, interviews with the team, and a senior-manager chat in 2023.',
     caveat:
       'The Ho Chi Minh City table rests on one account and the Taipei table on two, one of them a senior software engineer whose account does not say the role was frontend. The Singapore table has one frontend first round beside three backend or platform graduates\' loops; no full account of a Singapore loop for experienced frontend engineers was found, so that loop has no table. Most accounts are from 2019 to 2022 and written in Chinese, and the accounts in the mainland-China table name no city. The question list adds LeetCode posts with online-assessment and interview problems from 2020 to 2022, kept for their algorithm and data-structure problems.',
     checkedAt: '2026-11-13',
@@ -20374,21 +20392,21 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
       {
-        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2022',
+        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2026',
         note:
-          'The official line comes from a campus posting for students graduating in 2027, in Beijing, Shanghai and Shenzhen, reprinted on a campus jobs site in April 2026. The accounts, written in Chinese on Juejin and a prep forum, are campus loops from 2019 to 2021 and social-hire loops from 2020 and 2022, and none names its city; both social hires were re-interviewed by a second department.',
+          'The official line comes from a campus posting for students graduating in 2027, in Beijing, Shanghai and Shenzhen, reprinted on a campus jobs site in April 2026. The accounts, written in Chinese on Juejin and a prep forum, are campus loops from 2019 to 2021, social-hire loops from 2020 and 2022, a written test from 2024 and first rounds from November 2025 and January 2026, and none names its city; both social hires were re-interviewed by a second department.',
         stages: [
           {
             stage: 'Application or referral, then a written test',
             format:
-              'An online application or a referral, then a written test that some roles skip, before two to three technical rounds. The campus posting writes it as 网申/内推 > 笔试（部分岗位不设笔试） > 2-3轮专业面试 > HR沟通 > Offer.',
+              'An online application or a referral, then a written test that some roles skip, before two to three technical rounds. The campus posting writes it as 网申/内推 > 笔试（部分岗位不设笔试） > 2-3轮专业面试 > HR沟通 > Offer. A June 2024 post describes two short coding tasks from a written test.',
             appliesTo: 'Campus candidates',
-            sources: [SHOPEE_CHINA_CAMPUS_REPRINT],
+            sources: [SHOPEE_CHINA_CAMPUS_REPRINT, SHOPEE_S42_WRITTEN_TEST_2024],
           },
           {
             stage: 'First technical interview',
             format:
-              'Quick questions on JavaScript, CSS, the browser, HTTP and Vue or React, then one to three short coding tasks. The 2019 account says the interviewer guides the candidate\'s thinking.',
+              'Quick questions on JavaScript, CSS, the browser, HTTP and Vue or React, then one to three short coding tasks. The 2019 account says the interviewer guides the candidate\'s thinking. A November 2025 first round added databases and Python, and one in January 2026 took about an hour, most of it on the candidate\'s own projects.',
             appliesTo: 'Front-end engineers, campus and social hires',
             sources: [
               SHOPEE_S3_JUEJIN_2020,
@@ -20398,6 +20416,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               SHOPEE_S9_CAMPUS_2021,
               SHOPEE_S10_CAMPUS_2019,
               SHOPEE_S11_CAMPUS_2020,
+              SHOPEE_S46_CAMPUS_2025,
+              SHOPEE_S47_CAMPUS_2026,
             ],
             practice: { label: 'Frontend fundamentals quiz', path: '/guides/interview-blueprint/quiz' },
           },
