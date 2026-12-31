@@ -16066,6 +16066,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
       },
       {
+        id: 'dynamic-form-react',
+        round: 'Frontend coding',
+        kind: 'React build',
+        topic: 'Dynamic form in React',
+        question:
+          'Implement a dynamic form in React. A candidate for a senior full-stack role reported it in May 2025, from a loop whose first coding round was a React exercise they called easy. The account does not say what had to change in the form.',
+        sources: [BOOKINGCOM_BK15_SENIOR_2025],
+        practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
+      },
+      {
         id: 'pickup-location-search-box',
         kind: 'UI build',
         topic: 'Pick-up location search box',

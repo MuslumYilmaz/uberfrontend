@@ -6179,7 +6179,7 @@
       ]
     },
     "booking-com": {
-      "total": 30,
+      "total": 31,
       "rounds": [
         {
           "stage": "HackerRank assessment",
@@ -6187,11 +6187,11 @@
         },
         {
           "stage": "Frontend coding",
-          "count": 18
+          "count": 19
         }
       ],
       "roundNotStated": 5,
-      "newestAccount": "2025-03",
+      "newestAccount": "2025-05",
       "questions": [
         {
           "id": "autocomplete-search-box",
@@ -6217,6 +6217,22 @@
           "banks": 0,
           "latest": "2020-01",
           "newUntil": "2020-03-31",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-schema-form-submit",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "dynamic-form-react",
+          "round": "Frontend coding",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
           "open": false,
           "unlockable": true,
           "practice": {
