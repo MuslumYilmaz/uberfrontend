@@ -81,8 +81,8 @@ describe('MachineCodingHubComponent', () => {
     expect(rows.map((row) => row.querySelector('h3')?.textContent)).toEqual(MACHINE_CODING_ROUNDS.map((round) => round.company));
     expect(rows.filter((row) => !more.contains(row)).length).toBe(6);
     expect(more.open).toBeFalse();
-    expect(more.querySelector('summary')?.textContent).toContain('13 more companies');
-    expect(section.textContent).toContain('From 30 candidate reports at 19 companies, 2023 to 2026, 7 of them from one candidate.');
+    expect(more.querySelector('summary')?.textContent).toContain('12 more companies');
+    expect(section.textContent).toContain('From 29 candidate reports at 18 companies, 2023 to 2026, 7 of them from one candidate.');
     // By number of reports: the company a reader most likely has a round at comes first.
     MACHINE_CODING_ROUNDS.reduce((previous, round) => {
       expect(round.reports).withContext(round.company).toBeLessThanOrEqual(previous.reports);
@@ -97,7 +97,7 @@ describe('MachineCodingHubComponent', () => {
 
     // A guide keeps most of its reported questions for Premium; a row here would give them away.
     expect(MACHINE_CODING_ROUNDS.filter((round) => guides.includes(slug(round.company)))).toEqual([]);
-    expect(linked.length).toBe(5);
+    expect(linked.length).toBe(6);
     for (const href of linked) expect(guides).toContain(String(href).split('/')[2]);
   });
 

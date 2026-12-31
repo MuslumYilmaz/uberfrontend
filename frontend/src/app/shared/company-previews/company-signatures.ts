@@ -39,6 +39,7 @@ export const COMPANY_SIGNATURES: Readonly<Record<string, string>> = {
   notion: 'AI-enabled coding',
   okta: 'React build and plain JavaScript',
   openai: 'Agentic coding option',
+  postman: 'File explorer build and system design',
   revolut: 'Bar Raiser',
   rippling: 'Web fundamentals round',
   servicenow: 'Design or machine coding',
@@ -52,7 +53,9 @@ export const COMPANY_SIGNATURES: Readonly<Record<string, string>> = {
   visa: 'React online assessment',
   walmart: 'JavaScript and React round',
   waymo: 'Virtual onsite',
+  wix: 'Online spreadsheet and a take-home with AI',
   xai: 'React coding interview',
+  yahoo: 'Code to repair and plain JavaScript',
   zalando: 'Take-home review',
   zscaler: 'Follow-up questions on JavaScript basics',
 };

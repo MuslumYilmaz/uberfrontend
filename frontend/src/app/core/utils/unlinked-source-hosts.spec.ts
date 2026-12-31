@@ -38,6 +38,8 @@ describe('isUnlinkedSourceUrl', () => {
     expect(isUnlinkedSourceUrl('https://www.glassdoor.sg/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://www.glassdoor.ie/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://www.interviewexperiences.in/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.theworker.co.il/company/interviews/x')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://interview.tw/i/x')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://github.com/HarryXiong24/tesla-energy-service-demo-project')).toBeFalse();
     for (const repo of [
       'AminaHaque27/visa-ui-gen', 'Evan-Varan/Visa_DesignSystemEngineering_TakeHomeAssignment', 'Harrison-Lara/visa-interview', 'JWest2323/library-app',

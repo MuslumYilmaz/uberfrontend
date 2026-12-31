@@ -123,6 +123,7 @@ export class MachineCodingHubComponent implements OnInit {
     { label: 'Amazon', slug: 'amazon' },
     { label: 'ServiceNow', slug: 'servicenow' },
     { label: 'Intuit', slug: 'intuit' },
+    { label: 'Postman', slug: 'postman' },
   ];
 
   /**

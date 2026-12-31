@@ -20,6 +20,8 @@ const UNLINKED_HOSTS = [
   'glassdoor.nl',
   'glassdoor.sg',
   'glassdoor.ie',
+  'theworker.co.il',
+  'interview.tw',
   'interviewexperiences.in',
   'frontendlead.com',
   'geeksforgeeks.org',

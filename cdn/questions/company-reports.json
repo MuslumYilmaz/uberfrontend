@@ -893,9 +893,9 @@
         "route": "/javascript/coding/js-flatten-once",
         "sources": [
           {
-            "label": "interview.tw: Binance frontend engineer interview, Taiwan, 2022",
+            "label": "Candidate: Binance frontend engineer interview, Taiwan, 2022",
             "url": "https://interview.tw/c/CmbI",
-            "publisher": "interview.tw",
+            "publisher": "Candidate",
             "date": "2022-05"
           }
         ]
@@ -909,9 +909,9 @@
         "route": "/react/coding/react-order-book-socket-feed",
         "sources": [
           {
-            "label": "interview.tw: Binance frontend engineer interview, Taiwan, 2022",
+            "label": "Candidate: Binance frontend engineer interview, Taiwan, 2022",
             "url": "https://interview.tw/c/CmbI",
-            "publisher": "interview.tw",
+            "publisher": "Candidate",
             "date": "2022-05"
           }
         ]
@@ -957,9 +957,9 @@
         "route": "/javascript/coding/js-throttle",
         "sources": [
           {
-            "label": "interview.tw: Binance frontend engineer interview, Taiwan, 2022",
+            "label": "Candidate: Binance frontend engineer interview, Taiwan, 2022",
             "url": "https://interview.tw/c/CmbI",
-            "publisher": "interview.tw",
+            "publisher": "Candidate",
             "date": "2022-05"
           }
         ]
@@ -973,9 +973,9 @@
         "route": "/react/coding/react-virtualized-list-recycling",
         "sources": [
           {
-            "label": "interview.tw: Binance frontend engineer interview, Taiwan, 2022",
+            "label": "Candidate: Binance frontend engineer interview, Taiwan, 2022",
             "url": "https://interview.tw/c/CmbI",
-            "publisher": "interview.tw",
+            "publisher": "Candidate",
             "date": "2022-05"
           }
         ]
@@ -989,9 +989,9 @@
         "route": "/javascript/coding/js-includes-and-array-callbacks",
         "sources": [
           {
-            "label": "interview.tw: Binance frontend engineer loop, May 2022",
+            "label": "Candidate: Binance frontend engineer loop, May 2022",
             "url": "https://interview.tw/c/CmbI",
-            "publisher": "interview.tw",
+            "publisher": "Candidate",
             "date": "2022-05"
           }
         ]
@@ -1004,9 +1004,9 @@
         "route": "/system-design/infinite-scroll-list",
         "sources": [
           {
-            "label": "interview.tw: Binance frontend engineer interview, Taiwan, 2022",
+            "label": "Candidate: Binance frontend engineer interview, Taiwan, 2022",
             "url": "https://interview.tw/c/CmbI",
-            "publisher": "interview.tw",
+            "publisher": "Candidate",
             "date": "2022-05"
           }
         ]
