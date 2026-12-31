@@ -1,0 +1,173 @@
+{
+  "contentId": "js-typescript-vs-javascript",
+  "tech": "javascript",
+  "query": "typescript vs javascript",
+  "reviewedAt": "2026-12-30",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A web search on 2026-12-30 for the advantages of TypeScript over JavaScript, with the name of GreatFrontEnd in it, showed no page of that site. Its site was blocked by the network of the work session one day before and was not tried again. It has articles with TypeScript interview questions, so a comparison should be added when the site can be opened and one of them answers this question."
+  },
+  "competitors": [
+    {
+      "label": "TypeScript Handbook: TypeScript for the New Programmer",
+      "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html",
+      "category": "canonical_docs",
+      "selectionReason": "The official text on how TypeScript and JavaScript belong together. The site could not be opened from the work machine, so the page was judged by the excerpts of three web searches on 2026-12-30. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The handbook is the best short text on the main point: the checker works before the run, the types are erased, and the code behaves the same even if errors are reported. But a search for data from outside, bundlers, Node.js and speed found nothing on this page. These are the questions that an interviewer asks next, and our page answers them with the ski lift screen: wrong data from a server, and four tools that get the same wrong file. Examples stay a tie, since the handbook's own example was not in the excerpts.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The lifts come from a server, as JSON.",
+          "A green build does not always mean that the types fit.",
+          "You do not have to rewrite everything at once."
+        ],
+        "followUpConfusion": [
+          "So `: Lift` is only your claim, and nobody compares the data with it.",
+          "esbuild removes the types file by file and does not compare them.",
+          "The browser gets the same JavaScript."
+        ]
+      },
+      "theirStrengths": [
+        "Explains in four short steps how syntax, types, run time and erased types belong together.",
+        "Says that code keeps its behavior when it moves from JavaScript to TypeScript, even with type errors.",
+        "Tells beginners to learn JavaScript itself, because the two share syntax and run time."
+      ],
+      "theirGaps": [
+        "The excerpts show no data from a server.",
+        "They do not say that some tools remove the types without a check.",
+        "They do not cover how a project moves step by step."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts explain rules of the language and name no situation from an app or a build."
+        ],
+        "actionableExamples": [
+          "The section on the static checker refers to a short example with a wrong name of a field. The example itself was not in the excerpts."
+        ],
+        "followUpConfusion": [
+          "Answers what happens at run time and what the compiler leaves behind. Leaves open which tools check and what to do with unknown data."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Read the page in full when it can be opened, and compare its example with our function for the ski lift."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Difference between TypeScript and JavaScript",
+      "url": "https://www.geeksforgeeks.org/typescript/difference-between-typescript-and-javascript/",
+      "category": "tutorial_reference",
+      "selectionReason": "One of the first results for the query and the usual kind of article for it. It was opened on 2026-12-30 and read as an outline with every heading, table row and claim.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The article answers the search quickly with one table and lists of advantages and disadvantages. But it has no code, so the reader sees neither a mistake nor a message. It also does not say that the types are gone when the code runs, which is the usual next question. Our page shows one mistake that is found and one that is missed, both with the printed text.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "You see the mistake only when a lift is closed.",
+          "But the server can also leave out `waitMinutes` when a lift is closed.",
+          "Rename one folder at a time."
+        ],
+        "actionableExamples": [
+          "The compiler did not run the function, and it needed no closed lift.",
+          "Somebody wrote `null` into the type.",
+          "This compiles, and then it fails when it runs."
+        ],
+        "followUpConfusion": [
+          "The browser gets the same JavaScript.",
+          "only a test knows the right result",
+          "`private` is a word for the compiler."
+        ]
+      },
+      "theirStrengths": [
+        "Gives the whole comparison in one table that can be read in a minute.",
+        "Has separate lists for when to use TypeScript and when to stay with JavaScript.",
+        "Names the build step and the time to learn as costs."
+      ],
+      "theirGaps": [
+        "Has no code example and no message of the compiler.",
+        "Does not say that types are removed or that data from outside is not checked.",
+        "Does not mention tools that build without a check."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of large projects, teams and small projects in general. No situation is described."
+        ],
+        "actionableExamples": [
+          "The outline shows headings, lists and one table, and no code."
+        ],
+        "followUpConfusion": [
+          "Says that errors at run time become less likely. It does not explain what is still possible, and it makes no statement on speed while the code runs."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "InterviewBit: TypeScript vs JavaScript",
+      "url": "https://www.interviewbit.com/blog/typescript-vs-javascript/",
+      "category": "interview_prep",
+      "selectionReason": "A comparison from a site for interview preparation that stands high for the query. It was not opened, so it was judged by the excerpts of two web searches on 2026-12-30. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "Its table and its questions at the end cover what people search for, such as the compile step, browsers and the size of a project. So followUpConfusion stays a tie. The other two are ours. The excerpts show features side by side and one typed function that adds two numbers, and they speak of large and small projects only in general. Our page shows one screen in both languages with its output, the message and the fix, and then what happens when a server sends wrong data.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "One day the server sends `title` instead of `name`:",
+          "This is the one for CI",
+          "Calls in the old `.js` files are not checked at all."
+        ],
+        "actionableExamples": [
+          "The last result is wrong.",
+          "Now you have to decide what the screen says about a closed lift:",
+          "After the check for `null`, the compiler knows that `waitMinutes` is a number."
+        ]
+      },
+      "theirStrengths": [
+        "Compares the two languages row by row, with typing, compile step, errors and browsers.",
+        "Lists disadvantages too, such as more setup work.",
+        "Answers short questions at the end, for example which one fits a small project."
+      ],
+      "theirGaps": [
+        "The excerpts show no mistake that one language finds and the other does not.",
+        "They do not say what happens to data from a server.",
+        "They do not mention that some tools build without a check."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Recommends TypeScript for a large code base and JavaScript for small projects, without a described case."
+        ],
+        "actionableExamples": [
+          "The excerpts show a comparison table, lists and a typed function that adds two numbers. They show no message of the compiler."
+        ],
+        "followUpConfusion": [
+          "Answers when to use which language and whether a browser runs TypeScript. Does not cover data from outside in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Read the article in full when it can be opened. Compare its list of short questions with our follow-ups, and add one that is missing."
+        ]
+      }
+    }
+  ]
+}

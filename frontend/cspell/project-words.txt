@@ -243,3 +243,11 @@ TTFB
 preparsing
 maxage
 unshift
+Duktape
+ponyfill
+browserslistrc
+Sansec
+Flexbox
+inputmode
+minmax
+tabindex

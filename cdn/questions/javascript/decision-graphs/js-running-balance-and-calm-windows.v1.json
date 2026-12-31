@@ -1,0 +1,175 @@
+{
+  "questionId": "js-running-balance-and-calm-windows",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function fuelAtStart(trip, capacity, reserve) {\n  // What the tank has to hold at this point, so that the rest of the trip works.\n  let needed = reserve; // at the end of the trip, the reserve is enough\n  for (let index = trip.length - 1; index >= 0; index -= 1) {\n    needed = Math.max(reserve, needed - trip[index]);\n    if (needed > capacity) return null; // here, not even a full tank is enough\n  }\n  return Math.ceil(needed);\n}\n\nfunction calmestStretches(winds) {\n  // best[0] is for the stretches with 1 hour, best[1] for those with 2 hours, and so on.\n  const best = Array(winds.length).fill({ wind: Infinity, start: 0 });\n  const keepCalmer = (index, { wind, start }) => {\n    const known = best[index];\n    if (wind < known.wind || (wind === known.wind && start < known.start)) best[index] = { wind, start };\n  };\n\n  // Stretches that can still get longer. The strongest one comes first, the calmest one last.\n  const open = [];\n  for (let hour = 0; hour <= winds.length; hour += 1) {\n    const wind = hour < winds.length ? winds[hour] : Infinity; // the end of the list closes every stretch\n    let start = hour;\n    while (open.length > 0 && open[open.length - 1].wind < wind) {\n      const closed = open.pop();\n      keepCalmer(hour - closed.start - 1, closed);\n      start = closed.start; // no hour of the closed stretch is as strong as this one\n    }\n    if (open.length === 0 || open[open.length - 1].wind > wind) open.push({ wind, start });\n  }\n\n  // The first hours of a long stretch are a shorter stretch, and it is not stronger than the long one.\n  for (let index = winds.length - 2; index >= 0; index -= 1) {\n    keepCalmer(index, best[index + 1]);\n  }\n  return best;\n}\n\n// The tests take both functions from here.\nconst harbour = { fuelAtStart, calmestStretches };\nexport default harbour;\n",
+      "nodes": [
+        {
+          "id": "d1-from-the-end",
+          "title": "Read the trip from its end",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "for (let index = trip.length - 1; index >= 0; index -= 1) {"
+          },
+          "why": "After the last change, it is known what the tank needs: the reserve. From there, one subtraction gives the need before each change.",
+          "alternative": "Go from the front and remember the lowest point of the running sum.",
+          "tradeoff": "That is one pass too, but it does not see the fuel that stays at a pier. You need a second check for it, for example the whole trip once more with this start."
+        },
+        {
+          "id": "d2-top-limit",
+          "title": "Compare the need with a full tank",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (needed > capacity) return null;"
+          },
+          "why": "When the rest of the trip needs more than a full tank, nothing that happened before can help. So the loop can stop.",
+          "alternative": "Compare only the final number with the capacity.",
+          "tradeoff": "That misses trips on which a pier fills the tank and the way after it is still too long."
+        },
+        {
+          "id": "d3-round-once",
+          "title": "Round once, at the end",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "return Math.ceil(needed);"
+          },
+          "why": "The changes have parts of a litre, but the start must be a whole number. One step at the end rounds up as little as possible.",
+          "alternative": "Round up after every change.",
+          "tradeoff": "Then every step can add up to three quarters of a litre, and the start gets too large."
+        },
+        {
+          "id": "d4-open-stretches",
+          "title": "Keep only the stretches that can still grow",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "const open = [];"
+          },
+          "why": "An hour ends all calmer stretches in front of it. The ones that stay open are sorted by wind, so only the last ones have to be looked at.",
+          "alternative": "Walk to the left and to the right from every hour until a stronger one comes.",
+          "tradeoff": "It is easy to read and right for short lists. When the wind gets stronger all the time, it reads the whole beginning again for every hour."
+        },
+        {
+          "id": "d5-close-at-the-end",
+          "title": "Close the rest with one more step",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "const wind = hour < winds.length ? winds[hour] : Infinity;"
+          },
+          "why": "After the last hour, some stretches are still open. A wind of Infinity is stronger than all of them, so the same loop closes them.",
+          "alternative": "Write a second loop after the first one that empties the list.",
+          "tradeoff": "It needs no invented hour, but the same lines stand there twice."
+        },
+        {
+          "id": "d6-equal-winds",
+          "title": "Let equal winds share a stretch",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "if (open.length === 0 || open[open.length - 1].wind > wind) open.push({ wind, start });"
+          },
+          "why": "An hour with the same wind makes a stretch longer, but not stronger. So the open stretch goes on, and nothing is stored twice.",
+          "alternative": "Store a stretch for every hour, also when the wind is the same.",
+          "tradeoff": "The answers stay right, because the first of the equal hours still has the longest stretch. The others are only extra work."
+        },
+        {
+          "id": "d7-long-to-short",
+          "title": "Pass the answers on, from long to short",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "keepCalmer(index, best[index + 1]);"
+          },
+          "why": "The first hours of a long stretch are a shorter stretch, and it is not stronger. So one comparison for each length is enough.",
+          "alternative": "Write every closed stretch into all shorter lengths at once.",
+          "tradeoff": "The result is the same, but a long stretch then needs as many steps as it has hours, and there can be many long ones."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function fuelAtStart(trip, capacity, reserve) {\n  // Goes through the whole trip with one start.\n  const isEnough = (start) => {\n    let tank = start;\n    for (const change of trip) {\n      tank = Math.min(capacity, tank + change);\n      if (tank < reserve) return false;\n    }\n    return true;\n  };\n\n  if (!isEnough(capacity)) return null;\n  let low = reserve;\n  let high = capacity; // this start is always enough\n  while (low < high) {\n    const middle = Math.floor((low + high) / 2);\n    if (isEnough(middle)) high = middle;\n    else low = middle + 1;\n  }\n  return low;\n}\n\nfunction calmestStretches(winds) {\n  // The calmest hour comes first. Hours with the same wind keep their order.\n  const hours = winds.map((_, hour) => hour).sort((a, b) => winds[a] - winds[b]);\n\n  // At the first and at the last hour of a stretch: how many hours it has.\n  const lengthAt = Array(winds.length).fill(0);\n  const result = [];\n  for (const hour of hours) {\n    const before = lengthAt[hour - 1] ?? 0;\n    const after = lengthAt[hour + 1] ?? 0;\n    const start = hour - before;\n    const length = before + 1 + after;\n    lengthAt[start] = length;\n    lengthAt[hour + after] = length;\n    while (result.length < length) result.push({ wind: winds[hour], start });\n  }\n  return result;\n}\n\n// The tests take both functions from here.\nconst harbour = { fuelAtStart, calmestStretches };\nexport default harbour;\n",
+      "nodes": [
+        {
+          "id": "d1-do-the-trip",
+          "title": "Do the whole trip with one start",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const isEnough = (start) => {"
+          },
+          "why": "This function says the rules of the page in the same order. It is easy to check, and it stays right when the numbers change.",
+          "alternative": "Work out the start from the end of the trip, as approach 1 does.",
+          "tradeoff": "That needs only one pass, but you have to turn the rules around in your head."
+        },
+        {
+          "id": "d2-full-tank-first",
+          "title": "Try the full tank first",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "if (!isEnough(capacity)) return null;"
+          },
+          "why": "No start is better than a full tank. When it fails, all others fail too, and the answer is null.",
+          "alternative": "Search first, and check at the end whether the number that is left works.",
+          "tradeoff": "It is the same amount of work, and it is easy to forget this last check."
+        },
+        {
+          "id": "d3-halve-the-range",
+          "title": "Drop half of the starts each time",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "const middle = Math.floor((low + high) / 2);"
+          },
+          "why": "More fuel is never worse. So one try in the middle says something about a whole half of the starts.",
+          "alternative": "Try the starts one after the other, beginning with the reserve.",
+          "tradeoff": "With at most 1,001 starts, this is fast enough and leaves less room for mistakes. For very large tanks, it would be slow."
+        },
+        {
+          "id": "d4-calmest-first",
+          "title": "Let the calmest hours join first",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": ".sort((a, b) => winds[a] - winds[b]);"
+          },
+          "why": "Then the wind of the new hour is always the strongest one of its stretch. Nobody has to search for a maximum.",
+          "alternative": "Go through the list once and keep the open stretches, as approach 1 does.",
+          "tradeoff": "It needs no sort, but equal winds, the end of the list and missing lengths all need code of their own."
+        },
+        {
+          "id": "d5-only-the-ends",
+          "title": "Store the length only at the two ends",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "const lengthAt = Array(winds.length).fill(0);"
+          },
+          "why": "A new hour stands directly before a stretch or after it. So it touches only the ends, and the places in the middle are never read again.",
+          "alternative": "Give every hour the number of its stretch.",
+          "tradeoff": "Then all hours of a stretch have to change when two stretches join. For a long list, that is far too much work."
+        },
+        {
+          "id": "d6-new-lengths",
+          "title": "Answer a length when it is reached first",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "while (result.length < length) result.push({ wind: winds[hour], start });"
+          },
+          "why": "The hours come from calm to strong. So the first stretch that is long enough is also the calmest one, and it answers all new lengths at once.",
+          "alternative": "Collect one answer for each stretch, and fill the lengths in between at the end.",
+          "tradeoff": "Then hours with the same wind may join in any order, but it needs a second loop and a rule for equal winds."
+        }
+      ]
+    }
+  }
+}

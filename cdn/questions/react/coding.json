@@ -5609,7 +5609,8 @@
       "deel",
       "goldman-sachs",
       "expedia",
-      "uipath"
+      "uipath",
+      "de-shaw"
     ],
     "sources": [
       {
@@ -11384,7 +11385,8 @@
     "companies": [
       "amazon",
       "anduril",
-      "epam"
+      "epam",
+      "zscaler"
     ],
     "sources": [
       {
@@ -13572,7 +13574,8 @@
       "walmart",
       "anduril",
       "rippling",
-      "uipath"
+      "uipath",
+      "de-shaw"
     ],
     "sources": [
       {
@@ -16770,7 +16773,8 @@
     "decisionGraphAsset": "assets/questions/react/decision-graphs/react-webhook-deliveries-four-tasks.v1.json",
     "companies": [
       "cloudflare",
-      "disney"
+      "disney",
+      "zscaler"
     ],
     "sources": [
       {
@@ -54491,7 +54495,8 @@
       ]
     },
     "companies": [
-      "rippling"
+      "rippling",
+      "de-shaw"
     ],
     "access": "premium",
     "updatedAt": "2026-12-16",
@@ -88500,7 +88505,8 @@
     "companies": [
       "ibm",
       "uipath",
-      "okta"
+      "okta",
+      "de-shaw"
     ],
     "description": {
       "summary": "Every spring, volunteers count the frogs in the ponds of a small town. Write the table for their page in React and TypeScript. It loads the counts of a month from an API, says when they are loading and when they did not load, and sorts the rows by any column. The page around the table and a small server are given.",
@@ -90522,7 +90528,8 @@
       "lists"
     ],
     "companies": [
-      "cisco"
+      "cisco",
+      "zscaler"
     ],
     "description": {
       "summary": "Town Pianos is a small guide to the pianos that anybody may play, for example in the ferry hall, at a tram stop and on the library steps. Each piano has a mark. Visitors turn it on when the piano is out of tune, and off when it has been tuned. Somebody else wrote most of the app in React and TypeScript, but five functions do nothing yet. Read the code that is there, and fill them in. They load the guide, report a piano as out of tune, report it as tuned, choose the pianos for the view, and count the ones that are out of tune. A mark changes at once, and it goes back when the server does not save the change.",
@@ -106985,6 +106992,4104 @@
             "type": "expectCount",
             "selector": ".result pre",
             "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "react-reusable-form-hook",
+    "title": "Write a Reusable Form Hook in React",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "typescript",
+      "hooks",
+      "forms",
+      "controlled-inputs",
+      "validation",
+      "components",
+      "state",
+      "derived-state",
+      "async",
+      "focus",
+      "accessibility"
+    ],
+    "companies": [
+      "de-shaw"
+    ],
+    "description": {
+      "summary": "A theater lends its costumes. Its page has two forms: one to borrow a costume, and one to report damage. Both screens are ready, but the parts that they share are missing. Write these parts in React and TypeScript: a custom hook with the logic of a form, and a component for one field. Later, other screens will use them too.",
+      "specs": {
+        "requirements": [
+          "**Files:** write the hook `useFormLogic` and the component `FormField` in `src/form.tsx`. The other files are given, and they stay as they are. Read `src/formTypes.ts` first. It says what the hook gets and gives back, and what a field gets.",
+          "**Who knows what:** the hook knows the values, the errors and the saving, and it renders nothing. `FormField` knows the label, the input and the error text, but no rule. Neither of them knows a field of the two screens.",
+          "**A field:** it has an input of the given `type`, and a `<label>` that belongs to this input. The label shows the text from `label` and no other words. When the field has an `error`, this text is on the page once, in an element of its own. The input then has `aria-invalid=\"true\"`, and its `aria-describedby` points to the error text. Both forms are on the page at the same time, and both have a field `Costume`.",
+          "**Values:** a text field gives the text as it was typed. A number field gives a number such as `2` or `0.5`, or `null` when there is no number in it. A tick box gives `true` or `false`. The input always shows the value from the hook, also the number `0`.",
+          "**When an error appears:** at the start, the page shows no error. From the moment when the focus leaves a field for the first time, the field shows its error whenever it has one. This is also true when nobody typed in it, or when the field was right at that moment. After the first send, every wrong field of this form shows its error, also a field that gets wrong later.",
+          "**Errors stay up to date:** the errors on the page are correct again immediately after every change. This can be a change of the field itself, of another field, or of the rules. For example, the box `Carnival week` changes a rule of the first form.",
+          "**Sending with errors:** nothing is saved. The focus goes to the first wrong field of this form, in the order of the page. This happens at every send with errors, with the button and with the Enter key. Typing never moves the focus.",
+          "**Saving:** when there is no error, a send calls `save` once with all values. `isSaving` is `true` until the answer is there. As long as it is `true`, another send of this form does nothing, and the focus stays where it is. The browser never loads the page again.",
+          "**A failed save:** `save` rejects with an `Error`, and `saveError` is the `message` of this error. No field changes. Text that somebody typed during the save stays too. The message stays until the next send, with or without errors in the fields, or until `startOver`.",
+          "**Starting over:** `startOver` gives every field its start value again. No field shows an error now. The errors wait again until the focus leaves a field or the form is sent. The same happens after a save that worked, also when somebody typed during this save. The other form stays as it is."
+        ],
+        "expectedBehavior": [
+          "Click into the first field `Costume` and press the Tab key. The page says `Enter the name of the costume.` Go back and type one letter: the error is gone.",
+          "Click on `Send the report` while the second form is still empty. Three errors appear, and the focus goes to the field `Costume` of this form. The page still says `Requests: 0`.",
+          "Tick `The server is down`. Enter `Dragon`, `The tail is loose` and `0` in the second form, and click twice on `Send the report`. The button says `Saving`, and the page says `Requests: 1`. Then it says `The report was not saved. The server is down.`, and the form still holds your text.",
+          "Take the tick out of this box again and send the report once more. The page shows `report: {\"costume\":\"Dragon\",\"hours\":0,\"isLocked\":true,\"problem\":\"The tail is loose\"}`, and the form is as it was at the start."
+        ],
+        "implementationNotes": [
+          "The first button of a form sends it, and the Enter key does the same. The button `Start over` is disabled while a save is running.",
+          "The server needs 800 ms for an answer. The lines under the forms show how many requests it got and what it has saved.",
+          "The preview cannot load the page again. When nothing stops the `submit` of a form, a red line under the forms says so.",
+          "The preview runs React 18 without StrictMode and loads only the styles in `src/App.css`. They have the classes `form-field` and `error` for you, but you do not have to use them."
+        ],
+        "techFocus": [
+          "A custom hook that two screens share",
+          "A component for a field of any form",
+          "When an error comes and when it goes",
+          "The focus after a send with errors",
+          "One save at a time, and what happens when it fails"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "The hook keeps one object in the state: the values, the fields that the focus has left, and how far the sending is. The errors are not in it. Every render asks the rules that the screen has just given, so an error is never old. `FormField` is the only place that knows how a text, a number and a tick look in an input. Each screen brings its labels, its start values, its rules and its `save`.",
+      "approaches": [
+        {
+          "title": "One state object, and errors worked out in every render",
+          "prose": "1. Minutes 0 to 8: read `src/formTypes.ts` and one of the screens. Then say how you split the task: \"The hook decides, the field shows, and the screen brings what is special. First I make the fields work, then the errors, then the sending.\" In an interview with an empty editor, you would write these types first. They are the contract between the three parts.\n2. Minutes 8 to 12, the state: ask what the page cannot work out. These are the values, the fields that the focus has left, whether the form was sent, whether a save is running, and the last message. One object holds all of them, so starting over is one call: `startState(setup.startValues)`.\n3. Minutes 12 to 17, the errors: `findError` asks the rule of a field with the values of this render. `field` returns this text only when the field was left or the form was sent. No effect and no second state is needed. When `Carnival week` changes, the screen renders with a new rule, and the error is correct in the same render.\n4. Minutes 17 to 25, the field: `useId` gives an id that is different for each `FormField` on the page, so the two fields `Costume` cannot mix up their labels. `readValue` turns an input into a value. `Number('')` is `0`, so an empty number field needs its own case. On the way back, `value ?? ''` shows `0` and only turns `null` into an empty text.\n5. Minutes 25 to 33, the sending: `preventDefault` comes first, and then the question whether a save is running. When a field is wrong, the hook sets `wasSent` and moves the focus. A form lists its inputs in `elements`, in the order of the page. The hook looks for the first one with the name of a wrong field. For this, `FormField` gives each input its `name`.\n6. Minutes 33 to 38, the save: `wasSent` and `isSaving` are set together, and the old message goes away. After the `await`, `state` is still the object from the moment of the press. So the hook gives a function to `setState`, and React calls it with the newest state. What somebody typed during the save stays. `startOver` does nothing while a save is running, because the answer decides what comes next.\n7. Minutes 38 to 45: run the checks, and leave time for one mistake. Then use both forms with the keyboard only. Switch `Carnival week` on and off, and let a save fail. Say what you left out, such as rules that ask a server.\n\n**Cost**\n- Every letter renders the whole screen and asks the rules again. With ten fields and short rules, nobody notices it.\n- `field(name)` makes a new object and new functions at every render. So `memo` around `FormField` would not save anything here.\n\n**Other ways to write it**\n- Five states in place of one object. Each line is shorter, but `startOver` has to think of all of them. When it forgets one, an old error or an old message stays.\n- `flushSync` from `react-dom` around the change of the state, and then `querySelector('[aria-invalid=\"true\"]')` in the form. The errors are on the page before the focus moves. The code in `src/form.tsx` moves the focus a moment earlier. At that moment, the input is not marked as invalid yet, so a screen reader may miss the error text. The second approach also moves the focus after the errors.\n- A context with the form in it. A field then needs only its name: `<FormField name=\"days\" label=\"Days\" />`. This is comfortable for deep trees, but without more types, the type checker no longer finds a wrong name.\n- In real projects, many teams take a library, such as React Hook Form, Formik or TanStack Form. They solve more than this hook does: lists of rows, rules that wait for a server, and rules from a schema. React Hook Form also leaves the typed text in the inputs, so not every letter renders the form."
+        },
+        {
+          "title": "A reducer with a name for every event",
+          "prose": "1. The code is in `src/useFormLogicWithReducer.ts`, and its first lines say how to try it. `FormField` and both screens stay as they are. This shows that the split works: only the inside of the hook is different.\n2. The hook no longer says how the state changes. It says what has happened: `changed`, `left`, `sentWithErrors`, `saveStarted`, `saveFailed` or `startedOver`. `formReducer` knows what each event does to the state. It needs no page, so a test can call it with a state and an event.\n3. The rules and the `save` are not in the reducer. They come from the screen and can be different in the next render, and a reducer must not start a request. So the hook asks the rules first, and then sends the event that fits.\n4. The focus works in another way here. `sends` counts how often the form was sent, and an effect runs after each new number. At this moment, the error texts are on the page already. A yes or no would not be enough: it changes only once, and the second send would leave the focus on the button.\n5. The effect looks for the first input with `aria-invalid=\"true\"`. This is short, and it follows the order of the page. But the hook now depends on an attribute that `FormField` writes.\n\n**When it pays off**\n- Not yet for this form. The file is longer, and a reader has to look at two places for each event.\n- It pays off when there are more events that touch several values at once: undo, a draft that is saved now and then, or steps. Every event has one place, and a list of the last events shows how a mistake came about."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "The errors in the state, tested when a field changes. The error of another field stays old, and a new rule changes nothing until somebody types again.",
+          "`useRef(setup)` or `useState(setup)`, to keep the rules \"stable\". The hook then uses the rules and the `save` of the first render for ever.",
+          "`value || ''` in the input. The number `0` disappears while somebody types it.",
+          "`Number(input.value)` without a look at the empty text. An empty field turns into `0`, and a rule that looks for `null` never finds it.",
+          "`String(value)` as the value of the number field. The typed `1.0` becomes `1` at once, and the next `5` makes `15`. With the number itself, React sees that `1.0` and `1` are equal and leaves the typed text alone.",
+          "The name of the field as its `id`. Both forms have a field `costume`, so the second label belongs to the input of the first form.",
+          "The first wrong field from `Object.keys`. This is the order in which somebody wrote the object, and not the order of the page.",
+          "One flag for \"somebody has touched this form\". The first Tab key then shows the errors of all fields, also of those below.",
+          "`setState({ ...state, saveError })` after the `await`. `state` is from the moment of the press, so everything that was typed since then is gone.",
+          "`values[name] = value` in the old object. When this is the object with the start values, they change too, and `startOver` brings back the wrong text.",
+          "A ref that stops the second save and is only set back after a save that worked. After one failure, nobody can send the form again.",
+          "A component `Input` that is written inside `FormField`. Every render makes a new one, so React replaces the input after each letter, and the focus is gone."
+        ],
+        "edgeCases": [
+          "The number `0` and an untouched tick box are answers, and not empty fields.",
+          "Somebody types `1.0` or only `-` into a number field. The hook gets `1` and `null`, and the input keeps the typed text. This text can even stay after `startOver`: when the start value is `1` or `null` too, React sees no change and does not write into the input. A cure is to write the value into the input again when the focus leaves it.",
+          "A screen forgets to disable `Start over` during a save. The hook then does nothing, so the answer never meets a form that somebody has filled in again.",
+          "The hook looks at `isSaving` of the last render. For a person this is enough, because React renders between two clicks. Code that sends the form twice in one go would need a ref.",
+          "The field `Name of this person` was left empty and is fine. Then somebody ticks the box above it, and now it is wrong.",
+          "The first send finds no error, but the save fails. Then somebody empties a field: its error appears immediately.",
+          "A second send with the same error. The focus has to move again, although no state has changed.",
+          "A failed save, and then a send with an error in a field. The old message is gone, although no new save has started.",
+          "Two fields with the same name on one page, each in its own form.",
+          "A save ends while somebody is typing. When it worked, the form starts over and the new text is lost. The task asks for this. See the follow-ups for another way."
+        ],
+        "techniques": [
+          "Three parts with one contract: the hook decides, the field shows, the screen brings the rules.",
+          "Errors that every render works out from the newest rules and values.",
+          "`useId` for the label and the error text of a component that is on the page many times.",
+          "`null` for an empty number, so that `0` is a normal value.",
+          "An update function after an `await`, so that no typed text is lost.",
+          "`elements` of the form for the order of the page."
+        ]
+      },
+      "followUp": [
+        "A rule has to ask the server, for example whether the costume is free. What changes? Ask when the focus leaves the field, and not at every letter. Keep the answer together with the text that it belongs to. When an answer comes for an old text, forget it. A send has to wait for the last answer, and the server has to test the costume again when it saves.",
+        "Somebody borrows five costumes in one form. How do you add a list of rows? One value then holds a list, and each row has an id that stays with it. The marks for left fields need the id of the row too, for example `rows/17/costume`. With the place in the list, the errors would move to other rows after a delete.",
+        "The form has 300 fields, and typing is slow. What do you do? Measure first. Then keep the letters out of the state of the screen: the inputs get a `defaultValue`, and the hook reads them with `FormData` when the form is sent. Only the field that somebody leaves is tested before that. The price: a rule that depends on another field has to ask for its value.",
+        "The server finds an error in one field. How does the page show it at this field? Let `save` reject with an error that has a text for each field. The hook keeps this text together with the value that was sent, and shows it as long as the field holds this value.",
+        "How do you keep what somebody types during a save that works? Compare the values of the state with the values that were sent, and start over only when they are equal. Or put the fields into a `<fieldset disabled>` during the save. But a disabled field cannot keep the focus.",
+        "How do you test the hook? Test it through a small form, as a person uses it: find the fields by their labels, type, leave and send. Use a second form with other fields, so that no name slips into the hook. A reducer can also be tested on its own.",
+        "React 19 has `useActionState`. Does it replace this hook? It gives you the last result and whether an action is running. It does not know which field was left, and it tests nothing while somebody types. For a short form that is only tested when it is sent, it can be enough."
+      ],
+      "relatedLinks": [
+        {
+          "id": "react-why-hooks-have-rules",
+          "title": "Why do Hooks have rules?",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-why-hooks-have-rules"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "react-stale-state-closures",
+          "title": "Why does React sometimes show stale state in closures?",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-stale-state-closures"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "react-derived-state-anti-pattern",
+          "title": "Why is derived state considered an anti-pattern?",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-derived-state-anti-pattern"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "react-controlled-vs-uncontrolled",
+          "title": "Why does React warn about an uncontrolled input becoming controlled?",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-controlled-vs-uncontrolled"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "react-login-form",
+          "title": "One form in full: a login with a password manager",
+          "route": [
+            "/",
+            "react",
+            "coding",
+            "react-login-form"
+          ],
+          "label": "React"
+        },
+        {
+          "id": "react-schema-form-submit",
+          "title": "Next step: draw the whole form from a schema",
+          "route": [
+            "/",
+            "react",
+            "coding",
+            "react-schema-form-submit"
+          ],
+          "label": "React"
+        }
+      ],
+      "resources": [
+        {
+          "title": "React: Reusing Logic with Custom Hooks",
+          "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+        },
+        {
+          "title": "React: Extracting State Logic into a Reducer",
+          "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer"
+        },
+        {
+          "title": "React: useId",
+          "url": "https://react.dev/reference/react/useId"
+        },
+        {
+          "title": "React: <input>",
+          "url": "https://react.dev/reference/react-dom/components/input"
+        },
+        {
+          "title": "MDN: HTMLFormElement: elements property",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/elements"
+        },
+        {
+          "title": "MDN: aria-describedby",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby"
+        }
+      ]
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-reusable-form-hook.v1.json",
+      "openFile": "/src/form.tsx",
+      "storageKey": "v1:ui:react:react-reusable-form-hook"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-reusable-form-hook-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-reusable-form-hook.v1.json",
+    "access": "free",
+    "updatedAt": "2026-12-30",
+    "seo": {
+      "title": "Custom Form Hook in React: useForm From Scratch",
+      "description": "Write a custom form hook and a reusable field component in React and TypeScript: values, touched fields, errors, focus and saving, used by two screens."
+    },
+    "frameworkTests": [
+      {
+        "id": "form-hook-fields",
+        "name": "In both forms, every field has its label, its input and its start value",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "1"
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            },
+            "expected": false
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            },
+            "expected": false
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            },
+            "expected": true
+          },
+          {
+            "type": "expectCount",
+            "selector": "form input",
+            "count": 9
+          },
+          {
+            "type": "expectCount",
+            "selector": "form label",
+            "count": 9
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Pirate"
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Pirate"
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            },
+            "expected": true
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            },
+            "expected": false
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            },
+            "expected": true
+          }
+        ]
+      },
+      {
+        "id": "form-hook-values",
+        "name": "The server gets text as it was typed, numbers as numbers, and ticks as true or false",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": " Dragon "
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "One eye is lost"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "0"
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            }
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            },
+            "expected": false
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Pirate"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "12"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            },
+            "value": "007"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 2",
+            "timeoutMs": 500
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved li",
+            "index": 0,
+            "text": "report: {\"costume\":\" Dragon \",\"hours\":0,\"isLocked\":false,\"problem\":\"One eye is lost\"}",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved li",
+            "index": 1,
+            "text": "loan: {\"collector\":\"007\",\"costume\":\"Pirate\",\"days\":12,\"feePaid\":true,\"hasCollector\":true,\"isCarnival\":false}",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "form-hook-first-error",
+        "name": "The error of a field comes when the focus leaves it, and then follows every change",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "key",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "key": "D"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 0
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "A hole"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Which costume is it?"
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "15"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter a number from 1 to 14."
+            },
+            "count": 0
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter a number from 1 to 14."
+            },
+            "count": 1
+          },
+          {
+            "type": "key",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "key": "R"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "key",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "key": "e"
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Re"
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "14"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter a number from 1 to 14."
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter a number from 1 to 14."
+            },
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "1"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter a number from 1 to 14."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Which costume is it?"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Say what is broken."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the hours. 0 is fine."
+            },
+            "count": 0
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Which costume is it?"
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": ""
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Which costume is it?"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Say what is broken."
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "2"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the hours. 0 is fine."
+            },
+            "count": 0
+          },
+          {
+            "type": "drag",
+            "selector": "h1",
+            "through": [],
+            "to": {
+              "selector": "h1"
+            },
+            "defaultAction": true
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the hours. 0 is fine."
+            },
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "0"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the hours. 0 is fine."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Say what is broken."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Which costume is it?"
+            },
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "form-hook-changing-rules",
+        "name": "An error also follows a change of another field and a change of the rules",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of this person."
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of this person."
+            },
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of this person."
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of this person."
+            },
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Carnival week"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "In carnival week, pay the fee first."
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Carnival week"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "In carnival week, pay the fee first."
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Carnival week"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "In carnival week, pay the fee first."
+            },
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Carnival week"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "In carnival week, pay the fee first."
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Carnival week"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "In carnival week, pay the fee first."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of this person."
+            },
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "In carnival week, pay the fee first."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "form-hook-error-text",
+        "name": "Each error text belongs to its own input, also for a screen reader",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Carnival week"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 2
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 5
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "text": "Enter the name of the costume."
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            },
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            },
+            "text": "In carnival week, pay the fee first."
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "text": "Which costume is it?"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "text": "Say what is broken."
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "text": "Enter the hours. 0 is fine."
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "text": "Enter the name of the costume."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "form [aria-invalid=\"true\"]",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "form-hook-send-with-errors",
+        "name": "Sending with errors saves nothing and moves the focus to the first wrong field, every time",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Which costume is it?"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of this person."
+            },
+            "count": 0
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "-3"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter a number from 1 to 14."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "key",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "key": "M"
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Carnival week"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of this person."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "In carnival week, pay the fee first."
+            },
+            "count": 1
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "2"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            },
+            "value": "Mara"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            }
+          },
+          {
+            "type": "key",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "key": "Enter"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Which costume is it?"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Say what is broken."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the hours. 0 is fine."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            }
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 0",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".reload",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "form-hook-saving",
+        "name": "A form saves once, also after a second press, and then starts over",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "A hole"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Pirate"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "3"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Saving"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            },
+            "count": 1
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Saving"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Saving"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 500
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "0"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter a number from 1 to 14."
+            },
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of this person."
+            },
+            "count": 1
+          },
+          {
+            "type": "wait",
+            "durationMs": 150
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Saving"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Saving"
+            }
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "button",
+              "name": "Saving"
+            }
+          },
+          {
+            "type": "submit",
+            "selector": "form"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Pirate"
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".saved li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved li",
+            "index": 0,
+            "text": "loan: {\"collector\":\"\",\"costume\":\"Pirate\",\"days\":3,\"feePaid\":false,\"hasCollector\":false,\"isCarnival\":false}",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".reload",
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "1"
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "A hole"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "0"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter a number from 1 to 14."
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "7"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Witch"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Carnival week"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "In carnival week, pay the fee first."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 2",
+            "timeoutMs": 500
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved li",
+            "index": 1,
+            "text": "loan: {\"collector\":\"\",\"costume\":\"Witch\",\"days\":7,\"feePaid\":true,\"hasCollector\":false,\"isCarnival\":true}",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "form-hook-save-failed",
+        "name": "After a failed save the values stay, and the message is there until the next send",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The server is down"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "The tail is loose"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "0.5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 1
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The loan was not saved. The server is down."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "The tail is loose"
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "0.5"
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            },
+            "expected": false
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 2",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "0.75"
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "0.75"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Say what is broken."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 2",
+            "timeoutMs": 500
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "The tail is gone"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The server is down"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 3",
+            "timeoutMs": 500
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".saved li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved li",
+            "index": 0,
+            "text": "report: {\"costume\":\"Dragon\",\"hours\":0.75,\"isLocked\":false,\"problem\":\"The tail is gone\"}",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The server is down"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Pirate"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow it"
+            }
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The loan was not saved. The server is down."
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The report was not saved. The server is down."
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Start over"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "The loan was not saved. The server is down."
+            },
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "form-hook-start-over",
+        "name": "Start over brings the start values back and takes all errors away",
+        "steps": [
+          {
+            "type": "mockClock"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "Witch"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            },
+            "value": "Mara"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            }
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Start over"
+            }
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            },
+            "value": "1"
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Somebody else collects it"
+            },
+            "expected": false
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Name of this person"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "The fee is paid"
+            },
+            "expected": false
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": "Dragon"
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            },
+            "expected": false
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Start over"
+            },
+            "index": 1
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "index": 1,
+            "value": ""
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            },
+            "expected": true
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "spinbutton",
+              "label": "Days"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Start over"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": "W"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "Costume"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the name of the costume."
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Send the report"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Say what is broken."
+            },
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Start over"
+            },
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Which costume is it?"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Say what is broken."
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Enter the hours. 0 is fine."
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "A hole"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Say what is broken."
+            },
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": "3"
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": "A crack"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Start over"
+            },
+            "index": 1
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "spinbutton",
+              "label": "Hours of repair"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "role": "textbox",
+              "label": "What is broken?"
+            },
+            "value": ""
+          },
+          {
+            "type": "expectChecked",
+            "by": {
+              "role": "checkbox",
+              "label": "Nobody can wear it now"
+            },
+            "expected": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "react-event-channel-hook",
+    "title": "React Event Channel Hook: Send and Listen Without Prop Drilling",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 40,
+    "tags": [
+      "react",
+      "typescript",
+      "hooks",
+      "context",
+      "effects",
+      "events",
+      "subscriptions",
+      "closures",
+      "error-handling"
+    ],
+    "companies": [
+      "zscaler"
+    ],
+    "description": {
+      "summary": "A page shows two railway stations. In each station, the desk says that a train has arrived. Speakers, taxis and a bus stop react to it. These parts are in different places of the code, and no prop connects them. Write the channel between them in React and TypeScript, and two hooks: one listens to events, and the other one sends them.",
+      "specs": {
+        "requirements": [
+          "**Files:** write `createChannel`, `useListen` and `useSend` in `src/channel.tsx`. The names and the types in this file stay as they are. The other files are given, and they stay as they are, too.",
+          "**An event** has a name and a text, for example `arrival` and `Rome`. A listener is a function that gets the text.",
+          "**The channel:** `join(name, listener)` adds a listener for one name and returns its leave function. A second call of a leave function changes nothing. `send(name, text)` delivers an event to all listeners that joined for this name, and to nobody else. In many libraries, these two functions are called `on` and `emit`.",
+          "**Order:** the listeners hear an event one after the other, in the order in which they joined. A listener that leaves and joins again is the last one.",
+          "**At once, and without a memory:** when the desk calls `send`, every listener has heard the event before `send` returns. The channel does not keep an event after its delivery. A listener that joins later does not hear it. An event that nobody listens to is not an error.",
+          "**An event from a listener:** a listener may call `send` too, as the bus stop does. The new event waits until all listeners have heard the current one. Then it is delivered, still before the first `send` returns. When several events wait, the one that was sent first goes first.",
+          "**Who hears an event that waits** is decided when its delivery starts. So a listener that joins while a bus waits hears this bus.",
+          "**Joining and leaving during a delivery:** a listener that joins while an event is being delivered does not hear this event. A listener that leaves before its turn does not hear it either. All the others hear it once, in their order.",
+          "**Errors:** when a listener throws an error, the channel calls `onError` once with this same error, and tells nobody else. The other listeners still hear the event, and events that wait are still delivered. The listener that threw stays in the channel. `send` itself does not throw, and `onError` itself never throws.",
+          "**`useListen(name, listener)`:** a component joins when it comes onto the page, and leaves when it goes. Its listener always sees the newest props and state, and the component does not join again for this. When the name changes, it leaves once and joins once for the new name.",
+          "**`useSend()`** returns a function. A component calls it with a name and a text, and the event goes to its station.",
+          "**Two stations:** each station makes its own channel with `createChannel` and puts it into `ChannelContext`. Your hooks use the channel from there. Nobody hears the events of the other station."
+        ],
+        "expectedBehavior": [
+          "The page opens. The counter of North says `Joins: 4. Leaves: 0.`, for the bus stop and three speakers. Click on `Next train`. The notebook says `Hall, volume 1: Rome`, `Platform, volume 1: Rome` and `Kiosk, volume 1: Rome`, in this order. Reload the page before each of the other examples.",
+          "Click on `Plays trains` of the kiosk, so that it plays the buses, and then on `Next train`. The notebook has four lines. The hall and the platform come first. Then come `Kiosk, volume 1: Bus 1 for Rome` and `Kiosk, volume 1: Bus 2 for Rome`.",
+          "Let the kiosk play the buses again, and click on `One passenger` before `Next train`. The passenger gets off the train and takes the first bus. This bus is full then, so the passenger sends a third one. After the hall and the platform, the notebook says `Kiosk, volume 1: Bus 1 for Rome`, `The passenger takes Bus 1 for Rome`, `Kiosk, volume 1: Bus 2 for Rome` and `Kiosk, volume 1: Bus 3 for Rome`.",
+          "Click on `Three taxis`, and then four times on `Next train`. The first three trains get one taxi each: `Taxi 1`, `Taxi 2` and `Taxi 3`. No taxi is left for the fourth train. Every speaker writes four lines, one for each train. Two of the trains come from Oslo.",
+          "Click on the volume of the hall until it is 4, and then on `Next train`. The platform and the kiosk name the train. The list of problems says `Hall: the speaker is broken`."
+        ],
+        "implementationNotes": [
+          "The checks click on the buttons of the two stations. They read the notebook, the list of problems and the counter. The counter counts every `join`. It counts a leave function only at its first call.",
+          "In the given files, every `join` brings a new function. What happens when one function joins twice for the same name is up to you.",
+          "Every component that calls your hooks is inside a station, so the context has a channel for it. What your hooks do outside of a station is up to you.",
+          "In development, `StrictMode` starts the effects of a new component, stops them, and starts them again with the same name. Your hook has to work there, too. The preview and the checks cannot show this, because they run the production build of React 18. Go through it in your head.",
+          "The preview loads only the styles in `src/App.css`."
+        ],
+        "techFocus": [
+          "A channel for components that are far apart",
+          "Listeners that join, leave and throw",
+          "Events that a listener sends",
+          "A custom hook with the newest props and state"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "The channel keeps a list of listeners for each name, and a list of events that wait. It is a plain object and knows nothing about React. The hook connects a component with it: one effect joins and leaves, and a ref holds the newest listener. An event causes no render by itself. Only a listener that sets a state does.",
+      "approaches": [
+        {
+          "title": "A Map of Sets in the channel, and a ref in the hook",
+          "prose": "1. Minutes 0 to 7: read the page, and look where the given files use your code: `src/App.tsx`, `src/square.ts` and `src/meter.ts`. Then say how you see the task: \"The channel is a list of listeners for each name. The hook puts one in and takes it out again.\"\n2. Minutes 7 to 13, join and leave: a `Map` has one `Set` of listeners for each name. A `Set` keeps the order in which things were added, so a listener that comes back is the last one. Deleting a listener that is gone does nothing. A `Set` holds a function only once. This is fine here, because every `join` brings a new function. When the same function can join, leave and join again, put it into a new function in `join`, as the second way does. Otherwise, the old leave function takes out the new join.\n3. Minutes 13 to 19, one delivery: the loop goes over a copy of the `Set`, so a listener that joins now is not in it. A listener that has left is still in the copy. The `Set` is up to date, so the code asks `joined.has(listener)` before each call. The `try` stands inside the loop and covers one call. After an error, the loop goes on with the next listener.\n4. Minutes 19 to 26, events from a listener: `send` puts every event into the list `waiting`. When a delivery is already running, `send` returns, and the running loop takes the event later. Without this list, the bus stop would start a second delivery inside the first one. The kiosk would then hear about the buses before the hall has heard about the train.\n5. The copy is made when the event has its turn, and not in `send`. So the passenger who has just got off the train hears a bus that waits. The `finally` is there for the flag: even when `onError` breaks its rule and throws, the next `send` still works.\n6. Minutes 26 to 35, the hook: the first effect has no list of dependencies. It runs after every render and puts the newest listener into the ref. The second effect joins, and it depends on the channel and the name, and on nothing else. It gives the channel a small function that reads the ref at each event. Both are layout effects, so they run together, before the browser shows the change. When only the join is a normal effect, there is a gap after a change of the name. An event of the old name then goes to the new listener.\n7. `useSend` returns the `send` of the channel. It is the same function in every render, so it can stand in a list of dependencies. When you write the channel as a class, watch out: a method that is passed on alone loses its `this`. The counter of this page hides such a mistake, because it calls `channel.send(…)` for you.\n8. Minutes 35 to 40: try the five examples of the page. Switch a speaker off and on, and read the counter. Then say what you left out, such as a type of data for each event.\n\n**Cost**\n- One event calls each listener of its name once, and copies the list of these listeners before that. Joining and leaving take the same time with 3 listeners and with 3,000.\n- The list of events that wait uses `shift()`. For a few events this is fine. For many thousands, keep a position and count it up.\n\n**When not to use events**\n- An event is gone after its delivery. \"A train has just arrived, read it out\" is an event. \"The train at platform 2 is the one from Rome\" is a state.\n- What other components have to show belongs in a state. Lift it up, or put it into a context or a store. A component that opens later reads the state there. It would have missed the event.\n- Between a parent and its child, a function in a prop is easier to follow. You see in the code who calls it.\n- With many events, nobody can read in one place who reacts to what. Keep the list of names short, and keep it in one file."
+        },
+        {
+          "title": "The browser keeps the listeners: EventTarget and CustomEvent",
+          "prose": "1. A button of the page keeps its own listeners, and so does `new EventTarget()`, without any element. `addEventListener` joins, `removeEventListener` leaves, and `dispatchEvent` delivers. The text travels in the `detail` of a `CustomEvent`. The code is in `src/channelWithEventTarget.tsx`, and its first lines say how to try it.\n2. Four rules of the page are already part of the browser. The listeners run in the order in which they were added. One that is added during a delivery does not hear this event. One that is removed before its turn does not hear it either. Removing it a second time does nothing.\n3. When a listener throws, the browser goes on with the others. But it reports the error to the window, and not to `onError`. So `join` puts the listener into a new function with a `try`, and the leave function removes this new function.\n4. `dispatchEvent` delivers at once, also inside a listener. So this version needs the same list of events that wait. It needs no `finally`, because `dispatchEvent` does not throw when a listener does.\n5. The two hooks stay as they are. They only know `join` and `send`.\n\n**When it pays off**\n- There is less code of your own, and most developers know these three methods. With `{ signal }` as the third argument, one `AbortController` can remove many listeners together.\n- TypeScript does not know the type of `detail` from the name of the event, so the code needs `as CustomEvent<string>`.\n- With the first way, you decide every rule yourself, and you can read them all in one place."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "The listener in the list of dependencies. An arrow function is new in every render, so the component leaves and joins after every render. This costs time, and it changes the order of the listeners.",
+          "The listener used directly in an effect that runs once. It is the function of the first render, and it sees volume 1 forever.",
+          "`splice(list.indexOf(listener), 1)` in the leave function. At the second call, `indexOf` returns -1, and `splice(-1, 1)` takes out the last listener.",
+          "A leave function that deletes an empty `Set` from the `Map`. Later, somebody joins, and the `Map` gets a new `Set` for this name. When the old leave function is called again, it deletes the new `Set`, and nobody hears this event any more. The checks of this page do not find this mistake.",
+          "A loop over the list itself. When a listener leaves an array, the next one moves up and is skipped. A loop over a `Set` also visits what is added during the loop, so the second taxi drives off with the first one.",
+          "A copy of the listeners that `send` makes before the event waits. The passenger joins after that, and misses the bus.",
+          "A second list for listeners that join during a delivery. When it is emptied only after all waiting events, the passenger misses the bus. The leave function has to look into this list, too. If it does not, somebody who joins and leaves during the same delivery comes back afterwards.",
+          "One `try` around the whole loop. The first error ends the delivery for everybody behind it.",
+          "A flag such as `delivering` that stays `true` after an error. Every later event then waits forever.",
+          "An empty `catch`. The others go on, but nobody finds out that a speaker is broken.",
+          "The listeners in a variable of the module. Both stations share them, and a test hears the listeners of the test before it.",
+          "The listeners in the state of a component. Every join then causes a render, and a new listener is missing until this render is done.",
+          "A ref that remembers \"I have joined already\", or the name of the last join. In `StrictMode`, the effect starts, stops and starts again. The second start does nothing, and nobody listens. The preview does not show this.",
+          "Joining while the component renders, for example in `useMemo`. React can render a component and throw the result away, and in `StrictMode` it renders each component twice. The listener of the extra render stays in the channel, and nobody takes it out. The preview does not show this either."
+        ],
+        "edgeCases": [
+          "Two events with the same text, one after the other. Both are delivered.",
+          "A speaker that is switched on after a train has arrived. It stays silent until the next train.",
+          "A listener that leaves, takes others out and lets new ones join, all during one delivery.",
+          "A leave function that is called again, after its listener has left.",
+          "A listener that joins for an event that already waits, and a listener of this event that sends one more.",
+          "Two broken speakers at the same event, and a broken speaker while other events wait.",
+          "A component that changes the name of its event and later changes it back."
+        ],
+        "techniques": [
+          "A `Set` for each name: it keeps the order, and deleting twice does no harm.",
+          "A copy of the list for the loop, and a look into the real list before each call.",
+          "A list of events that wait, and one loop that empties it.",
+          "A ref with the newest function behind a function that never changes.",
+          "An effect that returns the leave function of `join`."
+        ]
+      },
+      "followUp": [
+        "How does each event get its own type of data? Write a type that leads from each name to its data, such as `type Events = { arrival: { train: string; platform: number }; bus: string }`. Then write `join<N extends keyof Events>(name: N, listener: (data: Events[N]) => void)`, and `send` in the same way. TypeScript cannot follow this connection through the `Map`, so one place inside the channel needs a cast.",
+        "One function joins twice for the same name. What happens? In this `Set` it is there once, and the first of its two leave functions takes it out. When each join has to count, put an object around the function at every join: `const seat = { listener }`. The `Set` holds these objects, and each leave function deletes its own. The version with `EventTarget` can do this already, because it makes a new function for every join.",
+        "What does React 19.2 change? It has `useEffectEvent`, which takes the place of the ref and its effect. `const hear = useEffectEvent(listener);` stands above the effect, and the effect joins with `(text) => hear(text)`. `hear` always calls the newest listener, and it does not go into the list of dependencies. The preview runs React 18, where this hook does not exist.",
+        "What happens when a listener is an `async` function? It returns a promise at once, and an error inside comes later. The `try` in the channel does not see it. Look at the result of the call: when it is a promise, add `.catch(onError)`. The order also holds only up to the first `await`.",
+        "A speaker opens late and has to name the last train. What do you change? This is a state now, and not an event. Keep the last train in the state of the station or in a store, and let the speaker read it from there.",
+        "Two listeners answer each other with new events. What happens? The list of waiting events never gets empty, so `send` never returns, and the page freezes. Count the events of one round, and stop with an error that names the last events.",
+        "How do you test it? The channel needs no React: let two functions join that write into an array, send, and compare the array. For the hook, render a small component, give it new props, send, and look at what it heard. Then take it off the page and send again."
+      ],
+      "relatedLinks": [
+        {
+          "id": "react-stale-state-closures",
+          "title": "Why a callback can see an old state, and how to fix it",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-stale-state-closures"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "react-strictmode-double-invoke-effects",
+          "title": "Why does useEffect run twice in React StrictMode?",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-strictmode-double-invoke-effects"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "react-lifting-state-up",
+          "title": "How can you lift state up in React?",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-lifting-state-up"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "react-state-management-redux",
+          "title": "Local state, context or a store: when to use which",
+          "route": [
+            "/",
+            "react",
+            "trivia",
+            "react-state-management-redux"
+          ],
+          "label": "Theory"
+        },
+        {
+          "id": "js-event-emitter-mini",
+          "title": "The small version without React",
+          "route": [
+            "/",
+            "javascript",
+            "coding",
+            "js-event-emitter-mini"
+          ],
+          "label": "JavaScript"
+        },
+        {
+          "id": "react-logout-all-tabs",
+          "title": "Next step: tabs of one browser that tell each other something",
+          "route": [
+            "/",
+            "react",
+            "coding",
+            "react-logout-all-tabs"
+          ],
+          "label": "React"
+        }
+      ],
+      "resources": [
+        {
+          "title": "React: Reusing Logic with Custom Hooks",
+          "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+        },
+        {
+          "title": "React: Separating Events from Effects",
+          "url": "https://react.dev/learn/separating-events-from-effects"
+        },
+        {
+          "title": "React: useContext",
+          "url": "https://react.dev/reference/react/useContext"
+        },
+        {
+          "title": "MDN: EventTarget",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget"
+        },
+        {
+          "title": "MDN: CustomEvent",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent"
+        },
+        {
+          "title": "MDN: Set",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+        }
+      ]
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-event-channel-hook.v1.json",
+      "openFile": "/src/channel.tsx",
+      "storageKey": "v1:ui:react:react-event-channel-hook"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-event-channel-hook-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-event-channel-hook.v1.json",
+    "premiumPreview": {
+      "summary": "Write an event channel and two hooks in React and TypeScript. Speakers, taxis and a bus stop on two railway stations hear what the desk sends, without a prop between them.",
+      "learningOutcomes": [
+        "Decide who hears an event while listeners join, leave and throw.",
+        "Keep the order right when a listener sends an event of its own.",
+        "Write a hook that joins once and still sees the newest props and state.",
+        "Say when an event is the wrong tool and a state is the right one."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-30",
+    "seo": {
+      "title": "React Event Emitter Hook: Coding Exercise in TypeScript",
+      "description": "Practice an event bus with custom hooks in React and TypeScript: components send and hear events in order, with the newest props and no prop drilling."
+    },
+    "frameworkTests": [
+      {
+        "id": "event-channel-every-event",
+        "name": "Every speaker hears each train once, in the order of joining, and before send returns",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 0,
+            "text": "Hall, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 1,
+            "text": "Platform, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 2,
+            "text": "Kiosk, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .two-trains"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 10
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 3,
+            "text": "Hall, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 4,
+            "text": "Platform, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 5,
+            "text": "Kiosk, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 6,
+            "text": "Hall, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 7,
+            "text": "Platform, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 8,
+            "text": "Kiosk, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 9,
+            "text": "Desk: two trains are in",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 13
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 10,
+            "text": "Hall, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 11,
+            "text": "Platform, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 12,
+            "text": "Kiosk, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 16
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 13,
+            "text": "Hall, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 14,
+            "text": "Platform, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 15,
+            "text": "Kiosk, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .problems li",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "event-channel-leave-and-return",
+        "name": "A speaker that is switched off hears nothing, and after its return it is the last one and hears only new trains",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] input"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 1.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 0,
+            "text": "Platform, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 1,
+            "text": "Kiosk, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] input"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 5. Leaves: 1.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 2
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 2,
+            "text": "Platform, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 3,
+            "text": "Kiosk, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 4,
+            "text": "Hall, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] input"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Platform\"] input"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] input"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 5. Leaves: 4.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] input"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Platform\"] input"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 7. Leaves: 4.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 7
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 5,
+            "text": "Kiosk, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 6,
+            "text": "Platform, volume 1: Oslo",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "event-channel-newest-volume",
+        "name": "A speaker uses its newest volume, and it does not join again for this",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 0,
+            "text": "Hall, volume 2: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 1,
+            "text": "Platform, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 2,
+            "text": "Kiosk, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 3,
+            "text": "Hall, volume 3: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 4,
+            "text": "Platform, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 5,
+            "text": "Kiosk, volume 3: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "event-channel-other-event",
+        "name": "A speaker that changes from trains to buses and back leaves and joins once each time, and hears only what it plays",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Platform\"] input"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] input"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .plays"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 5. Leaves: 3.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 0,
+            "text": "Hall, volume 1: Bus 1 for Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 1,
+            "text": "Hall, volume 1: Bus 2 for Rome",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .plays"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 6. Leaves: 4.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 2,
+            "text": "Hall, volume 2: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .plays"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 7. Leaves: 5.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 3,
+            "text": "Hall, volume 2: Bus 1 for Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 4,
+            "text": "Hall, volume 2: Bus 2 for Oslo",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "event-channel-event-from-a-listener",
+        "name": "The buses that a listener sends wait until every speaker has heard the train",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] .plays"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 0,
+            "text": "Hall, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 1,
+            "text": "Platform, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 2,
+            "text": "Kiosk, volume 1: Bus 1 for Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 3,
+            "text": "Kiosk, volume 1: Bus 2 for Rome",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .two-trains"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 13
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 4,
+            "text": "Hall, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 5,
+            "text": "Platform, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 6,
+            "text": "Kiosk, volume 1: Bus 1 for Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 7,
+            "text": "Kiosk, volume 1: Bus 2 for Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 8,
+            "text": "Hall, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 9,
+            "text": "Platform, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 10,
+            "text": "Kiosk, volume 1: Bus 1 for Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 11,
+            "text": "Kiosk, volume 1: Bus 2 for Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 12,
+            "text": "Desk: two trains are in",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "event-channel-taxis",
+        "name": "Three taxis wait: each train gets one of them, and every speaker still hears each train once",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .taxis"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] input"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] input"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 0,
+            "text": "Platform, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 1,
+            "text": "Kiosk, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 2,
+            "text": "Taxi 1 takes a guest from Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 3,
+            "text": "Hall, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 4,
+            "text": "Platform, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 5,
+            "text": "Kiosk, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 6,
+            "text": "Hall, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 7,
+            "text": "Taxi 2 takes a guest from Paris",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 12
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 8,
+            "text": "Platform, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 9,
+            "text": "Kiosk, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 10,
+            "text": "Hall, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 11,
+            "text": "Taxi 3 takes a guest from Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 15
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 12,
+            "text": "Platform, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 13,
+            "text": "Kiosk, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 14,
+            "text": "Hall, volume 1: Oslo",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "event-channel-passenger",
+        "name": "A passenger who gets off a train takes the first bus that waits, and the third bus comes after the second one",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] .plays"
+          },
+          {
+            "type": "click",
+            "selector": "#north .passenger"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 6. Leaves: 1.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 0,
+            "text": "Hall, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 1,
+            "text": "Platform, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 2,
+            "text": "Kiosk, volume 1: Bus 1 for Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 3,
+            "text": "The passenger takes Bus 1 for Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 4,
+            "text": "Kiosk, volume 1: Bus 2 for Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 5,
+            "text": "Kiosk, volume 1: Bus 3 for Rome",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 7. Leaves: 3.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 10
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 6,
+            "text": "Hall, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 7,
+            "text": "Platform, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 8,
+            "text": "Kiosk, volume 1: Bus 1 for Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 9,
+            "text": "Kiosk, volume 1: Bus 2 for Paris",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "event-channel-two-stations",
+        "name": "North and South do not hear each other, and each one lists its own problems",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#south .counter",
+            "text": "Joins: 3. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 0,
+            "text": "Hall, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 1,
+            "text": "Platform, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 2,
+            "text": "Kiosk, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#south .notes li",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": "#south .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#south .notes li",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": "#south .notes li",
+            "index": 0,
+            "text": "Hall, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#south .notes li",
+            "index": 1,
+            "text": "Kiosk, volume 1: Rome",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "selector": "#south [data-place=\"Kiosk\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#south [data-place=\"Kiosk\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#south [data-place=\"Kiosk\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#south .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#south .notes li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#south .notes li",
+            "index": 2,
+            "text": "Hall, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#south .problems li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#south .problems li",
+            "index": 0,
+            "text": "Kiosk: the speaker is broken",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .problems li",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "selector": "#south [data-place=\"Hall\"] input"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#south .counter",
+            "text": "Joins: 3. Leaves: 1.",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 3,
+            "text": "Hall, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 4,
+            "text": "Platform, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 5,
+            "text": "Kiosk, volume 1: Paris",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#south .notes li",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "event-channel-broken-speaker",
+        "name": "A broken speaker stops nobody, each error is listed once, and a speaker works again at volume 1",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 4. Leaves: 0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] .plays"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .problems li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .problems li",
+            "index": 0,
+            "text": "Hall: the speaker is broken",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Platform\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Platform\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Platform\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 5
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .problems li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .problems li",
+            "index": 0,
+            "text": "Hall: the speaker is broken",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .problems li",
+            "index": 1,
+            "text": "Hall: the speaker is broken",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .problems li",
+            "index": 2,
+            "text": "Platform: the speaker is broken",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Hall\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Platform\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north [data-place=\"Kiosk\"] .volume"
+          },
+          {
+            "type": "click",
+            "selector": "#north .next-train"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .notes li",
+            "count": 7
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 5,
+            "text": "Hall, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .notes li",
+            "index": 6,
+            "text": "Platform, volume 1: Oslo",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#north .problems li",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .problems li",
+            "index": 3,
+            "text": "Kiosk: the speaker is broken",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#north .problems li",
+            "index": 4,
+            "text": "Kiosk: the speaker is broken",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": "#north .counter",
+            "text": "Joins: 5. Leaves: 1.",
+            "match": "equals"
           }
         ]
       }
