@@ -26,7 +26,7 @@ describe('CompanyOfficialGuidesComponent', () => {
       expect(link.getAttribute('target')).toBe('_blank');
       expect(link.getAttribute('rel')).toBe('noopener noreferrer');
     }
-    expect(rows[0]?.querySelector('td:last-child')?.textContent?.trim()).toBe('Oct 2026');
+    expect(rows[0]?.querySelector('td:last-child')?.textContent?.trim()).toBe('Dec 2026');
     expect(host.textContent).toContain('FrontendAtlas is not affiliated with Amazon');
   });
 

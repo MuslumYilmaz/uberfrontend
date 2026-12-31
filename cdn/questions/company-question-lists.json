@@ -2679,6 +2679,74 @@
             "access": "free"
           },
           "answerGuide": null
+        },
+        {
+          "id": "floating-windows-from-an-image",
+          "round": "New graduate first round",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "audience": "early-career",
+          "practice": {
+            "route": "/react/coding/react-modal-tooltip-portal",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "nested-comments",
+          "round": "New graduate final stage",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "audience": "early-career",
+          "practice": {
+            "route": "/javascript/coding/js-build-tree-from-flat-list",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "let-versus-var-output",
+          "round": "New graduate final stage",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "centring-an-element-in-a-layout",
+          "round": "New graduate final stage",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/css/coding/css-center-div-unknown-size",
+            "access": "free"
+          },
+          "answerGuide": null
         }
       ]
     },
@@ -6111,7 +6179,7 @@
       ]
     },
     "booking-com": {
-      "total": 30,
+      "total": 31,
       "rounds": [
         {
           "stage": "HackerRank assessment",
@@ -6119,11 +6187,11 @@
         },
         {
           "stage": "Frontend coding",
-          "count": 18
+          "count": 19
         }
       ],
       "roundNotStated": 5,
-      "newestAccount": "2025-03",
+      "newestAccount": "2025-05",
       "questions": [
         {
           "id": "autocomplete-search-box",
@@ -6149,6 +6217,22 @@
           "banks": 0,
           "latest": "2020-01",
           "newUntil": "2020-03-31",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-schema-form-submit",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "dynamic-form-react",
+          "round": "Frontend coding",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -22786,7 +22870,7 @@
       ]
     },
     "servicenow": {
-      "total": 35,
+      "total": 39,
       "rounds": [
         {
           "stage": "JavaScript fundamentals",
@@ -22794,11 +22878,11 @@
         },
         {
           "stage": "Second technical round",
-          "count": 6
+          "count": 8
         },
         {
           "stage": "Design or machine coding",
-          "count": 4
+          "count": 6
         },
         {
           "stage": "Hiring manager",
@@ -22969,6 +23053,38 @@
           "answerGuide": null
         },
         {
+          "id": "valid-parentheses",
+          "round": "Second technical round",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-valid-parentheses",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "lru-cache",
+          "round": "Second technical round",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-create-lru-cache",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
           "id": "closure-counters-in-loops",
           "round": "Second technical round",
           "kind": "JavaScript",
@@ -23125,6 +23241,38 @@
           "practice": {
             "route": "/javascript/coding/js-throttle",
             "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "variable-scope-and-shadowing",
+          "round": "Design or machine coding",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-var-hoisting-shadowing-output",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "flatten-an-array",
+          "round": "Design or machine coding",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-flatten-once",
+            "access": "free"
           },
           "answerGuide": null
         },

@@ -686,7 +686,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     variants: [
       {
         id: 'main',
-        title: 'Frontend engineers, 2021 to 2023',
+        title: 'Frontend engineers, 2021 to 2025',
         rounds: [
           {
             id: 'hackerrank-assessment',
@@ -1907,7 +1907,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'machine-coding',
             stage: 'Machine coding',
             kinds: ['coding'],
-            note: 'A UI build: plain JavaScript in the 2020–2021 prompts that name a stack, mostly React in 2024–2025 accounts.',
+            note: 'A UI build: plain JavaScript in the 2020–2021 prompts that name a stack, mostly React in accounts since 2024.',
           },
           { id: 'javascript-and-react-concepts', stage: 'JavaScript and React concepts', kinds: ['coding'] },
           { id: 'algorithms-and-problem-solving', stage: 'Algorithms and problem solving', kinds: ['coding'] },
@@ -2259,7 +2259,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     variants: [
       {
         id: 'main',
-        title: 'UI and frontend engineers, 2022 to 2025',
+        title: 'UI and frontend engineers, 2022 to 2026',
         reported: { levels: ['junior', 'mid', 'senior'], who: 'IC2 to senior candidates' },
         // No notes: the first sentence of each format is short and names no reported question.
         rounds: [
@@ -2341,7 +2341,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
       {
         id: 'mainland-china',
-        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2022',
+        title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2026',
         from: 'candidates in mainland China',
         ask: 'Interviewing in mainland China?',
         rounds: [
