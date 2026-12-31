@@ -90,7 +90,7 @@ const tidy = (html) => html.replace(/\s+/g, ' ').replace(/(?<=>) (?=[,.;:!?](?:\
   .replace(/ ?<br \/> ?/g, '<br />').replace(/(?:<br \/>)+$/, '').trim();
 
 /** A label that CSS sets apart from the text after it needs a colon once the classes are gone. */
-const withColon = (html) => (/[.:!?]$/.test(html.replace(/<[^>]+>/g, '').trim()) ? html : `${html}:`);
+const withColon = (html) => (/[.:!?](?:\s|<[^<>]+>)*$/.test(html) ? html : `${html}:`);
 
 function link(node, html, page) {
   const href = attribute(node, 'href');
