@@ -1,0 +1,56 @@
+{
+  "id": "js-tiny-test-library",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "d111b879ac826aeeddb6f5546cc91fe51a12be0bac8573630b448548ee34f91e",
+  "pageHash": "2305500a87bf4ae4ae64df42e0482f3aa8a5027b65670865a580c41f50f49bd0",
+  "checksHash": "1d11e80f5aacc42ac9e9bbf94e4d68c3f74f4db2f28dcffb272247613a2e88c0",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 10,
+      "passedAllChecks": 10
+    },
+    "A4": {
+      "count": 13,
+      "passedAllChecks": 0
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The page cannot be tested for this with a listener, because the runner takes every unhandled rejection itself: it ends the test in which the rejection comes and shows it as failed. Every wrong solution of the review that leaves a rejection alone fails in this way, and two of them are kept as wrong fixtures.",
+    "B4": "The page cannot be tested for this with a listener, because the runner takes every unhandled rejection itself: it ends the test in which the rejection comes and shows it as failed. Every wrong solution of the review that leaves a rejection alone fails in this way, and two of them are kept as wrong fixtures."
+  }
+}

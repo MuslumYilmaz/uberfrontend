@@ -1,0 +1,168 @@
+{
+  "contentId": "web-content-security-policy",
+  "tech": "javascript",
+  "query": "content security policy interview question csp vs cors nonce",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Content Security Policy (CSP)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+      "category": "canonical_docs",
+      "selectionReason": "The guide that most other pages link to. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The guide is complete and up to date. It says when a nonce fits and when a hash fits, warns about shared caches and explains framing, so realWorldUseCases stays a tie. In the excerpts, no single page goes from no policy to a strict one, and no result of a run is shown. Our page does this with one small page and shows the real messages of Chromium at each step. The question of this page is also what a CSP is not. The excerpts of the guide do not compare CSP with CORS or CSRF on a request, and our page does.",
+      "ourEvidence": {
+        "followUpConfusion": [
+          "a page on port 3001 could read ours, although our policy was very strict",
+          "In our test, a form on port 3001 sent a booking to our server"
+        ],
+        "actionableExamples": [
+          "**What if we block at once?** With the same list in the header",
+          "One message is left",
+          "Then `/rink.js` came from the other server and ran"
+        ]
+      },
+      "theirStrengths": [
+        "Covers every directive and links a reference page for each.",
+        "Says that a server with nonces cannot send static HTML, and offers hashes for that case.",
+        "Warns that strict-dynamic also trusts what your own scripts load."
+      ],
+      "theirGaps": [
+        "In what could be read, no page is followed from no policy to a strict one.",
+        "The excerpts do not show what happens to the style prop of a framework after server rendering.",
+        "In the excerpts of the guide, CSP and CORS are not compared on the same request."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Advises private caching for answers with a nonce, and a report-only policy next to the enforced one."
+        ],
+        "actionableExamples": [
+          "Shows headers and short pieces of HTML for each source. No run with its messages could be seen."
+        ],
+        "followUpConfusion": [
+          "Explains why unsafe-inline is ignored next to a nonce, and that report-only does not work in a meta tag."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add the header Cache-Control: private to the sentence about the CDN, if a reader asks what to do there.",
+          "Open the guide once it can be reached, and compare its warning on strict-dynamic with our section."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Explain the concept of Content Security Policy (CSP) and how it enhances security",
+      "url": "https://www.greatfrontend.com/questions/quiz/explain-the-concept-of-content-security-policy-csp-and-how-it-enhances-security",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader and the same question. The article of the site on security questions was looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer calls CSP a second layer that limits damage and does not repair the hole, prefers nonces or hashes, and names what a meta tag cannot do. The article adds a report-only start and warns against unsafe-inline. So realWorldUseCases stays a tie. In the excerpts there is one sample header and no console message, and CSP and CORS are not compared on the same request. Our page prints the messages and shows for three combinations which request leaves the browser.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Now the heading says `Open until 9 pm`, the picture is there",
+          "Four ways to allow scripts in `script-src`."
+        ],
+        "followUpConfusion": [
+          "The browser sent nothing. The message names `connect-src 'self'`",
+          "But `location.href = 'http://localhost:3001/?data=...'` went through."
+        ]
+      },
+      "theirStrengths": [
+        "Short enough to be learned as an answer.",
+        "Its sample policy is a modern one with a nonce, base-uri and frame-ancestors.",
+        "Says that lists of hosts can often be bypassed."
+      ],
+      "theirGaps": [
+        "In what could be read, no message of the console is explained.",
+        "It does not say what to do with pages that are built ahead of time.",
+        "It does not say which request CSP stops and which one CORS stops."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Advises to send the policy as report-only first, to sort the reports and then to enforce it."
+        ],
+        "actionableExamples": [
+          "One sample header with a nonce. No run with its result could be seen."
+        ],
+        "followUpConfusion": [
+          "Answers whether a meta tag is enough and why the bug itself still has to be repaired."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the article once it can be reached, and compare its steps for a running site with our four."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: HTTP headers, Content-Security-Policy",
+      "url": "https://www.geeksforgeeks.org/computer-networks/http-headers-content-security-policy/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site that comes up for the header itself. It was opened and read in full on 2026-12-31. The date on it is July 2021.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page lists the directives in four groups, with one line and one header for each. This is quick to look up. It names plugin-types and navigate-to, which browsers do not support any more or never did, and it does not say which directives ignore default-src. Nonces, hashes, report-only and CORS do not appear. There is no page that a policy is applied to. Our page covers these points and shows what a policy does to one page and to common frontend code.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Filter out those that come from browser extensions of your visitors",
+          "They stayed ignored after React had started in the browser."
+        ],
+        "actionableExamples": [
+          "What our policy from step 3 does to common code.",
+          "This function sends the page"
+        ],
+        "followUpConfusion": [
+          "The last column says whether `default-src` is used when the directive is missing.",
+          "If it stays the same, an attacker copies it from the source of your page"
+        ]
+      },
+      "theirStrengths": [
+        "Groups the directives by what they are for.",
+        "Gives a header for almost every directive.",
+        "Lists browser versions for all three levels of the standard."
+      ],
+      "theirGaps": [
+        "Does not mention nonces, hashes or strict-dynamic.",
+        "Does not mention the report-only header.",
+        "Names directives that are gone from the standard."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Says in general that a policy helps against injected content. No project or running site is described."
+        ],
+        "actionableExamples": [
+          "Single headers with example.com, taken from the draft of the standard. No HTML and no result."
+        ],
+        "followUpConfusion": [
+          "Says that report-to replaces report-uri. The usual next questions on nonces and CORS are not there."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

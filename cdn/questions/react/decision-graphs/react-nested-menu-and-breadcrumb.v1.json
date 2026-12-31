@@ -1,0 +1,145 @@
+{
+  "questionId": "react-nested-menu-and-breadcrumb",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport type { Place } from './garden';\n\n/** The way from this place down to the one with the id, both included. An empty list says: it is not here. */\nfunction findWay(place: Place, id: string): Place[] {\n  if (place.id === id) return [place];\n  for (const child of place.children ?? []) {\n    const rest = findWay(child, id);\n    if (rest.length > 0) return [place, ...rest];\n  }\n  return [];\n}\n\n/** The id itself, or the id of the nearest parent that is still in the new data. */\nfunction nearestRemaining(before: Place, now: Place, id: string): string {\n  const remaining = findWay(before, id).filter((place) => findWay(now, place.id).length > 0);\n  return (remaining[remaining.length - 1] ?? now).id;\n}\n\ninterface MenuLevelProps {\n  places: Place[];\n  way: Place[];\n  onPick: (id: string) => void;\n}\n\n/** One level of the menu. An open entry shows the next level with the same component. */\nfunction MenuLevel({ places, way, onPick }: MenuLevelProps) {\n  // The styles take the bullets away. With role=\"list\", Safari still reads this as a list.\n  return (\n    <ul role=\"list\">\n      {places.map((place) => {\n        const children = place.children ?? [];\n        const isOpen = children.length > 0 && way.includes(place);\n        return (\n          <li key={place.id}>\n            <button\n              type=\"button\"\n              aria-expanded={children.length > 0 ? isOpen : undefined}\n              aria-current={place === way[way.length - 1] ? 'true' : undefined}\n              onClick={() => onPick(place.id)}\n            >\n              {place.label}\n            </button>\n            {isOpen && <MenuLevel places={children} way={way} onPick={onPick} />}\n          </li>\n        );\n      })}\n    </ul>\n  );\n}\n\ninterface BreadcrumbProps {\n  way: Place[];\n  onChoose: (id: string) => void;\n}\n\n/** The way as a line of buttons. When it is long, three dots stand for the steps in the middle. */\nfunction Breadcrumb({ way, onChoose }: BreadcrumbProps) {\n  const isLong = way.length > 4;\n\n  // A function that returns elements, and no component. So the buttons stay the same ones in the next render.\n  const step = (place: Place) => (\n    <li key={place.id}>\n      <button\n        type=\"button\"\n        aria-current={place === way[way.length - 1] ? 'true' : undefined}\n        onClick={() => onChoose(place.id)}\n      >\n        {place.label}\n      </button>\n    </li>\n  );\n\n  return (\n    <nav className=\"way\" aria-label=\"You are here\">\n      <ol role=\"list\">\n        {step(way[0])}\n        {isLong && <li>…</li>}\n        {way.slice(isLong ? -2 : 1).map(step)}\n      </ol>\n    </nav>\n  );\n}\n\ninterface GardenGuideProps {\n  garden: Place;\n}\n\n/** Shows the garden as a menu, and the way to the chosen place as a breadcrumb. */\nexport function GardenGuide({ garden }: GardenGuideProps) {\n  const [chosenId, setChosenId] = useState(garden.id);\n  const [lastGarden, setLastGarden] = useState(garden);\n\n  if (garden !== lastGarden) {\n    // Only the old plan says where a place was that is gone now.\n    setLastGarden(garden);\n    setChosenId(nearestRemaining(lastGarden, garden, chosenId));\n  }\n\n  const way = findWay(garden, chosenId);\n  const parentId = way[way.length - 2]?.id ?? garden.id;\n\n  return (\n    <div className=\"guide\">\n      <Breadcrumb way={way} onChoose={setChosenId} />\n      <div className=\"menu\">\n        <MenuLevel places={[garden]} way={way} onPick={(id) => setChosenId(id === chosenId ? parentId : id)} />\n      </div>\n    </div>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-by-id",
+          "title": "Compare the ids",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (place.id === id) return [place];"
+          },
+          "why": "An id belongs to one place only. The answer is a list with this place in it, and every place above puts itself in front.",
+          "alternative": "Look for the label, because the label is what the visitor sees.",
+          "tradeoff": "This works until two places have the same label. Then the first `East side` always wins."
+        },
+        {
+          "id": "n2-empty",
+          "title": "An empty list for \"not here\"",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "if (rest.length > 0) return [place, ...rest];"
+          },
+          "why": "A child that does not have the id gives back an empty list, and the loop goes on with the next child. When a child has found the id, the search ends.",
+          "alternative": "Return `null` when the id is not here.",
+          "tradeoff": "Both work. With `null`, TypeScript makes you think of this case each time. With a list, you can always ask for its length."
+        },
+        {
+          "id": "n3-old-way",
+          "title": "The old way, and what is left of it",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "const remaining = findWay(before, id).filter((place) => findWay(now, place.id).length > 0);"
+          },
+          "why": "The way in the old plan has the place itself at the end and its parents before it. The last one that the new plan still has is the nearest one. When the place itself is still there, it is the last one.",
+          "alternative": "Follow the old way in the new plan, step by step, and stop where it ends.",
+          "tradeoff": "This looks the same, but it takes a place that has moved for one that is gone."
+        },
+        {
+          "id": "n4-children",
+          "title": "One list for \"no children\"",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "const children = place.children ?? [];"
+          },
+          "why": "A place can have a list of children, an empty list or no list. After this line there are only two cases left: the length is 0, or it is more.",
+          "alternative": "Write `place.children && …` where the children are drawn.",
+          "tradeoff": "An empty list is truthy, so the entry gets `aria-expanded` and an arrow, and there is nothing to open."
+        },
+        {
+          "id": "n5-open",
+          "title": "Open means: on the way",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "const isOpen = children.length > 0 && way.includes(place);"
+          },
+          "why": "Nobody has to open or close anything. A new choice makes a new way, and all entries follow from it. The way comes from the same plan as the menu, so its objects are the same ones.",
+          "alternative": "Keep a set of open ids in the state.",
+          "tradeoff": "You need this when several branches may be open at the same time. Here, it is a second value that can disagree with the choice."
+        },
+        {
+          "id": "n6-key",
+          "title": "The id is the key",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "<li key={place.id}>"
+          },
+          "why": "React sees that this is the same entry, also when an entry above it is gone or its label is new. So the button stays, and it keeps the focus.",
+          "alternative": "Use the index of the entry.",
+          "tradeoff": "This is fine for a list that never changes. Here, the roses are gone in winter, and then each button below them belongs to another place."
+        },
+        {
+          "id": "n7-itself",
+          "title": "The level draws the next level",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "{isOpen && <MenuLevel places={children} way={way} onPick={onPick} />}"
+          },
+          "why": "The component uses itself, so the code does not know how many levels there are. It ends at the first closed entry.",
+          "alternative": "Make a flat list of all rows with a stack, and draw it with one `map`. This is the second approach.",
+          "tradeoff": "The flat list is better for very long menus and for arrow keys. The nested lists need less code, and a screen reader can tell the levels from them."
+        },
+        {
+          "id": "n8-state",
+          "title": "The id, and not the place",
+          "anchor": {
+            "lineStart": 91,
+            "lineEnd": 91,
+            "snippet": "const [chosenId, setChosenId] = useState(garden.id);"
+          },
+          "why": "The id is the only thing that every plan has in common. The label, the parents and the children come from the plan that is shown now.",
+          "alternative": "Keep the chosen object or the whole way.",
+          "tradeoff": "Then a click has less to look up. But after a new plan, the state still shows the old one, and you have to repair it."
+        },
+        {
+          "id": "n9-new-plan",
+          "title": "Notice a new plan while rendering",
+          "anchor": {
+            "lineStart": 94,
+            "lineEnd": 94,
+            "snippet": "if (garden !== lastGarden) {"
+          },
+          "why": "React calls the component again at once, before it draws the children. So there is no moment without a chosen place. The condition ends it after one round.",
+          "alternative": "Use an effect that runs when `garden` changes.",
+          "tradeoff": "Then there is one render with an id that is not in the plan. If the way is empty there, the whole menu closes for a moment, all entries below the garden get new buttons, and the focus is lost."
+        },
+        {
+          "id": "n10-parent",
+          "title": "The parent from the way that is shown",
+          "anchor": {
+            "lineStart": 101,
+            "lineEnd": 101,
+            "snippet": "const parentId = way[way.length - 2]?.id ?? garden.id;"
+          },
+          "why": "The way is new in every render, so this is the parent in the plan that is shown now. The garden has no step before it, and then the garden itself is taken.",
+          "alternative": "Keep the id of the parent in the state when an entry is chosen, or keep the click handler in a `useCallback` that does not name the plan.",
+          "tradeoff": "Both work until a new plan moves the chosen place. Then the second click goes to the old parent."
+        },
+        {
+          "id": "n11-up",
+          "title": "The second click belongs to the menu",
+          "anchor": {
+            "lineStart": 107,
+            "lineEnd": 107,
+            "snippet": "<MenuLevel places={[garden]} way={way} onPick={(id) => setChosenId(id === chosenId ? parentId : id)} />"
+          },
+          "why": "The breadcrumb sets the chosen id directly, so a click on its last step sets the same id again, and nothing changes. Only the menu goes up.",
+          "alternative": "Write one function with this rule, and give it to both views.",
+          "tradeoff": "This is less code. But then a click on the last step of the breadcrumb goes up, too."
+        }
+      ]
+    }
+  }
+}

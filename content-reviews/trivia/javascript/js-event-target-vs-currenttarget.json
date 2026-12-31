@@ -1,0 +1,171 @@
+{
+  "contentId": "js-event-target-vs-currenttarget",
+  "tech": "javascript",
+  "query": "event.target vs event.currentTarget difference JavaScript",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Event currentTarget property",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget",
+      "category": "canonical_docs",
+      "selectionReason": "The first result for the query, and the page that most articles on the question quote. The MDN page on target was looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page defines the property in one sentence, says that it is null outside a listener, and has a live demo in which a click on inner and outer elements shows both values. The demo can be tried at once, so actionableExamples stays a tie. In the excerpts no app appears: no icon in a button, no request in the listener, no React. Those are the places where people meet the difference. Our page runs each of them and says what the user sees.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "So the bug can survive a quick test.",
+          "the icon gets the class.",
+          "But `target` is the old icon, which is no longer in the page."
+        ],
+        "followUpConfusion": [
+          "Now the test is the code that is still running, so the microtask has to wait.",
+          "The console shows `null`.",
+          "React decides when the inner function runs."
+        ]
+      },
+      "theirStrengths": [
+        "Defines the property in one sentence that a beginner can repeat.",
+        "Warns that the value is null when the event object is kept and read later.",
+        "Has a live demo with both values."
+      ],
+      "theirGaps": [
+        "In what could be read, it does not say what an icon inside a button does to target.",
+        "It shows no listener that waits for a request.",
+        "It does not mention React or TypeScript."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts speak of elements and handlers in general. No situation from an app follows."
+        ],
+        "actionableExamples": [
+          "A demo attaches one function to several elements and shows target and currentTarget for each click."
+        ],
+        "followUpConfusion": [
+          "Says that currentTarget is null outside a handler, and that target differs from it while an event bubbles or is captured."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a small live demo to our example with the card, so that a reader can click and see the six lines."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Explain event delegation in JavaScript",
+      "url": "https://www.greatfrontend.com/questions/quiz/explain-event-delegation",
+      "category": "interview_prep",
+      "selectionReason": "No page of the site with the exact question came up. This answer is the nearest one, because it says which of the two properties to read. The answers on the event phases, on bubbling and on capturing and the guide on events in React were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer explains delegation with lists whose items are added later, says to read target and not currentTarget there, and uses closest because of icons and other inner elements. That is the main use in real apps, so realWorldUseCases stays a tie. In the excerpts, nobody sees both properties side by side for each listener, which our table with six lines shows together with the code that prints it. Three searches on the site found nothing on currentTarget being null after an await. Its guide on React says that an event can be read later since version 17, without this exception. Our page runs the case in plain JavaScript and in React.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The listeners run in this order.",
+          "If you remove its two listeners, steps 3 and 4 are gone, and the other lines stay the same.",
+          "What the listener on the button finds, depending on what the user does."
+        ],
+        "followUpConfusion": [
+          "Now the test is the code that is still running, so the microtask has to wait.",
+          "React decides when the inner function runs.",
+          "Nobody can know before the click which element inside it will be the `target`."
+        ]
+      },
+      "theirStrengths": [
+        "Says clearly which of the two properties to read in a delegated listener.",
+        "Uses closest and gives the reason: clicks on icons and other inner elements.",
+        "Names events that do not bubble, and focusin and focusout as a way out."
+      ],
+      "theirGaps": [
+        "In what could be read, no table or output shows target and currentTarget for each listener.",
+        "It does not mention that currentTarget is null after an await.",
+        "It does not say why TypeScript knows the type of only one of the two in a React handler."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists with items that are added later, clicks on icons inside a control, and, in the answer on capturing, analytics that run before other listeners."
+        ],
+        "actionableExamples": [
+          "A listener on a list that finds the clicked item with closest. The answers on the phases show nested elements and the order of their messages."
+        ],
+        "followUpConfusion": [
+          "Answers which events cannot be delegated and what to use instead, and why stopPropagation can disturb other listeners."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one use of the capturing phase besides focus on a form, for example analytics, since this site has it.",
+          "Open the answer once it can be reached, and compare its list of uses with ours."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: HTML currentTarget Event Property",
+      "url": "https://www.geeksforgeeks.org/html/html-currenttarget-event-property/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of the site for this property, and its example compares both. The page was opened and read in full on 2026-12-31.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page has two sentences of explanation and one complete example that a reader can paste into a file: an outer and an inner box, one listener, and both ids written into the document. That is a good first contact. The second sentence is wrong for a single event, though. It says that currentTarget stays the same while the event travels and that target may change. With only one listener, the example cannot show the mistake. Our page puts a listener on every element for both directions, prints the real order, and goes on to the cases that follow from it.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Closing a dialog on every click.",
+          "This listener should water the plant that belongs to the button"
+        ],
+        "actionableExamples": [
+          "Each of the three elements gets two listeners, one for the way up and one for the way down",
+          "Put the element in a variable before you wait"
+        ],
+        "followUpConfusion": [
+          "In a listener that is written with `function`, yes, until the first `await`.",
+          "Text is not an element, so a click on the word belongs to the button."
+        ]
+      },
+      "theirStrengths": [
+        "The example is a complete page that can be copied and opened.",
+        "Short enough to read in a minute.",
+        "The labels in the output say in words what each property means."
+      ],
+      "theirGaps": [
+        "Says that currentTarget stays the same during the way of an event and target may change, which is the wrong way round.",
+        "Uses one listener only, so the value never changes in the example.",
+        "Does not mention null, this, delegation or any framework."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names no use. The example logs a click on one of two boxes."
+        ],
+        "actionableExamples": [
+          "One page with an outer box, an inner box, a listener on the outer one and a button that clears the output."
+        ],
+        "followUpConfusion": [
+          "After the example comes only a list of browsers. No next question is answered."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

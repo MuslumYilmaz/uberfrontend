@@ -1,0 +1,168 @@
+{
+  "contentId": "web-xss-vs-csrf",
+  "tech": "javascript",
+  "query": "xss vs csrf difference interview question",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Cross-site request forgery (CSRF)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+      "category": "canonical_docs",
+      "selectionReason": "The guide of MDN on the half of the question that candidates find harder. Its pages on Origin and on Set-Cookie were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The guide is the better reference for the protections. It names tokens, Fetch metadata and requests that need a preflight as the main ones, calls SameSite an addition, and explains subdomains and links. So realWorldUseCases stays a tie. But it treats CSRF alone, and the question asks for the difference. The usual next questions are which attack is worse, and which protection fails against the other one. In the excerpts, the guide does not answer them. Our page tries the protections against both attacks on the same site, prints both log lines, and shows which cookies went along with which request.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The second one has another origin",
+          "Did Chromium 159 send the cookie to the club?",
+          "What happened to Omar's note."
+        ],
+        "followUpConfusion": [
+          "`HttpOnly` on the cookie (there from the start)",
+          "The usual protections against CSRF do not stop it."
+        ]
+      },
+      "theirStrengths": [
+        "Puts the protections in an order and says that SameSite alone is not enough.",
+        "Explains that a site is more than an origin, so all subdomains have to be trusted.",
+        "Warns that some frameworks let a GET pass as another method."
+      ],
+      "theirGaps": [
+        "In what could be read, XSS and CSRF are not compared.",
+        "The excerpts show no run with the request that the server saw.",
+        "It does not say what an interviewer asks next."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Covers forms, fetch, session cookies and subdomains, with a list of steps for a real site."
+        ],
+        "actionableExamples": [
+          "The excerpts describe what each header and each value means. No result of a run could be seen."
+        ],
+        "followUpConfusion": [
+          "Answers why Lax still lets a link through and why a request with JSON is held back."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add half a sentence on frameworks that read the method from a field, so that a GET can pass as a DELETE.",
+          "Open the guide once it can be reached, and compare its order of the protections with our section on a real site."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Frontend Web Security Interview Questions",
+      "url": "https://www.greatfrontend.com/blog/frontend-web-security-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader, with both attacks in one article. Its two quiz answers on XSS and on CSRF were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The article and the two quiz answers cover the same protections, warn that CORS and HttpOnly do not stop CSRF, and say that Firefox and Safari have no Lax default. That is current and answers the traps well, so followUpConfusion stays a tie. In the excerpts, the two attacks stand in separate answers, and the claims come without a run. Our page puts both attacks on one site and shows the booking behind a CORS error. It also has cases from running sites that the excerpts do not show: a page on the own subdomain, blocked third-party cookies, and an own form that the check refuses because of the referrer policy.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Your own subdomains are the same site.",
+          "Locking out your own forms."
+        ],
+        "actionableExamples": [
+          "The browser adds the club's cookie, because",
+          "But the court was booked.",
+          "One more line in Omar's note read it from the page"
+        ]
+      },
+      "theirStrengths": [
+        "Covers more of web security in one article, CORS and CSP included.",
+        "Has a case on comments with formatting: ask first whether plain text is enough.",
+        "Names Trusted Types and a CSP with a nonce."
+      ],
+      "theirGaps": [
+        "In what could be read, no answer compares the two attacks side by side.",
+        "The excerpts do not show which cookies a browser adds in which case.",
+        "The case of the own subdomain could not be found in the excerpts."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks about rich text in comments, third-party scripts and session cookies."
+        ],
+        "actionableExamples": [
+          "The excerpts list what to do. No request with its cookie and no result could be seen."
+        ],
+        "followUpConfusion": [
+          "Says that CORS is no protection against CSRF, and that HttpOnly does not help there either."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a sentence on third-party scripts: they run in the page like the note, without any mistake in the own code.",
+          "Open the article once it can be reached, and look for follow-ups that our page does not answer."
+        ]
+      }
+    },
+    {
+      "label": "PortSwigger: XSS vs CSRF",
+      "url": "https://portswigger.net/web-security/csrf/xss-vs-csrf",
+      "category": "tutorial_reference",
+      "selectionReason": "The page that most answers to this exact query are built on. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The page compares the two attacks in a few exact sentences: one works in both directions, the other in one. It explains better than we do when a CSRF token helps a little against reflected XSS, so followUpConfusion stays a tie. In the excerpts it speaks to people who test sites. Cookies, SameSite and the work of a frontend developer are on other pages of the same course. Our page answers the question together with the repairs, and shows what each one does to both attacks.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Your own subdomains are the same site.",
+          "Locking out your own forms."
+        ],
+        "actionableExamples": [
+          "`textContent` is the repair.",
+          "Now the quiz gets a"
+        ]
+      },
+      "theirStrengths": [
+        "Very short and exact, so it can be learned as an answer.",
+        "Separates reflected and stored XSS when it judges what a token can do.",
+        "Links to exercises in which the reader tries both attacks."
+      ],
+      "theirGaps": [
+        "In what could be read, the page does not say which cookies the browser sends.",
+        "It names no framework and no code of a page.",
+        "It does not mention that CORS does not stop CSRF."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Describes the two attacks in general, for people who test sites. No case from daily work follows."
+        ],
+        "actionableExamples": [
+          "The excerpts explain with one address that carries a token. No page with its repair could be seen."
+        ],
+        "followUpConfusion": [
+          "Answers whether CSRF tokens can prevent XSS, with the cases where they do and where they do not."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a sentence on reflected XSS: a token can stop it when the code arrives in a request that needs the token."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/online-spreadsheet/spreadsheet-at-0547.svg",
+      "alt": "Two screens, the queue and the service over 25 seconds.",
+      "caption": "The same 25 seconds, side by side.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: The 60 stays with rye bread on both screens; only the 150 needs a question."
+    },
+    {
+      "type": "table",
+      "title": "What we chose for the sheet, and what would change it",
+      "columns": [
+        "Question",
+        "Choice and price",
+        "Change it when"
+      ],
+      "rows": [
+        [
+          "Where do formulas run?",
+          "On the main thread. In our test (Chromium 159, slowed down six times) one edit took 6 ms and 1,200 pasted orders less than 200 ms.",
+          "Normal edits take over 50 ms: then a worker, with a second copy of the cells"
+        ],
+        [
+          "DOM or canvas?",
+          "DOM: text, zoom, focus and roles come with it. Fast scrolling refills 558 cells.",
+          "Measured scrolling misses frames: then a canvas plus a hidden grid for screen readers"
+        ],
+        [
+          "Is one number enough?",
+          "Yes: a cell is one whole value.",
+          "Two people write in one long text: OT or a CRDT (conflict-free replicated data type). Without a service: a CRDT"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "When a part of the sheet fails",
+      "columns": [
+        "Failure",
+        "What Marta sees",
+        "What the system does"
+      ],
+      "rows": [
+        [
+          "Offline until after 06:00",
+          "The edits that were not ordered",
+          "The service answers \"closed\""
+        ],
+        [
+          "Reload while offline",
+          "The same sheet, edits and questions",
+          "IndexedDB keeps them; a service worker opens the page"
+        ],
+        [
+          "The stream falls silent",
+          "Nothing",
+          "An alive message every 5 seconds; after 12 without one, a new connection"
+        ]
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "editorialRole": "references",
+      "items": [
+        {
+          "label": "W3C: Grid pattern",
+          "href": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
+          "description": "Roles and keys."
+        },
+        {
+          "label": "Figma: How multiplayer works",
+          "href": "https://www.figma.com/blog/how-figmas-multiplayer-technology-works/",
+          "description": "A server orders the writes."
+        },
+        {
+          "label": "Exercise: Virtualized list",
+          "href": "/react/coding/react-virtualized-list-recycling",
+          "description": "The window of rows."
+        },
+        {
+          "label": "Case: Dashboard with widgets",
+          "href": "/system-design/dashboard-widgets-draggable-resizable",
+          "description": "Moving by keyboard."
+        }
+      ]
+    }
+  ]
+}

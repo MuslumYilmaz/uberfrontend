@@ -1,0 +1,52 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "Confirmed cells, with the waiting edits on top",
+      "editorialRole": "canonical-model",
+      "text": "SheetStore keeps the confirmed cells and the waiting operations of this browser. The grid shows the waiting ones on top. After the first load the confirmed cells change through the stream alone, in number order. So all browsers end with the same sheet. A reply only says that an operation is safe: 8804 can arrive before 8803. An operation leaves once the confirmed cells have reached its number. A refused one becomes a question, and the confirmed value appears again. IndexedDB keeps all of this, so a reload goes on from the last number."
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/online-spreadsheet/spreadsheet-data-flow.svg",
+      "alt": "Edits go from the grid through a queue to the service and return as a numbered stream.",
+      "caption": "Edits leave one by one and come back in one order.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Queue and stream link the store in the browser to the service."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: two edits at 05:47",
+      "steps": [
+        {
+          "title": "05:47:00, Marta types 60",
+          "text": "Only three people type in this example. Mill Street is column H, rye bread is row 214, and H214 goes from 40 to 60. Five formulas run in Marta's browser: rye bread rises from 340 to 360 pieces and from 170 to 180 kg of flour, and three sums follow. Operation marta-118 goes out; the last number received is 8802."
+        },
+        {
+          "title": "05:47:00, Jonas inserts a row",
+          "text": "In the office Jonas puts plum cake above rye bread. His operation holds a new row id, the row before it, name, flour, and formulas for AQ and AR. Four formulas run, his two and two sums, and no sum changes. The service gives his operation 8803 and Marta's 8804."
+        },
+        {
+          "title": "05:47:01, the screen in the office",
+          "text": "Rye bread is now row 215 there. Marta's operation names the row by its id, so the 60 lands in rye bread. Her line fails, and she gets neither the reply nor 8803."
+        },
+        {
+          "title": "05:47:03, no reply",
+          "text": "After three seconds Marta's page says: Not saved yet: 1 edit. From now on every waiting edit, also a repeated one, goes out as \"refuse if changed\". At 05:47:08 she changes wheat rolls from 120 to 150. At 05:47:12 Selin, in the same shop, sets them to 140 (8805)."
+        },
+        {
+          "title": "05:47:21, the line is back",
+          "text": "Marta's browser asks for everything after 8802 and gets 8803 to 8805. Its own marta-118 is among them, so it leaves the queue and is not sent again. Plum cake appears above rye bread, and the page scrolls along by one row."
+        },
+        {
+          "title": "05:47:22, one question",
+          "text": "Now the 150 goes out as marta-119. It says that Marta had seen 8802. Selin's 140 has 8805, so Marta did not know it, and the service refuses. She reads: Selin typed 140. Keep 140 or use 150? At 05:47:25 she takes 150. This becomes 8806, and Selin is told."
+        }
+      ]
+    }
+  ]
+}

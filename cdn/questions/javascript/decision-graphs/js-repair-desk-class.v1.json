@@ -1,0 +1,211 @@
+{
+  "questionId": "js-repair-desk-class",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "class RepairDesk {\n  #helpers = new Map(); // name -> { name, skills, limit, lastGiven }, in the order of their arrival\n  #jobs = new Map(); // id -> { id, skill, urgency, helper, given }, in the order in which guests brought them\n  #usedIds = new Set();\n  #givenCount = 0;\n\n  arrive(name, skills, limit) {\n    if (this.#helpers.has(name)) {\n      throw new Error(`${name} is already at the desk.`);\n    }\n    this.#helpers.set(name, { name, skills: [...skills], limit, lastGiven: 0 });\n    return this.#giveOut();\n  }\n\n  bring({ id, skill, urgency }) {\n    if (this.#usedIds.has(id)) {\n      throw new Error(`There was already a job with the id ${id}.`);\n    }\n    this.#usedIds.add(id);\n    this.#jobs.set(id, { id, skill, urgency, helper: null, given: 0 });\n    return this.#giveOut();\n  }\n\n  finish(id) {\n    const job = this.#jobs.get(id);\n    if (!job || job.helper === null) {\n      throw new Error(`Nobody is working on a job with the id ${id}.`);\n    }\n    this.#jobs.delete(id);\n    return this.#giveOut();\n  }\n\n  goHome(name) {\n    for (const job of this.#openJobs(name)) {\n      job.helper = null;\n    }\n    this.#helpers.delete(name);\n    return this.#giveOut();\n  }\n\n  waiting() {\n    return this.#line().map(copyOf);\n  }\n\n  jobsOf(name) {\n    return this.#openJobs(name).map(copyOf);\n  }\n\n  // Goes through the line once and gives out every job for which a helper is free.\n  #giveOut() {\n    const handOuts = [];\n    for (const job of this.#line()) {\n      const helper = this.#helperFor(job.skill);\n      if (helper) {\n        this.#givenCount += 1;\n        job.helper = helper.name;\n        job.given = this.#givenCount;\n        helper.lastGiven = this.#givenCount;\n        handOuts.push({ job: job.id, helper: helper.name });\n      }\n    }\n    return handOuts;\n  }\n\n  #helperFor(skill) {\n    let best = null;\n    let fewest = Infinity;\n    for (const helper of this.#helpers.values()) {\n      if (!helper.skills.includes(skill)) {\n        continue;\n      }\n      const open = this.#openJobs(helper.name).length;\n      const isBetter = open < fewest || (open === fewest && helper.lastGiven < best.lastGiven);\n      if (open < helper.limit && isBetter) {\n        best = helper;\n        fewest = open;\n      }\n    }\n    return best;\n  }\n\n  #line() {\n    // sort keeps the order of equal entries, so the job that was brought first stays in front.\n    return [...this.#jobs.values()].filter(({ helper }) => helper === null).sort((a, b) => b.urgency - a.urgency);\n  }\n\n  #openJobs(name) {\n    if (!this.#helpers.has(name)) {\n      throw new Error(`${name} is not at the desk.`);\n    }\n    return [...this.#jobs.values()].filter(({ helper }) => helper === name).sort((a, b) => a.given - b.given);\n  }\n}\n\n// A new object with the three properties that a guest gave.\nconst copyOf = ({ id, skill, urgency }) => ({ id, skill, urgency });\n\nexport default RepairDesk;\n",
+      "nodes": [
+        {
+          "id": "d1-one-list-of-jobs",
+          "title": "Keep all jobs in one Map",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "#jobs = new Map();"
+          },
+          "why": "A Map keeps the order in which the jobs were added, also when an id looks like a number. A job does not move until it is finished, so its place in line cannot get lost.",
+          "alternative": "Keep one list for the line and one list of open jobs for each helper.",
+          "tradeoff": "Then nothing has to be filtered. But a job moves between the lists, and it needs a number that remembers when it was brought."
+        },
+        {
+          "id": "d2-check-first",
+          "title": "Refuse before you change anything",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "if (this.#helpers.has(name)) {"
+          },
+          "why": "The check stands in front of every change. So a refused call cannot leave half of its work behind.",
+          "alternative": "Store the helper first, and throw the error when the name was there before.",
+          "tradeoff": "By then, the skills and the limit of the first helper are gone. You would have to put them back."
+        },
+        {
+          "id": "d3-same-last-step",
+          "title": "Store the helper, then give out",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "this.#helpers.set(name, { name, skills: [...skills], limit, lastGiven: 0 });"
+          },
+          "why": "arrive only writes down what is new. What this means for the line is the task of #giveOut, and the other calls use the same method. The copy of skills keeps later changes of the caller out.",
+          "alternative": "Look for waiting jobs in arrive, and write a similar loop in finish.",
+          "tradeoff": "Two loops have to follow the same rules. When step 3 comes, you need a third one."
+        },
+        {
+          "id": "d4-jobs-lose-their-helper",
+          "title": "Take the helper away from the open jobs",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "job.helper = null;"
+          },
+          "why": "This one value decides whether a job waits. So the jobs are back in line, at their old places, and nobody has to insert them anywhere.",
+          "alternative": "Remove the jobs and bring them again as new ones.",
+          "tradeoff": "They would then stand behind jobs with the same urgency that guests brought later."
+        },
+        {
+          "id": "d5-leave-first",
+          "title": "Remove the helper before the jobs go out",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "this.#helpers.delete(name);"
+          },
+          "why": "When #giveOut runs, the helper is not in the list any more, so the jobs cannot come back.",
+          "alternative": "Set the limit of the helper to 0 and keep the entry.",
+          "tradeoff": "No job goes to this helper then. But the name is still taken, and jobsOf still answers."
+        },
+        {
+          "id": "d6-whole-line",
+          "title": "Go through the whole line",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "for (const job of this.#line()) {"
+          },
+          "why": "A job that nobody can take is skipped, and the next one gets its chance. #line returns a new list, so the loop is safe when a job leaves the line.",
+          "alternative": "Give out only the first job that fits, because one finished job makes room for one new job.",
+          "tradeoff": "That is right for finish. But a helper who arrives has room for several jobs, and goHome can bring back several jobs."
+        },
+        {
+          "id": "d7-count-again",
+          "title": "Count the open jobs each time",
+          "anchor": {
+            "lineStart": 72,
+            "lineEnd": 72,
+            "snippet": "const open = this.#openJobs(helper.name).length;"
+          },
+          "why": "The number comes from the jobs themselves, so it is always right. No method has to remember to change it.",
+          "alternative": "Store a counter for each helper and change it whenever a job goes out or is finished.",
+          "tradeoff": "It is faster. But #giveOut and finish both have to change it, and one forgotten line shows up much later."
+        },
+        {
+          "id": "d8-ties",
+          "title": "Let a later helper win only when better",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 73,
+            "snippet": "const isBetter = open < fewest ||"
+          },
+          "why": "The helpers come in the order of their arrival. With < and not <=, the first one stays when both comparisons are equal. This happens only when both have not got a job yet.",
+          "alternative": "Make a list of the free helpers and sort it by the two numbers.",
+          "tradeoff": "It is shorter, and it is right too, because sort keeps the order of equal entries. It sorts the whole list to use one entry."
+        },
+        {
+          "id": "d9-copy",
+          "title": "Return copies with three properties",
+          "anchor": {
+            "lineStart": 96,
+            "lineEnd": 96,
+            "snippet": "const copyOf = ({ id, skill, urgency }) => ({ id, skill, urgency });"
+          },
+          "why": "The caller can change the copy, and the desk does not notice it. The properties helper and given stay inside.",
+          "alternative": "Copy a job with { ...job }.",
+          "tradeoff": "This is a copy too, but it also shows what the desk has added."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "class RepairDesk {\n  #helpers = new Map(); // name -> { name, skills, limit, lastGiven, open }, where open holds the jobs by id\n  #lines = new Map(); // skill -> the waiting jobs that need it, the next one first\n  #helperOf = new Map(); // id of an open job -> the helper who has it\n  #usedIds = new Set();\n  #givenCount = 0;\n\n  arrive(name, skills, limit) {\n    if (this.#helpers.has(name)) {\n      throw new Error(`${name} is already at the desk.`);\n    }\n    const helper = { name, skills: [...skills], limit, lastGiven: 0, open: new Map() };\n    this.#helpers.set(name, helper);\n    return this.#findJobsFor(helper);\n  }\n\n  bring({ id, skill, urgency }) {\n    if (this.#usedIds.has(id)) {\n      throw new Error(`There was already a job with the id ${id}.`);\n    }\n    this.#usedIds.add(id);\n    return this.#findHelpersFor([{ id, skill, urgency, number: this.#usedIds.size }]);\n  }\n\n  finish(id) {\n    const helper = this.#helperOf.get(id);\n    if (!helper) {\n      throw new Error(`Nobody is working on a job with the id ${id}.`);\n    }\n    this.#helperOf.delete(id);\n    helper.open.delete(id);\n    return this.#findJobsFor(helper);\n  }\n\n  goHome(name) {\n    const { open } = this.#helperCalled(name);\n    this.#helpers.delete(name);\n    for (const id of open.keys()) {\n      this.#helperOf.delete(id);\n    }\n    return this.#findHelpersFor([...open.values()].sort(byPlaceInLine));\n  }\n\n  waiting() {\n    return [...this.#lines.values()].flat().sort(byPlaceInLine).map(copyOf);\n  }\n\n  jobsOf(name) {\n    return [...this.#helperCalled(name).open.values()].map(copyOf);\n  }\n\n  #helperCalled(name) {\n    const helper = this.#helpers.get(name);\n    if (!helper) {\n      throw new Error(`${name} is not at the desk.`);\n    }\n    return helper;\n  }\n\n  // For one helper with room: takes the next job from the lines of this helper's skills.\n  #findJobsFor(helper) {\n    const handOuts = [];\n    while (helper.open.size < helper.limit) {\n      const firstJobs = helper.skills.flatMap((skill) => this.#lines.get(skill)?.slice(0, 1) ?? []);\n      if (firstJobs.length === 0) {\n        break;\n      }\n      const [next] = firstJobs.sort(byPlaceInLine);\n      this.#lines.get(next.skill).shift();\n      handOuts.push(this.#give(next, helper));\n    }\n    return handOuts;\n  }\n\n  // For jobs that nobody has: gives each one to a free helper, or puts it into its line.\n  #findHelpersFor(jobs) {\n    const handOuts = [];\n    for (const job of jobs) {\n      const [helper] = [...this.#helpers.values()]\n        .filter(({ skills, limit, open }) => skills.includes(job.skill) && open.size < limit)\n        .sort((a, b) => a.open.size - b.open.size || a.lastGiven - b.lastGiven);\n      if (helper) {\n        handOuts.push(this.#give(job, helper));\n      } else {\n        this.#wait(job);\n      }\n    }\n    return handOuts;\n  }\n\n  #give(job, helper) {\n    this.#givenCount += 1;\n    helper.lastGiven = this.#givenCount;\n    helper.open.set(job.id, job);\n    this.#helperOf.set(job.id, helper);\n    return { job: job.id, helper: helper.name };\n  }\n\n  #wait(job) {\n    const line = this.#lines.get(job.skill) ?? [];\n    this.#lines.set(job.skill, line);\n    let place = line.length;\n    while (place > 0 && byPlaceInLine(job, line[place - 1]) < 0) {\n      place -= 1;\n    }\n    line.splice(place, 0, job);\n  }\n}\n\n// Compares two jobs: the more urgent one stands in front, and then the one that a guest brought first.\nconst byPlaceInLine = (a, b) => b.urgency - a.urgency || a.number - b.number;\n\n// A new object with the three properties that a guest gave.\nconst copyOf = ({ id, skill, urgency }) => ({ id, skill, urgency });\n\nexport default RepairDesk;\n",
+      "nodes": [
+        {
+          "id": "d1-line-per-skill",
+          "title": "Keep one line for each skill",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "#lines = new Map();"
+          },
+          "why": "A helper needs only the first job of each line that fits. Jobs with other skills are never read.",
+          "alternative": "Keep one line for all jobs.",
+          "tradeoff": "waiting() is then easier. But for every finished job, you may have to walk past many jobs that do not fit."
+        },
+        {
+          "id": "d2-number",
+          "title": "Give every job a number",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "number: this.#usedIds.size"
+          },
+          "why": "The line before adds the new id, so the first job gets 1, the second one 2, and so on. The Set never gets smaller. The job keeps its number, also when it goes back into the line.",
+          "alternative": "Add a counter of its own.",
+          "tradeoff": "It says more clearly what it is for, and it needs one more field."
+        },
+        {
+          "id": "d3-one-helper",
+          "title": "Look only for jobs for this helper",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "helper.open.delete(id);"
+          },
+          "why": "Before the call, no job waited for which somebody was free. Only this helper has more room now. So the next line looks for a job for this helper, and nobody else has to be asked.",
+          "alternative": "Go through all waiting jobs and all helpers again.",
+          "tradeoff": "It is simpler to explain, and it stays right when new rules come. But it takes longer with a long line."
+        },
+        {
+          "id": "d4-sort-before",
+          "title": "Sort the jobs that come back",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "return this.#findHelpersFor([...open.values()].sort(byPlaceInLine));"
+          },
+          "why": "The helper got the jobs in another order. The rule says that they go out in the order of the line.",
+          "alternative": "Put all of them into their lines first, and give them out from there.",
+          "tradeoff": "It needs a third method, which compares the first jobs of all lines. Here, the method from bring is enough."
+        },
+        {
+          "id": "d5-first-of-each-line",
+          "title": "Compare only the first jobs",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "const firstJobs = helper.skills.flatMap("
+          },
+          "why": "Each line is sorted, so its first job comes before all others in it. The best job for the helper must be one of these first jobs.",
+          "alternative": "Put all jobs from these lines together and sort them.",
+          "tradeoff": "The result is the same. But the work then grows with the number of waiting jobs."
+        },
+        {
+          "id": "d6-two-places",
+          "title": "Write down who has the job, twice",
+          "anchor": {
+            "lineStart": 95,
+            "lineEnd": 95,
+            "snippet": "this.#helperOf.set(job.id, helper);"
+          },
+          "why": "open tells which jobs a helper has. #helperOf tells who has a job, and finish needs this answer. Both change in the same method, so they stay equal.",
+          "alternative": "Leave #helperOf out and look through the open jobs of all helpers.",
+          "tradeoff": "With 10 helpers, you would not notice the difference, and there would be one place less to keep right."
+        },
+        {
+          "id": "d7-from-the-end",
+          "title": "Find the place from the end",
+          "anchor": {
+            "lineStart": 103,
+            "lineEnd": 103,
+            "snippet": "while (place > 0 && byPlaceInLine(job, line[place - 1]) < 0) {"
+          },
+          "why": "The new job moves forward until the job in front of it is more urgent, or has the same urgency and a smaller number. So the line is always sorted.",
+          "alternative": "Add the job at the end and sort the line.",
+          "tradeoff": "It is one line of code, and right as well. It compares more jobs than necessary."
+        }
+      ]
+    }
+  }
+}

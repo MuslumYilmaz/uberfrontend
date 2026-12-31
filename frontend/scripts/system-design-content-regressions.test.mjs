@@ -100,6 +100,7 @@ const pilotExpectations = {
   'shopping-cart-page-and-widget': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'admin-user-management-console': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'help-center-publishing': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
+  'online-spreadsheet': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
 };
 
 for (const [id, expected] of Object.entries(pilotExpectations)) {
@@ -1216,6 +1217,59 @@ assert.match(helpCenterContractCode, /type StoredEntry = \{ key: string; publish
 assert.match(helpCenterContractCode, /publish\(articleId: number, lang: Lang, version: number, replaces: number \| null\)/);
 // The browser asks on every visit; only the edge, which can be purged by tag, may keep a page.
 assert.match(helpCenter, /[^-]Cache-Control: no-cache\\nCDN-Cache-Control: max-age=300, stale-if-error=86400\\nCache-Tag: en-1042/);
+
+const spreadsheet = bundleText('online-spreadsheet');
+const spreadsheetContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('online-spreadsheet', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(spreadsheet, /never an address such as H214/i, 'Cells must be stored by row id and column id');
+assert.match(spreadsheet, /ids in place of addresses/i, 'A formula must not leave the browser with addresses');
+assert.match(spreadsheet, /confirmed cells change through the stream alone, in number order/i, 'A reply must not change the confirmed cells');
+assert.match(spreadsheet, /leaves once the confirmed cells have reached its number/i, 'A waiting edit must not cover a cell for ever');
+assert.match(spreadsheet, /so the 60 lands in rye bread/i, 'An inserted row must not move an edit to another product');
+assert.match(spreadsheet, /it leaves the queue and is not sent again/i, 'A lost reply must not repeat an operation');
+assert.match(spreadsheet, /A known id gets its old answer before any other check/i, 'A repeated order must stay accepted after the close');
+assert.match(spreadsheet, /every waiting edit, also a repeated one, goes out as \\"refuse if changed\\"/, 'An edit that has waited must not win without a question');
+assert.match(spreadsheet, /Undo, deleting a row and edits that have waited go out with refuse/i, 'Undo and delete must not take away an unknown value');
+assert.match(spreadsheet, /This becomes 8806, and Selin is told/i, 'Nobody may lose a value without a message');
+assert.match(spreadsheet, /its two ends decide which cells belong to it/i, 'A sum must not find itself through its own column');
+assert.match(spreadsheet, /every new product lies between the ends/i, 'A product at the edge must be in the sums');
+assert.match(spreadsheet, /Two valid edits can close a circle/i, 'A circle is a result in the cells, not a refusal');
+assert.match(spreadsheet, /The active cell stays in the page when it scrolls out of view/i, 'A window of cells must not lose the focus');
+for (const contract of [
+  'CellRef',
+  'Formula',
+  'Value',
+  'StoredCell',
+  'Change',
+  'Operation',
+  'Sheet',
+  'AcceptedOperation',
+  'Reply',
+  'StreamMessage',
+  'SheetService',
+]) {
+  assert.match(
+    spreadsheetContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Online spreadsheet must define ${contract}`,
+  );
+}
+// The browser sends what was typed. Its operation has no value, no author and no number.
+const spreadsheetOperation = spreadsheetContractCode.match(/interface Operation \{[\s\S]*?\n\}/)[0];
+assert.doesNotMatch(spreadsheetOperation, /\b(?:value|by|revision)\b/, 'An operation must not carry a value, an author or a number');
+assert.match(spreadsheetOperation, /seen: number;/);
+assert.match(spreadsheetOperation, /ifChanged: 'overwrite' \| 'refuse';/);
+// Rows are named by id: a new row says which row it follows, not at which position it stands.
+assert.match(spreadsheetContractCode, /kind: 'insert-row'; row: string; after: string/);
+// The counts of the page follow from the sheet it describes: 40 shops, 1,200 products, 150 orders for each shop.
+const spreadsheetFormulas = 1200 * 2 + 42;
+const spreadsheetCells = 42 + 44 + 1200 * 4 + 40 * 150;
+for (const count of [spreadsheetFormulas, spreadsheetCells, 1203, 1203 * 44]) {
+  assert.ok(spreadsheet.includes(count.toLocaleString('en-US')), `Online spreadsheet must print ${count.toLocaleString('en-US')}`);
+}
 
 const autosave = bundleText('multi-step-form-autosave');
 assert.match(autosave, /schemaVersion/);

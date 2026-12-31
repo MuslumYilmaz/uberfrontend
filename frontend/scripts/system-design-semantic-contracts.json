@@ -3789,6 +3789,243 @@
           ]
         }
       ]
+    },
+    "online-spreadsheet": {
+      "assertions": [
+        {
+          "id": "cells-by-id",
+          "target": "visible",
+          "require": [
+            "never an address such as H214",
+            "inserted row changes only this list",
+            "is a black box behind its contract"
+          ]
+        },
+        {
+          "id": "formulas-travel-with-ids",
+          "target": "visible",
+          "require": [
+            "ids in place of addresses",
+            "in the office it reads =AQ215\\*B215",
+            "never a calculated value"
+          ]
+        },
+        {
+          "id": "touched-formulas-only",
+          "target": "visible",
+          "require": [
+            "5 of 2,442 formulas for one order",
+            "Five formulas run in Marta",
+            "Four formulas run",
+            "topological order"
+          ]
+        },
+        {
+          "id": "range-ends",
+          "target": "visible",
+          "require": [
+            "its two ends decide which cells belong to it",
+            "every new product lies between the ends"
+          ]
+        },
+        {
+          "id": "circle-is-a-result",
+          "target": "visible",
+          "require": [
+            "shows #CIRCLE",
+            "Two valid edits can close a circle"
+          ]
+        },
+        {
+          "id": "stream-changes-the-cells",
+          "target": "visible",
+          "require": [
+            "8804 can arrive before 8803",
+            "through the stream alone, in number order",
+            "leaves once the confirmed cells have reached its number"
+          ]
+        },
+        {
+          "id": "inserted-row",
+          "target": "visible",
+          "require": [
+            "names the row by its id, so the 60 lands in rye bread",
+            "Rejected alternative: a cell is known by its address"
+          ]
+        },
+        {
+          "id": "lost-reply",
+          "target": "visible",
+          "require": [
+            "Its own marta-118 is among them",
+            "A known id gets its old answer before any other check"
+          ]
+        },
+        {
+          "id": "waiting-edit-asks",
+          "target": "all",
+          "require": [
+            "also a repeated one, goes out as",
+            "Keep 140 or use 150",
+            "changed-meanwhile"
+          ]
+        },
+        {
+          "id": "loser-is-told",
+          "target": "visible",
+          "require": [
+            "the last number wins and the other person is told",
+            "This becomes 8806, and Selin is told",
+            "replaces or deletes a value"
+          ]
+        },
+        {
+          "id": "undo-own-edit",
+          "target": "visible",
+          "require": [
+            "changed the cell after that edit",
+            "Only the own edit is taken back"
+          ]
+        },
+        {
+          "id": "reload-goes-on",
+          "target": "visible",
+          "require": [
+            "a reload goes on from the last number",
+            "service worker opens the page"
+          ]
+        },
+        {
+          "id": "grid-roles",
+          "target": "visible",
+          "require": [
+            "grid roles",
+            "grid states its full size",
+            "Tab leaves the grid",
+            "focus is not lost",
+            "status region"
+          ]
+        },
+        {
+          "id": "dom-and-main-thread",
+          "target": "visible",
+          "require": [
+            "On the main thread",
+            "then a worker",
+            "hidden grid for screen readers",
+            "operational transformation",
+            "conflict-free replicated data type"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "CellRef",
+          "requiredMembers": [
+            "row",
+            "column"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Formula",
+          "requiredLiterals": [
+            "number",
+            "cell",
+            "sum",
+            "math"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Value",
+          "requiredLiterals": [
+            "#CIRCLE"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "StoredCell",
+          "requiredMembers": [
+            "at",
+            "input",
+            "changedBy",
+            "revision"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Change",
+          "requiredLiterals": [
+            "set",
+            "insert-row",
+            "delete-row",
+            "restore-row"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Operation",
+          "requiredMembers": [
+            "id",
+            "seen",
+            "ifChanged",
+            "changes"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Sheet",
+          "requiredMembers": [
+            "revision",
+            "rows",
+            "columns",
+            "cells",
+            "waiting",
+            "refused",
+            "formulas",
+            "values",
+            "readers"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "AcceptedOperation",
+          "requiredMembers": [
+            "revision",
+            "by"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Reply",
+          "requiredLiterals": [
+            "accepted",
+            "changed-meanwhile",
+            "row-gone",
+            "closed"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "StreamMessage",
+          "requiredLiterals": [
+            "operation",
+            "caught-up",
+            "alive"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "SheetService",
+          "requiredMembers": [
+            "load",
+            "send",
+            "follow"
+          ]
+        }
+      ]
     }
   }
 }

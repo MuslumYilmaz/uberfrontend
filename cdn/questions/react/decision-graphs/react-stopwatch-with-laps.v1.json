@@ -1,0 +1,157 @@
+{
+  "questionId": "react-stopwatch-with-laps",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState } from 'react';\nimport { clock } from './clock';\n\n/** The time is written again after this many milliseconds. Two times in a tenth, so that a tenth is rarely left out. */\nconst TICK_MS = 50;\n\nexport function Stopwatch() {\n  // The moment on the clock at which this stopwatch was at zero, or null while it stands still.\n  const [zeroAt, setZeroAt] = useState<number | null>(null);\n  const [time, setTime] = useState(0);\n  // The total time at the end of each lap, the first lap first.\n  const [lapEnds, setLapEnds] = useState<readonly number[]>([]);\n\n  useEffect(() => {\n    if (zeroAt === null) return;\n    const timer = setInterval(() => setTime(clock.now() - zeroAt), TICK_MS);\n    return () => clearInterval(timer);\n  }, [zeroAt]);\n\n  function start() {\n    if (zeroAt !== null) return;\n    setZeroAt(clock.now() - time);\n  }\n\n  function pause() {\n    if (zeroAt === null) return;\n    setTime(clock.now() - zeroAt);\n    setZeroAt(null);\n  }\n\n  function endLap() {\n    if (zeroAt === null) return;\n    const total = clock.now() - zeroAt;\n    setTime(total);\n    setLapEnds((ends) => [...ends, total]);\n  }\n\n  function reset() {\n    setZeroAt(null);\n    setTime(0);\n    setLapEnds([]);\n  }\n\n  const lapTimes = lapEnds.map((end, at) => (at === 0 ? end : end - lapEnds[at - 1]));\n  const fastest = lapTimes.length > 1 ? lapTimes.indexOf(Math.min(...lapTimes)) : -1;\n  const count = lapTimes.length;\n\n  return (\n    <section aria-label=\"Stopwatch\">\n      <p className=\"time\" role=\"timer\">\n        {formatTime(time)}\n      </p>\n      <div className=\"buttons\">\n        <button type=\"button\" onClick={start}>\n          Start\n        </button>\n        <button type=\"button\" onClick={pause}>\n          Pause\n        </button>\n        <button type=\"button\" onClick={endLap}>\n          Lap\n        </button>\n        <button type=\"button\" onClick={reset}>\n          Reset\n        </button>\n      </div>\n      <p className=\"status\" role=\"status\">\n        {count > 0 && `Lap ${count}: ${formatTime(lapTimes[count - 1])}`}\n      </p>\n      <table className=\"laps\">\n        <caption>Finished laps</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">Number</th>\n            <th scope=\"col\">Lap time</th>\n            <th scope=\"col\">Total</th>\n          </tr>\n        </thead>\n        <tbody>\n          {lapTimes\n            .map((lapTime, at) => (\n              <tr key={at}>\n                <th scope=\"row\">\n                  {at + 1} {at === fastest && <span className=\"fastest\">fastest</span>}\n                </th>\n                <td>{formatTime(lapTime)}</td>\n                <td>{formatTime(lapEnds[at])}</td>\n              </tr>\n            ))\n            .reverse()}\n        </tbody>\n      </table>\n    </section>\n  );\n}\n\n/** Returns minutes, seconds and tenths, such as 1:05.3 for 65,390 milliseconds. What is left over is cut off. */\nfunction formatTime(milliseconds: number): string {\n  const tenths = Math.floor(milliseconds / 100);\n  const seconds = Math.floor(tenths / 10);\n  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}.${tenths % 10}`;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-zero-at",
+          "title": "The state holds the moment of zero",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "const [zeroAt, setZeroAt] = useState<number | null>(null);"
+          },
+          "why": "One value answers two questions. `null` means that the time stands still. A number means that it runs, and also since when. So the two answers can never disagree.",
+          "alternative": "A state `running`, and the start time in a ref.",
+          "tradeoff": "Each name says one thing, and many people write it like this. But then every handler has to change two values together."
+        },
+        {
+          "id": "n2-lap-ends",
+          "title": "For each lap, only the big time at its end",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "const [lapEnds, setLapEnds] = useState<readonly number[]>([]);"
+          },
+          "why": "The lap time, the number, the fastest lap and the status line all follow from this list. A reset has to empty only one thing.",
+          "alternative": "Store an object with the number, the lap time and the total.",
+          "tradeoff": "The table is easier to write then. But the code needs the end of the lap before, and it often keeps it in a ref of its own. A reset must not forget this ref."
+        },
+        {
+          "id": "n3-effect",
+          "title": "The effect owns the timer",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 17,
+            "snippet": "if (zeroAt === null) return;\n    const timer = setInterval(() => setTime(clock.now() - zeroAt), TICK_MS);\n    return () => clearInterval(timer);"
+          },
+          "why": "The effect runs when `zeroAt` changes. Its cleanup stops the old interval, after `Pause`, after `Reset` and when the component goes. There is no way to have two intervals.",
+          "alternative": "Start and stop the interval in the handlers, with its id in a ref.",
+          "tradeoff": "You see in each handler what happens. But three handlers and one effect for the end have to think of the same timer."
+        },
+        {
+          "id": "n4-guard",
+          "title": "Start does nothing while the time runs",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "if (zeroAt !== null) return;"
+          },
+          "why": "`time` is as old as the last tick. Without this line, a second click on `Start` calculates a new zero from it, and the time falls back a little with every click.",
+          "alternative": "Disable the button while the time runs.",
+          "tradeoff": "The page then shows that the click has no use. But in Chrome, the button loses the focus when it gets disabled."
+        },
+        {
+          "id": "n5-start",
+          "title": "After a pause, the zero moves on",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "setZeroAt(clock.now() - time);"
+          },
+          "why": "When the page shows 20 seconds, the new zero is 20 seconds before now. From here on, the pause is not in the numbers any more. The first `Start` is the same case with 0.",
+          "alternative": "Keep the sum of all pieces before the last `Start`, and add the piece that runs now.",
+          "tradeoff": "This is right as well, and some people find it easier to explain. But every place that needs the time has to add two numbers."
+        },
+        {
+          "id": "n6-pause",
+          "title": "Pause reads the clock itself",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 28,
+            "snippet": "setTime(clock.now() - zeroAt);\n    setZeroAt(null);"
+          },
+          "why": "The last tick is usually up to 50 ms old, and older when the timer is late. The click is the moment that counts, so the handler asks the clock. React draws both changes together.",
+          "alternative": "Only stop the timer, and keep the time of the last tick.",
+          "tradeoff": "One line less. But the page shows a time before the click, and the next `Start` goes on from there."
+        },
+        {
+          "id": "n7-lap-times",
+          "title": "A lap time is the difference of two totals",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "const lapTimes = lapEnds.map((end, at) => (at === 0 ? end : end - lapEnds[at - 1]));"
+          },
+          "why": "The totals have no pause in them, so the differences have none either. They are whole milliseconds. Nothing is cut before the calculation.",
+          "alternative": "Read the clock at the start of every lap.",
+          "tradeoff": "Then a pause in the middle of a lap counts, and you have to take it out again."
+        },
+        {
+          "id": "n8-fastest",
+          "title": "The fastest lap is worked out in every render",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "const fastest = lapTimes.length > 1 ? lapTimes.indexOf(Math.min(...lapTimes)) : -1;"
+          },
+          "why": "The lap times are all there, so a render can find the lowest one. With fewer than two laps, -1 fits no row.",
+          "alternative": "A state `fastest` that `Lap` and `Reset` change.",
+          "tradeoff": "Then a render does not have to look at all laps. But two handlers have to keep it right, and the search is short."
+        },
+        {
+          "id": "n9-timer-role",
+          "title": "The running time stays silent",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "<p className=\"time\" role=\"timer\">"
+          },
+          "why": "By default, a screen reader does not read out the changes of an element with the role `timer`. People can still go to the time and read it.",
+          "alternative": "Put `aria-live=\"polite\"` on the time.",
+          "tradeoff": "Then a screen reader tries to read 20 new texts a second, and nobody understands anything."
+        },
+        {
+          "id": "n10-status",
+          "title": "The status line is always on the page",
+          "anchor": {
+            "lineStart": 67,
+            "lineEnd": 69,
+            "snippet": "<p className=\"status\" role=\"status\">\n        {count > 0 && `Lap ${count}: ${formatTime(lapTimes[count - 1])}`}\n      </p>"
+          },
+          "why": "A screen reader reads what changes in an element that it knows. The text depends on the laps only, so 20 ticks a second do not change it.",
+          "alternative": "Show the status line only when there is a lap.",
+          "tradeoff": "There is no empty line then. But an element that comes with its text is not read out in every browser."
+        },
+        {
+          "id": "n11-rows",
+          "title": "Make the rows first, and then turn them over",
+          "anchor": {
+            "lineStart": 81,
+            "lineEnd": 81,
+            "snippet": ".map((lapTime, at) => ("
+          },
+          "why": "`at` is the place in the order of the laps, so `at + 1` is the number and also a good `key`. `map` returns a new array, and `reverse` changes only this one.",
+          "alternative": "Store the newest lap first.",
+          "tradeoff": "The table needs no `reverse` then. But the number of a lap is the length minus the place, and each lap time needs the row below it."
+        },
+        {
+          "id": "n12-cut",
+          "title": "Cut once, and go on with whole tenths",
+          "anchor": {
+            "lineStart": 99,
+            "lineEnd": 100,
+            "snippet": "const tenths = Math.floor(milliseconds / 100);\n  const seconds = Math.floor(tenths / 10);"
+          },
+          "why": "After the first line there are only whole numbers. The seconds, the minutes and the last digit come from the same number, so they always fit together.",
+          "alternative": "Use `toFixed(1)` for the seconds.",
+          "tradeoff": "It is shorter, but it rounds. 59.97 seconds become 60.0, and the minute does not know about it."
+        }
+      ]
+    }
+  }
+}

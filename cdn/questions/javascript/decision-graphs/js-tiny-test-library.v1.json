@@ -1,0 +1,187 @@
+{
+  "questionId": "js-tiny-test-library",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Any value can be thrown, and not only an error.\nfunction messageOf(thrown) {\n  return thrown instanceof Error ? thrown.message : String(thrown);\n}\n\nfunction createChecks({ wait, limitMs }) {\n  // A tree. The items of a group are its checks and its inner groups, in the order of the file.\n  const root = { name: '', prepares: [], items: [] };\n  let current = root;\n\n  function group(name, fn) {\n    const outer = current;\n    current = { name, prepares: [], items: [] };\n    outer.items.push(current);\n    fn();\n    current = outer;\n  }\n\n  function check(name, fn) {\n    current.items.push({ name, fn });\n  }\n\n  function prepare(fn) {\n    current.prepares.push(fn);\n  }\n\n  async function runSteps(steps) {\n    for (const step of steps) {\n      await step();\n    }\n  }\n\n  async function runCheck(name, steps) {\n    const limit = wait(limitMs).then(() => {\n      throw new Error(`took longer than ${limitMs} ms`);\n    });\n    try {\n      // The first of the two that ends decides.\n      await Promise.race([runSteps(steps), limit]);\n      return { name, ok: true, message: '' };\n    } catch (thrown) {\n      return { name, ok: false, message: messageOf(thrown) };\n    }\n  }\n\n  // names and prepares come from the groups around this one, the outer ones first.\n  async function runGroup(node, names, prepares) {\n    const results = [];\n    const steps = [...prepares, ...node.prepares];\n    for (const item of node.items) {\n      const path = [...names, item.name];\n      if ('items' in item) {\n        results.push(...(await runGroup(item, path, steps)));\n      } else {\n        results.push(await runCheck(path.join(' > '), [...steps, item.fn]));\n      }\n    }\n    return results;\n  }\n\n  async function run() {\n    const checks = await runGroup(root, [], []);\n    const passed = checks.filter((result) => result.ok).length;\n    return { passed, failed: checks.length - passed, checks };\n  }\n\n  return { group, check, prepare, run };\n}\n\nfunction hasOwn(value, key) {\n  return Object.prototype.hasOwnProperty.call(value, key);\n}\n\nfunction show(value) {\n  if (typeof value === 'string') return JSON.stringify(value);\n  if (Object.is(value, -0)) return '-0';\n  if (Array.isArray(value)) return 'an array';\n  if (value instanceof Date) return value.toISOString();\n  return typeof value === 'object' && value !== null ? 'an object' : String(value);\n}\n\nfunction isPlainObject(value) {\n  return typeof value === 'object' && value !== null && !Array.isArray(value) && !(value instanceof Date);\n}\n\nfunction isSameSingleValue(actual, expected) {\n  if (actual instanceof Date && expected instanceof Date) {\n    return actual.getTime() === expected.getTime();\n  }\n  return Object.is(actual, expected);\n}\n\nfunction compare(actual, expected, path) {\n  const twoArrays = Array.isArray(actual) && Array.isArray(expected);\n  const twoObjects = isPlainObject(actual) && isPlainObject(expected);\n  if (!twoArrays && !twoObjects) {\n    if (isSameSingleValue(actual, expected)) return;\n    throw new Error(`${path} is ${show(actual)}, not ${show(expected)}`);\n  }\n\n  // A Set keeps the first place of every key, so the keys of expected come first.\n  for (const key of new Set([...Object.keys(expected), ...Object.keys(actual)])) {\n    const next = twoArrays ? `${path}[${key}]` : `${path}.${key}`;\n    if (!hasOwn(actual, key)) throw new Error(`${next} is missing, not ${show(expected[key])}`);\n    if (!hasOwn(expected, key)) throw new Error(`${next} is ${show(actual[key])}, not missing`);\n    compare(actual[key], expected[key], next);\n  }\n}\n\nfunction same(actual, expected) {\n  compare(actual, expected, 'value');\n}\n\n// The tests take both functions from here.\nconst testLibrary = { createChecks, same };\nexport default testLibrary;\n",
+      "nodes": [
+        {
+          "id": "d1-the-open-group",
+          "title": "Keep the open group in one variable",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "const outer = current;"
+          },
+          "why": "group, check and prepare all need to know where they are. The outer group is kept in a variable of this call, so any number of groups can stand inside each other.",
+          "alternative": "Give every group its own functions: group(name, ({ group, check, prepare }) => …).",
+          "tradeoff": "Then a check after an await still lands in the right group. But every group has to name its functions, and the caller can use those of the wrong group."
+        },
+        {
+          "id": "d2-one-list-for-both",
+          "title": "Put checks and inner groups into one list",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "current.items.push({ name, fn });"
+          },
+          "why": "The list has the order of the file. A check can stand before an inner group, or after it.",
+          "alternative": "One list for the checks and one for the inner groups.",
+          "tradeoff": "You do not have to ask what an item is. But the order between checks and groups is lost."
+        },
+        {
+          "id": "d3-one-promise-for-all-steps",
+          "title": "Turn all steps into one promise",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "async function runSteps(steps) {"
+          },
+          "why": "An async function never throws at its caller. A step that throws and a step that rejects both end in the same rejected promise.",
+          "alternative": "Call the function first, and look whether the result is a promise.",
+          "tradeoff": "A check without a promise then ends at once. But you need two ways to handle an error. And without a promise there is no race, so nobody listens to the clock. It then ends in an unhandled rejection."
+        },
+        {
+          "id": "d4-a-clock-that-rejects",
+          "title": "Let the clock reject",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "const limit = wait(limitMs).then(() => {"
+          },
+          "why": "A check that is too slow then looks like any other failure, and the same catch makes the result.",
+          "alternative": "Let the clock end with a special value, and compare the result of the race with it.",
+          "tradeoff": "No error object is made. But the result needs one more if."
+        },
+        {
+          "id": "d5-the-first-one-decides",
+          "title": "Let the first one decide",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "await Promise.race([runSteps(steps), limit]);"
+          },
+          "why": "The race ends with the first promise. It also handles the one that comes later, so a late error does no harm.",
+          "alternative": "A new promise, and resolve is called from both sides, as in approach 2.",
+          "tradeoff": "You see every step, and it needs no Promise.race. But you must not forget the function for a late error."
+        },
+        {
+          "id": "d6-new-lists-on-the-way-down",
+          "title": "Make new lists on the way down",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "const steps = [...prepares, ...node.prepares];"
+          },
+          "why": "Every group gets a list of its own. Nothing has to be taken out again when the group ends.",
+          "alternative": "One list with push before a group and pop after it.",
+          "tradeoff": "It copies less. But a forgotten pop gives the prepare functions of one group to the next."
+        },
+        {
+          "id": "d7-throw-at-the-first-difference",
+          "title": "Throw at the first difference",
+          "anchor": {
+            "lineStart": 98,
+            "lineEnd": 98,
+            "snippet": "throw new Error(`${path} is ${show(actual)}, not ${show(expected)}`);"
+          },
+          "why": "The error ends all open calls at once. No call has to look at the result of an inner call.",
+          "alternative": "Return the message, and return undefined when nothing is different.",
+          "tradeoff": "The function can then be used without try and catch. But every call has to check the result and hand it on."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// Any value can be thrown, and not only an error.\nfunction messageOf(thrown) {\n  return thrown instanceof Error ? thrown.message : String(thrown);\n}\n\nfunction createChecks({ wait, limitMs }) {\n  // A flat list: every check knows the groups around it.\n  const list = [];\n  // The groups that are open now, the outermost first. The first entry stands for the whole file.\n  let open = [{ name: '', prepares: [] }];\n\n  function group(name, fn) {\n    const outside = open;\n    open = [...outside, { name, prepares: [] }];\n    fn();\n    open = outside;\n  }\n\n  function check(name, fn) {\n    const names = [...open.slice(1).map((entry) => entry.name), name];\n    list.push({ name: names.join(' > '), groups: open, fn });\n  }\n\n  function prepare(fn) {\n    open[open.length - 1].prepares.push(fn);\n  }\n\n  function runCheck({ name, groups, fn }) {\n    return new Promise((resolve) => {\n      const fail = (message) => resolve({ name, ok: false, message });\n      const runSteps = async () => {\n        for (const { prepares } of groups) {\n          for (const step of prepares) await step();\n        }\n        await fn();\n      };\n      // Only the first call of resolve counts.\n      wait(limitMs).then(() => fail(`took longer than ${limitMs} ms`));\n      runSteps().then(\n        () => resolve({ name, ok: true, message: '' }),\n        (thrown) => fail(messageOf(thrown)),\n      );\n    });\n  }\n\n  async function run() {\n    const report = { passed: 0, failed: 0, checks: [] };\n    for (const entry of list) {\n      const result = await runCheck(entry);\n      report.checks.push(result);\n      report[result.ok ? 'passed' : 'failed'] += 1;\n    }\n    return report;\n  }\n\n  return { group, check, prepare, run };\n}\n\nconst MISSING = Symbol('missing');\n\nfunction read(value, key) {\n  return Object.prototype.hasOwnProperty.call(value, key) ? value[key] : MISSING;\n}\n\n// Two single values have the same text only when they are the same.\nfunction show(value) {\n  if (value === MISSING) return 'missing';\n  if (typeof value === 'string') return JSON.stringify(value);\n  if (Object.is(value, -0)) return '-0';\n  if (Array.isArray(value)) return 'an array';\n  if (value instanceof Date) return value.toISOString();\n  return typeof value === 'object' && value !== null ? 'an object' : String(value);\n}\n\nfunction* differences(actual, expected, path) {\n  const [left, right] = [show(actual), show(expected)];\n  if (left !== right) {\n    yield `${path} is ${left}, not ${right}`;\n  } else if (left === 'an array' || left === 'an object') {\n    for (const key of new Set([...Object.keys(expected), ...Object.keys(actual)])) {\n      const next = left === 'an array' ? `${path}[${key}]` : `${path}.${key}`;\n      yield* differences(read(actual, key), read(expected, key), next);\n    }\n  }\n}\n\nfunction same(actual, expected) {\n  // It runs only as far as the first yield.\n  const first = differences(actual, expected, 'value').next();\n  if (!first.done) throw new Error(first.value);\n}\n\n// The tests take both functions from here.\nconst testLibrary = { createChecks, same };\nexport default testLibrary;\n",
+      "nodes": [
+        {
+          "id": "d1-a-new-list-for-each-group",
+          "title": "Make a new list for each group",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "open = [...outside, { name, prepares: [] }];"
+          },
+          "why": "A check keeps a reference to this list. The list never changes, so the check always has the groups that were around it.",
+          "alternative": "One list with push and pop.",
+          "tradeoff": "A group then needs no new list. But every check has to copy the list, because it changes later."
+        },
+        {
+          "id": "d2-keep-the-groups",
+          "title": "Keep the groups and not their functions",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "list.push({ name: names.join(' > '), groups: open, fn });"
+          },
+          "why": "The prepare functions are read in run, when the whole file is known. So a prepare can also stand below the check.",
+          "alternative": "Copy all prepare functions into the entry.",
+          "tradeoff": "run gets shorter. But the entry misses every prepare that is written after the check."
+        },
+        {
+          "id": "d3-a-promise-by-hand",
+          "title": "Make the promise by hand",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "return new Promise((resolve) => {"
+          },
+          "why": "Only the first call of resolve counts. So the clock and the check do not need to know anything about each other.",
+          "alternative": "Promise.race with a clock that rejects, as in approach 1.",
+          "tradeoff": "It is shorter and needs no new Promise. But the reader has to know that race also handles the later promise."
+        },
+        {
+          "id": "d4-both-ends-in-one-then",
+          "title": "Handle both ends",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "(thrown) => fail(messageOf(thrown)),"
+          },
+          "why": "This function is called for every error, also for one that comes after the limit. fail does nothing then, but the error is handled.",
+          "alternative": "Await the steps in an async function without try and catch.",
+          "tradeoff": "There are fewer brackets. But then every error becomes an unhandled rejection. The check also waits for the clock and gets the wrong message."
+        },
+        {
+          "id": "d5-count-in-the-loop",
+          "title": "Make the report in the call",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "const report = { passed: 0, failed: 0, checks: [] };"
+          },
+          "why": "Every run begins with a new object, so a second run cannot change the first report.",
+          "alternative": "Keep the list outside of run, and filter it for the numbers.",
+          "tradeoff": "Other functions can read the results during the run. But every run needs a new list. When you only empty the old one, the first report loses its checks too."
+        },
+        {
+          "id": "d6-one-text-for-each-value",
+          "title": "Compare the texts",
+          "anchor": {
+            "lineStart": 76,
+            "lineEnd": 76,
+            "snippet": "const [left, right] = [show(actual), show(expected)];"
+          },
+          "why": "The message needs both texts anyway. Every single value has a text that no other single value has, so the texts are enough to compare.",
+          "alternative": "Compare the values, with one branch for each type, as in approach 1.",
+          "tradeoff": "It also works for types whose text says less, such as functions. But it needs more code."
+        },
+        {
+          "id": "d7-one-difference-at-a-time",
+          "title": "Give back one difference at a time",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 82,
+            "snippet": "yield* differences("
+          },
+          "why": "The generator stops at the first yield. same asks only once, so it does not look at the rest.",
+          "alternative": "Collect all messages in an array and take the first one.",
+          "tradeoff": "There is no generator to explain. But it goes through both values to the end, also when the first key is different."
+        }
+      ]
+    }
+  }
+}

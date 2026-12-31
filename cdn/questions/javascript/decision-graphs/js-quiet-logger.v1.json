@@ -1,0 +1,151 @@
+{
+  "questionId": "js-quiet-logger",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function createMessenger({ sameFields, quietFor, groupSize, maxWait, now, send }) {\n  // One entry for each warning whose quiet time is running: key -> { startedAt, heldBack, last }.\n  const quiet = new Map();\n  // The warnings that wait for the next group, in the order in which they joined.\n  let waiting = [];\n  let nextNumber = 0;\n\n  // The values always stand in the order of sameFields. JSON keeps 7 and '7' apart, and one value from the next.\n  const keyOf = (warning) => JSON.stringify(sameFields.map((field) => warning[field]));\n\n  const letThrough = (key, warning) => {\n    const time = now();\n    const heldBack = quiet.get(key)?.heldBack ?? 0;\n    quiet.set(key, { startedAt: time, heldBack: 0, last: warning });\n    waiting.push({ number: nextNumber, joinedAt: time, entry: { warning, heldBack } });\n    nextNumber += 1;\n  };\n\n  const sendGroup = async () => {\n    if (waiting.length === 0) return;\n    const group = waiting;\n    waiting = []; // Before the await, so that no other call can send the same warnings.\n    try {\n      await send(group.map(({ entry }) => entry));\n    } catch {\n      waiting = [...group, ...waiting].sort((a, b) => a.number - b.number);\n    }\n  };\n\n  const sendIfDue = () => {\n    const isFull = waiting.length >= groupSize;\n    const isOld = waiting.length > 0 && now() - waiting[0].joinedAt >= maxWait;\n    if (isFull || isOld) sendGroup();\n  };\n\n  return {\n    report(warning) {\n      const key = keyOf(warning);\n      const known = quiet.get(key);\n      if (known && now() - known.startedAt < quietFor) {\n        known.heldBack += 1;\n        known.last = warning;\n        return;\n      }\n      letThrough(key, warning);\n      sendIfDue();\n    },\n\n    reportUrgent(warning) {\n      letThrough(keyOf(warning), warning);\n      sendGroup();\n    },\n\n    tick() {\n      for (const [key, known] of quiet) {\n        if (now() - known.startedAt < quietFor) continue;\n        if (known.heldBack > 0) letThrough(key, known.last);\n        else quiet.delete(key);\n      }\n      sendIfDue();\n    },\n\n    flush() {\n      sendGroup();\n    },\n\n    get remembered() {\n      return quiet.size;\n    },\n  };\n}\n\nexport default createMessenger;\n",
+      "nodes": [
+        {
+          "id": "d1-key",
+          "title": "Make the key from a list of values",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "JSON.stringify(sameFields.map((field) => warning[field]))"
+          },
+          "why": "The values stand in the order of sameFields, so the order of the fields in the warning cannot change the key. JSON also marks where one value ends and the next one begins.",
+          "alternative": "Join the values with a sign, for example values.join('|').",
+          "tradeoff": "It is shorter and easy to read in a log. But the sign can be part of a value, and the number 7 and the text \"7\" get the same key."
+        },
+        {
+          "id": "d2-count-in-the-record",
+          "title": "Take the number from the record, once",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "const heldBack = quiet.get(key)?.heldBack ?? 0;"
+          },
+          "why": "The entry gets a copy of the number when it joins the list. Later repeats change the record in the Map, and not the entry.",
+          "alternative": "Store the entry in the record, and raise its number with every repeat.",
+          "tradeoff": "The entry then also counts the repeats that come while it waits. That can be a good rule too, but the page asks for another one."
+        },
+        {
+          "id": "d3-empty-first",
+          "title": "Empty the list before sending",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "waiting = []; // Before the await"
+          },
+          "why": "From here on, the entries belong to this group only. A second flush finds nothing to send, and new warnings go into a new list.",
+          "alternative": "Keep the entries in the list and mark them as being on their way.",
+          "tradeoff": "Then no entry has to come back after a failure. But every other part of the code has to look at the marks."
+        },
+        {
+          "id": "d4-sort-by-number",
+          "title": "Sort by a number of your own",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "waiting = [...group, ...waiting].sort((a, b) => a.number - b.number);"
+          },
+          "why": "Two groups can fail in any order. The number says which entry joined first, also when the clock shows the same second for both.",
+          "alternative": "Put the group in front of the list, without sorting.",
+          "tradeoff": "It is enough as long as only one group is on its way. When a younger group fails after an older one, it ends up in front."
+        },
+        {
+          "id": "d5-one-check",
+          "title": "Ask once if a group is due",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "const isOld = waiting.length > 0 && now() - waiting[0].joinedAt >= maxWait;"
+          },
+          "why": "The list is always in order, so its first entry has waited the longest. Nobody has to look at the others.",
+          "alternative": "Start a setTimeout when the first entry joins an empty list.",
+          "tradeoff": "The program does not need to call tick for this rule. But you have to clear the timer and set a new one, and a test has to control the timers."
+        },
+        {
+          "id": "d6-two-cases",
+          "title": "Let through or forget",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "else quiet.delete(key);"
+          },
+          "why": "A record without repeats has nothing left to tell. Without this line, the Map would grow with every new warning.",
+          "alternative": "Delete old records only when the same warning is reported again.",
+          "tradeoff": "tick would have less to do. But a warning that never comes again would stay in the memory for ever."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "class Messenger {\n  #options;\n  // key -> { startedAt, heldBack, last }. The quiet time that started first is always at the front.\n  #quiet = new Map();\n  #waiting = [];\n  #nextNumber = 0;\n\n  constructor(options) {\n    this.#options = options;\n  }\n\n  get remembered() {\n    return this.#quiet.size;\n  }\n\n  report(warning) {\n    const key = this.#keyOf(warning);\n    const known = this.#quiet.get(key);\n    if (known && !this.#isOver(known)) {\n      known.heldBack += 1;\n      known.last = warning;\n      return;\n    }\n    this.#letThrough(key, warning);\n    this.#sendIfDue();\n  }\n\n  reportUrgent(warning) {\n    this.#letThrough(this.#keyOf(warning), warning);\n    this.flush();\n  }\n\n  tick() {\n    for (const [key, known] of this.#quiet) {\n      if (!this.#isOver(known)) break; // All quiet times behind this one started later.\n      if (known.heldBack > 0) this.#letThrough(key, known.last);\n      else this.#quiet.delete(key);\n    }\n    this.#sendIfDue();\n  }\n\n  flush() {\n    if (this.#waiting.length === 0) return;\n    const group = this.#waiting;\n    this.#waiting = [];\n    this.#options.send(group.map(({ entry }) => entry)).catch(() => {\n      this.#waiting = [...group, ...this.#waiting].sort((a, b) => a.number - b.number);\n    });\n  }\n\n  #keyOf(warning) {\n    return JSON.stringify(warning, this.#options.sameFields);\n  }\n\n  #isOver({ startedAt }) {\n    return this.#options.now() - startedAt >= this.#options.quietFor;\n  }\n\n  #letThrough(key, warning) {\n    const time = this.#options.now();\n    const heldBack = this.#quiet.get(key)?.heldBack ?? 0;\n    this.#quiet.delete(key); // Without this line, set would keep the old place in the Map.\n    this.#quiet.set(key, { startedAt: time, heldBack: 0, last: warning });\n    this.#waiting.push({ number: this.#nextNumber, joinedAt: time, entry: { warning, heldBack } });\n    this.#nextNumber += 1;\n  }\n\n  #sendIfDue() {\n    const { groupSize, maxWait, now } = this.#options;\n    const [first] = this.#waiting;\n    if (first && (this.#waiting.length >= groupSize || now() - first.joinedAt >= maxWait)) this.flush();\n  }\n}\n\nfunction createMessenger(options) {\n  return new Messenger(options);\n}\n\nexport default createMessenger;\n",
+      "nodes": [
+        {
+          "id": "d1-stop-early",
+          "title": "Stop at the first record that is not over",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "if (!this.#isOver(known)) break;"
+          },
+          "why": "All quiet times are equally long, and the records stand in the order in which they started. Behind the first one that still runs, none can be over.",
+          "alternative": "Look at every record, as approach 1 does.",
+          "tradeoff": "It does not need any order, so there is less that can go wrong. It costs more time when many warnings are quiet."
+        },
+        {
+          "id": "d2-key-with-a-list",
+          "title": "Let JSON.stringify choose the fields",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "return JSON.stringify(warning, this.#options.sameFields);"
+          },
+          "why": "The second argument can be a list of names. Only these fields go into the text, in the order of the list.",
+          "alternative": "Read the values with map and turn this list into JSON.",
+          "tradeoff": "It is one step longer. But the reader does not have to know what the second argument does."
+        },
+        {
+          "id": "d3-delete-then-set",
+          "title": "Delete the key before you set it",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "this.#quiet.delete(key); // Without this line"
+          },
+          "why": "set keeps the place of a key that is already in the Map. An urgent warning starts a new quiet time, so its record has to move to the end.",
+          "alternative": "Use an array of records as the queue, and a Map to find them.",
+          "tradeoff": "The queue is easier to see. But an urgent warning leaves an old record in the middle of the array, and tick has to know that it does not count any more."
+        },
+        {
+          "id": "d4-catch",
+          "title": "Handle the error where the group is known",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "this.#options.send(group.map(({ entry }) => entry)).catch(() => {"
+          },
+          "why": "The function inside catch still knows its own group, also when several groups are on their way.",
+          "alternative": "Keep the group that is on its way in a private field.",
+          "tradeoff": "One field holds only one group. A second flush would write over it, and the first group could not come back."
+        },
+        {
+          "id": "d5-private-fields",
+          "title": "Hide the state behind #",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "#nextNumber = 0;"
+          },
+          "why": "Code outside the class cannot read or change these fields. So the rules of the list are in one place.",
+          "alternative": "Use normal fields such as this.waiting.",
+          "tradeoff": "They are easier to look at in a test. But then a test, or other code, can also change them."
+        }
+      ]
+    }
+  }
+}

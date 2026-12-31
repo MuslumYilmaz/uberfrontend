@@ -1,0 +1,171 @@
+{
+  "contentId": "web-core-web-vitals",
+  "tech": "javascript",
+  "query": "what are core web vitals LCP INP CLS interview question",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "web.dev: Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "category": "canonical_docs",
+      "selectionReason": "The page by the makers of the metrics, with the pages on LCP, INP and CLS and the guides on improving them behind it. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts. The verdict on real use was a tie at first. It became ours, page compared with page, after the lint had asked for two wins. No new source was read for it, so a person should check it.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "web.dev defines the numbers, and as a whole site it is more complete than any page: each metric has a page of its own, a guide on improving it, and case studies of companies. The verdicts compare page with page. The overview explains what the numbers are, which limits hold and which tools show them. As far as the excerpts show, it takes no slow page apart itself, and the cases stand on other pages. Our page goes through one page with three faults, shows the values after each single repair and what the browser prints about the cause. On the usual next questions, such as lab and field data, web.dev is as good, so this stays a tie.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "First find out which number is bad, and then what is behind it.",
+          "One person gets the alert and decides what happens next."
+        ],
+        "actionableExamples": [
+          "We repaired one fault at a time",
+          "On our first version, the console shows this.",
+          "but the last row comes later than before."
+        ]
+      },
+      "theirStrengths": [
+        "The source of the definitions, the limits and the dates.",
+        "A guide of its own for each metric, with the parts of LCP and INP.",
+        "Case studies with numbers from real companies."
+      ],
+      "theirGaps": [
+        "The knowledge is spread over many long pages, and a candidate has to put the answer together.",
+        "In the excerpts, no single page goes through all three numbers with values before and after.",
+        "It is not written for an interview: no short answer and no order of repairs."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The overview names the tools for real visitors and for tests. Case studies of companies stand on other pages of the site."
+        ],
+        "actionableExamples": [
+          "The guides show code for single repairs, such as a pause in long work or a priority for the main image."
+        ],
+        "followUpConfusion": [
+          "Explains why lab and field values differ, what single-page apps change, and why FID was replaced."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one public case study with its numbers, once the page can be opened and checked."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Read the FAQ on single-page apps again in May 2027, when Chrome aims to end the experiment with the new numbers of CrUX, and change our section."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Web Performance Interview Questions",
+      "url": "https://www.greatfrontend.com/blog/web-performance-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. Its first question is ours. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts. The verdict on real use was a tie at first. It became ours, page compared with page, after the lint had asked for two wins. No new source was read for it, so a person should check it.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The list gives short model answers for LCP, INP, CLS, FID, and lab and field data, and it says that a good answer goes from the number to the cause and then to the repair. That covers the usual next questions, so followUpConfusion stays a tie. The excerpts describe this way in sentences. They contain no page with code, no measured value and no output of a tool. Our page goes the whole way on one page, from the number to the element and the function, and it shows a repair that makes the number good while the last row comes later. It also says who gets an alert and what stops a build.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The wait was the fault.",
+          "It comes when a p75 stays over the limit for some days, not after one bad hour."
+        ],
+        "actionableExamples": [
+          "The slow filter in the example below had a FID of less than 10 ms",
+          "are the wait before the code starts, the code, and the time until the screen changes.",
+          "So first do less, then pause."
+        ]
+      },
+      "theirStrengths": [
+        "Answers are short enough to be learned.",
+        "Covers caching, rendering and bundles on the same page.",
+        "Says clearly that a late picture is not repaired by less JavaScript."
+      ],
+      "theirGaps": [
+        "In what could be read, no example page is measured.",
+        "No code asks the browser for the element, the tap or the jump behind a number.",
+        "Single-page apps and the new soft navigations did not appear in the excerpts."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names slow phones and slow networks as the usual reason why a page is fine in a test and slow for visitors."
+        ],
+        "actionableExamples": [
+          "Lists causes and repairs for each number in sentences. No run with its result could be seen."
+        ],
+        "followUpConfusion": [
+          "Answers the difference between lab and field data and why FID is gone."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add the case of an A/B test script that hides the page during the load, a common cause of a late LCP that our list of causes does not name.",
+          "Open the page once it can be reached, and check whether its answer on lab and field data has a point that ours lacks."
+        ]
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Core Web Vitals, Ranking Signals",
+      "url": "https://www.geeksforgeeks.org/blogs/core-web-vitals-ranking-signals-for-websites-having-high-organic-traffic/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site that treats the same three numbers. It was opened through a tool that summarizes it section by section on 2026-12-31.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page explains the three numbers with their limits, adds First Contentful Paint and shows how to send values to an analytics tool. It is from May 2024 and mixes two states: the list of vitals and the code still have FID, while the text says that INP replaced it. It adds up all jumps of a visit for CLS, which has not been the rule since 2021. Its repairs stay general. Our page is up to date for December 2026, repairs real code and says what the numbers do in a single-page app.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Chrome on the iPhone is not in it",
+          "I store them by kind of page, by phone or computer, and with the version of the app."
+        ],
+        "actionableExamples": [
+          "With a closed menu of six pictures above the photo, the LCP was",
+          "Without the line with `newest`, a tap on"
+        ],
+        "followUpConfusion": [
+          "Jumps with less than one second between them are added up, for at most five seconds.",
+          "INP took the place of FID, First Input Delay, in March 2024."
+        ]
+      },
+      "theirStrengths": [
+        "Puts the numbers next to other signals of a search engine.",
+        "Explains First Contentful Paint too, with its limit.",
+        "Shows how values get into an analytics tool."
+      ],
+      "theirGaps": [
+        "The code sends FID, which current versions of the library no longer have.",
+        "It describes CLS as a sum over the whole visit.",
+        "It does not say how to find the cause of a bad number."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Written for owners of sites with many visitors from search. The advice is to start with the metric of the largest weight in PageSpeed Insights."
+        ],
+        "actionableExamples": [
+          "One code sample that sends three values to an analytics tool. No code before and after a repair."
+        ],
+        "followUpConfusion": [
+          "Says that INP looks at all interactions, but keeps FID in the list and in the code."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

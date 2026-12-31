@@ -1,0 +1,235 @@
+{
+  "questionId": "js-evaluate-formula-string",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "class FormulaError extends Error {\n  constructor(message = 'This text is not a formula.') {\n    super(message);\n    this.name = 'FormulaError';\n  }\n}\n\nconst WORK_OUT = {\n  '+': (left, right) => left + right,\n  '-': (left, right) => left - right,\n  '*': (left, right) => left * right,\n  '/': (left, right) => left / right,\n  '~': (left, right) => Math.abs(left - right),\n};\n\nconst NUMBER = /\\d+(?:\\.\\d+)?/y; // y: the number has to begin exactly at lastIndex\n\nfunction evaluateFormula(text, levels) {\n  let at = 0; // the position of the next character\n  let dividedByZero = false;\n\n  const skipSpaces = () => {\n    while (text[at] === ' ') at += 1;\n  };\n\n  const readNumber = () => {\n    NUMBER.lastIndex = at;\n    const match = NUMBER.exec(text);\n    if (match === null) throw new FormulaError();\n    at += match[0].length;\n    return Number(match[0]);\n  };\n\n  // Reads a number or a whole bracket, and the minus sign in front of it.\n  const readValue = () => {\n    skipSpaces();\n    const isNegative = text[at] === '-';\n    if (isNegative) {\n      at += 1;\n      skipSpaces();\n    }\n    let value;\n    if (text[at] === '(') {\n      at += 1;\n      value = readLevel(0);\n      if (text[at] !== ')') throw new FormulaError();\n      at += 1;\n    } else {\n      value = readNumber();\n    }\n    skipSpaces();\n    return isNegative ? -value : value;\n  };\n\n  // Reads values that are joined by operators of this level or of a stronger one.\n  const readLevel = (level) => {\n    if (level === levels.length) return readValue();\n    let left = readLevel(level + 1);\n    while (levels[level].includes(text[at])) {\n      const operator = text[at];\n      at += 1;\n      const right = readLevel(level + 1);\n      if (operator === '/' && right === 0) dividedByZero = true;\n      left = WORK_OUT[operator](left, right);\n    }\n    return left;\n  };\n\n  const answer = readLevel(0);\n  if (at < text.length) throw new FormulaError();\n  return dividedByZero ? null : answer;\n}\n\nexport default evaluateFormula;\n",
+      "nodes": [
+        {
+          "id": "d1-operators-in-a-table",
+          "title": "Keep the work of each operator in a table",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "const WORK_OUT = {"
+          },
+          "why": "The table says what an operator does, and levels says how strong it is. So a new operator is one new line.",
+          "alternative": "Use a switch with one case for each operator.",
+          "tradeoff": "It is longer, but every case can hold more than one step, for example the check for 0."
+        },
+        {
+          "id": "d2-number-pattern",
+          "title": "Describe a number with one pattern",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "const NUMBER = /\\d+(?:\\.\\d+)?/y; // y: the number has to begin exactly at lastIndex"
+          },
+          "why": "The pattern takes a point only when a digit follows. So the point of 5. is left over, and the code finds no operator there.",
+          "alternative": "Call parseFloat on the rest of the text.",
+          "tradeoff": "It is shorter, but it also takes .5, 5. and 4e2, and it does not tell you where the number ends."
+        },
+        {
+          "id": "d3-one-position",
+          "title": "Keep one position for the whole call",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "let at = 0; // the position of the next character"
+          },
+          "why": "All functions read from the same place, and each one leaves off where the next one has to go on.",
+          "alternative": "Cut the text into a list of parts first.",
+          "tradeoff": "The functions then need no code for spaces. But you need a second loop over the text, and a list of all parts."
+        },
+        {
+          "id": "d4-sign-belongs-to-the-value",
+          "title": "Look for the sign where a value begins",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "const isNegative = text[at] === '-';"
+          },
+          "why": "At this place, no operator can stand. So a minus here is always a sign, and it belongs to one value only.",
+          "alternative": "Replace every sign with 0 - in the text before you start.",
+          "tradeoff": "The rest of the code then knows no signs. But -2 ~ 5 becomes 0 - 2 ~ 5, and a machine without the operator - cannot read it."
+        },
+        {
+          "id": "d5-bracket-starts-again",
+          "title": "Begin again at the weakest level",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "value = readLevel(0);"
+          },
+          "why": "A bracket can hold a whole formula, so the same function reads it. The open call remembers what stands in front of the bracket.",
+          "alternative": "Look for the closing bracket and call evaluateFormula with the text between the two.",
+          "tradeoff": "It is easy to read, but you must count the brackets on the way, or you find the wrong one."
+        },
+        {
+          "id": "d6-missing-bracket",
+          "title": "Expect the closing bracket",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "if (text[at] !== ')') throw new FormulaError();"
+          },
+          "why": "This one check covers a wrong character inside the bracket and a missing bracket at the end. In the second case, text[at] is undefined.",
+          "alternative": "Count the open and the closing brackets before you start.",
+          "tradeoff": "It is easy to write, but 2) + (1 has as many open brackets as closing ones."
+        },
+        {
+          "id": "d7-levels-as-a-number",
+          "title": "Use one function for all levels",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "if (level === levels.length) return readValue();"
+          },
+          "why": "The number of levels is different for each machine, so the level is an argument. When no level is left, a value has to come.",
+          "alternative": "Write one function for each level, such as readSum and readProduct.",
+          "tradeoff": "The names are easier to read, but the order is then fixed in the code."
+        },
+        {
+          "id": "d8-left-to-right",
+          "title": "Work out each step in a loop",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "while (levels[level].includes(text[at])) {"
+          },
+          "why": "The result so far is always the left side of the next step. So operators of the same level go from left to right.",
+          "alternative": "Read the right side with the same level, and leave out the loop.",
+          "tradeoff": "It is shorter, and it is right for an operator that goes from right to left. For 9 - 4 - 2 it gives 7."
+        },
+        {
+          "id": "d9-remember-the-zero",
+          "title": "Remember a division by 0",
+          "anchor": {
+            "lineStart": 63,
+            "lineEnd": 63,
+            "snippet": "if (operator === '/' && right === 0) dividedByZero = true;"
+          },
+          "why": "The step in which it happens is the only safe place to see it. Later steps can turn Infinity into a normal number again, as in 5 / (1 / 0).",
+          "alternative": "Return null from this function, and check for null after every call.",
+          "tradeoff": "No variable is needed, but every step then has one more case."
+        },
+        {
+          "id": "d10-text-has-to-be-over",
+          "title": "Check that nothing is left over",
+          "anchor": {
+            "lineStart": 70,
+            "lineEnd": 70,
+            "snippet": "if (at < text.length) throw new FormulaError();"
+          },
+          "why": "The functions stop at the first character that they do not know. When that is not the end of the text, the text is not a formula.",
+          "alternative": "Check the whole text with a pattern before you start.",
+          "tradeoff": "A pattern cannot count brackets that stand inside each other, so it misses some mistakes."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "class FormulaError extends Error {\n  constructor(message = 'This text is not a formula.') {\n    super(message);\n    this.name = 'FormulaError';\n  }\n}\n\nconst WORK_OUT = {\n  '+': (left, right) => left + right,\n  '-': (left, right) => left - right,\n  '*': (left, right) => left * right,\n  '/': (left, right) => left / right,\n  '~': (left, right) => Math.abs(left - right),\n};\n\nfunction evaluateFormula(text, levels) {\n  const levelOf = new Map();\n  levels.forEach((operators, level) => operators.forEach((operator) => levelOf.set(operator, level)));\n\n  const values = []; // the numbers that still need an operator\n  const waiting = []; // the operators and the open brackets that are not finished\n  let openBrackets = 0;\n  let dividedByZero = false;\n\n  // Works out the last operators, back to the first one that is weaker than this level.\n  const workOutFrom = (level) => {\n    while (waiting.length > 0 && waiting[waiting.length - 1].level >= level) {\n      const { mark } = waiting.pop();\n      const right = values.pop();\n      const left = values.pop();\n      if (mark === '/' && right === 0) dividedByZero = true;\n      values.push(WORK_OUT[mark](left, right));\n    }\n  };\n\n  let needsValue = true; // true when a number or a bracket has to come next\n  let isNegative = false; // true when a minus sign is waiting for its number or bracket\n  for (const [part] of text.matchAll(/\\d+(?:\\.\\d+)?|[^ ]/g)) {\n    const level = levelOf.get(part);\n    if (needsValue && /\\d/.test(part)) {\n      values.push(isNegative ? -Number(part) : Number(part));\n      needsValue = false;\n      isNegative = false;\n    } else if (needsValue && part === '(') {\n      waiting.push({ mark: part, level: -1, isNegative });\n      openBrackets += 1;\n      isNegative = false;\n    } else if (needsValue && part === '-' && !isNegative) {\n      isNegative = true;\n    } else if (!needsValue && level !== undefined) {\n      workOutFrom(level);\n      waiting.push({ mark: part, level, isNegative: false });\n      needsValue = true;\n    } else if (!needsValue && part === ')' && openBrackets > 0) {\n      workOutFrom(0);\n      if (waiting.pop().isNegative) values.push(-values.pop());\n      openBrackets -= 1;\n    } else {\n      throw new FormulaError();\n    }\n  }\n  if (needsValue || openBrackets > 0) throw new FormulaError();\n\n  workOutFrom(0);\n  return dividedByZero ? null : values[0];\n}\n\nexport default evaluateFormula;\n",
+      "nodes": [
+        {
+          "id": "d1-strength-as-a-number",
+          "title": "Give every operator the number of its level",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "levels.forEach((operators, level) => operators.forEach((operator) => levelOf.set(operator, level)));"
+          },
+          "why": "Two operators are compared again and again. With the Map, that is a comparison of two numbers. An operator that the machine does not have is not in the Map.",
+          "alternative": "Search through levels with findIndex each time.",
+          "tradeoff": "You need no Map, and with at most 5 levels it is fast enough. But -1 for a missing operator is easy to forget."
+        },
+        {
+          "id": "d2-right-side-first",
+          "title": "Take the right side first",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "const right = values.pop();"
+          },
+          "why": "The right side was put on the stack last, so it is the first one that comes off.",
+          "alternative": "Take the last two values with splice(-2).",
+          "tradeoff": "They then come in the order of the text, but every step makes a small list."
+        },
+        {
+          "id": "d3-one-pattern-for-all-parts",
+          "title": "Read parts with one pattern",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "for (const [part] of text.matchAll(/\\d+(?:\\.\\d+)?|[^ ]/g)) {"
+          },
+          "why": "A part is a number or any single character that is not a space. So wrong characters are parts too, and the loop finds them.",
+          "alternative": "Write a pattern that matches only numbers, operators and brackets.",
+          "tradeoff": "It is stricter, but matchAll skips everything that does not match. A wrong character would get lost."
+        },
+        {
+          "id": "d4-sign-or-operator",
+          "title": "Let needsValue decide about the minus",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "} else if (needsValue && part === '-' && !isNegative) {"
+          },
+          "why": "When a value has to come, a minus can only be a sign. The last condition stops a second sign.",
+          "alternative": "Look at the character in front of the minus.",
+          "tradeoff": "It works, but you have to skip spaces, and you need a list of all characters after which a sign can stand."
+        },
+        {
+          "id": "d5-weakest-of-all",
+          "title": "Give an open bracket the level -1",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "waiting.push({ mark: part, level: -1, isNegative });"
+          },
+          "why": "Every operator has a level of 0 or more. So the loop in workOutFrom stops at a bracket without a condition of its own.",
+          "alternative": "Start two new lists for every bracket.",
+          "tradeoff": "Each bracket is then a small task of its own, but you need a third stack for the lists."
+        },
+        {
+          "id": "d6-equal-ones-too",
+          "title": "Work out waiting operators of the same level",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "workOutFrom(level);"
+          },
+          "why": "An equal operator on the left comes first, so it does not have to wait any longer. Nothing behind the new operator can change its two values.",
+          "alternative": "Call workOutFrom(level + 1) here.",
+          "tradeoff": "Equal operators then wait, and they are worked out from right to left. That is right for powers, but not here."
+        },
+        {
+          "id": "d7-wrong-part",
+          "title": "Report everything that does not fit",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "throw new FormulaError();"
+          },
+          "why": "All right cases have their own branch. What is left cannot stand here, whatever it is.",
+          "alternative": "Write one check for each kind of mistake.",
+          "tradeoff": "The messages can say more, but it is easy to forget a kind."
+        },
+        {
+          "id": "d8-unfinished",
+          "title": "Check the end of the text",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "if (needsValue || openBrackets > 0) throw new FormulaError();"
+          },
+          "why": "All characters were right, so only the end can be missing: a value, or a closing bracket.",
+          "alternative": "Work out the rest first, and look at what is left on the stacks.",
+          "tradeoff": "You save the counter for the brackets, but the steps can then run into empty stacks."
+        }
+      ]
+    }
+  }
+}

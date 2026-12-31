@@ -1,5 +1,75 @@
 [
   {
+    "id": "online-spreadsheet",
+    "title": "Design an Online Spreadsheet: Cells, Formulas and Two People Typing",
+    "description": "Design a shared spreadsheet for a chain of bakeries: cells stored by id, formulas that run again only when needed, a grid that draws only what is visible, and edits that survive an inserted row and a lost connection.",
+    "discovery": {
+      "teaser": "At 05:47 one person types 60 loaves, a colleague inserts a row above that cell, and the connection drops for 20 seconds.",
+      "guideLabel": "Follow one cell at 05:47"
+    },
+    "tags": [
+      "accessibility",
+      "concurrency",
+      "data-structures",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "offline-first",
+      "performance",
+      "real-time",
+      "state-management",
+      "virtualization"
+    ],
+    "companies": [
+      "wix"
+    ],
+    "type": "system-design",
+    "access": "free",
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "difficulty": "hard",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the web frontend of a shared ordering sheet for a chain of bakeries. It has 1,200 products in rows, 40 shops in columns, and formulas for totals and flour. Before six in the morning about 15 people type at once, some on a slow line. Walk through how cells are stored, which formulas run after an edit, and what is drawn. Then follow one edit while a colleague inserts a row above it. Close with a connection that is gone for 20 seconds.",
+      "constraints": [
+        "An edit shows at once, also offline.",
+        "No value lands in another product's row.",
+        "The grid works by keyboard and screen reader."
+      ],
+      "expectedDecisions": [
+        "Store filled cells by row id and column id, not by address.",
+        "Note which formulas read each cell, and run only those again.",
+        "Make every edit an operation with an id, and let the service give it a number."
+      ],
+      "prerequisites": [
+        "Maps and graphs",
+        "Server-sent events",
+        "ARIA grid pattern"
+      ],
+      "coreSkills": [
+        "Cells with stable ids",
+        "Recalculation along a graph",
+        "Drawing a window of a grid",
+        "Shared edits with an offline queue"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Cells are stored by row and column id.",
+          "Only formulas that an edit touches run again."
+        ],
+        "strongSignals": [
+          "Formulas travel with ids, not with addresses.",
+          "An operation sent twice has one effect."
+        ],
+        "expertStretch": "Two valid edits can close a circle.",
+        "redFlag": "Sending the whole sheet after each edit."
+      }
+    }
+  },
+  {
     "id": "help-center-publishing",
     "title": "Design a Help Center: A Few Writers, Many Readers From Search",
     "description": "Design a help center that few people write and many read: pages built when an article is published, corrections that arrive within a minute, a separate writing app with review, lasting links and a clear plan for a missing language.",

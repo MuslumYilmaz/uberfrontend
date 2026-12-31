@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="osp-time-title osp-time-desc">
+  <title id="osp-time-title">Two edits and a lost line, from 05:47:00 to 05:47:25</title>
+  <desc id="osp-time-desc">A table with six moments and five lanes. Marta's screen shows rye bread in row 214 with 60 until the line is back at 05:47:21, then in row 215 with 60, under the plum cake. The office screen shows rye bread in row 215 from the start, with 40 for a moment and with 60 from 05:47:01. Marta's queue holds marta-118 without a reply, then also marta-119, the 150 for the wheat rolls. At 05:47:21 marta-118 is found in the stream, and at 05:47:22 marta-119 is refused. At 05:47:25 marta-120 is accepted. The service has given 8803 to the new row and 8804 to the 60, 8805 to Selin's 140 at 05:47:12 and 8806 to the 150 at 05:47:25. The wheat rolls in the service go from 120 to 140 and to 150, and then Selin is told.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="46" font-size="24" font-weight="700" fill="#172033">Two edits and a lost line</text>
+    <text x="200" y="84" font-size="17" font-weight="700" fill="#46536b">05:47:00</text>
+    <text x="200" y="106" font-size="16" fill="#46536b">two edits</text>
+    <text x="321" y="84" font-size="17" font-weight="700" fill="#46536b">:01</text>
+    <text x="321" y="106" font-size="16" fill="#46536b">line fails</text>
+    <text x="442" y="84" font-size="17" font-weight="700" fill="#46536b">:08</text>
+    <text x="442" y="106" font-size="16" fill="#46536b">Marta types on</text>
+    <text x="563" y="84" font-size="17" font-weight="700" fill="#46536b">:12</text>
+    <text x="563" y="106" font-size="16" fill="#46536b">Selin types</text>
+    <text x="684" y="84" font-size="17" font-weight="700" fill="#46536b">:21, :22</text>
+    <text x="684" y="106" font-size="16" fill="#46536b">line is back</text>
+    <text x="805" y="84" font-size="17" font-weight="700" fill="#46536b">:25</text>
+    <text x="805" y="106" font-size="16" fill="#46536b">Marta decides</text>
+  </g>
+  <g stroke="#9aa7bc" stroke-width="1.5" stroke-dasharray="4 6" fill="none">
+    <path d="M193 68V456"/>
+    <path d="M314 68V456"/>
+    <path d="M435 68V456"/>
+    <path d="M556 68V456"/>
+    <path d="M677 68V456"/>
+    <path d="M798 68V456"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="150" font-size="18" font-weight="700" fill="#172033">Marta's screen</text>
+    <text x="28" y="172" font-size="16" fill="#46536b">rye bread</text>
+    <rect x="196" y="124" width="478" height="58" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="206" y="149" font-size="16" font-weight="700" fill="#a3370a">rye bread is row 214 and shows 60</text>
+    <text x="206" y="170" font-size="16" font-weight="700" fill="#a3370a">plum cake is not there yet</text>
+    <rect x="680" y="124" width="236" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="690" y="149" font-size="16" font-weight="700" fill="#1f7a4a">rye bread: row 215, 60</text>
+    <text x="690" y="170" font-size="16" font-weight="700" fill="#1f7a4a">plum cake above it</text>
+    <text x="28" y="218" font-size="18" font-weight="700" fill="#172033">Office screen</text>
+    <text x="28" y="240" font-size="16" fill="#46536b">rye bread</text>
+    <rect x="196" y="192" width="115" height="58" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="206" y="217" font-size="16" font-weight="700" fill="#a3370a">row 215</text>
+    <text x="206" y="238" font-size="16" font-weight="700" fill="#a3370a">still 40</text>
+    <rect x="317" y="192" width="599" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="327" y="217" font-size="16" font-weight="700" fill="#1f7a4a">rye bread is row 215 and shows 60</text>
+    <text x="327" y="238" font-size="16" font-weight="700" fill="#1f7a4a">plum cake is row 214 and has no orders</text>
+    <text x="28" y="286" font-size="18" font-weight="700" fill="#172033">Marta's queue</text>
+    <text x="28" y="308" font-size="16" fill="#46536b">operations</text>
+    <rect x="196" y="260" width="236" height="58" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="206" y="285" font-size="16" font-weight="700" fill="#a3370a">marta-118</text>
+    <text x="206" y="306" font-size="16" font-weight="700" fill="#a3370a">sent, no reply</text>
+    <rect x="438" y="260" width="236" height="58" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="448" y="285" font-size="16" font-weight="700" fill="#a3370a">marta-118 and 119</text>
+    <text x="448" y="306" font-size="16" font-weight="700" fill="#a3370a">119 is the 150 for rolls</text>
+    <rect x="680" y="260" width="115" height="58" rx="10" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="690" y="285" font-size="16" font-weight="700" fill="#6b41b0">119 is</text>
+    <text x="690" y="306" font-size="16" font-weight="700" fill="#6b41b0">refused</text>
+    <rect x="801" y="260" width="115" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="811" y="285" font-size="16" font-weight="700" fill="#1f7a4a">120 is</text>
+    <text x="811" y="306" font-size="16" font-weight="700" fill="#1f7a4a">accepted</text>
+    <text x="28" y="354" font-size="18" font-weight="700" fill="#172033">Service</text>
+    <text x="28" y="376" font-size="16" fill="#46536b">last number</text>
+    <rect x="196" y="328" width="357" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="206" y="353" font-size="16" font-weight="700" fill="#2448b8">8804</text>
+    <text x="206" y="374" font-size="16" font-weight="700" fill="#2448b8">8803 is the row, 8804 the 60</text>
+    <rect x="559" y="328" width="236" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="569" y="353" font-size="16" font-weight="700" fill="#2448b8">8805</text>
+    <text x="569" y="374" font-size="16" font-weight="700" fill="#2448b8">Selin's 140</text>
+    <rect x="801" y="328" width="115" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="811" y="353" font-size="16" font-weight="700" fill="#2448b8">8806</text>
+    <text x="811" y="374" font-size="16" font-weight="700" fill="#2448b8">the 150</text>
+    <text x="28" y="422" font-size="18" font-weight="700" fill="#172033">Wheat rolls</text>
+    <text x="28" y="444" font-size="16" fill="#46536b">in the service</text>
+    <rect x="196" y="396" width="357" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="206" y="431" font-size="16" font-weight="700" fill="#2448b8">120</text>
+    <rect x="559" y="396" width="236" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="569" y="431" font-size="16" font-weight="700" fill="#2448b8">140</text>
+    <rect x="801" y="396" width="115" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="811" y="421" font-size="16" font-weight="700" fill="#2448b8">150</text>
+    <text x="811" y="442" font-size="16" font-weight="700" fill="#2448b8">Selin is told</text>
+    <rect x="28" y="474" width="904" height="46" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="44" y="503" font-size="17" font-weight="700" fill="#172033">The row is named by its id, so the 60 stays with rye bread, whatever row number it has.</text>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A shared spreadsheet in twenty minutes",
+      "editorialRole": "timeboxed-answer",
+      "steps": [
+        {
+          "title": "Say what the sheet is for",
+          "text": "Each shop types its orders into its own column; the office keeps products and formulas. Each day has its own sheet, which closes at 06:00. The sheet service numbers all edits and is a black box behind its contract. Left out: rights, formats, charts, new columns, copying formulas and the cursors of colleagues."
+        },
+        {
+          "title": "Store cells by id",
+          "text": "A map holds only cells that somebody has filled. Its key is a row id and a column id, never an address such as H214. The order of the rows is a separate list, and an inserted row changes only this list. The browser sends the input, with ids in place of addresses and decimals as 0.5, never a calculated value."
+        },
+        {
+          "title": "Run only the formulas that an edit touches",
+          "text": "The browser knows for every cell which formulas read it. After an edit it follows these links and runs the formulas, each one after those that it reads. Formulas that wait for each other form a circle and show an error."
+        },
+        {
+          "title": "Draw only what is visible",
+          "text": "The page holds the visible cells and a small margin. Headings, sums and product names stay in view. One editor element lies on top of the active cell, and the selection is a layer of its own. The cells are real elements with grid roles, so a screen reader can read them."
+        },
+        {
+          "title": "Make every edit an operation",
+          "text": "An edit shows at once and goes out with its own id. The service gives each accepted operation the next number, and every browser applies them in this order. If two people change one cell, the last number wins and the other person is told. Without a connection edits wait in a queue, and later they ask before they replace a newer value."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The sheet: column A is the product, B its flour per piece, C to AP are the 40 shops, AQ is the total and AR the flour. Row 1 has the sums, row 2 the headings, and the last row stays empty. Assumed: a shop orders 150 products, a window shows 25 rows and 14 columns, a slow line carries 1 Mbit/s."
+    },
+    {
+      "type": "table",
+      "title": "Four numbers and what follows from them",
+      "columns": [
+        "Number",
+        "Source",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "10,886 filled cells of 52,932",
+          "42 sums + 44 headings + 1,200 × 4 + 40 × 150 orders; 1,203 rows × 44 columns",
+          "The browser keeps the whole sheet"
+        ],
+        [
+          "558 cells in the page",
+          "(25 + 6 rows) × (14 + 4 columns), with a margin on each side",
+          "DOM elements"
+        ],
+        [
+          "5 of 2,442 formulas for one order",
+          "All: 1,200 × 2 + 42. Touched: total and flour of the product, sums in H, AQ and AR",
+          "Follow links"
+        ],
+        [
+          "136 kB for the whole sheet",
+          "Test data after gzip; 1.1 seconds on the slow line, 0.1 for 50 rows and the row order",
+          "First rows first, then the rest"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: a cell is known by its address",
+      "text": "With H214 as the key, a row inserted above it moves 990 rows, and about 8,900 cells need a new key. Worse, an edit on its way still says H214, now the new row, and the user orders 60 plum cakes. A service can rewrite the addresses (operational transformation, OT), with a rule for each pair of operation kinds."
+    }
+  ]
+}

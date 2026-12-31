@@ -1,0 +1,58 @@
+{
+  "id": "js-grid-steps-groups-and-spread",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "5a43b05001deddf35fcb0cb5636c4d69299dbd69e2e9727dd33bd01b85440d98",
+  "pageHash": "4f263efbe9b77da1ab0cf6cd0b4fa4911fe80eb37ba7b0efebad9e31d1f1474d",
+  "checksHash": "ecec8a2e84828608e31a43f0b6457a48f31819ec90f2b187610026aedb6d34dd",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 21,
+      "passedAllChecks": 21
+    },
+    "A4": {
+      "count": 19,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "The page promises 500 ms for each call, so the large tests need a clock. The first mat is small, and each next one is larger only while the time allows it, so a slow solution gets a message with its time and is not stopped from outside. Correct solutions that need up to two thirds of the limit passed all tests. No list of color names is ever complete; the test tries more than 100 of them. In the ring mat, two ways compete, and the juice comes at minutes 41 to 54.",
+    "A4": "The page promises 500 ms for each call, so the large tests need a clock. The first mat is small, and each next one is larger only while the time allows it, so a slow solution gets a message with its time and is not stopped from outside. Correct solutions that need up to two thirds of the limit passed all tests. No list of color names is ever complete; the test tries more than 100 of them. In the ring mat, two ways compete, and the juice comes at minutes 41 to 54.",
+    "C3": "The page promises 500 ms for each call, so the large tests need a clock. The first mat is small, and each next one is larger only while the time allows it, so a slow solution gets a message with its time and is not stopped from outside. Correct solutions that need up to two thirds of the limit passed all tests. No list of color names is ever complete; the test tries more than 100 of them. In the ring mat, two ways compete, and the juice comes at minutes 41 to 54.",
+    "C4": "The page promises 500 ms for each call, so the large tests need a clock. The first mat is small, and each next one is larger only while the time allows it, so a slow solution gets a message with its time and is not stopped from outside. Correct solutions that need up to two thirds of the limit passed all tests. No list of color names is ever complete; the test tries more than 100 of them. In the ring mat, two ways compete, and the juice comes at minutes 41 to 54."
+  }
+}
