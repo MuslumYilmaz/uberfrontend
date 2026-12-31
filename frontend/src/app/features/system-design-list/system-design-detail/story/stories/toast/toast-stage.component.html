@@ -1,0 +1,115 @@
+<canvas #back class="picture" aria-hidden="true"></canvas>
+
+<div #glass class="glass">
+  <div class="glass__bar" aria-hidden="true"><i></i><i></i><i></i><span>app.example.com/profile</span></div>
+
+  <div #form class="form" aria-hidden="true">
+    <b>Edit profile</b>
+    <svg viewBox="0 0 44 44">
+      <circle cx="22" cy="22" r="22" fill="#ffd9c7" />
+      <path d="M8 38c2-9 8-12 14-12s12 3 14 12a22 22 0 0 1-28 0z" fill="#1f9e94" />
+      <circle cx="22" cy="18" r="8" fill="#7a3f2c" />
+      <path d="M14.5 19a7.5 7 0 0 0 15 0c-3-1-4-3-4-5-2 3-6 5-11 5z" fill="#f3b48f" />
+    </svg>
+    Name
+    <span class="form__field">Ada</span>
+    <span #save class="form__save">Save</span>
+  </div>
+
+  @for (spot of spots(); track spot) {
+    <div #spotElement class="spot" aria-hidden="true"></div>
+  }
+
+  @for (card of cards(); track keyOf(card)) {
+    <div
+      #cardElement
+      class="toast"
+      [class.toast--wide]="card.persistent"
+      [class.toast--live]="card.live"
+      [attr.data-card]="keyOf(card)"
+      [attr.aria-hidden]="card.live ? null : 'true'"
+      [style.--tone]="card.tone"
+      (pointerenter)="use(card, 'hold')"
+      (pointerleave)="use(card, 'release')"
+      (focusin)="use(card, 'hold')"
+      (focusout)="use(card, 'release')">
+      <span class="toast__number">{{ card.n }}</span>
+      <span class="toast__message">
+        {{ card.text }}
+        @if (card.persistent && !card.answered) {
+          <small>Someone else edited it too.</small>
+        }
+      </span>
+      @if (!card.persistent) {
+        @if (card.live) {
+          <button type="button" class="toast__close" [attr.aria-label]="'Dismiss: ' + card.text" (click)="use(card, 'dismiss')">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
+          </button>
+        } @else {
+          <span class="toast__close">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
+          </span>
+        }
+        <span class="toast__time"></span>
+      } @else if (!card.answered) {
+        <span class="toast__actions">
+          <button type="button" (click)="use(card, 'review')">Review</button>
+          <button type="button" (click)="use(card, 'undo')">Undo</button>
+        </span>
+      }
+    </div>
+  }
+
+  <svg #pointer class="pointer" viewBox="0 0 26 30" aria-hidden="true">
+    <path d="M3 2v20l5.2-4.6 3.6 8.4 4-1.7-3.6-8.2H20z" fill="#fff" stroke="#2a1830" stroke-width="2" stroke-linejoin="round" />
+  </svg>
+</div>
+
+<canvas #front class="picture" aria-hidden="true"></canvas>
+
+<div class="labels" aria-hidden="true">
+  @for (label of labels(); track label.id) {
+    <div #labelElement [class]="'label label--' + label.kind" [textContent]="label.text"></div>
+  }
+</div>
+
+@if (!band()) {
+  <button #lever class="lever" type="button" aria-label="Press the lever: send a toast" [hidden]="!tryOut()" (click)="send()"></button>
+
+  <p class="spoken" aria-live="polite">
+    @for (toast of announced(); track toast.at) {
+      <span>{{ toast.text }}</span>
+    }
+  </p>
+}
+
+<ng-content />
+
+<ng-template #state>
+  <div #storeBox class="store" aria-hidden="true">
+    @for (row of storeRows(); track row.name) {
+      <div class="store__row">
+        <span class="store__name">{{ row.name }}</span>
+        <span class="store__toasts">
+          @for (toast of row.toasts; track $index) {
+            @if (toast) {
+              <span class="store__toast" [style.--tone]="toast.tone">{{ toast.n }}</span>
+            } @else {
+              <span class="store__free"></span>
+            }
+          }
+          @if (row.note) {
+            <span class="store__empty">{{ row.note }}</span>
+          }
+        </span>
+      </div>
+    }
+  </div>
+</ng-template>
+
+<ng-template #controls>
+  <p class="try-out">
+    <button #sendButton type="button" (click)="send()">Send a toast</button>
+    <button type="button" (click)="send(true)">Send one that waits</button>
+  </p>
+</ng-template>

@@ -56,9 +56,10 @@ import {
   SystemDesignRadioSection as RadioSection,
 } from '../../../core/models/system-design.model';
 import { CompanyPlanReturnLink, planReturnLink } from '../../../core/utils/company-plan-return.util';
-import { StoryOrigin, ToastStoryComponent } from './toast-story/toast-story.component';
-import { ToastStoryLinkComponent } from './toast-story/toast-story-link.component';
-import { StorySectionKey, hasStoryScene } from './toast-story/toast-story.sections';
+import { StoryLinkComponent } from './story/player/story-link.component';
+import { StoryComponent, StoryOrigin } from './story/player/story.component';
+import { storyOf } from './story/story-registry';
+import type { StorySection } from './story/story.model';
 
 type RelatedItem = {
   id: string;
@@ -103,8 +104,8 @@ const DEFAULT_DETAIL_GUIDE_SLUGS: readonly SystemDesignGuideSlug[] = [
         FaButtonComponent,
         FaDialogComponent,
         EditorialBylineComponent,
-        ToastStoryComponent,
-        ToastStoryLinkComponent,
+        StoryComponent,
+        StoryLinkComponent,
     ],
     templateUrl: './system-design-detail.component.html',
     styleUrls: ['./system-design-detail.component.css']
@@ -343,10 +344,16 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
     return match[2].trim();
   }
 
-  /** The toast guide also shows its answer as an animated story. The home-page preview stays short. */
-  readonly showToastStory = computed(() => !this.suppressSeo
-    && this.q()?.id === 'notification-toast-system' && this.contentLoadState() === 'ready');
-  private readonly toastStory = viewChild(ToastStoryComponent);
+  /**
+   * Some guides also show their answer as an animated story. The home-page preview stays short. This is a list, so the
+   * next guide gets a story component of its own.
+   */
+  readonly stories = computed(() => {
+    const id = this.q()?.id;
+    const entry = id && !this.suppressSeo && this.contentLoadState() === 'ready' ? storyOf(id) : null;
+    return entry ? [entry] : [];
+  });
+  private readonly story = viewChild(StoryComponent);
 
   /** Related system design questions based on shared tags (top 4). */
   relatedItems = computed<RelatedItem[]>(() => {
@@ -580,21 +587,22 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
     }).then(() => this.scrollToKey(first.key, true));
   }
 
-  storySection(key: string): StorySectionKey | null {
-    return this.showToastStory() && hasStoryScene(key) ? key : null;
+  /** The scene that shows a section of the answer. */
+  storySection(key: string): StorySection | null {
+    return this.stories()[0]?.sections.find((section) => section.key === key) ?? null;
   }
 
-  openStory(origin: StoryOrigin, section: StorySectionKey): void {
-    this.toastStory()?.open(origin, section);
+  openStory(origin: StoryOrigin, section: StorySection): void {
+    this.story()?.open(origin, section);
   }
 
-  trackStoryOpened(section: StorySectionKey | null): void {
+  trackStoryOpened(section: StorySection | null): void {
     const context = this.engagementContext();
     if (!context) return;
     this.analytics.track('system_design_story_opened', {
       ...context,
       source: section ? 'section' : 'band',
-      section_key: section,
+      section_key: section?.key ?? null,
     });
   }
 

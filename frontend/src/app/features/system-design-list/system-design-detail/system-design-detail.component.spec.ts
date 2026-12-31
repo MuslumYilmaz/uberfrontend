@@ -13,7 +13,8 @@ import { QuestionService } from '../../../core/services/question.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { SEO_SUPPRESS_TOKEN } from '../../../core/services/seo-context';
 import { SystemDesignDetailComponent } from './system-design-detail.component';
-import { ToastStoryComponent } from './toast-story/toast-story.component';
+import { StoryComponent } from './story/player/story.component';
+import { TOAST_ENTRY } from './story/stories/toast/toast-entry';
 
 describe('SystemDesignDetailComponent', () => {
   let bugReport: jasmine.SpyObj<BugReportService>;
@@ -1203,7 +1204,7 @@ describe('SystemDesignDetailComponent', () => {
 
   describe('animated story of the toast guide', () => {
     const waysIn = (host: HTMLElement) => Array.from(
-      host.querySelectorAll<HTMLElement>('[data-testid^="toast-story"]'),
+      host.querySelectorAll<HTMLElement>('[data-testid^="story"]'),
       (element) => element.dataset['testid'],
     );
 
@@ -1213,7 +1214,7 @@ describe('SystemDesignDetailComponent', () => {
       component.applyResolvedQuestion(toastRadioQuestion());
       fixture.detectChanges();
       expect(waysIn(fixture.nativeElement)).toEqual([
-        'toast-story', 'toast-story-open', 'toast-story-link-R', 'toast-story-link-A',
+        'story', 'story-open', 'story-link-R', 'story-link-A',
       ]);
 
       component.applyResolvedQuestion({ ...toastRadioQuestion(), id: 'dashboard-widgets-draggable-resizable' });
@@ -1244,14 +1245,14 @@ describe('SystemDesignDetailComponent', () => {
       const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
       (fixture.componentInstance as any).applyResolvedQuestion(toastRadioQuestion());
       fixture.detectChanges();
-      const story: ToastStoryComponent = fixture.debugElement.query(By.directive(ToastStoryComponent)).componentInstance;
+      const story: StoryComponent = fixture.debugElement.query(By.directive(StoryComponent)).componentInstance;
       const open = spyOn(story, 'open');
 
-      const link = fixture.nativeElement.querySelector('[data-testid="toast-story-link-A"]') as HTMLButtonElement;
+      const link = fixture.nativeElement.querySelector('[data-testid="story-link-A"]') as HTMLButtonElement;
       link.click();
-      expect(open).toHaveBeenCalledOnceWith(jasmine.objectContaining({ button: link }), 'A');
+      expect(open).toHaveBeenCalledOnceWith(jasmine.objectContaining({ button: link }), jasmine.objectContaining({ key: 'A' }));
 
-      story.opened.emit({ section: 'A' });
+      story.opened.emit({ section: TOAST_ENTRY.sections.find(({ key }) => key === 'A')! });
       story.opened.emit({ section: null });
       story.closed.emit({ furthestScene: 9 });
       expect(trackCalls('system_design_story_opened').map(([, params]) => params)).toEqual([

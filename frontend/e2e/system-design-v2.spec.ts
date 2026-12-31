@@ -146,10 +146,10 @@ async function openAllRadioSections(page: Page): Promise<void> {
 
 /** Opens the story of the toast guide from its small scene, and returns the place of the page behind it. */
 async function openToastStory(page: Page): Promise<number> {
-  const open = page.getByTestId('toast-story-open');
+  const open = page.getByTestId('story-open');
   await open.scrollIntoViewIfNeeded();
   await open.click();
-  await expect(page.getByTestId('toast-story-dialog')).toBeVisible();
+  await expect(page.getByTestId('story-dialog')).toBeVisible();
   return page.evaluate(() => window.scrollY);
 }
 
@@ -477,8 +477,8 @@ test.describe('System Design V2 acceptance', () => {
   test('the toast story opens over the guide, and Back, Escape and Forward keep the place of the page', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto(TOAST_PATH);
-    const story = page.getByTestId('toast-story-dialog');
-    const open = page.getByTestId('toast-story-open');
+    const story = page.getByTestId('story-dialog');
+    const open = page.getByTestId('story-open');
     const place = await openToastStory(page);
     expect(place).toBeGreaterThan(0);
     await expect(page).toHaveURL(new RegExp(`${TOAST_PATH}$`));
@@ -498,10 +498,10 @@ test.describe('System Design V2 acceptance', () => {
   test('a section of the toast guide plays its own scene, and the story leads on to the written answer', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto(TOAST_PATH);
-    const story = page.getByTestId('toast-story-dialog');
-    const link = page.getByTestId('toast-story-link-R');
+    const story = page.getByTestId('story-dialog');
+    const link = page.getByTestId('story-link-R');
     await link.click();
-    await expect(page.getByTestId('toast-story-place')).toHaveText('Scene 3 of 10');
+    await expect(page.getByTestId('story-place')).toHaveText('Scene 3 of 10');
     await page.keyboard.press('Escape');
     await expect(story).toBeHidden();
     await expect(link).toBeFocused();
@@ -520,7 +520,7 @@ test.describe('System Design V2 acceptance', () => {
       await page.setViewportSize(viewport);
       await page.goto(TOAST_PATH);
       await openToastStory(page);
-      const story = page.getByTestId('toast-story-dialog');
+      const story = page.getByTestId('story-dialog');
       await story.evaluate((dialog) => dialog.scrollTo(0, dialog.scrollHeight));
 
       const send = page.getByRole('button', { name: 'Send a toast', exact: true });
@@ -537,7 +537,7 @@ test.describe('System Design V2 acceptance', () => {
 
       const width = await story.evaluate((dialog) => [dialog.scrollWidth, dialog.clientWidth]);
       expect(width[0], 'the story must not scroll sideways').toBeLessThanOrEqual(width[1]);
-      await expectNoSeriousAxeViolations(page, '[data-testid="toast-story-dialog"]');
+      await expectNoSeriousAxeViolations(page, '[data-testid="story-dialog"]');
     });
   }
 

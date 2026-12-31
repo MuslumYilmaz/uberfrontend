@@ -1,0 +1,10 @@
+<button #button type="button" class="link" [attr.data-testid]="'story-link-' + section().key" (click)="watch.emit({ button, picture })">
+  <span #picture class="link__picture">
+    <img [src]="section().picture" alt="" width="240" height="150" loading="lazy" decoding="async" />
+    <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.3v11.4L11 7z" /></svg>
+  </span>
+  <span class="link__text">
+    <span class="link__action">See it happen</span>
+    <span class="link__title">{{ section().title }}</span>
+  </span>
+</button>
