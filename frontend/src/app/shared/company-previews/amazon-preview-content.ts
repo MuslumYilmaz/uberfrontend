@@ -361,7 +361,7 @@ export const AMAZON_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Free public practice',
     title: 'Free practice for the skills Amazon\'s rounds draw on',
     intro:
-      'Free tasks for what the rounds and Amazon\'s own page ask for: the page names a type-ahead widget and infinite scrolling among its example design prompts. Candidates report versions of both, and of a to-do list, in the questions above; the other tasks build skills the rounds draw on.',
+      'Free tasks for what the rounds and Amazon\'s own page ask for: the page names a type-ahead widget and infinite scrolling among its example design prompts. Candidates report versions of the first four in the questions above; the last two build skills the rounds draw on.',
     items: [
       { label: 'Autocomplete search bar', description: 'A type-ahead widget, one of the example prompts on Amazon\'s FEE page.', path: '/react/coding/react-autocomplete-search-starter' },
       { label: 'Design an infinite scrolling list', description: 'Infinite scrolling, another FEE page example, as a free design case.', path: '/system-design/infinite-scroll-list' },

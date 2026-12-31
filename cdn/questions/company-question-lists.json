@@ -2679,6 +2679,74 @@
             "access": "free"
           },
           "answerGuide": null
+        },
+        {
+          "id": "floating-windows-from-an-image",
+          "round": "New graduate first round",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "audience": "early-career",
+          "practice": {
+            "route": "/react/coding/react-modal-tooltip-portal",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "nested-comments",
+          "round": "New graduate final stage",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "audience": "early-career",
+          "practice": {
+            "route": "/javascript/coding/js-build-tree-from-flat-list",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "let-versus-var-output",
+          "round": "New graduate final stage",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "centring-an-element-in-a-layout",
+          "round": "New graduate final stage",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/css/coding/css-center-div-unknown-size",
+            "access": "free"
+          },
+          "answerGuide": null
         }
       ]
     },

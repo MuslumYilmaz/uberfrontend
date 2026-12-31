@@ -9099,6 +9099,54 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [AMAZON_BULK_17],
         practice: { label: 'Merge two sorted lists and reverse in groups of k', path: '/javascript/coding/js-linked-list-merge-and-reverse' },
       },
+      // The 2026 AWS new-graduate loop, listed 2026-12-31. Its shopping search bar is in the typeahead row above. The
+      // account gives neither the let and var snippet nor the drawn layout, so those two rows are open.
+      {
+        id: 'floating-windows-from-an-image',
+        round: 'New graduate first round',
+        kind: 'UI build',
+        topic: 'Floating windows from an image',
+        question:
+          'Rebuild a page from an image and make it work: three numbered buttons, each opening its own floating window with data from a request, and every window can be closed. Buttons, windows and content had to match the image. The editor had no suggestions, and looking things up was not allowed.',
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Dialog and tooltips through portals (React)', path: '/react/coding/react-modal-tooltip-portal' },
+        audience: 'early-career',
+      },
+      {
+        id: 'nested-comments',
+        round: 'New graduate final stage',
+        kind: 'Practical coding',
+        topic: 'Nested comments',
+        question:
+          'The backend sends a flat array of comments, each with its id, the id of its parent and its text, nested over several levels. Print all of them as a hierarchy. The candidate had about 30 minutes, built an n-ary tree that worked, and later thought a hash map might have been better.',
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
+        audience: 'early-career',
+      },
+      {
+        id: 'let-versus-var-output',
+        round: 'New graduate final stage',
+        kind: 'JavaScript',
+        topic: 'let versus var output',
+        question: 'Say what a short snippet prints. The answer turned on the difference between let and var.',
+        promptNotShared: true,
+        open: true,
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'var, let and const: scope, hoisting and loops', path: '/javascript/trivia/js-block-scoped-or-function-scoped' },
+        audience: 'early-career',
+      },
+      {
+        id: 'centring-an-element-in-a-layout',
+        round: 'New graduate final stage',
+        kind: 'Web fundamentals',
+        topic: 'Centring one element',
+        question: 'The interviewer drew a layout in plain text characters and asked how to centre one element in it.',
+        promptNotShared: true,
+        open: true,
+        sources: [AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Center a div when its size is unknown', path: '/css/coding/css-center-div-unknown-size' },
+        audience: 'early-career',
+      },
     ],
     // Left out: "Tell me about a time you went about the status quo?" (Seattle, 2019), whose wording is unclear, and
     // questions from replies whose author cannot be confirmed as the poster. Amazon's own example questions stay in the
