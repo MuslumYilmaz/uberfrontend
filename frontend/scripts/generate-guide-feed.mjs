@@ -35,6 +35,9 @@ export const GUIDES = [
   ['/guides/system-design-blueprint/evaluation', 'System design interviews'],
 ];
 
+/** The cover that generate-guide-covers.mjs draws for a guide. */
+export const coverPath = (route) => `assets/images/guide-covers/${route.replace('/guides/', '').replaceAll('/', '-')}.jpg`;
+
 const words = (value) => new Set(value.split(' '));
 const BLOCK_TAGS = words('address article aside blockquote dd details div dl dt figcaption figure footer h1 h2 h3 h4 h5 h6 header hr li main ol p pre section summary table ul');
 const DROPPED_TAGS = words('app-editorial-byline audio button canvas form iframe input nav noscript script select style svg template textarea video');
@@ -288,7 +291,7 @@ const cdata = (html) => `<![CDATA[${html.replace(/\]\]>/g, ']]]]><![CDATA[>')}]]
 export function buildGuideFeed(items) {
   if (!items.length) throw new Error(`Refusing to write an empty feed: ${FEED_NAME}`);
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">',
     '  <channel>', `    <title>${BRAND}</title>`, `    <link>${SITE}/</link>`, `    <description>${escapeXml(DESCRIPTION)}</description>`,
     '    <language>en</language>', `    <lastBuildDate>${new Date(Math.max(...items.map((item) => item.updated))).toUTCString()}</lastBuildDate>`,
     `    <atom:link rel="self" type="application/rss+xml" href="${SITE}/${FEED_NAME}"/>`,
@@ -298,7 +301,7 @@ export function buildGuideFeed(items) {
     lines.push('    <item>', `      <title>${escapeXml(item.title)}</title>`, `      <link>${escapeXml(item.url)}</link>`,
       `      <guid isPermaLink="true">${escapeXml(item.url)}</guid>`, `      <dc:creator>${BRAND}</dc:creator>`,
       `      <pubDate>${new Date(item.published).toUTCString()}</pubDate>`, `      <category>${escapeXml(item.category)}</category>`,
-      `      <description>${escapeXml(item.description)}</description>`,
+      `      <description>${escapeXml(item.description)}</description>`, `      <media:content url="${SITE}/${item.cover}" medium="image"/>`,
       `      <content:encoded>${cdata(`${item.html}\n${source}`)}</content:encoded>`, '    </item>');
   }
   lines.push('  </channel>', '</rss>');
@@ -313,7 +316,11 @@ export function generateGuideFeed(buildDir = path.resolve(process.env.SEO_BUILD_
     const file = pageFile(url.pathname);
     return fs.existsSync(file) && PREMIUM_PAGE.test(fs.readFileSync(file, 'utf8'));
   };
-  const items = GUIDES.map(([route, category]) => ({ category, ...readGuidePage(fs.readFileSync(pageFile(route), 'utf8'), route, isPremium) }));
+  const items = GUIDES.map(([route, category]) => {
+    const cover = coverPath(route);
+    if (!fs.existsSync(path.join(buildDir, cover))) throw new Error(`${route}: no cover at ${cover}, draw it with scripts/generate-guide-covers.mjs.`);
+    return { category, cover, ...readGuidePage(fs.readFileSync(pageFile(route), 'utf8'), route, isPremium) };
+  });
   fs.writeFileSync(path.join(buildDir, FEED_NAME), buildGuideFeed(items));
   console.log(`[guide-feed] generated: ${FEED_NAME} ${items.length} guides, ${items.reduce((sum, item) => sum + item.words, 0)} words`);
 }

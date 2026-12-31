@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { FEED_NAME, GUIDES, buildGuideFeed, generateGuideFeed, readGuidePage } from './generate-guide-feed.mjs';
+import { FEED_NAME, GUIDES, buildGuideFeed, coverPath, generateGuideFeed, readGuidePage } from './generate-guide-feed.mjs';
 
 const ROUTE = '/guides/interview-blueprint/intro';
 const PAGE = `https://frontendatlas.com${ROUTE}`;
@@ -83,8 +83,8 @@ test('a page that cannot be republished in full stops the build', () => {
   assert.throws(read('<p>Too short.</p>', { filler: '' }), /only 2 words/);
 });
 
-test('the feed carries the full text, honest dates and no build time', () => {
-  const guide = { ...readGuidePage(guidePage('<p>A & B</p>'), ROUTE), category: 'Interview preparation' };
+test('the feed carries the full text, a cover, honest dates and no build time', () => {
+  const guide = { ...readGuidePage(guidePage('<p>A & B</p>'), ROUTE), category: 'Interview preparation', cover: coverPath(ROUTE) };
   const other = { ...guide, url: `${PAGE}-2`, title: 'Q&A <basics>', updated: Date.parse('2026-12-28'), html: '<p>x]]>y</p>' };
   const xml = buildGuideFeed([guide, other]);
   assert.equal(guide.title, 'Interview guide');
@@ -93,6 +93,7 @@ test('the feed carries the full text, honest dates and no build time', () => {
   assert.match(xml, /<pubDate>Sat, 30 Aug 2025 00:00:00 GMT<\/pubDate>/);
   assert.match(xml, /<lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT<\/lastBuildDate>/);
   assert.match(xml, /<title>Q&amp;A &lt;basics&gt;<\/title>/);
+  assert.ok(xml.includes('<media:content url="https://frontendatlas.com/assets/images/guide-covers/interview-blueprint-intro.jpg" medium="image"/>'));
   assert.ok(xml.includes(`<content:encoded><![CDATA[<p>A &amp; B</p>\n${FILLER}\n<p><em>This guide was first published on <a href="${PAGE}">FrontendAtlas</a>.</em></p>]]></content:encoded>`));
   assert.ok(xml.includes('<p>x]]]]><![CDATA[>y</p>'));
   assert.equal(buildGuideFeed([guide, other]), xml);
@@ -110,11 +111,24 @@ test('the generator reads the build and asks each linked page whether it is Prem
   write('/open', '<script type="application/ld+json">{"isAccessibleForFree":true}</script>');
   const links = `<p><a href="/locked?view=1">Locked</a> <a href="https://frontendatlas.com/locked">twice</a>, <a href="/open?view=1#part">open</a>,
     <a href="https://web.dev/locked">elsewhere</a></p>`;
-  for (const [route] of GUIDES) write(route, guidePage(links, { canonical: `https://frontendatlas.com${route}` }));
+  fs.mkdirSync(path.join(buildDir, path.dirname(coverPath(ROUTE))), { recursive: true });
+  for (const [route] of GUIDES) {
+    write(route, guidePage(links, { canonical: `https://frontendatlas.com${route}` }));
+    fs.writeFileSync(path.join(buildDir, coverPath(route)), '');
+  }
   generateGuideFeed(buildDir);
   const xml = fs.readFileSync(path.join(buildDir, FEED_NAME), 'utf8');
   const line = '<p>Locked twice, <a href="https://frontendatlas.com/open?view=1#part">open</a>, <a href="https://web.dev/locked">elsewhere</a></p>';
   assert.equal(xml.split(line).length - 1, GUIDES.length);
+  for (const [route] of GUIDES) assert.equal(xml.split(`/${coverPath(route)}"`).length - 1, 1);
+
+  fs.rmSync(path.join(buildDir, coverPath(ROUTE)));
+  assert.throws(() => generateGuideFeed(buildDir), /interview-blueprint\/intro: no cover/);
+});
+
+test('every guide in the feed has a cover of its own', () => {
+  const covers = fs.readdirSync(new URL(`../src/${path.dirname(coverPath(ROUTE))}/`, import.meta.url)).filter((name) => name.endsWith('.jpg'));
+  assert.deepEqual(covers.sort(), GUIDES.map(([route]) => path.basename(coverPath(route))).sort());
 });
 
 test('the feed repeats whole pages, so search engines are told not to index it', () => {
