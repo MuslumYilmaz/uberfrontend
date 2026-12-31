@@ -24059,7 +24059,7 @@
       "variants": [
         {
           "id": "main",
-          "title": "UI and frontend engineers, 2022 to 2025",
+          "title": "UI and frontend engineers, 2022 to 2026",
           "reported": {
             "levels": [
               "junior",
@@ -24068,8 +24068,8 @@
             ],
             "who": "IC2 to senior candidates"
           },
-          "sourceCount": 8,
-          "newestReport": "2025-11",
+          "sourceCount": 10,
+          "newestReport": "2026-10",
           "rounds": [
             {
               "id": "screening-call",
@@ -24118,10 +24118,10 @@
                 },
                 {
                   "label": "LeetCode",
-                  "date": "2023-09"
+                  "date": "2025-02"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 2
             },
             {
               "id": "second-technical-round",
@@ -24137,19 +24137,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate (curated)",
+                  "date": "2026-10"
+                },
+                {
                   "label": "Blind (plan)",
                   "date": "2025-11"
                 },
                 {
                   "label": "Medium",
                   "date": "2025-09"
-                },
-                {
-                  "label": "LeetCode",
-                  "date": "2025-03"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 3
             },
             {
               "id": "design-or-machine-coding",
@@ -24165,6 +24165,10 @@
                 "js"
               ],
               "sources": [
+                {
+                  "label": "Candidate (curated)",
+                  "date": "2026-10"
+                },
                 {
                   "label": "Taro (approx.)",
                   "date": "2024-02"
@@ -24189,19 +24193,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate (curated)",
+                  "date": "2026-10"
+                },
+                {
                   "label": "Blind (plan)",
                   "date": "2025-11"
                 },
                 {
                   "label": "Medium",
                   "date": "2025-09"
-                },
-                {
-                  "label": "LeetCode",
-                  "date": "2025-06"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 5
             }
           ],
           "tasks": [

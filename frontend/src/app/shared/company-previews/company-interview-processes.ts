@@ -17245,13 +17245,13 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   servicenow: {
     summary:
-      'ServiceNow\'s How we hire page says interview rounds vary by position and may include a technical coding assessment or a presentation. Accounts from 2022 to 2025, two placed in Hyderabad by Taro and one in Amsterdam, describe a short screening call, two technical rounds of JavaScript, algorithm problems or design, a design or machine-coding round in some loops, and a hiring manager round.',
+      'ServiceNow\'s How we hire page says interview rounds vary by position and may include a technical coding assessment or a presentation. Accounts from 2022 to 2026, two placed in Hyderabad by Taro, one in Amsterdam and one in San Diego, describe a short screening call, two or more technical rounds of JavaScript, algorithm problems or design, a design or machine-coding round in some loops, and a hiring manager round.',
     caveat:
-      'The table follows the accounts from India, Amsterdam or no stated place. Two Santa Clara accounts from 2023 and 2024 are not in it: a recruiter call, a HackerRank screen and three technical rounds in one, a recruiter screen and one-hour algorithm interviews in the other; their questions are in the list without a round. Most accounts met the hiring manager after the technical rounds, while a 2022 Amsterdam loop and a 2025 plan put that round first, and one 2025 account ended with a general talk with a director.',
+      'The table follows the accounts from India, Amsterdam, San Diego or no stated place. Two Santa Clara accounts from 2023 and 2024 are not in it: a recruiter call, a HackerRank screen and three technical rounds in one, a recruiter screen and one-hour algorithm interviews in the other; their questions are in the list without a round. Most accounts met the hiring manager after the technical rounds, while a 2022 Amsterdam loop and a 2025 plan put that round first, and one 2025 account ended with a general talk with a director. The October 2026 loop, from San Diego, was edited by the prep site that published it.',
     checkedAt: '2026-11-13',
     variants: [
       {
-        title: 'UI and frontend engineers, 2022 to 2025',
+        title: 'UI and frontend engineers, 2022 to 2026',
         stages: [
           {
             stage: 'Screening call',
@@ -17263,35 +17263,35 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'JavaScript fundamentals',
             format:
-              'JavaScript questions and one to three coding problems, an hour long in a 2023 account. That account added HTML and CSS questions, and a 2025 account named the round JavaScript and React fundamentals.',
+              'JavaScript questions and one to three coding problems, an hour long in a 2023 account. That account added HTML and CSS questions, and a 2025 account named the round JavaScript and React fundamentals. A 2025 post from Hyderabad covers the round twice, each time with two algorithm problems, beside JavaScript questions in one and a small React build in the other; both ended in a rejection.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_LC_HYDERABAD_2025],
             // The closures task practises a locked row; this free polyfill has the shape of the open map row.
             practice: { label: 'Implement arrayForEach', path: '/javascript/coding/js-array-foreach' },
           },
           {
             stage: 'Second technical round',
             format:
-              'A harder JavaScript round or an hour of algorithm problems, three of them in a 2023 account. A 2025 account had high- and low-level design here, on the same day as the first round, and a 2025 plan lists a 90-minute panel on algorithms and system design.',
+              'A harder JavaScript round or an hour of algorithm problems, three of them in a 2023 account. A 2025 account had high- and low-level design here, on the same day as the first round, and a 2025 plan lists a 90-minute panel on algorithms and system design. In an October 2026 loop the first two of four rounds were one coding problem each, scheduled for 45 minutes.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN8],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN8, SERVICENOW_PRACHUB_SENIOR_2026],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
             stage: 'Design or machine coding',
             format:
-              'A small web app to design and build in plain JavaScript, or a coding problem and a UI to build. The 2024 account offered React, Angular or plain JavaScript, HTML and CSS for the build, and its interviewer helped when the candidate was stuck.',
+              'A small web app to design and build in plain JavaScript, or a coding problem and a UI to build. The 2024 account offered React, Angular or plain JavaScript, HTML and CSS for the build, and its interviewer helped when the candidate was stuck. The frontend round of an October 2026 loop had short JavaScript and CSS tasks instead of a build.',
             appliesTo: 'Some loops',
-            sources: [SERVICENOW_SN4, SERVICENOW_SN5],
+            sources: [SERVICENOW_SN4, SERVICENOW_SN5, SERVICENOW_PRACHUB_SENIOR_2026],
             // The todo list practises a locked row, so the open link is a general list build.
             practice: { label: 'React list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
           },
           {
             stage: 'Hiring manager',
             format:
-              'The hiring manager\'s round: JavaScript questions, a coding or design task, behavioural questions, or a mix of them. It was short in a 2025 account and an hour in a 2023 one; a 2022 Amsterdam round was competency-based, on behaviour and past projects, and a 2025 plan put a 45-minute behavioural and code-along round with the hiring manager first.',
+              'The hiring manager\'s round: JavaScript questions, a coding or design task, behavioural questions, or a mix of them. It was short in a 2025 account and an hour in a 2023 one; a 2022 Amsterdam round was competency-based, on behaviour and past projects, and a 2025 plan put a 45-minute behavioural and code-along round with the hiring manager first. An October 2026 loop closed with it, on past projects and the candidate\'s part in them.',
             appliesTo: SERVICENOW_ROLE,
-            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN10, SERVICENOW_HM_IC2_2025, SERVICENOW_SN8],
+            sources: [SERVICENOW_SN1, SERVICENOW_SN2, SERVICENOW_SN3, SERVICENOW_SN4, SERVICENOW_SN10, SERVICENOW_HM_IC2_2025, SERVICENOW_SN8, SERVICENOW_PRACHUB_SENIOR_2026],
             // Map versus Object practises a locked row, so the open link is the behavioural guide.
             practice: { label: 'Crafting STAR stories', path: '/guides/behavioral/stories' },
           },

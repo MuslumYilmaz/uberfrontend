@@ -3,9 +3,10 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 /**
  * ServiceNow frontend interview guide. The reported questions live with the process table
  * (company-interview-processes.ts); the four prompts here are the answer guides of the polyfill, closure and output,
- * virtual DOM and Map rows. The questions come from candidates' posts on LeetCode Discuss, Medium, Blind and Taro
- * (2021 to 2025) and a ServiceNow-badged engineer's Blind reply about their own interviews; the Taro and Blind pages
- * were re-read on 2026-11-13, the LeetCode and Medium bodies come from the research sessions of October 2026. A 2026
+ * virtual DOM and Map rows. The questions come from candidates' posts on LeetCode Discuss, Medium, Blind, Taro,
+ * LinkedIn and two prep sites (2021 to 2026) and a ServiceNow-badged engineer's Blind reply about their own interviews;
+ * the Taro and Blind pages were re-read on 2026-11-13, the October 2026 loop and the Hyderabad LeetCode post on
+ * 2026-12-31, and the other LeetCode and Medium bodies come from the research sessions of October 2026. A 2026
  * LeetCode post known only from search summaries is left out. Nothing here is a leaked, confirmed or official
  * ServiceNow question.
  */
@@ -35,7 +36,7 @@ export const SERVICENOW_PREVIEW_DESCRIPTION =
   'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and {#questions} reported questions.';
 export const SERVICENOW_PREVIEW_CANONICAL_PATH = '/companies/servicenow/preview';
 export const SERVICENOW_PREVIEW_TRUST_NOTE =
-  'Candidates posted these accounts on LeetCode Discuss, Medium, Blind and Taro between 2021 and 2025, and one comes from a ServiceNow engineer looking back on their own interviews. Each is retold in our words; ServiceNow has not confirmed any of them, and every answer guide here is FrontendAtlas\'s own. Ask your recruiter which team and which rounds you will get.';
+  'Candidates posted these accounts on LeetCode Discuss, Medium, Blind, Taro, LinkedIn and two prep sites between 2021 and 2026, and one comes from a ServiceNow engineer looking back on their own interviews. Each is retold in our words; ServiceNow has not confirmed any of them, and every answer guide here is FrontendAtlas\'s own. Ask your recruiter which team and which rounds you will get.';
 
 export const SERVICENOW_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'servicenow',
@@ -48,24 +49,24 @@ export const SERVICENOW_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public ServiceNow prep guide',
     subtitle:
-      'ServiceNow frontend accounts from 2022 to 2025 describe a short screening call, two technical rounds of JavaScript, algorithm problems or design, a design or machine-coding round in some loops, and a hiring manager round. The {questions} questions under the table come from those accounts and a few others; the first, a polyfill of the array map method, is open to everyone.',
+      'Prepare two things for a ServiceNow frontend loop: JavaScript without a framework, and algorithm problems against a clock. Accounts from 2022 to 2026 describe a short screening call, two or more technical rounds, a design or machine-coding round in some loops, and a hiring manager round. The {questions} questions under the table come from those accounts and a few others; the first, a polyfill of the array map method, is open to everyone.',
     caveat:
-      'Rounds depend on the team, a ServiceNow engineer wrote on Blind in 2022, and there is no question bank. Two Santa Clara loops moved from a recruiter call to coding rounds, only algorithms in the 2024 one, and a 2025 plan put the hiring manager before the technical rounds.',
-    chips: ['{#questions} reported questions', '{#reports} public reports, 2021–2025', 'Full practice set requires Premium'],
+      'Rounds depend on the team, a ServiceNow engineer wrote on Blind in 2022, and there is no question bank. Two of the three United States loops were heavy on algorithms: a 2024 Santa Clara loop asked nothing else, and an October 2026 San Diego loop gave them two of its four rounds. That last account, the only one that ends in an accepted offer, was edited by the prep site that published it.',
+    chips: ['{#questions} reported questions', '{#reports} public reports, 2021–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
     kicker: 'Study priorities',
     title: 'What the ServiceNow rounds test: the language itself, then problems against a clock',
     paragraphs: [
       'Many ServiceNow rounds test the language itself rather than a framework. The open question, the array map method without the built-in, came in the first technical round of a 2025 loop, after a screening call, with closures, promises and console output; the same candidate\'s second technical round went deeper into closures and polyfills, and the hiring manager round mixed JavaScript concepts with discussion. A ServiceNow-badged engineer on Blind gave the reason in 2021: the company has its own framework, so the fundamentals count for more than React or Angular.',
-      'Algorithms are the other half: three problems with output questions in a 2025 first round, three problems in a 2023 second round, and nothing else in a 2024 Santa Clara loop. The hardest problem a ServiceNow-badged reply had seen was a LeetCode medium, usually on strings or stacks. Hiring managers asked for code as well as talk: sample JSON turned into a given output in 2022, a mixed array deep-flattened and grouped by type in 2025, and a voting poll with percentage charts in a 2025 loop, where the candidate lost ten to fifteen minutes to an error and showed the results as numbers. Get the logic working before the presentation.',
+      'Algorithms are the other half: three problems with output questions in a 2025 first round, three problems in a 2023 second round, the first two of four rounds in an October 2026 loop, and nothing else in a 2024 Santa Clara loop. The hardest problem a ServiceNow-badged reply had seen was a LeetCode medium, usually on strings or stacks. Hiring managers asked for code as well as talk: sample JSON turned into a given output in 2022, a mixed array deep-flattened and grouped by type in 2025, and a voting poll with percentage charts in a 2025 loop, where the candidate lost ten to fifteen minutes to an error and showed the results as numbers. Get the logic working before the presentation. The October 2026 manager kept to past projects, which had also opened each round before.',
     ],
   },
   sourceBoundary: {
     kicker: 'Source boundary · checked November 2026',
     title: 'Where these ServiceNow accounts come from, and what they cannot settle',
     paragraphs: [
-      'The accounts are candidates\' own posts from 2021 to 2025 on LeetCode Discuss, Medium, Blind and Taro, with replies from ServiceNow-badged engineers on four Blind threads. Most are for UI or frontend roles from IC2 to senior. Taro places two in Hyderabad and two in Santa Clara and dates each to the first of a month, one Blind thread comes from Amsterdam, and the rest give no place.',
+      'The accounts are candidates\' own posts from 2021 to 2026 on LeetCode Discuss, Medium, Blind, Taro, LinkedIn and two prep sites, one of which edited the October 2026 account, with replies from ServiceNow-badged engineers on four Blind threads. Most are for UI or frontend roles from IC2 to senior. Taro places two in Hyderabad and two in Santa Clara and dates each to the first of a month. A LeetCode post comes from Hyderabad too, the October 2026 loop from San Diego and one Blind thread from Amsterdam, and the rest give no place.',
       'They show which kinds of rounds came up and part of what was asked. They cannot fix the order: most accounts met the hiring manager after the technical rounds, while a 2022 Amsterdam loop and a 2025 plan put that round first. Nor can they say how your team interviews; a ServiceNow engineer on a 2022 thread says it depends on the team and that there is no question bank. Ask the recruiter which team you are joining, whether it is a platform or an applications team, how many technical rounds there are and which editor you will use.',
     ],
   },
@@ -212,11 +213,11 @@ export const SERVICENOW_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     days: [
       { day: 'Day 1', focus: 'The open question: write the array map method without the built-in, then test it against holes, a this argument and a callback that is not a function.', artifact: 'A map polyfill and the tests that pin its contract.' },
       { day: 'Day 2', focus: 'Spoken JavaScript: an hour of core language questions answered aloud, each with a two-line example, the way several first technical rounds ran.', artifact: 'Twelve recorded answers, replayed once for gaps.' },
-      { day: 'Day 3', focus: 'Algorithm hour: three problems in sixty minutes, the load of a whole round in a 2023 account; a 2025 first round also set three, beside output questions.', artifact: 'Three solutions with their complexity and the inputs you tested.' },
+      { day: 'Day 3', focus: 'Algorithm hour: three problems in sixty minutes, the load of a whole round in a 2023 account; a 2025 first round also set three, beside output questions. An October 2026 loop set one problem per 45-minute round and asked for time and space complexity in the first, so say both aloud.', artifact: 'Three solutions with their complexity and the inputs you tested.' },
       { day: 'Day 4', focus: 'Deeper JavaScript: a second hour on the language in which you write the code instead of describing it, and defend each choice when pushed.', artifact: 'Five functions written against a timer, each with a note on what could break it.' },
       { day: 'Day 5', focus: 'Design and build: sketch the data model and components of a small feature, then build its core logic before any styling, as the design rounds of a 2022 and a 2025 account asked.', artifact: 'One small feature, designed on a page and working in plain JavaScript.' },
       { day: 'Day 6', focus: 'Machine coding: build one small screen twice, in plain JavaScript and in React or Angular, since a 2024 round let the candidate choose.', artifact: 'Two versions of one screen and a note on what the framework saved you.' },
-      { day: 'Day 7', focus: 'Hiring manager and mock loop: why ServiceNow and why you are leaving, a past project in depth, then a coding round and a JavaScript round back to back.', artifact: 'Your questions for the recruiter: the team, platform or applications, how many technical rounds and which editor.' },
+      { day: 'Day 7', focus: 'Hiring manager and mock loop: why ServiceNow and why you are leaving, two past projects told in the STAR shape, then a coding round and a JavaScript round back to back. Each round of an October 2026 loop opened with past projects, so start both mock rounds with one.', artifact: 'Your questions for the recruiter: the team, platform or applications, how many technical rounds and which editor.' },
     ],
   },
   faqs: {
@@ -226,27 +227,27 @@ export const SERVICENOW_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these the real ServiceNow questions?',
         answer:
-          'They are what candidates reported on LeetCode Discuss, Medium, Blind and Taro from 2021 to 2025, plus one ServiceNow engineer\'s memory of their own interviews, retold in our words; ServiceNow has confirmed none of them. A ServiceNow-badged commenter on a 2022 Blind thread says the questions depend on the team and that there is no question bank.',
+          'They are what candidates reported on LeetCode Discuss, Medium, Blind, Taro, LinkedIn and two prep sites from 2021 to 2026, plus one ServiceNow engineer\'s memory of their own interviews, retold in our words; ServiceNow has confirmed none of them. A ServiceNow-badged commenter on a 2022 Blind thread says the questions depend on the team and that there is no question bank.',
       },
       {
         question: 'Should I prepare React or Angular?',
         answer:
-          'Plain JavaScript first. A ServiceNow-badged reply from 2021 says the company has its own framework, so knowing the fundamentals matters more than React or Angular, and a 2025 reply guesses that the user-experience team mostly uses AngularJS. A 2024 Hyderabad machine-coding round let the candidate choose React, Angular or plain JavaScript, and a 2024 Santa Clara candidate for a front-end role was asked no React or JavaScript questions at all.',
+          'Plain JavaScript first. A ServiceNow-badged reply from 2021 says the company has its own framework, so knowing the fundamentals matters more than React or Angular, and a 2025 reply guesses that the user-experience team mostly uses AngularJS. A 2024 Hyderabad machine-coding round let the candidate choose React, Angular or plain JavaScript, and a 2024 Santa Clara candidate for a front-end role was asked no React or JavaScript questions at all. The frontend round of an October 2026 loop covered JavaScript and CSS, and the account names no framework.',
       },
       {
         question: 'How hard are the algorithm questions?',
         answer:
-          'Mostly LeetCode medium where a level is given, though a 2025 first round included a problem that LeetCode rates hard. A ServiceNow engineer\'s reply from 2021 describes LeetCode mediums that are still real-world problems, and a 2025 reply calls a medium the hardest it has seen, usually on strings or stacks. Some rounds pack three problems into an hour, and a 2024 Santa Clara loop asked nothing but algorithms.',
+          'Mostly LeetCode medium where a level is given, though a 2025 first round included a problem that LeetCode rates hard. A ServiceNow engineer\'s reply from 2021 describes LeetCode mediums that are still real-world problems, and a 2025 reply calls a medium the hardest it has seen, usually on strings or stacks. Some rounds pack three problems into an hour, an October 2026 loop set one per 45-minute round, starting with the Valid Parentheses task linked below, and a 2024 Santa Clara loop asked nothing but algorithms.',
       },
       {
         question: 'Is there a system design round?',
         answer:
-          'In some loops. A 2025 IC2 loop had high- and low-level design in its second round and a design problem to build with the hiring manager, a 2025 plan lists a 90-minute panel on algorithms and system design, and a ServiceNow engineer\'s reply from 2021 mentions a round on UI design and data flow. The 2025 UI loop on Medium and a 2024 Santa Clara loop had no design round.',
+          'In some loops. A 2025 IC2 loop had high- and low-level design in its second round and a design problem to build with the hiring manager, a 2025 plan lists a 90-minute panel on algorithms and system design, and a ServiceNow engineer\'s reply from 2021 mentions a round on UI design and data flow. The 2025 UI loop on Medium, a 2024 Santa Clara loop and the four rounds of an October 2026 loop had no design round.',
       },
       {
         question: 'Which coding environment should I expect?',
         answer:
-          'A 2023 Santa Clara loop began its technical part with a HackerRank screen, and a commenter on a 2022 Amsterdam thread says ServiceNow uses HackerRank for technical interviews. The other accounts do not name the editor, so ask your recruiter.',
+          'A 2023 Santa Clara loop began its technical part with a HackerRank screen, and a commenter on a 2022 Amsterdam thread says ServiceNow uses HackerRank for technical interviews. An October 2026 loop ran on Zoom without naming the editor, and the other accounts do not name it either, so ask your recruiter.',
       },
     ],
   },
@@ -254,11 +255,11 @@ export const SERVICENOW_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Free public practice',
     title: 'Free drills for a JavaScript-first loop',
     intro:
-      'Free FrontendAtlas tasks for the formats the ServiceNow accounts describe: a polyfill like the open question, the this binding it relies on, a stack problem, a list screen, an algorithm plan and a story structure. None is a reported question.',
+      'Free FrontendAtlas tasks for the formats the ServiceNow accounts describe: a polyfill like the open question, the this binding it relies on, a stack problem, a list screen, an algorithm plan and a story structure. Valid Parentheses, the stack problem, was the first round of an October 2026 loop; the others are not reported questions.',
     items: [
       { label: 'Implement arrayForEach', description: 'A free polyfill in the shape of the open question, with thisArg and sparse arrays.', path: '/javascript/coding/js-array-foreach' },
       { label: 'What this refers to in a callback', description: 'The binding a polyfill has to pass on to its callback.', path: '/javascript/trivia/js-this-keyword' },
-      { label: 'Valid Parentheses', description: 'A stack problem, the kind a ServiceNow-badged Blind reply names.', path: '/javascript/coding/js-valid-parentheses' },
+      { label: 'Valid Parentheses', description: 'The first problem of an October 2026 loop, and the kind a ServiceNow-badged Blind reply names.', path: '/javascript/coding/js-valid-parentheses' },
       { label: 'Data structures and algorithms for frontend interviews', description: 'A plan for rounds that hold three problems in an hour.', path: '/guides/interview-blueprint/dsa-for-fe' },
       { label: 'A list with loading, error and empty states', description: 'An hour-sized React build for the machine-coding round.', path: '/react/coding/react-fetch-list-states' },
       { label: 'STAR stories for the hiring manager', description: 'A structure for the behavioural part and the question on why ServiceNow.', path: '/guides/behavioral/stories' },

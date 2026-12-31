@@ -2259,7 +2259,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     variants: [
       {
         id: 'main',
-        title: 'UI and frontend engineers, 2022 to 2025',
+        title: 'UI and frontend engineers, 2022 to 2026',
         reported: { levels: ['junior', 'mid', 'senior'], who: 'IC2 to senior candidates' },
         // No notes: the first sentence of each format is short and names no reported question.
         rounds: [
