@@ -98,6 +98,12 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'One full round is React live coding.',
   },
+  'de-shaw': {
+    framework: 'react',
+    mixed: true,
+    aliases: ['DE Shaw', 'D E Shaw', 'D.E. Shaw'],
+    evidence: 'Every build that names a framework is in React. Two candidates also had to compare React with Angular.',
+  },
   deel: {
     framework: 'react',
     aliases: ['Deel Inc'],
@@ -254,6 +260,10 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
   zalando: {
     framework: 'react',
     evidence: 'The 2024 take-home was a React and Node app.',
+  },
+  zscaler: {
+    framework: 'react',
+    evidence: 'Every account that names a framework names React: hooks, effects, Redux, a timer, and code to change.',
   },
 };
 

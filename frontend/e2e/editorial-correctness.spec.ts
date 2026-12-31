@@ -179,6 +179,14 @@ const publicCopyCases = [
     expected: 'What to practise first',
   },
   {
+    path: '/companies/de-shaw/preview',
+    expected: 'What to practise for your kind of job',
+  },
+  {
+    path: '/companies/zscaler/preview',
+    expected: 'Only three days left',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

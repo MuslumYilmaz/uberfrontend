@@ -586,6 +586,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "trivia",
+    "title": "What is the difference between justify-content and align-items?",
+    "route": "/css/trivia/css-justify-content-vs-align-items",
+    "access": "free"
+  },
+  {
+    "tech": "css",
+    "kind": "trivia",
     "title": "What is the difference between margin and padding?",
     "route": "/css/trivia/css-margin-vs-padding",
     "access": "free"
@@ -974,6 +981,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Chainable Ride Queue: Pick Up, Drive and Drop Off in Order",
     "route": "/javascript/coding/js-chainable-ride-queue",
     "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Cheapest Common Level, and No Two Adjacent the Same",
+    "route": "/javascript/coding/js-cheapest-level-and-no-two-adjacent",
+    "access": "free"
   },
   {
     "tech": "javascript",
@@ -1888,6 +1902,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Running Sum with Two Limits, and the Calmest Window of Every Size",
+    "route": "/javascript/coding/js-running-balance-and-calm-windows",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Runs of Repeated Characters and Words by Dropping Repeats",
     "route": "/javascript/coding/js-repeated-character-runs",
     "access": "free"
@@ -2161,6 +2182,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Write Inheritance by Hand in JavaScript, Without class",
+    "route": "/javascript/coding/js-inherit-by-hand",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Write the Tests: Catch Every Broken Copy of an API Function",
     "route": "/javascript/coding/js-tests-that-catch-bugs",
     "access": "premium"
@@ -2345,6 +2373,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How do TypeScript's utility types work, and how do you write them yourself?",
     "route": "/javascript/trivia/js-typescript-utility-types",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How do you build a website that works well on phones?",
+    "route": "/javascript/trivia/web-mobile-friendly-website",
     "access": "free"
   },
   {
@@ -2805,6 +2840,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is a polyfill, and how is it different from a transpiler such as Babel?",
+    "route": "/javascript/trivia/js-polyfill-vs-transpiler",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is a REST API? Explained for frontend developers",
     "route": "/javascript/trivia/http-rest-api",
     "access": "free"
@@ -2940,6 +2982,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the difference between reflow and repaint in browsers?",
     "route": "/javascript/trivia/js-repaint-reflow",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is the difference between TypeScript and JavaScript?",
+    "route": "/javascript/trivia/js-typescript-vs-javascript",
     "access": "free"
   },
   {
@@ -3231,6 +3280,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   },
   {
     "tech": "react",
+    "kind": "coding",
+    "title": "Write a Reusable Form Hook in React",
+    "route": "/react/coding/react-reusable-form-hook",
+    "access": "free"
+  },
+  {
+    "tech": "react",
     "kind": "trivia",
     "title": "Can a React component return undefined?",
     "route": "/react/trivia/react-render-nothing-return-value",
@@ -3395,6 +3451,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What core problem does React solve, and what does it deliberately NOT solve?",
     "route": "/react/trivia/react-core-problem-and-non-goals",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What Is a Custom Hook in React, and When Should You Write One?",
+    "route": "/react/trivia/react-custom-hooks",
     "access": "free"
   },
   {

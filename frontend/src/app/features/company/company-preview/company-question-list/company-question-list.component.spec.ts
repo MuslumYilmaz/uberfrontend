@@ -415,6 +415,18 @@ describe('CompanyQuestionListComponent', () => {
       expect(host.querySelector('.cq-offer__title')?.textContent?.trim()).toBe('Unlock all 2 Acme questions');
     });
 
+    it('shows code in an open question as code, and leaves its marks out of a blurred one', () => {
+      const withCode = (process: CompanyInterviewProcess) => ({
+        ...process,
+        questions: process.questions!.map((question) => ({ ...question, question: 'When does `then` run?', ...(question.id === 'bare' ? { open: true as const } : {}) })),
+      });
+      const host = create('guest', { edit: withCode });
+      const reported = host.querySelector('#acme-question-bare [data-testid="company-question-reported"]') as HTMLElement;
+      expect(reported.textContent?.trim()).toBe('When does then run?');
+      expect(reported.querySelector('code')?.textContent).toBe('then');
+      expect(host.querySelector('#acme-question-with-task .cq-row__question')?.textContent).toBe('When does then run?');
+    });
+
     it('keeps the question opened with the free unlock in view when it sits past "Show all"', () => {
       const host = create('account', { rows: 12, freeUnlock: { company: 'acme', questionId: 'extra-8', practiceId: null, unlockedAt: '2026-11-13T00:00:00.000Z' } });
       const hidden = (id: string) => host.querySelector(`#acme-question-${id}`)!.classList.contains('cq-row--hidden');

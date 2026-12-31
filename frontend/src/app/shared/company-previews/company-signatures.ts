@@ -20,6 +20,7 @@ export const COMPANY_SIGNATURES: Readonly<Record<string, string>> = {
   cloudflare: 'Orange Cloud Interview',
   crowdstrike: 'Take-home review',
   datadog: 'React live coding',
+  'de-shaw': 'React build and algorithm tasks',
   deel: 'Autocomplete take-home',
   disney: 'Code review',
   doordash: 'Slider screen, extended onsite',
@@ -53,4 +54,5 @@ export const COMPANY_SIGNATURES: Readonly<Record<string, string>> = {
   waymo: 'Virtual onsite',
   xai: 'React coding interview',
   zalando: 'Take-home review',
+  zscaler: 'Follow-up questions on JavaScript basics',
 };

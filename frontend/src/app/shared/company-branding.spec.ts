@@ -44,6 +44,7 @@ describe('company branding helpers', () => {
       'coinbase',
       'crowdstrike',
       'datadog',
+      'de-shaw',
       'deel',
       'disney',
       'doordash',
@@ -77,6 +78,7 @@ describe('company branding helpers', () => {
       'waymo',
       'xai',
       'zalando',
+      'zscaler',
     ];
 
     expect(currentCompanySlugs.every((slug) => !!COMPANY_BRANDS[slug])).toBeTrue();
