@@ -30,6 +30,7 @@ const CHECKED_DEC_24 = '2026-12-24';
 const CHECKED_DEC_25 = '2026-12-25';
 const CHECKED_DEC_27 = '2026-12-27';
 const CHECKED_DEC_29 = '2026-12-29';
+const CHECKED_DEC_31 = '2026-12-31';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -72,36 +73,36 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
   amazon: [
     {
       label: 'Front End Engineer interview prep',
-      url: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+      url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
       covers:
         'An online assessment (90-minute coding, 20-minute system design scenarios and a work-style survey), a 60-minute phone screen split between Leadership Principles and front-end coding, and a loop of four 55-minute interviews with at least one front-end system design question.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Front End Engineer interview prep for students',
-      url: 'https://amazon.jobs/content/en/how-we-hire/university/front-end-engineer',
+      url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/front-end-engineer',
       covers:
         'The intern and new-graduate rounds, the technical topics (logical and maintainable code, data structures and algorithms, JavaScript, CSS, HTML) and the behavioural format with the STAR method.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Interviewing at Amazon',
-      url: 'https://www.amazon.jobs/content/en/how-we-hire',
+      url: 'https://atoz.amazon/en-us/jobs/hiring-process',
       covers: 'The hub for every role-specific preparation page, remote interview setup and accommodations.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Leadership Principles',
-      url: 'https://www.amazon.jobs/content/en/our-workplace/leadership-principles',
+      url: 'https://atoz.amazon/en-us/discover/leadership-principles',
       covers: 'The principles behind the two or three behavioural questions each interviewer typically asks.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_31,
     },
     {
       label: 'Software development interview topics',
-      url: 'https://amazon.jobs/content/en/how-we-hire/interview-prep/software-development-topics',
+      url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-topics',
       covers:
-        'The general technical topic list: data structures, algorithms, object-oriented design, databases, distributed computing, operating systems and internet topics.',
-      checkedAt: CHECKED,
+        'The general technical topic list: data structures, algorithms, object-oriented design, databases, distributed computing, operating systems, internet topics, and machine learning and AI.',
+      checkedAt: CHECKED_DEC_31,
     },
   ],
   google: [

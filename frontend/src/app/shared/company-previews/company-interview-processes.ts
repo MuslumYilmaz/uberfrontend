@@ -163,17 +163,19 @@ export type CompanyInterviewProcess = {
   readonly sourceDisplay?: 'year';
 };
 
+// Amazon's own pages moved from amazon.jobs to atoz.amazon; the old addresses redirect. The three pages below were read
+// again at the new address on 2026-12-31, accordions included, and support what the table says.
 const AMAZON_FEE_PREP: InterviewProcessSource = {
   label: 'Amazon FEE prep page',
-  url: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
   kind: 'official',
-  date: '2026-10',
+  date: '2026-12',
 };
 const AMAZON_STUDENT_PREP: InterviewProcessSource = {
   label: 'Amazon student prep page',
-  url: 'https://amazon.jobs/content/en/how-we-hire/university/front-end-engineer',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/front-end-engineer',
   kind: 'official',
-  date: '2026-10',
+  date: '2026-12',
 };
 const report = (label: string, url: string, date: string): InterviewProcessSource => ({ label, url, kind: 'report', date });
 const amazonReport = (id: number, date: string) => report('LeetCode', `https://leetcode.com/discuss/post/${id}/`, date);
@@ -207,9 +209,9 @@ const AMAZON_SEATTLE_2024: InterviewProcessSource = {
 };
 const AMAZON_INTERVIEW_LOOP: InterviewProcessSource = {
   label: 'Amazon interview loop page',
-  url: 'https://www.amazon.jobs/content/en/how-we-hire/interview-loop',
+  url: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-loop',
   kind: 'official',
-  date: '2026-11',
+  date: '2026-12',
 };
 const AMAZON_HM_2019: InterviewProcessSource = {
   ...amazonReport(336727, '2019-07'),
@@ -8162,10 +8164,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   amazon: {
     title: 'Amazon Front End Engineer interview process',
     summary:
-      'Amazon\'s Front End Engineer preparation page describes three stages: an online assessment, a 60-minute phone screen and a loop of four 55-minute interviews. Front end candidates\' accounts from 2019 to 2025 describe loops of four or five interviews, most of them opening with Leadership Principles questions before the coding or design.',
+      'Amazon\'s Front End Engineer preparation page describes three stages: an online assessment, a 60-minute phone screen and a loop of four 55-minute interviews. Front end candidates\' accounts from 2019 to 2026 show how those stages ran. Most full loops for experienced hires had four or five interviews, and most interviews opened with Leadership Principles questions before the coding or design.',
     caveat:
-      'Each account describes one loop. Some added a bar raiser or a hiring-manager round, one 2020 phone screen had no behavioural questions, and one 2024 loop asked backend rather than frontend design. No US account is newer than October 2024, so confirm the format with your recruiter.',
-    checkedAt: '2026-11-13',
+      'Each account comes from one candidate, and most from 2025 and 2026 cover a single screen or round. Some loops added a bar raiser or a hiring-manager round, one 2020 phone screen had no behavioural questions, and one 2024 loop asked backend rather than frontend design. No account newer than October 2024 names the US, so confirm the format with your recruiter.',
+    checkedAt: '2026-12-31',
     variants: [
       {
         title: 'Front End Engineer, experienced hires',
@@ -8173,23 +8175,46 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Online assessment',
             format:
-              'Two coding questions in JavaScript in 90 minutes, then 20 minutes of system design scenarios. An 8-minute multiple-choice work style survey follows; Amazon links a sample challenge on HackerRank, and the code must compile for every question to move forward. Accounts from 2020 and 2022 describe two LeetCode-medium problems; a 2025 Front End Engineer I candidate in India took a Mettl test with one coding question and multiple-choice questions, then a frontend assignment.',
+              'Two coding questions in JavaScript in 90 minutes, then 20 minutes of system design scenarios. An 8-minute multiple-choice work style survey follows; Amazon links a sample challenge on HackerRank, and the code must compile for every question to move forward. Accounts from 2020 and 2022 describe two LeetCode-medium problems. In January 2025 a Front End Engineer I candidate in India took a Mettl test with one coding question and multiple-choice questions, then a frontend assignment. Four posts from May to August 2025 name one small interface component as the coding task.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_OFFER_2020, AMAZON_BLIND_2022, AMAZON_INDIA_2025],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_OFFER_2020,
+              AMAZON_BLIND_2022,
+              AMAZON_INDIA_2025,
+              AMAZON_BULK_05,
+              AMAZON_FL_FEE2_OA_2025,
+              AMAZON_FL_2114,
+              AMAZON_FL_2486,
+            ],
             practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
           },
           {
             stage: 'Phone screen',
             format:
-              '60 minutes with a leader on the team: half Leadership Principles questions, half front-end coding. In the accounts a front end engineer or a development manager ran it. One 2020 screen had no behavioural questions and was eight short technical questions instead, and a Front End Engineer I screen from 2022, posted in January 2023, used LeetCode-style problems.',
+              '60 minutes with a leader on the team: half Leadership Principles questions, half front-end coding. Amazon\'s page says the coding is judged on your reasoning, semantic HTML, test cases and whether the result works without a mouse. In most 2025 and 2026 posts with a front-end title the task was one small interface, in plain JavaScript or in React; most posts with another software engineer title had an algorithm problem. One 2020 screen had no behavioural questions and was eight short technical questions instead, and a Front End Engineer I screen from 2022 used LeetCode-style problems.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_PHONE_2020, AMAZON_SEATTLE_2020, AMAZON_OFFER_2020, AMAZON_PHONE_NO_LP_2020, AMAZON_BLIND_2022],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_PHONE_2020,
+              AMAZON_SEATTLE_2020,
+              AMAZON_OFFER_2020,
+              AMAZON_PHONE_NO_LP_2020,
+              AMAZON_BLIND_2022,
+              AMAZON_FL_FEE2_REJECT_2025,
+              AMAZON_FL_L5_PHONE_2025,
+              AMAZON_FL_SENIOR_PHONE_2026,
+              AMAZON_FL_L5_PHONE_2026,
+              AMAZON_FL_3482,
+              AMAZON_BULK_08,
+              AMAZON_BULK_01,
+            ],
             practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
           },
           {
             stage: 'Loop: coding interviews',
             format:
-              'Three coding interviews on maintainable code, problem solving, and data structures and algorithms. Amazon\'s page asks for syntactically correct code rather than pseudo code. Accounts describe interface widgets built live, in React or in plain HTML, CSS and JavaScript, and algorithm problems of easy to medium difficulty, most hours opening with two Leadership Principles questions.',
+              'Three coding interviews on maintainable code, problem solving, and data structures and algorithms. Amazon\'s page asks for syntactically correct code rather than pseudo code. Accounts describe interface widgets built live, in React or in plain HTML, CSS and JavaScript, and algorithm problems of easy to medium difficulty, most hours opening with two Leadership Principles questions. Five posts with a front-end title from March 2025 to June 2026 describe interface or JavaScript tasks, except one with an algorithm problem.',
             appliesTo: AMAZON_ROLE,
             sources: [
               AMAZON_FEE_PREP,
@@ -8200,15 +8225,30 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               AMAZON_SEATTLE_2024,
               AMAZON_BLIND_2022,
               AMAZON_INDIA_2025,
+              AMAZON_BULK_23,
+              AMAZON_FL_SDE2_FE_2025,
+              AMAZON_LC_FEE2_LOOP_2025,
+              AMAZON_FL_SR_FEE_2025,
+              AMAZON_FL_FEE2_2026,
             ],
             practice: { label: 'Autocomplete search bar', path: '/react/coding/react-autocomplete-search-starter' },
           },
           {
             stage: 'Loop: front-end system design',
             format:
-              'At least one front-end system design question, drawn on Bluescape. Amazon\'s page lists six objectives, from usability to scalability; you define the contract between the front end and the back end but are not expected to design the back-end API. In the accounts it filled one loop interview, run by the hiring manager in a 2022 Front End Engineer I loop; one 2024 round was mostly backend design.',
+              'At least one front-end system design question, drawn on Bluescape. Amazon\'s page lists six objectives, from usability to scalability; you define the contract between the front end and the back end but are not expected to design the back-end API. In the full loops it filled one interview, run by the hiring manager in a 2022 Front End Engineer I loop; one 2024 round was mostly backend design. Two April 2025 posts had a whole product to design, and an August 2026 post from AWS had one interface component.',
             appliesTo: AMAZON_ROLE,
-            sources: [AMAZON_FEE_PREP, AMAZON_OFFER_2020, AMAZON_ONSITE_2021, AMAZON_VANCOUVER_2022, AMAZON_BLIND_2022, AMAZON_SEATTLE_2024],
+            sources: [
+              AMAZON_FEE_PREP,
+              AMAZON_OFFER_2020,
+              AMAZON_ONSITE_2021,
+              AMAZON_VANCOUVER_2022,
+              AMAZON_BLIND_2022,
+              AMAZON_SEATTLE_2024,
+              AMAZON_FL_FE2_REJECT_APR_2025,
+              AMAZON_FL_SDE2_FE_2025,
+              AMAZON_FL_AWS_DESIGN_2026,
+            ],
             practice: { label: 'Design an infinite scrolling list', path: '/system-design/infinite-scroll-list' },
           },
           {
@@ -8234,7 +8274,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         title: 'Students and new graduates',
-        note: 'Amazon\'s student page does not mention an assessment, a phone screen or system design for this track.',
+        note: 'Amazon\'s student page does not mention an assessment, a phone screen or system design for this track. An AWS new graduate who went through the process from June to August 2026 still had an online assessment and a phone screen first.',
         stages: [
           {
             stage: 'Internship interviews',
@@ -8246,16 +8286,17 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'New graduate first round',
             format:
-              'One interview with an Amazonian, about 45 to 60 minutes. A 2025 new-graduate phone screen in Dublin spent more than 40 minutes on Leadership Principles and asked no frontend questions.',
+              'One interview with an Amazonian, about 45 to 60 minutes. A 2025 new-graduate phone screen in Dublin spent more than 40 minutes on Leadership Principles and asked no frontend questions; the 2026 AWS phone screen had behavioural questions, then an interface to build from a picture.',
             appliesTo: 'Full-time new graduates',
-            sources: [AMAZON_STUDENT_PREP, AMAZON_GRAD_SCREEN_2025],
+            sources: [AMAZON_STUDENT_PREP, AMAZON_GRAD_SCREEN_2025, AMAZON_PRACHUB_NEW_GRAD_2026],
             practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
           },
           {
             stage: 'New graduate final stage',
-            format: 'Three to four interviews of 45 to 60 minutes each, coded in LiveCode.',
+            format:
+              'Three to four interviews of 45 to 60 minutes each, coded in LiveCode. The 2026 AWS candidate had two interviews on one day, with a hiring manager and a senior engineer, each with some coding, and a bar raiser interview six days later that was all behavioural.',
             appliesTo: 'Full-time new graduates',
-            sources: [AMAZON_STUDENT_PREP],
+            sources: [AMAZON_STUDENT_PREP, AMAZON_PRACHUB_NEW_GRAD_2026],
             practice: { label: 'Debounce', path: '/javascript/coding/js-debounce' },
           },
         ],

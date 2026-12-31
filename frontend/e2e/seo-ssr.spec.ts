@@ -4523,7 +4523,7 @@ test.describe('seo-ssr', () => {
       // The authored guide opens with the table, right under its hero, and the reported questions follow it.
       after: '<h1',
       before: 'data-testid="company-question-list"',
-      officialUrl: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+      officialUrl: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
       reportUrl: 'https://leetcode.com/discuss/post/1984996/',
       practicePath: '/javascript/coding/js-build-tree-from-flat-list',
     },

@@ -2372,7 +2372,7 @@ try {
       label: 'Amazon',
       route: '/companies/amazon/preview',
       heading: 'Official preparation pages from Amazon',
-      link: 'https://amazon.jobs/content/en/how-we-hire/fee-interview-prep',
+      link: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/front-end-engineer',
     },
     {
       label: 'Google',

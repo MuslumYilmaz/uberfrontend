@@ -7741,7 +7741,7 @@
       "aliases": [
         "AWS"
       ],
-      "checkedAt": "2026-11-13",
+      "checkedAt": "2026-12-31",
       "sourceCount": 73,
       "promptCount": 7,
       "questionCount": 84,
@@ -7752,8 +7752,8 @@
           "from": "experienced hires",
           "ask": "Interviewing as an experienced hire?",
           "default": true,
-          "sourceCount": 13,
-          "newestReport": "2025-07",
+          "sourceCount": 31,
+          "newestReport": "2026-08",
           "rounds": [
             {
               "id": "online-assessment",
@@ -7764,24 +7764,25 @@
               "note": "90 minutes for two JavaScript coding questions, then system design scenarios and a work style survey.",
               "focus": [
                 "algo",
+                "ui",
                 "js",
                 "concepts"
               ],
               "sources": [
                 {
                   "label": "Amazon FEE prep page",
-                  "date": "2026-10"
+                  "date": "2026-12"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-01"
+                  "label": "Candidate",
+                  "date": "2025-08"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2023-01"
+                  "label": "Candidate",
+                  "date": "2025-06"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 5
             },
             {
               "id": "phone-screen",
@@ -7793,23 +7794,26 @@
               "note": "60 minutes with a leader on the team: half Leadership Principles questions, half front-end coding.",
               "focus": [
                 "algo",
+                "css",
+                "ui",
+                "js",
                 "concepts"
               ],
               "sources": [
                 {
                   "label": "Amazon FEE prep page",
-                  "date": "2026-10"
+                  "date": "2026-12"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2023-01"
+                  "label": "Candidate",
+                  "date": "2026-05"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2020-06"
+                  "label": "Candidate",
+                  "date": "2026-05"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 10
             },
             {
               "id": "loop-coding-interviews",
@@ -7828,18 +7832,18 @@
               "sources": [
                 {
                   "label": "Amazon FEE prep page",
-                  "date": "2026-10"
+                  "date": "2026-12"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-01"
+                  "label": "Candidate",
+                  "date": "2026-06"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2024-10"
+                  "label": "Candidate",
+                  "date": "2025-11"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 10
             },
             {
               "id": "loop-front-end-system-design",
@@ -7848,21 +7852,24 @@
                 "design"
               ],
               "note": "At least one front-end system design question, drawn on Bluescape.",
+              "focus": [
+                "ui"
+              ],
               "sources": [
                 {
                   "label": "Amazon FEE prep page",
-                  "date": "2026-10"
+                  "date": "2026-12"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2024-10"
+                  "label": "Candidate",
+                  "date": "2026-08"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2023-01"
+                  "label": "Candidate",
+                  "date": "2025-04"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 6
             },
             {
               "id": "loop-leadership-principles",
@@ -7876,12 +7883,12 @@
               ],
               "sources": [
                 {
-                  "label": "Amazon interview loop page",
-                  "date": "2026-11"
+                  "label": "Amazon FEE prep page",
+                  "date": "2026-12"
                 },
                 {
-                  "label": "Amazon FEE prep page",
-                  "date": "2026-10"
+                  "label": "Amazon interview loop page",
+                  "date": "2026-12"
                 },
                 {
                   "label": "LeetCode",
@@ -8149,8 +8156,8 @@
           "ask": "Interviewing as a student or new graduate?",
           "unordered": true,
           "students": true,
-          "sourceCount": 2,
-          "newestReport": "2025-08",
+          "sourceCount": 3,
+          "newestReport": "2026-08",
           "rounds": [
             {
               "id": "internship-interviews",
@@ -8166,7 +8173,7 @@
               "sources": [
                 {
                   "label": "Amazon student prep page",
-                  "date": "2026-10"
+                  "date": "2026-12"
                 }
               ]
             },
@@ -8178,12 +8185,17 @@
               ],
               "note": "One interview with an Amazonian, about 45 to 60 minutes.",
               "focus": [
+                "ui",
                 "concepts"
               ],
               "sources": [
                 {
                   "label": "Amazon student prep page",
-                  "date": "2026-10"
+                  "date": "2026-12"
+                },
+                {
+                  "label": "Candidate (curated)",
+                  "date": "2026-08"
                 },
                 {
                   "label": "LeetCode",
@@ -8201,7 +8213,11 @@
               "sources": [
                 {
                   "label": "Amazon student prep page",
-                  "date": "2026-10"
+                  "date": "2026-12"
+                },
+                {
+                  "label": "Candidate (curated)",
+                  "date": "2026-08"
                 }
               ]
             }
