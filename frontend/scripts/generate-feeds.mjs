@@ -40,7 +40,7 @@ export const FEEDS = {
   },
 };
 
-const escapeXml = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+export const escapeXml = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
 export function plainText(value, max = SUMMARY_MAX) {
