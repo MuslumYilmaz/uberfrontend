@@ -239,33 +239,36 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
-        'Microsoft’s hiring tips give the loop in general terms; frontend candidates interviewed in Bangalore, Tel Aviv, Belgrade and the United States between 2020 and 2025 add the rounds: a machine-coding build in plain JavaScript or React, JavaScript and React concepts, algorithms, design and a hiring manager. The first reported question, a weekly calendar view from a 2020 machine-coding round, is open to every reader.',
+        'Frontend candidates describe machine coding, JavaScript and React questions, algorithms, design and a hiring manager, in an order that changes with the team. Prepare to build a small UI both ways: most builds reported since 2024 are in React, while the prompts from 2020 and 2021 that name a stack ask for plain JavaScript, HTML and CSS. The first reported question, a weekly calendar from a 2020 machine-coding round, is open to every reader.',
     },
     intro: [
-      'Microsoft’s own hiring pages, linked below, explain how its loop works and what candidates may not do, with nothing specific to frontend. The rounds and questions come from candidates: a 2020 dev.to post by a Software Engineer II (UI) who accepted an offer in Bangalore, LeetCode posts from 2020 to 2025 and Taro accounts from Bangalore, Tel Aviv, New York and Belgrade. Two of these candidates, in 2022 and 2024, applied for frontend roles and were interviewed almost only on algorithms.',
+      'Microsoft’s own hiring pages, linked below, explain how its loop works and what candidates may not do, with nothing specific to frontend. The rounds and questions come from candidates. The fullest account is a 2020 dev.to post by a Software Engineer II (UI) who accepted an offer in Bangalore, and LeetCode posts and Taro reviews add loops from India, Israel, Serbia and the United States. Most accounts since late 2023 are short forum posts with a question or two, so this page knows more about what was asked lately than about how a recent loop runs.',
     ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'From a single interview to six rounds',
       paragraphs: [
-        'Microsoft’s hiring tips describe, for some candidates, a brief screening conversation, then usually two to four conversations of up to an hour with potential teammates and cross-functional colleagues, by phone, on Teams or in person. The frontend accounts vary more: a 2020 Bangalore loop ran six rounds and a 2021 one five, the 2024 senior and SDE 2 loops four, and a 2022 Tel Aviv loop two one-hour interviews after a short HR call.',
+        'Microsoft’s hiring tips describe, for some candidates, a brief screening conversation, then usually two to four conversations of up to an hour with potential teammates and cross-functional colleagues, by phone, on Teams or in person. The frontend accounts vary more: a 2020 Bangalore loop ran six rounds and a 2021 one five, the 2024 senior and SDE 2 loops four, and a 2022 Tel Aviv loop two one-hour interviews after a short HR call. One posted in November 2026, about an earlier interview with a games team, had three after the recruiter call and ended in an offer.',
       ],
       bullets: [
         {
-          text: 'In three Bangalore loops from 2020 and 2021 machine coding came first: a UI build, two hours long in one of them and limited to plain JavaScript, HTML and CSS in the two prompts that name a stack. A fourth 2020 Bangalore candidate had about 40 minutes of an hour-long phone round for a UI build, and three accounts from 2024 and 2025 build React components.',
+          text: 'Machine coding is a UI build, and in three Bangalore loops from 2020 and 2021 it came first, two hours long in one of them. The prompts from those years that name a stack ask for plain JavaScript, HTML and CSS; most builds reported since 2024 are in React.',
           link: {
             label: 'See the frontend stages',
             fragment: 'microsoft-interview-process-1',
           },
         },
         {
+          text: 'A build can also be a take-home: one candidate got it at the end of the first interview and walked a panel through the code in the second.',
+        },
+        {
           text: 'Concept rounds ask for output predictions, polyfills and promise work in JavaScript and React; a 2020 round began with ten minutes on the candidate’s own machine-coding code.',
         },
         {
-          text: 'Algorithm problems appear in six of the accounts. In 2022 and 2024 two frontend candidates were interviewed on little else, one of them by a backend developer.',
+          text: 'Algorithm problems are the largest group in the question list, and they reach into 2026: a senior phone screen on Teams had one. In 2022 and 2024 two frontend candidates were interviewed on little else, one of them by a backend developer.',
         },
         {
-          text: 'Design meant class design in a 2020 and a 2021 loop; in 2024 a senior loop opened with system design and an SDE 2 loop had a component design round.',
+          text: 'Design meant class design in a 2020 and a 2021 loop; in 2024 a senior loop opened with system design and an SDE 2 loop had a component design round. In 2026 a Software Engineer II candidate had to design a feature and then build some of it.',
         },
         {
           text: 'A 2020 loop ended with an As Appropriate round: an hour with an interviewer at GM or Partner level, which the candidate warns is not a formality.',
@@ -304,7 +307,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Promise chains and async/await',
           path: '/javascript/trivia/js-promises-async-await',
           access: 'free',
-          why: 'Promises come up in the concept rounds of five accounts between 2020 and 2025.',
+          why: 'Promises come up in concept rounds reported from 2020 to 2025, as output questions and as functions to write.',
         },
         {
           label: 'The event loop',
@@ -316,13 +319,13 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'React fetch and render a list',
           path: '/react/coding/react-fetch-list-states',
           access: 'free',
-          why: 'Three accounts from 2024 and 2025 built React components in their coding rounds; start with a small one that fetches data and shows its loading, error and empty states.',
+          why: 'Most UI builds reported since 2024 are in React; start with a small one that fetches data and shows its loading, error and empty states.',
         },
         {
           label: 'Valid Parentheses',
           path: '/javascript/coding/js-valid-parentheses',
           access: 'free',
-          why: 'Six of the accounts include algorithm problems. This one is a warm-up we picked, not a reported Microsoft question.',
+          why: 'Algorithm problems are the largest group in the question list. This one is a warm-up we picked, not a reported Microsoft question.',
         },
       ],
     },
@@ -333,17 +336,17 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         {
           question: 'How many rounds should I expect?',
           answer:
-            'Microsoft’s hiring tips say most interviews include two to four conversations of up to an hour. The accounts run from a single live-coding interview in a 2024 Belgrade loop, after an HR introduction and a test task it gives no detail on, to six rounds in a 2020 Bangalore loop; the 2024 senior and SDE 2 loops had four. Your recruiter can confirm the number for your team.',
+            'Microsoft’s hiring tips say most interviews include two to four conversations of up to an hour. The accounts run from a single live-coding interview in a 2024 Belgrade loop, after an HR introduction and a test task it gives no detail on, to six rounds in a 2020 Bangalore loop. The 2024 senior and SDE 2 loops had four, and a loop that ended in an offer, posted in November 2026, had three after the recruiter call. Your recruiter can confirm the number for your team.',
         },
         {
           question: 'What happens in the machine coding round?',
           answer:
-            'You build a UI within the round. A 2020 Software Engineer II (UI) candidate had two hours, could put questions to the interviewer and notes that a starter zip may be provided; another 2020 Bangalore candidate coded for about 40 minutes of an hour-long phone round with two interviewers and was asked to run the code when time ran out. Two Bangalore prompts from 2020 and 2021 allowed only JavaScript, HTML and CSS, while three accounts from 2024 and 2025 built React components. The weekly calendar at the top of the reported questions can be read in full.',
+            'You build a UI within the round. A 2020 Software Engineer II (UI) candidate had two hours, could put questions to the interviewer and notes that a starter zip may be provided; another 2020 Bangalore candidate coded for about 40 minutes of an hour-long phone round with two interviewers and was asked to run the code when time ran out. The prompts from 2020 and 2021 that name a stack ask for plain JavaScript, HTML and CSS, while most builds reported since 2024 are in React, so practise both and ask your recruiter which one your team uses. One candidate had a take-home instead of a live build. The weekly calendar at the top of the reported questions can be read in full; our practice version of it is in React.',
         },
         {
           question: 'Are these questions confirmed by Microsoft?',
           answer:
-            'No. They come from candidates’ posts on LeetCode, dev.to and Taro between 2020 and 2025, and the wording here is ours.',
+            'No. They come from candidates’ posts on LeetCode, Taro, dev.to, Medium and other sites, dated 2017 to 2026, and the wording here is ours. A post can be newer than the interview it describes.',
         },
       ],
     },

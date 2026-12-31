@@ -21289,8 +21289,8 @@
           "ask": "Interviewing for a full-time role?",
           "default": true,
           "unordered": true,
-          "sourceCount": 11,
-          "newestReport": "2025-11",
+          "sourceCount": 13,
+          "newestReport": "2026-11",
           "rounds": [
             {
               "id": "recruiter-or-hr-call",
@@ -21321,7 +21321,7 @@
               "kinds": [
                 "coding"
               ],
-              "note": "A UI build: plain JavaScript in the 2020–2021 prompts that name a stack, mostly React in 2024–2025 accounts.",
+              "note": "A UI build: plain JavaScript in the 2020–2021 prompts that name a stack, mostly React in accounts since 2024.",
               "focus": [
                 "css",
                 "ui",
@@ -21330,19 +21330,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2026-11"
+                },
+                {
                   "label": "LeetCode",
                   "date": "2025-11"
                 },
                 {
                   "label": "LeetCode",
                   "date": "2024-07"
-                },
-                {
-                  "label": "LeetCode",
-                  "date": "2024-06"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 5
             },
             {
               "id": "javascript-and-react-concepts",
@@ -21385,19 +21385,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2026-09"
+                },
+                {
                   "label": "LeetCode",
                   "date": "2024-07"
                 },
                 {
                   "label": "Taro (approx.)",
                   "date": "2024-05"
-                },
-                {
-                  "label": "Taro",
-                  "date": "2022-01"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 4
             },
             {
               "id": "design",
@@ -21437,19 +21437,19 @@
               "note": "A hiring manager round, technical in a 2020 and a 2021 Bangalore loop.",
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2026-11"
+                },
+                {
                   "label": "LeetCode",
                   "date": "2024-07"
                 },
                 {
                   "label": "LeetCode",
                   "date": "2024-06"
-                },
-                {
-                  "label": "LeetCode",
-                  "date": "2021-06"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 2
             },
             {
               "id": "as-appropriate",

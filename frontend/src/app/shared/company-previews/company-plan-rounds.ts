@@ -1907,7 +1907,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'machine-coding',
             stage: 'Machine coding',
             kinds: ['coding'],
-            note: 'A UI build: plain JavaScript in the 2020–2021 prompts that name a stack, mostly React in 2024–2025 accounts.',
+            note: 'A UI build: plain JavaScript in the 2020–2021 prompts that name a stack, mostly React in accounts since 2024.',
           },
           { id: 'javascript-and-react-concepts', stage: 'JavaScript and React concepts', kinds: ['coding'] },
           { id: 'algorithms-and-problem-solving', stage: 'Algorithms and problem solving', kinds: ['coding'] },

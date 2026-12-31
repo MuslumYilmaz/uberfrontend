@@ -12001,9 +12001,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   microsoft: {
     summary:
-      'Microsoft\'s hiring tips describe a brief screening conversation for some candidates, then usually two to four conversations of up to an hour each. Frontend accounts from 2020 to 2025 run from a single technical interview to six rounds, mixing machine coding, JavaScript and React concepts, algorithms, design and a hiring manager conversation; a 2020 Bangalore loop ended with an As Appropriate round.',
+      'Microsoft\'s hiring tips describe a brief screening conversation for some candidates, then usually two to four conversations of up to an hour each. Frontend candidates report anything from a single technical interview to six rounds, mixing machine coding, JavaScript and React concepts, algorithms, design and a hiring manager conversation; a 2020 Bangalore loop ended with an As Appropriate round.',
     caveat:
-      'A 2020 Bangalore loop ran six rounds and a 2021 one five, more than the two to four conversations on Microsoft\'s page, and in 2022 and 2024 two frontend candidates were interviewed almost only on algorithms. Check the rounds of your own loop with the recruiter.',
+      'Most of this table rests on loops from 2020 to 2024, because newer posts tend to give a question without the rounds around it. In 2022 and 2024 two frontend candidates were interviewed almost only on algorithms. Check the rounds of your own loop with the recruiter.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -12019,9 +12019,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Machine coding',
             format:
-              'A UI build within the round: plain JavaScript, HTML and CSS in 2020–2021 Bangalore accounts, mostly React in 2024–2025. In 2020 a Software Engineer II (UI) loop gave it two hours, with the interviewer there for questions and possibly a starter zip; another 2020 Bangalore candidate built one in an hour-long phone round with two interviewers and was told to run the code when time ran out.',
+              'A UI build within the round: plain JavaScript, HTML and CSS in 2020–2021 Bangalore accounts, mostly React since 2024. In 2020 a Software Engineer II (UI) loop gave it two hours, with the interviewer there for questions and possibly a starter zip; another 2020 Bangalore candidate built one in an hour-long phone round with two interviewers and was told to run the code when time ran out. One account, posted in November 2026 about an earlier interview with a games team, had a take-home instead, set after the first interview and walked through with a panel in the second.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS10, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_MS9],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS10, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_MS9, MICROSOFT_BULK_01],
             practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
           },
           {
@@ -12035,9 +12035,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Algorithms and problem solving',
             format:
-              'Data-structure and algorithm problems, usually one or two per round. A 2020 round of an hour judged how quickly the candidate reached an optimised solution; in 2022 and 2024 two frontend candidates were set almost nothing but such problems, one of them by a backend developer.',
+              'Data-structure and algorithm problems, usually one or two per round. A 2020 round of an hour judged how quickly the candidate reached an optimised solution; in 2022 and 2024 two frontend candidates were set almost nothing but such problems, one of them by a backend developer. A senior phone screen posted in September 2026 was 45 minutes on Teams with one engineer.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS5, MICROSOFT_MS7, MICROSOFT_MS8],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS3, MICROSOFT_MS5, MICROSOFT_MS7, MICROSOFT_MS8, MICROSOFT_BULK_02],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
@@ -12051,9 +12051,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Behavioural and hiring manager',
             format:
-              'A hiring manager round, technical in a 2020 and a 2021 Bangalore loop. The 2020 account gives it 45 minutes to an hour and had code run in the browser console; in 2024 an SDE 2 hiring manager asked for a past project\'s design and some behavioural answers, and a senior loop had a relaxed behavioural round on the candidate\'s experience.',
+              'A hiring manager round, technical in a 2020 and a 2021 Bangalore loop. The 2020 account gives it 45 minutes to an hour and had code run in the browser console; in 2024 an SDE 2 hiring manager asked for a past project\'s design and some behavioural answers, and a senior loop had a relaxed behavioural round on the candidate\'s experience. In an account posted in November 2026 the first interview was one to one with the engineering manager, on work background and some technical basics, and the last was a panel with the whole team.',
             appliesTo: MICROSOFT_ROLE,
-            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS6, MICROSOFT_MS7],
+            sources: [MICROSOFT_MS1, MICROSOFT_MS2, MICROSOFT_MS6, MICROSOFT_MS7, MICROSOFT_BULK_01],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
@@ -12083,7 +12083,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
     ],
-    // Kept by content: all ten accounts are frontend loops (the 2024 senior one calls itself "more front end"), and
+    // Two forum posts joined the table on 2026-12-31. BULK_01 says its interview was "a while back", so the text dates
+    // the post and not the loop. BULK_02 is cited only for the opening line a logged-out reader sees.
+    // Kept by content: the other ten accounts are frontend loops (the 2024 senior one calls itself "more front end"), and
     // their algorithm problems stay. Rounds follow what each account calls the round; MS9's two unnamed rounds count
     // under the stage their tasks match. MS1's machine-coding row holds the three examples the post gives for the
     // round, and says so. Left out for want of a question: "write promise syntax" (MS2, too slight beside the
@@ -12206,7 +12208,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Page with a video modal',
         question:
-          'From a mock-up, build a vanilla HTML/CSS/JS page with a background image and a centred call-to-action button that opens a modal embedding a random YouTube video; later demo and explain the code to a panel.',
+          'As a take-home, build a vanilla HTML/CSS/JS page from a mock-up: a background image and a centred call-to-action button that opens a modal embedding a random YouTube video; later demo and explain the code to a panel.',
         sources: [MICROSOFT_BULK_01],
         practice: { label: 'Build an accessible confirm dialog', path: '/html/coding/html-dialog-confirm-a11y' },
       },
