@@ -4444,7 +4444,7 @@ test.describe('seo-ssr', () => {
     const caseText = rawVisibleTextPreserveCase(html);
     expect(caseText).toContain('Official preparation pages from Amazon');
     expect(caseText).toContain('FrontendAtlas is not affiliated with Amazon');
-    const anchor = html.match(/<a[^>]*href="https:\/\/amazon\.jobs\/content\/en\/how-we-hire\/fee-interview-prep"[^>]*>/)?.[0] ?? '';
+    const anchor = html.match(/<a[^>]*href="https:\/\/atoz\.amazon\/en-us\/jobs\/hiring-process\/interview-prep\/front-end-engineer"[^>]*>/)?.[0] ?? '';
     expect(anchor, 'official link anchor').not.toBe('');
     expect(anchor).toContain('rel="noopener noreferrer"');
     expect(anchor).not.toContain('nofollow');
