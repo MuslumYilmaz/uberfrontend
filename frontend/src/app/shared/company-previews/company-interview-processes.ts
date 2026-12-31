@@ -2629,6 +2629,7 @@ const SERVICENOW_BLIND_STAFF_2021 = report(
 // Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
 // FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
 // translated re-posts keep the month they were posted. PracHub gives October 2026 for the loop and marks it "Curated and edited by PracHub"; the LinkedIn and LeetCode posts were re-read on 2026-12-01.
+// The rest of the PracHub loop (Valid Parentheses, LRU cache, scope and shadowing, flattening) was listed on 2026-12-31.
 const SERVICENOW_PRACHUB_SENIOR_2026: InterviewProcessSource = {
   ...report('Candidate (curated)', 'https://prachub.com/interview-experiences/servicenow-frontend-engineer-interview-lru-cache-javascript-scoping-and-an-accepted-offer', '2026-10'),
   role: 'Frontend engineer (senior)',
@@ -17407,6 +17408,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'React counter', path: '/react/coding/react-counter' },
       },
       {
+        id: 'valid-parentheses',
+        round: 'Second technical round',
+        kind: 'Algorithm',
+        topic: 'Valid parentheses',
+        question: 'Check whether the parentheses in a string are matched correctly, then explain the time and space complexity. It was the coding problem of the first round in an October 2026 loop.',
+        open: true,
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Valid parentheses (balanced brackets)', path: '/javascript/coding/js-valid-parentheses' },
+      },
+      {
+        id: 'lru-cache',
+        round: 'Second technical round',
+        kind: 'Algorithm',
+        topic: 'LRU cache',
+        question: 'Implement an LRU cache. The interviewer asked for a doubly linked list; the candidate notes that an ordered hash map would use less memory.',
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Create an LRU cache', path: '/javascript/coding/js-create-lru-cache' },
+      },
+      {
         id: 'closure-counters-in-loops',
         round: 'Second technical round',
         kind: 'JavaScript',
@@ -17498,6 +17518,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Implement a throttling function, in the same frontend round.',
         sources: [SERVICENOW_PRACHUB_SENIOR_2026],
         practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+      },
+      {
+        id: 'variable-scope-and-shadowing',
+        round: 'Design or machine coding',
+        kind: 'JavaScript',
+        topic: 'Variable scope and shadowing',
+        question: 'Questions on variable scope in JavaScript and on shadowing, where an inner variable hides an outer one of the same name, in the same frontend round.',
+        promptNotShared: true,
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Predict what hoisted and shadowed names print', path: '/javascript/trivia/js-var-hoisting-shadowing-output' },
+      },
+      {
+        id: 'flatten-an-array',
+        round: 'Design or machine coding',
+        kind: 'JavaScript',
+        topic: 'Flatten an array',
+        question: 'Flatten an array, in the same frontend round; the account does not say how deep it was nested.',
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Flatten one level', path: '/javascript/coding/js-flatten-once' },
       },
       {
         id: 'map-versus-object',

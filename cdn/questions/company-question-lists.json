@@ -22786,7 +22786,7 @@
       ]
     },
     "servicenow": {
-      "total": 35,
+      "total": 39,
       "rounds": [
         {
           "stage": "JavaScript fundamentals",
@@ -22794,11 +22794,11 @@
         },
         {
           "stage": "Second technical round",
-          "count": 6
+          "count": 8
         },
         {
           "stage": "Design or machine coding",
-          "count": 4
+          "count": 6
         },
         {
           "stage": "Hiring manager",
@@ -22969,6 +22969,38 @@
           "answerGuide": null
         },
         {
+          "id": "valid-parentheses",
+          "round": "Second technical round",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-valid-parentheses",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "lru-cache",
+          "round": "Second technical round",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-create-lru-cache",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
           "id": "closure-counters-in-loops",
           "round": "Second technical round",
           "kind": "JavaScript",
@@ -23125,6 +23157,38 @@
           "practice": {
             "route": "/javascript/coding/js-throttle",
             "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "variable-scope-and-shadowing",
+          "round": "Design or machine coding",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-var-hoisting-shadowing-output",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "flatten-an-array",
+          "round": "Design or machine coding",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-flatten-once",
+            "access": "free"
           },
           "answerGuide": null
         },

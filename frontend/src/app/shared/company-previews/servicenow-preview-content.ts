@@ -249,6 +249,11 @@ export const SERVICENOW_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         answer:
           'A 2023 Santa Clara loop began its technical part with a HackerRank screen, and a commenter on a 2022 Amsterdam thread says ServiceNow uses HackerRank for technical interviews. An October 2026 loop ran on Zoom without naming the editor, and the other accounts do not name it either, so ask your recruiter.',
       },
+      {
+        question: 'Can I use AI in a ServiceNow interview?',
+        answer:
+          'Not unless ServiceNow tells you so. Its How we hire page, read in its October 2026 version, allows AI for preparing your application and for practice, and asks candidates to do the interviews, tests and technical challenges on their own. No account here mentions an AI round, so ask your recruiter if yours has one.',
+      },
     ],
   },
   resourceLinks: {
