@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="lsf-time-title lsf-time-desc">
+  <title id="lsf-time-title">One link, two forms, one poster</title>
+  <desc id="lsf-time-desc">A table with five moments and five lanes. At 10:00:00 two forms are open with version 4, the link and its copies are at version 4 with the old page, and a scan ends at a 404 of the pool, because the page has moved. At 10:03:00 Mara saves the new course page and names version 4, and the link becomes version 5. At 10:03:02 the redirect servers have read the change, and a scan opens the new course page, also on a phone that scanned yesterday. At 10:04:00 Jonas saves with version 4, is refused, and the form shows both targets. At 10:04:30 Jonas saves with version 5, and the link becomes version 6 with the right name. The target that Jonas typed first never reached a phone.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="46" font-size="24" font-weight="700" fill="#172033">One link, two forms, one poster</text>
+    <text x="182" y="84" font-size="17" font-weight="700" fill="#46536b">10:00:00</text>
+    <text x="182" y="106" font-size="16" fill="#46536b">two forms open</text>
+    <text x="333" y="84" font-size="17" font-weight="700" fill="#46536b">10:03:00</text>
+    <text x="333" y="106" font-size="16" fill="#46536b">Mara saves</text>
+    <text x="484" y="84" font-size="17" font-weight="700" fill="#46536b">10:03:02</text>
+    <text x="484" y="106" font-size="16" fill="#46536b">changes read</text>
+    <text x="635" y="84" font-size="17" font-weight="700" fill="#46536b">10:04:00</text>
+    <text x="635" y="106" font-size="16" fill="#46536b">Jonas saves</text>
+    <text x="786" y="84" font-size="17" font-weight="700" fill="#46536b">10:04:30</text>
+    <text x="786" y="106" font-size="16" fill="#46536b">one decision</text>
+  </g>
+  <g stroke="#9aa7bc" stroke-width="1.5" stroke-dasharray="4 6" fill="none">
+    <path d="M175 68V456"/>
+    <path d="M326 68V456"/>
+    <path d="M477 68V456"/>
+    <path d="M628 68V456"/>
+    <path d="M779 68V456"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="150" font-size="18" font-weight="700" fill="#172033">Form 1</text>
+    <text x="28" y="172" font-size="16" fill="#46536b">Mara</text>
+    <rect x="178" y="124" width="145" height="58" rx="10" fill="#eef2f9" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="188" y="149" font-size="16" font-weight="700" fill="#46536b">open</text>
+    <text x="188" y="170" font-size="16" font-weight="700" fill="#46536b">version 4</text>
+    <rect x="329" y="124" width="145" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="339" y="149" font-size="16" font-weight="700" fill="#2448b8">new course page</text>
+    <text x="339" y="170" font-size="16" font-weight="700" fill="#2448b8">names version 4</text>
+    <rect x="480" y="124" width="447" height="58" rx="10" fill="#eef2f9" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="490" y="159" font-size="16" font-weight="700" fill="#46536b">closed, saved as version 5</text>
+    <text x="28" y="218" font-size="18" font-weight="700" fill="#172033">Link</text>
+    <text x="28" y="240" font-size="16" fill="#46536b">in LinkService</text>
+    <rect x="178" y="192" width="145" height="58" rx="10" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="188" y="217" font-size="16" font-weight="700" fill="#6b41b0">version 4</text>
+    <text x="188" y="238" font-size="16" font-weight="700" fill="#6b41b0">old page</text>
+    <rect x="329" y="192" width="447" height="58" rx="10" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="339" y="217" font-size="16" font-weight="700" fill="#6b41b0">version 5</text>
+    <text x="339" y="238" font-size="16" font-weight="700" fill="#6b41b0">new course page</text>
+    <rect x="782" y="192" width="145" height="58" rx="10" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="792" y="217" font-size="16" font-weight="700" fill="#6b41b0">version 6</text>
+    <text x="792" y="238" font-size="16" font-weight="700" fill="#6b41b0">right name</text>
+    <text x="28" y="286" font-size="18" font-weight="700" fill="#172033">Form 2</text>
+    <text x="28" y="308" font-size="16" fill="#46536b">Jonas</text>
+    <rect x="178" y="260" width="447" height="58" rx="10" fill="#eef2f9" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="188" y="285" font-size="16" font-weight="700" fill="#46536b">open, version 4</text>
+    <text x="188" y="306" font-size="16" font-weight="700" fill="#46536b">name corrected, other target typed</text>
+    <rect x="631" y="260" width="145" height="58" rx="10" fill="#fdf0e8" stroke="#c2410c" stroke-width="2"/>
+    <text x="641" y="285" font-size="16" font-weight="700" fill="#a3360a">refused</text>
+    <text x="641" y="306" font-size="16" font-weight="700" fill="#a3360a">shows both</text>
+    <rect x="782" y="260" width="145" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="792" y="285" font-size="16" font-weight="700" fill="#2448b8">saved with</text>
+    <text x="792" y="306" font-size="16" font-weight="700" fill="#2448b8">version 5</text>
+    <text x="28" y="354" font-size="18" font-weight="700" fill="#172033">Copies</text>
+    <text x="28" y="376" font-size="16" fill="#46536b">redirect servers</text>
+    <rect x="178" y="328" width="296" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="188" y="353" font-size="16" font-weight="700" fill="#1f7a4a">version 4</text>
+    <text x="188" y="374" font-size="16" font-weight="700" fill="#1f7a4a">old page</text>
+    <rect x="480" y="328" width="447" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="490" y="353" font-size="16" font-weight="700" fill="#1f7a4a">version 5, and 6 within 2 s</text>
+    <text x="490" y="374" font-size="16" font-weight="700" fill="#1f7a4a">new course page</text>
+    <text x="28" y="422" font-size="18" font-weight="700" fill="#172033">A scan</text>
+    <text x="28" y="444" font-size="16" fill="#46536b">at this moment</text>
+    <rect x="178" y="396" width="296" height="58" rx="10" fill="#fdf0e8" stroke="#c2410c" stroke-width="2"/>
+    <text x="188" y="421" font-size="16" font-weight="700" fill="#a3360a">ends at a 404</text>
+    <text x="188" y="442" font-size="16" font-weight="700" fill="#a3360a">of the pool</text>
+    <rect x="480" y="396" width="447" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="490" y="421" font-size="16" font-weight="700" fill="#1f7a4a">opens the new course page</text>
+    <text x="490" y="442" font-size="16" font-weight="700" fill="#1f7a4a">also on a phone that scanned yesterday</text>
+    <text x="28" y="502" font-size="18" font-weight="700" fill="#172033">The target that Jonas typed first never reached a phone.</text>
+  </g>
+</svg>

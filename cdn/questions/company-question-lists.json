@@ -4939,6 +4939,533 @@
         }
       ]
     },
+    "atlassian": {
+      "total": 26,
+      "rounds": [
+        {
+          "stage": "Karat screen, until early 2026",
+          "count": 11
+        },
+        {
+          "stage": "AI-enabled coding",
+          "count": 1
+        },
+        {
+          "stage": "JavaScript coding",
+          "count": 4
+        },
+        {
+          "stage": "Browser coding",
+          "count": 4
+        },
+        {
+          "stage": "System design",
+          "count": 2
+        },
+        {
+          "stage": "Karat screen for full stack, until early 2026",
+          "count": 1
+        },
+        {
+          "stage": "Full-stack craft",
+          "count": 1
+        },
+        {
+          "stage": "Browser coding for full stack",
+          "count": 2
+        }
+      ],
+      "roundNotStated": 0,
+      "newestAccount": "2026-10",
+      "questions": [
+        {
+          "id": "a-board-for-a-team",
+          "round": "System design",
+          "kind": "Frontend system design",
+          "accounts": 5,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/system-design/team-task-board",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-drag-drop-board",
+            "access": "premium"
+          },
+          "answerGuide": "one-person-then-a-team"
+        },
+        {
+          "id": "feature-flag-helper",
+          "round": "JavaScript coding",
+          "kind": "Practical coding",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-feature-flag-client",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-feature-flag-component",
+            "access": "premium"
+          },
+          "answerGuide": "one-request-for-every-flag"
+        },
+        {
+          "id": "a-tree-that-opens",
+          "round": "Browser coding",
+          "kind": "React build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-tree-load-on-demand",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "a-game-on-a-board",
+          "round": "Browser coding",
+          "kind": "React build",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-vanilla-line-game",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "measure-a-function",
+          "round": "JavaScript coding",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-measure-duration",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "extend-an-app-with-an-assistant",
+          "round": "AI-enabled coding",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-finish-the-piano-guide",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-ai-assistant-three-changes",
+            "access": "premium"
+          },
+          "answerGuide": "you-decide-it-types"
+        },
+        {
+          "id": "a-bar-chart-with-tooltips",
+          "round": "Browser coding for full stack",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-bar-chart",
+            "access": "free"
+          },
+          "answerGuide": "the-column-is-the-button"
+        },
+        {
+          "id": "a-dropdown-or-a-menu",
+          "round": "Browser coding",
+          "kind": "UI build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-03",
+          "newUntil": "2025-05-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-vanilla-dropdown-port",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "events-in-groups",
+          "round": "JavaScript coding",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-batch-by-size-or-time",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/javascript/coding/js-quiet-logger",
+            "access": "premium"
+          },
+          "answerGuide": "the-first-event-starts-the-clock"
+        },
+        {
+          "id": "tabs-that-load-late",
+          "round": "Browser coding",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "from-the-click-to-the-database",
+          "round": "Full-stack craft",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-08",
+          "newUntil": "2024-10-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-what-happens-when-you-type-a-url",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "an-editor-for-several-people",
+          "round": "System design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/online-spreadsheet",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/system-design/shared-text-editor",
+            "access": "premium"
+          },
+          "answerGuide": "two-edits-at-one-moment"
+        },
+        {
+          "id": "a-table-that-filters",
+          "round": "Browser coding for full stack",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-dashboard-with-filters",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-filterable-user-list",
+            "access": "premium"
+          },
+          "answerGuide": "where-does-the-search-run"
+        },
+        {
+          "id": "moves-through-folders",
+          "round": "JavaScript coding",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-01",
+          "newUntil": "2025-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-valid-parentheses",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/javascript/coding/js-folder-access-over-time",
+            "access": "premium"
+          },
+          "answerGuide": "a-stack-of-names"
+        },
+        {
+          "id": "what-does-it-print",
+          "round": "Karat screen, until early 2026",
+          "kind": "JavaScript",
+          "accounts": 6,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-event-loop-nested-microtask-output",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "a-list-in-plain-javascript",
+          "round": "Karat screen, until early 2026",
+          "kind": "Practical coding",
+          "accounts": 7,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-repair-a-list",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-vanilla-crud-list",
+            "access": "premium"
+          },
+          "answerGuide": "a-list-without-react"
+        },
+        {
+          "id": "a-piece-of-ui-from-a-picture",
+          "round": "Karat screen, until early 2026",
+          "kind": "UI build",
+          "accounts": 8,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/css/coding/css-style-given-page",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "async-or-defer",
+          "round": "Karat screen, until early 2026",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-deferred-scripts",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "a-hole-in-the-page",
+          "round": "Karat screen, until early 2026",
+          "kind": "Web fundamentals",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-xss-dom-sinks",
+            "access": "free"
+          },
+          "answerGuide": "text-stays-text"
+        },
+        {
+          "id": "a-borrowed-method",
+          "round": "Karat screen, until early 2026",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-call-apply-bind",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "coercion-and-closures",
+          "round": "Karat screen, until early 2026",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-01",
+          "newUntil": "2025-04-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-closures",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "a-bug-in-the-checks-of-a-form",
+          "round": "Karat screen, until early 2026",
+          "kind": "UI debugging",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-01",
+          "newUntil": "2025-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-signup-form-validation",
+            "access": "free"
+          },
+          "answerGuide": "four-bugs-in-one-form"
+        },
+        {
+          "id": "bandwidth-or-latency",
+          "round": "Karat screen, until early 2026",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-03",
+          "newUntil": "2025-05-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-performance-optimize-load-time",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "a-login-step-by-step",
+          "round": "Karat screen for full stack, until early 2026",
+          "kind": "Web fundamentals",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-jwt-vs-session-cookies",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "when-one-api-keeps-failing",
+          "round": "Karat screen, until early 2026",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-07",
+          "newUntil": "2023-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/resilient-checkout-payment-flow",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/javascript/coding/js-retry-exponential-backoff",
+            "access": "premium"
+          },
+          "answerGuide": "a-page-with-a-missing-part"
+        },
+        {
+          "id": "the-longest-mirrored-text",
+          "round": "Karat screen, until early 2026",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-07",
+          "newUntil": "2023-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-longest-palindromic-substring",
+            "access": "premium"
+          },
+          "answerGuide": "start-in-the-middle"
+        },
+        {
+          "id": "words-from-letters",
+          "round": "Karat screen for full stack, until early 2026",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-03",
+          "newUntil": "2025-05-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-sort-by-frequency",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "words-with-the-same-letters",
+          "round": "Karat screen for full stack, until early 2026",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-highest-average-per-name",
+            "access": "free"
+          },
+          "answerGuide": null
+        }
+      ]
+    },
     "autodesk": {
       "total": 27,
       "rounds": [
@@ -23665,6 +24192,633 @@
         }
       ]
     },
+    "oracle": {
+      "total": 32,
+      "rounds": [
+        {
+          "stage": "First technical call",
+          "count": 6
+        },
+        {
+          "stage": "Technical interviews",
+          "count": 11
+        },
+        {
+          "stage": "Live build",
+          "count": 3
+        },
+        {
+          "stage": "Design questions",
+          "count": 3
+        },
+        {
+          "stage": "First technical call (general jobs)",
+          "count": 2
+        },
+        {
+          "stage": "Technical interviews (general jobs)",
+          "count": 3
+        },
+        {
+          "stage": "Debugging (general jobs)",
+          "count": 1
+        },
+        {
+          "stage": "Design questions (general jobs)",
+          "count": 2
+        },
+        {
+          "stage": "Hiring manager (general jobs)",
+          "count": 1
+        }
+      ],
+      "roundNotStated": 0,
+      "newestAccount": "2026-12",
+      "questions": [
+        {
+          "id": "form-that-checks-every-field",
+          "round": "First technical call",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-10",
+          "newUntil": "2024-12-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-signup-form-validation",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-form-and-table",
+            "access": "premium"
+          },
+          "answerGuide": "rules-first-then-the-form"
+        },
+        {
+          "id": "promises-and-async-await",
+          "round": "Technical interviews",
+          "kind": "JavaScript",
+          "accounts": 8,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-promises-async-await",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "event-loop",
+          "round": "First technical call",
+          "kind": "JavaScript",
+          "accounts": 7,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-event-loop",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "accordion-in-plain-javascript",
+          "round": "First technical call (general jobs)",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-01",
+          "newUntil": "2025-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-accordion",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-accordion-faq",
+            "access": "premium"
+          },
+          "answerGuide": "from-the-button-to-its-text"
+        },
+        {
+          "id": "a-slow-app",
+          "round": "First technical call",
+          "kind": "Web fundamentals",
+          "accounts": 7,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/web-performance-optimize-load-time",
+            "access": "free"
+          },
+          "answerGuide": "read-the-stairs"
+        },
+        {
+          "id": "hooks-in-one-component",
+          "round": "First technical call",
+          "kind": "React concepts",
+          "accounts": 7,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-useref-vs-usestate",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "react-or-angular",
+          "round": "Technical interviews",
+          "kind": "React concepts",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-angular-vs-react-vs-vue",
+            "access": "free"
+          },
+          "answerGuide": "first-the-job-then-the-name"
+        },
+        {
+          "id": "why-react-at-all",
+          "round": "Technical interviews",
+          "kind": "React concepts",
+          "accounts": 5,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-diffing-algorithm",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "debounce",
+          "round": "First technical call",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-debounce",
+            "access": "free"
+          },
+          "answerGuide": "four-follow-ups-to-a-debounce"
+        },
+        {
+          "id": "closures",
+          "round": "Technical interviews",
+          "kind": "JavaScript",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-closures",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "link-shortener",
+          "round": "Design questions",
+          "kind": "Frontend system design",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-04",
+          "newUntil": "2026-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/http-rest-api",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/system-design/link-shortener-front-to-back",
+            "access": "premium"
+          },
+          "answerGuide": "a-short-address-on-the-radio"
+        },
+        {
+          "id": "from-address-to-page",
+          "round": "First technical call (general jobs)",
+          "kind": "Web fundamentals",
+          "accounts": 5,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-what-happens-when-you-type-a-url",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "singleton",
+          "round": "Technical interviews",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-singleton-pattern",
+            "access": "free"
+          },
+          "answerGuide": "one-object-for-the-whole-page"
+        },
+        {
+          "id": "window-and-global",
+          "round": "Technical interviews",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-10",
+          "newUntil": "2024-12-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-window-vs-globalthis",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "pages-of-a-long-list",
+          "round": "Design questions",
+          "kind": "Frontend system design",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-09",
+          "newUntil": "2026-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/infinite-scroll-list",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-cursor-list-infinite-scroll",
+            "access": "premium"
+          },
+          "answerGuide": "do-you-need-page-40"
+        },
+        {
+          "id": "a-pair-with-a-total",
+          "round": "Technical interviews",
+          "kind": "Algorithm",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-09",
+          "newUntil": "2025-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "linked-list-and-search-tree",
+          "round": "Technical interviews",
+          "kind": "Algorithm",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-linked-list-toolkit",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "when-does-it-render-again",
+          "round": "Technical interviews",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-07",
+          "newUntil": "2024-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-rerender-decision-and-render",
+            "access": "free"
+          },
+          "answerGuide": "what-renders-after-this-click"
+        },
+        {
+          "id": "cross-site-scripting",
+          "round": "Hiring manager (general jobs)",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-12",
+          "newUntil": "2027-03-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-xss-vs-csrf",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "longest-shared-text",
+          "round": "Technical interviews",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-common-substring-and-minimum-window",
+            "access": "premium"
+          },
+          "answerGuide": "a-table-of-runs"
+        },
+        {
+          "id": "many-people-at-once",
+          "round": "Design questions",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-02",
+          "newUntil": "2025-04-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/http-caching-basics",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "import-require-lock-file",
+          "round": "Technical interviews (general jobs)",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-esm-vs-cjs",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "a-search-bar",
+          "round": "Design questions (general jobs)",
+          "kind": "Frontend system design",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-07",
+          "newUntil": "2026-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-autocomplete-search-starter",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/system-design/realtime-search-debounce-cache",
+            "access": "premium"
+          },
+          "answerGuide": "ask-which-part-matters"
+        },
+        {
+          "id": "screen-during-a-long-request",
+          "round": "First technical call",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-02",
+          "newUntil": "2024-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
+          "answerGuide": "waiting-is-not-working"
+        },
+        {
+          "id": "a-very-large-set-of-records",
+          "round": "Design questions (general jobs)",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-12",
+          "newUntil": "2025-03-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-virtualized-list-recycling",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/system-design/search-and-filters-large-table",
+            "access": "premium"
+          },
+          "answerGuide": "nobody-reads-two-million-rows"
+        },
+        {
+          "id": "scope-and-hoisting",
+          "round": "Technical interviews (general jobs)",
+          "kind": "JavaScript",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2023-02",
+          "newUntil": "2023-04-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-hoisting",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "session-storage-with-an-end",
+          "round": "Technical interviews (general jobs)",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-02",
+          "newUntil": "2023-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-storage-ttl-cache",
+            "access": "free"
+          },
+          "answerGuide": "store-the-end-not-a-timer"
+        },
+        {
+          "id": "a-list-from-an-api",
+          "round": "Live build",
+          "kind": "Practical coding",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2022-02",
+          "newUntil": "2022-04-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "find-the-faults",
+          "round": "Debugging (general jobs)",
+          "kind": "UI debugging",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2023-09",
+          "newUntil": "2023-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-repair-a-list",
+            "access": "free"
+          },
+          "answerGuide": "the-same-five-places"
+        },
+        {
+          "id": "a-page-from-a-screenshot",
+          "round": "Live build",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2022-01",
+          "newUntil": "2022-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/coding/css-style-given-page",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-landing-page-design-spec",
+            "access": "premium"
+          },
+          "answerGuide": "measure-before-you-write"
+        },
+        {
+          "id": "a-board-game-for-two",
+          "round": "Live build",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2022-05",
+          "newUntil": "2022-07-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-line-game",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-connect-four",
+            "access": "premium"
+          },
+          "answerGuide": "a-list-of-moves"
+        },
+        {
+          "id": "a-better-shuffle",
+          "round": "Technical interviews",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2022-02",
+          "newUntil": "2022-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-randomized-set",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-shuffle-and-deal-cards",
+            "access": "premium"
+          },
+          "answerGuide": "count-what-the-shuffle-does"
+        },
+        {
+          "id": "a-covered-card",
+          "round": null,
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-09",
+          "newUntil": "2023-11-29",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/css/coding/css-overlapping-cards",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "a-random-password",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-08",
+          "newUntil": "2023-10-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/javascript/coding/js-validate-username",
+            "access": "free"
+          },
+          "answerGuide": null
+        }
+      ]
+    },
     "palo-alto-networks": {
       "total": 20,
       "rounds": [
@@ -25634,6 +26788,714 @@
           "practice": {
             "route": "/javascript/debug/js-debug-spoken-prefix-review",
             "access": "premium"
+          },
+          "answerGuide": null
+        }
+      ]
+    },
+    "salesforce": {
+      "total": 36,
+      "rounds": [
+        {
+          "stage": "Online test",
+          "count": 2
+        },
+        {
+          "stage": "Hiring manager",
+          "count": 4
+        },
+        {
+          "stage": "JavaScript, CSS and React",
+          "count": 13
+        },
+        {
+          "stage": "Frontend design",
+          "count": 6
+        },
+        {
+          "stage": "Code review",
+          "count": 1
+        },
+        {
+          "stage": "Hiring day",
+          "count": 4
+        },
+        {
+          "stage": "Online assessment",
+          "count": 1
+        },
+        {
+          "stage": "Frontend round",
+          "count": 1
+        },
+        {
+          "stage": "Design",
+          "count": 2
+        },
+        {
+          "stage": "Manager round",
+          "count": 2
+        }
+      ],
+      "roundNotStated": 0,
+      "newestAccount": "2026-04",
+      "questions": [
+        {
+          "id": "review-of-a-change",
+          "round": "Code review",
+          "kind": "Practical coding",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-vanilla-repair-a-list",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-four-pull-requests-review",
+            "access": "premium"
+          },
+          "answerGuide": "a-change-to-review"
+        },
+        {
+          "id": "low-frame-rate",
+          "round": "Hiring manager",
+          "kind": "Web fundamentals",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-low-frame-rate",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "map-to-drag-and-zoom",
+          "round": "Frontend design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/zoomable-map-in-the-browser",
+            "access": "premium"
+          },
+          "answerGuide": "map-in-the-browser"
+        },
+        {
+          "id": "canvas-or-elements",
+          "round": "Hiring manager",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-canvas-vs-svg-vs-dom",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "bar-chart",
+          "round": "JavaScript, CSS and React",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-01",
+          "newUntil": "2024-03-31",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-bar-chart",
+            "access": "free"
+          },
+          "answerGuide": "bars-without-a-library"
+        },
+        {
+          "id": "event-loop",
+          "round": "JavaScript, CSS and React",
+          "kind": "JavaScript",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-04",
+          "newUntil": "2026-06-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-event-loop",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "chat-app",
+          "round": "Frontend design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/messaging-inbox-frontend",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-chat-rooms",
+            "access": "premium"
+          },
+          "answerGuide": "chat-in-the-browser"
+        },
+        {
+          "id": "smallest-gap",
+          "round": "Online test",
+          "kind": "Algorithm",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "own-bind",
+          "round": "JavaScript, CSS and React",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-implement-bind",
+            "access": "free"
+          },
+          "answerGuide": "bind-by-hand"
+        },
+        {
+          "id": "debounce",
+          "round": "Hiring day",
+          "kind": "JavaScript",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-debounce",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "lights-in-a-loop",
+          "round": "Frontend round",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-repeating-signal-sequence",
+            "access": "free"
+          },
+          "answerGuide": "steps-in-a-loop"
+        },
+        {
+          "id": "merge-time-ranges",
+          "round": "Hiring day",
+          "kind": "Algorithm",
+          "accounts": 5,
+          "banks": 0,
+          "latest": "2026-04",
+          "newUntil": "2026-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-interval-toolkit",
+            "access": "premium"
+          },
+          "answerGuide": "time-ranges"
+        },
+        {
+          "id": "own-promise",
+          "round": "JavaScript, CSS and React",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-01",
+          "newUntil": "2024-03-31",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-promises-async-await",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/javascript/coding/js-promise-polyfill",
+            "access": "premium"
+          },
+          "answerGuide": "later-with-finally"
+        },
+        {
+          "id": "groups-in-a-network",
+          "round": "Online test",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-grid-steps-groups-and-spread",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "longest-rise",
+          "round": "Hiring day",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/coding/js-binary-search-toolkit",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "message-box",
+          "round": "Hiring manager",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/ai-chat-textarea-design",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-chips-input-autocomplete",
+            "access": "premium"
+          },
+          "answerGuide": "message-box-with-tags"
+        },
+        {
+          "id": "smooth-animation",
+          "round": "Hiring manager",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/css/trivia/css-hardware-acceleration",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "search-bar",
+          "round": "Design",
+          "kind": "Frontend system design",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-autocomplete-search-starter",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/system-design/realtime-search-debounce-cache",
+            "access": "premium"
+          },
+          "answerGuide": "search-bar-tests"
+        },
+        {
+          "id": "shared-text-editor",
+          "round": "Frontend design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/online-spreadsheet",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/system-design/shared-text-editor",
+            "access": "premium"
+          },
+          "answerGuide": "two-people-one-text"
+        },
+        {
+          "id": "rendering-path",
+          "round": "JavaScript, CSS and React",
+          "kind": "Web fundamentals",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/html/trivia/html-parsing-rendering",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "query-tool",
+          "round": "Design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-03",
+          "newUntil": "2024-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/schema-driven-admin-forms",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/system-design/config-driven-widget-builder",
+            "access": "premium"
+          },
+          "answerGuide": "questions-by-dragging"
+        },
+        {
+          "id": "site-for-coding-tasks",
+          "round": "Frontend design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-11",
+          "newUntil": "2024-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-web-workers-basics",
+            "access": "free"
+          },
+          "answerGuide": "untrusted-code-with-a-limit"
+        },
+        {
+          "id": "semantic-html",
+          "round": "JavaScript, CSS and React",
+          "kind": "Web fundamentals",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/html/trivia/html-semantic-elements",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "flexbox-or-grid",
+          "round": "JavaScript, CSS and React",
+          "kind": "Web fundamentals",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/trivia/css-grid-vs-flexbox",
+            "access": "free"
+          },
+          "answerGuide": "one-page-in-grid"
+        },
+        {
+          "id": "phones-and-desktops",
+          "round": "JavaScript, CSS and React",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-mobile-friendly-website",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "which-rule-wins",
+          "round": "Hiring day",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/css/trivia/css-cascade-order",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "resource-hints",
+          "round": "JavaScript, CSS and React",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-resource-hints",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "slow-clicks",
+          "round": "JavaScript, CSS and React",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/web-core-web-vitals",
+            "access": "free"
+          },
+          "answerGuide": "where-the-click-went"
+        },
+        {
+          "id": "client-side-rendering",
+          "round": "JavaScript, CSS and React",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-csr-vs-ssr",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "single-page-apps",
+          "round": "Manager round",
+          "kind": "Web fundamentals",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/web-spa-vs-mpa",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "less-traffic",
+          "round": "Frontend design",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-11",
+          "newUntil": "2024-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/http-caching-basics",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "empty-table",
+          "round": "Manager round",
+          "kind": "UI debugging",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-10",
+          "newUntil": "2023-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
+          "answerGuide": "follow-the-data"
+        },
+        {
+          "id": "ref-from-the-parent",
+          "round": "JavaScript, CSS and React",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-useimperativehandle-forwardref",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "prop-drilling",
+          "round": "JavaScript, CSS and React",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-context-performance-issues",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "list-to-change",
+          "round": "Online assessment",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2022-05",
+          "newUntil": "2022-07-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-todo-list",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-vanilla-crud-list",
+            "access": "premium"
+          },
+          "answerGuide": "one-list-one-render"
+        },
+        {
+          "id": "form-in-react",
+          "round": "Frontend design",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-11",
+          "newUntil": "2024-01-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-signup-form-validation",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "rooms-for-meetings",
+          "round": "Technical interviews",
+          "kind": "Algorithm",
+          "accounts": 5,
+          "banks": 0,
+          "latest": "2026-12",
+          "newUntil": "2027-03-01",
+          "open": false,
+          "unlockable": true,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-interval-toolkit",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "smallest-window",
+          "round": "Technical interviews",
+          "kind": "Algorithm",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-common-substring-and-minimum-window",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "same-letters",
+          "round": "Technical interviews",
+          "kind": "Algorithm",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-sort-by-frequency",
+            "access": "free"
           },
           "answerGuide": null
         }

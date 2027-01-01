@@ -353,6 +353,21 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'Morgan Stanley',
     monogram: 'M',
   },
+  oracle: {
+    slug: 'oracle',
+    label: 'Oracle',
+    monogram: 'O',
+  },
+  salesforce: {
+    slug: 'salesforce',
+    label: 'Salesforce',
+    monogram: 'S',
+  },
+  atlassian: {
+    slug: 'atlassian',
+    label: 'Atlassian',
+    monogram: 'A',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

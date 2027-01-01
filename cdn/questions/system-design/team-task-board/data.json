@@ -1,0 +1,48 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface Column {\n  id: string;\n  title: string;\n  byHand: boolean; // false for Done: newest on top\n  limit: number | null;\n  mayDrop: boolean;\n}\n\ninterface Card {\n  id: string;\n  title: string;\n  person: string;\n  column: string;\n  position: number; // in Done: the change that brought it\n  archived: boolean; // keeps its column and position\n}\n\ninterface Move {\n  id: string; // the same for each repeat\n  card: string;\n  to: string;\n  before: string | null; // the card below; null: the end, in Done the top\n  seen: number; // the last change on the page at the drop\n}\n\ninterface BoardState {\n  change: number;\n  columns: Column[];\n  cards: Map<string, Card>; // confirmed\n  doneFrom: number; // older cards of Done are not loaded\n  doneTotal: number;\n  waiting: (Move & { dropped: Date; reply: MoveReply | null })[];\n}\n\nfunction cardsOf(state: BoardState, column: Column): Card[] {\n  const cards = [...state.cards.values()]\n    .filter((card) => card.column === column.id)\n    .filter((card) => column.byHand || card.position >= state.doneFrom)\n    .sort((a, b) =>\n      column.byHand ? a.position - b.position : b.position - a.position,\n    );\n  for (const move of state.waiting) {\n    const old = cards.findIndex((card) => card.id === move.card);\n    if (old >= 0) cards.splice(old, 1);\n    const card = state.cards.get(move.card);\n    if (!card || move.to !== column.id) continue;\n    const below = column.byHand\n      ? cards.findIndex((other) => other.id === move.before)\n      : 0;\n    cards.splice(below < 0 ? cards.length : below, 0, card);\n  }\n  return cards.filter((card) => !card.archived);\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "team-task-board-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Ten cards into the same gap of Sewing",
+      "columns": [
+        "Card",
+        "Position",
+        "Room above the coat"
+      ],
+      "rows": [
+        [
+          "Before",
+          "Red gloves 1000, Green coat 2000",
+          "1000"
+        ],
+        [
+          "Tenth",
+          "1999.02",
+          "0.98"
+        ],
+        [
+          "Room under 1",
+          "In the same change, the service numbers the column anew, archived cards too: 1000, 2000, 3000",
+          "1000"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Positions, Done and a filter",
+      "text": "Only the service sets positions: the middle in a gap, archived cards included, 1000 less at the top, 1000 more at the end. Done has the newest card on top. The position of a card there is the change that brought it, so the next part is \"20 cards before 2960\". An older part never replaces a card on the page, and a new load cancels it. The service counts Done: 400, and the page adds its waiting moves. Open columns count what cardsOf returns. With a filter, a card lands directly above the visible card below it, and the gap says: 2 hidden."
+    }
+  ]
+}

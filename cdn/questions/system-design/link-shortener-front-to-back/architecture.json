@@ -1,0 +1,48 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "One link record, two hosts",
+      "editorialRole": "canonical-model",
+      "text": "The staff work on links.example, and readers come to go.example. Only LinkService writes a link. Two redirect servers hold all links in memory. Every 2 seconds, one question at a time, they ask for changes since the last reply, and for the minute before it, because a save can become visible late. They take a link only if its version is higher. Once an hour, and after each start, they read all links and replace the copy, so a missed change arrives within the hour. Each reply brings the whole list of stopped links and domains, so no stop is missed. Capital letters are made small, in a new ending and in each scan. For an unknown code they ask LinkService before they reply with 404, so a new link works at once."
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/link-shortener-front-to-back/link-form-to-phone.svg",
+      "alt": "The form writes a link, a scan reads a copy.",
+      "caption": "Staff write, and phones read a copy.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Form, LinkService, redirect servers, phone."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: the page behind a poster moves",
+      "steps": [
+        {
+          "title": "10:00:00, two forms are open",
+          "text": "300 posters for a swimming course show go.example/k7m2xp. The pool has rebuilt its website, and the old course page answers 404. A nightly check wrote to the press office, which owns the link. Mara and Jonas both have version 4 open."
+        },
+        {
+          "title": "10:03:00, Mara saves",
+          "text": "Mara puts in the new course page. The request names version 4. The service compares and writes in one step: 4 is the newest, so this becomes version 5."
+        },
+        {
+          "title": "10:03:02, the phones follow",
+          "text": "Both redirect servers have version 5. A phone that scanned yesterday gets the new page, too, because it kept nothing."
+        },
+        {
+          "title": "10:04:00, Jonas saves",
+          "text": "Jonas has corrected the name and put in the start page of the pool. This request names version 4, too, so the service refuses it and sends version 5. The form compares that with what it loaded. A field that only one of them changed keeps that change, here the name from Jonas. Both changed the target, so it shows both. It always says who saved last and when. Nothing is saved yet."
+        },
+        {
+          "title": "10:04:30, one decision",
+          "text": "Jonas chooses the target from Mara and saves with version 5. Version 6 has the right name."
+        }
+      ]
+    }
+  ]
+}

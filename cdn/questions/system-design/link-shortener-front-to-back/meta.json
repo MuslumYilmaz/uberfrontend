@@ -1,0 +1,123 @@
+{
+  "id": "link-shortener-front-to-back",
+  "title": "Design a Link Shortener: Form, Redirect and Click Counts",
+  "description": "Design a link shortener for 400 people in a city office who print short addresses and QR codes on posters: the form, the function that makes a code, the redirect, click counts, and what happens when a target moves or turns harmful.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "caching",
+    "concurrency",
+    "error-handling",
+    "forms",
+    "frontend-architecture",
+    "http",
+    "http-cache",
+    "pagination",
+    "security",
+    "validation"
+  ],
+  "companies": [
+    "oracle"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2027-01-01",
+  "seo": {
+    "title": "URL Shortener System Design: Form, Redirect, Click Counts",
+    "description": "URL shortener system design from the form to the redirect: codes for print, 301 or 302, click counts with privacy, and two people who edit one link."
+  },
+  "premiumPreview": {
+    "summary": "Design a link shortener for a city office whose 400 people print short addresses and QR codes on posters. Paper cannot be corrected, and the pages behind it keep moving.",
+    "learningOutcomes": [
+      "Decide what the form checks, and what a person sees while a link is being made or a reply is lost.",
+      "Work out how long a short code has to be, and write the function that makes it.",
+      "Choose the status code of the redirect by what browsers do with it, and count clicks with little delay and no tracking.",
+      "Decide what happens when two people edit one link, and when a target turns harmful."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of a poster whose target page moves, the typed contracts with the function that makes a code, two diagrams, the table of status codes with a test in Chromium, the steps against a harmful target, and the tables of choices and failures."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/link-shortener-front-to-back.md",
+    "primaryKeyword": "url shortener system design",
+    "searchIntent": "Prepare a system design answer for a link shortener that starts at the form in the browser and goes on to the code, the redirect and the click counts.",
+    "readerPromise": "The reader can explain which addresses the form refuses, how long a short code is and why, what each redirect status means for the cache and the counts, and what happens when two people change one link.",
+    "uniqueAngle": "Every decision follows from paper: a short address on 300 posters cannot be corrected, so follow one poster whose target page moves while two people of the city office edit its link.",
+    "factCheckedAt": "2027-01-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "oracle",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/6402515/",
+        "sourceTitle": "Oracle senior member of technical staff (UI) interview, February 2025 (LeetCode Discuss)",
+        "checkedAt": "2027-01-01"
+      }
+    ]
+  },
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design a link shortener for a city office. About 400 people turn long web addresses into short ones and print them on posters and letters, also as QR codes. Paper on a wall cannot be corrected. Walk through the form, the short code, the function that makes it, the redirect and the click counts. Then follow one poster: its target page moves while two people edit the same link. Close with a target that turns harmful.",
+    "constraints": [
+      "A printed address is never given to another link.",
+      "People who scan a code are not followed.",
+      "The form works with a keyboard and a screen reader."
+    ],
+    "expectedDecisions": [
+      "Keep the code for good and let only its target change; a code never passes to another link.",
+      "Draw the code at random and let a unique index in the database refuse one that is taken.",
+      "Redirect with a 302 that no browser keeps, so that a new target and every scan come through the service."
+    ],
+    "prerequisites": [
+      "HTTP redirects",
+      "Cache-Control",
+      "Clipboard API"
+    ],
+    "coreSkills": [
+      "Codes for print",
+      "Redirects and browser caches",
+      "Repeated requests",
+      "Two editors, one record"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "The target changes, the code never does.",
+        "Each scan asks go.example again."
+      ],
+      "strongSignals": [
+        "The code length follows from wrong typing.",
+        "A late save shows both changes."
+      ],
+      "expertStretch": "Explain why a 410 needs no-store, too.",
+      "redFlag": "A 301 on a printed poster."
+    }
+  },
+  "contentSchemaVersion": 2
+}

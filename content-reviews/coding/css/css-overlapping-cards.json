@@ -1,0 +1,58 @@
+{
+  "id": "css-overlapping-cards",
+  "tech": "css",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "1375e6a00ad2c62530ab5c3649cc994fe3f87402c8eaf5a3a8bee9edd5ce72d0",
+  "pageHash": "fa113e85031d5331ce5e69e36b6b4f9a247faf5445bab4df74b9bf802e26317d",
+  "checksHash": "e0f1e99d5796bea6367fd67dffa9d3a3e0ff9a8e834d3a1bc3ffb67c6bc33337",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "review",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "B1": "One of three blind solutions fails two checks, and rightly: its fourth card never comes in front of the fifth one. The tilt makes a stacking context around the link, so the z-index of the link does not count outside of it. This is the point of the task.",
+    "A3": "All six correct versions pass, also the two with narrow list items that the finding is about.",
+    "A4": "Not checked, and left like this: a look that changes only at the card right after the one in front; a card that leaves its old place only when it has the keyboard focus; and a card that does not come to the front only in windows from 601 to 999 px. The checks look for this at other cards, under the pointer, and in other widths.",
+    "B4": "Not checked, and left like this: a look that changes only at the card right after the one in front; a card that leaves its old place only when it has the keyboard focus; and a card that does not come to the front only in windows from 601 to 999 px. The checks look for this at other cards, under the pointer, and in other widths."
+  }
+}

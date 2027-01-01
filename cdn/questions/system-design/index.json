@@ -1,5 +1,290 @@
 [
   {
+    "id": "shared-text-editor",
+    "title": "Design a Shared Text Editor: Typing Together Without Losing Words",
+    "description": "Design an editor in which four writers and a director finish a radio play together: bold text, two edits in one word, undo, comments, pasted text, and a writer on a train who loses the connection.",
+    "discovery": {
+      "teaser": "A writer on a train bolds a sentence without a connection, while the director in the studio deletes half of it.",
+      "guideLabel": "Follow one bold sentence"
+    },
+    "tags": [
+      "accessibility",
+      "concurrency",
+      "frontend-architecture",
+      "history",
+      "keyboard",
+      "offline-first",
+      "performance",
+      "real-time",
+      "security",
+      "state-management",
+      "text",
+      "web-apis"
+    ],
+    "companies": [
+      "atlassian",
+      "salesforce"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "difficulty": "hard",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design an editor in the browser for the text of a radio play of 90 minutes. Four writers and a director type in it at the same time, on the evening before the recording. Bold text looks bold while they type. Walk through the form of the text, the way of one key, two edits in one word, undo, comments and pasted text. Then follow a writer on a train who bolds a sentence offline, while the director deletes half of it.",
+      "constraints": [
+        "Typed words do not get lost.",
+        "Typing never waits for the network.",
+        "Keyboard and screen reader users can write, too."
+      ],
+      "expectedDecisions": [
+        "Keep the text as blocks with marks, not as HTML, and turn each input into one change.",
+        "Let one service number all changes, and move the places in a change over those that came before it.",
+        "Let undo take back only your own change, also when others have typed since."
+      ],
+      "prerequisites": [
+        "contenteditable",
+        "beforeinput event",
+        "WebSocket"
+      ],
+      "coreSkills": [
+        "Text as data",
+        "Merging edits",
+        "Undo among several people",
+        "Input methods and pasting"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "The text is data, and HTML is only drawn.",
+          "Two edits in one word both survive."
+        ],
+        "strongSignals": [
+          "Undo leaves the work of others alone.",
+          "Nothing disturbs an input method inside a word."
+        ],
+        "expertStretch": "Say when ids for letters are better.",
+        "redFlag": "Saving the whole text, so the last one wins."
+      }
+    }
+  },
+  {
+    "id": "link-shortener-front-to-back",
+    "title": "Design a Link Shortener: Form, Redirect and Click Counts",
+    "description": "Design a link shortener for 400 people in a city office who print short addresses and QR codes on posters: the form, the function that makes a code, the redirect, click counts, and what happens when a target moves or turns harmful.",
+    "discovery": {
+      "teaser": "A short address on 300 posters leads to a page that has just moved, and two people open the same link to repair it.",
+      "guideLabel": "Follow one printed link"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "error-handling",
+      "forms",
+      "frontend-architecture",
+      "http",
+      "http-cache",
+      "pagination",
+      "security",
+      "validation"
+    ],
+    "companies": [
+      "oracle"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design a link shortener for a city office. About 400 people turn long web addresses into short ones and print them on posters and letters, also as QR codes. Paper on a wall cannot be corrected. Walk through the form, the short code, the function that makes it, the redirect and the click counts. Then follow one poster: its target page moves while two people edit the same link. Close with a target that turns harmful.",
+      "constraints": [
+        "A printed address is never given to another link.",
+        "People who scan a code are not followed.",
+        "The form works with a keyboard and a screen reader."
+      ],
+      "expectedDecisions": [
+        "Keep the code for good and let only its target change; a code never passes to another link.",
+        "Draw the code at random and let a unique index in the database refuse one that is taken.",
+        "Redirect with a 302 that no browser keeps, so that a new target and every scan come through the service."
+      ],
+      "prerequisites": [
+        "HTTP redirects",
+        "Cache-Control",
+        "Clipboard API"
+      ],
+      "coreSkills": [
+        "Codes for print",
+        "Redirects and browser caches",
+        "Repeated requests",
+        "Two editors, one record"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "The target changes, the code never does.",
+          "Each scan asks go.example again."
+        ],
+        "strongSignals": [
+          "The code length follows from wrong typing.",
+          "A late save shows both changes."
+        ],
+        "expertStretch": "Explain why a 410 needs no-store, too.",
+        "redFlag": "A 301 on a printed poster."
+      }
+    }
+  },
+  {
+    "id": "zoomable-map-in-the-browser",
+    "title": "Design a Zoomable Map in the Browser: Tiles, Gestures and Markers",
+    "description": "Design the map of a national park that people drag and zoom: 1,900 km of paths, 26,000 places, tiles on a weak mountain line, a pinch over three zoom levels, markers, and an area for a walk without a connection.",
+    "discovery": {
+      "teaser": "A walker on a ridge pinches the map from zoom 9 to zoom 12 on a weak line, while tiles of zoom 10 are still on their way.",
+      "guideLabel": "Follow one pinch"
+    },
+    "tags": [
+      "accessibility",
+      "caching",
+      "cancellation",
+      "events",
+      "frontend-architecture",
+      "memory",
+      "offline-first",
+      "performance",
+      "rendering",
+      "service-worker",
+      "state-management",
+      "web-workers"
+    ],
+    "companies": [
+      "salesforce"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "difficulty": "hard",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the browser map of a national park with 1,900 km of paths and 26,000 places, such as huts and springs. People plan a walk at a desk and open the map again on the mountain, on a phone with a weak line or none. They drag the map and zoom between nine levels. Walk through tiles, view, gestures and markers. Then follow a pinch from zoom 9 to zoom 12 while tiles of zoom 10 are still on their way. Close with a walk without a connection.",
+      "constraints": [
+        "After the first load, missing tiles leave no holes.",
+        "People can see how old the news about closed paths is.",
+        "Keyboard and screen reader users can find every place."
+      ],
+      "expectedDecisions": [
+        "Draw vector tiles on one canvas, and place the markers above it as buttons.",
+        "Ask for the tiles in sight first, two at a time on a weak line, and let a coarser tile stand in until they arrive.",
+        "Keep closed paths out of the tiles, and show how old their list is."
+      ],
+      "prerequisites": [
+        "Pointer events",
+        "AbortController",
+        "Service workers"
+      ],
+      "coreSkills": [
+        "Tile numbers",
+        "Loading while the view moves",
+        "Markers and clusters",
+        "Maps without a connection"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Position and zoom give the tile number.",
+          "Every gap is filled."
+        ],
+        "strongSignals": [
+          "Limits the requests.",
+          "Closed paths stay out of the tiles."
+        ],
+        "expertStretch": "Say what a screen reader gets.",
+        "redFlag": "Redrawing on every pointer event."
+      }
+    }
+  },
+  {
+    "id": "team-task-board",
+    "title": "Design a Task Board for a Team: Columns, Cards and Moves at the Same Time",
+    "description": "Design the frontend of a task board for the workshop of an opera house: columns and cards for one person first, then for 25 people at the same time, with a move made offline, a column that can be full and 400 finished jobs.",
+    "discovery": {
+      "teaser": "Nora drops a card on a phone without a connection, and a minute later a colleague archives the card that lay below it.",
+      "guideLabel": "From one person to a team"
+    },
+    "tags": [
+      "accessibility",
+      "components",
+      "concurrency",
+      "data-structures",
+      "drag-drop",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "offline-first",
+      "pagination",
+      "real-time",
+      "state-management"
+    ],
+    "companies": [
+      "atlassian"
+    ],
+    "type": "system-design",
+    "access": "free",
+    "publishedAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the frontend of a task board for the workshop of an opera house. Each card is a job, such as a costume to mend, and moves through five columns. Start with one person and one page: data, state, components, moving a card with and without dragging. Then 25 people share the board, some on phones with a bad connection. Say exactly what changes. Follow a card that is dropped offline while a colleague archives the card below it. Close with 400 finished jobs.",
+      "constraints": [
+        "A moved card shows at once.",
+        "No card is pulled back by accident.",
+        "Every move also works without dragging."
+      ],
+      "expectedDecisions": [
+        "Keep cards by id, and put the order on the card once a second person joins.",
+        "Send one request for each move, and name the card below.",
+        "Show waiting moves on top of the confirmed board."
+      ],
+      "prerequisites": [
+        "Maps and sorting",
+        "Server-sent events",
+        "Pointer events"
+      ],
+      "coreSkills": [
+        "State by id",
+        "An order that two people change",
+        "Optimistic moves",
+        "Moving without dragging"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "One person first, then what the second one changes.",
+          "A move names a card, not a list."
+        ],
+        "strongSignals": [
+          "A refused move never brings back an old board.",
+          "The service guards the limit of a column."
+        ],
+        "expertStretch": "Say when positions run out of room.",
+        "redFlag": "Sending a whole column after each drop."
+      }
+    }
+  },
+  {
     "id": "search-and-filters-large-table",
     "title": "Design Search and Filters for a Large Table: Huge Dropdowns, Rows in Chunks",
     "description": "Design the search field and 14 filters above a table of 640,000 museum objects: a dropdown with 190,000 makers, rows that arrive in parts, links that open the same search for a colleague, and a search that finds nothing.",

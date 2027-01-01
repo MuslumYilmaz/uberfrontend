@@ -1,0 +1,82 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/shared-text-editor/one-minute-two-edits.svg",
+      "alt": "The sentence, the numbers and the comment over one minute.",
+      "caption": "The same minute.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Bold offline, half deleted, moved by six, numbered, and whole again in bold."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Moved places or ids for letters?",
+      "text": "We take moved places: one service sets the order anyway, and can check each change as plain steps. Yjs would bring a tested merge, undo and long work offline, but we would build such checks and the numbered history around it. If people often wrote for hours offline, or without a service, we would take Yjs."
+    },
+    {
+      "type": "table",
+      "title": "When the connection or the browser fails",
+      "columns": [
+        "Failure",
+        "What Vera sees",
+        "What the system does"
+      ],
+      "rows": [
+        [
+          "No answer to a change",
+          "\"Not saved yet\"",
+          "Sends it again with the same id. The service takes an id once, and answers each time with its number"
+        ],
+        [
+          "The service refuses a change",
+          "\"Not saved\", the reason, and her words to copy",
+          "Removes this change, the waiting steps and the undo list"
+        ],
+        [
+          "Reload while offline",
+          "The same text, but no undo list",
+          "IndexedDB has kept the tab's id and counter, the confirmed text with its number, the change on its way and the waiting steps; a service worker opens the page"
+        ],
+        [
+          "Back after two hours offline",
+          "The newest text with her steps",
+          "Moves her steps, typing joined, over 4 × 7,200 ÷ 4 × 2 = 14,400 changes of the others"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "How to test the merge",
+      "text": "Let five simulated browsers type, delete, bold and undo at random, with delays, lost answers and reloads. At the end all texts must be equal, and each change must have met the letters that its writer saw. In our runs, only the second check noticed that a bold range no longer moved. Try input methods and screen readers by hand."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "editorialRole": "references",
+      "items": [
+        {
+          "label": "MDN: beforeinput event",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event"
+        },
+        {
+          "label": "ProseMirror guide: Collaborative editing",
+          "href": "https://prosemirror.net/docs/guide/#collab",
+          "description": "There the browser moves, not the service."
+        },
+        {
+          "label": "Case: Online spreadsheet",
+          "href": "/system-design/online-spreadsheet"
+        },
+        {
+          "label": "DOM XSS prevention",
+          "href": "/javascript/trivia/js-xss-dom-sinks"
+        }
+      ]
+    }
+  ]
+}

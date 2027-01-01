@@ -1,0 +1,79 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A park map in twenty minutes",
+      "editorialRole": "timeboxed-answer",
+      "steps": [
+        {
+          "title": "Say what the map is for",
+          "text": "Walkers plan at a desk and look again on a phone outside. The map service makes the tiles and stores places and closed paths; it is a black box behind its contract. Not covered: routes, GPS, turning the map, land outside the park."
+        },
+        {
+          "title": "Cut the land into tiles",
+          "text": "At zoom 0 the square world is one tile, and each level cuts every tile into four. So position and zoom, rounded down, give the number of a tile. The service sends vector tiles: lines, areas and names that the phone draws. People zoom from 9, the whole park on a desk, to 17, one hut. Tiles end at 14; above, they are drawn larger."
+        },
+        {
+          "title": "Keep one view",
+          "text": "The view is centre, zoom and size. Fingers, wheel, keys and buttons only change the view. The next frame draws it once, however many events came. After half a second of rest, the page replaces centre and zoom in the address."
+        },
+        {
+          "title": "Fill the screen",
+          "text": "The page asks for the tiles in sight first, two at a time on a weak line. Until a tile is here, a coarser one stands in."
+        },
+        {
+          "title": "Put places and closed paths on top",
+          "text": "Tiles and places change a few times a year, closed paths every day, so these are not in the tiles. A worker joins places that lie close together into clusters. Markers are buttons above the canvas. For a walk without a connection people save an area, and the map shows how old its news is."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Assumed: the park is 60 × 45 km. A tile is 512 pixels wide at its own zoom: here 54 km of land at zoom 9, 1.7 km at zoom 14. A vector tile weighs 30 kB, and 1 MB in memory, WebGL included; a picture 60 kB. The weak line carries 1 Mbit/s; the first byte takes 0.3 seconds, and running downloads share the line. The map on a phone is 390 × 700 CSS pixels."
+    },
+    {
+      "type": "table",
+      "title": "What the park map weighs",
+      "columns": [
+        "Number",
+        "Worked out from",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "6 tiles on a phone, at most",
+          "390 pixels touch 2 columns, 700 pixels 3 rows",
+          "No ring around them: 14 more tiles, 420 kB"
+        ],
+        [
+          "2 requests at a time",
+          "0.3 seconds of waiting, 0.24 for each tile",
+          "One at a time leaves the line empty more than half the time. Two are here after 0.8 seconds; of six, none before 1.7. A faster line gets more"
+        ],
+        [
+          "At least 3.8 seconds without a map on the first visit",
+          "Page 0.3, code (assumed 300 kB) 2.7, two tiles 0.8, plus opening the connection",
+          "The page itself names the edition, so no tile waits for another call"
+        ],
+        [
+          "0.5 MB for all places",
+          "26,000 × 60 bytes, a third after gzip: 4.5 seconds",
+          "Clusters are made on the phone. Places come last: no marker for 10 seconds on a first visit"
+        ],
+        [
+          "60 tiles in memory",
+          "Ten phone screens, 60 MB",
+          "The one not drawn for longest goes first"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: pictures as tiles",
+      "text": "Pictures need no drawing code. But between two levels they are stretched and names blur, or the map must snap to whole levels. They also need finer levels: even if they end at 16, the area saved below weighs 71 MB, not 3. Vector tiles cost a worker that unpacks them and WebGL that draws every line for each view. A library can do drawing and gestures; the rules for requests are ours."
+    }
+  ]
+}

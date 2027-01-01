@@ -1,0 +1,165 @@
+{
+  "contentId": "web-canvas-vs-svg-vs-dom",
+  "tech": "javascript",
+  "query": "canvas vs svg vs dom performance when to use canvas",
+  "reviewedAt": "2027-01-01",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "Two searches on 1 January 2027 found no page of GreatFrontEnd that compares canvas, SVG and HTML elements. The only hit was an interview guide for a company that makes a design tool."
+  },
+  "competitors": [
+    {
+      "label": "MDN: Optimizing canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas",
+      "category": "canonical_docs",
+      "selectionReason": "The page of the documentation on a fast and sharp canvas, which many articles on this subject repeat. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page knows more ways to make a canvas fast than ours, and its code is as good, so actionableExamples stays a tie. Ours has measured five of these ways. In the excerpts, it takes the canvas as given. It does not reach the question of this query, whether the drawing should be a canvas at all. Our page chooses between three ways for five cases, and it names the situation in which a canvas had the most work.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A map with 30,000 places",
+          "An icon that changes its color"
+        ],
+        "followUpConfusion": [
+          "**One moves: here, canvas has the most work.**",
+          "So I start with HTML or SVG and measure."
+        ]
+      },
+      "theirStrengths": [
+        "Shows how to paint a shape once on a hidden canvas and then copy it.",
+        "Advises several canvases on top of each other when only a part of the drawing changes.",
+        "Has the code for dense screens."
+      ],
+      "theirGaps": [
+        "In what could be read, it does not compare a canvas with SVG or HTML elements.",
+        "The excerpts contain no measured times.",
+        "The excerpts do not say how to find the clicked shape or how to help a screen reader."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Its example is a game with a part for the buttons, a part for the play and a background, all of them on canvas."
+        ],
+        "actionableExamples": [
+          "Short pieces of code for hidden canvases, whole coordinates and the density of the screen."
+        ],
+        "followUpConfusion": [
+          "Answers how a canvas gets faster and sharper, and does not reach the question whether it should be a canvas."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Measure the five ways to a faster canvas again on a machine with a graphics card. On ours, one path for each color and copying with drawImage were slower for small dots."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "LogRocket: When to use HTML5's canvas",
+      "url": "https://blog.logrocket.com/when-to-use-html5s-canvas-ce992b100ee8/",
+      "category": "tutorial_reference",
+      "selectionReason": "An article that also measures canvas against SVG and comes up first for the query. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The article explains why a canvas is faster and measures the time to draw up to a million objects, which ours does not reach. In the excerpts, it stops at the first drawing and calls canvas the clear winner. Our page measures a picture in which all dots move and one in which a single dot moves, and there, without a graphics card, the canvas had the most work. It then shows how to get sharp lines and how to find the clicked dot.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "**One moves: here, canvas has the most work.**",
+          "ctx.scale(ratio, ratio); // from now on, we draw in CSS pixels"
+        ],
+        "followUpConfusion": [
+          "The browser stretches the picture to this size, which blurs it.",
+          "The canvas gets the click, but it knows no sheep."
+        ]
+      },
+      "theirStrengths": [
+        "Measures the time to draw for many numbers of objects.",
+        "Explains the difference between painting and keeping objects.",
+        "Says that canvas is too much for a logo with a small animation."
+      ],
+      "theirGaps": [
+        "In what could be read, no time is given for changing a single object.",
+        "The excerpts do not speak of focus, screen readers or dense screens."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Takes a logo with a small animation as the case for SVG."
+        ],
+        "actionableExamples": [
+          "Times for the first drawing: about 10 ms for 1,000 SVG objects and 1 ms on a canvas."
+        ],
+        "followUpConfusion": [
+          "Calls canvas the clear winner in speed, without the case in which it loses."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Measure the map with 30,000 places too, with and without joined places, once there is a machine with a graphics card."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Difference between SVG and HTML 5 Canvas",
+      "url": "https://www.geeksforgeeks.org/html/difference-between-svg-and-html-5-canvas/",
+      "category": "tutorial_reference",
+      "selectionReason": "Comes up for canvas vs svg as an interview question. It was opened and read in full on 2027-01-01. The date on it is July 2025.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page defines both, draws one circle and one square, and closes with a table of differences. This is quick to read. It says that canvas is better for many objects and gives no number. It does not say how to find out what was clicked, why lines are blurred, or what a screen reader gets. Our page has one example in all three ways, measured times, and a decision with a reason for five cases.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A bar chart with 12 bars",
+          "Join places that lie close together, and few enough are left for buttons"
+        ],
+        "actionableExamples": [
+          "canvas.width = Math.round(canvas.clientWidth * ratio);",
+          "const rated = Math.max(distance, 3); // inside the dot, all count the same"
+        ],
+        "followUpConfusion": [
+          "A screen reader gets nothing from the pixels.",
+          "all circles belong to one shape that grows with each picture."
+        ]
+      },
+      "theirStrengths": [
+        "Starts with a short definition of both.",
+        "Has a complete small example for each.",
+        "Says that the surface counts, not only the number of objects."
+      ],
+      "theirGaps": [
+        "Has no numbers.",
+        "Does not name HTML elements as a third way.",
+        "Does not mention dense screens, focus or screen readers."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names logos and icons for SVG, games and animations for canvas, without a reason for each."
+        ],
+        "actionableExamples": [
+          "A circle in SVG and a square on a canvas. Nothing moves and nothing can be clicked."
+        ],
+        "followUpConfusion": [
+          "Says that a canvas is not suitable for printing on high resolution, and does not say how to get it sharp."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

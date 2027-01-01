@@ -42,11 +42,11 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 85,
+      "react": 86,
       "angular": 23,
       "vue": 23,
       "javascript": 116,
-      "systemDesign": 31
+      "systemDesign": 34
     },
     "familyMembers": {
       "accordion": {
@@ -209,6 +209,43 @@
       "title": "Apple team conversation questions and story drill",
       "route": "/companies/apple/preview",
       "fragment": "apple-round-team-conversations",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/atlassian/preview#atlassian-round-javascript-or-browser-coding": {
+      "id": "/companies/atlassian/preview#atlassian-round-javascript-or-browser-coding",
+      "title": "JavaScript coding or browser coding: the difference",
+      "route": "/companies/atlassian/preview",
+      "fragment": "atlassian-round-javascript-or-browser-coding",
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/atlassian/preview#atlassian-round-the-ai-round": {
+      "id": "/companies/atlassian/preview#atlassian-round-the-ai-round",
+      "title": "The hour with an assistant: what was reported",
+      "route": "/companies/atlassian/preview",
+      "fragment": "atlassian-round-the-ai-round",
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/atlassian/preview#atlassian-round-the-technical-screening": {
+      "id": "/companies/atlassian/preview#atlassian-round-the-technical-screening",
+      "title": "How to rehearse this round, with four short answers",
+      "route": "/companies/atlassian/preview",
+      "fragment": "atlassian-round-the-technical-screening",
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/atlassian/preview#atlassian-round-values-and-management": {
+      "id": "/companies/atlassian/preview#atlassian-round-values-and-management",
+      "title": "The five values, and a drill with three more reported questions",
+      "route": "/companies/atlassian/preview",
+      "fragment": "atlassian-round-values-and-management",
       "drill": true,
       "kind": "guide",
       "access": "free",
@@ -493,6 +530,43 @@
       "access": "free",
       "minutes": 15
     },
+    "/companies/oracle/preview#oracle-round-an-interviewer-from-the-back-end": {
+      "id": "/companies/oracle/preview#oracle-round-an-interviewer-from-the-back-end",
+      "title": "What to say when the interviewer works on the back end",
+      "route": "/companies/oracle/preview",
+      "fragment": "oracle-round-an-interviewer-from-the-back-end",
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/oracle/preview#oracle-round-eight-basics": {
+      "id": "/companies/oracle/preview#oracle-round-eight-basics",
+      "title": "Eight basics, with a quiz",
+      "route": "/companies/oracle/preview",
+      "fragment": "oracle-round-eight-basics",
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/oracle/preview#oracle-round-questions-about-your-work": {
+      "id": "/companies/oracle/preview#oracle-round-questions-about-your-work",
+      "title": "Drill for the questions about you",
+      "route": "/companies/oracle/preview",
+      "fragment": "oracle-round-questions-about-your-work",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/oracle/preview#oracle-round-the-live-build": {
+      "id": "/companies/oracle/preview#oracle-round-the-live-build",
+      "title": "A plan for 45 minutes of live coding",
+      "route": "/companies/oracle/preview",
+      "fragment": "oracle-round-the-live-build",
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
     "/companies/palo-alto-networks/preview#palo-alto-networks-round-one-day-on-site": {
       "id": "/companies/palo-alto-networks/preview#palo-alto-networks-round-one-day-on-site",
       "title": "A React build, planned for 45 minutes",
@@ -591,6 +665,25 @@
       "route": "/companies/rippling/preview",
       "fragment": "rippling-round-onsite-and-hiring-manager",
       "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/salesforce/preview#salesforce-round-the-behavioural-round": {
+      "id": "/companies/salesforce/preview#salesforce-round-the-behavioural-round",
+      "title": "A drill with five reported questions",
+      "route": "/companies/salesforce/preview",
+      "fragment": "salesforce-round-the-behavioural-round",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/salesforce/preview#salesforce-round-the-design-hour": {
+      "id": "/companies/salesforce/preview#salesforce-round-the-design-hour",
+      "title": "An hour of frontend design",
+      "route": "/companies/salesforce/preview",
+      "fragment": "salesforce-round-the-design-hour",
       "kind": "guide",
       "access": "free",
       "minutes": 15
@@ -1462,6 +1555,19 @@
         "ui"
       ]
     },
+    "css-overlapping-cards": {
+      "id": "css-overlapping-cards",
+      "title": "CSS Overlapping Cards: Bring One to the Front on Hover",
+      "route": "/css/coding/css-overlapping-cards",
+      "kind": "coding",
+      "tech": "css",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "css",
+        "ui"
+      ]
+    },
     "css-position-relative-absolute-fixed": {
       "id": "css-position-relative-absolute-fixed",
       "title": "position: fixed vs absolute vs relative, and why absolute ignores the parent",
@@ -1968,6 +2074,19 @@
       "tech": "javascript",
       "access": "premium",
       "minutes": 30,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
+    "js-batch-by-size-or-time": {
+      "id": "js-batch-by-size-or-time",
+      "title": "Batch Events in JavaScript: Send a Group by Size or by Time",
+      "route": "/javascript/coding/js-batch-by-size-or-time",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 45,
       "focus": [
         "js",
         "algo"
@@ -2766,6 +2885,19 @@
         "js"
       ]
     },
+    "js-esm-vs-cjs": {
+      "id": "js-esm-vs-cjs",
+      "title": "ESM vs CommonJS in JavaScript: Interop, Packaging, and Build Behavior",
+      "route": "/javascript/trivia/js-esm-vs-cjs",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-evaluate-formula-string": {
       "id": "js-evaluate-formula-string",
       "title": "Evaluate a Formula String with Your Own Operator Order",
@@ -2852,6 +2984,19 @@
       "tech": "javascript",
       "access": "premium",
       "minutes": 30,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
+    "js-feature-flag-client": {
+      "id": "js-feature-flag-client",
+      "title": "Feature Flag Client in JavaScript: One Shared Request and a Cache That Refreshes",
+      "route": "/javascript/coding/js-feature-flag-client",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 45,
       "focus": [
         "js",
         "algo"
@@ -3585,6 +3730,19 @@
         "js"
       ]
     },
+    "js-measure-duration": {
+      "id": "js-measure-duration",
+      "title": "Measure Function Duration (Profiling Wrapper)",
+      "route": "/javascript/coding/js-measure-duration",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-median-of-array": {
       "id": "js-median-of-array",
       "title": "Median of Array",
@@ -4168,6 +4326,19 @@
       "focus": [
         "algo",
         "js"
+      ]
+    },
+    "js-repeating-signal-sequence": {
+      "id": "js-repeating-signal-sequence",
+      "title": "Repeating Light Sequence: a JavaScript Loop with Delays, Start and Stop",
+      "route": "/javascript/coding/js-repeating-signal-sequence",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 35,
+      "focus": [
+        "js",
+        "algo"
       ]
     },
     "js-retry-with-delay": {
@@ -4963,6 +5134,14 @@
         "js"
       ]
     },
+    "link-shortener-front-to-back": {
+      "id": "link-shortener-front-to-back",
+      "title": "Design a Link Shortener: Form, Redirect and Click Counts",
+      "route": "/system-design/link-shortener-front-to-back",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
     "live-chart-high-frequency-updates": {
       "id": "live-chart-high-frequency-updates",
       "title": "Live Chart Rendering (High Frequency Updates)",
@@ -5303,6 +5482,19 @@
         "js"
       ]
     },
+    "react-concurrent-rendering": {
+      "id": "react-concurrent-rendering",
+      "title": "How does React’s concurrent rendering improve performance?",
+      "route": "/react/trivia/react-concurrent-rendering",
+      "kind": "trivia",
+      "tech": "react",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "react-connect-four": {
       "id": "react-connect-four",
       "title": "Connect Four With Wins in Every Direction",
@@ -5594,6 +5786,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 50,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-feature-flag-component": {
+      "id": "react-feature-flag-component",
+      "title": "Feature Flag Component: One Request per Flag, Failures and Overrides",
+      "route": "/react/coding/react-feature-flag-component",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "ui"
       ]
@@ -6333,6 +6537,18 @@
         "ui"
       ]
     },
+    "react-signup-form-validation": {
+      "id": "react-signup-form-validation",
+      "title": "React Registration Form: Validation on Blur, Dependent Fields and a Server Error",
+      "route": "/react/coding/react-signup-form-validation",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 50,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-snake-game": {
       "id": "react-snake-game",
       "title": "React Snake Game (Grid + Food + Collision)",
@@ -6541,6 +6757,18 @@
       ],
       "family": "transfer-list"
     },
+    "react-tree-load-on-demand": {
+      "id": "react-tree-load-on-demand",
+      "title": "React Tree View That Loads Its Branches on Demand",
+      "route": "/react/coding/react-tree-load-on-demand",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 45,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-use-effect-once": {
       "id": "react-use-effect-once",
       "title": "StrictMode-safe Effect Setup and Cleanup",
@@ -6606,6 +6834,42 @@
         "js"
       ]
     },
+    "react-vanilla-accordion": {
+      "id": "react-vanilla-accordion",
+      "title": "Accordion in Plain JavaScript: One Script for Every List",
+      "route": "/react/coding/react-vanilla-accordion",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-vanilla-bar-chart": {
+      "id": "react-vanilla-bar-chart",
+      "title": "Bar Chart in Plain JavaScript, Without a Library",
+      "route": "/react/coding/react-vanilla-bar-chart",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 60,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-vanilla-crud-list": {
+      "id": "react-vanilla-crud-list",
+      "title": "CRUD App in Plain JavaScript: Add, Edit, Delete and Undo",
+      "route": "/react/coding/react-vanilla-crud-list",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-vanilla-dropdown-port": {
       "id": "react-vanilla-dropdown-port",
       "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",
@@ -6626,6 +6890,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-vanilla-line-game": {
+      "id": "react-vanilla-line-game",
+      "title": "Two-Player Line Game in Plain JavaScript: Any Board Size",
+      "route": "/react/coding/react-vanilla-line-game",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 50,
       "focus": [
         "ui"
       ]
@@ -6882,6 +7158,14 @@
       "access": "premium",
       "minutes": 45
     },
+    "shared-text-editor": {
+      "id": "shared-text-editor",
+      "title": "Design a Shared Text Editor: Typing Together Without Losing Words",
+      "route": "/system-design/shared-text-editor",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
     "shopping-cart-page-and-widget": {
       "id": "shopping-cart-page-and-widget",
       "title": "Design a Shopping Cart Page and Cart Widget",
@@ -6902,6 +7186,14 @@
         "concepts",
         "js"
       ]
+    },
+    "team-task-board": {
+      "id": "team-task-board",
+      "title": "Design a Task Board for a Team: Columns, Cards and Moves at the Same Time",
+      "route": "/system-design/team-task-board",
+      "kind": "system-design",
+      "access": "free",
+      "minutes": 45
     },
     "ui-component-state-from-mock": {
       "id": "ui-component-state-from-mock",
@@ -7253,6 +7545,19 @@
         "js"
       ]
     },
+    "web-canvas-vs-svg-vs-dom": {
+      "id": "web-canvas-vs-svg-vs-dom",
+      "title": "Canvas vs SVG vs HTML elements: which one draws your data?",
+      "route": "/javascript/trivia/web-canvas-vs-svg-vs-dom",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "web-content-security-policy": {
       "id": "web-content-security-policy",
       "title": "What is a Content Security Policy (CSP), and what is it not?",
@@ -7286,6 +7591,19 @@
       "kind": "system-design",
       "access": "free",
       "minutes": 45
+    },
+    "web-low-frame-rate": {
+      "id": "web-low-frame-rate",
+      "title": "Low frame rate: how do you find out why a page stutters?",
+      "route": "/javascript/trivia/web-low-frame-rate",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
     },
     "web-mobile-friendly-website": {
       "id": "web-mobile-friendly-website",
@@ -7364,6 +7682,14 @@
         "concepts",
         "js"
       ]
+    },
+    "zoomable-map-in-the-browser": {
+      "id": "zoomable-map-in-the-browser",
+      "title": "Design a Zoomable Map in the Browser: Tiles, Gestures and Markers",
+      "route": "/system-design/zoomable-map-in-the-browser",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
     }
   },
   "companies": {
@@ -10815,6 +11141,542 @@
             },
             {
               "id": "js-valid-anagram"
+            }
+          ]
+        }
+      ]
+    },
+    "atlassian": {
+      "name": "Atlassian",
+      "signature": "Design of a board and an hour with an AI assistant",
+      "framework": "react",
+      "mixed": true,
+      "checkedAt": "2027-01-01",
+      "sourceCount": 48,
+      "promptCount": 13,
+      "questionCount": 26,
+      "variants": [
+        {
+          "id": "frontend",
+          "title": "The frontend interviews",
+          "from": "candidates for frontend jobs and engineers of other teams, from 2022 to 2026",
+          "ask": "Interviewing for a frontend job?",
+          "default": true,
+          "sourceCount": 42,
+          "newestReport": "2026-12",
+          "rounds": [
+            {
+              "id": "technical-screening",
+              "name": "Technical screening",
+              "kinds": [
+                "coding"
+              ],
+              "note": "One problem with an engineer: first the code, and then a talk about its design.",
+              "focus": [
+                "algo"
+              ],
+              "sources": [],
+              "years": [
+                "2026"
+              ]
+            },
+            {
+              "id": "karat-screen-until-early-2026",
+              "name": "Karat screen, until early 2026",
+              "kinds": [
+                "coding"
+              ],
+              "note": "JavaScript output, short questions, a small piece of UI in HTML and CSS, and a list without a framework.",
+              "focus": [
+                "css",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "ai-enabled-coding",
+              "name": "AI-enabled coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Add features to a project that exists, with an AI assistant, and explain each change.",
+              "sources": [],
+              "years": [
+                "2026"
+              ]
+            },
+            {
+              "id": "javascript-coding",
+              "name": "JavaScript coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A helper in plain JavaScript, without a page.",
+              "focus": [
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "browser-coding",
+              "name": "Browser coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A small piece of UI, such as a game on a board, a tree, tabs or a menu. Tests matter.",
+              "focus": [
+                "debug",
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2023",
+                "2025"
+              ]
+            },
+            {
+              "id": "system-design",
+              "name": "System design",
+              "kinds": [
+                "design"
+              ],
+              "note": "Most often a board with columns and cards. For P60, an editor for several people.",
+              "sources": [],
+              "years": [
+                "2023",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "management-interview",
+              "name": "Management interview",
+              "kinds": [
+                "people"
+              ],
+              "note": "Projects that you have led, the way your team works, and results.",
+              "sources": [],
+              "years": [
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "values-interview",
+              "name": "Values interview",
+              "kinds": [
+                "people"
+              ],
+              "note": "Questions about the values of the company. Have a true story ready for each one.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025",
+                "2026"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "/companies/atlassian/preview#atlassian-round-the-technical-screening",
+              "lead": true,
+              "rounds": [
+                "technical-screening"
+              ]
+            },
+            {
+              "id": "js-event-loop-nested-microtask-output",
+              "lead": true,
+              "rounds": [
+                "karat-screen-until-early-2026"
+              ]
+            },
+            {
+              "id": "/companies/atlassian/preview#atlassian-round-the-ai-round",
+              "lead": true,
+              "rounds": [
+                "ai-enabled-coding"
+              ]
+            },
+            {
+              "id": "/companies/atlassian/preview#atlassian-round-javascript-or-browser-coding",
+              "lead": true,
+              "rounds": [
+                "javascript-coding"
+              ]
+            },
+            {
+              "id": "react-tree-load-on-demand",
+              "lead": true,
+              "rounds": [
+                "browser-coding"
+              ]
+            },
+            {
+              "id": "team-task-board",
+              "lead": true,
+              "rounds": [
+                "system-design"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "/companies/atlassian/preview#atlassian-round-values-and-management",
+              "lead": true,
+              "rounds": [
+                "management-interview",
+                "values-interview"
+              ]
+            },
+            {
+              "id": "js-feature-flag-client",
+              "rounds": [
+                "technical-screening",
+                "javascript-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-batch-by-size-or-time",
+              "rounds": [
+                "technical-screening"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-vanilla-repair-a-list",
+              "rounds": [
+                "karat-screen-until-early-2026"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "css-style-given-page",
+              "rounds": [
+                "karat-screen-until-early-2026"
+              ]
+            },
+            {
+              "id": "react-finish-the-piano-guide",
+              "rounds": [
+                "ai-enabled-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-ai-assistant-three-changes",
+              "rounds": [
+                "ai-enabled-coding"
+              ]
+            },
+            {
+              "id": "js-measure-duration",
+              "rounds": [
+                "javascript-coding"
+              ]
+            },
+            {
+              "id": "react-vanilla-line-game",
+              "rounds": [
+                "browser-coding"
+              ]
+            },
+            {
+              "id": "shared-text-editor",
+              "rounds": [
+                "system-design"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-vanilla-bar-chart",
+              "prompt": true,
+              "rounds": [
+                "technical-screening"
+              ]
+            },
+            {
+              "id": "react-dashboard-with-filters",
+              "prompt": true,
+              "rounds": [
+                "technical-screening"
+              ]
+            },
+            {
+              "id": "js-valid-parentheses",
+              "prompt": true,
+              "rounds": [
+                "technical-screening"
+              ]
+            },
+            {
+              "id": "react-signup-form-validation",
+              "prompt": true,
+              "rounds": [
+                "technical-screening"
+              ]
+            },
+            {
+              "id": "js-xss-dom-sinks",
+              "prompt": true,
+              "rounds": [
+                "technical-screening"
+              ]
+            },
+            {
+              "id": "resilient-checkout-payment-flow",
+              "prompt": true,
+              "rounds": [
+                "system-design"
+              ]
+            },
+            {
+              "id": "js-longest-palindromic-substring",
+              "prompt": true,
+              "rounds": [
+                "technical-screening"
+              ]
+            },
+            {
+              "id": "js-folder-access-over-time"
+            },
+            {
+              "id": "js-quiet-logger"
+            },
+            {
+              "id": "js-sort-by-frequency"
+            },
+            {
+              "id": "react-feature-flag-component"
+            },
+            {
+              "id": "react-vanilla-crud-list"
+            },
+            {
+              "id": "react-vanilla-dropdown-port"
+            },
+            {
+              "id": "react-connect-four"
+            }
+          ]
+        },
+        {
+          "id": "full-stack",
+          "title": "Full stack: what was different",
+          "from": "full-stack candidates, in 2024 and 2025",
+          "ask": "Interviewing for a full-stack job?",
+          "sourceCount": 6,
+          "newestReport": "2025-08",
+          "rounds": [
+            {
+              "id": "karat-screen-for-full-stack-until-early-2026",
+              "name": "Karat screen for full stack, until early 2026",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Describe a login step by step, and then write a task with words and letters.",
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            },
+            {
+              "id": "full-stack-craft",
+              "name": "Full-stack craft",
+              "kinds": [
+                "design",
+                "people"
+              ],
+              "note": "A talk without code: a request from the browser to the database, or one of your projects.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "browser-coding-for-full-stack",
+              "name": "Browser coding for full stack",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A bar chart, a table that filters, or a dropdown.",
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "js-jwt-vs-session-cookies",
+              "lead": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "js-what-happens-when-you-type-a-url",
+              "lead": true,
+              "rounds": [
+                "full-stack-craft"
+              ]
+            },
+            {
+              "id": "react-sortable-api-table",
+              "lead": true,
+              "rounds": [
+                "browser-coding-for-full-stack"
+              ]
+            },
+            {
+              "id": "js-sort-by-frequency",
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "react-vanilla-bar-chart",
+              "rounds": [
+                "browser-coding-for-full-stack"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-dashboard-with-filters",
+              "rounds": [
+                "browser-coding-for-full-stack"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-vanilla-dropdown-port",
+              "rounds": [
+                "browser-coding-for-full-stack"
+              ]
+            },
+            {
+              "id": "team-task-board",
+              "prompt": true,
+              "rounds": [
+                "full-stack-craft"
+              ]
+            },
+            {
+              "id": "js-feature-flag-client",
+              "prompt": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "react-finish-the-piano-guide",
+              "prompt": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "js-batch-by-size-or-time",
+              "prompt": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "shared-text-editor",
+              "prompt": true,
+              "rounds": [
+                "full-stack-craft"
+              ]
+            },
+            {
+              "id": "js-valid-parentheses",
+              "prompt": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "react-vanilla-repair-a-list",
+              "prompt": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "react-signup-form-validation",
+              "prompt": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "js-xss-dom-sinks",
+              "prompt": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "resilient-checkout-payment-flow",
+              "prompt": true,
+              "rounds": [
+                "full-stack-craft"
+              ]
+            },
+            {
+              "id": "js-longest-palindromic-substring",
+              "prompt": true,
+              "rounds": [
+                "karat-screen-for-full-stack-until-early-2026"
+              ]
+            },
+            {
+              "id": "react-tree-load-on-demand"
+            },
+            {
+              "id": "css-style-given-page"
+            },
+            {
+              "id": "js-folder-access-over-time"
+            },
+            {
+              "id": "js-quiet-logger"
+            },
+            {
+              "id": "react-feature-flag-component"
+            },
+            {
+              "id": "react-vanilla-crud-list"
+            },
+            {
+              "id": "js-measure-duration"
+            },
+            {
+              "id": "react-connect-four"
+            },
+            {
+              "id": "react-vanilla-line-game"
             }
           ]
         }
@@ -26497,6 +27359,724 @@
         }
       ]
     },
+    "oracle": {
+      "name": "Oracle",
+      "signature": "Short questions on JavaScript and a live build",
+      "framework": "react",
+      "checkedAt": "2027-01-01",
+      "sourceCount": 44,
+      "promptCount": 18,
+      "questionCount": 32,
+      "variants": [
+        {
+          "id": "frontend",
+          "title": "Frontend and UI jobs, 2022 to 2025",
+          "from": "candidates for frontend and UI jobs, from 2022 to 2025",
+          "ask": "Interviewing for a frontend or UI job?",
+          "default": true,
+          "sourceCount": 11,
+          "newestReport": "2025-07",
+          "rounds": [
+            {
+              "id": "first-technical-call",
+              "name": "First technical call",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Short questions on JavaScript and React, and a small task such as a form or a debounce.",
+              "focus": [
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "technical-interviews",
+              "name": "Technical interviews",
+              "kinds": [
+                "coding",
+                "people"
+              ],
+              "note": "JavaScript, React, your projects, and an algorithm task for more than half of the candidates.",
+              "focus": [
+                "algo",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "live-build",
+              "name": "Live build",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A list from an API, a page from a screenshot or a small board game, while somebody watches.",
+              "focus": [
+                "css",
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "take-home",
+              "name": "Take-home",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A project at home. Be ready to extend your own code in the next interview.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2022"
+              ]
+            },
+            {
+              "id": "design-questions",
+              "name": "Design questions",
+              "kinds": [
+                "design"
+              ],
+              "note": "A link shortener or a long list, and once a user journey with new requirements.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "hiring-manager",
+              "name": "Hiring manager",
+              "kinds": [
+                "people"
+              ],
+              "note": "Your projects, a conflict and a difficult piece of work. It can be the first interview or the last.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "/companies/oracle/preview#oracle-round-eight-basics",
+              "lead": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "/companies/oracle/preview#oracle-round-an-interviewer-from-the-back-end",
+              "lead": true,
+              "rounds": [
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "/companies/oracle/preview#oracle-round-the-live-build",
+              "lead": true,
+              "rounds": [
+                "live-build"
+              ]
+            },
+            {
+              "id": "react-todo-list",
+              "lead": true,
+              "rounds": [
+                "take-home"
+              ]
+            },
+            {
+              "id": "infinite-scroll-list",
+              "lead": true,
+              "rounds": [
+                "design-questions"
+              ]
+            },
+            {
+              "id": "/companies/oracle/preview#oracle-round-questions-about-your-work",
+              "lead": true,
+              "rounds": [
+                "hiring-manager"
+              ]
+            },
+            {
+              "id": "js-event-loop",
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "react-signup-form-validation",
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-debounce",
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-closures",
+              "rounds": [
+                "technical-interviews"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-linked-list-toolkit",
+              "rounds": [
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "react-fetch-list-states",
+              "rounds": [
+                "live-build"
+              ]
+            },
+            {
+              "id": "css-style-given-page",
+              "rounds": [
+                "live-build"
+              ]
+            },
+            {
+              "id": "link-shortener-front-to-back",
+              "rounds": [
+                "design-questions"
+              ]
+            },
+            {
+              "id": "react-controlled-vs-uncontrolled",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "html-aria-roles",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-performance-profiling-workflow",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "debounce-vs-throttle-search-input",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "http-status-codes",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "http-rest-api",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "react-usememo-vs-usecallback",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-take-latest",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "react-concurrent-rendering",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-lazy-loading-intersection-observer",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-cookie-sessionstorage-localstorage",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-event-delegation",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "css-box-model",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-shallow-vs-deep-copy",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "js-array-sort-pitfalls",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter"
+            },
+            {
+              "id": "react-cursor-list-infinite-scroll"
+            },
+            {
+              "id": "react-landing-page-design-spec"
+            },
+            {
+              "id": "react-vanilla-accordion"
+            },
+            {
+              "id": "react-virtualized-list-recycling"
+            },
+            {
+              "id": "css-overlapping-cards"
+            },
+            {
+              "id": "js-common-substring-and-minimum-window"
+            },
+            {
+              "id": "js-k-diff-pairs-and-longest-run"
+            },
+            {
+              "id": "js-storage-ttl-cache"
+            },
+            {
+              "id": "react-accordion-faq"
+            },
+            {
+              "id": "react-connect-four"
+            },
+            {
+              "id": "react-form-and-table"
+            },
+            {
+              "id": "react-vanilla-line-game"
+            },
+            {
+              "id": "react-vanilla-repair-a-list"
+            }
+          ]
+        },
+        {
+          "id": "general",
+          "title": "Full-stack and general engineering jobs, 2021 to 2026",
+          "from": "candidates for full-stack and general engineering jobs, from 2021 to 2026",
+          "ask": "Interviewing for a full-stack or general job?",
+          "sourceCount": 20,
+          "newestReport": "2026-12",
+          "rounds": [
+            {
+              "id": "first-technical-call-general-jobs",
+              "name": "First technical call (general jobs)",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Most candidates had an algorithm task, and one had an accordion in plain JavaScript.",
+              "focus": [
+                "debug",
+                "algo"
+              ],
+              "sources": [],
+              "years": [
+                "2021",
+                "2023",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "technical-interviews-general-jobs",
+              "name": "Technical interviews (general jobs)",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Algorithms and your stack, and for full-stack jobs also JavaScript and React.",
+              "focus": [
+                "algo",
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "debugging-general-jobs",
+              "name": "Debugging (general jobs)",
+              "kinds": [
+                "coding"
+              ],
+              "note": "You look for the bugs in a web page with the tools of the browser.",
+              "focus": [
+                "debug"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2023"
+              ]
+            },
+            {
+              "id": "design-questions-general-jobs",
+              "name": "Design questions (general jobs)",
+              "kinds": [
+                "design"
+              ],
+              "note": "You plan a system such as a search bar. Ask first which part matters most.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024",
+                "2026"
+              ]
+            },
+            {
+              "id": "hiring-manager-general-jobs",
+              "name": "Hiring manager (general jobs)",
+              "kinds": [
+                "people"
+              ],
+              "note": "Your projects, and technical questions too, for example on security.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2021",
+                "2024",
+                "2026"
+              ]
+            },
+            {
+              "id": "bar-raiser-bartender-round",
+              "name": "Bar raiser (bartender round)",
+              "kinds": [
+                "people"
+              ],
+              "note": "Somebody from another team talks with you about your work and your behaviour.",
+              "sources": [],
+              "years": [
+                "2021",
+                "2023",
+                "2025",
+                "2026"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "/guides/interview-blueprint/dsa-for-fe",
+              "lead": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "react-vanilla-repair-a-list",
+              "lead": true,
+              "rounds": [
+                "debugging-general-jobs"
+              ]
+            },
+            {
+              "id": "/guides/system-design-blueprint",
+              "lead": true,
+              "rounds": [
+                "design-questions-general-jobs"
+              ]
+            },
+            {
+              "id": "/companies/oracle/preview#oracle-round-questions-about-your-work",
+              "lead": true,
+              "rounds": [
+                "hiring-manager-general-jobs",
+                "bar-raiser-bartender-round"
+              ]
+            },
+            {
+              "id": "js-k-diff-pairs-and-longest-run",
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "react-vanilla-accordion",
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-promises-async-await",
+              "rounds": [
+                "technical-interviews-general-jobs"
+              ]
+            },
+            {
+              "id": "js-esm-vs-cjs",
+              "rounds": [
+                "technical-interviews-general-jobs"
+              ]
+            },
+            {
+              "id": "realtime-search-debounce-cache",
+              "rounds": [
+                "design-questions-general-jobs"
+              ]
+            },
+            {
+              "id": "search-and-filters-large-table",
+              "rounds": [
+                "design-questions-general-jobs"
+              ]
+            },
+            {
+              "id": "web-xss-vs-csrf",
+              "rounds": [
+                "hiring-manager-general-jobs"
+              ]
+            },
+            {
+              "id": "react-controlled-vs-uncontrolled",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "html-aria-roles",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-performance-profiling-workflow",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "debounce-vs-throttle-search-input",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "http-status-codes",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-closures",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "http-rest-api",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "react-usememo-vs-usecallback",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-take-latest",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "react-concurrent-rendering",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-lazy-loading-intersection-observer",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-cookie-sessionstorage-localstorage",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-event-delegation",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "css-box-model",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-shallow-vs-deep-copy",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "js-array-sort-pitfalls",
+              "prompt": true,
+              "rounds": [
+                "first-technical-call-general-jobs"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter"
+            },
+            {
+              "id": "react-fetch-list-states"
+            },
+            {
+              "id": "react-signup-form-validation"
+            },
+            {
+              "id": "css-style-given-page"
+            },
+            {
+              "id": "react-cursor-list-infinite-scroll"
+            },
+            {
+              "id": "react-landing-page-design-spec"
+            },
+            {
+              "id": "react-virtualized-list-recycling"
+            },
+            {
+              "id": "css-overlapping-cards"
+            },
+            {
+              "id": "js-common-substring-and-minimum-window"
+            },
+            {
+              "id": "js-linked-list-toolkit"
+            },
+            {
+              "id": "js-storage-ttl-cache"
+            },
+            {
+              "id": "react-accordion-faq"
+            },
+            {
+              "id": "react-connect-four"
+            },
+            {
+              "id": "react-form-and-table"
+            },
+            {
+              "id": "react-vanilla-line-game"
+            },
+            {
+              "id": "link-shortener-front-to-back"
+            }
+          ]
+        }
+      ]
+    },
     "palo-alto-networks": {
       "name": "Palo Alto Networks",
       "signature": "Filters above a large table and a small React app",
@@ -28415,6 +29995,674 @@
             },
             {
               "id": "component-design-system-architecture"
+            }
+          ]
+        }
+      ]
+    },
+    "salesforce": {
+      "name": "Salesforce",
+      "signature": "Design of an online map and a code review",
+      "framework": "react",
+      "mixed": true,
+      "checkedAt": "2027-01-01",
+      "sourceCount": 36,
+      "promptCount": 17,
+      "questionCount": 36,
+      "variants": [
+        {
+          "id": "frontend",
+          "title": "Frontend jobs: SMTS, LMTS and Senior, 2022 to 2025",
+          "from": "candidates for frontend jobs, from 2022 to 2025",
+          "ask": "Interviewing for a frontend job?",
+          "default": true,
+          "sourceCount": 9,
+          "newestReport": "2025-11",
+          "rounds": [
+            {
+              "id": "online-test",
+              "name": "Online test",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Algorithm tasks on HackerRank, and nothing on CSS or React.",
+              "focus": [
+                "algo",
+                "css",
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "hiring-manager",
+              "name": "Hiring manager",
+              "kinds": [
+                "people",
+                "coding"
+              ],
+              "note": "Already technical: a low frame rate, canvas and animation in CSS.",
+              "focus": [
+                "css"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2025"
+              ]
+            },
+            {
+              "id": "javascript-css-and-react",
+              "name": "JavaScript, CSS and React",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Short questions and two small tasks, or two larger ones such as a Promise and a bar chart.",
+              "focus": [
+                "css",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "frontend-design",
+              "name": "Frontend design",
+              "kinds": [
+                "design"
+              ],
+              "note": "An online map, a chat app, a text editor or a site for coding tasks.",
+              "sources": [],
+              "years": [
+                "2023",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "code-review",
+              "name": "Code review",
+              "kinds": [
+                "coding"
+              ],
+              "note": "You comment on a change that somebody else made.",
+              "sources": [],
+              "years": [
+                "2023",
+                "2025"
+              ]
+            },
+            {
+              "id": "culture-round",
+              "name": "Culture round",
+              "kinds": [
+                "people"
+              ],
+              "note": "Conflicts, a bug in production and a difficult colleague.",
+              "focus": [
+                "debug"
+              ],
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            },
+            {
+              "id": "hiring-day",
+              "name": "Hiring day",
+              "kinds": [
+                "coding",
+                "people"
+              ],
+              "note": "In Hyderabad, all interviews came on one day: algorithms, JavaScript, CSS and a manager.",
+              "focus": [
+                "algo",
+                "css",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2024"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "js-k-diff-pairs-and-longest-run",
+              "lead": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "web-low-frame-rate",
+              "lead": true,
+              "rounds": [
+                "hiring-manager"
+              ]
+            },
+            {
+              "id": "js-implement-bind",
+              "lead": true,
+              "rounds": [
+                "javascript-css-and-react"
+              ]
+            },
+            {
+              "id": "/companies/salesforce/preview#salesforce-round-the-design-hour",
+              "lead": true,
+              "rounds": [
+                "frontend-design"
+              ]
+            },
+            {
+              "id": "react-vanilla-repair-a-list",
+              "lead": true,
+              "rounds": [
+                "code-review"
+              ]
+            },
+            {
+              "id": "/companies/salesforce/preview#salesforce-round-the-behavioural-round",
+              "lead": true,
+              "rounds": [
+                "culture-round"
+              ]
+            },
+            {
+              "id": "web-canvas-vs-svg-vs-dom",
+              "rounds": [
+                "hiring-manager"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-event-loop",
+              "rounds": [
+                "javascript-css-and-react"
+              ]
+            },
+            {
+              "id": "react-vanilla-bar-chart",
+              "rounds": [
+                "javascript-css-and-react"
+              ]
+            },
+            {
+              "id": "zoomable-map-in-the-browser",
+              "rounds": [
+                "frontend-design"
+              ]
+            },
+            {
+              "id": "messaging-inbox-frontend",
+              "rounds": [
+                "frontend-design"
+              ]
+            },
+            {
+              "id": "react-four-pull-requests-review",
+              "rounds": [
+                "code-review"
+              ]
+            },
+            {
+              "id": "js-interval-toolkit",
+              "rounds": [
+                "hiring-day"
+              ]
+            },
+            {
+              "id": "js-debounce",
+              "rounds": [
+                "hiring-day"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "css-cascade-order",
+              "rounds": [
+                "hiring-day"
+              ]
+            },
+            {
+              "id": "js-xss-dom-sinks",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "sse-vs-websocket-real-time",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "js-call-apply-bind",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "js-promises-async-await",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "js-promise-any",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "team-task-board",
+              "prompt": true,
+              "rounds": [
+                "frontend-design"
+              ]
+            },
+            {
+              "id": "dashboard-widgets-draggable-resizable",
+              "prompt": true,
+              "rounds": [
+                "frontend-design"
+              ]
+            },
+            {
+              "id": "js-page-iframe-communication",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "css-grid-card-gallery",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "react-virtualized-list-recycling",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "web-performance-optimize-load-time",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "js-event-delegation",
+              "prompt": true,
+              "rounds": [
+                "online-test"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter"
+            },
+            {
+              "id": "react-fetch-list-states"
+            },
+            {
+              "id": "react-signup-form-validation"
+            },
+            {
+              "id": "js-grid-steps-groups-and-spread"
+            },
+            {
+              "id": "js-promise-polyfill"
+            },
+            {
+              "id": "js-repeating-signal-sequence"
+            },
+            {
+              "id": "js-sort-by-frequency"
+            },
+            {
+              "id": "react-vanilla-crud-list"
+            },
+            {
+              "id": "js-common-substring-and-minimum-window"
+            },
+            {
+              "id": "react-chat-rooms"
+            },
+            {
+              "id": "shared-text-editor"
+            }
+          ]
+        },
+        {
+          "id": "general",
+          "title": "Full-stack and general engineering jobs: AMTS, MTS and SMTS, 2022 to 2026",
+          "from": "candidates for full-stack and general engineering jobs, from 2022 to 2026",
+          "ask": "Interviewing for a full-stack or MTS job?",
+          "sourceCount": 17,
+          "newestReport": "2026-12",
+          "rounds": [
+            {
+              "id": "first-call",
+              "name": "First call",
+              "kinds": [
+                "people"
+              ],
+              "note": "Questions about your work, from the hiring manager or a recruiter.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "online-assessment",
+              "name": "Online assessment",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Algorithm tasks. Once a small app in plain JavaScript came too, and once a project with bugs.",
+              "focus": [
+                "debug",
+                "algo",
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "technical-interviews",
+              "name": "Technical interviews",
+              "kinds": [
+                "coding",
+                "design"
+              ],
+              "note": "Two algorithm tasks first, and then an interview about design.",
+              "focus": [
+                "algo"
+              ],
+              "sources": [],
+              "years": [
+                "2026"
+              ]
+            },
+            {
+              "id": "frontend-round",
+              "name": "Frontend round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "An easy algorithm in JavaScript, a small task in HTML and CSS, or an app in React.",
+              "focus": [
+                "algo",
+                "css",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "design",
+              "name": "Design",
+              "kinds": [
+                "design"
+              ],
+              "note": "Most often a search bar with suggestions, and once a tool that builds queries.",
+              "sources": [],
+              "years": [
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "manager-round",
+              "name": "Manager round",
+              "kinds": [
+                "people"
+              ],
+              "note": "Questions about your projects and about you, and lately also about AI.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2023",
+                "2026"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "js-k-diff-pairs-and-longest-run",
+              "lead": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "/guides/interview-blueprint/dsa-for-fe",
+              "lead": true,
+              "rounds": [
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "js-repeating-signal-sequence",
+              "lead": true,
+              "rounds": [
+                "frontend-round"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter",
+              "lead": true,
+              "rounds": [
+                "design"
+              ]
+            },
+            {
+              "id": "/companies/salesforce/preview#salesforce-round-the-behavioural-round",
+              "lead": true,
+              "rounds": [
+                "manager-round"
+              ]
+            },
+            {
+              "id": "react-vanilla-crud-list",
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "js-interval-toolkit",
+              "rounds": [
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "js-sort-by-frequency",
+              "rounds": [
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "react-fetch-list-states",
+              "rounds": [
+                "frontend-round"
+              ]
+            },
+            {
+              "id": "realtime-search-debounce-cache",
+              "rounds": [
+                "design"
+              ]
+            },
+            {
+              "id": "js-xss-dom-sinks",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "web-canvas-vs-svg-vs-dom",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "sse-vs-websocket-real-time",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "js-call-apply-bind",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "js-promises-async-await",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "js-promise-any",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "js-debounce",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "team-task-board",
+              "prompt": true,
+              "rounds": [
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "dashboard-widgets-draggable-resizable",
+              "prompt": true,
+              "rounds": [
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "js-page-iframe-communication",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "css-grid-card-gallery",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "react-virtualized-list-recycling",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "web-performance-optimize-load-time",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "js-event-delegation",
+              "prompt": true,
+              "rounds": [
+                "online-assessment"
+              ]
+            },
+            {
+              "id": "react-signup-form-validation"
+            },
+            {
+              "id": "js-grid-steps-groups-and-spread"
+            },
+            {
+              "id": "js-implement-bind"
+            },
+            {
+              "id": "js-promise-polyfill"
+            },
+            {
+              "id": "react-four-pull-requests-review"
+            },
+            {
+              "id": "js-common-substring-and-minimum-window"
+            },
+            {
+              "id": "react-chat-rooms"
+            },
+            {
+              "id": "react-vanilla-bar-chart"
+            },
+            {
+              "id": "react-vanilla-repair-a-list"
+            },
+            {
+              "id": "shared-text-editor"
+            },
+            {
+              "id": "zoomable-map-in-the-browser"
             }
           ]
         }

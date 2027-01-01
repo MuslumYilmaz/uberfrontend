@@ -1,0 +1,170 @@
+{
+  "contentId": "js-generator-functions",
+  "tech": "javascript",
+  "query": "generator function javascript interview question yield",
+  "reviewedAt": "2027-01-01",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Iterators and generators",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators",
+      "category": "canonical_docs",
+      "selectionReason": "The guide that most answers rest on. The reference pages on next(), return(), throw(), yield, yield* and for await...of were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The guide and the reference pages are exact. They say that the first value of next() is dropped, that return() runs a finally block, and that an early exit from a loop closes the iterator. So followUpConfusion stays a tie. In the excerpts, the values come from number sequences, each page has an example of its own, and the reader does not learn when a generator is the wrong choice. Our page follows one tide table from one day to twelve pages of an API. It has a table of what each call runs, a table of the ways to stop, three programs to predict, and advice on when an array, an async function or a worker is better.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A server sends the tides of a year in 12 pages.",
+          "A list that is already in memory",
+          "Text that arrives in pieces, such as the answer of a chat assistant"
+        ],
+        "actionableExamples": [
+          "Write down the output of each program",
+          "You call `next()` by hand and then stop"
+        ]
+      },
+      "theirStrengths": [
+        "Explains the protocols for iterators and iterables before the generators.",
+        "Has a reference page with an example for each of next(), return() and throw().",
+        "Says what yield* passes on to the inner iterator."
+      ],
+      "theirGaps": [
+        "The reader has to put the answer together from several pages.",
+        "The excerpts do not compare a generator with an array or an async function.",
+        "The excerpts do not say what happens to a request that is still on its way when the loop is stopped from outside."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The page on for await...of has an example that reads data from an API. The guide itself works with sequences of numbers."
+        ],
+        "actionableExamples": [
+          "A Fibonacci generator that starts again when next() brings in a value, and short logs for a first value that is dropped."
+        ],
+        "followUpConfusion": [
+          "Says that the first value of next() is ignored, and that throw() raises the error at the waiting yield."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the guide once it can be reached, and compare its example for next(x) with our forecast.",
+          "Add a sentence on return() and throw() through yield* when there is room for it. MDN explains it, our page does not."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: What are iterators and generators in JavaScript and what are they used for?",
+      "url": "https://www.greatfrontend.com/questions/quiz/what-are-iterators-and-generators-and-what-are-they-used-for",
+      "category": "interview_prep",
+      "selectionReason": "The answer of this site on the same question. Its article with advanced questions, which has a generator for pages of an API, was looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer covers lazy lists, iterator helpers, async generators for pages of an API and redux-saga. The article shows that break runs the finally block and that the next page is never fetched. So realWorldUseCases stays a tie. Its example for the API is good too. Ours goes further: it counts the requests in a run, gives the time that one page after the other costs, and is followed by three programs to predict. Three searches found nothing there on the value that the first next() loses, on the value of return that a loop never sees, or on a request that is still on its way. Our page shows the first two with a run and says what to do about the third.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "We want the first three days on which the water falls below 0.4 meters, so that visitors can walk to the island",
+          "Write down the output of each program, then compare it with the table"
+        ],
+        "followUpConfusion": [
+          "**Where is the 30?** It is lost.",
+          "A second loop cannot go on with 3.2.",
+          "To take some values now and more later"
+        ]
+      },
+      "theirStrengths": [
+        "Starts with a short answer that can be learned.",
+        "Shows pages of an API with a cursor and a finally block.",
+        "Says that redux-saga is mostly found in existing projects."
+      ],
+      "theirGaps": [
+        "The excerpts do not say what happens with a value for the first next().",
+        "The excerpts do not say that a loop ignores the value of return.",
+        "The excerpts do not say that a second loop cannot go on after a break."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names pages of an API, streams of data, endless lists and redux-saga."
+        ],
+        "actionableExamples": [
+          "An async generator that follows a cursor from page to page, left early with break."
+        ],
+        "followUpConfusion": [
+          "Explains what break does to the generator. The question about values for next() did not come up in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the answer once it can be reached, and compare its list of uses with our table.",
+          "Check whether its example with a cursor has an error path. Ours has one."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: JavaScript Function Generator",
+      "url": "https://www.geeksforgeeks.org/javascript/javascript-function-generator/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site on exactly this subject. It was opened and read in full on 2027-01-01. The date on it is 1 June 2026. Five shorter pages of the site, on yield, on next() and on generators in ES6, were read too.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page explains function*, yield and next() in a few lines and is quick to read. Its examples are greetings, the Fibonacci numbers and a counter without an end. It names for await, but shows no async generator. It does not say that a loop leaves out the value of return, that a generator works only once, or what break does. Our page shows each of these with its output and reads real pages from a test server.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A server sends the tides of a year in 12 pages.",
+          "Text that arrives in pieces, such as the answer of a chat assistant"
+        ],
+        "actionableExamples": [
+          "Strong wind can hold the water back, so the next high tide comes later.",
+          "Let the list have no end, and stop when you have two"
+        ],
+        "followUpConfusion": [
+          "Give the first data to the function itself, as we do with the 310.",
+          "A second loop cannot go on with 3.2."
+        ]
+      },
+      "theirStrengths": [
+        "Says early that the call does not run the code.",
+        "Uses very short examples.",
+        "Ends with a list of advantages."
+      ],
+      "theirGaps": [
+        "Shows no async generator, although it names for await.",
+        "Does not mention break, return() or throw().",
+        "Does not say when an array is the better choice."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names custom iterators, async work and endless lists. Its async example yields one promise with a timer."
+        ],
+        "actionableExamples": [
+          "Two words and a value of return, then four calls of next(). Another example prints three steps."
+        ],
+        "followUpConfusion": [
+          "Says that a generator keeps its state between two calls. A value for next() is only on the site's page about yield."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

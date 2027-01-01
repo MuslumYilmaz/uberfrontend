@@ -2421,7 +2421,8 @@
       "zalando",
       "spotify",
       "shopee",
-      "cisco"
+      "cisco",
+      "salesforce"
     ]
   },
   {
@@ -2524,7 +2525,8 @@
     "technology": "css",
     "companies": [
       "google",
-      "expedia"
+      "expedia",
+      "salesforce"
     ],
     "difficulty": "intermediate",
     "importance": 5,
@@ -2769,6 +2771,9 @@
       "animation",
       "rendering",
       "basics"
+    ],
+    "companies": [
+      "salesforce"
     ],
     "updatedAt": "2026-12-27",
     "seo": {

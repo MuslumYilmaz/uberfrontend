@@ -1,0 +1,121 @@
+{
+  "questionId": "react-vanilla-line-game",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "/** One step across, down, and along the two diagonals, as [rows, columns]. */\nconst DIRECTIONS = [[0, 1], [1, 0], [1, 1], [1, -1]];\n\n/**\n * Finds the winning lines through the piece at `row` and `column`. Both numbers start at 0.\n * Returns the places of all pieces in these lines, such as [[0, 1], [0, 2], [0, 3]], or an empty list.\n */\nexport function lineThrough(board, row, column, need) {\n  return DIRECTIONS.flatMap(([down, right]) => {\n    const line = [\n      ...walk(board, row, column, -down, -right).reverse(),\n      [row, column],\n      ...walk(board, row, column, down, right),\n    ];\n    return line.length >= need ? line : [];\n  });\n}\n\n/** The places after this one in one direction, as long as they have the same piece. */\nfunction walk(board, row, column, down, right) {\n  const piece = board[row][column];\n  const places = [];\n  let r = row + down;\n  let c = column + right;\n  // Outside the board, there is no row or no cell, so the walk ends there too.\n  while (board[r]?.[c] === piece) {\n    places.push([r, c]);\n    r += down;\n    c += right;\n  }\n  return places;\n}\n\nconst PLAYERS = ['shell', 'pebble'];\nconst NAMES = { shell: 'Shells', pebble: 'Pebbles' };\n\n/** Makes the game work. The page calls it once, with the element around everything. */\nexport function setUpLineGame(page) {\n  const form = page.querySelector('.settings');\n  const problemLine = page.querySelector('.problem');\n  const statusLine = page.querySelector('.status');\n  const board = page.querySelector('.board');\n  const scoreLine = page.querySelector('.score');\n\n  const score = { shell: 0, pebble: 0, draw: 0 };\n  let game;\n\n  function startGame({ rows, columns, need }) {\n    game = {\n      columns,\n      need,\n      pieces: Array.from({ length: rows }, () => Array(columns).fill(null)),\n      moves: [], // the places of all pieces, the newest one last\n      line: [], // the places that are marked\n      end: null, // 'shell', 'pebble' or 'draw' when the game is over\n    };\n    board.style.setProperty('--columns', columns);\n    board.replaceChildren(\n      ...Array.from({ length: rows * columns }, () => {\n        const cell = document.createElement('button');\n        cell.type = 'button';\n        return cell;\n      }),\n    );\n    draw();\n  }\n\n  function nextPlayer() {\n    return PLAYERS[game.moves.length % 2];\n  }\n\n  function putPiece(row, column) {\n    if (game.end || game.pieces[row][column]) return;\n    const player = nextPlayer();\n    game.pieces[row][column] = player;\n    game.moves.push([row, column]);\n    game.line = lineThrough(game.pieces, row, column, game.need);\n    if (game.line.length > 0) game.end = player;\n    else if (game.moves.length === board.children.length) game.end = 'draw';\n    if (game.end) score[game.end] += 1;\n    draw();\n  }\n\n  function takeBack() {\n    if (game.moves.length === 0) return;\n    const [row, column] = game.moves.pop();\n    game.pieces[row][column] = null;\n    if (game.end) score[game.end] -= 1;\n    game.end = null;\n    game.line = [];\n    draw();\n  }\n\n  /** Writes the whole game into the page. The cells stay the same elements, so the focus stays too. */\n  function draw() {\n    Array.from(board.children).forEach((cell, index) => {\n      const [row, column] = placeOf(index);\n      const piece = game.pieces[row][column];\n      cell.className = piece ?? '';\n      cell.setAttribute('aria-label', `Row ${row + 1}, column ${column + 1}, ${piece ?? 'empty'}`);\n    });\n    for (const [row, column] of game.line) board.children[row * game.columns + column].classList.add('line');\n    statusLine.textContent = statusText();\n    scoreLine.textContent = `Shells ${score.shell}, Pebbles ${score.pebble}, draws ${score.draw}`;\n  }\n\n  function placeOf(index) {\n    return [Math.floor(index / game.columns), index % game.columns];\n  }\n\n  function statusText() {\n    if (game.end === 'draw') return 'Nobody wins. The board is full.';\n    if (game.end) return `${NAMES[game.end]} win.`;\n    return `${NAMES[nextPlayer()]} play next.`;\n  }\n\n  /** The three numbers from the form. An empty field gives 0, which is too small for every field. */\n  function readNumbers() {\n    const [rows, columns, need] = ['rows', 'columns', 'need'].map((name) => Number(form.elements[name].value));\n    return { rows, columns, need };\n  }\n\n  // These three listeners stay for all games.\n  board.addEventListener('click', (event) => {\n    const index = Array.from(board.children).indexOf(event.target.closest('button'));\n    if (index >= 0) putPiece(...placeOf(index));\n  });\n  page.querySelector('.take-back').addEventListener('click', takeBack);\n  form.addEventListener('submit', (event) => {\n    event.preventDefault();\n    const numbers = readNumbers();\n    problemLine.textContent = problemWith(numbers);\n    if (!problemLine.textContent) startGame(numbers);\n  });\n\n  startGame(readNumbers());\n}\n\n/** Says what is wrong with the numbers, or returns an empty text. */\nfunction problemWith({ rows, columns, need }) {\n  const isWholeUpTo = (number, most) => Number.isInteger(number) && number >= 3 && number <= most;\n  if (!isWholeUpTo(rows, 10) || !isWholeUpTo(columns, 10)) return 'Rows and columns: whole numbers from 3 to 10.';\n  const longest = Math.max(rows, columns);\n  return isWholeUpTo(need, longest) ? '' : `Pieces in a line: a whole number from 3 to ${longest}.`;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-directions",
+          "title": "Four directions, not eight",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const DIRECTIONS = [[0, 1], [1, 0], [1, 1], [1, -1]];"
+          },
+          "why": "Left and right are one line, and so are up and down. So four steps are enough, and the walk goes both ways for each of them. A direction is two numbers, so one loop serves all four.",
+          "alternative": "Eight directions, and the walk goes only forward.",
+          "tradeoff": "The list looks more complete. But then somebody has to put the opposite ways together again, or a piece in the middle of its line wins nothing."
+        },
+        {
+          "id": "n2-at-least",
+          "title": "A line may have more pieces than it needs",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "return line.length >= need ? line : [];"
+          },
+          "why": "A piece can join two parts, and then the line is longer than `need`. The whole line comes back, so all its pieces get the mark. `flatMap` puts the lines of all directions into one list, so two lines at once need no extra code.",
+          "alternative": "Stop the search at the first line that is long enough.",
+          "tradeoff": "It is a little faster, and it is enough to know who has won. But the page has to mark all lines, and the second one would be missing."
+        },
+        {
+          "id": "n3-edge",
+          "title": "The edge ends the walk by itself",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "while (board[r]?.[c] === piece) {"
+          },
+          "why": "Outside the board, `board[r]` is `undefined` or has no cell `c`. With `?.` the result is `undefined`, and this is never the same as a piece. So the edge, an empty cell and the other player all end the walk in the same place.",
+          "alternative": "Four comparisons with 0, the number of rows and the number of columns.",
+          "tradeoff": "It is longer, but it says openly what it does, and it also works when the board is one flat list. The short form works only because every row is a list of its own."
+        },
+        {
+          "id": "n4-rows",
+          "title": "Every row is a new list",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "pieces: Array.from({ length: rows }, () => Array(columns).fill(null)),"
+          },
+          "why": "`Array.from` calls the function once for each row, so each call makes a new list. `fill(null)` is safe for the cells, because nobody can change a `null`.",
+          "alternative": "One flat list with `rows * columns` cells.",
+          "tradeoff": "There is no list inside a list, and a copy is one line. But each walk then has to test the edge itself, because the next cell in the list can belong to the next row."
+        },
+        {
+          "id": "n5-moves",
+          "title": "The moves say whose turn it is",
+          "anchor": {
+            "lineStart": 69,
+            "lineEnd": 69,
+            "snippet": "return PLAYERS[game.moves.length % 2];"
+          },
+          "why": "Shells begin and the players take turns, so the number of moves is enough. There is no variable for the player that could be wrong after a win or after `Take back`.",
+          "alternative": "A variable `player` that changes after each move.",
+          "tradeoff": "It is easier to read at first, and it also works when a player can have two turns. But every function that changes the board has to change it too, and must not forget the case after a win."
+        },
+        {
+          "id": "n6-order",
+          "title": "First the line, then the full board",
+          "anchor": {
+            "lineStart": 78,
+            "lineEnd": 79,
+            "snippet": "if (game.line.length > 0) game.end = player;\n    else if (game.moves.length === board.children.length) game.end = 'draw';"
+          },
+          "why": "The last free cell can complete a line. So the code asks for a win first, and only a move that does not win can be a draw.",
+          "alternative": "Stop as soon as no line is open any more, and not only when the board is full.",
+          "tradeoff": "The players do not have to fill a board on which nobody can win. But the code needs to know all lines that are still open, as the second approach does."
+        },
+        {
+          "id": "n7-score",
+          "title": "Take back also corrects the score",
+          "anchor": {
+            "lineStart": 88,
+            "lineEnd": 88,
+            "snippet": "if (game.end) score[game.end] -= 1;"
+          },
+          "why": "`end` is the name of the number that went up, so the same name brings it down again. This line stands before `end` is emptied, because afterwards nobody knows how the game had ended.",
+          "alternative": "Keep a list of all finished games, and count them each time.",
+          "tradeoff": "The score can then never disagree with the games, and the page could show them. For three numbers, this is more than the task needs."
+        },
+        {
+          "id": "n8-same-buttons",
+          "title": "The buttons stay, and only their class and name change",
+          "anchor": {
+            "lineStart": 99,
+            "lineEnd": 100,
+            "snippet": "cell.className = piece ?? '';\n      cell.setAttribute('aria-label', `Row ${row + 1}, column ${column + 1}, ${piece ?? 'empty'}`);"
+          },
+          "why": "The clicked button is still the same element after the move, so it keeps the focus. Writing `className` as a whole also takes away an old mark, so nothing of the move before is left.",
+          "alternative": "Write the board as HTML after every move.",
+          "tradeoff": "There is less to think about, because the page is always new. But the focus is lost after each move, and you have to find the button again and give the focus back."
+        },
+        {
+          "id": "n9-one-listener",
+          "title": "One listener for all cells and all games",
+          "anchor": {
+            "lineStart": 124,
+            "lineEnd": 124,
+            "snippet": "board.addEventListener('click', (event) => {"
+          },
+          "why": "The element `.board` stays on the page, and only its buttons are new in the next game. So this listener is added once. The variable `game` always holds the newest game.",
+          "alternative": "A listener on every button, added when the button is made.",
+          "tradeoff": "Each listener knows its row and its column, so nobody has to work them out from the place in the list. But `Take back` and the form still need their listeners outside of `startGame`."
+        }
+      ]
+    }
+  }
+}

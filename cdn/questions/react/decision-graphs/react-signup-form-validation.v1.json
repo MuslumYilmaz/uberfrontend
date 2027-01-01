@@ -1,0 +1,133 @@
+{
+  "questionId": "react-signup-form-validation",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport type { ChangeEvent, FormEvent } from 'react';\nimport { flushSync } from 'react-dom';\nimport { Confirmation } from './Confirmation';\nimport { signUp, type Registration } from './server';\nimport { messages, season, walks } from './walks';\n\n/** What the fields give, always as text. Only the box gives a yes or no. */\ninterface Values {\n  name: string;\n  email: string;\n  walk: string;\n  guests: string;\n  phone: string;\n  day: string;\n  rulesRead: boolean;\n}\n\ntype FieldName = keyof Values;\ntype TextField = Exclude<FieldName, 'rulesRead'>;\ntype Errors = Partial<Record<FieldName, string>>;\n\n/** The last no of the server: the field, its message, and the value that the server did not want. */\ninterface Refusal {\n  field: FieldName;\n  message: string;\n  value: string;\n}\n\nconst emptyForm: Values = {\n  name: '',\n  email: '',\n  walk: walks[0].id,\n  guests: '',\n  phone: '',\n  day: '',\n  rulesRead: false,\n};\n\nconst chosenWalk = (values: Values) => walks.find(({ id }) => id === values.walk) ?? walks[0];\n\n/** The message of every field that is wrong now. A field that is not on the page is never wrong. */\nfunction findErrors(values: Values): Errors {\n  const { maxGuests, needsPhone } = chosenWalk(values);\n  const guests = Number(values.guests);\n  const errors: Errors = {};\n\n  if (values.name.trim() === '') errors.name = messages.name;\n  if (!/^[^\\s@]+@[^\\s@]+$/.test(values.email.trim())) errors.email = messages.email;\n  // First look for the empty text, because Number('') is 0.\n  if (values.guests === '' || !Number.isInteger(guests) || guests < 0 || guests > maxGuests) {\n    errors.guests = messages.guests(maxGuests);\n  }\n  if (needsPhone && values.phone.trim() === '') errors.phone = messages.phone;\n  // Year, month, day, each with all its digits: in this form, the order of the texts is the order of the days.\n  if (values.day < season.first || values.day > season.last) errors.day = messages.day;\n  if (!values.rulesRead) errors.rulesRead = messages.rulesRead;\n  return errors;\n}\n\nfunction toRegistration(values: Values): Registration {\n  const { name, email, walk, guests, phone, day, rulesRead } = values;\n  return {\n    name: name.trim(),\n    email: email.trim(),\n    walk,\n    guests: Number(guests),\n    ...(chosenWalk(values).needsPhone && { phone: phone.trim() }),\n    day,\n    rulesRead,\n  };\n}\n\nexport function SignUpForm() {\n  const [values, setValues] = useState(emptyForm);\n  /** The fields that may show a message: the visitor has left them, or has pressed Sign up while they were there. */\n  const [visited, setVisited] = useState<ReadonlySet<string>>(new Set());\n  const [refusal, setRefusal] = useState<Refusal | null>(null);\n  const [isSending, setIsSending] = useState(false);\n  const [code, setCode] = useState('');\n\n  const errors = findErrors(values);\n  if (refusal && values[refusal.field] === refusal.value) errors[refusal.field] = refusal.message;\n\n  const change = (part: Partial<Values>) => setValues((old) => ({ ...old, ...part }));\n  const visit = (names: string[]) => setVisited((old) => new Set([...old, ...names]));\n\n  async function send(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (isSending) return;\n\n    const form = event.currentTarget;\n    // `elements` has the fields that are on the page now. After flushSync, their messages are there, too.\n    flushSync(() => visit(Array.from(form.elements, (field) => (field as HTMLInputElement).name)));\n    if (Object.keys(errors).length > 0) {\n      form.querySelector<HTMLElement>('[aria-invalid=\"true\"]')?.focus();\n      return;\n    }\n\n    setIsSending(true);\n    const answer = await signUp(toRegistration(values));\n    if (answer.says === 'yes') {\n      setCode(answer.code);\n      return;\n    }\n    // `values` is what was sent. During the request, the visitor can have typed something else.\n    const { field, message } = answer;\n    const value = values[field];\n    flushSync(() => {\n      setIsSending(false);\n      setRefusal({ field, message, value });\n    });\n    const input = form.elements.namedItem(field) as HTMLInputElement;\n    if (input.value === value) input.focus();\n  }\n\n  if (code) return <Confirmation code={code} />;\n\n  /** What every field gets, and its message. */\n  const shownError = (name: FieldName) => (visited.has(name) ? errors[name] : undefined);\n  const common = (name: FieldName) => ({\n    name,\n    onBlur: () => visit([name]),\n    'aria-invalid': shownError(name) !== undefined,\n    'aria-describedby': shownError(name) && `${name}-error`,\n  });\n  const text = (name: TextField) => ({\n    ...common(name),\n    id: name,\n    value: values[name],\n    onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => change({ [name]: event.target.value }),\n  });\n  const message = (name: FieldName) =>\n    shownError(name) && (\n      <p id={`${name}-error`} className=\"error\">\n        {shownError(name)}\n      </p>\n    );\n\n  return (\n    <form className=\"sign-up\" noValidate onSubmit={send}>\n      <div className=\"field\">\n        <label htmlFor=\"name\">Name</label>\n        <input {...text('name')} type=\"text\" autoComplete=\"name\" />\n        {message('name')}\n      </div>\n      <div className=\"field\">\n        <label htmlFor=\"email\">Email</label>\n        <input {...text('email')} type=\"email\" autoComplete=\"email\" />\n        {message('email')}\n      </div>\n      <div className=\"field\">\n        <label htmlFor=\"walk\">Walk</label>\n        <select {...text('walk')}>\n          {walks.map(({ id, name }) => (\n            <option key={id} value={id}>\n              {name}\n            </option>\n          ))}\n        </select>\n      </div>\n      <div className=\"field\">\n        <label htmlFor=\"guests\">Guests you bring</label>\n        <input {...text('guests')} type=\"number\" />\n        {message('guests')}\n      </div>\n      {chosenWalk(values).needsPhone && (\n        <div className=\"field\">\n          <label htmlFor=\"phone\">Phone number of someone on land</label>\n          <input {...text('phone')} type=\"tel\" />\n          {message('phone')}\n        </div>\n      )}\n      <div className=\"field\">\n        <label htmlFor=\"day\">Day</label>\n        <input {...text('day')} type=\"date\" />\n        {message('day')}\n      </div>\n      <div className=\"field tick\">\n        <label>\n          <input\n            {...common('rulesRead')}\n            type=\"checkbox\"\n            checked={values.rulesRead}\n            onChange={(event) => change({ rulesRead: event.target.checked })}\n          />\n          <span>I have read the safety rules</span>\n        </label>\n        {message('rulesRead')}\n      </div>\n      <button type=\"submit\">{isSending ? 'Sending…' : 'Sign up'}</button>\n    </form>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-refusal-with-value",
+          "title": "The no of the server together with its value",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 28,
+            "snippet": "interface Refusal {\n  field: FieldName;\n  message: string;\n  value: string;\n}"
+          },
+          "why": "The server has refused one text, and not the field as such. With the text beside the message, the code can always tell whether the message still counts.",
+          "alternative": "Keep only the field and the message, and empty them when this field changes.",
+          "tradeoff": "This is the more common way, and there is one thing less in the state. But an answer that comes after a new text then stands at the wrong text."
+        },
+        {
+          "id": "n2-hidden-field",
+          "title": "The rule for the phone number asks for the walk first",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "if (needsPhone && values.phone.trim() === '') errors.phone = messages.phone;"
+          },
+          "why": "Without this question, an empty field that nobody can see would stop every registration for the other walks.",
+          "alternative": "Empty the error and the text of the phone number when the visitor chooses another walk.",
+          "tradeoff": "The state then has nothing that is not on the page. But the number is lost when the visitor only looks at another walk and comes back."
+        },
+        {
+          "id": "n3-empty-number",
+          "title": "The empty field comes before the number",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 53,
+            "snippet": "if (values.guests === '' || !Number.isInteger(guests) || guests < 0 || guests > maxGuests) {\n    errors.guests = messages.guests(maxGuests);\n  }"
+          },
+          "why": "`Number('')` is 0, and 0 guests are a right answer. So the code asks for the empty text before it looks at the number.",
+          "alternative": "A regular expression for digits, and then the limit.",
+          "tradeoff": "It refuses the empty text and half guests in one step. But it is another way to read a number than the one that the request uses."
+        },
+        {
+          "id": "n4-days-as-text",
+          "title": "Days are compared as text",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "if (values.day < season.first || values.day > season.last) errors.day = messages.day;"
+          },
+          "why": "A date field gives year, month and day with all digits, so the order of the texts is the order of the days. There is no time of day and no time zone in it. An empty text comes before every day, so it is wrong, too.",
+          "alternative": "Make a `Date` of each day.",
+          "tradeoff": "You need this for other questions, such as the day of the week. Then all dates have to be made in the same way, or a time zone moves one of them to the day before."
+        },
+        {
+          "id": "n5-visited",
+          "title": "A set of names, and not one yes or no",
+          "anchor": {
+            "lineStart": 77,
+            "lineEnd": 77,
+            "snippet": "const [visited, setVisited] = useState<ReadonlySet<string>>(new Set());"
+          },
+          "why": "Each field begins to speak at its own time. One yes or no for the whole form would show all messages when the focus leaves the first field.",
+          "alternative": "The set for the fields that the focus has left, and a yes or no for the press.",
+          "tradeoff": "The press is then one short line, and it needs no list of the fields. But after it, a new field for the phone number speaks as soon as it comes."
+        },
+        {
+          "id": "n6-errors-in-render",
+          "title": "The errors are not in the state",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 83,
+            "snippet": "const errors = findErrors(values);\n  if (refusal && values[refusal.field] === refusal.value) errors[refusal.field] = refusal.message;"
+          },
+          "why": "They follow from the values and the last no of the server. So every render works them out, and another walk needs no code of its own.",
+          "alternative": "Keep them in the state, and work them out in each event.",
+          "tradeoff": "This helps when a check is slow or asks a server. But each event has to remember it, and a forgotten one leaves an old message on the page."
+        },
+        {
+          "id": "n7-flush",
+          "title": "First the messages, then the focus",
+          "anchor": {
+            "lineStart": 94,
+            "lineEnd": 94,
+            "snippet": "flushSync(() => visit(Array.from(form.elements, (field) => (field as HTMLInputElement).name)));"
+          },
+          "why": "`form.elements` has the fields that are on the page now. `flushSync` writes their messages into the page before the next line runs. So the field already has its description when the focus comes.",
+          "alternative": "An effect that moves the focus after the render.",
+          "tradeoff": "React needs no special call for this. But the effect needs a counter that goes up with each press. Otherwise it does not run when the same field is wrong again."
+        },
+        {
+          "id": "n8-sent-value",
+          "title": "After the await, values is still the old object",
+          "anchor": {
+            "lineStart": 108,
+            "lineEnd": 108,
+            "snippet": "const value = values[field];"
+          },
+          "why": "This function belongs to the render of the press. So `values` has the text that was sent, and this is the one that the answer is about.",
+          "alternative": "Read the field of the page when the answer comes.",
+          "tradeoff": "This gives the newest text. If the visitor has changed it during the request, the message would stand at a text that the server has never seen."
+        },
+        {
+          "id": "n9-shown-error",
+          "title": "Two questions in one line",
+          "anchor": {
+            "lineStart": 120,
+            "lineEnd": 120,
+            "snippet": "const shownError = (name: FieldName) => (visited.has(name) ? errors[name] : undefined);"
+          },
+          "why": "`errors` says what is wrong, and `visited` says whether the field may speak. The message, `aria-invalid` and `aria-describedby` all use this one line, so they cannot differ.",
+          "alternative": "Put a message into the state only when its field may speak.",
+          "tradeoff": "The JSX then needs no condition. But the press on the button needs all errors, also the quiet ones, so you work them out twice."
+        },
+        {
+          "id": "n10-focus-after-no",
+          "title": "The focus goes to the field of the answer",
+          "anchor": {
+            "lineStart": 113,
+            "lineEnd": 114,
+            "snippet": "const input = form.elements.namedItem(field) as HTMLInputElement;\n    if (input.value === value) input.focus();"
+          },
+          "why": "The message of the server is the news, so the visitor should land there. The first wrong field can be another one, because the visitor can empty the name during the request. When the field has a new text, it shows no message, and the focus stays where it is.",
+          "alternative": "Call the same function as after a press: the first field with `aria-invalid=\"true\"`.",
+          "tradeoff": "This is one line less, and it is right as long as nobody changes the form during the request. After that, the focus can land in a field that the answer is not about."
+        }
+      ]
+    }
+  }
+}

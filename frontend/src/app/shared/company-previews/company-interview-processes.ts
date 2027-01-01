@@ -10421,6 +10421,1050 @@ const MORGAN_STANLEY_INTERN_TEST_SEPTEMBER_2026: InterviewProcessSource = {
   outcome: 'accepted offer',
 }; // F22, read in full
 
+// Rows 1 to 14 are from rounds that still exist, 15 to 26 from the first interview before 2026, then two general rows.
+// Accounts behind the Atlassian page. "Read in full" = the post or the comment itself, "extract" = only what a web search
+// shows of it. The letters are the ones in the research record. Accounts without any date back no row; for six forum
+// threads 2025 is an estimate (2024 or 2025), and the page says "about 2025".
+const ATLASSIAN_FRONTEND_P50_DECEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8652509/',
+  kind: 'report',
+  date: '2026-12',
+  role: 'Senior Frontend Engineer (P50)',
+  outcome: 'in progress',
+}; // read in full. The only frontend post that names the AI-enabled round. It gives no task.
+const ATLASSIAN_BROWSER_AND_AI_OCTOBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8563397/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Engineer, job title not given',
+}; // read in full with its comments. Names a browser coding and an AI round after the technical screening.
+const ATLASSIAN_P40_DECEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8651294/',
+  kind: 'report',
+  date: '2026-12',
+  role: 'Software Engineer (P40)',
+  outcome: 'no offer',
+}; // read in full. Loop of November and December 2026.
+const ATLASSIAN_SDE2_NOVEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8646785/',
+  kind: 'report',
+  date: '2026-11',
+  role: 'Backend Engineer (SDE 2)',
+  location: 'India',
+  outcome: 'in progress',
+}; // read in full. Posted in December 2026, interviews in November. Waited for the hiring committee.
+const ATLASSIAN_FDE_NOVEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8617166/',
+  kind: 'report',
+  date: '2026-11',
+  role: 'Forward Deployed Engineer',
+}; // read in full.
+const ATLASSIAN_BACKEND_NODE_NOVEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8609925/',
+  kind: 'report',
+  date: '2026-11',
+  role: 'Backend Engineer II (P40)',
+  location: 'India',
+  outcome: 'no offer',
+}; // read in full with its comments, which hold the AI round.
+const ATLASSIAN_BACKEND_JAVA_OCTOBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8594978/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Backend Engineer (P40)',
+}; // read in full.
+const ATLASSIAN_BACKEND_P40_OCTOBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8586336/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Backend Engineer II (P40)',
+  location: 'India',
+}; // read in full.
+const ATLASSIAN_BACKEND_REACT_OCTOBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8585621/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Backend Engineer II',
+  location: 'India',
+  outcome: 'no offer',
+}; // M, read in full. The code base had a React part.
+const ATLASSIAN_AI_ROUND_SEPTEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8522673/',
+  kind: 'report',
+  date: '2026-09',
+  role: 'Engineer, job title not given',
+}; // read in full.
+const ATLASSIAN_P60_FEBRUARY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7575766/',
+  kind: 'report',
+  date: '2026-02',
+  role: 'Engineer (P60)',
+  outcome: 'no offer',
+}; // read in full.
+const ATLASSIAN_SENIOR_FEBRUARY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7551850/',
+  kind: 'report',
+  date: '2026-02',
+  role: 'Senior Software Engineer (P50)',
+  outcome: 'no offer',
+}; // read in full. One of the two last accounts that name Karat.
+const ATLASSIAN_P40_JANUARY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7495920/',
+  kind: 'report',
+  date: '2026-01',
+  role: 'Backend Engineer II (P40)',
+  outcome: 'in progress',
+}; // read in full. Waited for a team. One of the two last accounts that name Karat.
+const ATLASSIAN_P40_OFFER_SEPTEMBER_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7196860/',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Software Engineer (P40)',
+  location: 'India',
+}; // read in full. Got an offer.
+const ATLASSIAN_FRONTEND_SYDNEY_AUGUST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/atlassian/experiences/front-end-developer-sydney-august-30-2025-no-offer-positive-5f73ebf5/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Front End Developer',
+  location: 'Australia',
+  outcome: 'no offer',
+}; // R, extract. The same review stands on a second site.
+const ATLASSIAN_FULL_STACK_P50_AUGUST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7131876/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Full Stack Engineer (P50), mostly frontend',
+}; // E, read in full: the post and the writer's own comment of 30 August.
+const ATLASSIAN_FULL_STACK_AUGUST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6310422/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Full Stack Engineer 2',
+  outcome: 'no offer',
+}; // F, read in full: the writer's own comment of 14 August 2025.
+const ATLASSIAN_FRONTEND_P50_AUGUST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7043852/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Frontend Engineer (P50)',
+}; // read in full. Names the plan of the loop, and no question.
+const ATLASSIAN_P50_AUGUST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7099587/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Software Engineer (P50)',
+  location: 'India',
+}; // read in full.
+const ATLASSIAN_FRONTEND_P50_JULY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7012483/',
+  kind: 'report',
+  date: '2025-07',
+  role: 'Senior Frontend Engineer (P50)',
+}; // G, read in full: comments of 29 and 30 July 2025, taken as one person.
+const ATLASSIAN_P40_JULY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6926284/',
+  kind: 'report',
+  date: '2025-07',
+  role: 'Software Engineer (P40)',
+  outcome: 'no offer',
+}; // read in full.
+const ATLASSIAN_P60_JUNE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6860113/',
+  kind: 'report',
+  date: '2025-06',
+  role: 'Engineer (P60)',
+  location: 'India',
+}; // read in full.
+const ATLASSIAN_P50_OFFER_JUNE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6817408/',
+  kind: 'report',
+  date: '2025-06',
+  role: 'Senior Software Engineer (P50)',
+}; // read in full. Got an offer.
+const ATLASSIAN_FRONTEND_P40_JUNE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/atlassian-frontend-engineer-p40-onsite/2192',
+  kind: 'report',
+  date: '2025-06',
+  role: 'Frontend Engineer (P40)',
+}; // U, extract. The month is the one that the search shows.
+const ATLASSIAN_FRONTEND_P60_BENGALURU_MAY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6769058/',
+  kind: 'report',
+  date: '2025-05',
+  role: 'Principal Frontend Engineer (P60)',
+  location: 'India',
+  outcome: 'no offer',
+}; // A, read in full.
+const ATLASSIAN_FULL_STACK_MAY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6775557/',
+  kind: 'report',
+  date: '2025-05',
+  role: 'Full Stack Engineer',
+  outcome: 'no offer',
+}; // K, read in full.
+const ATLASSIAN_SENIOR_FRONTEND_MELBOURNE_APRIL_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/atlassian/experiences/senior-front-end-developer-melbourne-april-1-2025-no-offer-positive-cad6552f/',
+  kind: 'report',
+  date: '2025-04',
+  role: 'Senior Front End Developer',
+  location: 'Australia',
+  outcome: 'no offer',
+}; // Q, extract.
+const ATLASSIAN_FRONTEND_US_MARCH_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/atlassian/experiences/frontend-software-engineer-united-states-march-10-2025-no-offer-negative-5633a89b/',
+  kind: 'report',
+  date: '2025-03',
+  role: 'Frontend Software Engineer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // O, extract.
+const ATLASSIAN_FULL_STACK_US_MARCH_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/atlassian/experiences/full-stack-software-engineer-united-states-march-27-2025-no-offer-negative-ca8097d8/',
+  kind: 'report',
+  date: '2025-03',
+  role: 'Full Stack Software Engineer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // P, extract.
+const ATLASSIAN_FULL_STACK_P40_MARCH_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6537260/',
+  kind: 'report',
+  date: '2025-03',
+  role: 'Full Stack Engineer (P40), mostly backend',
+}; // J, read in full.
+const ATLASSIAN_SENIOR_FRONTEND_SYDNEY_FEBRUARY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/atlassian/experiences/senior-frontend-software-engineer-sydney-february-1-2025-no-offer-negative-b0b1db4c/',
+  kind: 'report',
+  date: '2025-02',
+  role: 'Senior Frontend Engineer',
+  location: 'Australia',
+  outcome: 'no offer',
+}; // N, extract.
+const ATLASSIAN_FRONTEND_FEBRUARY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/atlassian-interview-experience/3511',
+  kind: 'report',
+  date: '2025-02',
+  role: 'Frontend engineer, title not given',
+}; // T, extract.
+const ATLASSIAN_SENIOR_OFFER_JANUARY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6344788/',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Senior Software Engineer',
+}; // read in full. Got an offer.
+const ATLASSIAN_SENIOR_FRONTEND_KARAT_ABOUT_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/atlassian-senior-frontend-engineer-karat-round/2210',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Senior Frontend Engineer',
+}; // W, extract. No date on the thread: 2025 is our estimate (2024 or 2025).
+const ATLASSIAN_FULL_STACK_KARAT_ABOUT_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/atlassian-interview-karat/1736',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Full Stack Engineer, frontend',
+}; // Y, extract. No date on the thread: 2025 is our estimate (2024 or 2025).
+const ATLASSIAN_KARAT_ABOUT_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/atlassian-karat/2517',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Frontend work, title not given',
+}; // Z, extract. No date on the thread: 2025 is our estimate (2024 or 2025).
+const ATLASSIAN_FULL_STACK_LIST_ABOUT_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/atlassian-full-stack-karat/2360',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Full Stack Engineer',
+}; // X, extract. No date on the thread: 2025 is our estimate (2024 or 2025).
+const ATLASSIAN_FRONTEND_P40_ABOUT_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/atlassian-interview-experience-sde-2-frontend/2003',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Frontend Engineer, SDE 2 (P40)',
+}; // V, extract. No date on the thread: 2025 is our estimate (2024 or 2025).
+const ATLASSIAN_FRONTEND_FOLDERS_ABOUT_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/atlassian-frontend-engineer-p40-onsite/2192#reply',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Frontend Engineer',
+}; // AG, extract. Another candidate's reply in the thread of U; the mark after # is ours. 2025 is our estimate.
+const ATLASSIAN_SENIOR_FRIEND_OCTOBER_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5857882/',
+  kind: 'report',
+  date: '2024-10',
+  role: 'Frontend Engineer, told by a friend',
+}; // B, read in full. The writer applied as Senior Software Engineer and passes on the design round of a friend.
+const ATLASSIAN_FULL_STACK_P60_AUGUST_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5677733/',
+  kind: 'report',
+  date: '2024-08',
+  role: 'Full Stack Engineer (P60)',
+}; // L, read in full.
+const ATLASSIAN_P40_AUGUST_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6587244/',
+  kind: 'report',
+  date: '2024-08',
+  role: 'Software Engineer (P40)',
+  outcome: 'no offer',
+}; // read in full. Loop of August 2024, posted in March 2025.
+const ATLASSIAN_SENIOR_FRONTEND_DECEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4350727/',
+  kind: 'report',
+  date: '2023-12',
+  role: 'Senior Frontend Engineer',
+}; // I, read in full. A phone interview.
+const ATLASSIAN_FRONTEND_KARAT_DECEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4361277/',
+  kind: 'report',
+  date: '2023-12',
+  role: 'Frontend Engineer',
+}; // C, read in full. Topics only, so it backs the stage and no question.
+const ATLASSIAN_BOARD_NOVEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4312733/',
+  kind: 'report',
+  date: '2023-11',
+  role: 'Engineer, job title not given',
+}; // AH, read in full.
+const ATLASSIAN_FRONTEND_BENGALURU_NOVEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://medium.com/p/8f69f3c5c8ea',
+  kind: 'report',
+  date: '2023-11',
+  role: 'Frontend Software Engineer',
+  location: 'India',
+}; // AA, extract.
+const ATLASSIAN_SENIOR_FRONTEND_JULY_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/3749765/',
+  kind: 'report',
+  date: '2023-07',
+  role: 'Senior Frontend Engineer',
+}; // H, read in full. The same person wrote post 4026651 in September 2023, which holds the design of the board.
+const ATLASSIAN_FRONTEND_SYDNEY_FEBRUARY_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com.au/Interview/Atlassian-Frontend-Software-Engineer-Interview-Questions-EI_IE115699.0,9_KO10,36.htm#sydney-2022-02',
+  kind: 'report',
+  date: '2022-02',
+  role: 'Frontend Software Engineer',
+  location: 'Australia',
+}; // S, extract. The mark after # is ours, because the page holds several reviews.
+
+const ORACLE_UI_FEBRUARY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6402515/',
+  kind: 'report',
+  date: '2025-02',
+  role: 'SMTS (UI)',
+  location: 'Bengaluru, India',
+  outcome: 'in progress',
+}; // Read in full. Loop with a frontend title.
+const ORACLE_FRONT_END_OCTOBER_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6120121/',
+  kind: 'report',
+  date: '2024-10',
+  role: 'PMTS, front end loop',
+  outcome: 'no offer',
+}; // Read in full. Posted twice (also 6120869), counted once.
+const ORACLE_FRONT_END_JULY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6963253/',
+  kind: 'report',
+  date: '2025-07',
+  role: 'Front End Developer',
+  outcome: 'in progress',
+}; // Read in full.
+const ORACLE_STAFF_FRONT_END_JUNE_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/2127935/',
+  kind: 'report',
+  date: '2022-06',
+  role: 'Staff Engineer, Frontend (IC3)',
+  location: 'United States, remote',
+}; // Read in full; the steps stand in a comment of the same person. Had a verbal offer.
+const ORACLE_SENIOR_FRONT_END_SEPTEMBER_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://discuss.frontendlead.com/t/oracle-sfe-ic3/2623',
+  kind: 'report',
+  date: '2025-09',
+  role: 'Senior Front End Engineer (IC3)',
+}; // Search extract.
+const ORACLE_FRONT_END_JULY_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/oracle/experiences/front-end-developer-bengaluru-july-10-2024-accepted-offer-positive-eab644de/',
+  kind: 'report',
+  date: '2024-07',
+  role: 'Front End Developer',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // Search extract.
+const ORACLE_FRONT_END_FEBRUARY_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/oracle/experiences/front-end-engineer-seattle-wa-february-1-2024-declined-offer-positive-b2905f7d/',
+  kind: 'report',
+  date: '2024-02',
+  role: 'Front End Engineer',
+  location: 'United States',
+  outcome: 'declined offer',
+}; // Search extract.
+const ORACLE_FRONT_END_JUNE_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://api.glassdoor.com/Interview/Oracle-Interview-E1737-RVW81110755.htm',
+  kind: 'report',
+  date: '2022-06',
+  role: 'Software Developer 2, front end role',
+  location: 'Hyderabad, India',
+}; // Search extract.
+const ORACLE_SENIOR_FRONT_END_MAY_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/oracle/experiences/senior-front-end-developer-new-delhi-may-24-2022-no-offer-negative-28590316/',
+  kind: 'report',
+  date: '2022-05',
+  role: 'Senior Front End Developer',
+  location: 'India',
+  outcome: 'no offer',
+}; // Search extract.
+const ORACLE_FRONT_END_APRIL_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/Oracle-Interview-Questions-E1737.htm?filter.jobTitleExact=Software+Engineer+-+Front+End',
+  kind: 'report',
+  date: '2022-04',
+  role: 'Software Engineer, Front End',
+  outcome: 'no offer',
+}; // Search extract. One summary says Irvine, another one London, so the page names no place.
+const ORACLE_SENIOR_FRONT_END_FEBRUARY_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/oracle/experiences/senior-front-end-developer-united-states-february-1-2022-no-offer-neutral-5a76a6d8/',
+  kind: 'report',
+  date: '2022-02',
+  role: 'Senior Front End Developer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // Search extract. The candidate left after the first of two days.
+const ORACLE_UI_DEVELOPER_JANUARY_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.in/Interview/Oracle-UI-Developer-Interview-Questions-EI_IE1737.0,6_KO7,19.htm',
+  kind: 'report',
+  date: '2022-01',
+  role: 'UI Developer',
+  outcome: 'accepted offer',
+}; // Search extract.
+const ORACLE_FRONT_END_JANUARY_2021: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.in/Interview/Oracle-Front-End-Developer-Interview-Questions-EI_IE1737.0,6_KO7,26.htm',
+  kind: 'report',
+  date: '2021-01',
+  role: 'Front End Developer',
+  location: 'Toronto, Canada',
+}; // Search extract.
+const ORACLE_SMTS_DECEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8642941/',
+  kind: 'report',
+  date: '2026-12',
+  role: 'SMTS (IC3)',
+  location: 'Bengaluru, India',
+  outcome: 'accepted offer',
+}; // Read in full. The post gives an offer.
+const ORACLE_SDE3_SEPTEMBER_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8526230/',
+  kind: 'report',
+  date: '2026-09',
+  role: 'SDE 3',
+}; // Read in full.
+const ORACLE_HEALTH_IC4_JULY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8428653/',
+  kind: 'report',
+  date: '2026-07',
+  role: 'IC4, Oracle Health',
+  outcome: 'declined offer',
+}; // Read in full. Was offered a lower level and said no.
+const ORACLE_SMTS_BACK_END_JULY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8427014/',
+  kind: 'report',
+  date: '2026-07',
+  role: 'SMTS, backend',
+  outcome: 'accepted offer',
+}; // Read in full. Verdict "selected".
+const ORACLE_HEALTH_SMTS_APRIL_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8103132/',
+  kind: 'report',
+  date: '2026-04',
+  role: 'SMTS (IC3), Oracle Health',
+  outcome: 'accepted offer',
+}; // Read in full. Names the link shortener as a design task; this is not in the evidence file.
+const ORACLE_FUSION_JANUARY_2026: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7500359/',
+  kind: 'report',
+  date: '2026-01',
+  role: 'IC3, Java and AI, Fusion',
+  outcome: 'accepted offer',
+}; // Read in full. Verdict "selected".
+const ORACLE_SMTS_NOVEMBER_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7348868/',
+  kind: 'report',
+  date: '2025-11',
+  role: 'SMTS',
+  outcome: 'accepted offer',
+}; // Read in full. Verdict "selected".
+const ORACLE_SMTS_SCREENING_NOVEMBER_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7340223/',
+  kind: 'report',
+  date: '2025-11',
+  role: 'SMTS, cloud',
+}; // Read in full. Screening only.
+const ORACLE_HEALTH_IC3_AUGUST_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7154587/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Senior Software Developer (IC3), Oracle Health',
+  outcome: 'no offer',
+}; // Read in full. Posted in September 2025.
+const ORACLE_IC4_PHONE_SCREEN_JUNE_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6912254/',
+  kind: 'report',
+  date: '2025-06',
+  role: 'Software Engineer (IC4)',
+}; // Read in full. Posted in July 2025.
+const ORACLE_IC2_MARCH_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6555411/',
+  kind: 'report',
+  date: '2025-03',
+  role: 'IC2, cloud',
+  outcome: 'no offer',
+}; // Read in full.
+const ORACLE_SDE3_JANUARY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6337945/',
+  kind: 'report',
+  date: '2025-01',
+  role: 'SDE 3',
+}; // Read in full: one sentence.
+const ORACLE_HEALTH_SMTS_DECEMBER_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6110354/',
+  kind: 'report',
+  date: '2024-12',
+  role: 'SMTS, Oracle Health',
+  location: 'Bengaluru, India',
+}; // Read in full. Two teams, ten interviews.
+const ORACLE_JAVASCRIPT_MARCH_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4903375/',
+  kind: 'report',
+  date: '2024-03',
+  role: 'Not stated, coding in JavaScript',
+  outcome: 'no offer',
+}; // Read in full. It failed over the salary.
+const ORACLE_SDE2_JANUARY_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4602553/',
+  kind: 'report',
+  date: '2024-01',
+  role: 'SDE 2, cloud',
+  location: 'Bengaluru, India',
+}; // Read in full. Screening only.
+const ORACLE_HEALTH_SMTS_DECEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4439820/',
+  kind: 'report',
+  date: '2023-12',
+  role: 'SMTS (IC3), Oracle Health',
+  outcome: 'accepted offer',
+}; // Read in full.
+const ORACLE_FULL_STACK_NOVEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4321766/',
+  kind: 'report',
+  date: '2023-11',
+  role: 'SMTS, full stack',
+  outcome: 'no offer',
+}; // Read in full.
+const ORACLE_SENIOR_ENGINEER_AUGUST_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4088393/',
+  kind: 'report',
+  date: '2023-08',
+  role: 'Senior Software Engineer (IC2)',
+  location: 'Bengaluru, India',
+  outcome: 'accepted offer',
+}; // Read in full.
+const ORACLE_REACT_PYTHON_FEBRUARY_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/3409990/',
+  kind: 'report',
+  date: '2023-02',
+  role: 'IC3, React and Python',
+  location: 'India',
+}; // Read in full. Selected, but a hiring stop came before the offer.
+const ORACLE_FULL_STACK_NOVEMBER_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/2879144/',
+  kind: 'report',
+  date: '2022-11',
+  role: 'Full Stack Engineer',
+  location: 'India',
+  outcome: 'no offer',
+}; // Read in full.
+const ORACLE_APPLICATION_DEVELOPER_AUGUST_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/2495943/',
+  kind: 'report',
+  date: '2022-08',
+  role: 'Application Developer',
+  location: 'Hyderabad, India',
+  outcome: 'no offer',
+}; // Read in full.
+const ORACLE_SDE3_DECEMBER_2021: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/1620865/',
+  kind: 'report',
+  date: '2021-12',
+  role: 'SDE 3, cloud',
+}; // Read in full. One design question.
+const ORACLE_FULL_STACK_OCTOBER_2021: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/1593986/',
+  kind: 'report',
+  date: '2021-10',
+  role: 'SMTS, full stack',
+  location: 'Bengaluru, India',
+}; // Read in full. Had a verbal offer.
+const ORACLE_IC3_JUNE_2021: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/1283083/',
+  kind: 'report',
+  date: '2021-06',
+  role: 'IC3, cloud',
+  location: 'Bengaluru, India',
+  outcome: 'in progress',
+}; // Read in full.
+const ORACLE_CAMPUS_OCTOBER_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7238629/',
+  kind: 'report',
+  date: '2025-10',
+  role: 'Associate Software Engineer, campus',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // Read in full. Selected.
+const ORACLE_CAMPUS_FEBRUARY_2025: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6401040/',
+  kind: 'report',
+  date: '2025-02',
+  role: 'Application Developer, campus',
+  location: 'India',
+  outcome: 'no offer',
+}; // Read in full.
+const ORACLE_CAMPUS_AUGUST_2024: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.geeksforgeeks.org/interview-experiences/oracle-interview-experience-on-campus-2024-application-developer/',
+  kind: 'report',
+  date: '2024-08',
+  role: 'Application Developer, campus',
+  location: 'India',
+}; // Search extract.
+const ORACLE_CAMPUS_ASE_SEPTEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4009973/',
+  kind: 'report',
+  date: '2023-09',
+  role: 'Associate Software Engineer, campus',
+  location: 'India',
+}; // Read in full.
+const ORACLE_CAMPUS_DEVELOPER_SEPTEMBER_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/3997477/',
+  kind: 'report',
+  date: '2023-09',
+  role: 'Application Developer, campus',
+  outcome: 'no offer',
+}; // Read in full.
+const ORACLE_INTERN_AUGUST_2023: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/3854439/',
+  kind: 'report',
+  date: '2023-08',
+  role: 'Server Technology intern',
+  location: 'Calicut, India',
+  outcome: 'no offer',
+}; // Read in full.
+const ORACLE_CAMPUS_OCTOBER_2022: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/2742246/',
+  kind: 'report',
+  date: '2022-10',
+  role: 'Technical Analyst, campus',
+  location: 'India',
+}; // Read in full.
+
+// Salesforce itself. Slack, Tableau, MuleSoft and Heroku are kept apart, and "Salesforce developer" jobs at other companies are not used.
+// An address of a professional network is shortened to the address of the site, because the full one holds a name. The research record
+// (docs/references/company-questions/salesforce.md) says which account was read in full and which one only as an extract.
+const SALESFORCE_MTS_2026_12: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8635993/',
+  kind: 'report',
+  date: '2026-12',
+  role: 'Member of Technical Staff',
+}; // Read in full.
+const SALESFORCE_AMTS_2026_12: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8633864/',
+  kind: 'report',
+  date: '2026-12',
+  role: 'Associate Member of Technical Staff',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // Hyderabad, read in full.
+const SALESFORCE_SMTS_2026_10: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8617812/',
+  kind: 'report',
+  date: '2026-10',
+  role: 'Senior Member of Technical Staff',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // Bangalore, read in full.
+const SALESFORCE_MTS_2026_09: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8500258/',
+  kind: 'report',
+  date: '2026-09',
+  role: 'Member of Technical Staff',
+  location: 'India',
+}; // Read in full.
+const SALESFORCE_MTS_2026_08: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8596242/',
+  kind: 'report',
+  date: '2026-08',
+  role: 'Member of Technical Staff',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // Bangalore, read in full.
+const SALESFORCE_MTS_2026_05: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/8354296/',
+  kind: 'report',
+  date: '2026-05',
+  role: 'Member of Technical Staff',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // Bangalore, read in full.
+const SALESFORCE_MTS_2026_04: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7936031/',
+  kind: 'report',
+  date: '2026-04',
+  role: 'Member of Technical Staff',
+  outcome: 'accepted offer',
+}; // Read in full. Eight rounds.
+const SALESFORCE_SMTS_2026_03: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7628922/',
+  kind: 'report',
+  date: '2026-03',
+  role: 'Senior Member of Technical Staff, full stack',
+  location: 'India',
+  outcome: 'in progress',
+}; // What the recruiter announced before the interview, read in full.
+const SALESFORCE_SMTS_2026_03_B: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7696934/',
+  kind: 'report',
+  date: '2026-03',
+  role: 'Senior Member of Technical Staff',
+  location: 'India',
+}; // Hyderabad, read in full.
+const SALESFORCE_MTS_2026_03: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7646255/',
+  kind: 'report',
+  date: '2026-03',
+  role: 'Member of Technical Staff',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // Hyderabad, read in full.
+const SALESFORCE_USA_2026_02: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7592060/',
+  kind: 'report',
+  date: '2026-02',
+  role: 'Member of Technical Staff, full stack',
+  location: 'United States',
+}; // The account is a comment under the post, read in full.
+const SALESFORCE_MTS_2026_01: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7501200/',
+  kind: 'report',
+  date: '2026-01',
+  role: 'Member of Technical Staff',
+  location: 'India',
+  outcome: 'no offer',
+}; // Q. Hyderabad, read in full.
+const SALESFORCE_MTS_2025_12: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7390524/',
+  kind: 'report',
+  date: '2025-12',
+  role: 'Member of Technical Staff',
+  location: 'India',
+  outcome: 'in progress',
+}; // Hyderabad, read in full.
+const SALESFORCE_SMTS_2025_11: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7369785/',
+  kind: 'report',
+  date: '2025-11',
+  role: 'Senior Member of Technical Staff, Frontend',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // A. Bangalore, six rounds, read in full. The same text stands on a blog, and it counts once.
+const SALESFORCE_LMTS_2025_08: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7075795/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Lead Member of Technical Staff, Frontend',
+  outcome: 'no offer',
+}; // C. Read in full with the comments. No place is stated.
+const SALESFORCE_MTS_2025_08: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/7131302/',
+  kind: 'report',
+  date: '2025-08',
+  role: 'Software engineer (general test for India)',
+  location: 'India',
+  outcome: 'in progress',
+}; // Only the invitation to the test, read in full.
+const SALESFORCE_FULL_2025_06: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6803349/',
+  kind: 'report',
+  date: '2025-06',
+  role: 'Full Stack Software Engineer',
+  location: 'United States',
+  outcome: 'in progress',
+}; // N. San Francisco, read in full. All interviews passed, then the choice of a team.
+const SALESFORCE_MTS_2025_04: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6824037/',
+  kind: 'report',
+  date: '2025-04',
+  role: 'Member of Technical Staff',
+  location: 'India',
+  outcome: 'no offer',
+}; // Bangalore, read in full.
+const SALESFORCE_MTS_2025_04_B: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6677180/',
+  kind: 'report',
+  date: '2025-04',
+  role: 'Member of Technical Staff',
+}; // Read in full.
+const SALESFORCE_LEAD_2025_02: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.co.in/Interview/Salesforce-Lead-Software-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,33.htm',
+  kind: 'report',
+  date: '2025-02',
+  role: 'Lead Software Engineer',
+}; // Excerpt. The month comes from the age that the page shows.
+const SALESFORCE_FULL_2025_01: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6874283/',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Software Developer, full stack',
+  location: 'United States',
+  outcome: 'no offer',
+}; // San Francisco, read in full.
+const SALESFORCE_FULL_2025_01_B: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/6377788/',
+  kind: 'report',
+  date: '2025-01',
+  role: 'Full-Stack Software Engineer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // Mid level, read in full.
+const SALESFORCE_FE_2024_09: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5806979/',
+  kind: 'report',
+  date: '2024-09',
+  role: 'Frontend Developer',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // B. Hyderabad, hiring day of 20 September, read in full with the comments.
+const SALESFORCE_FULL_2024_07: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5523721/',
+  kind: 'report',
+  date: '2024-07',
+  role: 'Full-stack engineer at a hiring day',
+  location: 'India',
+  outcome: 'no offer',
+}; // Read in full.
+const SALESFORCE_LMTS_2024_05: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/5114952/',
+  kind: 'report',
+  date: '2024-05',
+  role: 'Lead Member of Technical Staff',
+  outcome: 'accepted offer',
+}; // Read in full. No place is stated.
+const SALESFORCE_FULL_2024_03: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4967604/',
+  kind: 'report',
+  date: '2024-03',
+  role: 'Member of Technical Staff, full stack',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // M. Online event for Bangalore and Hyderabad, 29 March, read in full.
+const SALESFORCE_SMTS_2024_01: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.linkedin.com/feed/',
+  kind: 'report',
+  date: '2024-01',
+  role: 'Senior Member of Technical Staff, Front-End Engineering',
+  outcome: 'accepted offer',
+}; // F. Post in a professional network, January 2024, excerpt. Its address contains the name of the author, so only the address of the site stands here.
+const SALESFORCE_FULL_2023_11: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4450863/',
+  kind: 'report',
+  date: '2023-11',
+  role: 'Senior Member of Technical Staff, full stack, mostly frontend',
+  outcome: 'no offer',
+}; // L. Read in full. No place is stated.
+const SALESFORCE_SMTS_2023_11: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4245109/',
+  kind: 'report',
+  date: '2023-11',
+  role: 'Senior Member of Technical Staff',
+  outcome: 'in progress',
+}; // Read in full.
+const SALESFORCE_MTS_2023_10: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/4172711/',
+  kind: 'report',
+  date: '2023-10',
+  role: 'Member of Technical Staff',
+  location: 'India',
+  outcome: 'accepted offer',
+}; // T. Hyderabad, read in full.
+const SALESFORCE_SENIOR_2023_08: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/Salesforce-Senior-Frontend-Developer-Interview-Questions-EI_IE11159.0,10_KO11,36.htm',
+  kind: 'report',
+  date: '2023-08',
+  role: 'Senior Frontend Developer',
+  location: 'Australia',
+}; // D. Melbourne, excerpt. The month comes from the age that the page shows.
+const SALESFORCE_SENIOR_DAY_2023_08: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.glassdoor.com/Interview/Salesforce-Senior-Member-of-Technical-Staff-Interview-Questions-EI_IE11159.0,10_KO11,43.htm',
+  kind: 'report',
+  date: '2023-08',
+  role: 'Senior Frontend Engineer',
+  location: 'India',
+}; // Hiring day in Hyderabad, excerpt. Used for the table only.
+const SALESFORCE_SMTS_2023_01: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/2996324/',
+  kind: 'report',
+  date: '2023-01',
+  role: 'Senior Member of Technical Staff',
+  location: 'United States',
+}; // San Francisco, read in full.
+const SALESFORCE_MTS_2022_05: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/2064995/',
+  kind: 'report',
+  date: '2022-05',
+  role: 'Member of Technical Staff',
+  location: 'United States',
+  outcome: 'accepted offer',
+}; // K. Remote, read in full. Posted a second time in July 2022, and it counts once.
+const SALESFORCE_SMTS_2022_03: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://leetcode.com/discuss/post/1890219/',
+  kind: 'report',
+  date: '2022-03',
+  role: 'Senior Member of Technical Staff',
+  location: 'United States',
+  outcome: 'accepted offer',
+}; // Read in full.
+const SALESFORCE_FE_2022_03: InterviewProcessSource = {
+  label: 'Candidate',
+  url: 'https://www.jointaro.com/interviews/companies/salesforce/experiences/front-end-developer-san-francisco-ca-march-1-2022-no-offer-positive-a83888fe/',
+  kind: 'report',
+  date: '2022-03',
+  role: 'Front End Developer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // E. San Francisco, online, excerpt.
+
 export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyInterviewProcess>> = {
   amazon: {
     title: 'Amazon Front End Engineer interview process',
@@ -42346,6 +43390,2279 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Tell us about a time when people in your team disagreed, and how it ended.',
         sources: [MORGAN_STANLEY_VP_JUNE_2021],
         answerCheck: 'Explain both opinions fairly, and then the test or the number that decided it.',
+      },
+    ],
+  },
+  atlassian: {
+    summary: "Atlassian calls its levels P40 (an engineer with some years of work), P50 (senior) and P60 (principal). We saw the company's guide for frontend candidates only as a search excerpt. It names four interviews of 60 minutes: two on coding, one on system design and one on management. It also names a values interview of 45 minutes, and some candidates had 60 minutes for it.",
+    caveat: 'One frontend candidate (December 2026) names the technical screening and the AI round, but describes no task. All details of these two, and of management and values, come from other engineers. So ask your recruiter for the list of your rounds, and whether one of them uses an AI assistant.',
+    checkedAt: '2027-01-01',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'The frontend interviews',
+        note: 'The technical screening seems to have replaced the Karat screen.',
+        stages: [
+          {
+            stage: 'Technical screening',
+            format: 'One problem with an engineer from Atlassian. A backend candidate had 45 minutes: 20 to 25 for code, and the rest for a talk about the design of the same thing. Another one had 60 minutes.',
+            appliesTo: 'Seven candidates, October to December 2026',
+            sources: [
+              ATLASSIAN_FRONTEND_P50_DECEMBER_2026,
+              ATLASSIAN_P40_DECEMBER_2026,
+              ATLASSIAN_SDE2_NOVEMBER_2026,
+              ATLASSIAN_BACKEND_NODE_NOVEMBER_2026,
+              ATLASSIAN_BROWSER_AND_AI_OCTOBER_2026,
+              ATLASSIAN_BACKEND_P40_OCTOBER_2026,
+              ATLASSIAN_BACKEND_REACT_OCTOBER_2026,
+            ],
+            practice: {
+              label: 'How to rehearse this round, with four short answers',
+              path: '/companies/atlassian/preview',
+              fragment: 'atlassian-round-the-technical-screening',
+            },
+          },
+          {
+            stage: 'Karat screen, until early 2026',
+            format: 'An hour with an interviewer from Karat, a company that interviews for others. Frontend candidates name JavaScript output, short questions, a small piece of UI in HTML and CSS, and a list without a framework.',
+            appliesTo: '16 candidates, 2023 to February 2026, most of them for frontend or full-stack jobs',
+            sources: [
+              ATLASSIAN_SENIOR_FEBRUARY_2026,
+              ATLASSIAN_P40_JANUARY_2026,
+              ATLASSIAN_FRONTEND_SYDNEY_AUGUST_2025,
+              ATLASSIAN_FRONTEND_P50_AUGUST_2025,
+              ATLASSIAN_FRONTEND_P50_JULY_2025,
+              ATLASSIAN_SENIOR_FRONTEND_MELBOURNE_APRIL_2025,
+              ATLASSIAN_FRONTEND_US_MARCH_2025,
+              ATLASSIAN_SENIOR_FRONTEND_SYDNEY_FEBRUARY_2025,
+              ATLASSIAN_FRONTEND_FEBRUARY_2025,
+              ATLASSIAN_SENIOR_FRONTEND_KARAT_ABOUT_2025,
+              ATLASSIAN_FULL_STACK_KARAT_ABOUT_2025,
+              ATLASSIAN_KARAT_ABOUT_2025,
+              ATLASSIAN_FULL_STACK_LIST_ABOUT_2025,
+              ATLASSIAN_FRONTEND_KARAT_DECEMBER_2023,
+              ATLASSIAN_FRONTEND_BENGALURU_NOVEMBER_2023,
+              ATLASSIAN_SENIOR_FRONTEND_JULY_2023,
+            ],
+            practice: { label: 'Predict what the event loop runs next', path: '/javascript/trivia/js-event-loop-nested-microtask-output' },
+          },
+          {
+            stage: 'AI-enabled coding',
+            format: 'An hour in a project that exists already, with an AI assistant in the editor. You add features and explain the changes.',
+            appliesTo: 'Ten candidates, September to December 2026',
+            sources: [
+              ATLASSIAN_FRONTEND_P50_DECEMBER_2026,
+              ATLASSIAN_P40_DECEMBER_2026,
+              ATLASSIAN_SDE2_NOVEMBER_2026,
+              ATLASSIAN_FDE_NOVEMBER_2026,
+              ATLASSIAN_BACKEND_NODE_NOVEMBER_2026,
+              ATLASSIAN_BACKEND_JAVA_OCTOBER_2026,
+              ATLASSIAN_BROWSER_AND_AI_OCTOBER_2026,
+              ATLASSIAN_BACKEND_P40_OCTOBER_2026,
+              ATLASSIAN_BACKEND_REACT_OCTOBER_2026,
+              ATLASSIAN_AI_ROUND_SEPTEMBER_2026,
+            ],
+            practice: { label: 'The hour with an assistant: what was reported', path: '/companies/atlassian/preview', fragment: 'atlassian-round-the-ai-round' },
+          },
+          {
+            stage: 'JavaScript coding',
+            format: 'You write a helper in plain JavaScript, and no page.',
+            appliesTo: 'Five frontend candidates, 2022 to 2025',
+            sources: [
+              ATLASSIAN_FRONTEND_P50_JULY_2025,
+              ATLASSIAN_FRONTEND_P60_BENGALURU_MAY_2025,
+              ATLASSIAN_FRONTEND_FEBRUARY_2025,
+              ATLASSIAN_FRONTEND_FOLDERS_ABOUT_2025,
+              ATLASSIAN_FRONTEND_SYDNEY_FEBRUARY_2022,
+            ],
+            practice: {
+              label: 'JavaScript coding or browser coding: the difference',
+              path: '/companies/atlassian/preview',
+              fragment: 'atlassian-round-javascript-or-browser-coding',
+            },
+          },
+          {
+            stage: 'Browser coding',
+            format: "You build a small piece of UI, for example in React: a game on a board, a tree, tabs or a menu. The excerpt of the company's guide says that you can use your own editor and a debugger, and that tests matter.",
+            appliesTo: 'Seven frontend candidates, 2022 to 2025',
+            sources: [
+              ATLASSIAN_FRONTEND_P50_JULY_2025,
+              ATLASSIAN_FRONTEND_P40_JUNE_2025,
+              ATLASSIAN_FRONTEND_P60_BENGALURU_MAY_2025,
+              ATLASSIAN_FRONTEND_FEBRUARY_2025,
+              ATLASSIAN_FRONTEND_P40_ABOUT_2025,
+              ATLASSIAN_SENIOR_FRONTEND_DECEMBER_2023,
+              ATLASSIAN_FRONTEND_SYDNEY_FEBRUARY_2022,
+            ],
+            practice: { label: 'A tree that loads its branches', path: '/react/coding/react-tree-load-on-demand' },
+          },
+          {
+            stage: 'System design',
+            format: 'Five candidates had a board with columns and cards. The P60 candidate had an editor for several people.',
+            appliesTo: 'Six candidates, 2023 to 2025; one does not name the job',
+            sources: [
+              ATLASSIAN_FRONTEND_P40_JUNE_2025,
+              ATLASSIAN_FRONTEND_P60_BENGALURU_MAY_2025,
+              ATLASSIAN_FRONTEND_FEBRUARY_2025,
+              ATLASSIAN_SENIOR_FRIEND_OCTOBER_2024,
+              ATLASSIAN_BOARD_NOVEMBER_2023,
+              ATLASSIAN_SENIOR_FRONTEND_JULY_2023,
+            ],
+            practice: { label: 'Design a team board', path: '/system-design/team-task-board' },
+          },
+          {
+            stage: 'Management interview',
+            format: 'An hour about projects that the candidates had led, the way their teams work, and results.',
+            appliesTo: 'Seven engineers, 2024 to 2026',
+            sources: [
+              ATLASSIAN_SDE2_NOVEMBER_2026,
+              ATLASSIAN_P40_JANUARY_2026,
+              ATLASSIAN_P50_AUGUST_2025,
+              ATLASSIAN_P60_JUNE_2025,
+              ATLASSIAN_P50_OFFER_JUNE_2025,
+              ATLASSIAN_SENIOR_OFFER_JANUARY_2025,
+              ATLASSIAN_P40_AUGUST_2024,
+            ],
+            practice: {
+              label: 'Values and management: two interviews about you',
+              path: '/companies/atlassian/preview',
+              fragment: 'atlassian-round-values-and-management',
+            },
+          },
+          {
+            stage: 'Values interview',
+            format: 'It took 45 to 60 minutes. Two candidates had one question for each of the five values of the company, and a P60 candidate had three questions. After this round, a hiring committee decides, and then the search for a team begins.',
+            appliesTo: 'Nine engineers, 2024 to 2026',
+            sources: [
+              ATLASSIAN_P40_DECEMBER_2026,
+              ATLASSIAN_SDE2_NOVEMBER_2026,
+              ATLASSIAN_P60_FEBRUARY_2026,
+              ATLASSIAN_P40_JANUARY_2026,
+              ATLASSIAN_P40_OFFER_SEPTEMBER_2025,
+              ATLASSIAN_P50_AUGUST_2025,
+              ATLASSIAN_P40_JULY_2025,
+              ATLASSIAN_P50_OFFER_JUNE_2025,
+              ATLASSIAN_P40_AUGUST_2024,
+            ],
+            practice: {
+              label: 'The five values, and a drill with three more reported questions',
+              path: '/companies/atlassian/preview',
+              fragment: 'atlassian-round-values-and-management',
+              drill: true,
+            },
+          },
+        ],
+      },
+      {
+        title: 'Full stack: what was different',
+        note: 'Six candidates, in 2024 and 2025.',
+        stages: [
+          {
+            stage: 'Karat screen for full stack, until early 2026',
+            format: 'Two candidates described a login step by step, and then wrote a task with words and letters.',
+            appliesTo: 'Two full-stack candidates, 2025',
+            sources: [ATLASSIAN_FULL_STACK_MAY_2025, ATLASSIAN_FULL_STACK_P40_MARCH_2025],
+            practice: { label: 'Session or token: how a page keeps you signed in', path: '/javascript/trivia/js-jwt-vs-session-cookies' },
+          },
+          {
+            stage: 'Full-stack craft',
+            format: 'A talk without code. In 2024, a P60 candidate followed a request from the browser to the database. In 2025, another candidate had to explain one of their own projects in depth.',
+            appliesTo: 'Three full-stack candidates, 2024 and 2025; one only names the round',
+            sources: [
+              ATLASSIAN_FULL_STACK_P50_AUGUST_2025,
+              ATLASSIAN_FULL_STACK_AUGUST_2025,
+              ATLASSIAN_FULL_STACK_P60_AUGUST_2024,
+            ],
+            practice: { label: 'From an address to a page, step by step', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
+          },
+          {
+            stage: 'Browser coding for full stack',
+            format: 'The same kind of hour as for frontend jobs, with a bar chart, a table or a dropdown.',
+            appliesTo: 'Three full-stack candidates, 2025',
+            sources: [ATLASSIAN_FULL_STACK_P50_AUGUST_2025, ATLASSIAN_FULL_STACK_AUGUST_2025, ATLASSIAN_FULL_STACK_US_MARCH_2025],
+            practice: { label: 'A table that loads its rows from an API', path: '/react/coding/react-sortable-api-table' },
+          },
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 'a-board-for-a-team',
+        round: 'System design',
+        kind: 'Frontend system design',
+        topic: 'A board with columns and cards',
+        question: 'Design the frontend of a board with columns and cards, like the one in an issue tracker. In 2023, it began with one user, and then the board had to work for several people. In 2024, the interviewer asked for one card component that every place can use, and for a way to change it without breaking those places.',
+        sources: [
+          ATLASSIAN_FRONTEND_P40_JUNE_2025,
+          ATLASSIAN_FRONTEND_FEBRUARY_2025,
+          ATLASSIAN_SENIOR_FRIEND_OCTOBER_2024,
+          ATLASSIAN_BOARD_NOVEMBER_2023,
+          ATLASSIAN_SENIOR_FRONTEND_JULY_2023,
+        ],
+        practice: { label: 'Design a team board', path: '/system-design/team-task-board' },
+        premiumTask: { label: 'Move cards by dragging and with buttons, in React', path: '/react/coding/react-drag-drop-board' },
+        answerGuide: 'one-person-then-a-team',
+      },
+      {
+        id: 'feature-flag-helper',
+        round: 'JavaScript coding',
+        kind: 'Practical coding',
+        topic: 'A helper for feature flags',
+        question: 'Write a helper for feature flags in plain JavaScript. A feature flag is a name that switches a part of the product on or off. The helper keeps the flags for a limited time, and a developer can set a flag by hand (2025). In Sydney in 2022, the candidate also had to say why the helper returns a promise.',
+        sources: [ATLASSIAN_FRONTEND_FEBRUARY_2025, ATLASSIAN_FRONTEND_SYDNEY_FEBRUARY_2022],
+        practice: { label: 'A flag client that shares one request', path: '/javascript/coding/js-feature-flag-client' },
+        premiumTask: { label: 'A Flag component in React', path: '/react/coding/react-feature-flag-component' },
+        answerGuide: 'one-request-for-every-flag',
+      },
+      {
+        id: 'a-tree-that-opens',
+        round: 'Browser coding',
+        kind: 'React build',
+        topic: 'A tree that opens and closes',
+        question: 'Build a tree, for example of folders, in which every level opens and closes. A senior candidate had it in React in a phone interview (2023), and a P40 candidate in browser coding (2025).\n' +
+          '\n' +
+          '**Our example** is one component that renders itself for each child:\n' +
+          '```\n' +
+          'function Branch({ node }) {\n' +
+          '  const [open, setOpen] = useState(false);\n' +
+          '  const children = node.children ?? [];\n' +
+          '  if (children.length === 0) return <li>{node.name}</li>;\n' +
+          '  return (\n' +
+          '    <li>\n' +
+          '      <button\n' +
+          '        aria-expanded={open}\n' +
+          '        onClick={() => setOpen(!open)}\n' +
+          '      >\n' +
+          '        {node.name}\n' +
+          '      </button>\n' +
+          '      {open && (\n' +
+          '        <ul>\n' +
+          '          {children.map((child) => (\n' +
+          '            <Branch key={child.id} node={child} />\n' +
+          '          ))}\n' +
+          '        </ul>\n' +
+          '      )}\n' +
+          '    </li>\n' +
+          '  );\n' +
+          '}\n' +
+          '```\n' +
+          '**What to say about it:** each branch keeps its own state. When you close one, the branches inside it forget what was open. If they should remember it, keep a `Set` of open ids above the tree. Here the Tab key goes from button to button. `role="tree"` promises the arrow keys, so use it only if you write them.',
+        open: true,
+        sources: [ATLASSIAN_FRONTEND_P40_JUNE_2025, ATLASSIAN_SENIOR_FRONTEND_DECEMBER_2023],
+        practice: { label: 'A tree that loads its branches', path: '/react/coding/react-tree-load-on-demand' },
+      },
+      {
+        id: 'a-game-on-a-board',
+        round: 'Browser coding',
+        kind: 'React build',
+        topic: 'A game on any board size',
+        question: 'Build noughts and crosses for two players, and show who has won. After that, a P50 candidate (July 2025) had to make the board and the check for the winner work for any size.\n' +
+          '\n' +
+          '**Our example** keeps only the list of moves. Its length says whose turn it is, and the board follows from it. A new line can only go through the newest stone. So start there, and count the equal stones on both sides of it, in four directions:\n' +
+          '```\n' +
+          'const LINES = [[0, 1], [1, 0], [1, 1], [1, -1]];\n' +
+          '\n' +
+          'function isWin(board, [row, col], need) {\n' +
+          '  const who = board[row][col];\n' +
+          '  const count = (down, right) => {\n' +
+          '    let n = 0;\n' +
+          '    let r = row + down;\n' +
+          '    let c = col + right;\n' +
+          '    while (board[r]?.[c] === who) {\n' +
+          '      n += 1;\n' +
+          '      r += down;\n' +
+          '      c += right;\n' +
+          '    }\n' +
+          '    return n;\n' +
+          '  };\n' +
+          '  return LINES.some(\n' +
+          '    ([d, r]) => 1 + count(d, r) + count(-d, -r) >= need,\n' +
+          '  );\n' +
+          '}\n' +
+          '```\n' +
+          '**Test the gap:** red has stones in columns 1, 2, 4 and 5 of a row, and now takes column 3. A check that counts only to the right finds three, and this one finds five. A draw is a full board without a winner.\n' +
+          '\n' +
+          '**What to say about it:** a check of the whole board reads at least 400 cells on 20 by 20. This one reads at most 26 when five in a line win, on a board of any size. Each cell is a button with a name such as "Row 2, column 3, empty".',
+        open: true,
+        sources: [ATLASSIAN_FRONTEND_P50_JULY_2025, ATLASSIAN_FRONTEND_FEBRUARY_2025, ATLASSIAN_FRONTEND_P40_ABOUT_2025],
+        practice: { label: 'A line game on any board, in plain JavaScript', path: '/react/coding/react-vanilla-line-game' },
+      },
+      {
+        id: 'measure-a-function',
+        round: 'JavaScript coding',
+        kind: 'Practical coding',
+        topic: 'How long does a function take?',
+        question: 'Write a helper that measures how long a function takes. It has to work for async functions too, and it runs the function several times to get an average (P60, Bengaluru, May 2025).\n' +
+          '\n' +
+          '**Our example:**\n' +
+          '```\n' +
+          'async function averageTime(work, runs = 20) {\n' +
+          '  await work();\n' +
+          '  let total = 0;\n' +
+          '  for (let i = 0; i < runs; i += 1) {\n' +
+          '    const start = performance.now();\n' +
+          '    await work();\n' +
+          '    total += performance.now() - start;\n' +
+          '  }\n' +
+          '  return total / runs;\n' +
+          '}\n' +
+          '```\n' +
+          'The first call is a warm-up and does not count. `await` works for both kinds of functions. One slow run pulls an average up, so offer the median too. Use `performance.now()`, because the clock behind `Date.now()` can be changed in the middle of a run.\n' +
+          '\n' +
+          '**The limit:** browsers round this clock. In Chromium, a very short function took `0` in 997 of 1,000 runs. So measure 1,000 calls together and divide.',
+        open: true,
+        sources: [ATLASSIAN_FRONTEND_P60_BENGALURU_MAY_2025],
+        practice: { label: 'Measure one run, with a clock that you can replace', path: '/javascript/coding/js-measure-duration' },
+      },
+      {
+        id: 'extend-an-app-with-an-assistant',
+        round: 'AI-enabled coding',
+        kind: 'Practical coding',
+        topic: 'Extend an app with an assistant',
+        question: 'You get a finished app in Node and React, and an assistant that writes code. Add a feature that needs both sides: the server counts something, and the page shows the number. Then add the API routes for it. This was for a backend job (October 2026), and the candidate did not pass.',
+        sources: [ATLASSIAN_BACKEND_REACT_OCTOBER_2026],
+        practice: { label: 'Finish an app that somebody else wrote', path: '/react/coding/react-finish-the-piano-guide' },
+        premiumTask: { label: 'Judge three changes by an assistant', path: '/react/coding/react-ai-assistant-three-changes' },
+        answerGuide: 'you-decide-it-types',
+      },
+      {
+        id: 'a-bar-chart-with-tooltips',
+        round: 'Browser coding for full stack',
+        kind: 'UI build',
+        topic: 'A bar chart with tooltips',
+        question: 'Build a bar chart that matches a picture. The data is given. Each bar shows its value in a tooltip, and the chart has to fit small screens (full stack, mostly frontend, P50, August 2025).',
+        sources: [ATLASSIAN_FULL_STACK_P50_AUGUST_2025],
+        practice: { label: 'A bar chart in plain JavaScript', path: '/react/coding/react-vanilla-bar-chart' },
+        answerGuide: 'the-column-is-the-button',
+      },
+      {
+        id: 'a-dropdown-or-a-menu',
+        round: 'Browser coding',
+        kind: 'UI build',
+        topic: 'A dropdown or a menu',
+        question: 'Build a dropdown from given data, and make it look like a wireframe (full stack, United States, 2025). In Sydney in 2022, a frontend candidate built a menu.\n' +
+          '\n' +
+          '**Ask first** whether a `select` is enough. The browser then gives you the keyboard and the phone for free. If the design needs its own list, the `popover` attribute does a large part of the work:\n' +
+          '```\n' +
+          '<button popovertarget="towns">Choose a town</button>\n' +
+          '<ul id="towns" popover>\n' +
+          '  <li><button>Brno</button></li>\n' +
+          '  <li><button>Porto</button></li>\n' +
+          '</ul>\n' +
+          '\n' +
+          '#towns {\n' +
+          '  position-area: bottom span-right;\n' +
+          '  margin: 4px 0 0;\n' +
+          '}\n' +
+          '```\n' +
+          'Escape and a click outside close the list. A choice needs a few lines:\n' +
+          '```\n' +
+          'const list = document.querySelector(\'#towns\');\n' +
+          'const opener = list.previousElementSibling;\n' +
+          '\n' +
+          'list.addEventListener(\'click\', (event) => {\n' +
+          '  const town = event.target.closest(\'button\');\n' +
+          '  if (!town) return;\n' +
+          '  opener.textContent = town.textContent;\n' +
+          '  list.hidePopover();\n' +
+          '});\n' +
+          '```\n' +
+          '**Say which pattern it is.** Here the Tab key goes from town to town. If the interviewer wants the arrow keys, as in a `select`, it is a listbox. Then remove the inner buttons: the list gets `role="listbox"` and `tabindex="-1"`, and each `li` gets `role="option"` and `aria-selected`. You write the keys yourself. Call `list.focus()` after opening, and let `aria-activedescendant` name the active option.',
+        open: true,
+        sources: [ATLASSIAN_FULL_STACK_US_MARCH_2025, ATLASSIAN_FRONTEND_SYDNEY_FEBRUARY_2022],
+        practice: { label: 'Build a dropdown as a JavaScript class, then in React', path: '/react/coding/react-vanilla-dropdown-port' },
+      },
+      {
+        id: 'events-in-groups',
+        round: 'JavaScript coding',
+        kind: 'Practical coding',
+        topic: 'Events that are sent in groups',
+        question: 'Collect events in the browser and send them to an API in groups: when a group is full, or after some time (P50, July 2025).',
+        sources: [ATLASSIAN_FRONTEND_P50_JULY_2025],
+        practice: { label: 'Send entries in groups', path: '/javascript/coding/js-batch-by-size-or-time' },
+        premiumTask: { label: 'A logger that skips repeated messages and sends groups', path: '/javascript/coding/js-quiet-logger' },
+        answerGuide: 'the-first-event-starts-the-clock',
+      },
+      {
+        id: 'tabs-that-load-late',
+        round: 'Browser coding',
+        kind: 'React build',
+        topic: 'Tabs that load late',
+        question: 'Build a component with tabs. The content of a tab loads only when its panel becomes visible (P60, Bengaluru, May 2025).\n' +
+          '\n' +
+          '**Our example** has two facts in the state: the active tab, and the tabs that were opened at least once:\n' +
+          '```\n' +
+          'const [active, setActive] = useState(tabs[0].id);\n' +
+          'const [opened, setOpened] = useState([tabs[0].id]);\n' +
+          '\n' +
+          'function open(id) {\n' +
+          '  setActive(id);\n' +
+          '  setOpened((old) => [...new Set([...old, id])]);\n' +
+          '}\n' +
+          '\n' +
+          'const panels = tabs.map(({ id, Panel }) => (\n' +
+          '  <div\n' +
+          '    key={id}\n' +
+          '    role="tabpanel"\n' +
+          '    id={`panel-${id}`}\n' +
+          '    aria-labelledby={`tab-${id}`}\n' +
+          '    hidden={id !== active}\n' +
+          '  >\n' +
+          '    {opened.includes(id) && <Panel />}\n' +
+          '  </div>\n' +
+          '));\n' +
+          '```\n' +
+          'A tab that nobody has opened renders nothing, so it loads nothing. An opened one stays in the page and is only hidden. With `{active === id && <Panel />}`, it would load again at each visit, and a half-written form in it would be lost.\n' +
+          '\n' +
+          '**What to say about it:** a hidden panel goes on working, with its timers. In React 19.2 and later, `<Activity>` stops its effects. Each tab is a button with `role="tab"`, `aria-selected` and `aria-controls`. The arrow keys move only the focus, and Enter opens the tab. Otherwise a user on the way to the last tab would load all panels.',
+        open: true,
+        sources: [ATLASSIAN_FRONTEND_P60_BENGALURU_MAY_2025],
+        practice: { label: 'A list that loads, fails or is empty', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'from-the-click-to-the-database',
+        round: 'Full-stack craft',
+        kind: 'Web fundamentals',
+        topic: 'From the click to the database',
+        question: 'Follow a request from the browser to the database and back (full-stack craft, P60, August 2024). The candidate passed.\n' +
+          '\n' +
+          '**To the server:** DNS gives the address for the name. The browser connects, and both sides agree on keys. The server shows its certificate, and the browser checks the name in it and who has signed it.\n' +
+          '\n' +
+          '**On the server side:** a load balancer often ends the encryption and picks a healthy server. That server checks who you are, looks into a cache, and then asks the database. Copies of the database can answer reads, and writes go to the main one.\n' +
+          '\n' +
+          '**Back in the browser:** it reads the HTML, loads CSS and scripts, and paints. At each step, say what can fail, and what the user sees then.',
+        open: true,
+        sources: [ATLASSIAN_FULL_STACK_P60_AUGUST_2024],
+        practice: { label: 'From an address to a page, step by step', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
+      },
+      {
+        id: 'an-editor-for-several-people',
+        round: 'System design',
+        kind: 'Frontend system design',
+        topic: 'An editor for several people',
+        question: 'Design a text editor in which several people write in the same document. Most of the talk was about edits that collide, and about the two known ways to merge them. It comes from a P60 interview in May 2025, and the candidate did not pass.',
+        sources: [ATLASSIAN_FRONTEND_P60_BENGALURU_MAY_2025],
+        practice: { label: 'Design a shared spreadsheet (similar, with cells instead of text)', path: '/system-design/online-spreadsheet' },
+        premiumTask: { label: 'Design a shared text editor', path: '/system-design/shared-text-editor' },
+        answerGuide: 'two-edits-at-one-moment',
+      },
+      {
+        id: 'a-table-that-filters',
+        round: 'Browser coding for full stack',
+        kind: 'Practical coding',
+        topic: 'A table that filters',
+        question: 'Load rows from an API and show them in a table. Then add a field that filters the table while the user types (full stack, 2025).',
+        sources: [ATLASSIAN_FULL_STACK_AUGUST_2025],
+        practice: { label: 'A dashboard with four filters that work together', path: '/react/coding/react-dashboard-with-filters' },
+        premiumTask: { label: 'Filter a list of people by name, role and status', path: '/react/coding/react-filterable-user-list' },
+        answerGuide: 'where-does-the-search-run',
+      },
+      {
+        id: 'moves-through-folders',
+        round: 'JavaScript coding',
+        kind: 'Practical coding',
+        topic: 'Moves through folders',
+        question: 'Write JavaScript that follows moves through a tree of folders. One frontend candidate names the task (about 2025) and gives no details.',
+        promptNotShared: true,
+        sources: [ATLASSIAN_FRONTEND_FOLDERS_ABOUT_2025],
+        practice: { label: 'Another stack task: matching brackets', path: '/javascript/coding/js-valid-parentheses' },
+        premiumTask: { label: 'Folders and rights over time', path: '/javascript/coding/js-folder-access-over-time' },
+        answerGuide: 'a-stack-of-names',
+      },
+      {
+        id: 'what-does-it-print',
+        round: 'Karat screen, until early 2026',
+        kind: 'JavaScript',
+        topic: 'What does this code print?',
+        question: '**Questions 15 to 26 come from the old first interview with Karat.** If your invitation does not name Karat, do them last.\n' +
+          '\n' +
+          'Read a short piece of JavaScript, say what it prints, and fix it if it is wrong. The snippets were about hoisting, timers, promises and `this`.\n' +
+          '\n' +
+          '**Our first example:**\n' +
+          '```\n' +
+          'console.log(typeof total, typeof add);\n' +
+          'var total = 3;\n' +
+          'function add() {}\n' +
+          'setTimeout(() => console.log(\'timer\'), 0);\n' +
+          'Promise.resolve().then(() => console.log(\'promise\'));\n' +
+          'console.log(\'end\');\n' +
+          '```\n' +
+          'It prints `undefined function`, `end`, `promise` and `timer`. Both names exist before the first line runs, but only the function already has its value. A promise callback runs right after the current code, and a timer waits for its own turn.\n' +
+          '\n' +
+          '**Our second example:**\n' +
+          '```\n' +
+          'const lamp = {\n' +
+          '  label: \'Desk lamp\',\n' +
+          '  show() {\n' +
+          '    setTimeout(function () {\n' +
+          '      console.log(this.label);\n' +
+          '    }, 0);\n' +
+          '  },\n' +
+          '};\n' +
+          'lamp.show();\n' +
+          '```\n' +
+          'It prints `undefined`, because the timer calls the function without `lamp`. Write an arrow function instead: it takes `this` from `show`.',
+        open: true,
+        sources: [
+          ATLASSIAN_FRONTEND_P50_JULY_2025,
+          ATLASSIAN_SENIOR_FRONTEND_MELBOURNE_APRIL_2025,
+          ATLASSIAN_FRONTEND_US_MARCH_2025,
+          ATLASSIAN_FRONTEND_FEBRUARY_2025,
+          ATLASSIAN_SENIOR_FRONTEND_KARAT_ABOUT_2025,
+          ATLASSIAN_FULL_STACK_KARAT_ABOUT_2025,
+        ],
+        practice: { label: 'Predict the output of a nested promise and a timer', path: '/javascript/trivia/js-event-loop-nested-microtask-output' },
+      },
+      {
+        id: 'a-list-in-plain-javascript',
+        round: 'Karat screen, until early 2026',
+        kind: 'Practical coding',
+        topic: 'A list without React',
+        question: 'Load a list from an API and show it on the page, without a framework. This came in several versions: with pages or a button for more entries, or with entries that the user can edit and save.',
+        sources: [
+          ATLASSIAN_FRONTEND_SYDNEY_AUGUST_2025,
+          ATLASSIAN_FRONTEND_P50_JULY_2025,
+          ATLASSIAN_FRONTEND_US_MARCH_2025,
+          ATLASSIAN_FULL_STACK_KARAT_ABOUT_2025,
+          ATLASSIAN_FULL_STACK_LIST_ABOUT_2025,
+          ATLASSIAN_KARAT_ABOUT_2025,
+          ATLASSIAN_FRONTEND_BENGALURU_NOVEMBER_2023,
+        ],
+        practice: { label: 'Fix a list in plain JavaScript', path: '/react/coding/react-vanilla-repair-a-list' },
+        premiumTask: { label: 'Add, edit, delete and undo in plain JavaScript', path: '/react/coding/react-vanilla-crud-list' },
+        answerGuide: 'a-list-without-react',
+      },
+      {
+        id: 'a-piece-of-ui-from-a-picture',
+        round: 'Karat screen, until early 2026',
+        kind: 'UI build',
+        topic: 'UI from a picture',
+        question: 'You see a picture of a small piece of UI and build it with plain HTML and CSS. Once, it was a field and a button with exact widths, colours and padding. Another time, it was the header of a page that also had to fit a small screen.\n' +
+          '\n' +
+          '**Our example** is a field with a button beside it:\n' +
+          '```\n' +
+          '<form class="find">\n' +
+          '  <label for="town">Your town</label>\n' +
+          '  <div class="line">\n' +
+          '    <input id="town">\n' +
+          '    <button>Find</button>\n' +
+          '  </div>\n' +
+          '</form>\n' +
+          '\n' +
+          '.find { max-width: 26rem; }\n' +
+          '.line { display: flex; gap: 8px; }\n' +
+          '.line > * {\n' +
+          '  font: inherit;\n' +
+          '  padding: 10px 14px;\n' +
+          '  border: 1px solid #555;\n' +
+          '}\n' +
+          '.line input { flex: 1; min-width: 0; }\n' +
+          '```\n' +
+          'In a flex line, both get the same height without a fixed number. `font: inherit` matters, because browsers give a field and a button their own font. And `min-width: 0` lets the field shrink: without it, our page was more than 60 pixels too wide in a window of 240 pixels.',
+        open: true,
+        sources: [
+          ATLASSIAN_FRONTEND_P50_JULY_2025,
+          ATLASSIAN_SENIOR_FRONTEND_MELBOURNE_APRIL_2025,
+          ATLASSIAN_FRONTEND_US_MARCH_2025,
+          ATLASSIAN_SENIOR_FRONTEND_SYDNEY_FEBRUARY_2025,
+          ATLASSIAN_SENIOR_FRONTEND_KARAT_ABOUT_2025,
+          ATLASSIAN_FULL_STACK_LIST_ABOUT_2025,
+          ATLASSIAN_KARAT_ABOUT_2025,
+          ATLASSIAN_FRONTEND_BENGALURU_NOVEMBER_2023,
+        ],
+        practice: { label: 'Style a given page until it meets eight conditions', path: '/css/coding/css-style-given-page' },
+      },
+      {
+        id: 'async-or-defer',
+        round: 'Karat screen, until early 2026',
+        kind: 'Web fundamentals',
+        topic: 'A script with async or defer',
+        question: 'What is the difference between a plain `script`, one with `async` and one with `defer` (Sydney, August 2025)?\n' +
+          '\n' +
+          '**Short answer:** a plain script stops the reading of the page until the file is there and has run. With both other kinds, the file loads while the browser goes on reading. An `async` script runs as soon as it has arrived, in any order, and the reading stops while it runs. A `defer` script waits until the whole page has been read, and these scripts keep their order.\n' +
+          '\n' +
+          '**Our example:** `map.js` stands first and takes 300 milliseconds to load, and `menu.js` takes 50. With `defer`, we got the map, the menu, and then the event `DOMContentLoaded`, which waits for both. With `async`, we got the event, the menu and the map. Use `defer` for scripts that need the page or each other, and `async` for a script that works alone.',
+        open: true,
+        sources: [ATLASSIAN_FRONTEND_SYDNEY_AUGUST_2025],
+        practice: { label: 'Plain, async and defer scripts side by side', path: '/javascript/trivia/js-deferred-scripts' },
+      },
+      {
+        id: 'a-hole-in-the-page',
+        round: 'Karat screen, until early 2026',
+        kind: 'Web fundamentals',
+        topic: 'Find the security problem',
+        question: 'You read code that puts text from an API into the page as HTML. Say what is dangerous about it, and fix it. It came up in Bengaluru (2023) and Sydney (2025).',
+        sources: [ATLASSIAN_SENIOR_FRONTEND_SYDNEY_FEBRUARY_2025, ATLASSIAN_FRONTEND_BENGALURU_NOVEMBER_2023],
+        practice: { label: 'How text becomes code in the DOM', path: '/javascript/trivia/js-xss-dom-sinks' },
+        answerGuide: 'text-stays-text',
+      },
+      {
+        id: 'a-borrowed-method',
+        round: 'Karat screen, until early 2026',
+        kind: 'JavaScript',
+        topic: 'A borrowed method and call',
+        question: 'What happens when you take a method from a prototype and run it with `call` (senior, Sydney, February 2025)?\n' +
+          '\n' +
+          '**Short answer:** `call` runs a function at once, with the `this` that you give it. So an object that is not an array can borrow a method from arrays:\n' +
+          '```\n' +
+          'const drinks = { 0: \'tea\', 1: \'milk\', length: 2 };\n' +
+          '\n' +
+          'Array.prototype.join.call(drinks, \' + \');\n' +
+          '// \'tea + milk\'\n' +
+          '```\n' +
+          'It works because `join` only reads `length` and the numbered entries. `apply` takes the arguments as a list, and `bind` returns a new function that runs later with this `this`.',
+        open: true,
+        sources: [ATLASSIAN_SENIOR_FRONTEND_SYDNEY_FEBRUARY_2025],
+        practice: { label: 'call, apply and bind, compared', path: '/javascript/trivia/js-call-apply-bind' },
+      },
+      {
+        id: 'coercion-and-closures',
+        round: 'Karat screen, until early 2026',
+        kind: 'JavaScript',
+        topic: 'Type coercion and closures',
+        question: 'Explain type coercion and closures. One candidate had both in the same interview (about 2025).\n' +
+          '\n' +
+          '**Coercion** means that JavaScript changes the type of a value by itself. `\'5\' + 1` is `\'51\'`, because `+` joins strings as soon as one side is a string. `\'5\' - 1` is `4`, because minus works only with numbers. So compare with `===`, and convert with `Number(value)`. But check for an empty field first: `Number(\'\')`, `Number(\' \')` and `Number(null)` are all `0`.\n' +
+          '\n' +
+          '**A closure** is a function together with the variables of the place where it was written:\n' +
+          '```\n' +
+          'function counter() {\n' +
+          '  let count = 0;\n' +
+          '  return () => (count += 1);\n' +
+          '}\n' +
+          '\n' +
+          'const next = counter();\n' +
+          'next(); // 1\n' +
+          'next(); // 2\n' +
+          '```\n' +
+          '`counter` has ended, but its variable lives on, because the returned function still uses it.',
+        open: true,
+        sources: [ATLASSIAN_KARAT_ABOUT_2025],
+        practice: { label: 'What a closure keeps alive', path: '/javascript/trivia/js-closures' },
+      },
+      {
+        id: 'a-bug-in-the-checks-of-a-form',
+        round: 'Karat screen, until early 2026',
+        kind: 'UI debugging',
+        topic: 'A bug in a form',
+        question: 'A form checks its fields and gets something wrong. Find the bug and fix it. A senior frontend candidate names this task (about 2025), and does not say what the bug was.',
+        sources: [ATLASSIAN_SENIOR_FRONTEND_KARAT_ABOUT_2025],
+        practice: { label: 'A sign-up form that checks its fields', path: '/react/coding/react-signup-form-validation' },
+        answerGuide: 'four-bugs-in-one-form',
+      },
+      {
+        id: 'bandwidth-or-latency',
+        round: 'Karat screen, until early 2026',
+        kind: 'Web fundamentals',
+        topic: 'Bandwidth or latency',
+        question: 'What is the difference between bandwidth and latency (United States, March 2025)?\n' +
+          '\n' +
+          '**Short answer:** bandwidth says how much data a connection carries in a second. Latency says how long a message is on its way.\n' +
+          '\n' +
+          '**Our example:** a file of 200 KB, a connection of 50 Mbit per second, and 100 milliseconds for each trip to the server and back. The data alone needs 32 milliseconds. But a new HTTPS connection needs about six trips, so 600 milliseconds. Three come before the first byte. Three more come because the server sends little at first, and waits for an answer each time.\n' +
+          '\n' +
+          'So a faster line hardly helps here, and each trip that you avoid saves 100 milliseconds. Use a server near the user, and keep connections open.',
+        open: true,
+        sources: [ATLASSIAN_FRONTEND_US_MARCH_2025],
+        practice: { label: 'How to make a page load faster', path: '/javascript/trivia/web-performance-optimize-load-time' },
+      },
+      {
+        id: 'a-login-step-by-step',
+        round: 'Karat screen for full stack, until early 2026',
+        kind: 'Web fundamentals',
+        topic: 'A login, step by step',
+        question: 'Describe a login with a name and a password, from the field on the page to the check on the server. One of the two full-stack candidates (2025) had 20 minutes for it.\n' +
+          '\n' +
+          '**In the browser:** a `form` sends the name and the password with POST, over HTTPS.\n' +
+          '\n' +
+          '**On the server:** it looks for the user and compares the password with a stored hash. A slow function such as Argon2 has made this hash, with a random salt for each user. The password itself is not stored. For an unknown name, the server compares with a fixed hash. So a wrong name and a wrong password get the same message after the same time.\n' +
+          '\n' +
+          '**After that:** the server creates a session with a new random id, because an old id may be known to somebody else. It sends the id in a cookie with `HttpOnly`, `Secure` and `SameSite=Lax`. With `Lax`, a POST form on another site cannot send this cookie (CSRF).\n' +
+          '\n' +
+          '**What to add:** a logout that deletes the session, a limit for wrong tries, and the way back for a forgotten password.',
+        open: true,
+        sources: [ATLASSIAN_FULL_STACK_MAY_2025, ATLASSIAN_FULL_STACK_P40_MARCH_2025],
+        practice: { label: 'Session or token: how a page keeps you signed in', path: '/javascript/trivia/js-jwt-vs-session-cookies' },
+      },
+      {
+        id: 'when-one-api-keeps-failing',
+        round: 'Karat screen, until early 2026',
+        kind: 'Frontend system design',
+        topic: 'When one API keeps failing',
+        question: 'A page collects its data from several APIs, and one of them often fails. What would you change? It was one of five short design cases before the code, in a phone screen (senior frontend, July 2023) that we count as Karat.',
+        sources: [ATLASSIAN_SENIOR_FRONTEND_JULY_2023],
+        practice: { label: 'Design a payment that survives a lost answer (a similar task)', path: '/system-design/resilient-checkout-payment-flow' },
+        premiumTask: { label: 'Try again with longer and longer waits, and cancel', path: '/javascript/coding/js-retry-exponential-backoff' },
+        answerGuide: 'a-page-with-a-missing-part',
+      },
+      {
+        id: 'the-longest-mirrored-text',
+        round: 'Karat screen, until early 2026',
+        kind: 'Algorithm',
+        topic: 'The longest mirrored string',
+        question: 'Find the longest part of a string that reads the same in both directions. It was the code part of the same phone screen in July 2023.',
+        sources: [ATLASSIAN_SENIOR_FRONTEND_JULY_2023],
+        practice: { label: 'The longest mirrored piece in a row of beads', path: '/javascript/coding/js-longest-palindromic-substring' },
+        answerGuide: 'start-in-the-middle',
+      },
+      {
+        id: 'words-from-letters',
+        round: 'Karat screen for full stack, until early 2026',
+        kind: 'Algorithm',
+        topic: 'Words from a set of letters',
+        question: 'Which words of a list can you write with a given set of letters? It comes from a P40 interview for a full-stack job, mostly backend (March 2025).\n' +
+          '\n' +
+          '**Short answer:** count the letters that you have in a `Map`. For each word, take a copy and subtract 1 for each letter. When a letter is missing or its number is 0, stop. **Our example:** the letters of `teapots` are enough for `state`, but not for `apple`.',
+        audience: 'general',
+        open: true,
+        sources: [ATLASSIAN_FULL_STACK_P40_MARCH_2025],
+        practice: { label: 'Count how often each entry occurs, and sort by it', path: '/javascript/coding/js-sort-by-frequency' },
+      },
+      {
+        id: 'words-with-the-same-letters',
+        round: 'Karat screen for full stack, until early 2026',
+        kind: 'Algorithm',
+        topic: 'Words with the same letters',
+        question: 'Put words into groups, so that the words of a group have the same letters. One full-stack candidate (May 2025) had code that worked, and still did not pass.\n' +
+          '\n' +
+          '**Short answer:** give each word a key, its letters in sorted order. `car` and `arc` both get `acr`. Then a `Map` holds one list for each key.',
+        audience: 'general',
+        open: true,
+        sources: [ATLASSIAN_FULL_STACK_MAY_2025],
+        practice: { label: 'Group a list by name with a Map', path: '/javascript/coding/js-highest-average-per-name' },
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'more-than-your-role',
+        question: 'Tell me about a time when you did more than your job asked for, so that your team could succeed.',
+        sources: [ATLASSIAN_P50_OFFER_JUNE_2025],
+        answerCheck: 'Say what would have failed without it, and who did your own tasks.',
+      },
+      {
+        id: 'a-hard-talk',
+        question: 'When did you have to speak openly with a colleague about problems in their work?',
+        sources: [ATLASSIAN_P50_OFFER_JUNE_2025],
+        answerCheck: 'Name the exact work, and what was better a month later.',
+      },
+      {
+        id: 'team-before-you',
+        question: 'Your team was missing its targets. Did you put its goals before your own, and how?',
+        sources: [ATLASSIAN_P40_AUGUST_2024],
+        answerCheck: 'Say what you gave up, and what the team reached because of it.',
+      },
+      {
+        id: 'a-change-you-started',
+        question: 'Which change in your company or your team did you start yourself?',
+        sources: [ATLASSIAN_P40_OFFER_SEPTEMBER_2025, ATLASSIAN_P50_AUGUST_2025],
+        answerCheck: 'Begin with the problem, and say how you won the first person for your idea.',
+      },
+      {
+        id: 'from-start-to-end',
+        question: 'Explain a feature that you were responsible for from start to end.',
+        sources: [ATLASSIAN_P50_AUGUST_2025, ATLASSIAN_P60_JUNE_2025],
+        answerCheck: 'Cover the plan, the release and the weeks after it, with one decision that was yours.',
+      },
+      {
+        id: 'help-somebody-grow',
+        question: 'How did you help a colleague to grow or to learn?',
+        sources: [ATLASSIAN_P50_AUGUST_2025, ATLASSIAN_SENIOR_OFFER_JANUARY_2025],
+        answerCheck: 'Show what the other person can do alone now.',
+      },
+    ],
+  },
+  oracle: {
+    summary: 'Oracle hires by team, so two people with the same job title can have different interviews.',
+    caveat: 'The names of the steps are ours, and no candidate had all of them. A question from several steps or jobs appears under only one.',
+    checkedAt: '2027-01-01',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend and UI jobs, 2022 to 2025',
+        note: 'These steps come from eleven of our thirteen frontend reports. The other two do not say which step was which.',
+        stages: [
+          {
+            stage: 'First technical call',
+            format: 'Short questions on JavaScript and React, and a small task such as a debounce (2025) or a form (2024). A call in Seattle in 2024 took 30 minutes and had no code.',
+            appliesTo: 'Three frontend and UI engineers, 2024 and 2025',
+            sources: [ORACLE_UI_FEBRUARY_2025, ORACLE_FRONT_END_OCTOBER_2024, ORACLE_FRONT_END_FEBRUARY_2024],
+            practice: { label: 'Eight basics, with a quiz', path: '/companies/oracle/preview', fragment: 'oracle-round-eight-basics' },
+          },
+          {
+            stage: 'Technical interviews',
+            format: 'Questions on JavaScript, React and your projects, and an algorithm task for four of the seven. In July 2025, there were two interviews of 90 minutes each. The other known lengths are an hour or less.',
+            appliesTo: 'Seven candidates, 2022 to 2025',
+            sources: [
+              ORACLE_FRONT_END_JULY_2025,
+              ORACLE_UI_FEBRUARY_2025,
+              ORACLE_FRONT_END_OCTOBER_2024,
+              ORACLE_FRONT_END_JULY_2024,
+              ORACLE_FRONT_END_JUNE_2022,
+              ORACLE_SENIOR_FRONT_END_FEBRUARY_2022,
+              ORACLE_UI_DEVELOPER_JANUARY_2022,
+            ],
+            practice: {
+              label: 'What to say when the interviewer works on the back end',
+              path: '/companies/oracle/preview',
+              fragment: 'oracle-round-an-interviewer-from-the-back-end',
+            },
+          },
+          {
+            stage: 'Live build',
+            format: 'You write code while somebody watches: short JavaScript tasks, a list from an API, a page from a screenshot, or a small board game.',
+            appliesTo: 'Five candidates, 2022 to 2025',
+            sources: [
+              ORACLE_FRONT_END_JULY_2025,
+              ORACLE_FRONT_END_OCTOBER_2024,
+              ORACLE_SENIOR_FRONT_END_MAY_2022,
+              ORACLE_SENIOR_FRONT_END_FEBRUARY_2022,
+              ORACLE_UI_DEVELOPER_JANUARY_2022,
+            ],
+            practice: { label: 'A plan for 45 minutes of live coding', path: '/companies/oracle/preview', fragment: 'oracle-round-the-live-build' },
+          },
+          {
+            stage: 'Take-home',
+            format: 'A staff engineer could choose the framework, and extended the code in the next interview. Another candidate worked five to six days, and got an automatic rejection.',
+            appliesTo: 'Two candidates, April and June 2022',
+            sources: [ORACLE_STAFF_FRONT_END_JUNE_2022, ORACLE_FRONT_END_APRIL_2022],
+            practice: { label: 'Add features to your own list, one after the other', path: '/react/coding/react-todo-list' },
+          },
+          {
+            stage: 'Design questions',
+            format: 'A link shortener in the last interview (2025), or a long list with the hiring manager (2024). In January 2022, the candidate drew a user journey, and then changed it for new requirements.',
+            appliesTo: 'Three candidates, 2022 to 2025',
+            sources: [ORACLE_UI_FEBRUARY_2025, ORACLE_FRONT_END_OCTOBER_2024, ORACLE_UI_DEVELOPER_JANUARY_2022],
+            practice: { label: 'Plan a list that loads more while you scroll', path: '/system-design/infinite-scroll-list' },
+          },
+          {
+            stage: 'Hiring manager',
+            format: 'Your projects, and questions about conflicts and difficult work. In 2025, this was the first interview after the call, and in 2024 the last one.',
+            appliesTo: 'Four candidates, 2022 to 2025',
+            sources: [
+              ORACLE_UI_FEBRUARY_2025,
+              ORACLE_FRONT_END_OCTOBER_2024,
+              ORACLE_FRONT_END_JULY_2024,
+              ORACLE_STAFF_FRONT_END_JUNE_2022,
+            ],
+            practice: { label: 'Drill for the questions about you', path: '/companies/oracle/preview', fragment: 'oracle-round-questions-about-your-work', drill: true },
+          },
+        ],
+      },
+      {
+        title: 'Full-stack and general engineering jobs, 2021 to 2026',
+        note: 'These people did not apply as frontend developers. We took their questions on JavaScript, React, the browser and the design of a feature.',
+        stages: [
+          {
+            stage: 'First technical call (general jobs)',
+            format: 'Six of the seven candidates had an algorithm task, and one had the accordion (question 4). In December 2026, there was also a repository with an API bug.',
+            appliesTo: 'Seven candidates, 2021 to 2026',
+            sources: [
+              ORACLE_SMTS_DECEMBER_2026,
+              ORACLE_SMTS_SCREENING_NOVEMBER_2025,
+              ORACLE_IC4_PHONE_SCREEN_JUNE_2025,
+              ORACLE_SDE3_JANUARY_2025,
+              ORACLE_FULL_STACK_NOVEMBER_2023,
+              ORACLE_REACT_PYTHON_FEBRUARY_2023,
+              ORACLE_FULL_STACK_OCTOBER_2021,
+            ],
+            practice: { label: 'Algorithms for frontend interviews', path: '/guides/interview-blueprint/dsa-for-fe' },
+          },
+          {
+            stage: 'Technical interviews (general jobs)',
+            format: 'Eight of the ten candidates had four or five more interviews after the first call. The topics were algorithms, your stack, and, for full-stack jobs, JavaScript and React.',
+            appliesTo: 'Ten candidates, 2021 to 2026',
+            sources: [
+              ORACLE_SMTS_DECEMBER_2026,
+              ORACLE_SMTS_BACK_END_JULY_2026,
+              ORACLE_HEALTH_SMTS_APRIL_2026,
+              ORACLE_SMTS_NOVEMBER_2025,
+              ORACLE_HEALTH_IC3_AUGUST_2025,
+              ORACLE_JAVASCRIPT_MARCH_2024,
+              ORACLE_FULL_STACK_NOVEMBER_2023,
+              ORACLE_REACT_PYTHON_FEBRUARY_2023,
+              ORACLE_APPLICATION_DEVELOPER_AUGUST_2022,
+              ORACLE_FULL_STACK_OCTOBER_2021,
+            ],
+          },
+          {
+            stage: 'Debugging (general jobs)',
+            format: 'You look for the bugs in a web page with the browser\'s tools. In 2023, this took an hour.',
+            appliesTo: 'One senior engineer in 2023, one full-stack engineer in 2022',
+            sources: [ORACLE_SENIOR_ENGINEER_AUGUST_2023, ORACLE_FULL_STACK_NOVEMBER_2022],
+            practice: { label: 'Fix a page from its users\' complaints', path: '/react/coding/react-vanilla-repair-a-list' },
+          },
+          {
+            stage: 'Design questions (general jobs)',
+            format: 'You plan a system, for example a search bar. Ask which part matters most before you start.',
+            appliesTo: 'Six candidates, 2023 to 2026',
+            sources: [
+              ORACLE_SMTS_DECEMBER_2026,
+              ORACLE_SDE3_SEPTEMBER_2026,
+              ORACLE_HEALTH_IC4_JULY_2026,
+              ORACLE_HEALTH_SMTS_APRIL_2026,
+              ORACLE_HEALTH_SMTS_DECEMBER_2024,
+              ORACLE_FULL_STACK_NOVEMBER_2023,
+            ],
+            practice: { label: 'A plan for the design interview', path: '/guides/system-design-blueprint' },
+          },
+          {
+            stage: 'Hiring manager (general jobs)',
+            format: 'Your projects, and also technical questions. In December 2026, the manager asked about XSS and SQL injection.',
+            appliesTo: 'Five candidates, 2021 to 2026',
+            sources: [
+              ORACLE_SMTS_DECEMBER_2026,
+              ORACLE_SMTS_BACK_END_JULY_2026,
+              ORACLE_HEALTH_SMTS_DECEMBER_2024,
+              ORACLE_JAVASCRIPT_MARCH_2024,
+              ORACLE_FULL_STACK_OCTOBER_2021,
+            ],
+            practice: { label: 'Drill for the questions about you', path: '/companies/oracle/preview', fragment: 'oracle-round-questions-about-your-work', drill: true },
+          },
+          {
+            stage: 'Bar raiser (bartender round)',
+            format: 'Somebody from another team, the "bar raiser", talks with you about your work and your behaviour. Some candidates write "bartender round". One of them writes that this person has the last word (2021).',
+            appliesTo: 'Seven candidates, 2021 to 2026',
+            sources: [
+              ORACLE_SDE3_SEPTEMBER_2026,
+              ORACLE_HEALTH_SMTS_APRIL_2026,
+              ORACLE_HEALTH_IC3_AUGUST_2025,
+              ORACLE_IC2_MARCH_2025,
+              ORACLE_FULL_STACK_NOVEMBER_2023,
+              ORACLE_FULL_STACK_OCTOBER_2021,
+              ORACLE_IC3_JUNE_2021,
+            ],
+            practice: { label: 'Drill for the questions about you', path: '/companies/oracle/preview', fragment: 'oracle-round-questions-about-your-work', drill: true },
+          },
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 'form-that-checks-every-field',
+        round: 'First technical call',
+        kind: 'UI build',
+        topic: 'A React form with validation',
+        question: 'Build a React form with several fields, check each one, and send it. This was the first call for a frontend job, on HackerRank. The candidate needed less than 30 minutes.',
+        sources: [ORACLE_FRONT_END_OCTOBER_2024],
+        practice: { label: 'A registration form with messages and a refusal by the server', path: '/react/coding/react-signup-form-validation' },
+        premiumTask: { label: 'Bookings form and table: check, sort and remove rows', path: '/react/coding/react-form-and-table' },
+        answerGuide: 'rules-first-then-the-form',
+      },
+      {
+        id: 'promises-and-async-await',
+        round: 'Technical interviews',
+        kind: 'JavaScript',
+        topic: 'Promises and async/await',
+        question: 'What is a promise, and how do you use it with `async` and `await`? Three of the eight candidates also had to write one. Frontend jobs: 3 of the 8 reports.\n\n' +
+          '**Short answer:** a promise is an object for a result that comes later. It is pending first. Then it is fulfilled with a value, or rejected with an error.\n```\n' +
+          'const loadImage = (url) =>\n' +
+          '  new Promise((resolve, reject) => {\n' +
+          '    const image = new Image();\n' +
+          '    image.onload = () => resolve(image);\n' +
+          '    image.onerror = () => reject(new Error(url));\n' +
+          '    image.src = url;\n' +
+          '  });\n```\n' +
+          'Then `await loadImage(\'/map.png\')` gives you the image or throws the error.\n\n' +
+          '**A trap:** inside `try`, write `return await work()`. With `return work()`, the function has already ended when the error comes, so your `catch` does not see it.',
+        open: true,
+        sources: [
+          ORACLE_UI_FEBRUARY_2025,
+          ORACLE_JAVASCRIPT_MARCH_2024,
+          ORACLE_REACT_PYTHON_FEBRUARY_2023,
+          ORACLE_FULL_STACK_NOVEMBER_2022,
+          ORACLE_APPLICATION_DEVELOPER_AUGUST_2022,
+          ORACLE_FRONT_END_JUNE_2022,
+          ORACLE_UI_DEVELOPER_JANUARY_2022,
+          ORACLE_FULL_STACK_OCTOBER_2021,
+        ],
+        practice: { label: 'Promises and async/await, explained together', path: '/javascript/trivia/js-promises-async-await' },
+      },
+      {
+        id: 'event-loop',
+        round: 'First technical call',
+        kind: 'JavaScript',
+        topic: 'The event loop',
+        question: 'Explain the event loop, or say in which order some lines print. Frontend jobs: 4 of the 7 reports.\n\n' +
+          '**Short answer:** JavaScript finishes the current task first. Then it runs all waiting microtasks: the callbacks of promises, and the code after `await`. Only then can the browser paint and start the next task, for example a click or a timer.\n```\n' +
+          'setTimeout(() => console.log(\'timer\'));\n' +
+          'Promise.resolve().then(() => console.log(\'promise\'));\n' +
+          '(async () => {\n' +
+          '  console.log(\'inside\');\n' +
+          '  await null;\n' +
+          '  console.log(\'after await\');\n' +
+          '})();\n' +
+          'console.log(\'end\');\n```\n' +
+          'This prints inside, end, promise, after await, timer.',
+        open: true,
+        sources: [
+          ORACLE_FUSION_JANUARY_2026,
+          ORACLE_SMTS_NOVEMBER_2025,
+          ORACLE_FRONT_END_JULY_2025,
+          ORACLE_UI_FEBRUARY_2025,
+          ORACLE_FRONT_END_FEBRUARY_2024,
+          ORACLE_FULL_STACK_OCTOBER_2021,
+          ORACLE_FRONT_END_JANUARY_2021,
+        ],
+        practice: { label: 'The event loop, step by step', path: '/javascript/trivia/js-event-loop' },
+      },
+      {
+        id: 'accordion-in-plain-javascript',
+        round: 'First technical call (general jobs)',
+        kind: 'UI build',
+        topic: 'Accordion in plain JavaScript',
+        question: 'Write an accordion without a framework: a click on a title opens or closes the text below it. This was a first round on HackerRank, for a senior software engineer (SDE 3).',
+        sources: [ORACLE_SDE3_JANUARY_2025],
+        practice: { label: 'Accordions in plain JavaScript, also for parts that come later', path: '/react/coding/react-vanilla-accordion' },
+        premiumTask: { label: 'Accordion: items that open and close, in React', path: '/react/coding/react-accordion-faq' },
+        answerGuide: 'from-the-button-to-its-text',
+      },
+      {
+        id: 'a-slow-app',
+        round: 'First technical call',
+        kind: 'Web fundamentals',
+        topic: 'Speeding up a slow web app',
+        question: 'Your app is slow. How do you find the cause, and what can you do? Two candidates had a React app that loads too slowly. The other five were asked about lazy loading or faster pages in general. Frontend jobs: 3 of the 7 reports.',
+        sources: [
+          ORACLE_SMTS_NOVEMBER_2025,
+          ORACLE_FRONT_END_JULY_2025,
+          ORACLE_UI_FEBRUARY_2025,
+          ORACLE_HEALTH_SMTS_DECEMBER_2024,
+          ORACLE_JAVASCRIPT_MARCH_2024,
+          ORACLE_FRONT_END_FEBRUARY_2024,
+          ORACLE_REACT_PYTHON_FEBRUARY_2023,
+        ],
+        practice: { label: 'How to make a page load faster, in the right order', path: '/javascript/trivia/web-performance-optimize-load-time' },
+        answerGuide: 'read-the-stairs',
+      },
+      {
+        id: 'hooks-in-one-component',
+        round: 'First technical call',
+        kind: 'React concepts',
+        topic: 'React hooks',
+        question: 'Which hooks do you know, and what is each one for? Frontend jobs: 3 of the 7 reports.\n\n' +
+          '**Short answer:** `useState` keeps a value, and a new value renders the component again. `useRef` also keeps a value, or an element of the page, but without a new render. `useEffect` runs after a render, for things outside React, such as a timer.\n\nThis egg timer uses all three:\n```\n' +
+          'function EggTimer({ seconds }) {\n' +
+          '  const [left, setLeft] = useState(seconds);\n' +
+          '  const box = useRef(null);\n\n' +
+          '  useEffect(() => {\n' +
+          '    box.current.focus();\n' +
+          '    const end = Date.now() + seconds * 1000;\n' +
+          '    const id = setInterval(() => {\n' +
+          '      const ms = Math.max(0, end - Date.now());\n' +
+          '      setLeft(Math.ceil(ms / 1000));\n' +
+          '      if (ms === 0) clearInterval(id);\n' +
+          '    }, 250);\n' +
+          '    return () => clearInterval(id);\n' +
+          '  }, [seconds]);\n\n' +
+          '  return <p ref={box} tabIndex={-1}>{left}</p>;\n' +
+          '}\n```\n' +
+          'The effect runs after the first render, and again when `seconds` in its list changes. Before that, the cleanup stops the old timer.\n\n' +
+          'Candidates also named `useContext` (a value from far above), `useMemo` (keeps a result) and `useCallback` (keeps a function).\n\n' +
+          '**A trap:** `setLeft(left - 1)` looks simpler. But the effect knows only the first `left`, so the number changes only once.',
+        open: true,
+        sources: [
+          ORACLE_FRONT_END_JULY_2025,
+          ORACLE_UI_FEBRUARY_2025,
+          ORACLE_FRONT_END_JULY_2024,
+          ORACLE_REACT_PYTHON_FEBRUARY_2023,
+          ORACLE_FULL_STACK_NOVEMBER_2022,
+          ORACLE_CAMPUS_OCTOBER_2022,
+          ORACLE_FULL_STACK_OCTOBER_2021,
+        ],
+        practice: { label: 'useRef and useState: which one renders again', path: '/react/trivia/react-useref-vs-usestate' },
+      },
+      {
+        id: 'react-or-angular',
+        round: 'Technical interviews',
+        kind: 'React concepts',
+        topic: 'React vs Angular',
+        question: 'What is the difference between React and Angular, and when would you choose which? A director asked this for a UI job in 2025, and a back-end manager asked it for a frontend job in 2024. Our quiz below has a one-minute answer.',
+        sources: [
+          ORACLE_UI_FEBRUARY_2025,
+          ORACLE_FRONT_END_OCTOBER_2024,
+          ORACLE_REACT_PYTHON_FEBRUARY_2023,
+          ORACLE_FULL_STACK_OCTOBER_2021,
+        ],
+        practice: { label: 'Angular, React and Vue, compared for an interview', path: '/javascript/trivia/js-angular-vs-react-vs-vue' },
+        answerGuide: 'first-the-job-then-the-name',
+      },
+      {
+        id: 'why-react-at-all',
+        round: 'Technical interviews',
+        kind: 'React concepts',
+        topic: 'Why React, and the virtual DOM',
+        question: 'What does React give you that plain JavaScript does not? And what is the virtual DOM? Frontend jobs: 1 of the 5 reports.\n\n' +
+          '**Short answer:** plain JavaScript can do everything, but you must change the page yourself after each change of the data. In React, you describe the page for your data: `<p>{count} new</p>`. After a change, React compares the new description with the old one, and changes only what differs. This description in memory is the virtual DOM.\n\n' +
+          '**More:** this saves you work, but one exact change by hand is still faster. In 2025, the interviewer also asked about data binding. In React, data goes one way: `value={name}` shows the state, and `onChange` sends the new input back.',
+        open: true,
+        sources: [
+          ORACLE_CAMPUS_OCTOBER_2025,
+          ORACLE_UI_FEBRUARY_2025,
+          ORACLE_CAMPUS_AUGUST_2024,
+          ORACLE_HEALTH_SMTS_DECEMBER_2023,
+          ORACLE_FULL_STACK_OCTOBER_2021,
+        ],
+        practice: { label: 'How React compares two trees', path: '/react/trivia/react-diffing-algorithm' },
+      },
+      {
+        id: 'debounce',
+        round: 'First technical call',
+        kind: 'JavaScript',
+        topic: 'Debounce without a library',
+        question: 'Write a debounce in plain JavaScript: a helper that waits until the calls have stopped, and then runs your function once. It was the only coding task in the first call for a UI job in February 2025.',
+        sources: [ORACLE_UI_FEBRUARY_2025],
+        practice: { label: 'Write a debounce function', path: '/javascript/coding/js-debounce' },
+        answerGuide: 'four-follow-ups-to-a-debounce',
+      },
+      {
+        id: 'closures',
+        round: 'Technical interviews',
+        kind: 'JavaScript',
+        topic: 'Closures',
+        question: 'What is a closure? One of the four candidates also wrote higher-order functions, and answered questions on memoization (2025). Frontend jobs: 2 of the 4 reports.\n\n' +
+          '**Short answer:** a function keeps access to the variables around it, even after the outer function has ended.\n```\n' +
+          'function once(fn) {\n' +
+          '  let done = false;\n' +
+          '  let result;\n' +
+          '  return (...args) => {\n' +
+          '    if (!done) {\n' +
+          '      result = fn(...args);\n' +
+          '      done = true;\n' +
+          '    }\n' +
+          '    return result;\n' +
+          '  };\n' +
+          '}\n```\n' +
+          '`once` is also a higher-order function, because it takes a function and returns one. Memoization goes one step further: it keeps one result for each input, for example in a `Map`.',
+        open: true,
+        sources: [
+          ORACLE_FRONT_END_JULY_2025,
+          ORACLE_FULL_STACK_NOVEMBER_2022,
+          ORACLE_APPLICATION_DEVELOPER_AUGUST_2022,
+          ORACLE_FRONT_END_JANUARY_2021,
+        ],
+        practice: { label: 'Closures, with the bugs they cause', path: '/javascript/trivia/js-closures' },
+      },
+      {
+        id: 'link-shortener',
+        round: 'Design questions',
+        kind: 'Frontend system design',
+        topic: 'Design a link shortener',
+        question: 'Design a service that makes long web addresses short. For a UI job in 2025, the candidate planned the page, the server and the database. Then they wrote the function that makes the short address. In two general interviews, it was only a design task.',
+        sources: [ORACLE_HEALTH_SMTS_APRIL_2026, ORACLE_UI_FEBRUARY_2025, ORACLE_IC3_JUNE_2021],
+        practice: { label: 'What a REST API is, and how to design its addresses', path: '/javascript/trivia/http-rest-api' },
+        premiumTask: { label: 'A link shortener for addresses on paper: form, redirect and counts', path: '/system-design/link-shortener-front-to-back' },
+        answerGuide: 'a-short-address-on-the-radio',
+      },
+      {
+        id: 'from-address-to-page',
+        round: 'First technical call (general jobs)',
+        kind: 'Web fundamentals',
+        topic: 'What happens after entering a URL',
+        question: 'What happens between the Enter key and the finished page? The question comes from four general interviews and one campus interview.\n\n' +
+          '**Short answer:** the browser looks into its own cache first. If it needs the server, it looks up the IP address (DNS), opens a connection (TCP) and encrypts it (TLS). The server answers with HTML. The browser builds the DOM from it, and the CSSOM from the styles. Then it calculates the layout and paints.\n\n' +
+          '**More:** a stylesheet delays the first paint. A plain `<script src>` stops the browser from reading the HTML. With `defer`, `async` or `type="module"`, it reads on while the script loads.',
+        open: true,
+        sources: [
+          ORACLE_SMTS_SCREENING_NOVEMBER_2025,
+          ORACLE_IC2_MARCH_2025,
+          ORACLE_CAMPUS_FEBRUARY_2025,
+          ORACLE_SDE2_JANUARY_2024,
+          ORACLE_IC3_JUNE_2021,
+        ],
+        practice: { label: 'From the URL to the page, step by step', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
+      },
+      {
+        id: 'singleton',
+        round: 'Technical interviews',
+        kind: 'JavaScript',
+        topic: 'Singleton in JavaScript',
+        question: 'Write a singleton: one object that the whole program shares. It was part of a 90-minute interview, next to questions on design patterns.',
+        sources: [ORACLE_FRONT_END_JULY_2025],
+        practice: { label: 'Singleton in JavaScript: a module, a class, and the trouble in tests', path: '/javascript/trivia/js-singleton-pattern' },
+        answerGuide: 'one-object-for-the-whole-page',
+      },
+      {
+        id: 'window-and-global',
+        round: 'Technical interviews',
+        kind: 'JavaScript',
+        topic: 'window vs the global object',
+        question: 'What is the difference between `window` and the global object?\n\n' +
+          '**Short answer:** the global object holds what all code can use, such as `Array` and `setTimeout`. Its name is `window` in a page, `self` in a worker, and `global` in Node.js. The name `globalThis` works everywhere.\n\n' +
+          '**More:** `window` also holds what belongs to the browser, such as `document`. So `window.innerWidth` throws a `ReferenceError` when your React code runs on the server. And a `var` at the top of a classic script becomes a property of `window`, but `let` and `const` do not.',
+        open: true,
+        sources: [ORACLE_FRONT_END_OCTOBER_2024],
+        practice: { label: 'window, globalThis and global, in the browser and in Node.js', path: '/javascript/trivia/js-window-vs-globalthis' },
+      },
+      {
+        id: 'pages-of-a-long-list',
+        round: 'Design questions',
+        kind: 'Frontend system design',
+        topic: 'Pagination of a long list',
+        question: 'How do you split a long list into pages, on the screen and in the API? For a frontend job in 2024, the hiring manager rejected page numbers, because the screen would not show them. Two general interviews had the same question.',
+        sources: [ORACLE_SDE3_SEPTEMBER_2026, ORACLE_FRONT_END_OCTOBER_2024, ORACLE_FULL_STACK_OCTOBER_2021],
+        practice: { label: 'Plan a list that loads more while you scroll', path: '/system-design/infinite-scroll-list' },
+        premiumTask: { label: 'Load more, then infinite scroll, in React', path: '/react/coding/react-cursor-list-infinite-scroll' },
+        answerGuide: 'do-you-need-page-40',
+      },
+      {
+        id: 'a-pair-with-a-total',
+        round: 'Technical interviews',
+        kind: 'Algorithm',
+        topic: 'Two numbers with a given sum',
+        question: 'Find two numbers in a list that add up to a given sum. Two frontend candidates had a variation of this task.\n\n' +
+          '**Short answer:** for each number, ask whether its partner came before. Here, two prices in cents use up a voucher:\n```\n' +
+          'function pair(prices, total) {\n' +
+          '  const seen = new Map();\n' +
+          '  for (const [i, price] of prices.entries()) {\n' +
+          '    const other = seen.get(total - price);\n' +
+          '    if (other !== undefined) return [other, i];\n' +
+          '    seen.set(price, i);\n' +
+          '  }\n' +
+          '  return null;\n' +
+          '}\n\n' +
+          'pair([900, 1250, 700, 1250], 2500); // [1, 3]\n```\n' +
+          'This takes O(n) time, and O(n) memory for the `Map`. Look for the partner before you store the price. Otherwise, a single 1250 is its own partner.',
+        open: true,
+        sources: [ORACLE_SENIOR_FRONT_END_SEPTEMBER_2025, ORACLE_FRONT_END_OCTOBER_2024],
+        practice: { label: 'Count pairs with a given difference', path: '/javascript/coding/js-k-diff-pairs-and-longest-run' },
+      },
+      {
+        id: 'linked-list-and-search-tree',
+        round: 'Technical interviews',
+        kind: 'Algorithm',
+        topic: 'Linked list and binary search tree',
+        question: 'Put a node into a doubly linked list, or solve a task with a binary search tree. One frontend candidate had the list and question 16 in half an hour (2024). Another had a tree, in a task without details (2025).\n\n' +
+          '**Linked list:** an empty first node makes place 0 easy. Set the links of the new node first, and then those of its neighbours:\n```\n' +
+          'const list = { next: null };\n\n' +
+          'function insertAt(list, place, value) {\n' +
+          '  let prev = list;\n' +
+          '  while (place-- > 0 && prev.next) prev = prev.next;\n' +
+          '  const node = { value, prev, next: prev.next };\n' +
+          '  if (prev.next) prev.next.prev = node;\n' +
+          '  prev.next = node;\n' +
+          '}\n```\n' +
+          '**Search tree:** all numbers on the left of a node are smaller, and all on the right are larger. Check this with two limits:\n```\n' +
+          'function isSearchTree(\n' +
+          '  node, low = -Infinity, high = Infinity,\n' +
+          ') {\n' +
+          '  if (!node) return true;\n' +
+          '  const { value, left, right } = node;\n' +
+          '  return low < value && value < high\n' +
+          '    && isSearchTree(left, low, value)\n' +
+          '    && isSearchTree(right, value, high);\n' +
+          '}\n```\n' +
+          '**A trap:** if you compare a node only with its two children, you miss a 7 that is deep on the left of a 5.',
+        open: true,
+        sources: [ORACLE_UI_FEBRUARY_2025, ORACLE_FRONT_END_OCTOBER_2024],
+        practice: { label: 'Linked list: build, delete a node, remove duplicates', path: '/javascript/coding/js-linked-list-toolkit' },
+      },
+      {
+        id: 'when-does-it-render-again',
+        round: 'Technical interviews',
+        kind: 'React concepts',
+        topic: 'When does React render again?',
+        question: 'How do hooks and rendering work together in React? A frontend developer in Bengaluru was asked about this in the technical interview in July 2024, and got the job.',
+        sources: [ORACLE_FRONT_END_JULY_2024],
+        practice: { label: 'When React renders a component, and when it does not', path: '/react/trivia/react-rerender-decision-and-render' },
+        answerGuide: 'what-renders-after-this-click',
+      },
+      {
+        id: 'cross-site-scripting',
+        round: 'Hiring manager (general jobs)',
+        kind: 'Web fundamentals',
+        topic: 'Cross-site scripting (XSS)',
+        question: 'What is cross-site scripting? A manager asked this together with SQL injection.\n\n' +
+          '**Short answer:** an attacker gets a script into your page, and it runs there with your user\'s rights. For example, somebody writes `<img src=x onerror=…>` as a comment. With `innerHTML`, this code runs. With `textContent`, or with `{comment}` in React, it is only text. This is stored XSS. The script can also come from the address, through the server (reflected) or through your own JavaScript (DOM-based).\n\n' +
+          '**More:** allow only `http` and `https` in links that users write. Add a Content Security Policy as a second defence. `HttpOnly` hides the login cookie from the script, but the script can still send requests as the user. SQL injection is the same mistake in the database. There, the fix is a query with placeholders.',
+        open: true,
+        sources: [ORACLE_SMTS_DECEMBER_2026],
+        practice: { label: 'XSS and CSRF, and how to stop each one', path: '/javascript/trivia/web-xss-vs-csrf' },
+      },
+      {
+        id: 'longest-shared-text',
+        round: 'Technical interviews',
+        kind: 'Algorithm',
+        topic: 'Longest common substring',
+        question: 'Find the longest substring that two strings share. This was the algorithm task for a frontend developer.',
+        sources: [ORACLE_FRONT_END_JULY_2025],
+        practice: { label: 'The same table, and a window that moves over a string', path: '/javascript/coding/js-common-substring-and-minimum-window' },
+        answerGuide: 'a-table-of-runs',
+      },
+      {
+        id: 'many-people-at-once',
+        round: 'Design questions',
+        kind: 'Frontend system design',
+        topic: 'How to scale to many users',
+        question: 'What happens if a very large number of people open your app at the same time? A director asked this for a UI job in 2025.\n\n' +
+          '**Short answer:** start with your own part. The HTML, CSS and JavaScript are the same for everybody, so a CDN can serve them. The API is the bottleneck. Ask it less often, load 20 rows at a time, and let a cache keep the answers that many people share.\n\n' +
+          '**More:** if the server fails, a million browsers try again in the same second. So each one should wait longer after each try, for a random time and with an upper limit.',
+        open: true,
+        sources: [ORACLE_UI_FEBRUARY_2025],
+        practice: { label: 'How HTTP caching works in the browser', path: '/javascript/trivia/http-caching-basics' },
+      },
+      {
+        id: 'import-require-lock-file',
+        round: 'Technical interviews (general jobs)',
+        kind: 'JavaScript',
+        topic: 'import vs require, and package-lock',
+        question: 'What is the difference between `import` and `require`, and why does npm write a lock file?\n\n' +
+          '**Short answer:** `require` is the older way of Node.js. It is a function, so it runs when the code reaches the line. `import` belongs to the language. It is read before the code runs, so a bundler can leave out unused code. `import()` is different: it loads a file when the code reaches it.\n\n' +
+          'The file `package.json` allows a range of versions, such as `^4.2.0`. The lock file names the exact ones, so `npm ci` installs the same versions on every computer.',
+        open: true,
+        sources: [ORACLE_FUSION_JANUARY_2026],
+        practice: { label: 'ES modules and CommonJS, and what happens between them', path: '/javascript/trivia/js-esm-vs-cjs' },
+      },
+      {
+        id: 'a-search-bar',
+        round: 'Design questions (general jobs)',
+        kind: 'Frontend system design',
+        topic: 'Design and release a search bar',
+        question: 'Design a search bar that suggests names while somebody types. In the newest account (Oracle Health, 2026), the interviewer mainly wanted to hear how you release such a feature.',
+        sources: [ORACLE_HEALTH_IC4_JULY_2026, ORACLE_SDE3_DECEMBER_2021, ORACLE_IC3_JUNE_2021],
+        practice: { label: 'Autocomplete search field in React', path: '/react/coding/react-autocomplete-search-starter' },
+        premiumTask: { label: 'A search that waits and remembers (full design)', path: '/system-design/realtime-search-debounce-cache' },
+        answerGuide: 'ask-which-part-matters',
+      },
+      {
+        id: 'screen-during-a-long-request',
+        round: 'First technical call',
+        kind: 'React concepts',
+        topic: 'UI during a long API request',
+        question: 'An API request takes very long. How does your React page stay usable until the answer arrives? This question came up in the short call in Seattle.',
+        sources: [ORACLE_FRONT_END_FEBRUARY_2024],
+        practice: { label: 'A list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+        answerGuide: 'waiting-is-not-working',
+      },
+      {
+        id: 'a-very-large-set-of-records',
+        round: 'Design questions (general jobs)',
+        kind: 'Frontend system design',
+        topic: 'Show a huge list of records',
+        question: 'A database holds a very large number of records, and the page has to show them all. Plan the page and the API. At Oracle Health, they talked about lazy loading, and about how it works inside.',
+        sources: [ORACLE_HEALTH_SMTS_DECEMBER_2024],
+        practice: { label: 'A very long list that renders only the rows in view', path: '/react/coding/react-virtualized-list-recycling' },
+        premiumTask: { label: 'Search and filters above a large table, worked out', path: '/system-design/search-and-filters-large-table' },
+        answerGuide: 'nobody-reads-two-million-rows',
+      },
+      {
+        id: 'scope-and-hoisting',
+        round: 'Technical interviews (general jobs)',
+        kind: 'JavaScript',
+        topic: 'Scope, hoisting, var and let',
+        question: 'What is scope, what is hoisting, and how do `var` and `let` differ?\n\n' +
+          '**Short answer:** scope is the part of the code in which a name exists. A `let` exists in its block, and a `var` in the whole function. Hoisting means that JavaScript knows all names of a scope before it runs the first line. So a `var` is `undefined` above its line, and a `let` throws an error there. You can call a `function` above its line.\n```\n' +
+          'const jobs = [];\n' +
+          'for (var i = 0; i < 2; i++) jobs.push(() => i);\n' +
+          'jobs.map((job) => job()); // [2, 2]\n```\n' +
+          'All functions share one `i`. With `let`, each round has its own `i`, and the result is `[0, 1]`.',
+        open: true,
+        sources: [ORACLE_REACT_PYTHON_FEBRUARY_2023, ORACLE_FULL_STACK_NOVEMBER_2022],
+        practice: { label: 'Hoisting: predict what each snippet does', path: '/javascript/trivia/js-hoisting' },
+      },
+      {
+        id: 'session-storage-with-an-end',
+        round: 'Technical interviews (general jobs)',
+        kind: 'JavaScript',
+        topic: 'Session storage with expiry',
+        question: 'Put two values into session storage, read them again, and let them disappear after a few minutes. The values were login data, so also say that this is the wrong place for them. The task comes from a job with React and Python.',
+        sources: [ORACLE_REACT_PYTHON_FEBRUARY_2023],
+        practice: { label: 'Values in browser storage, with an end time', path: '/javascript/coding/js-storage-ttl-cache' },
+        answerGuide: 'store-the-end-not-a-timer',
+      },
+      {
+        id: 'a-list-from-an-api',
+        round: 'Live build',
+        kind: 'Practical coding',
+        topic: 'Fetch, transform and show API data',
+        question: 'Load data from an API, change its shape, and show it. Two frontend candidates had this task in 2022.\n\n' +
+          '**Short answer:** keep the three steps apart. Load the data, and test `response.ok`. Then change the shape in a plain function that knows nothing about the page. This one groups a swimming pool\'s courses by level:\n```\n' +
+          'const byLevel = (courses) =>\n' +
+          '  [...Map.groupBy(courses, (course) => course.level)]\n' +
+          '    .sort(([a], [b]) => a - b);\n```\n' +
+          'Last, render four cases: loading, failed, no courses, and the list.\n\n' +
+          '**More:** ask whether you may use `Map.groupBy`, since it is new (2024). If not, fill a `Map` yourself.',
+        open: true,
+        sources: [ORACLE_SENIOR_FRONT_END_FEBRUARY_2022, ORACLE_UI_DEVELOPER_JANUARY_2022],
+        practice: { label: 'A list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'find-the-faults',
+        round: 'Debugging (general jobs)',
+        kind: 'UI debugging',
+        topic: 'Debugging a broken web page',
+        question: 'You get a web page that does not work, and you look for the cause with the browser\'s tools. A senior engineer (2023) and a full-stack engineer (2022) had this task. In a campus interview, the question was only what you check when a page does not load.',
+        sources: [ORACLE_CAMPUS_DEVELOPER_SEPTEMBER_2023, ORACLE_SENIOR_ENGINEER_AUGUST_2023, ORACLE_FULL_STACK_NOVEMBER_2022],
+        practice: { label: 'Fix a page from its users\' complaints', path: '/react/coding/react-vanilla-repair-a-list' },
+        answerGuide: 'the-same-five-places',
+      },
+      {
+        id: 'a-page-from-a-screenshot',
+        round: 'Live build',
+        kind: 'UI build',
+        topic: 'HTML and CSS from a screenshot',
+        question: 'You get a screenshot of a page, and you build it with HTML, CSS and JavaScript. A UI developer did this in one of four one-hour interviews after an online task. The candidate got the job.',
+        sources: [ORACLE_UI_DEVELOPER_JANUARY_2022],
+        practice: { label: 'Style a given page until it meets eight conditions', path: '/css/coding/css-style-given-page' },
+        premiumTask: { label: 'Build a landing page from a written design', path: '/react/coding/react-landing-page-design-spec' },
+        answerGuide: 'measure-before-you-write',
+      },
+      {
+        id: 'a-board-game-for-two',
+        round: 'Live build',
+        kind: 'UI build',
+        topic: 'Two-player board game in JavaScript',
+        question: 'Build a small, well-known board game for two players in JavaScript, in less than an hour. A senior frontend developer in New Delhi could choose between this and an algorithm task.',
+        sources: [ORACLE_SENIOR_FRONT_END_MAY_2022],
+        practice: { label: 'A line game for two, with any board size', path: '/react/coding/react-vanilla-line-game' },
+        premiumTask: { label: 'Connect Four with wins in every direction', path: '/react/coding/react-connect-four' },
+        answerGuide: 'a-list-of-moves',
+      },
+      {
+        id: 'a-better-shuffle',
+        round: 'Technical interviews',
+        kind: 'Practical coding',
+        topic: 'Shuffle a playlist, then improve it',
+        question: 'Write a function that shuffles a playlist, and then improve it. The task comes from interviews for a senior frontend developer in the United States.',
+        sources: [ORACLE_SENIOR_FRONT_END_FEBRUARY_2022],
+        practice: { label: 'Pick a random item in one step', path: '/javascript/coding/js-randomized-set' },
+        premiumTask: { label: 'A deck of cards: shuffle, and deal five', path: '/react/coding/react-shuffle-and-deal-cards' },
+        answerGuide: 'count-what-the-shuffle-does',
+      },
+      {
+        id: 'a-covered-card',
+        kind: 'Web fundamentals',
+        topic: 'Overlapping cards with CSS hover',
+        question: 'Some elements cover each other. The one under the mouse pointer should come to the front, and go back afterwards, with CSS only.\n\n' +
+          '**Short answer:** `.card:hover { z-index: 2 }` works if the card has `position: relative`, or lies in a grid or flex container. Add `.card:focus-within` for the keyboard. If the badge of the next card lies on top, its `z-index` is too high. If the whole card stays behind, a parent has a stacking context of its own, for example from `opacity`.',
+        open: true,
+        audience: 'early-career',
+        sources: [ORACLE_CAMPUS_ASE_SEPTEMBER_2023],
+        practice: { label: 'Overlapping cards: bring one to the front', path: '/css/coding/css-overlapping-cards' },
+      },
+      {
+        id: 'a-random-password',
+        kind: 'JavaScript',
+        topic: 'Random password generator',
+        question: 'Write a function that makes a random password, with at least one character of each kind.\n\n' +
+          '**Short answer:** take one character from each group first, fill up with characters from all groups, and then shuffle them. For a real password, take the random numbers from `crypto.getRandomValues`, because `Math.random` can be guessed.',
+        open: true,
+        audience: 'early-career',
+        sources: [ORACLE_INTERN_AUGUST_2023],
+        practice: { label: 'The other direction: check a name against rules', path: '/javascript/coding/js-validate-username' },
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'conflict-in-the-team',
+        question: 'Tell us about a conflict in your team. What did you do?',
+        sources: [
+          ORACLE_SMTS_BACK_END_JULY_2026,
+          ORACLE_CAMPUS_OCTOBER_2025,
+          ORACLE_UI_FEBRUARY_2025,
+          ORACLE_FULL_STACK_OCTOBER_2021,
+        ],
+        answerCheck: 'Say what both sides wanted, what you did, and how you work together today.',
+      },
+      {
+        id: 'disagree-with-a-manager',
+        question: 'When did you disagree with your manager or with a senior colleague?',
+        sources: [ORACLE_SMTS_DECEMBER_2026, ORACLE_HEALTH_IC3_AUGUST_2025],
+        answerCheck: 'Show that you brought a fact, and that you supported the decision afterwards.',
+      },
+      {
+        id: 'a-missed-deadline',
+        question: 'Tell us about a deadline that you missed.',
+        sources: [ORACLE_SMTS_BACK_END_JULY_2026, ORACLE_CAMPUS_OCTOBER_2025],
+        answerCheck: 'Say when you told the others, and what you proposed to leave out.',
+      },
+      {
+        id: 'the-hardest-work',
+        question: 'What was your hardest or most important work, and what did it change?',
+        sources: [ORACLE_IC2_MARCH_2025, ORACLE_UI_FEBRUARY_2025, ORACLE_REACT_PYTHON_FEBRUARY_2023],
+        answerCheck: 'Describe one difficult decision, and say what changed for the users.',
+      },
+      {
+        id: 'a-serious-bug',
+        question: 'Tell us about a serious bug that you prevented or solved.',
+        sources: [ORACLE_UI_FEBRUARY_2025, ORACLE_HEALTH_SMTS_DECEMBER_2024, ORACLE_HEALTH_SMTS_DECEMBER_2023],
+        answerCheck: 'Tell it in order: how you noticed it, how you limited the damage, and what the cause was.',
+      },
+      {
+        id: 'only-frontend-work',
+        question: 'How would you feel in a team without any back-end work?',
+        sources: [ORACLE_REACT_PYTHON_FEBRUARY_2023],
+        answerCheck: 'Say first whether you would like it, and then which part of the work you would miss.',
+      },
+      {
+        id: 'ai-in-your-work',
+        question: 'How do you use AI in your daily work, and what do you think of it?',
+        sources: [ORACLE_SMTS_BACK_END_JULY_2026],
+        answerCheck: 'Give one task from last week, and say how you checked the result.',
+      },
+      {
+        id: 'why-oracle',
+        question: 'Why Oracle?',
+        sources: [
+          ORACLE_CAMPUS_OCTOBER_2025,
+          ORACLE_HEALTH_SMTS_DECEMBER_2024,
+          ORACLE_CAMPUS_OCTOBER_2022,
+          ORACLE_FULL_STACK_OCTOBER_2021,
+        ],
+        answerCheck: 'Name one product and its users, and connect it with something that you have built.',
+      },
+    ],
+  },
+  salesforce: {
+    summary:
+      'The first table is for frontend jobs: people with frontend in the title, and two SMTS candidates who had frontend design or a code review. The second one is for full-stack and general engineering jobs. We chose the names of the steps, and nobody went through all of them. Some questions came up in more than one round. Their label gives only one of these rounds, and the years of all reports.',
+    caveat:
+      'Ask your recruiter four things. Is there a code review, a design round, or both? Which tool do you use, and may you look things up in it? Is AI a part of the test? Is the last round at the office?',
+    checkedAt: '2027-01-01',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend jobs: SMTS, LMTS and Senior, 2022 to 2025',
+        note:
+          'The candidate from Bangalore (November 2025) had five of these steps, in six rounds over about four weeks, and got an offer.',
+        stages: [
+          {
+            stage: 'Online test',
+            format:
+              'Two algorithm tasks on HackerRank, and nothing on CSS or React. In Bangalore, the test took 60 minutes. In Hyderabad, one solution passed only 11 of 15 test cases, and the invitation to the hiring day still came.',
+            appliesTo: 'Two frontend candidates in India, and one SMTS with mostly frontend work',
+            sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_FE_2024_09, SALESFORCE_FULL_2023_11],
+            practice: {
+              label: 'Pairs with a given difference, and the longest run (free)',
+              path: '/javascript/coding/js-k-diff-pairs-and-longest-run',
+            },
+          },
+          {
+            stage: 'Hiring manager',
+            format:
+              'About 45 minutes, and already technical. Both candidates had a question on the frame rate. In Bangalore, canvas, animation in CSS and a message box for a chat came as well.',
+            appliesTo: 'One SMTS candidate in Bangalore, and one senior candidate in Melbourne',
+            sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_SENIOR_2023_08],
+            practice: { label: 'Why a page stutters, and how to find the cause (free)', path: '/javascript/trivia/web-low-frame-rate' },
+          },
+          {
+            stage: 'JavaScript, CSS and React',
+            format:
+              'In Bangalore, one hour with twelve questions and two small coding tasks: bind, and a layout in grid. An SMTS candidate in 2024 had two larger tasks in the first interview, a Promise and a bar chart. In San Francisco in 2022, the task was to flatten a nested list, and we know no more about it.',
+            appliesTo: 'Three frontend candidates',
+            sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_SMTS_2024_01, SALESFORCE_FE_2022_03],
+            practice: { label: 'Write bind yourself (free)', path: '/javascript/coding/js-implement-bind' },
+          },
+          {
+            stage: 'Frontend design',
+            format:
+              'In Bangalore, two rounds of one hour each: an online map, then a chat app. In Hyderabad, a text editor at a whiteboard, as the last part of a round of two hours. In 2023, an SMTS candidate planned a site for coding tasks.',
+            appliesTo: 'Two frontend candidates in India, and one SMTS with mostly frontend work',
+            sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_FE_2024_09, SALESFORCE_FULL_2023_11],
+            practice: {
+              label: 'An hour of frontend design',
+              path: '/companies/salesforce/preview',
+              fragment: 'salesforce-round-the-design-hour',
+            },
+          },
+          {
+            stage: 'Code review',
+            format:
+              'You comment on a change that somebody else made. In Melbourne, this was a task in HackerRank after the interview with the manager.',
+            appliesTo: 'One LMTS candidate, one senior candidate in Melbourne, and one SMTS in San Francisco',
+            sources: [SALESFORCE_LMTS_2025_08, SALESFORCE_SENIOR_2023_08, SALESFORCE_SMTS_2023_01],
+            practice: { label: 'Six bug reports: find each cause (free)', path: '/react/coding/react-vanilla-repair-a-list' },
+          },
+          {
+            stage: 'Culture round',
+            format: 'One hour about your work with other people: conflicts, a bug in production, a difficult colleague.',
+            appliesTo: 'One SMTS candidate in Bangalore',
+            sources: [SALESFORCE_SMTS_2025_11],
+            practice: {
+              label: 'A drill with five reported questions',
+              path: '/companies/salesforce/preview',
+              fragment: 'salesforce-round-the-behavioural-round',
+              drill: true,
+            },
+          },
+          {
+            stage: 'Hiring day',
+            format:
+              'In Hyderabad in 2024, four interviews on one day, just after the online test. The first two mixed algorithms with questions on JavaScript and CSS. The third one took two hours, and a manager came last. In 2023, one day had JavaScript, system design and a manager.',
+            appliesTo: 'Two frontend candidates in Hyderabad',
+            sources: [SALESFORCE_FE_2024_09, SALESFORCE_SENIOR_DAY_2023_08],
+          },
+        ],
+      },
+      {
+        title: 'Full-stack and general engineering jobs: AMTS, MTS and SMTS, 2022 to 2026',
+        note:
+          'Here, algorithms have more weight, and the frontend part is one round or a few questions. After the smallest gap (question 8), practise time ranges (question 12) and the general questions at the end of the list.',
+        stages: [
+          {
+            stage: 'First call',
+            format:
+              'In two accounts from the United States, the hiring manager came first, with questions about your work. An MTS candidate in 2026 had 15 minutes with a recruiter instead.',
+            appliesTo: 'Two full-stack candidates in the United States, and one MTS candidate',
+            sources: [SALESFORCE_MTS_2026_04, SALESFORCE_USA_2026_02, SALESFORCE_FULL_2025_06],
+          },
+          {
+            stage: 'Online assessment',
+            format:
+              'Algorithm tasks that you solve alone, in 60 to 75 minutes. An AMTS candidate had 120. In 2022, one half of the test was a small app in plain JavaScript. In December 2026, there was also a project with bugs, and a built-in AI agent that the candidate could use.',
+            appliesTo: 'Candidates for MTS, AMTS and full-stack jobs',
+            sources: [
+              SALESFORCE_MTS_2026_12,
+              SALESFORCE_AMTS_2026_12,
+              SALESFORCE_MTS_2026_05,
+              SALESFORCE_MTS_2025_08,
+              SALESFORCE_FULL_2025_01_B,
+              SALESFORCE_MTS_2022_05,
+            ],
+            practice: {
+              label: 'Pairs with a given difference, and the longest run (free)',
+              path: '/javascript/coding/js-k-diff-pairs-and-longest-run',
+            },
+          },
+          {
+            stage: 'Technical interviews',
+            format:
+              'Two interviews on the same day in all three accounts. The first one had two algorithm tasks. The second one was about design, and in two accounts there was one more algorithm.',
+            appliesTo: 'MTS candidates in India',
+            sources: [SALESFORCE_MTS_2026_08, SALESFORCE_MTS_2026_05, SALESFORCE_MTS_2026_01],
+            practice: { label: 'Algorithms for frontend interviews (free guide)', path: '/guides/interview-blueprint/dsa-for-fe' },
+          },
+          {
+            stage: 'Frontend round',
+            format:
+              'In the United States in 2026, one hour with questions about you, an easy algorithm in JavaScript and a small task in HTML and CSS. In San Francisco in 2025, questions about good APIs, and then the task with lights that change in a loop. In Hyderabad in 2025, a React app with hooks, and CSS. An SMTS candidate in India was told to expect 75 minutes on design and frontend basics.',
+            appliesTo: 'Candidates for MTS, SMTS and full-stack jobs',
+            sources: [SALESFORCE_SMTS_2026_03, SALESFORCE_USA_2026_02, SALESFORCE_MTS_2025_12, SALESFORCE_FULL_2025_06],
+            practice: { label: 'Steps that repeat, each for its own time (free)', path: '/javascript/coding/js-repeating-signal-sequence' },
+          },
+          {
+            stage: 'Design',
+            format:
+              'Three had a search bar with suggestions, and one had a tool that builds queries. In Bangalore in 2026, the candidate wrote the design of a site that sells tickets into a shared document.',
+            appliesTo: 'Three MTS candidates, one LMTS candidate and one lead engineer',
+            sources: [
+              SALESFORCE_MTS_2026_05,
+              SALESFORCE_MTS_2026_01,
+              SALESFORCE_LEAD_2025_02,
+              SALESFORCE_LMTS_2024_05,
+              SALESFORCE_FULL_2024_03,
+            ],
+            practice: {
+              label: 'A search field with suggestions from a server (free)',
+              path: '/react/coding/react-autocomplete-search-starter',
+            },
+          },
+          {
+            stage: 'Manager round',
+            format:
+              'The last interview in all four accounts, with questions about your projects and about you, and in 2026 also about AI. In Bangalore, it took 60 minutes at the office. In Hyderabad in 2023, it took 50 minutes online, with questions on an empty table and on web pages.',
+            appliesTo: 'MTS candidates',
+            sources: [SALESFORCE_MTS_2026_08, SALESFORCE_MTS_2026_05, SALESFORCE_MTS_2026_04, SALESFORCE_MTS_2023_10],
+            practice: {
+              label: 'A drill with five reported questions',
+              path: '/companies/salesforce/preview',
+              fragment: 'salesforce-round-the-behavioural-round',
+              drill: true,
+            },
+          },
+        ],
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'conflict-with-testers',
+        question: 'How do you handle a conflict, for example with the people who test your work?',
+        sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_FE_2024_09],
+        answerCheck: 'Show what the other side needed, what you changed, and how the next release went.',
+      },
+      {
+        id: 'bug-in-production',
+        question: 'Tell us about a bug of yours that reached production. What did you do?',
+        sources: [SALESFORCE_SMTS_2025_11],
+        answerCheck: 'Say who noticed it, how you stopped the damage first, and which test would find it today.',
+      },
+      {
+        id: 'ai-in-daily-work',
+        question: 'How do you use AI in your daily work?',
+        sources: [SALESFORCE_MTS_2026_09, SALESFORCE_MTS_2026_08, SALESFORCE_MTS_2026_05, SALESFORCE_MTS_2026_04, SALESFORCE_SMTS_2026_03_B],
+        answerCheck: 'Describe one real change, including a mistake of the tool and how you noticed it.',
+      },
+      {
+        id: 'why-salesforce',
+        question: 'Why do you want to work at Salesforce?',
+        sources: [SALESFORCE_MTS_2026_08, SALESFORCE_MTS_2026_04, SALESFORCE_MTS_2026_03, SALESFORCE_FULL_2024_07, SALESFORCE_MTS_2023_10],
+        answerCheck: 'Connect the product of this team with something that you have built yourself.',
+      },
+    ],
+    questions: [
+      {
+        id: 'review-of-a-change',
+        round: 'Code review',
+        kind: 'Practical coding',
+        topic: 'A code review',
+        question:
+          'You read a change that somebody else made, and you write your comments. In Melbourne in 2023, it was a change to a small React app. In San Francisco in 2023, it was one interview on site. An LMTS candidate had no other test in 2025. They left more than 25 comments, were rejected, and got no reason.\n' +
+          '\n' +
+          'Our advice: begin with the comment on the worst bug, and say which comments block the merge.',
+        sources: [SALESFORCE_LMTS_2025_08, SALESFORCE_SENIOR_2023_08, SALESFORCE_SMTS_2023_01],
+        practice: { label: 'Six bug reports: find each cause', path: '/react/coding/react-vanilla-repair-a-list' },
+        premiumTask: { label: 'Four pull requests to review', path: '/react/coding/react-four-pull-requests-review' },
+        answerGuide: 'a-change-to-review',
+      },
+      {
+        id: 'low-frame-rate',
+        round: 'Hiring manager',
+        kind: 'Web fundamentals',
+        topic: 'A low frame rate',
+        question:
+          'What does the frame rate of a page tell you? If it is low, what do you do, and with which tools?\n' +
+          '\n' +
+          '**Short answer:** a screen with 60 Hz shows a new frame every 16.7 ms, and one with 120 Hz every 8.3 ms. If your code, the layout and the painting take longer, a frame is dropped, and the movement stutters.\n' +
+          '\n' +
+          'In the Performance panel, set the CPU to "4× slowdown", and record the slow action. Look at the longest frames, not at the average. Yellow is JavaScript: do less at once. Purple is style and layout. A common cause is a loop that reads a size, writes a style and reads again. Read everything first, then write. Green is painting, for example a large shadow.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_SENIOR_2023_08],
+        practice: { label: 'Why a page stutters, and how to find the cause', path: '/javascript/trivia/web-low-frame-rate' },
+      },
+      {
+        id: 'map-to-drag-and-zoom',
+        round: 'Frontend design',
+        kind: 'Frontend system design',
+        topic: 'An online map',
+        question:
+          'Design the frontend of an online map that people drag and zoom. The interviewer helped when the candidate got stuck. One suggestion was to show more or less detail, depending on the zoom level. The keyboard and screen readers came up as well.',
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Design task: a map to drag and zoom', path: '/system-design/zoomable-map-in-the-browser' },
+        answerGuide: 'map-in-the-browser',
+      },
+      {
+        id: 'canvas-or-elements',
+        round: 'Hiring manager',
+        kind: 'Web fundamentals',
+        topic: 'Canvas or page elements',
+        question:
+          'What is a canvas, and when is it faster than ordinary elements?\n' +
+          '\n' +
+          '**Short answer:** a canvas is one element, and your code paints an image into it. The browser does not remember the single things in this image. So 20,000 moving points cost only the painting. With elements, the browser also works out the styles of each point and prepares its drawing.\n' +
+          '\n' +
+          'The drawback: nobody can click on a point or hear it read aloud, unless you write that yourself. So use a canvas for thousands of things that change often, and elements for everything else.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Canvas, SVG or HTML elements', path: '/javascript/trivia/web-canvas-vs-svg-vs-dom' },
+      },
+      {
+        id: 'bar-chart',
+        round: 'JavaScript, CSS and React',
+        kind: 'UI build',
+        topic: 'A bar chart without a library',
+        question:
+          'Draw a simple bar chart in the browser from data in JSON, without a library for charts. The candidate had the last 20 minutes of the first interview for it, after writing a Promise by hand (question 13). We could read only a short extract of this account.',
+        sources: [SALESFORCE_SMTS_2024_01],
+        practice: { label: 'A bar chart in plain JavaScript', path: '/react/coding/react-vanilla-bar-chart' },
+        answerGuide: 'bars-without-a-library',
+      },
+      {
+        id: 'event-loop',
+        round: 'JavaScript, CSS and React',
+        kind: 'JavaScript',
+        topic: 'The event loop',
+        question:
+          'How does the event loop work? In 2026, the question came up while a candidate explained a project.\n' +
+          '\n' +
+          '**Short answer:** first, the code that is running finishes. Next come all waiting callbacks of promises, and only after them a timer or a click. What does this print?\n' +
+          '```\n' +
+          'setTimeout(() => console.log(\'timer\'));\n' +
+          '(async () => {\n' +
+          '  console.log(\'one\');\n' +
+          '  await null;\n' +
+          '  console.log(\'two\');\n' +
+          '})();\n' +
+          'console.log(\'three\');\n' +
+          '```\n' +
+          'It prints one, three, two, timer. The function is called at once, so "one" comes first. At `await` it stops, and its rest waits like the callback of a promise.\n' +
+          '\n' +
+          'The browser paints only when no callback of a promise is waiting. So an endless chain of promises freezes the page, and an endless chain of timers does not.',
+        open: true,
+        sources: [SALESFORCE_MTS_2026_04, SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Predict the order, then watch the event loop', path: '/javascript/trivia/js-event-loop' },
+      },
+      {
+        id: 'chat-app',
+        round: 'Frontend design',
+        kind: 'Frontend system design',
+        topic: 'A chat app in the browser',
+        question:
+          'Design the browser version of a chat app. A lead engineer led this hour and added new situations on the way. In an earlier round, the same candidate was asked for the data model of a chat app. Our advice: prepare that model, and what happens when the connection breaks.',
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Design task: an inbox for messages', path: '/system-design/messaging-inbox-frontend' },
+        premiumTask: { label: 'Build a chat with four rooms over a small API', path: '/react/coding/react-chat-rooms' },
+        answerGuide: 'chat-in-the-browser',
+      },
+      {
+        id: 'smallest-gap',
+        round: 'Online test',
+        kind: 'Algorithm',
+        topic: 'The smallest gap between numbers',
+        question:
+          'Find the smallest difference between any two numbers in a list. The online test of 2024 wanted all pairs with this difference, and an interview of 2022 only the difference.\n' +
+          '\n' +
+          '**Short answer:** sort first, which costs O(n log n). Then the two closest numbers are neighbours, and one loop is enough:\n' +
+          '```\n' +
+          'function smallestGap(numbers) {\n' +
+          '  const sorted = [...numbers].sort((a, b) => a - b);\n' +
+          '  let gap = Infinity;\n' +
+          '  for (let i = 1; i < sorted.length; i++) {\n' +
+          '    gap = Math.min(gap, sorted[i] - sorted[i - 1]);\n' +
+          '  }\n' +
+          '  return gap;\n' +
+          '}\n' +
+          '```\n' +
+          'For all pairs, go through the sorted list again, and keep the neighbours with this difference. That is enough if no number occurs twice, so ask. In 5, 5 and 5, the first and the third are a pair, too. Without `(a, b) => a - b`, JavaScript sorts numbers like words, and 10 comes before 9.',
+        open: true,
+        sources: [SALESFORCE_FE_2024_09, SALESFORCE_SMTS_2022_03],
+        practice: { label: 'Pairs with a given difference, and the longest run', path: '/javascript/coding/js-k-diff-pairs-and-longest-run' },
+      },
+      {
+        id: 'own-bind',
+        round: 'JavaScript, CSS and React',
+        kind: 'JavaScript',
+        topic: 'Your own bind',
+        question: 'Explain `call`, `apply` and `bind`. Then write `bind` yourself, without the built-in one.',
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Write bind yourself', path: '/javascript/coding/js-implement-bind' },
+        answerGuide: 'bind-by-hand',
+      },
+      {
+        id: 'debounce',
+        round: 'Hiring day',
+        kind: 'JavaScript',
+        topic: 'Debounce',
+        question:
+          'Write `debounce`. In 2026, the word also came up in the design of a search bar.\n' +
+          '\n' +
+          '**Short answer:** a debounced function waits until nobody has called it for a while, and then runs once. So each call cancels the one that is still waiting:\n' +
+          '```\n' +
+          'function debounce(run, pause) {\n' +
+          '  let waiting;\n' +
+          '  return function (...values) {\n' +
+          '    clearTimeout(waiting);\n' +
+          '    waiting = setTimeout(() => {\n' +
+          '      run.apply(this, values);\n' +
+          '    }, pause);\n' +
+          '  };\n' +
+          '}\n' +
+          '```\n' +
+          'In React, create the debounced function once and not in each render, or nothing stops the old timers. But then it remembers the props and state of the first render. So keep the newest callback in a ref, and let the debounced function call that one.',
+        open: true,
+        sources: [SALESFORCE_MTS_2026_01, SALESFORCE_FE_2024_09],
+        practice: { label: 'Write debounce', path: '/javascript/coding/js-debounce' },
+      },
+      {
+        id: 'lights-in-a-loop',
+        round: 'Frontend round',
+        kind: 'Practical coding',
+        topic: 'Lights that change in a loop',
+        question:
+          'Lights change their colour in an endless loop. In San Francisco in 2025, the candidate first wrote a function that calls itself. After a discussion, the second version used promises and `async` / `await`.',
+        sources: [SALESFORCE_FULL_2025_06],
+        practice: { label: 'Steps that repeat, each for its own time', path: '/javascript/coding/js-repeating-signal-sequence' },
+        answerGuide: 'steps-in-a-loop',
+      },
+      {
+        id: 'merge-time-ranges',
+        round: 'Hiring day',
+        kind: 'Algorithm',
+        topic: 'Merge time ranges',
+        question:
+          'Join all time ranges of a list that overlap. Five people had this task, and two of them say only that theirs was similar. The candidate for a frontend job had to explain the idea and then write the code.',
+        sources: [SALESFORCE_MTS_2026_04, SALESFORCE_MTS_2026_01, SALESFORCE_FE_2024_09, SALESFORCE_MTS_2022_05, SALESFORCE_SMTS_2022_03],
+        practice: { label: 'Overlaps, and how many rooms you need', path: '/javascript/coding/js-interval-toolkit' },
+        answerGuide: 'time-ranges',
+      },
+      {
+        id: 'own-promise',
+        round: 'JavaScript, CSS and React',
+        kind: 'JavaScript',
+        topic: 'Your own Promise',
+        question:
+          'Write your own Promise with `then`, `catch` and `finally`. The task comes from the same short extract as question 5.',
+        sources: [SALESFORCE_SMTS_2024_01],
+        practice: { label: 'Promise chains and async/await', path: '/javascript/trivia/js-promises-async-await' },
+        premiumTask: { label: 'The whole Promise, with tests', path: '/javascript/coding/js-promise-polyfill' },
+        answerGuide: 'later-with-finally',
+      },
+      {
+        id: 'groups-in-a-network',
+        round: 'Online test',
+        kind: 'Algorithm',
+        topic: 'Groups in a network',
+        question:
+          'Find the groups of connected nodes in a network. In the online test, an error began at several places and spread, and the candidate could repair one of them first. On the hiring day, they compared the numbers in each group.\n' +
+          '\n' +
+          '**Short answer:** begin at one node, and add all its neighbours, then theirs:\n' +
+          '```\n' +
+          'function groupOf(start, links) { // Map: node -> neighbours\n' +
+          '  const group = new Set([start]);\n' +
+          '  for (const node of group) {\n' +
+          '    for (const n of links.get(node) ?? []) group.add(n);\n' +
+          '  }\n' +
+          '  return group;\n' +
+          '}\n' +
+          '```\n' +
+          'The loop also visits what you add on the way, and nothing twice. Call the function for each node that is in no group yet.\n' +
+          '\n' +
+          'If the error begins at two places in one group, it does not help to repair one of them. So choose the largest group in which it begins at exactly one place.',
+        open: true,
+        sources: [SALESFORCE_FE_2024_09],
+        practice: { label: 'Count groups and time a spread, on a grid', path: '/javascript/coding/js-grid-steps-groups-and-spread' },
+      },
+      {
+        id: 'longest-rise',
+        round: 'Hiring day',
+        kind: 'Algorithm',
+        topic: 'The longest rising sequence',
+        question:
+          'You may leave out numbers of a list, but not change their order. How long can the numbers keep rising?\n' +
+          '\n' +
+          '**Short answer:** for each length, keep the lowest number with which such a sequence can end. With 4, 8, 5 and 6, you first have 4 and 8, then 4 and 5, and at last 4, 5 and 6. So the answer is 3. This list is always sorted, so a binary search finds the place for each number: O(n log n).',
+        open: true,
+        sources: [SALESFORCE_FE_2024_09],
+        practice: { label: 'Binary search, by hand', path: '/javascript/coding/js-binary-search-toolkit' },
+      },
+      {
+        id: 'message-box',
+        round: 'Hiring manager',
+        kind: 'Frontend system design',
+        topic: 'A message box with tags',
+        question:
+          'Plan how somebody sends a message in a chat at work, and tags other people in it. The hiring manager wanted to hear about the components and about the protocol that carries the message. This was one of several topics in 45 minutes, so practise a version of ten minutes.',
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Design task: a text box with a stream of answers', path: '/system-design/ai-chat-textarea-design' },
+        premiumTask: { label: 'Names as chips, with suggestions', path: '/react/coding/react-chips-input-autocomplete' },
+        answerGuide: 'message-box-with-tags',
+      },
+      {
+        id: 'smooth-animation',
+        round: 'Hiring manager',
+        kind: 'Web fundamentals',
+        topic: 'Smooth animation in CSS',
+        question:
+          'Why does an animation of `left` or `height` often stutter, and what do you animate instead?\n' +
+          '\n' +
+          '**Short answer:** `width`, `height`, `top` and `margin` change the layout. So the browser measures and paints again for each frame. With `transform` and `opacity`, it only moves a finished layer, or makes it more transparent. If CSS runs the animation, this happens in another thread, and it stays smooth while your JavaScript is busy.\n' +
+          '\n' +
+          'Instead of `left: 200px`, write `transform: translateX(200px)`. There is no equal trick for `height`. `scaleY` squeezes the text. `clip-path` uncovers the box without a new layout, but the hidden part still takes its space. So it fits a menu over the page, and not an accordion. For people who get dizzy, switch the movement off with `prefers-reduced-motion`.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Which CSS properties move on their own layer', path: '/css/trivia/css-hardware-acceleration' },
+      },
+      {
+        id: 'search-bar',
+        round: 'Design',
+        kind: 'Frontend system design',
+        topic: 'A search bar with suggestions',
+        question:
+          'Design a search bar that offers suggestions while the user types. In 2026, the first topic was which suggestions to show first. Then came long lists, caching and a slow network, and nobody wrote code. A lead engineer was also asked for the test cases, in about February 2025. An LMTS candidate had a variation of this task in 2024 and found it hard.',
+        sources: [SALESFORCE_MTS_2026_01, SALESFORCE_LEAD_2025_02, SALESFORCE_LMTS_2024_05],
+        practice: { label: 'A search field with suggestions from a server', path: '/react/coding/react-autocomplete-search-starter' },
+        premiumTask: { label: 'Design task: live search with a cache', path: '/system-design/realtime-search-debounce-cache' },
+        answerGuide: 'search-bar-tests',
+      },
+      {
+        id: 'shared-text-editor',
+        round: 'Frontend design',
+        kind: 'Frontend system design',
+        topic: 'A text editor in real time',
+        question:
+          'Design a text editor that shows bold text and headings at once, and works in real time. We read "real time" as several people in one text, because the account says no more.',
+        sources: [SALESFORCE_FE_2024_09],
+        practice: { label: 'Design task: two people in one spreadsheet', path: '/system-design/online-spreadsheet' },
+        premiumTask: { label: 'Design task: a text editor for several people', path: '/system-design/shared-text-editor' },
+        answerGuide: 'two-people-one-text',
+      },
+      {
+        id: 'rendering-path',
+        round: 'JavaScript, CSS and React',
+        kind: 'Web fundamentals',
+        topic: 'From HTML to pixels',
+        question:
+          'What does the browser do between the first byte of HTML and the first pixels? Where does the CSSOM come in?\n' +
+          '\n' +
+          '**Short answer:** the browser turns HTML into a tree of elements, the DOM, and CSS into a tree of rules, the CSSOM. Both together give the render tree. It leaves out elements with `display: none`, but not those with `visibility: hidden`, because they keep their place. Then the browser works out sizes and places (layout), and paints.\n' +
+          '\n' +
+          'Two things block this path. The browser paints nothing before it has the CSS for the screen. And a plain `<script>` stops the reading of the HTML until it has run. With `defer`, it runs at the end.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_FE_2024_09],
+        practice: { label: 'How the browser reads HTML and renders it', path: '/html/trivia/html-parsing-rendering' },
+      },
+      {
+        id: 'query-tool',
+        round: 'Design',
+        kind: 'Frontend system design',
+        topic: 'A tool that builds queries',
+        question:
+          'Design a tool in which people without code build a query by drag and drop. The interviewer had first asked for a back-end design. The candidate asked for a frontend task instead, and had an offer at the end.',
+        sources: [SALESFORCE_FULL_2024_03],
+        practice: { label: 'Design task: forms that come from a schema', path: '/system-design/schema-driven-admin-forms' },
+        premiumTask: { label: 'Design task: a builder for widgets', path: '/system-design/config-driven-widget-builder' },
+        answerGuide: 'questions-by-dragging',
+      },
+      {
+        id: 'site-for-coding-tasks',
+        round: 'Frontend design',
+        kind: 'Frontend system design',
+        topic: 'A site to practise coding',
+        question:
+          'Design the frontend of a site on which people practise coding tasks. The account names no details. So the answer guide plans the whole page first, and then the button that runs somebody else\'s code.',
+        sources: [SALESFORCE_FULL_2023_11],
+        practice: { label: 'What a web worker can do, and what it cannot', path: '/javascript/trivia/js-web-workers-basics' },
+        answerGuide: 'untrusted-code-with-a-limit',
+      },
+      {
+        id: 'semantic-html',
+        round: 'JavaScript, CSS and React',
+        kind: 'Web fundamentals',
+        topic: 'Semantic HTML',
+        question:
+          'Why do you use elements with a meaning, if a page of `div` elements can look the same?\n' +
+          '\n' +
+          '**Short answer:** because such an element also does something. You reach a `button` with Tab, it reacts to Enter and the space bar, and a screen reader says "button". With a `div`, you write all of this yourself. And with `main`, `nav` and headings, people who cannot see the page jump to the part that they need.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_FE_2024_09],
+        practice: { label: 'Semantic elements, and what they do for you', path: '/html/trivia/html-semantic-elements' },
+      },
+      {
+        id: 'flexbox-or-grid',
+        round: 'JavaScript, CSS and React',
+        kind: 'Web fundamentals',
+        topic: 'Flexbox or grid',
+        question:
+          'When do you choose flexbox, and when grid? In 2025, the candidate then had to write a layout in grid and needed the exact syntax. So write one without looking anything up.',
+        sources: [SALESFORCE_SMTS_2025_11, SALESFORCE_FE_2024_09],
+        practice: { label: 'Flexbox and grid, compared', path: '/css/trivia/css-grid-vs-flexbox' },
+        answerGuide: 'one-page-in-grid',
+      },
+      {
+        id: 'phones-and-desktops',
+        round: 'JavaScript, CSS and React',
+        kind: 'Web fundamentals',
+        topic: 'One page for phones and desktops',
+        question:
+          'One app has to fit a phone, a tablet and a desktop. How do you write its CSS?\n' +
+          '\n' +
+          '**Short answer:** begin with the `viewport` tag and one column. Use a media query where the layout gets too narrow, not for each device. This grid needs no media query, because it takes as many columns as fit:\n' +
+          '```\n' +
+          '.cards {\n' +
+          '  display: grid;\n' +
+          '  gap: 1rem;\n' +
+          '  grid-template-columns:\n' +
+          '    repeat(auto-fit, minmax(min(16rem, 100%), 1fr));\n' +
+          '}\n' +
+          '```\n' +
+          'With `@container`, a component follows the width of its own place. Test at 320 pixels, and with the text at 200 percent.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Make a website fit a phone', path: '/javascript/trivia/web-mobile-friendly-website' },
+      },
+      {
+        id: 'which-rule-wins',
+        round: 'Hiring day',
+        kind: 'Web fundamentals',
+        topic: 'Which CSS rule wins',
+        question:
+          'Several rules give the same element a different colour. Which one wins?\n' +
+          '```\n' +
+          '#menu a { color: navy; }\n' +
+          '.side .menu .link.open { color: red; }\n' +
+          '```\n' +
+          '**Short answer:** the browser compares in this order: `!important`, the `style` attribute, layers (`@layer`), the strength of the selector, and the place in the file. Here, only the selectors differ. One id counts more than any number of classes, so the link is navy.\n' +
+          '\n' +
+          'Rules outside a layer beat the ones inside. With `!important`, it is the other way round.',
+        open: true,
+        sources: [SALESFORCE_FE_2024_09],
+        practice: { label: 'The cascade, step by step', path: '/css/trivia/css-cascade-order' },
+      },
+      {
+        id: 'resource-hints',
+        round: 'JavaScript, CSS and React',
+        kind: 'Web fundamentals',
+        topic: 'Resource hints',
+        question:
+          'Which hints can a page give the browser about the files that it will need?\n' +
+          '\n' +
+          '**Short answer:** `preload` loads a file for this page now, for example a font that only the CSS mentions. Without `as="font"`, the browser ignores this hint. `prefetch` loads a file for the next page when the browser has time. `preconnect` opens the connection to another server, and `dns-prefetch` only looks up its address.\n' +
+          '\n' +
+          'The mistake to name: a font also needs `crossorigin`, even from your own server. Without it, the preload does not match, and the browser may load the font twice.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'preload, prefetch and preconnect, with measurements', path: '/javascript/trivia/web-resource-hints' },
+      },
+      {
+        id: 'slow-clicks',
+        round: 'JavaScript, CSS and React',
+        kind: 'Web fundamentals',
+        topic: 'Slow clicks',
+        question: 'How do you improve the INP of a page, the number for how fast it reacts to clicks and keys?',
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'The three Core Web Vitals', path: '/javascript/trivia/web-core-web-vitals' },
+        answerGuide: 'where-the-click-went',
+      },
+      {
+        id: 'client-side-rendering',
+        round: 'JavaScript, CSS and React',
+        kind: 'Web fundamentals',
+        topic: 'Client-side rendering',
+        question:
+          'What is client-side rendering, and when is it a good choice?\n' +
+          '\n' +
+          '**Short answer:** the server sends a nearly empty page, and JavaScript makes the HTML in the browser. This fits an app behind a login, where no search engine reads along. The drawback: the first view waits for the script. Many React pages do both: the server sends finished HTML, and then the script makes it react to clicks (hydration).',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'HTML from the server or from the browser', path: '/javascript/trivia/web-csr-vs-ssr' },
+      },
+      {
+        id: 'single-page-apps',
+        round: 'Manager round',
+        kind: 'Web fundamentals',
+        topic: 'Single-page apps',
+        question:
+          'How does a single-page app differ from a site with many pages? One candidate had to compare them. Another one talked about single-page apps with the manager.\n' +
+          '\n' +
+          '**Short answer:** on a site with many pages, a click loads a new page. In a single-page app, your code handles the click, so a running song does not stop. But you have to set the title, the focus and the scroll position yourself.',
+        open: true,
+        sources: [SALESFORCE_FE_2024_09, SALESFORCE_MTS_2023_10],
+        practice: { label: 'One page or many pages: what a click does', path: '/javascript/trivia/web-spa-vs-mpa' },
+      },
+      {
+        id: 'less-traffic',
+        round: 'Frontend design',
+        kind: 'Web fundamentals',
+        topic: 'Faster with less traffic',
+        question:
+          'What can the frontend do to make a site faster, and to send less data?\n' +
+          '\n' +
+          '**Short answer:** look at the second visit first. Files with a hash in the name get `max-age=31536000, immutable`, so the browser keeps them for a year. The HTML gets `no-cache`: the browser keeps it, but asks first. In our test in Chromium, a page with five files sent only one small request on the second visit, for the HTML.\n' +
+          '\n' +
+          'For the first visit, compress text with Brotli or gzip. Send images in the size of the screen, load scripts only where a page needs them, and ask for a list in one request.',
+        open: true,
+        sources: [SALESFORCE_FULL_2023_11],
+        practice: { label: 'Browser caching: which header does what', path: '/javascript/trivia/http-caching-basics' },
+      },
+      {
+        id: 'empty-table',
+        round: 'Manager round',
+        kind: 'UI debugging',
+        topic: 'A table that stays empty',
+        question:
+          'A table gets its rows from an API, and today it is empty. Where do you look? Then: how do you make the table load faster? Both questions came in the middle of a behavioural round.',
+        sources: [SALESFORCE_MTS_2023_10],
+        practice: { label: 'Load a list and show loading, error and empty', path: '/react/coding/react-fetch-list-states' },
+        answerGuide: 'follow-the-data',
+      },
+      {
+        id: 'ref-from-the-parent',
+        round: 'JavaScript, CSS and React',
+        kind: 'React concepts',
+        topic: 'A ref from the parent',
+        question:
+          'What is `forwardRef` for, and what does `useImperativeHandle` do?\n' +
+          '\n' +
+          '**Short answer:** up to React 18, a function component could not read `ref` as a prop. `forwardRef` is a wrapper that passes it on. Since React 19, `ref` is an ordinary prop. With `useImperativeHandle`, the component decides what its parent gets:\n' +
+          '```\n' +
+          'function SearchField({ ref }) {\n' +
+          '  const input = useRef(null);\n' +
+          '  useImperativeHandle(ref, () => ({\n' +
+          '    focus: () => input.current.focus(),\n' +
+          '  }), []);\n' +
+          '  return <input ref={input} aria-label="Search" />;\n' +
+          '}\n' +
+          '```\n' +
+          'Here, the parent can only call `focus()`, and not change the input.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'useImperativeHandle and forwardRef', path: '/react/trivia/react-useimperativehandle-forwardref' },
+      },
+      {
+        id: 'prop-drilling',
+        round: 'JavaScript, CSS and React',
+        kind: 'React concepts',
+        topic: 'Prop drilling',
+        question:
+          'Explain prop drilling. When does it hurt, and what do you do then?\n' +
+          '\n' +
+          '**Short answer:** a value goes through four components, and three of them only pass it on. First, try to pass the finished element instead of the value: `<Page top={<Avatar user={user} />} />`. Then `Page` does not need the user at all.\n' +
+          '\n' +
+          'A context fits values that change rarely, such as the language. But when its value changes, every component that reads it renders again. For data that many parts read and change, use a store.',
+        open: true,
+        sources: [SALESFORCE_SMTS_2025_11],
+        practice: { label: 'Context, and why it can render too much', path: '/react/trivia/react-context-performance-issues' },
+      },
+      {
+        id: 'list-to-change',
+        round: 'Online assessment',
+        kind: 'UI build',
+        topic: 'A list that you can change',
+        question:
+          'Build a small app in HTML, CSS and plain JavaScript in which people add, change and delete entries. This was the frontend half of an online test in 2022.',
+        sources: [SALESFORCE_MTS_2022_05],
+        practice: { label: 'A to-do list in React, to build again without it', path: '/react/coding/react-todo-list' },
+        premiumTask: { label: 'Add, edit, delete and undo in plain JavaScript', path: '/react/coding/react-vanilla-crud-list' },
+        answerGuide: 'one-list-one-render',
+      },
+      {
+        id: 'form-in-react',
+        round: 'Frontend design',
+        kind: 'React build',
+        topic: 'A form in React',
+        question:
+          'Build a form in React while the interviewer watches. The account does not say which fields it had.\n' +
+          '\n' +
+          '**Our advice:** give each field a `<label>`. Show an error when the user leaves the field, and not before. From then on, check it with each key. Connect it with the field (`aria-describedby`), and set `aria-invalid`. On Submit, check all fields, and move the focus to the first wrong one. While the form is being sent, ignore a second click. If the server refuses it, keep everything that the user has typed.',
+        open: true,
+        sources: [SALESFORCE_FULL_2023_11],
+        practice: { label: 'A sign-up form that checks each field', path: '/react/coding/react-signup-form-validation' },
+      },
+      {
+        id: 'rooms-for-meetings',
+        round: 'Technical interviews',
+        kind: 'Algorithm',
+        topic: 'How many rooms are enough',
+        question:
+          'You get the start and the end of several meetings. How many rooms do you need at least? Four of the five reports are from 2026. The second half of our guide to question 12 solves it, with ferries and piers.',
+        sources: [SALESFORCE_MTS_2026_12, SALESFORCE_SMTS_2026_10, SALESFORCE_MTS_2026_08, SALESFORCE_MTS_2026_05, SALESFORCE_FULL_2024_03],
+        practice: { label: 'Overlaps, and how many rooms you need', path: '/javascript/coding/js-interval-toolkit' },
+        audience: 'general',
+      },
+      {
+        id: 'smallest-window',
+        round: 'Technical interviews',
+        kind: 'Algorithm',
+        topic: 'The shortest part with all characters',
+        question:
+          'Find the shortest part of a string that contains all characters of a second string. In `\'two red apples\'`, the shortest part with `\'da\'` is `\'d a\'`.\n' +
+          '\n' +
+          'Count how many of each character are missing in a `Map`, and keep one number for all of them together. Move the right end until nothing is missing. Then move the left end as long as that stays true, and remember the shortest part. Each end only moves forward, so this costs O(n).',
+        sources: [SALESFORCE_MTS_2026_08, SALESFORCE_MTS_2025_04, SALESFORCE_MTS_2025_04_B, SALESFORCE_FULL_2024_03],
+        practice: { label: 'The smallest window, and the longest shared part', path: '/javascript/coding/js-common-substring-and-minimum-window' },
+        audience: 'general',
+      },
+      {
+        id: 'same-letters',
+        round: 'Technical interviews',
+        kind: 'Algorithm',
+        topic: 'Words with the same letters',
+        question:
+          'Do two words have the same letters? Two people had this question, and two others had to group all such words in a list.\n' +
+          '\n' +
+          '**Short answer:** count each letter in a `Map`, or compare the sorted words. To group them, use the sorted word as the key. Ask which characters may occur. An é can be one character or two, so call `normalize(\'NFC\')` first.',
+        open: true,
+        sources: [SALESFORCE_FULL_2025_06, SALESFORCE_FULL_2025_01, SALESFORCE_FULL_2025_01_B, SALESFORCE_SMTS_2023_11],
+        practice: { label: 'Sort items by how often they occur', path: '/javascript/coding/js-sort-by-frequency' },
+        audience: 'general',
       },
     ],
   },

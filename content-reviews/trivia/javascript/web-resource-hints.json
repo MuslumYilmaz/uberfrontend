@@ -1,0 +1,169 @@
+{
+  "contentId": "web-resource-hints",
+  "tech": "javascript",
+  "query": "preload vs prefetch vs preconnect resource hints interview question",
+  "reviewedAt": "2027-01-01",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "web.dev: Assist the browser with resource hints",
+      "url": "https://web.dev/learn/performance/resource-hints",
+      "category": "canonical_docs",
+      "selectionReason": "The lesson of the Chrome team on exactly these hints. It came up first in the search. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The lesson explains all hints, says that fonts need crossorigin, and advises to preconnect only to the most important servers. That answers the usual wrong ideas, so followUpConfusion stays a tie. In the excerpts, no page is measured with one hint at a time. Ours shows what each hint saved on the same page and what the other text of the page paid for it. It then decides for a font, a photo and a script, prints the finished head, and compares it with the same page with eleven preloads. It also covers a photo that a script creates.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "soon, but it stands in the HTML, so the browser",
+          "nobody waits for it. `async` is enough."
+        ],
+        "actionableExamples": [
+          "We added one of these lines at a time, above the stylesheet:",
+          "`preload` for all eleven files",
+          "`dns-prefetch` saved one trip, and `preconnect` all three."
+        ]
+      },
+      "theirStrengths": [
+        "Explains every hint and gives the line of HTML for it.",
+        "Says that a connection for fonts needs crossorigin.",
+        "Warns that many preloads compete for the line."
+      ],
+      "theirGaps": [
+        "In what could be read, no hint is measured alone on the same page.",
+        "The excerpts do not say that the result of a missing crossorigin depends on the cache headers.",
+        "The excerpts show no finished head for several files."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names fonts, late stylesheets and background pictures as files for preload."
+        ],
+        "actionableExamples": [
+          "Single lines of HTML for each hint. No page with its result could be seen."
+        ],
+        "followUpConfusion": [
+          "Says that preload is for the current page and prefetch for a later one, and that prefetch has low priority."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the lesson once it can be reached, and compare its advice on prefetch with our section on cache headers."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: How can you optimize network requests for better performance?",
+      "url": "https://www.greatfrontend.com/questions/quiz/how-can-you-optimize-network-requests-for-better-performance",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. No quiz page only on resource hints came up. This one and two performance guides of the site speak about them. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer covers all ways to make requests faster and spends a few sentences on hints: use them only for files that are proven to be important. The guides add that preconnect opens a connection and that many preloads make the important path noisier. In the excerpts, neither the connection with and without cookies nor the cache headers for prefetch are named. Our page shows both with a test, and it has measured times for each hint.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "On the home page",
+          "Ask for each file: does the page need it soon, and does the browser find it late?"
+        ],
+        "actionableExamples": [
+          "Look at the column \"Initiator\". It names what asked for the file.",
+          "Both, the page with `Cache-Control: no-cache`"
+        ],
+        "followUpConfusion": [
+          "Browsers use one connection for requests that may send cookies, and another for requests that may not.",
+          "With `no-store`, our font was loaded twice."
+        ]
+      },
+      "theirStrengths": [
+        "Puts hints beside fewer requests, smaller files and caching, so the reader sees their weight.",
+        "Says to use hints only for files that are proven to matter.",
+        "Mentions that HTTP/2 server push is gone."
+      ],
+      "theirGaps": [
+        "In what could be read, hints get a few sentences only.",
+        "The excerpts show no measured time.",
+        "The excerpts do not explain crossorigin in a hint."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Advises preload or a Link header only for files that are known to be critical."
+        ],
+        "actionableExamples": [
+          "No code for hints could be seen in the excerpts."
+        ],
+        "followUpConfusion": [
+          "Separates prefetch for a later page from preload for this page."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: What is DNS Prefetch?",
+      "url": "https://www.geeksforgeeks.org/computer-networks/what-is-dns-prefetch/",
+      "category": "tutorial_reference",
+      "selectionReason": "The only article of this site on a resource hint that came up. It was opened and read in full on 2027-01-01, together with its page on the rel attribute. The date on it is July 2025.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The article explains what DNS is, defines nine terms, and says in two paragraphs how dns-prefetch and preconnect differ. It names many cases for dns-prefetch, such as ads and analytics, without saying what is saved. preload and prefetch do not appear, and crossorigin does not either. Our page has all four hints with the time that each one saved, and it says when a hint does nothing.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Other servers that this page may need",
+          "A page, script or stylesheet of your own site that most visitors need next"
+        ],
+        "actionableExamples": [
+          "<link rel=\"dns-prefetch\" href=\"https://booking.test\">",
+          "In our network, each of the three costs one trip there and back."
+        ],
+        "followUpConfusion": [
+          "**A hint for a file that nobody uses.**",
+          "Normal images and scripts, and a `fetch` with"
+        ]
+      },
+      "theirStrengths": [
+        "Explains DNS for readers who have never heard of it.",
+        "Separates dns-prefetch from preconnect.",
+        "Names privacy as a price: the DNS server learns which pages could be next."
+      ],
+      "theirGaps": [
+        "Does not mention preload, prefetch or crossorigin.",
+        "Has no number and no page with a result.",
+        "Recommends the hint for many kinds of servers without a limit."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists ads, analytics, widgets and sites with many subdomains."
+        ],
+        "actionableExamples": [
+          "One line of HTML for the tag, no measured page."
+        ],
+        "followUpConfusion": [
+          "Says that preconnect also opens the connection, and does not say when to take which."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

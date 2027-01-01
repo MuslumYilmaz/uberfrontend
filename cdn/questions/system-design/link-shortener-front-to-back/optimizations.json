@@ -1,0 +1,107 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/link-shortener-front-to-back/poster-target-moves.svg",
+      "alt": "Two forms, one link and a phone in the worked example.",
+      "caption": "The same minutes, side by side.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "The late save is refused."
+    },
+    {
+      "type": "steps",
+      "title": "When a target turns harmful",
+      "steps": [
+        {
+          "title": "Somebody reports it",
+          "text": "A club gives up its domain, and a stranger buys it. The page still answers, so the nightly check sees nothing. Readers can report a link on the start page of go.example, and staff in the list. A report stops nothing by itself: the web team looks first."
+        },
+        {
+          "title": "The web team stops the domain",
+          "text": "One stop covers a domain with every host under it. It is a record of its own, so a link that is saved in the same moment is stopped, too. On a site that many share, the web team stops only the one link. After 2 seconds each scan normally gets a 410 with the reason, and the owners get a mail."
+        },
+        {
+          "title": "Only the web team opens it again",
+          "text": "The owner cannot edit a stopped link, or a stolen account could send it to the next bad page. The owner sends a new address, and the web team puts it in."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Link choices, and what would change them",
+      "columns": [
+        "Question",
+        "Choice and price",
+        "Change it when"
+      ],
+      "rows": [
+        [
+          "Random, counter or hash?",
+          "Random. With a plain counter a wrong last letter nearly always finds another link, and everybody can guess the next code. A hash of the target gives two posters one code.",
+          "Nobody types codes, and guessing does no harm"
+        ],
+        [
+          "A page in between?",
+          "Only for hosts that the web team does not trust yet. It names the host and costs one tap. Its button asks go.example again, so the tap counts and a stop still works.",
+          "Scans often end on this page"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "When a part of the link service fails",
+      "columns": [
+        "Failure",
+        "What people notice",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "The database is down",
+          "Scans of known codes work. Anything else, also a stop, gets \"Try again later\".",
+          "The redirect servers go on with their memory, after a restart with a copy on disk"
+        ],
+        [
+          "One redirect server gets no changes",
+          "Some scans reach the old target",
+          "After 30 seconds the other server takes all scans, if it still gets changes"
+        ],
+        [
+          "The reply to an edit is lost",
+          "\"Try again\"",
+          "The second try is refused. If the newest version holds all that this person changed, the form says \"Saved\""
+        ]
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "editorialRole": "references",
+      "items": [
+        {
+          "label": "RFC 9110: Status codes",
+          "href": "https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes"
+        },
+        {
+          "label": "RFC 9111: Caching",
+          "href": "https://www.rfc-editor.org/rfc/rfc9111.html"
+        },
+        {
+          "label": "MDN: Clipboard API",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API"
+        },
+        {
+          "label": "Checkout payment flow",
+          "href": "/system-design/resilient-checkout-payment-flow"
+        },
+        {
+          "label": "Help center",
+          "href": "/system-design/help-center-publishing"
+        }
+      ]
+    }
+  ]
+}

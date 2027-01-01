@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T01:33:57.509Z",
+  "generatedAt": "2027-01-01T18:07:46.480Z",
   "entries": [
     {
       "tech": "angular",
@@ -527,6 +527,12 @@
     {
       "tech": "css",
       "kind": "coding",
+      "id": "css-overlapping-cards",
+      "file": "css/coding.json"
+    },
+    {
+      "tech": "css",
+      "kind": "coding",
       "id": "css-positioning-badge",
       "file": "css/coding.json"
     },
@@ -995,6 +1001,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-batch-by-size-or-time",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-best-time-to-buy-and-sell-stock",
       "file": "javascript/coding.json"
     },
@@ -1284,6 +1296,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-expect-matchers",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-feature-flag-client",
       "file": "javascript/coding.json"
     },
     {
@@ -1788,6 +1806,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-repeated-character-runs",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-repeating-signal-sequence",
       "file": "javascript/coding.json"
     },
     {
@@ -2483,6 +2507,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-generator-functions",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-graphql-client-cache-normalization",
       "file": "javascript/trivia.json"
     },
@@ -2759,6 +2789,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-singleton-pattern",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-solid-principles",
       "file": "javascript/trivia.json"
     },
@@ -2927,6 +2963,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-window-vs-globalthis",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-xhr-withcredentials-fetch-credentials",
       "file": "javascript/trivia.json"
     },
@@ -2957,6 +2999,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "web-canvas-vs-svg-vs-dom",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "web-content-security-policy",
       "file": "javascript/trivia.json"
     },
@@ -2970,6 +3018,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "web-csr-vs-ssr",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-low-frame-rate",
       "file": "javascript/trivia.json"
     },
     {
@@ -2993,7 +3047,19 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "web-resource-hints",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "web-single-sign-on",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-spa-vs-mpa",
       "file": "javascript/trivia.json"
     },
     {
@@ -3533,6 +3599,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-signup-form-validation",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-snake-game",
       "file": "react/coding.json"
     },
@@ -3599,7 +3671,31 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-tree-load-on-demand",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-use-effect-once",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-accordion",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-bar-chart",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-crud-list",
       "file": "react/coding.json"
     },
     {
@@ -3612,6 +3708,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-vanilla-hover-menu",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-line-game",
       "file": "react/coding.json"
     },
     {

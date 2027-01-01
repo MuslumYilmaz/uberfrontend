@@ -1,0 +1,96 @@
+{
+  "questionId": "css-overlapping-cards",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "code": "/* Given: the page and the look of one card. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #22303c;\n  background: #e9eeec;\n}\n\nmain {\n  padding: 24px 16px;\n}\n\nh1,\n.below {\n  max-width: 740px;\n  margin: 0 auto;\n}\n\nh1 {\n  margin-bottom: 24px;\n  font-size: 28px;\n  line-height: 36px;\n}\n\n.below {\n  margin-top: 32px;\n}\n\n.below a {\n  color: #1d5a8a;\n}\n\n.cards {\n  max-width: 740px;\n  margin: 0 auto;\n  padding: 0;\n  list-style: none;\n}\n\n.card-link {\n  position: relative;\n  display: block;\n  width: 140px;\n  height: 200px;\n  padding: 8px;\n  color: #22303c;\n  text-decoration: none;\n  background: #ffffff;\n  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);\n}\n\n/* The fourth card is not straight. */\n.tilted {\n  transform: rotate(-4deg);\n}\n\n/* The picture is a sky, and its ::after is the dark ground. */\n.picture {\n  position: relative;\n  display: block;\n  height: 112px;\n}\n\n.picture::after {\n  content: '';\n  position: absolute;\n  inset: auto 0 0;\n  height: 24px;\n  background: #26343b;\n}\n\n.dawn { background: linear-gradient(#f3a683, #fbe3c0); }\n.noon { background: linear-gradient(#4b9fd8, #c9e8f7); }\n.fog { background: linear-gradient(#aebbc0, #e6ebea); }\n.storm { background: linear-gradient(#3a4657, #8796a3); }\n.sunset { background: linear-gradient(#7c3f6b, #f2803f); }\n.dusk { background: linear-gradient(#2e3a6e, #b88bb0); }\n.night { background: linear-gradient(#0b1030, #2c3a69); }\n\n.name {\n  display: block;\n  margin-top: 8px;\n  font-weight: 700;\n  line-height: 20px;\n}\n\n.caption {\n  display: block;\n  font-size: 12px;\n  line-height: 16px;\n}\n\n/* The badge lies over the picture of its card. */\n.badge {\n  position: absolute;\n  top: 14px;\n  right: 8px;\n  z-index: 1;\n  width: 44px;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 20px;\n  text-align: center;\n  color: #ffffff;\n  background: #b3261e;\n}\n\n/* The row: six equal steps, and a last column as wide as a card. A card is wider than its column, so it reaches into the next column. */\n.cards {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr)) 140px;\n}\n\n.card {\n  width: 140px;\n}\n\n/* The order: each card is a stacking context. The z-index of its badge counts only inside this card. */\n.card {\n  isolation: isolate;\n}\n\n/* To the front: raise the list item, because this is the box that overlaps the other list items. */\n.card:hover,\n.card:has(:focus-visible) {\n  z-index: 1;\n}\n\n/* Growing is only for visitors who have not asked for less motion. scale leaves the transform of the tilted card alone. */\n@media (prefers-reduced-motion: no-preference) {\n  .card {\n    transition: scale 0.2s;\n  }\n\n  .card:hover,\n  .card:has(:focus-visible) {\n    scale: 1.1;\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-steps",
+          "title": "Six steps, and a last column as wide as a card",
+          "anchor": {
+            "lineStart": 115,
+            "lineEnd": 115,
+            "snippet": "grid-template-columns: repeat(6, minmax(0, 1fr)) 140px;"
+          },
+          "why": "The grid takes 140px for the last card first, and six equal columns share the rest. So the last card ends at the right end in every window, and nobody has to calculate a step.",
+          "alternative": "Use a flex row, and give each card after the first one a negative margin with calc().",
+          "tradeoff": "The margin also works, but its formula has to know the width of a card and the number of cards."
+        },
+        {
+          "id": "d2-minmax",
+          "title": "Let a column get narrower than its card",
+          "anchor": {
+            "lineStart": 119,
+            "lineEnd": 119,
+            "snippet": "width: 140px;"
+          },
+          "why": "The card keeps its 140px while its column gets narrower, so it reaches over the next column. This only works with the 0 in minmax(0, 1fr). A column of 1fr grows until its card fits.",
+          "alternative": "Leave out this width, so that the list item is only as wide as its column.",
+          "tradeoff": "The link would still be 140px wide and stick out. But the list item grows around the middle of its own box, and this box is the narrow column. So the card would grow more to the right than to the left, and card 4 would turn around another point and stand a few pixels higher."
+        },
+        {
+          "id": "d3-isolate",
+          "title": "Make each card a layer of its own",
+          "anchor": {
+            "lineStart": 124,
+            "lineEnd": 124,
+            "snippet": "isolation: isolate;"
+          },
+          "why": "The badges need a z-index to lie over their pictures. Without a layer for each card, this number also counts against the next card, and the badge lies over it.",
+          "alternative": "Give every card z-index: 0.",
+          "tradeoff": "On a grid item, this has the same effect. isolation says what you want, and it works on every box, also on one that is no grid item."
+        },
+        {
+          "id": "d4-has",
+          "title": "Ask the list item about the focus of its link",
+          "anchor": {
+            "lineStart": 129,
+            "lineEnd": 129,
+            "snippet": ".card:has(:focus-visible) {"
+          },
+          "why": "The link has the focus, but the list item has to rise. :has() selects the list item whose link the visitor has reached with the keyboard.",
+          "alternative": "Use .card:focus-within.",
+          "tradeoff": "Older browsers know it too. But it also matches after a click with the mouse, so the card stays in front until the focus goes somewhere else."
+        },
+        {
+          "id": "d5-raise",
+          "title": "Raise the list item and not the link",
+          "anchor": {
+            "lineStart": 130,
+            "lineEnd": 130,
+            "snippet": "z-index: 1;"
+          },
+          "why": "The seven list items overlap each other, so the order between them decides. A z-index on the link only counts inside its list item, because each list item is a stacking context.",
+          "alternative": "Put the isolation, the z-index and the scale on the link.",
+          "tradeoff": "It then works for six cards. The link of card 4 cannot leave its list item, because the rotation makes the list item a stacking context."
+        },
+        {
+          "id": "d6-motion",
+          "title": "Ask for no-preference before anything grows",
+          "anchor": {
+            "lineStart": 134,
+            "lineEnd": 134,
+            "snippet": "@media (prefers-reduced-motion: no-preference) {"
+          },
+          "why": "Only the growing stands inside this query. Visitors who ask for less motion get the z-index and nothing else, so there is nothing to take back.",
+          "alternative": "Write the growing outside, and take it back in a query for reduce.",
+          "tradeoff": "This is the more common way. But the rule that takes it back has to be stronger than the rule with :hover, or as strong and later."
+        },
+        {
+          "id": "d7-scale",
+          "title": "Grow with scale, so that the rotation stays",
+          "anchor": {
+            "lineStart": 141,
+            "lineEnd": 141,
+            "snippet": "scale: 1.1;"
+          },
+          "why": "scale is a property of its own, and the browser applies it together with transform. So card 4 keeps its rotation, and no neighbor moves, because the layout does not change.",
+          "alternative": "Write transform: scale(1.1) on the link inside.",
+          "tradeoff": "Then the rotation is on the list item and the growing on the link, which also works. On the list item, transform: scale(1.1) would take the place of the rotation."
+        }
+      ]
+    }
+  }
+}

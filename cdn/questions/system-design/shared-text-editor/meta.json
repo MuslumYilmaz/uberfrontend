@@ -1,0 +1,131 @@
+{
+  "id": "shared-text-editor",
+  "title": "Design a Shared Text Editor: Typing Together Without Losing Words",
+  "description": "Design an editor in which four writers and a director finish a radio play together: bold text, two edits in one word, undo, comments, pasted text, and a writer on a train who loses the connection.",
+  "tags": [
+    "accessibility",
+    "concurrency",
+    "frontend-architecture",
+    "history",
+    "keyboard",
+    "offline-first",
+    "performance",
+    "real-time",
+    "security",
+    "state-management",
+    "text",
+    "web-apis"
+  ],
+  "companies": [
+    "atlassian",
+    "salesforce"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2027-01-01",
+  "seo": {
+    "title": "Collaborative Text Editor System Design: OT, CRDT and Undo",
+    "description": "Frontend system design for a collaborative rich text editor: the document model, OT or CRDT, undo, offline edits, comments, pasted text and screen readers."
+  },
+  "premiumPreview": {
+    "summary": "Design an editor in which four writers and a director finish a radio play on the evening before the recording. They type in the same speeches, and one of them is on a train with a bad connection.",
+    "learningOutcomes": [
+      "Choose the form in which a text with bold words, speakers and comments is kept and drawn.",
+      "Merge two edits in the same word, after working one word out in four ways.",
+      "Say what undo, a comment and a caret do when somebody else changes the text around them.",
+      "Handle input methods, pasted text and a long play, also for people who use a screen reader."
+    ],
+    "unlockDescription": "Premium unlocks one word with two edits worked out by hand, the way of a bold sentence from the train to the studio, the typed contracts for text and messages, two diagrams, and the tables of choices and failures."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/shared-text-editor.md",
+    "primaryKeyword": "collaborative text editor system design",
+    "searchIntent": "Prepare a frontend system design answer for an editor in which several people write one formatted text, with merging, undo and offline edits.",
+    "readerPromise": "The reader can explain how formatted text is kept as data, how a key becomes a change, how two edits in one word are merged with OT and with a CRDT, why undo is hard among several people, and what happens to edits that were made offline.",
+    "uniqueAngle": "Follow one bold sentence from a writer on a train to the studio, where the director has just deleted half of it, with the same places and numbers in the text, the types and both diagrams.",
+    "factCheckedAt": "2027-01-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "atlassian",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/6769058/",
+        "sourceTitle": "Atlassian principal frontend engineer interview, May 2025 (LeetCode Discuss)",
+        "checkedAt": "2027-01-01"
+      },
+      {
+        "company": "salesforce",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/5806979/",
+        "sourceTitle": "Salesforce frontend developer interview, September 2024 (LeetCode Discuss)",
+        "checkedAt": "2027-01-01"
+      }
+    ]
+  },
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design an editor in the browser for the text of a radio play of 90 minutes. Four writers and a director type in it at the same time, on the evening before the recording. Bold text looks bold while they type. Walk through the form of the text, the way of one key, two edits in one word, undo, comments and pasted text. Then follow a writer on a train who bolds a sentence offline, while the director deletes half of it.",
+    "constraints": [
+      "Typed words do not get lost.",
+      "Typing never waits for the network.",
+      "Keyboard and screen reader users can write, too."
+    ],
+    "expectedDecisions": [
+      "Keep the text as blocks with marks, not as HTML, and turn each input into one change.",
+      "Let one service number all changes, and move the places in a change over those that came before it.",
+      "Let undo take back only your own change, also when others have typed since."
+    ],
+    "prerequisites": [
+      "contenteditable",
+      "beforeinput event",
+      "WebSocket"
+    ],
+    "coreSkills": [
+      "Text as data",
+      "Merging edits",
+      "Undo among several people",
+      "Input methods and pasting"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "The text is data, and HTML is only drawn.",
+        "Two edits in one word both survive."
+      ],
+      "strongSignals": [
+        "Undo leaves the work of others alone.",
+        "Nothing disturbs an input method inside a word."
+      ],
+      "expertStretch": "Say when ids for letters are better.",
+      "redFlag": "Saving the whole text, so the last one wins."
+    }
+  },
+  "contentSchemaVersion": 2
+}

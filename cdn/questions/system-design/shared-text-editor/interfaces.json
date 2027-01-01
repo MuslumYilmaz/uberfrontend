@@ -1,0 +1,78 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface Change {\n  id: string; // the tab's id and a counter: tab7-42\n  base: number; // the version in which the first step counts\n  steps: Step[]; // each counts in the text after the one before\n}\n\n// Both were made on the same text; each comes out as it is after the other.\n// A deletion or a mark can become two steps, or none.\ntype Move = (later: Change, earlier: Change) => { later: Step[]; earlier: Step[] };\n\ninterface Accepted extends Change {\n  author: string; // set by the service\n  version: number; // base is now version - 1\n}\n\ninterface Caret {\n  version: number;\n  anchor: number;\n  head: number;\n}\n\ninterface Editor {\n  tab: string;\n  counter: number;\n  confirmed: Play;\n  sent: Change | null;\n  waiting: Step[];\n  screen: Play; // confirmed + sent + waiting\n  selection: Caret;\n  undo: Step[][];\n  redo: Step[][];\n  others: Map<string, Caret>;\n  notes: { at: number; text: string }[]; // made here, never sent\n}\n\ntype ToService =\n  | { kind: 'open'; after: number | null }\n  | { kind: 'change'; change: Change }\n  | { kind: 'caret'; caret: Caret };\n\ntype FromService =\n  | { kind: 'text'; play: Play | null; changes: Accepted[] }\n  | { kind: 'accepted'; change: Accepted }\n  | { kind: 'refused'; id: string; reason: string }\n  | { kind: 'caret'; who: string; caret: Caret | null };",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "shared-text-editor-contract"
+      }
+    },
+    {
+      "type": "text",
+      "text": "A browser sends its caret at most twice a second, and only when nothing waits or is on its way. The service moves it to the newest number first. While somebody types, the others set this caret behind the arriving letters. When a connection closes, the service sends null."
+    },
+    {
+      "type": "table",
+      "title": "From an input to a change",
+      "columns": [
+        "Input",
+        "What the editor does"
+      ],
+      "rows": [
+        [
+          "A key, or Ctrl+B",
+          "beforeinput names the action and the range. Letters typed within half a second leave as one change."
+        ],
+        [
+          "The Bold button",
+          "A click fires no beforeinput. The button uses the selection, and cancels mousedown, so the text keeps the focus."
+        ],
+        [
+          "Japanese, accents, many phone keyboards",
+          "The input method writes into the block, so the editor does not draw this block before compositionend. Then, and after each pause of a second, it compares the block with what it last read there. The difference is one change, which moves over what others did meanwhile."
+        ],
+        [
+          "Pasted text",
+          "DOMParser reads the HTML into a separate document, where nothing runs or loads. The editor takes only paragraphs, bold, italics and letters. Its own copies keep kind and speaker. It draws all text as text nodes, so no outside HTML reaches the page."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "When two changes of the play meet",
+      "columns": [
+        "Case",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Two people begin a word at the same place",
+          "The order of the tab ids decides, so both words stay whole"
+        ],
+        [
+          "Oscar deletes a sentence, Tom types a word in it",
+          "Only the letters that Oscar saw go; Tom's word stays"
+        ],
+        [
+          "One sets bold, the other removes it",
+          "The higher number wins, also for the speaker"
+        ],
+        [
+          "Both write one speech anew",
+          "Both versions stand there, and a note asks the later of the two to choose"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Writing with a keyboard or a screen reader",
+      "text": "The editor is a named text field with several lines. Alt+F10 leads to the toolbar, Escape back, and Tab out of the editor. Scene titles are headings, and the name of the speaker stands as text before each speech. While a person types or moves the caret, the status line keeps silent. After a pause of two seconds it says one sentence, such as \"Oscar changed this speech\" or \"Comment here\". A key opens the list of other changes."
+    }
+  ]
+}

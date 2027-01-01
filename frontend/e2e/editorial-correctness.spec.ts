@@ -211,6 +211,18 @@ const publicCopyCases = [
     expected: 'Only three days left',
   },
   {
+    path: '/companies/atlassian/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/oracle/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/salesforce/preview',
+    expected: 'Only three days left',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

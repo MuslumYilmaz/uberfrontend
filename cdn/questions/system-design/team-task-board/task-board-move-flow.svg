@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="ttb-flow-title ttb-flow-desc">
+  <title id="ttb-flow-title">The way of one move</title>
+  <desc id="ttb-flow-desc">Two frames: Nora's page on the left, everything outside it on the right. On the left, a drag or the Move button makes a move. It goes into the list of waiting moves: Queen's cloak, to Fitting, before the boots, with 3117 as the last change that the page has seen. The page sends it to the board service as a request. The service checks four things in this order: the cloak is not archived, it has not changed column since 3117, Nora may do this, and a stand is free. It gives the cloak the position 1500 and the change the number 3119, and answers with this number. It sends change 3119 to the confirmed cards of this page and to the other pages in the office and on the wall. The confirmed cards of Fitting are then Masks at 1000, Queen's cloak, new, at 1500, Soldier boots at 2000, archived, and Bridal veil at 3000. At that moment the waiting move leaves. The columns on the screen are worked out from the confirmed cards and the waiting moves together.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#172033">The way of one move</text>
+    <rect x="40" y="78" width="580" height="440" rx="16" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="60" y="108" font-size="17" font-weight="700" fill="#46536b">Nora's page</text>
+    <rect x="728" y="78" width="196" height="440" rx="16" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="744" y="108" font-size="17" font-weight="700" fill="#46536b">Outside</text>
+    <rect x="60" y="126" width="204" height="76" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="76" y="157" font-size="19" font-weight="700" fill="#172033">Drag, Move button</text>
+    <text x="76" y="183" font-size="16" fill="#46536b">one function for both</text>
+    <rect x="346" y="126" width="258" height="76" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="362" y="157" font-size="19" font-weight="700" fill="#172033">Columns on the screen</text>
+    <text x="362" y="183" font-size="16" fill="#46536b">worked out by cardsOf</text>
+    <rect x="60" y="270" width="204" height="182" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="76" y="301" font-size="19" font-weight="700" fill="#172033">Waiting moves</text>
+    <rect x="72" y="314" width="180" height="102" rx="8" fill="#ecf1fe" stroke="#315ee8" stroke-width="1.5"/>
+    <text x="84" y="336" font-size="16" font-weight="700" fill="#172033">Queen's cloak</text>
+    <text x="84" y="359" font-size="16" fill="#46536b">to Fitting</text>
+    <text x="84" y="382" font-size="16" fill="#46536b">before the boots</text>
+    <text x="84" y="405" font-size="16" fill="#46536b">seen: 3117</text>
+    <text x="76" y="440" font-size="16" fill="#46536b">leaves with 3119</text>
+    <rect x="346" y="270" width="258" height="182" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="362" y="297" font-size="19" font-weight="700" fill="#172033">Confirmed cards</text>
+    <rect x="354" y="308" width="242" height="30" rx="7" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="362" y="329" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <text x="588" y="329" font-size="16" fill="#46536b" text-anchor="end">1000</text>
+    <rect x="354" y="343" width="242" height="30" rx="7" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <text x="362" y="364" font-size="16" font-weight="700" fill="#172033">Queen's cloak</text>
+    <text x="588" y="364" font-size="16" fill="#46536b" text-anchor="end">new, 1500</text>
+    <rect x="354" y="378" width="242" height="30" rx="7" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="362" y="399" font-size="16" font-weight="700" fill="#172033">Soldier boots</text>
+    <text x="588" y="399" font-size="16" fill="#46536b" text-anchor="end">archived, 2000</text>
+    <rect x="354" y="413" width="242" height="30" rx="7" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="362" y="434" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <text x="588" y="434" font-size="16" fill="#46536b" text-anchor="end">3000</text>
+    <rect x="742" y="126" width="168" height="76" rx="12" fill="#ffffff" stroke="#172033" stroke-width="2"/>
+    <text x="756" y="157" font-size="19" font-weight="700" fill="#172033">Other pages</text>
+    <text x="756" y="183" font-size="16" fill="#46536b">office and wall</text>
+    <rect x="742" y="270" width="168" height="240" rx="12" fill="#ffffff" stroke="#172033" stroke-width="2"/>
+    <text x="752" y="301" font-size="19" font-weight="700" fill="#172033">Board service</text>
+    <text x="752" y="328" font-size="16" fill="#46536b">Not archived?</text>
+    <text x="752" y="352" font-size="16" fill="#46536b">Column unchanged?</text>
+    <text x="752" y="376" font-size="16" fill="#46536b">May Nora do this?</text>
+    <text x="752" y="400" font-size="16" fill="#46536b">Is a stand free?</text>
+    <text x="752" y="432" font-size="16" font-weight="700" fill="#172033">position 1500</text>
+    <text x="752" y="456" font-size="16" font-weight="700" fill="#172033">change 3119</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 202V268" stroke="#315ee8"/>
+    <path d="M112 256L120 268L128 256" stroke="#315ee8"/>
+    <path d="M222 270V238H400V204" stroke="#1f7a4a"/>
+    <path d="M392 216L400 204L408 216" stroke="#1f7a4a"/>
+    <path d="M500 270V204" stroke="#1f7a4a"/>
+    <path d="M492 216L500 204L508 216" stroke="#1f7a4a"/>
+    <path d="M200 452V478H740" stroke="#c2410c"/>
+    <path d="M728 470L740 478L728 486" stroke="#c2410c"/>
+    <path d="M742 502H110V454" stroke="#c2410c"/>
+    <path d="M102 466L110 454L118 466" stroke="#c2410c"/>
+    <path d="M742 358H606" stroke="#6b41b0"/>
+    <path d="M618 350L606 358L618 366" stroke="#6b41b0"/>
+    <path d="M826 270V204" stroke="#6b41b0"/>
+    <path d="M818 216L826 204L834 216" stroke="#6b41b0"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="132" y="232" font-size="16" font-weight="700" fill="#315ee8">1. move</text>
+    <text x="512" y="243" font-size="16" font-weight="700" fill="#1f7a4a">from both</text>
+    <text x="410" y="470" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">2. request</text>
+    <text x="410" y="495" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">3. reply: change 3119</text>
+    <text x="674" y="334" font-size="16" font-weight="700" fill="#6b41b0" text-anchor="middle">4. change</text>
+    <text x="674" y="388" font-size="16" font-weight="700" fill="#6b41b0" text-anchor="middle">3119</text>
+    <text x="838" y="243" font-size="16" font-weight="700" fill="#6b41b0">3119</text>
+  </g>
+</svg>

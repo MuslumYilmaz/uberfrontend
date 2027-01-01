@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="ste-flow-title ste-flow-desc">
+  <title id="ste-flow-title">The way of one change</title>
+  <desc id="ste-flow-desc">Two frames: Vera's browser on the left and the text service on the right. In the browser a key, a paste or an input method makes one change, which lies on the screen at once. The screen is a stack of three layers: the confirmed text up to number 18,206 at the bottom, one change on its way above it, and waiting steps on top. The change goes to the service with its base 18,206. The service runs the same move, then gives the number and keeps one list: 18,205 Oscar deletes, 18,206 Tom types, 18,207 Vera bolds. It sends every numbered change to all browsers, where it joins the confirmed text. A change of somebody else first goes through move, which corrects the places of her steps, all carets and the undo list.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#172033">The way of one change</text>
+    <rect x="40" y="78" width="590" height="440" rx="16" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="60" y="108" font-size="17" font-weight="700" fill="#46536b">Vera's browser</text>
+    <rect x="736" y="78" width="196" height="440" rx="16" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="752" y="108" font-size="17" font-weight="700" fill="#46536b">Outside</text>
+    <rect x="60" y="126" width="196" height="80" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="76" y="157" font-size="19" font-weight="700" fill="#172033">Input</text>
+    <text x="76" y="183" font-size="16" fill="#46536b">key, paste, tool</text>
+    <rect x="60" y="272" width="196" height="80" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="76" y="303" font-size="19" font-weight="700" fill="#172033">Change</text>
+    <text x="76" y="329" font-size="16" fill="#46536b">steps with places</text>
+    <rect x="60" y="418" width="196" height="80" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="76" y="449" font-size="19" font-weight="700" fill="#172033">move</text>
+    <text x="76" y="475" font-size="16" fill="#46536b">corrects places</text>
+    <rect x="352" y="126" width="260" height="372" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="368" y="157" font-size="19" font-weight="700" fill="#172033">Screen</text>
+    <text x="368" y="183" font-size="16" fill="#46536b">the sum of three layers</text>
+    <rect x="366" y="200" width="232" height="66" rx="8" fill="#ecf1fe" stroke="#315ee8" stroke-width="1.5"/>
+    <text x="378" y="226" font-size="16" font-weight="700" fill="#172033">Waiting steps</text>
+    <text x="378" y="250" font-size="16" fill="#46536b">typed since then</text>
+    <rect x="366" y="282" width="232" height="66" rx="8" fill="#fdf0ea" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="378" y="308" font-size="16" font-weight="700" fill="#172033">On its way</text>
+    <text x="378" y="332" font-size="16" fill="#46536b">one change at a time</text>
+    <rect x="366" y="364" width="232" height="66" rx="8" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <text x="378" y="390" font-size="16" font-weight="700" fill="#172033">Confirmed text</text>
+    <text x="378" y="414" font-size="16" fill="#46536b">up to number 18,206</text>
+    <text x="368" y="462" font-size="16" fill="#46536b">All carets and the undo list</text>
+    <text x="368" y="484" font-size="16" fill="#46536b">belong to the screen.</text>
+    <rect x="750" y="126" width="168" height="372" rx="12" fill="#ffffff" stroke="#172033" stroke-width="2"/>
+    <text x="764" y="157" font-size="19" font-weight="700" fill="#172033">Text service</text>
+    <text x="764" y="183" font-size="16" fill="#46536b">move, then number</text>
+    <rect x="762" y="200" width="144" height="60" rx="8" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="774" y="225" font-size="16" font-weight="700" fill="#172033">18,205</text>
+    <text x="774" y="248" font-size="16" fill="#46536b">Oscar deletes</text>
+    <rect x="762" y="272" width="144" height="60" rx="8" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="774" y="297" font-size="16" font-weight="700" fill="#172033">18,206</text>
+    <text x="774" y="320" font-size="16" fill="#46536b">Tom types</text>
+    <rect x="762" y="344" width="144" height="60" rx="8" fill="#fdf0ea" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="774" y="369" font-size="16" font-weight="700" fill="#172033">18,207</text>
+    <text x="774" y="392" font-size="16" fill="#46536b">Vera bolds</text>
+    <text x="764" y="446" font-size="16" font-weight="700" fill="#172033">goes to all</text>
+    <text x="764" y="470" font-size="16" font-weight="700" fill="#172033">browsers</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M158 206V270" stroke="#315ee8"/>
+    <path d="M150 258L158 270L166 258" stroke="#315ee8"/>
+    <path d="M256 312H300V233H364" stroke="#315ee8"/>
+    <path d="M352 225L364 233L352 241" stroke="#315ee8"/>
+    <path d="M612 315H748" stroke="#c2410c"/>
+    <path d="M736 307L748 315L736 323" stroke="#c2410c"/>
+    <path d="M750 397H614" stroke="#1f7a4a"/>
+    <path d="M626 389L614 397L626 405" stroke="#1f7a4a"/>
+    <path d="M352 458H258" stroke="#6b41b0"/>
+    <path d="M270 450L258 458L270 466" stroke="#6b41b0"/>
+    <path d="M258 484H350" stroke="#6b41b0"/>
+    <path d="M338 476L350 484L338 492" stroke="#6b41b0"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="170" y="245" font-size="16" font-weight="700" fill="#315ee8">1. beforeinput</text>
+    <text x="306" y="222" font-size="16" font-weight="700" fill="#315ee8" text-anchor="middle">2.</text>
+    <text x="683" y="304" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">3. base</text>
+    <text x="683" y="338" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">18,206</text>
+    <text x="683" y="386" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">4. number</text>
+    <text x="304" y="446" font-size="16" font-weight="700" fill="#6b41b0" text-anchor="middle">5.</text>
+  </g>
+</svg>

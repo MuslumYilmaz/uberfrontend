@@ -1,0 +1,58 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type Point = { x: number; y: number };\n\ninterface Place extends Point {\n  id: string;\n  kind: 'hut' | 'spring' | 'path';\n  name: string;\n}\n\ntype Marker =\n  | { kind: 'place'; place: Place }\n  | { kind: 'cluster'; id: number; at: Point; count: number; opensAt: number | null };\n\ninterface ClosedPaths {\n  asOf: number; // set by the service, shown on the map\n  newestEdition: string;\n  paths: { id: string; reason: string; line: Point[] }[];\n}\n\ninterface PlacesWorker {\n  markers(level: number, corners: [Point, Point]): Promise<Marker[]>;\n  members(cluster: number): Promise<Place[]>;\n  nearest(middle: Point, count: number): Promise<Place[]>;\n  find(letters: string): Promise<Place[]>;\n}\n\ninterface MapService {\n  tile(key: TileKey, signal: AbortSignal): Promise<Response>; // settles when the reply begins\n  places(edition: string): Promise<Place[]>;\n  closedPaths(): Promise<ClosedPaths>;\n  cards(ids: string[]): Promise<Record<string, string>>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "zoomable-map-in-the-browser-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "What fingers, wheel and taps do",
+      "columns": [
+        "Input",
+        "What the map does"
+      ],
+      "rows": [
+        [
+          "One finger",
+          "Drags; under 8 pixels it is a tap. On the bare map the page waits 300 milliseconds for a second one, which zooms in. The page captures the pointer when the drag begins. Any sooner, and mouse clicks would miss the markers."
+        ],
+        [
+          "Two fingers",
+          "Zoom changes by log2 of new distance ÷ old distance; no distance counts as less than 10 pixels. The land follows the point between them. When one lifts, the other goes on as a drag: nothing jumps, and no tap or flick follows."
+        ],
+        [
+          "Flick",
+          "The map rolls on and slows down; a touch stops it. Not for people who want less motion."
+        ],
+        [
+          "Wheel",
+          "Zooms around the mouse. In Chrome and Firefox a trackpad pinch is a wheel event too, with ctrlKey."
+        ],
+        [
+          "Page scroll",
+          "touch-action: none prevents it for fingers, preventDefault in a listener with passive: false for the wheel. A pointercancel event removes the finger."
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "26,000 places, and few buttons",
+      "text": "For each zoom level the worker joins places less than 60 pixels apart. It does this for the whole park, so clusters do not change during a drag. Old markers stay until the new ones are here; a reply for another level is thrown away. With made-up places a phone showed up to 40 markers, a desk about 150. Few enough for real buttons, with names, and the browser finds the touched one. For a tap on a path the page looks for the nearest line within 20 pixels. A tap on a cluster zooms to the level where it opens, or lists its places."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "The map without a finger or a screen",
+      "text": "While the map has the focus, arrow keys move it, + and − zoom. Buttons do the same: not everybody can drag, and a screen reader may keep the arrow keys for itself. It cannot read a canvas. So there is a search by name over all places and paths, and a list: closed paths and the 20 nearest places, such as \"Larch Hut, 1.2 km north-east\". Markers come after the list and stay out of the Tab order. A finger that explores the screen hears \"Larch Hut\" or \"12 places\". No list gives the course of a path."
+    }
+  ]
+}

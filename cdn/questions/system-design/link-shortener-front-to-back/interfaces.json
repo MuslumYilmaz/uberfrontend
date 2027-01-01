@@ -1,0 +1,58 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type Problem =\n  | { field: 'target'; kind: 'no-address' | 'not-http' | 'short-link' | 'too-long' | 'login-inside' | 'office-only' | 'stopped-domain' }\n  | { field: 'ending'; kind: 'wrong-letters' }\n  | { field: 'ending'; kind: 'taken'; by: Link; free: string[] }\n  | { field: 'form'; kind: 'no-free-code' | 'link-stopped' | 'other-department' };\n\ntype Reply = { kind: 'saved'; link: Link } | { kind: 'refused'; problems: Problem[] };\ntype Edited = Reply | { kind: 'changed-meanwhile'; now: Link };\n\ninterface LinkService {\n  // the sign-in tells who asks\n  create(requestId: string, draft: Draft): Promise<Reply>;\n  // seen: the version in the form\n  edit(code: string, seen: number, next: Pick<Link, 'target' | 'name' | 'state'>): Promise<Edited>;\n  find(code: string): Promise<Link | 'unknown'>;\n  linksTo(target: string): Promise<Link[]>;\n  list(after: string): Promise<{ links: (Link & { scans: number | 'under 10' })[]; next: string }>; // 50, newest first\n  // web team only\n  stop(stop: Stop): Promise<void>;\n  takeBack(what: Stop['what']): Promise<void>;\n  trust(domain: string): Promise<void>;\n  // redirect servers only; time: when the service began to read\n  changedSince(time: string | 'start'): Promise<{ links: Link[]; stops: Stop[]; trusted: string[]; time: string }>;\n  addScans(id: string, sums: { code: string; scans: number }[]): Promise<void>;\n  // not shown: reports, the nightly check\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "link-shortener-front-to-back-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "What the form does",
+      "columns": [
+        "Situation",
+        "What happens; a screen reader reads each message out"
+      ],
+      "rows": [
+        [
+          "The person leaves the address field or presses Enter",
+          "Spaces around the address go. Without a scheme and :// at the start, https:// is put in front."
+        ],
+        [
+          "It is refused",
+          "Not an http or https address, over 2,000 characters, a link of go.example, a stopped domain, a host that only the office can reach, or a name before an @: https://city.example@other.example opens other.example. The message stands under the field. Only Create moves the focus to a wrong field."
+        ],
+        [
+          "Links to this target exist",
+          "\"2 links lead here\", with names and Copy. A reply for an older address is dropped."
+        ],
+        [
+          "Create is pressed",
+          "The button says \"Creating\" and keeps the focus; a second press does nothing."
+        ],
+        [
+          "No reply after 10 seconds",
+          "\"We do not know if the link was saved\", and Try again, with the same request id. Any change in the form makes a new id, and perhaps a second link."
+        ],
+        [
+          "The ending is taken",
+          "The message names the link that has it, and free endings."
+        ],
+        [
+          "The link is saved",
+          "The focus goes to \"Copy go.example/k7m2xp\". QR code and Copy hold this address with https:// in front, not the target."
+        ],
+        [
+          "Copy is pressed",
+          "\"Copied\". If the browser refuses, the page selects the address. It never copies by itself after a reply, because Safari can refuse that."
+        ]
+      ]
+    }
+  ]
+}

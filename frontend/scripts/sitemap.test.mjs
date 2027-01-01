@@ -550,7 +550,7 @@ function assertNetflixCompanyPreviewSitemapEntry(entries) {
 }
 
 function assertAuthoredCompanyPreviewSitemapEntries(entries) {
-  for (const slug of ['waymo', 'elevenlabs', 'datadog', 'intuit', 'servicenow', 'amazon', 'meta', 'revolut', 'spotify', 'jpmorgan', 'agoda', 'xai', 'shopee', 'anduril', 'gitlab', 'capital-one', 'crowdstrike', 'disney', 'cloudflare', 'binance', 'verkada', 'notion', 'airwallex', 'bloomberg', 'rippling', 'doordash', 'coinbase', 'visa', 'deel', 'goldman-sachs', 'expedia', 'american-express', 'ibm', 'cisco', 'epam', 'okta', 'uipath', 'de-shaw', 'zscaler', 'wix', 'yahoo', 'postman', 'palo-alto-networks', 'autodesk', 'morgan-stanley']) {
+  for (const slug of ['waymo', 'elevenlabs', 'datadog', 'intuit', 'servicenow', 'amazon', 'meta', 'revolut', 'spotify', 'jpmorgan', 'agoda', 'xai', 'shopee', 'anduril', 'gitlab', 'capital-one', 'crowdstrike', 'disney', 'cloudflare', 'binance', 'verkada', 'notion', 'airwallex', 'bloomberg', 'rippling', 'doordash', 'coinbase', 'visa', 'deel', 'goldman-sachs', 'expedia', 'american-express', 'ibm', 'cisco', 'epam', 'okta', 'uipath', 'de-shaw', 'zscaler', 'wix', 'yahoo', 'postman', 'palo-alto-networks', 'autodesk', 'morgan-stanley', 'atlassian', 'oracle', 'salesforce']) {
     const loc = `https://frontendatlas.com/companies/${slug}/preview`;
     const matches = entries.filter((item) => item.loc === loc);
     if (matches.length !== 1) {
