@@ -1,0 +1,53 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type OptionField = 'maker' | 'place' | 'material' | 'state'; // and eight more\n\ntype Condition =\n  | {\n      field: OptionField;\n      op: 'any-of';\n      ids: string[]; // a place stands for everything below it\n      rules: { letters: string; except: string[] }[]; // and all names that fit\n    }\n  | { field: 'made'; op: 'between'; from: number | null; to: number | null }\n  | { field: 'number'; op: 'any-of'; numbers: string[] };\n\ninterface Query {\n  words: string;\n  conditions: Condition[]; // in a fixed order\n  sort: 'number' | 'made'; // equal or missing years: by number\n}\n\ntype Cursor = `c_${string}`; // names the last row, not a count\ntype Count = { n: number; exact: boolean };\ntype Named = { id: string; name: string };\n\ninterface ObjectRow {\n  id: string;\n  number: string;\n  title: string;\n  maker: Named;\n  place: Named;\n  state: Named;\n  made: number | null;\n}\n\ninterface RowList {\n  rows: ObjectRow[];\n  next: 'start' | Cursor | 'end'; // 'end': all rows are here\n  total: Count | null;\n  request: AbortController | 'failed' | null; // for rows; null after an abort\n  leftAt: number | null; // null: still in use\n}\n\ninterface PageState {\n  query: Query; // read from the address\n  topRow: number; // stored in the history entry\n  lists: Map<string, RowList>; // by query, of the last five entries\n  shown: RowList; // gray, if not the list of the query\n  chosen: Map<string, Option>; // for Remove buttons\n  removed: string[]; // old filters that a link names\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "search-and-filters-large-table-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "What the address shows",
+      "columns": [
+        "Case",
+        "Address",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "Two filters",
+          "/objects?maker=m_104233&place=p_7",
+          "Values are sorted, so one query has one address"
+        ],
+        [
+          "Over 2,000 characters, such as 200 numbers like 1987-00413",
+          "/objects?q=9c1e60b2...",
+          "The browser makes a key from the query (a hash); the service keeps the query under it for good"
+        ],
+        [
+          "One visit to a filter",
+          "One history entry",
+          "The first change adds it, later ones replace it, letters in the search field too. Back or closing ends the visit; each Remove is one."
+        ],
+        [
+          "Cursor and scroll position",
+          "Nothing",
+          "A colleague starts at the top"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "The number beside a maker",
+      "text": "It counts the objects of this maker under the words and all other filters; the maker filter itself is left out. Adler still shows 318 after the click: that is what choosing this maker again would add. So a click in this dropdown changes none of its numbers. Counts are exact up to 10,000; above that the page says \"about 38,000\". When another filter changes, the old numbers disappear until the new ones are here."
+    }
+  ]
+}

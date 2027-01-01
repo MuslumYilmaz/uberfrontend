@@ -1202,6 +1202,87 @@ const AUTHORED_GUIDE_SMOKE = [
     reportUrl: 'https://leetcode.com/discuss/post/8283595/',
   },
   {
+    label: 'Palo Alto Networks',
+    route: '/companies/palo-alto-networks/preview',
+    title: 'Palo Alto Networks Frontend Interview Questions: 20 Reported',
+    description:
+      "Palo Alto Networks frontend interview guide: one candidate's senior UI day in 2024, web jobs in Israel, 20 reported questions, and a 7-day plan.",
+    h1: 'Palo Alto Networks Frontend Interview Questions',
+    kicker: 'Palo Alto Networks frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what to ask your recruiter',
+      'questions candidates reported',
+      'A 7-day Palo Alto Networks frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Palo Alto Networks reported these questions',
+    resources: [
+      '/javascript/coding/js-build-tree-from-flat-list',
+      '/react/coding/react-virtualized-list-recycling',
+      '/react/coding/react-autocomplete-search-starter',
+      '/react/coding/react-dashboard-with-filters',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/5984935/',
+  },
+  {
+    label: 'Autodesk',
+    route: '/companies/autodesk/preview',
+    title: 'Autodesk Frontend Interview Questions: 27 Reported + Guide',
+    description:
+      'Autodesk frontend interview guide: the first call on JavaScript, a React app that saves to an API, and 27 reported questions with answers.',
+    h1: 'Autodesk Frontend Interview Questions',
+    kicker: 'Autodesk frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what is missing',
+      'questions candidates reported',
+      'A 7-day Autodesk frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Autodesk reported these questions',
+    resources: [
+      '/javascript/coding/js-take-latest',
+      '/javascript/coding/js-build-tree-from-flat-list',
+      '/javascript/coding/js-valid-parentheses',
+      '/javascript/coding/js-grid-steps-groups-and-spread',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7345275/',
+  },
+  {
+    label: 'Morgan Stanley',
+    route: '/companies/morgan-stanley/preview',
+    title: 'Morgan Stanley Frontend Interview Questions: 34 Reported',
+    description:
+      'Morgan Stanley frontend interview guide: Angular or React, small live builds, JavaScript output, full-stack jobs, and 34 reported questions.',
+    h1: 'Morgan Stanley Frontend Interview Questions',
+    kicker: 'Morgan Stanley frontend prep guide',
+    headings: [
+      'Only three days left',
+      'What we could read, and what nobody reports',
+      'questions candidates reported',
+      'A 7-day Morgan Stanley frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Morgan Stanley reported these questions',
+    resources: [
+      '/javascript/trivia/js-promise-combinators-all-allsettled-race-any',
+      '/javascript/trivia/js-call-apply-bind',
+      '/javascript/trivia/js-number-literals-and-precision',
+      '/javascript/coding/js-best-time-to-buy-and-sell-stock',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/6610549/',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

@@ -1,0 +1,59 @@
+{
+  "id": "react-quiz-app",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "da94c007f9d61c6b9a7bd8d39c97c124bd328baad143474fd7cecb382031349c",
+  "pageHash": "a6416c5c81f55699a7c70874c20cffcdaf0e95c11d47f900d353b43e517d9a48",
+  "checksHash": "f395523078f48721861dfd2f7f5561a439a1e90563af0033fccedd066ddb48ec",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "review",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 8,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "One of three blind solutions fails one check, and rightly: after two quick changes of the topic it shows the round of an earlier visit again, and the page says that nothing of it is left. The second way passes all 9 checks when the app uses it; the review put it in under a name that the app does not import. Not checked, and left like this: that the end of a round goes away at once when another topic is chosen, and not only after the load. Checks that use Skip or a load on the way to their own question can fail together with the check for it; the hints then begin with the first cause.",
+    "A4": "One of three blind solutions fails one check, and rightly: after two quick changes of the topic it shows the round of an earlier visit again, and the page says that nothing of it is left. The second way passes all 9 checks when the app uses it; the review put it in under a name that the app does not import. Not checked, and left like this: that the end of a round goes away at once when another topic is chosen, and not only after the load. Checks that use Skip or a load on the way to their own question can fail together with the check for it; the hints then begin with the first cause.",
+    "B1": "One of three blind solutions fails one check, and rightly: after two quick changes of the topic it shows the round of an earlier visit again, and the page says that nothing of it is left. The second way passes all 9 checks when the app uses it; the review put it in under a name that the app does not import. Not checked, and left like this: that the end of a round goes away at once when another topic is chosen, and not only after the load. Checks that use Skip or a load on the way to their own question can fail together with the check for it; the hints then begin with the first cause.",
+    "B4": "One of three blind solutions fails one check, and rightly: after two quick changes of the topic it shows the round of an earlier visit again, and the page says that nothing of it is left. The second way passes all 9 checks when the app uses it; the review put it in under a name that the app does not import. Not checked, and left like this: that the end of a round goes away at once when another topic is chosen, and not only after the load. Checks that use Skip or a load on the way to their own question can fail together with the check for it; the hints then begin with the first cause.",
+    "C2": "One of three blind solutions fails one check, and rightly: after two quick changes of the topic it shows the round of an earlier visit again, and the page says that nothing of it is left. The second way passes all 9 checks when the app uses it; the review put it in under a name that the app does not import. Not checked, and left like this: that the end of a round goes away at once when another topic is chosen, and not only after the load. Checks that use Skip or a load on the way to their own question can fail together with the check for it; the hints then begin with the first cause."
+  }
+}

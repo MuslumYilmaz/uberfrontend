@@ -138,6 +138,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "angular",
     "kind": "trivia",
+    "title": "How do you write a custom directive in Angular, attribute and structural?",
+    "route": "/angular/trivia/angular-custom-directive",
+    "access": "free"
+  },
+  {
+    "tech": "angular",
+    "kind": "trivia",
     "title": "How does *ngIf affect the DOM and component lifecycle?",
     "route": "/angular/trivia/angular-ngif-dom-lifecycle",
     "access": "free"
@@ -278,6 +285,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "angular",
     "kind": "trivia",
+    "title": "What are signals in Angular, and how do they compare with zone.js?",
+    "route": "/angular/trivia/angular-signals",
+    "access": "free"
+  },
+  {
+    "tech": "angular",
+    "kind": "trivia",
     "title": "What is an Angular service, how does DI provide it (providedIn/providers), and why do teams use services?",
     "route": "/angular/trivia/angular-services",
     "access": "free"
@@ -350,6 +364,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What responsibilities belong inside an Angular component vs a service?",
     "route": "/angular/trivia/angular-component-vs-service-responsibilities",
+    "access": "free"
+  },
+  {
+    "tech": "angular",
+    "kind": "trivia",
+    "title": "What's New in the Latest Angular Versions (19 to 22)?",
+    "route": "/angular/trivia/angular-latest-features",
     "access": "free"
   },
   {
@@ -894,6 +915,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "0/1 Knapsack in JavaScript: Best Value Under a Limit",
+    "route": "/javascript/coding/js-knapsack-best-value",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "3Sum (find unique triplets that sum to zero)",
     "route": "/javascript/coding/js-three-sum",
     "access": "premium"
@@ -1212,6 +1240,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Deep Equal",
     "route": "/javascript/coding/js-deep-equal",
     "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Deep Merge Two Objects in JavaScript, with a Function That Decides Conflicts",
+    "route": "/javascript/coding/js-deep-merge",
+    "access": "free"
   },
   {
     "tech": "javascript",
@@ -1797,6 +1832,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Print a Nested List: Indents, Totals and Folded Levels",
+    "route": "/javascript/coding/js-nested-list-indent-and-totals",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Priority Queue Class in JavaScript, and Two More Tasks",
     "route": "/javascript/coding/js-priority-queue-class",
     "access": "premium"
@@ -2364,6 +2406,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "CSR vs SSR: what is the difference, and when do you choose which?",
+    "route": "/javascript/trivia/web-csr-vs-ssr",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Debounce vs Throttle in JavaScript: Which One Should You Use for Search Inputs?",
     "route": "/javascript/trivia/debounce-vs-throttle-search-input",
     "access": "free"
@@ -2597,6 +2646,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",
     "route": "/javascript/trivia/js-browser-tabs-processes-threads",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Is JavaScript single-threaded? Why a long loop freezes the page",
+    "route": "/javascript/trivia/js-single-threaded",
     "access": "free"
   },
   {
@@ -3204,6 +3260,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Why is 0.1 + 0.2 not 0.3 in JavaScript? Numbers, precision and strange literals",
+    "route": "/javascript/trivia/js-number-literals-and-precision",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Why is the eval() function considered dangerous in JavaScript?",
     "route": "/javascript/trivia/js-why-eval-function-considered-dangerous",
     "access": "free"
@@ -3309,6 +3372,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React Autosave List: Optimistic Updates over a Weak Connection",
+    "route": "/react/coding/react-save-every-change",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React Counter (Guarded Decrement)",
     "route": "/react/coding/react-counter",
     "access": "free"
@@ -3346,6 +3416,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "React N × N Grid: Give Out the Lowest Free Key",
     "route": "/react/coding/react-locker-grid",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Quiz App: Skip, Go Back and Practise the Wrong Ones",
+    "route": "/react/coding/react-quiz-app",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Side Menu with Practice Clocks: Time That Waits While a Page Is Closed",
+    "route": "/react/coding/react-side-menu-practice-clocks",
     "access": "free"
   },
   {

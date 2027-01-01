@@ -18,7 +18,9 @@
       "javascript"
     ],
     "importance": 5,
-    "companies": [],
+    "companies": [
+      "morgan-stanley"
+    ],
     "answer": {
       "blocks": [
         {
@@ -390,7 +392,9 @@
       "block"
     ],
     "importance": 4,
-    "companies": [],
+    "companies": [
+      "autodesk"
+    ],
     "answer": {
       "blocks": [
         {
@@ -977,7 +981,8 @@
     "companies": [
       "walmart",
       "zscaler",
-      "yahoo"
+      "yahoo",
+      "autodesk"
     ],
     "description": "Block-level elements start on a new line and take up the full width available, while inline elements stay within a line without breaking the flow of text. They play different roles in structuring and styling HTML documents. Choosing the right display affects layout, accessibility semantics, and performance; test with nested content.",
     "seo": {

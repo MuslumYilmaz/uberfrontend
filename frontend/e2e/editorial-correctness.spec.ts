@@ -199,6 +199,18 @@ const publicCopyCases = [
     expected: 'Only three days left',
   },
   {
+    path: '/companies/palo-alto-networks/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/autodesk/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/morgan-stanley/preview',
+    expected: 'Only three days left',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

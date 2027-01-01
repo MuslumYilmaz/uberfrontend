@@ -25259,6 +25259,2502 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-deep-merge-decide-is-missing',
+    questionId: 'js-deep-merge',
+    priority: 104,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['is not a function']) &&
+          includesAny(name, ['without decide, the new value wins']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-decide-is-missing',
+      title: 'Call your function without decide',
+      why: buildProgressAwareWhy(snapshot, 'Most of the first tests call deepMerge with two arguments only. The third one is then undefined, and it cannot be called. The message names what your code tried to call.'),
+      actions: [
+        'Try deepMerge({ doors: "19:00" }, { doors: "20:30" }). Which line stops with the error?',
+        'What should come out of a conflict when nobody decides? The rules say it in one sentence.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-no-end',
+    questionId: 'js-deep-merge',
+    priority: 103,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['stopped after', 'not run:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-no-end',
+      title: 'Look for work that does not end',
+      why: buildProgressAwareWhy(snapshot, 'Your code kept the browser busy for so long that the run was stopped. The objects in these tests are small, so a loop or a recursion without an end is likely. The tests after it did not run.'),
+      actions: [
+        'The message "Stopped after" stands at one test only. Call your function with the objects of this test.',
+        'When does your function call itself, and is the inner object really smaller each time?',
+        'When you work with a list of jobs: does every round take a job out, and which rounds add one?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-unchanged',
+    questionId: 'js-deep-merge',
+    priority: 101,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['base and changes stay as they are']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-unchanged',
+      title: 'Look at base after the call',
+      why: buildProgressAwareWhy(snapshot, 'This test writes both objects down as text before and after the call. The two texts have to be the same.'),
+      actions: [
+        'Print JSON.stringify(base) and JSON.stringify(changes) before and after deepMerge. Which one is different?',
+        'Which line of your code writes to an object that it did not make itself?',
+        'Is only an inner object different? Then the outer object is new, but this inner one is still the old one.',
+        'Did a key named __proto__ go away? It must be missing in the result, but the input keeps it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-wins',
+    questionId: 'js-deep-merge',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['without decide, the new value wins']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-wins',
+      title: 'Follow one single key',
+      why: buildProgressAwareWhy(snapshot, 'This test changes texts, numbers and a boolean, on the outside and one level deeper. Nobody decides, so all new values have to win.'),
+      actions: [
+        'Call deepMerge({ doors: "19:00" }, { doors: "20:30" }) and print the result.',
+        'Are both values texts, and is the old one still there? Look at the line that finds out whether two values are equal.',
+        'When you give decide a default, which of its arguments does it return?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-one-side',
+    questionId: 'js-deep-merge',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['only one of the two objects has']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-one-side',
+      title: 'Begin with keys that stand on one side',
+      why: buildProgressAwareWhy(snapshot, 'This test has no conflict at all. One object has some keys, and the other one has different keys, or none.'),
+      actions: [
+        'Call deepMerge({ doors: "19:00" }, { guest: "Ida" }). Which of the two keys is missing in the result?',
+        'Which object gives you the keys for your loop? What about the keys of the other one?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-every-depth',
+    questionId: 'js-deep-merge',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['key by key, at every depth']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-every-depth',
+      title: 'Go one level deeper',
+      why: buildProgressAwareWhy(snapshot, 'In this test, the two objects both have a dome, both domes have a light, and both lights have a fade. Only some of the inner keys change.'),
+      actions: [
+        'Compare the message with the expected object. On which level is the first key lost?',
+        'What does your code do when both values are plain objects? The work for the inner pair is the same as for the outer pair.',
+        'What does your inner step return, and does this value go into the result?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-small-values',
+    questionId: 'js-deep-merge',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['are values like all others']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-small-values',
+      title: 'Test the new values that look like nothing',
+      why: buildProgressAwareWhy(snapshot, 'This test uses null, 0, false, an empty text and undefined, and some of them stand in an object that only one side has. All of them are normal values here.'),
+      actions: [
+        'Does your code ask whether a value is there, or whether a key is there? These are two questions.',
+        'Search for ||, && and ?? in your code. What do they do with a 0 and with null?',
+        'Does the message speak of null or undefined and an object? Print typeof null.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-list',
+    questionId: 'js-deep-merge',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['replaces the whole old list']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-list',
+      title: 'Treat a list as one value',
+      why: buildProgressAwareWhy(snapshot, 'In this test, three old lists meet three new lists. Nothing of an old list may stay in the result.'),
+      actions: [
+        'Call deepMerge({ planets: ["Venus", "Mars"] }, { planets: ["Jupiter"] }). Is Mars still there?',
+        'Print typeof []. How does your code tell a list from a plain object?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-object-and-text',
+    questionId: 'js-deep-merge',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['are one conflict']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-object-and-text',
+      title: 'Let an object meet a text',
+      why: buildProgressAwareWhy(snapshot, 'In this test, one side has an object, and the other side has a text, a list or null for the same key. No key of the old value may stay.'),
+      actions: [
+        'Call deepMerge({ sound: { volume: 6 } }, { sound: "off" }), and then the other way around.',
+        'Your code goes into the inner objects. Which condition has to be true for the old value, and which one for the new value?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-empty',
+    questionId: 'js-deep-merge',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['keeps all keys of the old object']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-empty',
+      title: 'Merge with an empty inner object',
+      why: buildProgressAwareWhy(snapshot, 'In this test, changes has { sound: {} }. An empty object holds no change, so the old keys stay.'),
+      actions: [
+        'Write down which keys your loop visits for { volume: 6 } and {}.',
+        'Does your code have a special case for an empty object? Try it without this case.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-only-conflicts',
+    questionId: 'js-deep-merge',
+    priority: 89,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['once for each conflict, and for nothing else']),
+      ) &&
+      (anyFailingTestNameIncludes(snapshot, ['is not called for equal values']) ||
+        !anyFailingTestNameIncludes(snapshot, ['gets the old value, the new value and the path'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-only-conflicts',
+      title: 'Write down when decide is called',
+      why: buildProgressAwareWhy(snapshot, 'The calls of decide, or the result, do not fit the conflicts of this test. Nobody asks decide about equal values, about two plain objects or about a key that only one side has.'),
+      actions: [
+        'Put console.log(path) into a decide of your own. Which path in the list is no conflict, and which conflict is missing?',
+        'Go through the rule for conflicts word by word. Which part does your code not check before the call?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-arguments',
+    questionId: 'js-deep-merge',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['gets the old value, the new value and the path']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-arguments',
+      title: 'Print the three arguments of decide',
+      why: buildProgressAwareWhy(snapshot, 'This test has one conflict on the outside and one two levels deeper. It compares both values and the whole path of each call.'),
+      actions: [
+        'Try deepMerge({ dome: { light: { level: 40 } } }, { dome: { light: { level: 5 } } }, (...values) => console.log(values)).',
+        'Is there no call at all for the inner conflict? Look at the arguments that your function passes on when it goes deeper.',
+        'Does the message have a 4 in place of a 2? Then decide is called twice for the same key. Count the lines that call it.',
+        'Is the path a list? Does it begin with the outermost key, and does it end with the key of the conflict?',
+        'Is the path right inside of decide, but wrong at the end? Then a later step changed the same list.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-own-path',
+    questionId: 'js-deep-merge',
+    priority: 87,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['gets a path of its own']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-own-path',
+      title: 'Keep the paths and look again later',
+      why: buildProgressAwareWhy(snapshot, 'In this test, decide keeps every path and also changes it. This must not touch the path of any other call.'),
+      actions: [
+        'Collect all paths in a list and print this list after the merge. Do all of them show the same?',
+        'How many lists does your code make for two conflicts in the same object?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-answer',
+    questionId: 'js-deep-merge',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['its answer goes into the result']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-answer',
+      title: 'Use the answer as it is',
+      why: buildProgressAwareWhy(snapshot, 'In these tests, decide returns a number, a joined list, null, 0, false, an empty text or undefined. Each of them has to stand in the result.'),
+      actions: [
+        'Call deepMerge({ seats: 120 }, { seats: 80 }, () => 0). The result needs the 0.',
+        'What does your code do between the call of decide and the result? Look for ||, ?? and for a comparison with undefined.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-undefined',
+    questionId: 'js-deep-merge',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['one value is undefined']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-undefined',
+      title: 'Separate a missing key from the value undefined',
+      why: buildProgressAwareWhy(snapshot, 'Both objects in this test have the key guest. In one of them its value is undefined. That is a conflict like any other.'),
+      actions: [
+        'Compare {} and { guest: undefined }. How can code see the difference?',
+        'Which question does your code ask before it calls decide: about the key or about the value?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-whole-object',
+    questionId: 'js-deep-merge',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['gets the whole object']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-whole-object',
+      title: 'Ask once for the whole object',
+      why: buildProgressAwareWhy(snapshot, 'In this test, an object meets a text, and a text meets an object. decide has to be called one time for this key and get the object as it is.'),
+      actions: [
+        'Use decide to print the path for { sound: { volume: 6 } } and { sound: "off" }. Only ["sound"] is right.',
+        'Try both directions, and try null and an empty object too. Is decide called each time?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-plain',
+    questionId: 'js-deep-merge',
+    priority: 83,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['class objects as they are', 'two maps or two dates are a conflict']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-plain',
+      title: 'Decide which objects you open',
+      why: buildProgressAwareWhy(snapshot, 'These tests use dates, maps, a set, functions, objects made from a class and an object that inherits from another one. Your code must not open or copy any of them, also when they stand in a list.'),
+      actions: [
+        'Call your check for plain objects with new Date(), with new Map() and with an object of a class of your own. All answers have to be no.',
+        'Read the first rule again. It says exactly what makes an object plain.',
+        'A date in the result has to be the same date: compare the two with ===.',
+        'A date can also be the new value for a plain object. Does your code check both values before it opens them?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-equal',
+    questionId: 'js-deep-merge',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['is not called for equal values', 'also when they look the same', 'different types are not equal']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-equal',
+      title: 'Compare the two values exactly',
+      why: buildProgressAwareWhy(snapshot, 'These tests have equal values, values that only look the same, and values such as 120 and "120". The names in the message are the keys that decide was asked about.'),
+      actions: [
+        'Is a key missing in the message, or is there one too many? Look at the two values of this key.',
+        'Print NaN === NaN. What does your code do with NaN and 15, and with 15 and NaN?',
+        'Two lists with the same items: which answer does === give, and which one does your code give?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-dot',
+    questionId: 'js-deep-merge',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['is one item of the path']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-dot',
+      title: 'Use a key with a dot or a slash',
+      why: buildProgressAwareWhy(snapshot, 'The keys in this test hold signs such as a dot, a slash or a comma. Each of them is one key, so it is one item of the path.'),
+      actions: [
+        'Does your code make a text out of the path at some point? What happens to such a sign in a key then?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-inner-call',
+    questionId: 'js-deep-merge',
+    priority: 76,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['can call deepMerge itself']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-inner-call',
+      title: 'Let two calls run at the same time',
+      why: buildProgressAwareWhy(snapshot, 'In this test, decide calls deepMerge while the outer deepMerge is still working.'),
+      actions: [
+        'Which variables stand outside of your function? The inner call must not change them for the outer one.',
+        'The inner call has no decide of its own. What does the outer call use after that?',
+        'Is a path too short after an inner call? Then both calls use the same list for the path.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-shared',
+    questionId: 'js-deep-merge',
+    priority: 74,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['shares no object and no list', 'the value that decide returns']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-shared',
+      title: 'Find the object that the result shares',
+      why: buildProgressAwareWhy(snapshot, 'These tests go through the result and look for objects and lists that also stand in base, in changes or in an answer of decide. The message shows the places.'),
+      actions: [
+        'Take the first place from the message. Which line of your code put this value there?',
+        'Is it a value from one side only, a list, an object in a list, or an answer of decide? All four have to be new.',
+        'How deep does your copy go? Try a list in a list.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-same-on-both-sides',
+    questionId: 'js-deep-merge',
+    priority: 73,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['the same object or the same list']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-same-on-both-sides',
+      title: 'Look at values that both sides share',
+      why: buildProgressAwareWhy(snapshot, 'In this test, changes holds the very same inner objects and lists as base. There is nothing to decide, but the result still has to be new.'),
+      actions: [
+        'Which line of your code runs when both values are the same object?',
+        'Look at every place that writes a value into the result. Which one writes the old object itself?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-two-calls',
+    questionId: 'js-deep-merge',
+    priority: 72,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['two results that share nothing']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-two-calls',
+      title: 'Call the function twice',
+      why: buildProgressAwareWhy(snapshot, 'This test calls deepMerge, writes new values into both objects, and calls it again. The second result needs the new values, and the first one has to stay as it was.'),
+      actions: [
+        'Which variables of your code live longer than one call?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-answer-again',
+    questionId: 'js-deep-merge',
+    priority: 71,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['the answer for two conflicts']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-answer-again',
+      title: 'Compare the two answers in the result',
+      why: buildProgressAwareWhy(snapshot, 'In this test, decide returns the same list for two conflicts. Before the second answer, it puts one more item into the list.'),
+      actions: [
+        'Print the result. Do both keys show the same list?',
+        'Does each answer in the result still look as it did when decide returned it?',
+        'Is the list new, but the object in it is not? Then your copy stops after the first level.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-two-places',
+    questionId: 'js-deep-merge',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['stand in two places']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-two-places',
+      title: 'Use one lamp for left and right',
+      why: buildProgressAwareWhy(snapshot, 'In this test, base.left and base.right are the same object. First only the left lamp changes tonight. At the end of the test, both of them change in the same way.'),
+      actions: [
+        'Print the result. Has the right lamp changed too?',
+        'Do you first copy base and then write into the copy? Look at copy.left === copy.right.',
+        'Does your code remember objects that it has seen? A conflict in two places still needs two calls of decide.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-no-prototype',
+    questionId: 'js-deep-merge',
+    priority: 68,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['without a prototype are plain']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-no-prototype',
+      title: 'Try an object without a prototype',
+      why: buildProgressAwareWhy(snapshot, 'This test uses objects from Object.create(null). They inherit nothing, not even hasOwnProperty. One of them stands in a list. The new objects have to be normal ones.'),
+      actions: [
+        'Call your check for plain objects with Object.create(null).',
+        'Which methods does your code call on the objects themselves?',
+        'How do you make the new objects? They have to be the same kind as {}.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-names',
+    questionId: 'js-deep-merge',
+    priority: 66,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['are normal keys']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-names',
+      title: 'Use constructor as a key',
+      why: buildProgressAwareWhy(snapshot, 'In this test, an object has keys such as constructor, toString and hasOwnProperty. Every object also inherits something with these names.'),
+      actions: [
+        'Print "toString" in {}. Then find the place where your code asks whether a key is there.',
+        'Does your check for plain objects read a key of the object itself?',
+        'Which keys does your code leave out? The page names only one.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-proto',
+    questionId: 'js-deep-merge',
+    priority: 64,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['__proto__ is left out', 'does not change object.prototype']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-proto',
+      title: 'Follow the key __proto__',
+      why: buildProgressAwareWhy(snapshot, 'These tests use JSON.parse to make objects with a real key named __proto__. It stands on the outside, in an inner object, in a list and in an answer of decide.'),
+      actions: [
+        'Try const a = {}; a["__proto__"] = { free: true }; and print Object.keys(a) and a.free. What did the second line do?',
+        'How many places in your code go through the keys of an object? Each of them has to leave this key out, with decide and without it.',
+        'Does the message say that an object is read only or not extensible? Then your code tried to write into Object.prototype.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-order',
+    questionId: 'js-deep-merge',
+    priority: 62,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['the keys of base come first']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-order',
+      title: 'Look at the order of the keys',
+      why: buildProgressAwareWhy(snapshot, 'This test compares the result as a text, so the order counts. First the keys of base, then the new ones. An inner object follows the same rule.'),
+      actions: [
+        'Print Object.keys of the result. A key takes its place when it is written for the first time.',
+        'Which of your loops runs first?',
+        'Is the order right without decide, and wrong with it?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-deep',
+    questionId: 'js-deep-merge',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run:', 'stopped after']) &&
+          includesAny(name, ['300 levels deep']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-deep',
+      title: 'Go down 300 levels',
+      why: buildProgressAwareWhy(snapshot, 'This test merges two objects that are 300 levels deep. The only conflict is at the bottom. At the end, it copies an object that only one side has.'),
+      actions: [
+        'Does your code count levels and stop at some number?',
+        'Does the message speak of the call stack? Count how many calls your code needs for one level.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-deep-merge-default',
+    questionId: 'js-deep-merge',
+    priority: 10,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deep-merge-default',
+      title: 'Take one rule at a time',
+      why: buildProgressAwareWhy(snapshot, 'The tests stand in a useful order: first merging, then decide, then the copies, and the special names at the end.'),
+      actions: [
+        'Begin with two objects that have different keys, and return a new object with all of them.',
+        'Then add a key that both sides have. The value of changes wins.',
+        'Then let both values be plain objects.',
+        'Did no test run at all? The file has to export deepMerge as its default, as the starter does.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-no-end',
+    questionId: 'js-knapsack-best-value',
+    priority: 102,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['stopped after']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-no-end',
+      title: 'One test did not come to an end',
+      why: buildProgressAwareWhy(snapshot, 'The page stopped this test after a second and a half, so the tests after it did not run. A loop in your code has no end, or it does far too many steps.'),
+      actions: [
+        'Find the test whose message begins with "Stopped after". Call your function with two things and a table of 5 cm.',
+        'Log the variable of each loop. Does it change in every round, and does it reach the end?',
+        'When your function calls itself, which value gets smaller with each call?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-input-changed',
+    questionId: 'js-knapsack-best-value',
+    priority: 101,
+    matches: (snapshot) => (
+      anyFailingErrorIncludes(snapshot, ['changed a list of']) ||
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['do not change the list']),
+      )),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-input-changed',
+      title: 'Compare the list before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'After the call, `items` has to be the same as before: the same things in the same order, with the same keys and values.'),
+      actions: [
+        'Log `items` before the call and after it, and note what is different.',
+        'Look at every line in which your code writes to a list or to an object. Did your function make this list or this object itself?',
+        'Which array methods in your code change the array that they are called on?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-slow',
+    questionId: 'js-knapsack-best-value',
+    priority: 100,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['the limit is 200 ms']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-slow',
+      title: 'Count the steps for one more thing',
+      why: buildProgressAwareWhy(snapshot, 'One call has to be finished within 200 milliseconds. The message names the function and the number of things for which your code took too long.'),
+      actions: [
+        'Count the steps of your code for 10 things and for 11. How much more work does one more thing make?',
+        'How many different values can the free space have, on a table of 500 cm?',
+        'Write down for three things which questions your code answers. Mark the ones that come twice.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-slow-run',
+    questionId: 'js-knapsack-best-value',
+    priority: 99,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['used up its']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-slow-run',
+      title: 'All tests together took too long',
+      why: buildProgressAwareWhy(snapshot, 'The tests have 4 seconds together. When this time is over, no other test starts. So the test with this message did not run, and it says nothing about your answer.'),
+      actions: [
+        'Measure one call with three things and a table of 20 cm. How long does it take?',
+        'Does your code do as much work for a short list as for a long one? Look at the size of the arrays that it makes.',
+        'Look for lists that your code copies again and again inside a loop.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-no-plan',
+    questionId: 'js-knapsack-best-value',
+    priority: 98,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, [
+      'expected undefined to deeply equal', "undefined (reading 'names')", "undefined (reading 'includes')", 'plan is undefined', 'plan.names',
+    ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-no-plan',
+      title: 'bestPlan does not give a plan back',
+      why: buildProgressAwareWhy(snapshot, 'In at least one test, your function returned `undefined`, or an object without a list in `names`. The tests read `total` and `names` from the result.'),
+      actions: [
+        'Does every way through `bestPlan` end with a `return`? Also look inside of callbacks: a `return` there does not end the function around them.',
+        'Log the result of `bestPlan` for one thing that fits. Does it have the keys `total` and `names`?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-no-number',
+    questionId: 'js-knapsack-best-value',
+    priority: 97,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, [
+      'expected nan to be', 'expected undefined to be', 'expected null to be', 'got nan', 'got undefined',
+      '"total":nan', '"total":undefined', 'your total is nan', 'your total is undefined',
+    ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-no-number',
+      title: 'Your sum is not a number',
+      why: buildProgressAwareWhy(snapshot, 'The message shows `NaN` or `undefined` in the place of your sum. `NaN` comes out when your code calculates with `undefined`.'),
+      actions: [
+        'Call the function from the failing test with one thing of 2 cm and a table of 2 cm. Log every number that your code reads.',
+        'Does your code read a place in an array that does not exist? Compare the largest index with the length of the array.',
+        'Does every way through your function end with a `return`?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-plan-next',
+    questionId: 'js-knapsack-best-value',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(({ name, errorLine }) => includesAny(name, ['bestPlan']) && includesAny(errorLine, ['not implemented'])) &&
+      !anyFailingTestNameIncludes(snapshot, ['bestTotal']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-plan-next',
+      title: 'The sums are right, now find the names',
+      why: buildProgressAwareWhy(snapshot, '`bestTotal` passes its tests. `bestPlan` still throws "Not implemented", so all its tests fail together.'),
+      actions: [
+        'Begin with a plan for an empty list, and then with a list of one thing. Run the tests after each step.',
+        'Your code for `bestTotal` decides about things. Where does it decide, and what does it forget after that?',
+        'Leave the rule for equal sums for later. First find any plan that brings the best sum.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-free-part',
+    questionId: 'js-knapsack-best-value',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['can leave a part of the table free']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-free-part',
+      title: 'Add up the space of your answer',
+      why: buildProgressAwareWhy(snapshot, 'In this test, there is space for only one of the two things, and a part of the table stays free.'),
+      actions: [
+        'Which things are in your sum? Add up their centimeters, and compare them with the table.',
+        'What does your code return when no group fills the table to the last centimeter?',
+        'Does your code count only whole things?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-once',
+    questionId: 'js-knapsack-best-value',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['uses each thing at most once']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-once',
+      title: 'One thing on a long table',
+      why: buildProgressAwareWhy(snapshot, 'This test has a table with much more space than the things need. The right sum is the sum of all prices, with each thing once.'),
+      actions: [
+        'Call `bestTotal` with one thing of 2 cm and a table of 6 cm. Write down what your code stores for each length.',
+        'When your code adds the price, does the old sum already hold this thing? In which round was it written?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-last-centimeter',
+    questionId: 'js-knapsack-best-value',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['up to the last centimeter']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-last-centimeter',
+      title: 'Try a thing that is as long as the table',
+      why: buildProgressAwareWhy(snapshot, 'All chosen things together can need exactly `limit` centimeters. One centimeter less is a different table with a different answer.'),
+      actions: [
+        'Call your function with one thing of 3 cm and a table of 3 cm. The sum is its price.',
+        'Follow the code by hand with these numbers. At which comparison or at which index does the thing get lost?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-one-choice',
+    questionId: 'js-knapsack-best-value',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['can leave out the']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-one-choice',
+      title: 'Compare your group with the right one',
+      why: buildProgressAwareWhy(snapshot, 'In this test, one thing looks like the best choice. But with this thing on the table, there is not enough space left for the best group.'),
+      actions: [
+        'Take the first list of the failing test. Write down all groups that fit, with their sums.',
+        'Which thing does your code take first? Can it still decide against this thing later?',
+        'What does your code know about the space that is left after its first choice?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-long-thing',
+    questionId: 'js-knapsack-best-value',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['longer than the table']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-long-thing',
+      title: 'Look at what happens after the long thing',
+      why: buildProgressAwareWhy(snapshot, 'One of the three things is longer than the table. It stands first, in the middle or last, and the sum is the same each time.'),
+      actions: [
+        'Log the name of every thing that your code looks at. Do the things after the long one appear?',
+        'What does the line for a thing that does not fit do: end this round, or end the whole loop?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-zero-cm',
+    questionId: 'js-knapsack-best-value',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['counts things that need 0 cm']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-zero-cm',
+      title: 'Go through your code with 0 cm',
+      why: buildProgressAwareWhy(snapshot, 'A thing with 0 cm always fits, also when the table is full and when `limit` is 0. It still counts only once.'),
+      actions: [
+        'Look at each condition and each loop of your code, and put in 0 for `cm`. Which way does the code go?',
+        'Do the same with 0 for `limit`. Is there a `return` or an end of a loop that comes too early?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-zero-cm-names',
+    questionId: 'js-knapsack-best-value',
+    priority: 83,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['names things that need 0 cm']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-zero-cm-names',
+      title: 'Look for the name of the scarf',
+      why: buildProgressAwareWhy(snapshot, 'The scarf and the coat need 0 cm, so they always fit. When one of them is in the list, it is also in the right plan.'),
+      actions: [
+        'Is `total` right, but a name is missing? Then follow the part of your code that collects the names.',
+        'When no space is left, does your code still look at the other things?',
+        'What does your code do for a table of 0 cm, before the first loop?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-nothing',
+    questionId: 'js-knapsack-best-value',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['when nothing fits']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-nothing',
+      title: 'Start with an empty table',
+      why: buildProgressAwareWhy(snapshot, 'An empty list, a table of 0 cm, or only things that are too long: then nothing stands on the table, and that is a normal answer.'),
+      actions: [
+        'Call your function with an empty list. What do your variables hold before the first round of the loop?',
+        'Compare your result with the rules: 0 for `bestTotal`, and `{ total: 0, names: [] }` for `bestPlan`.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-equal-things',
+    questionId: 'js-knapsack-best-value',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['two equal things']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-equal-things',
+      title: 'Two cups are two things',
+      why: buildProgressAwareWhy(snapshot, 'Two entries of the list can be completely equal. Rosa has both of them, and she can take both.'),
+      actions: [
+        'Does your code compare things with each other, or put them into a `Set` or a `Map`? What happens there with two equal cups?',
+        'What is different for every entry of the list, also when two entries look the same?',
+        'The last line of this test has the same object in the list twice. Does your code see two things there?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-same-name',
+    questionId: 'js-knapsack-best-value',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['different things with the same name']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-same-name',
+      title: 'Two books are two things',
+      why: buildProgressAwareWhy(snapshot, 'Two entries of the list can have the same name, and they can even be completely equal. So the name alone does not say which one is on the table, and not even all values together do.'),
+      actions: [
+        'Does your code use a name, or all values of a thing, to find it again in the list?',
+        'Does your plan name too many things, or too few? Log the entries that belong to your names.',
+        'What is different for every entry of the list, also when two names are equal?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-total',
+    questionId: 'js-knapsack-best-value',
+    priority: 87,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['for tables of different lengths']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-total',
+      title: 'Work out one sum by hand',
+      why: buildProgressAwareWhy(snapshot, 'This test has four things and five tables. The message shows your sum and the right one.'),
+      actions: [
+        'Take the table of 45 cm. Write down all groups that fit, with their sums.',
+        'Is your sum too high? Then your group is too long, or it holds something twice. Is it too low? Then your code did not look at one of the groups.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-total-small',
+    questionId: 'js-knapsack-best-value',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['best sum for 24 small examples']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-total-small',
+      title: 'Take the list from the message',
+      why: buildProgressAwareWhy(snapshot, 'The message shows the first list with a wrong sum. In `3:7`, the 3 stands for the centimeters and the 7 for the euros.'),
+      actions: [
+        'Find the group with the right sum by hand. Which of its things does your code leave out?',
+        'Take away one thing after the other, as long as the answer stays wrong. The shortest wrong list shows the mistake best.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-plan-names',
+    questionId: 'js-knapsack-best-value',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['the names for it', 'in the order of the list']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-plan-names',
+      title: 'Compare your names with the right ones',
+      why: buildProgressAwareWhy(snapshot, 'The message shows your plan and the right one. The names stand in the order of `items`, and every name is a text.'),
+      actions: [
+        'Is a name missing, is there one too many, or is only the order different?',
+        'Add up the prices of your names. Is the result the same as your `total`?',
+        'Add up the centimeters too. When your code has found one chosen thing, how much space is left for the others?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-least-space',
+    questionId: 'js-knapsack-best-value',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['needs the least space']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-least-space',
+      title: 'Two plans, one sum',
+      why: buildProgressAwareWhy(snapshot, 'In each line of this test, two or more plans bring the same highest sum. The plan with the least space is the right one, wherever its things stand and however many there are.'),
+      actions: [
+        'Write down the plans of the failing line, with their sums and their centimeters.',
+        'At which point does your code decide between them? Which numbers does it compare there?',
+        'What is the shortest table on which this sum is possible?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-more-euros',
+    questionId: 'js-knapsack-best-value',
+    priority: 81,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['takes a higher sum also']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-more-euros',
+      title: 'Euros first, centimeters second',
+      why: buildProgressAwareWhy(snapshot, 'The space matters only when two sums are equal. One euro more is better, however much space it needs.'),
+      actions: [
+        'Does your code mix the sum and the space in one number? Try it with 1 euro and 500 cm.',
+        'Compare two plans in your code: 12 euros on 500 cm, and 11 euros on 1 cm.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-name-as-it-is',
+    questionId: 'js-knapsack-best-value',
+    priority: 79,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['every name as it is']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-name-as-it-is',
+      title: 'A name is any text',
+      why: buildProgressAwareWhy(snapshot, 'A name can have commas, line breaks and other special characters in it. It can also be a word such as `constructor`.'),
+      actions: [
+        'Does your code join names to one text and cut this text again later?',
+        'Does it use a name as the key of an object, or change it in any way?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-plan-small',
+    questionId: 'js-knapsack-best-value',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['best plan for 24 small examples']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-plan-small',
+      title: 'Add up your names',
+      why: buildProgressAwareWhy(snapshot, 'The message shows the list, the right sum with its space, and what your names bring together. In `3:7`, the 3 stands for the centimeters and the 7 for the euros.'),
+      actions: [
+        'Is your `total` right, but your names bring another sum? Then look at the part that collects the names.',
+        'Are both sums right, but the space is too large? Then there is another plan with the same sum on a shorter table.',
+        'Take away one thing after the other, as long as the answer stays wrong. The shortest wrong list shows the mistake best.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-second-call',
+    questionId: 'js-knapsack-best-value',
+    priority: 77,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['changed between two calls']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-second-call',
+      title: 'Call your function twice',
+      why: buildProgressAwareWhy(snapshot, 'Between the calls of this test, a price, a length, a name or the list itself changes. The test also changes a plan that you returned. At the end, it calls your functions with the same things in another order, and with lists that look alike as text. Every answer has to be right again.'),
+      actions: [
+        'Which variables of your code live outside of the functions? Do they still hold something from the call before?',
+        'When your code remembers results, how does it notice that something in the list is different now?',
+        'Can the same object come out of two calls? Then a change in the first plan is a change in the second one too.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-long-answer',
+    questionId: 'js-knapsack-best-value',
+    priority: 76,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['is right for up to 40 things']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-long-answer',
+      title: 'Right for short lists, wrong for long ones',
+      why: buildProgressAwareWhy(snapshot, 'Your code was fast enough here, but the answer for a longer list is not right. The message names the number of things.'),
+      actions: [
+        'Is it right for 10 things and wrong for 14? Then think about what changes when an index has two digits.',
+        'Is it wrong only for more than 30 things? How large can the numbers get in which your code stores something?',
+        'When your code remembers results: can two different questions get the same key?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-knapsack-best-value-default',
+    questionId: 'js-knapsack-best-value',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-knapsack-best-value-default',
+      title: 'Begin with the sum and with short lists',
+      why: buildProgressAwareWhy(snapshot, '`bestTotal` returns only a number, so it is the easier one of the two. `bestPlan` has to find the same number.'),
+      actions: [
+        'Take three things from the first example and a table of 60 cm. Write down every group of them on paper, with its space and its sum. Which groups fit?',
+        'Write `bestTotal` so that it is right for such short lists. The speed can wait.',
+        'Then think about the long lists: how many groups are there for 4 things, for 5, and for 40?',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-no-end',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 120,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['stopped after']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-no-end',
+      title: 'One test did not come to an end',
+      why: buildProgressAwareWhy(snapshot, 'The page stopped this test after a second and a half, so the tests after it did not run at all. A loop in your code has no end, or it does far too many steps.'),
+      actions: [
+        'Find the test whose message begins with "Stopped after". Call your function with a very small load of this kind.',
+        'Log the name of every entry when your code begins to look at it. Does the same name come back again and again?',
+        'When does your loop end? Log the value that decides this, once in each round.',
+        'Is the answer right for a small load? Then count the steps of your code for 1,000 entries and for 2,000.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-call-stack',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 119,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['call stack', 'too much recursion']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-call-stack',
+      title: 'The call stack is full',
+      why: buildProgressAwareWhy(snapshot, 'The message is "Maximum call stack size exceeded", or in Firefox "too much recursion". Usually, too many calls wait inside other calls. A single call with a very long list of arguments can cause it too.'),
+      actions: [
+        'Does one of your functions call itself? How many of its calls are open when it reaches the innermost box?',
+        'The message says how large the load was. Was a smaller load all right?',
+        'Do you pass a long list with three dots, as in `push(...list)`? How many arguments does this call get for the load in the message?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-slow',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 94,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['the limit is 1000 ms']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-slow',
+      title: 'The work grows much faster than the load',
+      why: buildProgressAwareWhy(snapshot, 'Your code is right for smaller loads, but one call took more than a second for the load in the message.'),
+      actions: [
+        'Count the steps of your code for a load with 1,000 entries and for one with 2,000. Are there twice as many, or four times as many?',
+        'Look inside your loops. Is there a search through a list, a copy of a list, or a second loop over all boxes around the entry?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-load-changed',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 118,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['does not change the load']) && includesAny(errorLine, ['expected false to be true']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-load-changed',
+      title: 'Compare the load before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'After the calls, the test compares the load with a new one. They have to be the same: the same entries in the same order, and no new keys.'),
+      actions: [
+        'Log `load` before the call and after it, and note what is different.',
+        'Look at every line in which your code writes to a list or to an object. Did your function make this list or this object itself?',
+        'Does another name in your code stand for the same list as `load` or as the `inside` of a box?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-not-a-number',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 114,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, [' nan g', ':nan']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-not-a-number',
+      title: 'One of your sums is not a number',
+      why: buildProgressAwareWhy(snapshot, 'Your result has `NaN` where a weight should be. An entry can come without `grams`, and then it weighs 0 grams.'),
+      actions: [
+        'Call your function with one box that holds a single thing without `grams`.',
+        'What does your code get when it reads `grams` there? What is this value plus 5?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-nothing-back',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 117,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['expected undefined to']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-nothing-back',
+      title: 'Your function gives nothing back',
+      why: buildProgressAwareWhy(snapshot, 'The test got `undefined` where it expected a list. Your function may do all its work and still not return the result.'),
+      actions: [
+        'Which of the two functions does the failing test call? Look at the last line of this function.',
+        'Is the `return` inside an inner function, so that only this one gives something back?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-undefined-value',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 116,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['not iterable', 'of undefined', 'is undefined', 'undefined is not']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-undefined-value',
+      title: 'A value in your code is missing',
+      why: buildProgressAwareWhy(snapshot, 'The error in the message comes from a value that is `undefined`. For example, a thing has no `inside`.'),
+      actions: [
+        'Find the name from the message in your code, and log the value in front of it.',
+        'Call your function with one single thing, then with one empty box. Which of them ends with this error?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-from-the-call-before',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 115,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['returns an empty list']) && includesAny(errorLine, ['"violin 460 g"', '"name":"crate"']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-from-the-call-before',
+      title: 'What is left from the call before?',
+      why: buildProgressAwareWhy(snapshot, 'The load of this test has nothing to find. But your function returned entries from the load of an earlier test.'),
+      actions: [
+        'Call your function twice with the same load, and log both results.',
+        'Where are the variables for your result and your sums? Does every call make new ones?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-lines-first',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 113,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['writes one line for each thing']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-lines-first',
+      title: 'Begin with a load without boxes',
+      why: buildProgressAwareWhy(snapshot, 'This load has only things. Each of them gets one line: the name, a space, the weight, a space and the letter g.'),
+      actions: [
+        'Compare one of your lines with the line in the test, character by character.',
+        'Does your function return a list of texts, and not one long text?',
+        'Are the lines in the same order as the entries?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-lines-indent',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 112,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['puts two more spaces']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-lines-indent',
+      title: 'Look at the start of each line',
+      why: buildProgressAwareWhy(snapshot, 'The number of spaces depends only on the level of the entry. Level 1 has none, and every deeper level has two more.'),
+      actions: [
+        'Write the level next to each entry of the load in the test. How many spaces does each line need?',
+        'Log the level when your code writes a line. Is it right again after the last entry of a box?',
+        'Do the entries of a box stand directly after the line of this box?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-lines-two-places',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 107,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['an object that stands at two places']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-lines-two-places',
+      title: 'The same object can come twice',
+      why: buildProgressAwareWhy(snapshot, 'One box object stands at two places in this load. It gets its lines at both places, and it counts at both of them.'),
+      actions: [
+        'Does your code remember objects or names that it has seen? What does it do when one of them comes again?',
+        'When you store something for an entry, is it still right at the second place, for example its level?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-lines-empty-box',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 111,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['tells an empty box from']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['adds the weight of a box and', 'counts the things in a box on every level']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-lines-empty-box',
+      title: 'Three kinds of entries',
+      why: buildProgressAwareWhy(snapshot, 'An entry without `inside` is a thing. An entry with an empty `inside` list is an empty box. A box that holds only empty boxes is not empty, and it holds 0 things.'),
+      actions: [
+        'Write down the line for each of these three: a thing, an empty box, and a box with one empty box in it.',
+        'Which question does your code ask to find out what an entry is? Try the question with all three.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-lines-number',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 109,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['counts the things in a box on every level']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-lines-number',
+      title: 'Count the things by hand',
+      why: buildProgressAwareWhy(snapshot, 'The number in the brackets counts the things in the box and in all its inner boxes. The boxes themselves do not count.'),
+      actions: [
+        'Put a finger on each entry without `inside` in the test. How many of them are in the bag, in the case and in the trunk?',
+        'Is your number too large or too small? Too large: do you count boxes? Too small: do you count only the first level of the box?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-lines-weight',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['adds the weight of a box and', 'counts a missing weight']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-lines-weight',
+      title: 'Add up one box by hand',
+      why: buildProgressAwareWhy(snapshot, 'The total weight is the weight of the box itself plus the total weights of the entries in it.'),
+      actions: [
+        'Work out the total of the innermost box first, and then the total of the box around it.',
+        'Compare with your lines. Is the own weight of a box missing, or is it in there twice?',
+        'Which value does your code use for an entry without `grams`?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-lines-names',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 108,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['writes names and weights as they are', 'entries with the same name apart']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-lines-names',
+      title: 'Names are only texts',
+      why: buildProgressAwareWhy(snapshot, 'A name can be any text, and two entries can have the same one. The name and the weight stand in the line exactly as they are.'),
+      actions: [
+        'Find the first line in the message that is different. Which name or which weight does it have?',
+        'Does your code look something up by a name, replace a part of a text, or change how a number is written?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-levels-empty',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 106,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['with more only when the box is empty', 'when levels is 0']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['writes one line for everything in a box', 'counts things and boxes on all deeper levels']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-levels-empty',
+      title: 'Look at the smallest cases',
+      why: buildProgressAwareWhy(snapshot, 'With `levels` 0, one line stands for the whole load. A line that leaves nothing out is never written, so an empty box and an empty load do not get one.'),
+      actions: [
+        'Write down the result for an empty load with `levels` 0, and for one empty box with `levels` 0 and 1.',
+        'What does your code use as `levels` when somebody passes the number 0? And when nothing is passed?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-levels-more',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['counts things and boxes on all deeper levels']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['writes one line for everything in a box']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-levels-more',
+      title: 'Count the lines that are left out',
+      why: buildProgressAwareWhy(snapshot, 'The number before the word more counts entries, not only things. It says how many lines you would see in this box if all levels were written.'),
+      actions: [
+        'Write all lines of the load in the test on paper. Cross out the ones below the last level, and count them.',
+        'Compare your number with the number in the brackets. When they are equal, you use the same sum for both.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-levels-cut',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 104,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['writes one line for everything in a box', 'when the load has no deeper level', 'every number of levels']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-levels-cut',
+      title: 'Compare the lines with and without levels',
+      why: buildProgressAwareWhy(snapshot, 'With fewer levels, the lines of the deeper entries are missing, and one line stands in their place. All other lines are the same as before.'),
+      actions: [
+        'Call your function twice with the same load, with `levels` and without it. Which lines are different?',
+        'Did the number or the weight of a box change? Then your code does not look at everything in the box any more.',
+        'Where does the line with the word more stand, and how many spaces does it have? It comes directly after its box, two spaces further in.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-levels-names',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 103,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['with spaces at the start']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-levels-names',
+      title: 'Which spaces belong to the name?',
+      why: buildProgressAwareWhy(snapshot, 'Two names in this load begin with spaces. So the number of spaces in front of a line does not tell you the level of its entry.'),
+      actions: [
+        'How does your code decide which lines are folded? Does it look at the text of a line?',
+        'Write down the level of each entry in the test. Which entry is folded?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-levels-two-places',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 102,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['at every place, also in the line with more']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-levels-two-places',
+      title: 'One object on two levels',
+      why: buildProgressAwareWhy(snapshot, 'The kit stands on level 1 and on level 2 of this load, and it holds the same mask twice. With `levels` 2, its lines are different at both places.'),
+      actions: [
+        'Does your code keep something for an object that it has seen? Is this also right on another level?',
+        'How many entries are left out in the kit on level 2? Count each place, and not each object.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-repack-thing',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['never lists a thing', 'empty box that is too heavy alone']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['lists the inner box and not']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-repack-thing',
+      title: 'Only boxes can be in the result',
+      why: buildProgressAwareWhy(snapshot, 'A thing is never listed, however heavy it is. An empty box is still a box, and its own weight can be too much.'),
+      actions: [
+        'Which entries of the load in the test have an `inside` list? Only these can be in the result.',
+        'What does your code do with an `inside` list that has no entry?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-repack-weight',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 101,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['finds the boxes that are too heavy and says', 'weighs exactly', 'adds the weight of everything in a box']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-repack-weight',
+      title: 'Work out one total weight',
+      why: buildProgressAwareWhy(snapshot, 'A box is too heavy when its total weight is more than `maxGrams`. The total weight includes the box itself and everything in it, on every level.'),
+      actions: [
+        'Work out the total weight of each box in the test by hand, and log what your code gets.',
+        'What does your code do when both numbers are equal?',
+        '`over` is the total weight minus `maxGrams`. Does your object have exactly the keys `name` and `over`?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-repack-inner',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['lists the inner box and not', 'lists every inner box']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-repack-inner',
+      title: 'Which of these boxes comes first?',
+      why: buildProgressAwareWhy(snapshot, 'When a box in it is too heavy, a box is not listed. Two boxes that stand next to each other do not have this effect on each other.'),
+      actions: [
+        'Draw the boxes of the load in the test, and mark all that are too heavy. Which of them hold another marked box?',
+        'How does a box in your code learn that a box deep inside it is too heavy? Is this also right when three boxes stand inside each other?',
+        'Does your code still remember something from the box before, when it goes on with the next box?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-repack-order',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['same order as the lines']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['lists the inner box and not', 'lists every inner box']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-repack-order',
+      title: 'Compare the order with the lines',
+      why: buildProgressAwareWhy(snapshot, 'The boxes stand in the result in the order in which `packingLines` writes them.'),
+      actions: [
+        'Write the lines of the load in the test on paper, and mark the boxes from the expected result. They come from top to bottom.',
+        'In which order does your code look at the entries? Log the name of each one.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-repack-names',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['boxes with the same name apart', 'not at other boxes with its name']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-repack-names',
+      title: 'Two boxes with one name',
+      why: buildProgressAwareWhy(snapshot, 'In this load, different boxes have the same name. Each of them has its own entries and its own total weight.'),
+      actions: [
+        'Does your code store something under a name? What happens when the second box with this name comes?',
+        'Work out the total weight of each box in the test by hand. Which of them did your code mix up?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-repack-two-places',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['at every place where it stands']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-repack-two-places',
+      title: 'The same object can come twice',
+      why: buildProgressAwareWhy(snapshot, 'One box object stands at several places in this load. It counts at each of them, and it can be in the result more than once.'),
+      actions: [
+        'Does your code remember objects that it has seen? What does it do when one of them comes again?',
+        'When you store something for an object, is it still right at the second place, for example the box around it?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-repack-more',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['when no box is too heavy', 'many limits']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-repack-more',
+      title: 'Try one load with several limits',
+      why: buildProgressAwareWhy(snapshot, 'A higher limit moves the answer to a box further out, until no box is too heavy any more. The result is then an empty list.'),
+      actions: [
+        'Find the first limit in the test with a wrong answer. Which box is too much, and which one is missing?',
+        'Work out the total weights of these boxes by hand. Two boxes can have the same name, and their weights can be different.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-second-call',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['starts from the beginning in every call']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-second-call',
+      title: 'Call your function twice',
+      why: buildProgressAwareWhy(snapshot, 'Between the calls, the test changes the load: it puts a thing into a box or takes one out, or it changes a name or a weight. The next call has to see it, and the list from the first call has to stay as it is.'),
+      actions: [
+        'Where are the variables for your lines, your sums and your result? Does every call make new ones?',
+        'Does your code keep sums from an earlier call? Log what it knows at the start of the second call.',
+        'Log the first result again after the second call. Did it change?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-deep',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['10,000 levels', '100,000 levels', '50,000 levels', 'load with 100 levels']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-deep',
+      title: 'Every box holds the next box',
+      why: buildProgressAwareWhy(snapshot, 'In this load, every box holds the next box, and the innermost one is empty. Each box weighs 1 gram, so you can work out every total weight without a computer. Some of these loads also have many equal pegs on every level.'),
+      actions: [
+        'Take the same kind of load with 5 levels. Write down the total weight of each box.',
+        'Is your answer right for a load with 5 levels, and wrong for more levels?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-many',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['50,000 boxes']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-many',
+      title: 'A box and a safe on each level',
+      why: buildProgressAwareWhy(snapshot, 'In this load, a safe comes after the box on each level. Every safe is too heavy alone, and its name says on which level it stands.'),
+      actions: [
+        'Take the same kind of load with 3 levels, and write down its lines. In which order do the safes come?',
+        'Does your result have too many boxes or too few? Log the first one and the last one.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-indent-and-totals-default',
+    questionId: 'js-nested-list-indent-and-totals',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-indent-and-totals-default',
+      title: 'Begin with things only, then add boxes',
+      why: buildProgressAwareWhy(snapshot, 'The two functions do not need each other. The name of each group of tests tells you which function it calls.'),
+      actions: [
+        'Begin with `packingLines` and a load that has only things. Then add one box, and then a box inside this box.',
+        'Write the lines of the load on paper first. Next to each box, write the number and the total weight.',
+        'Add `levels` when all lines are right. Begin with `boxesToRepack` after that.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-at-once',
+    questionId: 'react-save-every-change',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A click changes the row at once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-at-once',
+      title: 'Follow one click from the row to the list of requests',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks once on each of three rows: on +, on Ready and on −. It reads the row and the list of requests right after each click, and again after the answers. Then it changes two of these rows a second time. The first two changes of a row are far apart, so nothing has to wait here.'),
+      actions: [
+        'Click on + once. Which line comes into the list Requests, and when?',
+        'Does the line have the new value, or the one from before the click?',
+        'What does the row say before the answer, and what after it?',
+        'How many lines are there after one click? Are there lines for rows that nobody has clicked?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-newest-next',
+    questionId: 'react-save-every-change',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['While a request of a row is on its way']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-newest-next',
+      title: 'Click three times on + within a second, and read the list Requests',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks three times on the + of one row and counts the requests before and after the first answer. During the second request, it clicks on Ready and on − in the same row. It counts the requests again, and it reads the values that they have. Then it clicks on Ready while the same amount is on its way, and it brings back a value from two requests before. At the end, it clicks on + twice and then on − in another row, so the newest value is the one that was just sent.'),
+      actions: [
+        'How many requests are on their way right after the third click?',
+        'Which value does the second request have?',
+        'What happens to a click on Ready while a request with a new amount is on its way?',
+        'Do more requests come after the last value is saved?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-until-newest',
+    questionId: 'react-save-every-change',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A row says Saving… and not Saved']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-until-newest',
+      title: 'Begin with Weak, then choose Good and click again',
+      why: buildProgressAwareWhy(snapshot, 'This check sends the first request with a weak connection, so it takes three seconds. Then it chooses Good and clicks twice on − in the same row. It reads the amount and the words after each click, before and after each answer, and once more much later. At the end, it clicks on + and then on − in another row, so this row shows its old amount again.'),
+      actions: [
+        'Click on + with Weak. Then choose Good, and click twice on −. When does the row say Saved for the first time?',
+        'Does the amount jump at any moment?',
+        'What does your code do with the first answer when a newer value waits?',
+        'Click on + and then on − within a second. Which amount does the server have at the end? The list Requests shows it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-rows-apart',
+    questionId: 'react-save-every-change',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Rows do not wait for each other']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-rows-apart',
+      title: 'Change three rows quickly, and give the first one a weak connection',
+      why: buildProgressAwareWhy(snapshot, 'This check changes one row with a weak connection and two other rows with a good one. In two of the rows, a second change waits. The two rows with the good connection have to be saved first. Shortly before the slow answer comes, one of them changes again. The slow answer must not touch this change. Then a request of one row fails while a value waits in another row. At the end, all five rows change within a second, with a weak connection.'),
+      actions: [
+        'How many requests are on their way after one click in each of three rows?',
+        'Which rows say Saving… when only one of them still waits for its answer?',
+        'Where does your code get the list of rows from when an answer comes? From which moment is this list?',
+        'Let one row fail with None. In the meantime, click twice on + in another row with Good. Do both of its values arrive?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-failure',
+    questionId: 'react-save-every-change',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When a request fails, the row keeps its newest value']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-failure',
+      title: 'Choose None, click, and wait for a while',
+      why: buildProgressAwareWhy(snapshot, 'This check lets one request fail, and then another one that has two more changes behind it. It reads the values, the words, the button Try again and the list of requests, and it reads them again half a minute later. In the meantime the connection is good again, but nobody has clicked. Then it changes other rows. In one, the first request works and the next one fails. In another, + and − bring the old amount back before the request fails.'),
+      actions: [
+        'Choose None and click once on +. What do the amount and the words say after one second?',
+        'Click three times on + with None. Which amount does the row show after the failure?',
+        'Does a new line come into the list Requests although nobody has clicked?',
+        'What do the other rows say?',
+        'Click twice on + with Good, and choose None at once. What does the row say when the second request has failed?',
+        'Do you see the message "No answer from the server."? Then one of the promises has nobody who handles its failure.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-try-again',
+    questionId: 'react-save-every-change',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Try again sends the value that its row shows']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-try-again',
+      title: 'Click twice on + with None, and then on Try again',
+      why: buildProgressAwareWhy(snapshot, 'This check has two rows that are not saved. It clicks on Try again in one of them, first without a connection and then with a good one. During each of these requests it changes the row once more. The other row has to wait for its own click. At the end, + and − bring the old amount back before a request fails, and Try again has to send this amount, too.'),
+      actions: [
+        'Compare the amount in the row with the one in the new line of the list Requests. Are they the same?',
+        'What does the row say right after the click on Try again? Is the button still there?',
+        'Leave the connection at None, click on Try again and then at once on +. What does the row show and say after one second? Does a new request go out by itself?',
+        'How many rows are sent after one click on Try again?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-change-after-failure',
+    questionId: 'react-save-every-change',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After a failure, the next change of the row']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-change-after-failure',
+      title: 'Let a request fail, choose Good, and click on − or Ready',
+      why: buildProgressAwareWhy(snapshot, 'This check lets two rows fail and then changes each of them with a good connection. One change brings the old amount back. In the other row, a value was waiting when the request failed. It counts the requests until everything is quiet. In a third row, the first request works and the next one fails, and then it clicks on Ready. At the end, a request fails while a newer value waits, and the next click brings back the amount of the failed request. Then one more request fails, and the next click brings back the amount that the server saved last. Once more, two quick clicks follow a failure, and the second one has to wait.'),
+      actions: [
+        'Click once on + with None, wait, choose Good, and click on −. Does a request go out?',
+        'What does the row say right after this click?',
+        'Click twice on + with None, wait, choose Good, and click on Ready. How many new requests go out, and what do they have?',
+        'What does your code still remember of this row after a failure? Is it the same when another request has worked just before?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-server-value',
+    questionId: 'react-save-every-change',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The row takes over the amount that the server has saved']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-server-value',
+      title: 'Click three times on the + of Gas bottles',
+      why: buildProgressAwareWhy(snapshot, 'This check sends amounts that are too high for the hut, so the server saves a lower one. It reads the row after the first answer, while a newer value waits, and again after the last one. Then it goes on from the lower amount. In another row, it clicks on Ready while a request with a too high amount is on its way. After that, it sends a too high amount with a single click, and once more with Try again. Then the newest value of Gas bottles is the same as the one on its way, and both are too high. At the end, the server saves a lower amount while a value of another row waits.'),
+      actions: [
+        'Click three times on the + of Gas bottles. What does the row show after the first answer, and what after the second one?',
+        'Click on − after that. Which amount goes out?',
+        'Click three times on the + of Firewood baskets, and on Ready one and a half seconds later. Does the mark change at any moment without a click?',
+        'Click on the + of Gas bottles until the row shows 12 and Saved, and then once more. What does the row show after the answer? And after a failure and Try again?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-line',
+    questionId: 'react-save-every-change',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The line counts the rows']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-line',
+      title: 'Compare the line with the words in the rows',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the line after each step, with up to three rows that are saving or not saved. It clicks twice on the same row, and it lets two of the requests fail. It also looks whether the line is still the same element, with a role that a screen reader knows.'),
+      actions: [
+        'Count the rows that say Saving… and the rows that say Not saved. Does the line have the same numbers?',
+        'Click twice on the same row. Does the first number go up twice?',
+        'Which number changes when you click on Try again?',
+        'Mark the line in the inspector of your browser, and click. Is it still the same element with the same role?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-save-every-change-default',
+    questionId: 'react-save-every-change',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-save-every-change-default',
+      title: 'Begin with one click on one row',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks on the rows and reads what they show. As long as a click changes nothing on the page, all checks fail.'),
+      actions: [
+        'Open the preview, and click on the + of Blankets. Does the amount change?',
+        'Where does your component keep the values that the rows show now?',
+        'What do onChange and onTryAgain do in the given file? What should they do?',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-menu',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The menu has four buttons']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-menu',
+      title: 'Read the menu and the open page from top to bottom',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the names of the four buttons, the three times, the heading and all tasks. It counts the rows and the cells of the table. It opens all pages, and looks at `aria-current` after each click.'),
+      actions: [
+        'Is the name of the button its only text? Where does the time stand?',
+        'Inspect the nav. Does it have a name? Which element has aria-current, and with which value?',
+        'Open Music theory. Are the heading and all three tasks the ones of this page? Is anything of the page before still in the HTML?',
+        'Does the overview have a table with two cells in each row, and no break button?',
+        'Does the main element have the whole page? Does it have anything else?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-run',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Only the clock of the open page runs']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-run',
+      title: 'Go from page to page many times',
+      why: buildProgressAwareWhy(snapshot, 'This check opens all pages, first for some seconds and then for only about half a second each. Again and again, it reads the times to the second. While a clock runs, it reads them a little more than half a second after a new second began.'),
+      actions: [
+        'Open Cello, then Singing, then Cello again. Does the time of Cello go on from the old number?',
+        'Open two pages in turn, ten times, as fast as you can. Do their times grow?',
+        'At which moment does the old clock stop: at the click, or at the last tick?',
+        'What does your page show directly after the click, before the first tick?',
+        'How often does the menu get a new time? How late can it be?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-sleep',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After the laptop was asleep']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-sleep',
+      title: 'Click on the sleep buttons',
+      why: buildProgressAwareWhy(snapshot, 'This check uses the two sleep buttons, so much time passes with few ticks. It sleeps in the overview, then on Cello until more than an hour, and then on Singing.'),
+      actions: [
+        'Open Cello and click on Sleep 50 seconds. What does the menu show after the next tick?',
+        'Where does the number in the menu come from? What happens to it when a hundred ticks are missing?',
+        'What does your code write for 103,970 milliseconds? And for 3,705,960?',
+        'Click on Sleep 10 minutes and then at once on another page. Which page gets the ten minutes?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-break',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Break stops the clock of this page']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-break',
+      title: 'Take a break on two pages',
+      why: buildProgressAwareWhy(snapshot, 'This check takes a break on Cello and one on Singing. It opens other pages in between, waits, and lets the laptop sleep. Then it ends the two breaks, one after the other.'),
+      actions: [
+        'Take a break on Cello and open Singing. What does the button say there? Does the time run?',
+        'Come back to Cello. What does the button say? Is the time the same as before?',
+        'Click on Go on. Does the time jump?',
+        'Which part of your app knows about the breaks? Is it still there when the page is closed?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-same-page',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A click on the button of the page']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-same-page',
+      title: 'Click twice on the same entry',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks again and again on the entry that is open: in the overview, while a clock runs, and in a break. The time and the break must not change.'),
+      actions: [
+        'Open Cello, wait three seconds, and click on Cello again. Does the time fall back?',
+        'Take a break and click on the entry of this page. What does the button say?',
+        'What does your click handler do when the page is open already?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-overview',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The overview shows the time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-overview',
+      title: 'Do the sum with milliseconds',
+      why: buildProgressAwareWhy(snapshot, 'This check stays on the pages for 1.6, 1.7 and 3.25 seconds and then opens the overview. It wants the sum 0:06. It also reads the names of the rows again. Later it waits, lets the laptop sleep, and tries times over half an hour.'),
+      actions: [
+        'What is 1.6 + 1.7 + 3.25? Which numbers does your code add? Does it cut the sum or round it?',
+        'Stay in the overview for ten seconds. Does a time change, there or in the menu?',
+        'Is the time of the last page already in the table when the overview opens?',
+        'Is the sum the only text in its element? Do the rows stay in their order?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-focus',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When another page opens']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-focus',
+      title: 'Use only the keyboard',
+      why: buildProgressAwareWhy(snapshot, 'This check reads which element has the focus: at the start, after each new page, after some ticks, after Break and Go on, and after a click on the entry that is open. It also comes back to a page that is in a break.'),
+      actions: [
+        'Reload, and do not touch anything. Where is the focus?',
+        'Go to an entry with Tab and press Enter. Where is the focus now? Does the heading have a tabindex?',
+        'Go to the break button with Tab and wait. Does it keep the focus? Press Enter. Does it still have it?',
+        'What starts the code that moves the focus, and how often does it run?',
+        'Take a break, open another page and come back. Which element has the focus?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-timers',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['No timer goes on']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-timers',
+      title: 'Ask who stops the timer',
+      why: buildProgressAwareWhy(snapshot, 'This check counts the timers that your code has started and not stopped. It counts before the first click, in the overview, in a break, and after the app is removed from the page.'),
+      actions: [
+        'Does a timer run before the first click?',
+        'Which clicks start a timer, and which ones stop it?',
+        'Click twice on Cello and then on Break. How many timers are left?',
+        'Open a page that is still in its break. Does a timer start?',
+        'Who stops the timer when the app is removed while a clock runs?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-side-menu-practice-clocks-default',
+    questionId: 'react-side-menu-practice-clocks',
+    priority: 10,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-side-menu-practice-clocks-default',
+      title: 'Begin with the menu and the pages',
+      why: buildProgressAwareWhy(snapshot, 'All checks begin with the four buttons in the menu, and most of them open a page and read its time in the menu.'),
+      actions: [
+        'Build the nav, the list and the four buttons first. Then show the page that belongs to the clicked button.',
+        'Then let one clock run and write its time beside the button.',
+        'Which values must your code remember when a page is closed? Where can they live?',
+        'Compare the names, the classes and the words with the requirements, letter by letter.',
+      ],
+      confidence: 0.6,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-loading',
+    questionId: 'react-quiz-app',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The line tells about loading']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-loading',
+      title: 'Choose each topic, and read the line at every moment',
+      why: buildProgressAwareWhy(snapshot, 'This check starts the page and reads the line before and after the questions arrive. Then it chooses Knots, where the first load fails, and clicks on Try again. After that it chooses Signal flags, which has no questions. Then it changes the topic once more while the page shows an error. At every moment it checks that no question, no progress and no button is there that should be gone.'),
+      actions: [
+        'Click on Try again. What does the line say while the new load runs, and is the button still there?',
+        'Change the topic while the page shows the error. Does the next topic begin with its own load?',
+        'What does an empty list of questions look like in your state? How does it differ from questions that are not there yet?',
+        'How many loads does one click on Try again start? Write a line to the console in the place where you call loadQuiz.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-other-topic',
+    questionId: 'react-quiz-app',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Another topic starts from the beginning']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-other-topic',
+      title: 'Change the topic quickly, and change it in the middle of a round',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses Knots while the questions about the weather are still on their way. After Try again, it goes back to the weather before the questions about knots arrive. Then it skips a question, checks an answer and chooses an option, and changes the topic again. Then it chooses Knots, another topic and Knots again within half a second, so two loads of Knots are running. At the end, it does the same with the weather.'),
+      actions: [
+        'Choose another topic in the middle of a round. Which values of the old round are still in your state?',
+        'Click on Try again, and choose another topic at once. Which of the two loads may change the page?',
+        'After the change, is Check disabled until somebody chooses an option again?',
+        'Skip a question, change the topic and come back. Do the questions stand in the order of the server again?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-question',
+    questionId: 'react-quiz-app',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Every question is a group of radio buttons']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-question',
+      title: 'Look at the first question, and then at the next ones',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the h2 in the legend, the text of every label and the progress. It checks which buttons are disabled before and after a choice. Then it answers the first four questions and reads the fifth. The third and the fourth question have the same three options.'),
+      actions: [
+        'Is the h2 inside the legend, and does every radio button have the name answer?',
+        'Which buttons are disabled before an option is chosen, and which ones after it?',
+        'Answer the third question with A coast, and click on Next. Is an option of the fourth question already chosen?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-check',
+    questionId: 'react-quiz-app',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Check says right or wrong with the reason']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-check',
+      title: 'Check an answer, and then click on another option',
+      why: buildProgressAwareWhy(snapshot, 'This check gives two right and two wrong answers and reads the whole line. After Check, it clicks on another option and reads the options and the line again. It also checks that the line is the same element before and after the result.'),
+      actions: [
+        'Compare the line with the example on the page, sign by sign. Is the reason there for a right answer too?',
+        'Click on another option after Check. Do the options or the line change?',
+        'Mark the line in the inspector of your browser, and click on Check. Is it still the same element?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-skip',
+    questionId: 'react-quiz-app',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Skip puts the question at the end of the round']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-skip',
+      title: 'Skip two questions, and skip one of them again',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses an option and then clicks on Skip. Later it skips a second question, and when the first one comes back, it skips that one again. It reads the question and the progress after every step.'),
+      actions: [
+        'Choose an option and click on Skip. Is an option of the next question chosen?',
+        'Which question comes after a click on Skip, and which place does the progress show?',
+        'Skip the same question twice. What does the progress say?',
+        'When does a skipped question no longer count as skipped?',
+        'Is Skip disabled when only one question has no checked answer?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-back',
+    questionId: 'react-quiz-app',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Back shows the earlier questions']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-back',
+      title: 'Skip two questions, answer two, and go back to the first one',
+      why: buildProgressAwareWhy(snapshot, 'This check skips two questions and answers two others, one of them wrong. At the third question it chooses an option and goes back twice. There it reads the option and the line, and it clicks on another option. Then it goes forward again.'),
+      actions: [
+        'Which question stood before this one in the round? Is it the same as in the list of the server?',
+        'Where does your code find the option and the result of an earlier question?',
+        'Go back twice and then forward twice. Do you see the same questions, and does the open one have no choice?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-score',
+    questionId: 'react-quiz-app',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The end shows the number of right answers']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-score',
+      title: 'Go back and forward a few times before the end',
+      why: buildProgressAwareWhy(snapshot, 'This check goes back and forward in the middle of the round, and then answers the rest. At the end it reads the h2 and the list, and it checks that the last question is gone. Then it answers all questions about knots correctly.'),
+      actions: [
+        'Go back and forward again. Does this change the result at the end?',
+        'In which order did the student answer the questions, and in which order does the list show them?',
+        'Which parts of the last question are still on the page at the end? What does the line say there?',
+        'What is on the page when all answers are right?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-practice',
+    questionId: 'react-quiz-app',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Practise the wrong ones starts a new round']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-practice',
+      title: 'Practise twice, and make a mistake in the first practice round',
+      why: buildProgressAwareWhy(snapshot, 'This check gives four wrong answers and then plays three practice rounds. In the first one it skips a question and gives one wrong answer. It reads the progress, the result and the list.'),
+      actions: [
+        'Which values of your state have to begin again in a practice round?',
+        'Make a mistake in the practice round, and practise again. Which questions does the next round have?',
+        'Does the result of a practice round count only the questions of this round?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-focus',
+    questionId: 'react-quiz-app',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The focus goes to Next after Check']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-focus',
+      title: 'Play one round without the mouse',
+      why: buildProgressAwareWhy(snapshot, 'This check presses the buttons with the Enter key and looks where the focus is after each one. It does this for Check and Next, also from one checked question to the next one. It also chooses an option and changes the topic, and there the focus has to stay.'),
+      actions: [
+        'Is Next still disabled at the moment when your code gives it the focus?',
+        'Go back two questions, and press Next. Does the focus go to the question, although Next still works?',
+        'Can your h2 take the focus? Look at its tabIndex, for a question and for the result.',
+        'Click on Try again, and choose another topic at once. Does the focus stay in the field Topic?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-quiz-app-default',
+    questionId: 'react-quiz-app',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-quiz-app-default',
+      title: 'Begin with the load of the first topic',
+      why: buildProgressAwareWhy(snapshot, 'Every check waits for the questions about the weather or begins with their load. As long as the sample text is on the page, all checks fail.'),
+      actions: [
+        'Open the preview. What does the line say in the first second?',
+        'Where does your component keep the questions when they arrive?',
+        'Show the first question with its options. What does the page need to know to show the second one?',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

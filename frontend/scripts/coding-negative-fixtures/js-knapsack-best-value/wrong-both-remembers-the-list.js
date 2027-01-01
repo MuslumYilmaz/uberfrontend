@@ -1,0 +1,44 @@
+// Wrong: remembers the plan for a list and a table, although the things in the list can change.
+// Fails: are right again when something was changed between two calls
+const known = new WeakMap();
+
+function findPlan(items, limit) {
+  // rows[count][space]: the best sum on this many centimeters, with the first `count` things
+  const rows = [new Array(limit + 1).fill(0)];
+  for (const { cm, price } of items) {
+    const above = rows[rows.length - 1];
+    rows.push(above.map((without, space) => (
+      space < cm ? without : Math.max(without, above[space - cm] + price)
+    )));
+  }
+
+  const total = rows[items.length][limit];
+  // The first column with the best sum: with less space, this sum is not possible.
+  let space = rows[items.length].indexOf(total);
+
+  // The way back: from the last row up to the first one.
+  const names = [];
+  for (let count = items.length; count > 0; count -= 1) {
+    // The number is not the one from the row above, so this thing is on the table.
+    if (rows[count][space] !== rows[count - 1][space]) {
+      const { name, cm } = items[count - 1];
+      names.push(name);
+      space -= cm;
+    }
+  }
+  return { total, names: names.reverse() };
+}
+
+function bestPlan(items, limit) {
+  if (!known.has(items)) known.set(items, new Map());
+  const plans = known.get(items);
+  if (!plans.has(limit)) plans.set(limit, findPlan(items, limit));
+  return plans.get(limit);
+}
+
+function bestTotal(items, limit) {
+  return bestPlan(items, limit).total;
+}
+
+const fleaMarket = { bestTotal, bestPlan };
+export default fleaMarket;

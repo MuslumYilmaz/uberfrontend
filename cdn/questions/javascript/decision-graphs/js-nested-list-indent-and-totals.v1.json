@@ -1,0 +1,163 @@
+{
+  "questionId": "js-nested-list-indent-and-totals",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function packingLines(load, levels = Infinity) {\n  const lines = [];\n\n  // Writes the lines of one list. Returns what the box around it has to know.\n  function pack(list, level) {\n    const sums = { things: 0, entries: 0, grams: 0 };\n    for (const { name, grams = 0, inside } of list) {\n      const place = lines.length;\n      if (level <= levels) lines.push(''); // keeps the place, because the text needs the sums of the box\n\n      const held = pack(inside ?? [], level + 1);\n      const total = grams + held.grams;\n      let note = '';\n      if (inside) note = inside.length > 0 ? ` [${held.things}]` : ' [empty]';\n      if (level <= levels) lines[place] = `${'  '.repeat(level - 1)}${name}${note} ${total} g`;\n\n      sums.things += inside ? held.things : 1;\n      sums.entries += 1 + held.entries;\n      sums.grams += total;\n    }\n    // The first level without lines of its own: one line for everything in this list.\n    if (level === levels + 1 && sums.entries > 0) {\n      lines.push(`${'  '.repeat(level - 1)}... ${sums.entries} more`);\n    }\n    return sums;\n  }\n\n  pack(load, 1);\n  return lines;\n}\n\nfunction boxesToRepack(load, maxGrams) {\n  const toRow = ({ name, grams = 0, inside }, around) => ({ name, total: grams, inside, around, holdsHeavyBox: false });\n\n  // First loop: one flat list of all entries. Every box comes before the entries in it.\n  const waiting = load.map((entry) => toRow(entry, null));\n  const rows = [];\n  while (waiting.length > 0) {\n    const row = waiting.pop();\n    rows.push(row);\n    for (const entry of row.inside ?? []) waiting.push(toRow(entry, row));\n  }\n\n  // Second loop: from the end of this list, so every entry comes before the box around it.\n  const result = [];\n  for (const row of rows.reverse()) {\n    const tooHeavy = row.inside !== undefined && row.total > maxGrams;\n    if (tooHeavy && !row.holdsHeavyBox) result.push({ name: row.name, over: row.total - maxGrams });\n    if (row.around) {\n      row.around.total += row.total;\n      if (tooHeavy) row.around.holdsHeavyBox = true;\n    }\n  }\n  return result;\n}\n\n// The tests take the two functions from here.\nconst theatreLoad = { packingLines, boxesToRepack };\nexport default theatreLoad;\n",
+      "nodes": [
+        {
+          "id": "d1-keep-the-place",
+          "title": "Keep the place of the line",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "lines.push(''); // keeps the place"
+          },
+          "why": "The line of a box stands before the lines of its entries, but its text needs their sums. An empty text keeps the place until the sums are known.",
+          "alternative": "Let each call return its own list of lines, and put the line of the box in front of them.",
+          "tradeoff": "That needs no place to remember. But the lines of a deep entry are then copied once for every box around it."
+        },
+        {
+          "id": "d2-three-sums",
+          "title": "Return all sums from one call",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "const sums = { things: 0, entries: 0, grams: 0 };"
+          },
+          "why": "The box around needs the things, the entries and the weight. One walk can bring all three back, so every entry is read once.",
+          "alternative": "Write a small function for each sum, and call it for every box.",
+          "tradeoff": "Such functions are short and easy to test. But each of them reads everything in the box again, for every box around it."
+        },
+        {
+          "id": "d3-walk-on",
+          "title": "Go down below the last line",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "const held = pack(inside ?? [], level + 1);"
+          },
+          "why": "The entries below the last level with lines still count for the boxes above. So the call goes on, and only the lines are left out.",
+          "alternative": "Stop at the last level, and add up the rest with a loop of its own.",
+          "tradeoff": "That keeps the two jobs apart, but the same sums then stand at two places in the code."
+        },
+        {
+          "id": "d4-more-line",
+          "title": "Write the extra line where the entries were counted",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "if (level === levels + 1 && sums.entries > 0) {"
+          },
+          "why": "The first level without lines knows how many entries it has. It is also the load itself when `levels` is 0, so this case needs no code of its own.",
+          "alternative": "Write the line after the call, in the box on the last level with lines.",
+          "tradeoff": "That is easier to find in the code. But the call for the whole load has no such box, so `levels` 0 needs an extra line."
+        },
+        {
+          "id": "d5-flat-list",
+          "title": "Collect the entries in a list of your own",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "const waiting = load.map((entry) => toRow(entry, null));"
+          },
+          "why": "An array can hold 100,000 entries. The call stack cannot hold so many open calls, neither in Node 22 nor in Chromium.",
+          "alternative": "Let the function call itself for each box, as `pack` does.",
+          "tradeoff": "That is shorter, and it is fine for 100 levels. With 100,000 levels, it ends with an error."
+        },
+        {
+          "id": "d6-backwards",
+          "title": "Read the list from its end",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "for (const row of rows.reverse()) {"
+          },
+          "why": "Every box comes before its entries in `rows`. From the end, all entries of a box come before the box, so its total is ready when the loop gets there.",
+          "alternative": "Go up from each entry through all boxes around it, and add the weight to each of them.",
+          "tradeoff": "That needs no second order. But an entry with 100,000 boxes around it takes 100,000 steps alone."
+        },
+        {
+          "id": "d7-mark",
+          "title": "Pass a mark on to the box around",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "if (tooHeavy) row.around.holdsHeavyBox = true;"
+          },
+          "why": "A box has to know whether another box in it is too heavy. The mark goes up one box at a time. No weight is below 0, so every box on the way is too heavy as well.",
+          "alternative": "Collect all boxes that are too heavy, and take out the ones that hold another one afterwards.",
+          "tradeoff": "Then you have to find out which box stands in which. That costs a second search."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// Goes through the whole load without a function that calls itself.\n// goIn(box, level) runs before the entries of a box. comeOut(box, level, around) runs after them, when the sums are ready.\n// A thing is treated like a box without entries. The load itself is the box on level 0, and only comeOut runs for it.\nfunction walk(load, goIn, comeOut) {\n  const toBox = ({ name, grams = 0, inside }) => ({\n    name,\n    isThing: inside === undefined,\n    list: inside ?? [],\n    next: 0, // the entry of the list that comes next\n    things: 0,\n    entries: 0,\n    grams,\n    place: 0, // for packingLines: the place of its line\n    holdsHeavyBox: false, // for boxesToRepack\n  });\n\n  const open = [toBox({ name: 'load', inside: load })];\n  while (open.length > 0) {\n    const box = open[open.length - 1];\n    if (box.next < box.list.length) {\n      const inner = toBox(box.list[box.next]);\n      box.next += 1;\n      goIn(inner, open.length);\n      open.push(inner);\n      continue;\n    }\n\n    open.pop();\n    const around = open[open.length - 1];\n    comeOut(box, open.length, around);\n    if (around) {\n      around.things += box.isThing ? 1 : box.things;\n      around.entries += 1 + box.entries;\n      around.grams += box.grams;\n    }\n  }\n}\n\nfunction textOf(box) {\n  if (box.isThing) return `${box.name} ${box.grams} g`;\n  return `${box.name} [${box.list.length > 0 ? box.things : 'empty'}] ${box.grams} g`;\n}\n\nfunction packingLines(load, levels = Infinity) {\n  const lines = [];\n  walk(\n    load,\n    (box, level) => {\n      if (level > levels) return;\n      box.place = lines.length;\n      lines.push(''); // the text follows when the sums of the box are known\n    },\n    (box, level) => {\n      if (level > 0 && level <= levels) lines[box.place] = '  '.repeat(level - 1) + textOf(box);\n      if (level === levels && box.entries > 0) lines.push(`${'  '.repeat(level)}... ${box.entries} more`);\n    },\n  );\n  return lines;\n}\n\nfunction boxesToRepack(load, maxGrams) {\n  const result = [];\n  walk(\n    load,\n    () => {},\n    (box, level, around) => {\n      if (!around || box.isThing || box.grams <= maxGrams) return;\n      if (!box.holdsHeavyBox) result.push({ name: box.name, over: box.grams - maxGrams });\n      around.holdsHeavyBox = true;\n    },\n  );\n  return result;\n}\n\n// The tests take the two functions from here.\nconst theatreLoad = { packingLines, boxesToRepack };\nexport default theatreLoad;\n",
+      "nodes": [
+        {
+          "id": "d1-one-walk",
+          "title": "Write the walk only once",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "function walk(load, goIn, comeOut) {"
+          },
+          "why": "Both functions go through the load in the same way. They differ only in what they do before and after the entries of a box.",
+          "alternative": "Write one loop for each function.",
+          "tradeoff": "Each loop can then leave out what it does not need. But the part with the open boxes is the hardest one, and it would be there twice."
+        },
+        {
+          "id": "d2-load-as-box",
+          "title": "Treat the load like a box",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const open = [toBox({ name: 'load', inside: load })];"
+          },
+          "why": "The entries on level 1 then have a box around them like all others. Their sums have a place to go to, and `levels` 0 works without extra code.",
+          "alternative": "Put the entries of the load into the stack directly.",
+          "tradeoff": "That saves one object, but the code needs a question for entries that have nothing around them."
+        },
+        {
+          "id": "d3-next",
+          "title": "Remember the next entry",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "next: 0, // the entry of the list that comes next"
+          },
+          "why": "After an inner box is finished, the walk has to go on behind it. The number says where, and the list of the caller stays as it is.",
+          "alternative": "Put all entries of the box on the stack, together with a second mark for coming out.",
+          "tradeoff": "That works too. But the stack then holds two kinds of things, and the last entry of a box has to go in first."
+        },
+        {
+          "id": "d4-two-moments",
+          "title": "Separate going in from coming out",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "comeOut(box, open.length, around);"
+          },
+          "why": "The place of a line is decided when the walk goes in. The text can only be written when it comes out, because the sums are complete then.",
+          "alternative": "Go through the load twice: first for the sums, then for the lines.",
+          "tradeoff": "Each walk is simple then. But the sums have to be stored for each entry in between, for example in a `Map`."
+        },
+        {
+          "id": "d5-order",
+          "title": "Collect the boxes when the walk comes out",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "if (!box.holdsHeavyBox) result.push("
+          },
+          "why": "Only then is it known whether another box in it is too heavy. Of two boxes in the result, none stands in the other, so their order is the order of the lines.",
+          "alternative": "Collect every heavy box when the walk goes in.",
+          "tradeoff": "Its total is not known at that moment, so this needs a second walk."
+        }
+      ]
+    }
+  }
+}

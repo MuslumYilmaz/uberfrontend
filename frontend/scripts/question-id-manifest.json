@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T17:13:08.540Z",
+  "generatedAt": "2027-01-01T01:33:57.509Z",
   "entries": [
     {
       "tech": "angular",
@@ -215,6 +215,12 @@
     {
       "tech": "angular",
       "kind": "trivia",
+      "id": "angular-custom-directive",
+      "file": "angular/trivia.json"
+    },
+    {
+      "tech": "angular",
+      "kind": "trivia",
       "id": "angular-custom-two-way-binding",
       "file": "angular/trivia.json"
     },
@@ -270,6 +276,12 @@
       "tech": "angular",
       "kind": "trivia",
       "id": "angular-interpolation-vs-property-binding",
+      "file": "angular/trivia.json"
+    },
+    {
+      "tech": "angular",
+      "kind": "trivia",
+      "id": "angular-latest-features",
       "file": "angular/trivia.json"
     },
     {
@@ -366,6 +378,12 @@
       "tech": "angular",
       "kind": "trivia",
       "id": "angular-services",
+      "file": "angular/trivia.json"
+    },
+    {
+      "tech": "angular",
+      "kind": "trivia",
+      "id": "angular-signals",
       "file": "angular/trivia.json"
     },
     {
@@ -1157,6 +1175,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-deep-merge",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-delegated-events-1",
       "file": "javascript/coding.json"
     },
@@ -1481,6 +1505,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-knapsack-best-value",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-kth-largest-number-string",
       "file": "javascript/coding.json"
     },
@@ -1596,6 +1626,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-named-task-scheduler",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-nested-list-indent-and-totals",
       "file": "javascript/coding.json"
     },
     {
@@ -2597,6 +2633,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-number-literals-and-precision",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-object-create-vs-new",
       "file": "javascript/trivia.json"
     },
@@ -2706,6 +2748,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-shallow-vs-deep-copy",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-single-threaded",
       "file": "javascript/trivia.json"
     },
     {
@@ -2916,6 +2964,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "web-core-web-vitals",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-csr-vs-ssr",
       "file": "javascript/trivia.json"
     },
     {
@@ -3413,6 +3467,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-quiz-app",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-rest-and-graphql-list",
       "file": "react/coding.json"
     },
@@ -3426,6 +3486,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-role-aware-routes",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-save-every-change",
       "file": "react/coding.json"
     },
     {
@@ -3456,6 +3522,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-shuffle-and-deal-cards",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-side-menu-practice-clocks",
       "file": "react/coding.json"
     },
     {

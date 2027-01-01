@@ -39,6 +39,9 @@ import { ZSCALER_COMPANY_PREVIEW } from './zscaler-preview-content';
 import { WIX_COMPANY_PREVIEW } from './wix-preview-content';
 import { YAHOO_COMPANY_PREVIEW } from './yahoo-preview-content';
 import { POSTMAN_COMPANY_PREVIEW } from './postman-preview-content';
+import { PALO_ALTO_NETWORKS_COMPANY_PREVIEW } from './palo-alto-networks-preview-content';
+import { AUTODESK_COMPANY_PREVIEW } from './autodesk-preview-content';
+import { MORGAN_STANLEY_COMPANY_PREVIEW } from './morgan-stanley-preview-content';
 import { SPOTIFY_COMPANY_PREVIEW } from './spotify-preview-content';
 import { WAYMO_COMPANY_PREVIEW } from './waymo-preview-content';
 import { XAI_COMPANY_PREVIEW } from './xai-preview-content';
@@ -93,6 +96,9 @@ export const AUTHORED_COMPANY_PREVIEWS: Readonly<Record<string, AuthoredCompanyP
   wix: WIX_COMPANY_PREVIEW,
   yahoo: YAHOO_COMPANY_PREVIEW,
   postman: POSTMAN_COMPANY_PREVIEW,
+  'palo-alto-networks': PALO_ALTO_NETWORKS_COMPANY_PREVIEW,
+  autodesk: AUTODESK_COMPANY_PREVIEW,
+  'morgan-stanley': MORGAN_STANLEY_COMPANY_PREVIEW,
 };
 
 export type AuthoredCompanyPreviewRegistry = Readonly<Record<string, AuthoredCompanyPreview>>;

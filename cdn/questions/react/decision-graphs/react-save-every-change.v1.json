@@ -1,0 +1,133 @@
+{
+  "questionId": "react-save-every-change",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useReducer, useRef } from 'react';\nimport { saveSupply } from './server';\nimport { SupplyRow } from './SupplyRow';\nimport type { SaveState, Supply } from './types';\n\ninterface SupplyListProps {\n  /** The rows when the page opens. They are saved, and this list never changes. */\n  supplies: readonly Supply[];\n}\n\n/** One row of the page: the value that it shows, and what it says about its saving. */\ninterface Row {\n  readonly shown: Supply;\n  readonly state: SaveState;\n}\n\ntype RowEvent =\n  | { type: 'changed'; supply: Supply }\n  | { type: 'saved'; answer: Supply }\n  | { type: 'failed'; id: string };\n\nfunction rowsReducer(rows: readonly Row[], event: RowEvent): readonly Row[] {\n  const update = (id: string, change: Partial<Row>) =>\n    rows.map((row) => (row.shown.id === id ? { ...row, ...change } : row));\n\n  switch (event.type) {\n    case 'changed':\n      return update(event.supply.id, { shown: event.supply, state: 'saving' });\n    case 'saved':\n      return update(event.answer.id, { shown: event.answer, state: 'saved' });\n    case 'failed':\n      return update(event.id, { state: 'failed' });\n  }\n}\n\nconst allSaved = (supplies: readonly Supply[]): readonly Row[] => supplies.map((shown) => ({ shown, state: 'saved' }));\n\nexport function SupplyList({ supplies }: SupplyListProps) {\n  const [rows, dispatch] = useReducer(rowsReducer, supplies, allSaved);\n  /** Has an entry for each row with a request on its way: the newest value that waits, or null when nothing waits. */\n  const waiting = useRef(new Map<string, Supply | null>());\n\n  function change(supply: Supply) {\n    dispatch({ type: 'changed', supply });\n    if (waiting.current.has(supply.id)) waiting.current.set(supply.id, supply);\n    else sendUntilSaved(supply);\n  }\n\n  /** Sends the requests of one row, one after the other, until nothing waits any more or a request fails. */\n  async function sendUntilSaved(first: Supply) {\n    const { id } = first;\n    let next: Supply | null = first;\n    try {\n      while (next) {\n        waiting.current.set(id, null);\n        const answer = await saveSupply(next);\n        next = waiting.current.get(id) ?? null;\n        if (!next) dispatch({ type: 'saved', answer });\n      }\n    } catch {\n      dispatch({ type: 'failed', id });\n    }\n    waiting.current.delete(id);\n  }\n\n  const count = (state: SaveState) => rows.filter((row) => row.state === state).length;\n\n  return (\n    <>\n      <p className=\"summary\" role=\"status\">\n        Saving: {count('saving')}. Not saved: {count('failed')}.\n      </p>\n      <ul className=\"rows\">\n        {rows.map(({ shown, state }) => (\n          <SupplyRow key={shown.id} supply={shown} state={state} onChange={change} onTryAgain={() => change(shown)} />\n        ))}\n      </ul>\n    </>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-state",
+          "title": "One state with three words for each row",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 15,
+            "snippet": "interface Row {\n  readonly shown: Supply;\n  readonly state: SaveState;\n}"
+          },
+          "why": "A row is always in exactly one of three states, and the page shows a word for each of them. So the state is this word.",
+          "alternative": "Two booleans, `isSaving` and `hasFailed`.",
+          "tradeoff": "They are quick to write. But both can be true at once, and every event has to set both of them correctly."
+        },
+        {
+          "id": "n2-changed",
+          "title": "The new value and the word change in one step",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 28,
+            "snippet": "case 'changed':\n      return update(event.supply.id, { shown: event.supply, state: 'saving' });"
+          },
+          "why": "The row shows the new value before anything is sent. In the same step it says `Saving…`, so no render shows a new value beside the word `Saved`.",
+          "alternative": "Change the value now, and the word when the request goes out.",
+          "tradeoff": "Then the word follows the request exactly. But a value that waits has no request yet, and the row would say `Saved` beside it."
+        },
+        {
+          "id": "n3-failed",
+          "title": "A failure changes the word and nothing else",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 32,
+            "snippet": "case 'failed':\n      return update(event.id, { state: 'failed' });"
+          },
+          "why": "The warden has just counted, so the value on the page is the best one. The event has only the id. Nobody can put an old value back by mistake.",
+          "alternative": "Go back to the last value from the server.",
+          "tradeoff": "The page then shows only what is really saved, which suits a like or a mark. A number that somebody has counted would be lost."
+        },
+        {
+          "id": "n4-waiting",
+          "title": "One place for a value that waits, in a ref",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "const waiting = useRef(new Map<string, Supply | null>());"
+          },
+          "why": "After an answer, the function has to see what has happened in the meantime. A ref always has the newest entry. The state is different: a function sees the state of the render that it comes from.",
+          "alternative": "Keep the waiting value in the state too, and let an effect send it.",
+          "tradeoff": "Everything about a row is then in one place, and you can see it in the developer tools. But the effect is one more step between the click and the request."
+        },
+        {
+          "id": "n5-put-or-send",
+          "title": "Put the value into the queue, or send it now",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 46,
+            "snippet": "if (waiting.current.has(supply.id)) waiting.current.set(supply.id, supply);\n    else sendUntilSaved(supply);"
+          },
+          "why": "The entry in the map says that a request of this row is on its way. Then the value waits, and it takes the place of an older one. Other rows have their own entries, so they do not wait.",
+          "alternative": "Send a request for every click, and ignore all answers but the last one.",
+          "tradeoff": "The page looks right with less code. But the requests can reach the server in the wrong order, and then the server keeps an old value."
+        },
+        {
+          "id": "n6-look-again",
+          "title": "Look for a newer value after every answer",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 58,
+            "snippet": "next = waiting.current.get(id) ?? null;\n        if (!next) dispatch({ type: 'saved', answer });"
+          },
+          "why": "If a newer value waits, the loop sends it, and the page hears nothing of the old answer. If nothing waits, the row takes over what the server has saved, for example 12 in place of 14.",
+          "alternative": "Give every answer to the reducer.",
+          "tradeoff": "The page then knows sooner what the server has. But the value on the page jumps back for a moment, and the row says `Saved` too early."
+        },
+        {
+          "id": "n7-catch",
+          "title": "A failure ends the loop",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 61,
+            "snippet": "} catch {\n      dispatch({ type: 'failed', id });"
+          },
+          "why": "When there is no connection, the next request would most likely fail too. So the value that waits is not sent. It is not lost, because the row shows it.",
+          "alternative": "Send the waiting value after a failure as well.",
+          "tradeoff": "It may work when the connection was away only for a moment. But the page asks that a failure is shown and that the user decides."
+        },
+        {
+          "id": "n8-delete",
+          "title": "The row is free again in every case",
+          "anchor": {
+            "lineStart": 63,
+            "lineEnd": 63,
+            "snippet": "waiting.current.delete(id);"
+          },
+          "why": "This line stands after `try` and `catch`, so it runs after a good end and after a failure. It also throws away a value that still waits. The next click can then send a request at once.",
+          "alternative": "Write it into a `finally` block.",
+          "tradeoff": "That is safer when somebody later adds a `return` or an error in the `catch` block. Here both do the same."
+        },
+        {
+          "id": "n9-count",
+          "title": "The two numbers are counted in every render",
+          "anchor": {
+            "lineStart": 66,
+            "lineEnd": 66,
+            "snippet": "const count = (state: SaveState) => rows.filter((row) => row.state === state).length;"
+          },
+          "why": "The numbers follow from the rows, so they are always right, and they count rows and not clicks.",
+          "alternative": "A counter that goes up with each request and down with each answer.",
+          "tradeoff": "It needs no walk through the rows. But it counts requests, and one forgotten case, such as a failure, makes it wrong until the next reload."
+        },
+        {
+          "id": "n10-try-again",
+          "title": "Try again is the same change once more",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "<SupplyRow key={shown.id} supply={shown} state={state} onChange={change} onTryAgain={() => change(shown)} />"
+          },
+          "why": "`shown` is the value on the page at the click. So the second try sends the newest value and follows the same way as every other change.",
+          "alternative": "Remember the request that has failed, and send it again.",
+          "tradeoff": "This helps when a request has more than the row, such as a file. Here it could send an old value, because the user may have clicked during the failed request."
+        }
+      ]
+    }
+  }
+}

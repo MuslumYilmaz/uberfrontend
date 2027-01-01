@@ -1,0 +1,157 @@
+{
+  "questionId": "react-side-menu-practice-clocks",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState } from 'react';\nimport { clock } from './clock';\nimport { pages } from './pages';\n\n/** The menu writes the running time again after this many milliseconds. */\nconst TICK_MS = 250;\n\nexport function PracticeApp() {\n  // The id of the open page, or null for the overview.\n  const [openId, setOpenId] = useState<string | null>(null);\n  const [breakIds, setBreakIds] = useState<readonly string[]>([]);\n  // The time of each page up to the moment `since`. A page that was never open has no number yet.\n  const [saved, setSaved] = useState<Readonly<Record<string, number>>>({});\n  const [since, setSince] = useState(0);\n  // The last moment that we know. The times on the screen belong to it.\n  const [now, setNow] = useState(0);\n\n  const running = openId !== null && !breakIds.includes(openId);\n  const timeAt = (moment: number, id: string) =>\n    (saved[id] ?? 0) + (running && id === openId ? moment - since : 0);\n\n  useEffect(() => {\n    if (!running) return;\n    const timer = setInterval(() => setNow(clock.now()), TICK_MS);\n    return () => clearInterval(timer);\n  }, [running]);\n\n  const heading = useRef<HTMLHeadingElement>(null);\n  const shownId = useRef(openId);\n  useEffect(() => {\n    if (shownId.current === openId) return;\n    shownId.current = openId;\n    heading.current?.focus();\n  }, [openId]);\n\n  /** Saves the time of the open page. If its clock runs on, it counts from this moment. */\n  function save() {\n    const moment = clock.now();\n    if (openId !== null) setSaved({ ...saved, [openId]: timeAt(moment, openId) });\n    setSince(moment);\n    setNow(moment);\n  }\n\n  function open(id: string | null) {\n    if (id === openId) return;\n    save();\n    setOpenId(id);\n  }\n\n  function startOrEndBreak(id: string) {\n    save();\n    setBreakIds(running ? [...breakIds, id] : breakIds.filter((other) => other !== id));\n  }\n\n  const page = pages.find(({ id }) => id === openId);\n  const entry = (id: string | null, name: string) => (\n    <button type=\"button\" aria-current={id === openId ? 'page' : undefined} onClick={() => open(id)}>\n      {name}\n    </button>\n  );\n\n  return (\n    <div className=\"practice\">\n      <nav aria-label=\"Practice\">\n        <ul>\n          <li>{entry(null, 'Overview')}</li>\n          {pages.map(({ id, name }) => (\n            <li key={id}>\n              {entry(id, name)} <span className=\"time\">{formatTime(timeAt(now, id))}</span>\n            </li>\n          ))}\n        </ul>\n      </nav>\n      {/* With this key, each page has a new heading. It takes the focus even if the old one still has it. */}\n      <main key={openId ?? 'overview'}>\n        <h1 ref={heading} tabIndex={-1}>\n          {page ? page.name : 'Overview'}\n        </h1>\n        {page ? (\n          <>\n            <ul className=\"tasks\">\n              {page.tasks.map((task) => (\n                <li key={task}>{task}</li>\n              ))}\n            </ul>\n            <button type=\"button\" onClick={() => startOrEndBreak(page.id)}>\n              {running ? 'Break' : 'Go on'}\n            </button>\n          </>\n        ) : (\n          <>\n            <table className=\"times\">\n              <thead>\n                <tr>\n                  <th scope=\"col\">Page</th>\n                  <th scope=\"col\">Time</th>\n                </tr>\n              </thead>\n              <tbody>\n                {pages.map(({ id, name }) => (\n                  <tr key={id}>\n                    <th scope=\"row\">{name}</th>\n                    <td>{formatTime(timeAt(now, id))}</td>\n                  </tr>\n                ))}\n              </tbody>\n            </table>\n            <p>\n              All together: <span className=\"sum\">{formatTime(pages.reduce((sum, { id }) => sum + timeAt(now, id), 0))}</span>\n            </p>\n          </>\n        )}\n      </main>\n    </div>\n  );\n}\n\n/** Returns minutes and seconds, such as 1:05 for 65,900 milliseconds. What is left over is cut off. */\nfunction formatTime(milliseconds: number): string {\n  const seconds = Math.floor(milliseconds / 1000);\n  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-open-id",
+          "title": "One id says which page is open",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "const [openId, setOpenId] = useState<string | null>(null);"
+          },
+          "why": "The heading, the content, `aria-current` and the clock all follow from this value. So two of them can never disagree. `null` is the overview, which is no practice page and has no clock.",
+          "alternative": "Store the whole page object.",
+          "tradeoff": "The code needs no `find` then. But the state has a copy of data that could change later."
+        },
+        {
+          "id": "n2-breaks",
+          "title": "The breaks live in the app",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "const [breakIds, setBreakIds] = useState<readonly string[]>([]);"
+          },
+          "why": "A break has to be there when the page comes back. In the page itself, it would be gone with the page. A list of ids keeps the breaks of the pages apart.",
+          "alternative": "A state `onBreak` in the component of the page.",
+          "tradeoff": "This is shorter, and good for things that may be forgotten, such as an open help box. Here it breaks a rule."
+        },
+        {
+          "id": "n3-saved",
+          "title": "Saved times, and the moment they belong to",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 14,
+            "snippet": "const [saved, setSaved] = useState<Readonly<Record<string, number>>>({});\n  const [since, setSince] = useState(0);"
+          },
+          "why": "Both change only with a click. Between two clicks, the running time is `saved` plus the time since `since`. This is right after a late tick and also after a long sleep.",
+          "alternative": "Add a piece to the state with every tick.",
+          "tradeoff": "The render has nothing to work out then. But the last piece between a tick and a click needs its own code. The second way on this page does it like this."
+        },
+        {
+          "id": "n4-running",
+          "title": "Whether a clock runs is no state",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "const running = openId !== null && !breakIds.includes(openId);"
+          },
+          "why": "The open page and the breaks already say it. A state `running` would have to change with both of them, and one forgotten place lets a clock run in the overview.",
+          "alternative": "A state `running` that every handler sets.",
+          "tradeoff": "It is easy to read in the handlers. But opening a page must then ask for its break, too."
+        },
+        {
+          "id": "n5-time-at",
+          "title": "One function for the time of a page",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 20,
+            "snippet": "const timeAt = (moment: number, id: string) =>\n    (saved[id] ?? 0) + (running && id === openId ? moment - since : 0);"
+          },
+          "why": "The menu, the table, the sum and `save` use it. It takes the moment, so the same function works for the last tick and for a click.",
+          "alternative": "Read the clock inside of the function.",
+          "tradeoff": "Then the moment is not needed as a state. But a render that reads a clock gives another result each time, and React expects the same result for the same state."
+        },
+        {
+          "id": "n6-effect",
+          "title": "The effect starts and stops the timer",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 25,
+            "snippet": "if (!running) return;\n    const timer = setInterval(() => setNow(clock.now()), TICK_MS);\n    return () => clearInterval(timer);"
+          },
+          "why": "The effect depends only on `running`. A break, the overview and the end of the app all call the cleanup. Two quick clicks on an entry cannot make two intervals.",
+          "alternative": "Start and stop the interval in the handlers, with its id in a ref.",
+          "tradeoff": "You see in each handler what happens. But every handler has to think of the timer, and the end of the app needs an effect in any case."
+        },
+        {
+          "id": "n7-focus",
+          "title": "The focus moves only when the page has changed",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 33,
+            "snippet": "if (shownId.current === openId) return;\n    shownId.current = openId;\n    heading.current?.focus();"
+          },
+          "why": "At the start, both ids are the same, so the focus stays where it is. After a click, React has put the new page into the HTML before the effect runs, so the new heading is there.",
+          "alternative": "Call `focus()` in the handler, after `flushSync`.",
+          "tradeoff": "It is clear which click moves the focus. But `flushSync` makes React draw at once, and the React documentation calls it a last resort."
+        },
+        {
+          "id": "n8-save",
+          "title": "One moment ends a piece and begins the next",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 41,
+            "snippet": "const moment = clock.now();\n    if (openId !== null) setSaved({ ...saved, [openId]: timeAt(moment, openId) });\n    setSince(moment);\n    setNow(moment);"
+          },
+          "why": "The clock is read once. The old page gets everything up to this moment, and the new page counts from it. `now` moves, too. Without this, the next render would work with a `now` before `since`. The new page could even show a negative time.",
+          "alternative": "Read the clock again when the next page starts.",
+          "tradeoff": "The difference is usually less than a millisecond. But two readings are two chances for a mistake, and tests with a fake clock do not show it."
+        },
+        {
+          "id": "n9-same-page",
+          "title": "The open page is not opened again",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "if (id === openId) return;"
+          },
+          "why": "In this solution, a second click would do no harm: `save` keeps the time, and `openId` stays the same. The line says the rule in words, and it still holds when `open` does more one day.",
+          "alternative": "Disable the button of the open page.",
+          "tradeoff": "Then nobody can click on it. But a disabled button cannot take the focus, and a person with a keyboard does not find the place where they are."
+        },
+        {
+          "id": "n10-entry",
+          "title": "Buttons with aria-current",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "<button type=\"button\" aria-current={id === openId ? 'page' : undefined} onClick={() => open(id)}>"
+          },
+          "why": "`aria-current=\"page\"` says in the menu which page is open, and the styles use the same attribute. A class alone says nothing to a screen reader. `undefined` leaves the attribute out.",
+          "alternative": "The roles `tablist` and `tab`.",
+          "tradeoff": "Tabs are a good fit for parts of one page. But their pattern also asks for the arrow keys and for `aria-selected`, and this menu does not promise that."
+        },
+        {
+          "id": "n11-heading",
+          "title": "A key for each page",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "<main key={openId ?? 'overview'}>"
+          },
+          "why": "With another key, React removes the old elements and makes new ones. So each page has a heading of its own. Some tools click without moving the focus. Without the key, the old heading could still have the focus, and `focus()` on it would do nothing.",
+          "alternative": "Leave the key out. React then keeps the heading and changes only its text.",
+          "tradeoff": "This is less work for the browser, and it is enough when a click or the Enter key first moves the focus to the menu button."
+        },
+        {
+          "id": "n12-sum",
+          "title": "Add first, and cut later",
+          "anchor": {
+            "lineStart": 109,
+            "lineEnd": 109,
+            "snippet": "All together: <span className=\"sum\">{formatTime(pages.reduce((sum, { id }) => sum + timeAt(now, id), 0))}</span>"
+          },
+          "why": "The sum adds milliseconds, and `formatTime` cuts the result once. So the sum can be one or two seconds more than the shown times together, and this is right.",
+          "alternative": "Cut each time to whole seconds, and add these.",
+          "tradeoff": "The numbers on the page always fit together then. But up to three seconds of practice are missing. The page asks for the exact sum."
+        }
+      ]
+    }
+  }
+}

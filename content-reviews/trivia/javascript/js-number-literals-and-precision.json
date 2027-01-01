@@ -1,0 +1,167 @@
+{
+  "contentId": "js-number-literals-and-precision",
+  "tech": "javascript",
+  "query": "why is 0.1 + 0.2 not 0.3 javascript interview question",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: Number",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number",
+      "category": "canonical_docs",
+      "selectionReason": "The reference that most answers rest on. The pages on Number.EPSILON, on toFixed, on JSON.parse and on the leading zero were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The reference is exact and complete. It answers the usual next questions, on EPSILON, on the safe limit and on the zero in front, so followUpConfusion stays a tie. The page on JSON.parse even shows how to keep the digits of a large number. But this is the only case from daily work in the excerpts, and none of them goes from a wrong total to a repaired one. Our page follows one cash box from the wrong total to cents, then to a discount that three ways of rounding do not agree on, and it has article numbers and long ids as further cases.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "On Mondays, children pay 15 percent less.",
+          "Article numbers, postal codes and phone numbers are text, also in a database."
+        ],
+        "actionableExamples": [
+          "The page says that the cash box is wrong, but not one cent is missing.",
+          "Three ways to round to two decimals, in Chromium 159 and Node.js 22.",
+          "With the same sales in the order 2.3, 4.6, 4.6, 2.3, the total is 13.8."
+        ]
+      },
+      "theirStrengths": [
+        "Explains the format with 64 bits and the safe range exactly.",
+        "Says that Number.EPSILON fits only for values near 1.",
+        "Has a page of its own for the error about a leading zero, with the repair 0o."
+      ],
+      "theirGaps": [
+        "The reader has to put the answer together from several pages.",
+        "In the excerpts, no total of money is followed from the error to the repair.",
+        "In the excerpts, toFixed, Math.round and Intl.NumberFormat are not compared on one value."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names large whole numbers in JSON and shows a reviver that keeps their text."
+        ],
+        "actionableExamples": [
+          "Short lines for each method and constant. No longer case could be seen."
+        ],
+        "followUpConfusion": [
+          "Warns that EPSILON is the wrong tolerance for larger values, and that 2^53 can be stored but is not safe."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the page on JSON.parse once it can be reached, and compare its table of browsers with the three versions on our page."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: What are the various data types in JavaScript?",
+      "url": "https://www.greatfrontend.com/questions/quiz/what-are-the-various-data-types-in-javascript",
+      "category": "interview_prep",
+      "selectionReason": "Two searches limited to the site found no page of its own on this question. This answer and the long list of interview questions on the site's blog come closest. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The answer names the sum of 0.1 and 0.2, the safe limit, BigInt and a check with Number.EPSILON, all in a few lines of an answer on types. This is good for a quick look, and it covers the usual next question, so followUpConfusion stays a tie. In the excerpts there is no case with money or ids, and no line on a zero in front of a number. Our page has both cases with code, and it goes through a long number in three steps.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Many databases use whole numbers of 64 bits as ids.",
+          "**The repair: count in cents.** Whole numbers of this size are exact."
+        ],
+        "actionableExamples": [
+          "Go through it in three steps:",
+          "So a normal script reads it in base 8."
+        ]
+      },
+      "theirStrengths": [
+        "Short enough to be learned as an answer.",
+        "Puts the number type next to BigInt and the other types.",
+        "Says that BigInt and number cannot be mixed in a calculation."
+      ],
+      "theirGaps": [
+        "Takes Number.EPSILON as the tolerance without a limit, in what could be read.",
+        "No example with money or with ids from a server could be seen.",
+        "A number with a zero in front does not come up in the excerpts."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of whole numbers above the safe limit in general. No project is described."
+        ],
+        "actionableExamples": [
+          "One line each for the sum, the check and a BigInt. No longer case could be seen."
+        ],
+        "followUpConfusion": [
+          "Answers what to do when two results should be equal, and when to take BigInt."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the answer once it can be reached, and check whether it says where Number.EPSILON stops working."
+        ]
+      }
+    },
+    {
+      "label": "GeeksforGeeks: JavaScript Numbers",
+      "url": "https://www.geeksforgeeks.org/javascript/javascript-numbers/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site on the same subject. It was opened and read in full on 2026-12-31. The date on it is 3 July 2026. Two shorter pages of the site on the largest safe number were read as well.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page goes quickly through the format, the four ways to write a number, NaN and the conversion of text. It is easy to look up. For a wrong sum it offers to multiply and divide by 10, which hides the error for that example and gives no rule. It says that a zero in front means base 8, but shows only the form with 0o, and it does not say what happens with an 8 or a 9, in strict mode, with money or with ids. Our page answers these points and shows the result of a run for each.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "So a click can open the wrong ticket.",
+          "Article numbers, postal codes and phone numbers are text, also in a database."
+        ],
+        "actionableExamples": [
+          "The answers, from Chromium 159 and Node.js 22.",
+          "This bug comes and goes."
+        ],
+        "followUpConfusion": [
+          "0.1 and 0.2 are stored a little too high, and 0.3 a little too low.",
+          "9 is no digit of base 8, so this is read in base 10"
+        ]
+      },
+      "theirStrengths": [
+        "Shows which bits hold the sign, the size and the digits.",
+        "Has a short example for each of the four ways to write a number.",
+        "Explains NaN and Infinity on the same page."
+      ],
+      "theirGaps": [
+        "Gives a trick with 10 instead of a rule for sums.",
+        "Does not say what strict mode does with a zero in front.",
+        "Does not say how to compare two results."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "None. The numbers in the examples have no meaning."
+        ],
+        "actionableExamples": [
+          "Single lines with their output, among them one sum of two decimals that goes wrong."
+        ],
+        "followUpConfusion": [
+          "Says that whole numbers are exact up to 15 digits, but not what happens to an id that is longer."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

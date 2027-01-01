@@ -1540,8 +1540,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 785,
-  "premiumPracticeCount": 314,
+  "totalQuestions": 798,
+  "premiumPracticeCount": 316,
   "companyCounts": {
     "agoda": {
       "all": 14,
@@ -1589,6 +1589,13 @@ export const SHOWCASE_STATS = {
       "all": 47,
       "coding": 29,
       "trivia": 18,
+      "system": 0,
+      "debug": 0
+    },
+    "autodesk": {
+      "all": 30,
+      "coding": 15,
+      "trivia": 15,
       "system": 0,
       "debug": 0
     },
@@ -1767,6 +1774,13 @@ export const SHOWCASE_STATS = {
       "system": 0,
       "debug": 0
     },
+    "morgan-stanley": {
+      "all": 38,
+      "coding": 19,
+      "trivia": 19,
+      "system": 0,
+      "debug": 0
+    },
     "netflix": {
       "all": 15,
       "coding": 9,
@@ -1792,6 +1806,13 @@ export const SHOWCASE_STATS = {
       "all": 11,
       "coding": 5,
       "trivia": 5,
+      "system": 1,
+      "debug": 0
+    },
+    "palo-alto-networks": {
+      "all": 23,
+      "coding": 10,
+      "trivia": 12,
       "system": 1,
       "debug": 0
     },

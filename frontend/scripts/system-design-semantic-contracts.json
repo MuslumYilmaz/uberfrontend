@@ -4026,6 +4026,271 @@
           ]
         }
       ]
+    },
+    "search-and-filters-large-table": {
+      "assertions": [
+        {
+          "id": "one-query",
+          "target": "visible",
+          "require": [
+            "at most one condition for each filter",
+            "The page, the address and each request use this query",
+            "is a black box behind its contract"
+          ]
+        },
+        {
+          "id": "ids-not-names",
+          "target": "visible",
+          "require": [
+            "by id, because names change"
+          ]
+        },
+        {
+          "id": "half-a-list-lies",
+          "target": "visible",
+          "require": [
+            "filter rows itself only when all of them are here",
+            "would show the user 46 rows, but the service knows 96",
+            "the change can only take rows away, and the row alone can decide"
+          ]
+        },
+        {
+          "id": "part-joins-its-list",
+          "target": "visible",
+          "require": [
+            "asked for this query and for the cursor that is next there",
+            "after A, B and A again, even if list A was dropped and built anew"
+          ]
+        },
+        {
+          "id": "writing-fires-no-event",
+          "target": "visible",
+          "require": [
+            "writing alone fires no event"
+          ]
+        },
+        {
+          "id": "lists-of-history-entries",
+          "target": "visible",
+          "require": [
+            "The lists of the last five history entries stay, for five minutes after she leaves them"
+          ]
+        },
+        {
+          "id": "gray-until-new-rows",
+          "target": "visible",
+          "require": [
+            "stay, gray and inactive, until the first new ones are here",
+            "in place of 414",
+            "they are not the result of B"
+          ]
+        },
+        {
+          "id": "back-from-memory",
+          "target": "visible",
+          "require": [
+            "List A comes from memory without a request",
+            "with the same cursor"
+          ]
+        },
+        {
+          "id": "waiting-letters",
+          "target": "visible",
+          "require": [
+            "a click takes the waiting letters along, and Back drops them"
+          ]
+        },
+        {
+          "id": "one-visit-one-entry",
+          "target": "visible",
+          "require": [
+            "One visit to a filter",
+            "later ones replace it, letters in the search field too",
+            "Back or closing ends the visit"
+          ]
+        },
+        {
+          "id": "long-address",
+          "target": "visible",
+          "require": [
+            "Over 2,000 characters",
+            "the service keeps the query under it for good",
+            "A key the service does not know"
+          ]
+        },
+        {
+          "id": "counts-leave-out-own-filter",
+          "target": "visible",
+          "require": [
+            "the maker filter itself is left out",
+            "Adler still shows 318",
+            "Counts are exact up to 10,000",
+            "the old numbers disappear until the new ones are here"
+          ]
+        },
+        {
+          "id": "large-dropdown",
+          "target": "visible",
+          "require": [
+            "From two letters on",
+            "the first 50 that fit",
+            "exact ones first",
+            "A reply for other letters is thrown away",
+            "Kept as a rule with exceptions",
+            "too few to need a window"
+          ]
+        },
+        {
+          "id": "names-for-ids",
+          "target": "visible",
+          "require": [
+            "One request for each filter gets the names"
+          ]
+        },
+        {
+          "id": "merged-maker",
+          "target": "visible",
+          "require": [
+            "Merged: puts the new id in"
+          ]
+        },
+        {
+          "id": "pasted-list",
+          "target": "visible",
+          "require": [
+            "Read in the paste event",
+            "197 found, 3 unknown"
+          ]
+        },
+        {
+          "id": "combobox",
+          "target": "visible",
+          "require": [
+            "The field is a combobox",
+            "the focus stays in the field",
+            "Escape or Done closes it",
+            "Adler chosen, 2 makers",
+            "or -1 if it is not exact"
+          ]
+        },
+        {
+          "id": "empty-result",
+          "target": "visible",
+          "require": [
+            "the total without each condition and without the words",
+            "no single filter is the reason"
+          ]
+        },
+        {
+          "id": "no-silent-growth",
+          "target": "visible",
+          "require": [
+            "the result would grow unnoticed",
+            "Asks for no rows until she decides"
+          ]
+        },
+        {
+          "id": "apply-at-once",
+          "target": "visible",
+          "require": [
+            "Three changes cost 6 requests in place of 4",
+            "waits for a pause of 300 milliseconds"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "Condition",
+          "requiredLiterals": [
+            "any-of",
+            "made",
+            "between",
+            "number"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "Query",
+          "requiredMembers": [
+            "words",
+            "conditions",
+            "sort"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "RowList",
+          "requiredMembers": [
+            "rows",
+            "next",
+            "total",
+            "request",
+            "leftAt"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "RowList",
+          "requiredLiterals": [
+            "start",
+            "end",
+            "failed"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "PageState",
+          "requiredMembers": [
+            "query",
+            "topRow",
+            "lists",
+            "shown",
+            "chosen",
+            "removed"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "Option",
+          "requiredMembers": [
+            "note",
+            "count"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "OptionsRequest",
+          "requiredMembers": [
+            "letters",
+            "below",
+            "query"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "NameReply",
+          "requiredLiterals": [
+            "known",
+            "merged",
+            "gone"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "ObjectService",
+          "requiredMembers": [
+            "rows",
+            "total",
+            "without",
+            "options",
+            "names",
+            "unknownNumbers",
+            "keepQuery",
+            "readQuery"
+          ]
+        }
+      ]
     }
   }
 }

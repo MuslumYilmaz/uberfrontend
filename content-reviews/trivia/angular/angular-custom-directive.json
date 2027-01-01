@@ -1,0 +1,165 @@
+{
+  "contentId": "angular-custom-directive",
+  "tech": "angular",
+  "query": "angular custom directive attribute structural example interview question",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "Angular docs: Structural directives",
+      "url": "https://angular.dev/guide/directives/structural-directives",
+      "category": "canonical_docs",
+      "selectionReason": "The official guide for the harder half of the question. The neighbouring guides on attribute directives, host elements and host directives were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The guide is complete: it has a full directive with a typed context, the grammar of the short form and both guards, so actionableExamples stays a tie. In the excerpts, no user is on the page: they do not show what happens to a form when the block is built again. Our page follows one order page through three broken versions. It also puts the messages for a missing import, star or word side by side, and says how a form learns of a changed value.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The same form with 29 minutes, the cursor is still in the field",
+          "A new form. The cursor is gone, and the next digit is lost"
+        ],
+        "followUpConfusion": [
+          "Nothing at all. `appBagSize=\"15\"` is then a normal HTML attribute, and 40 stays 40",
+          "Without the last line of `fillUp`, the field showed 45"
+        ]
+      },
+      "theirStrengths": [
+        "Written by the people who make Angular, and kept up to date with each version.",
+        "Shows a directive that gets its data itself and hands it to the template with a type.",
+        "Has the full grammar of the short form."
+      ],
+      "theirGaps": [
+        "The excerpts do not say what a user loses when the block is built again on each change.",
+        "In the excerpts, the messages for a missing import or a missing star are not on this page.",
+        "Attribute directives and forms are in other guides."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The example loads data and passes it to the template. No page with a form around it could be seen."
+        ],
+        "actionableExamples": [
+          "A complete directive with inject, an input for the source of the data, a context with $implicit and a guard."
+        ],
+        "followUpConfusion": [
+          "Explains that the body of the guard is not used at runtime. The limit of one star for each element is named on the page of NgFor."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add an example that loads its data itself, as the guide does, if a reader asks for a directive with a request."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Angular interview questions for experienced developers",
+      "url": "https://www.greatfrontend.com/blog/angular-experienced-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "One of its questions is this one: write a custom structural directive. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The answer is short, is written for Angular 22 and names the main trap: without a flag, each change adds one more copy of the view. It also says that ngIf and ngFor are deprecated. So followUpConfusion stays a tie. The example is an appUnless with an input setter, and it is one of 47 questions, so there is little room. Our page has both kinds of directives in one order page, an else template, a value for the template, the part with the form and a test that finds the trap.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A shop sells firewood in bags of 15 kg.",
+          "so the server has to check the amount, and the time too."
+        ],
+        "actionableExamples": [
+          "The line with `toBe(block)` fails when the directive builds a new block every minute.",
+          "Then we tried two small changes in the effect"
+        ]
+      },
+      "theirStrengths": [
+        "Short enough to be learned as an answer.",
+        "Says what an interviewer looks for in the code.",
+        "Covers many other Angular questions on the same page."
+      ],
+      "theirGaps": [
+        "The excerpts show no else template and no value that the directive gives to the template.",
+        "The excerpts do not show an attribute directive that changes a form field.",
+        "No test of the directive in the excerpts."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The example is the opposite of ngIf. No product or page around it could be seen."
+        ],
+        "actionableExamples": [
+          "One directive with TemplateRef, ViewContainerRef and the flag hasView."
+        ],
+        "followUpConfusion": [
+          "Names the copy of the view as the thing to watch for, and says that the old built-in directives are deprecated."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the page once it can be reached, and compare its advanced questions with our follow-ups."
+        ]
+      }
+    },
+    {
+      "label": "GeeksforGeeks: What is a custom directive in Angular?",
+      "url": "https://www.geeksforgeeks.org/?p=1200440",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site for the same words. It was opened on 2026-12-31 with a tool that gives back a summary and the code, not the full text. The address is the short one that the search gave. The date on it is March 2024.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page says what custom directives are good for and then builds one attribute directive that sets a background color through ElementRef in ngOnInit. A beginner can follow each step. It names structural changes as a use, but shows no structural directive, and it has no event, no form and no mistakes. Our page covers these points with code that was run.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "If the component already knows the answer, write `@if (left() > 0)` and `@else`."
+        ],
+        "actionableExamples": [
+          "Without the last line of `fillUp`, the field showed 45",
+          "These two pieces do the same:"
+        ],
+        "followUpConfusion": [
+          "The Angular documentation says to always prefer `host`.",
+          "`[hidden]` is weak: with the class rule `display: flex`, the element stayed visible."
+        ]
+      },
+      "theirStrengths": [
+        "Starts with the installation, so a beginner can follow it.",
+        "Lists what custom directives are used for.",
+        "Shows the full files of a small app."
+      ],
+      "theirGaps": [
+        "No structural directive, although the text names structural changes.",
+        "Sets the style through ElementRef and does not mention host.",
+        "The color is set once, so a later change of the input does nothing."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists styling, form inputs, validation and other libraries as uses, without an example for them."
+        ],
+        "actionableExamples": [
+          "One highlight directive with an input for the color, on a long paragraph of text."
+        ],
+        "followUpConfusion": [
+          "Stops after the first example. The star, hiding and forms do not appear."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

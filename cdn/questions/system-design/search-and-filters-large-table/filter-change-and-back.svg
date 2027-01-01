@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="sfl-time-title sfl-time-desc">
+  <title id="sfl-time-title">One maker less, then Back: the first seven seconds</title>
+  <desc id="sfl-time-desc">A table with five moments and five lanes. The address says A with Weber and Adler, from 0.4 seconds B with Weber only, and from 6.0 seconds A again. The table shows 200 of 414 rows with row 143 on top, then the same 200 rows, gray and inactive, with the word Searching in place of the total, at 1.0 seconds the 96 rows of B, at 6.0 seconds the 200 rows of A again with row 143 on top, and at 6.6 seconds 300 of 414. List A stays in memory with 200 rows and the cursor c_8f3 until part 3 comes. List B starts empty and has 96 rows from 1.0 seconds on. The requests are part 3 of A, which is aborted, then the rows and the total of B, and after Back part 3 of A with the same cursor.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="46" font-size="24" font-weight="700" fill="#172033">One maker less, then Back</text>
+    <text x="182" y="84" font-size="17" font-weight="700" fill="#46536b">0.0 s</text>
+    <text x="182" y="106" font-size="16" fill="#46536b">part 3 asked for</text>
+    <text x="333" y="84" font-size="17" font-weight="700" fill="#46536b">0.4 s</text>
+    <text x="333" y="106" font-size="16" fill="#46536b">Adler removed</text>
+    <text x="484" y="84" font-size="17" font-weight="700" fill="#46536b">1.0 s</text>
+    <text x="484" y="106" font-size="16" fill="#46536b">rows of B</text>
+    <text x="635" y="84" font-size="17" font-weight="700" fill="#46536b">6.0 s</text>
+    <text x="635" y="106" font-size="16" fill="#46536b">Back</text>
+    <text x="786" y="84" font-size="17" font-weight="700" fill="#46536b">6.6 s</text>
+    <text x="786" y="106" font-size="16" fill="#46536b">part 3 is here</text>
+  </g>
+  <g stroke="#9aa7bc" stroke-width="1.5" stroke-dasharray="4 6" fill="none">
+    <path d="M175 68V456"/>
+    <path d="M326 68V456"/>
+    <path d="M477 68V456"/>
+    <path d="M628 68V456"/>
+    <path d="M779 68V456"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="150" font-size="18" font-weight="700" fill="#172033">Address</text>
+    <text x="28" y="172" font-size="16" fill="#46536b">the query</text>
+    <rect x="178" y="124" width="145" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="188" y="149" font-size="16" font-weight="700" fill="#2448b8">A</text>
+    <text x="188" y="170" font-size="16" font-weight="700" fill="#2448b8">Weber, Adler</text>
+    <rect x="329" y="124" width="296" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="339" y="149" font-size="16" font-weight="700" fill="#2448b8">B</text>
+    <text x="339" y="170" font-size="16" font-weight="700" fill="#2448b8">Weber, a new history entry</text>
+    <rect x="631" y="124" width="296" height="58" rx="10" fill="#ecf1fe" stroke="#315ee8" stroke-width="2"/>
+    <text x="641" y="149" font-size="16" font-weight="700" fill="#2448b8">A</text>
+    <text x="641" y="170" font-size="16" font-weight="700" fill="#2448b8">Weber, Adler, the old entry</text>
+    <text x="28" y="218" font-size="18" font-weight="700" fill="#172033">Table</text>
+    <text x="28" y="240" font-size="16" fill="#46536b">on the screen</text>
+    <rect x="178" y="192" width="145" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="188" y="217" font-size="16" font-weight="700" fill="#1f7a4a">200 of 414</text>
+    <text x="188" y="238" font-size="16" font-weight="700" fill="#1f7a4a">row 143 on top</text>
+    <rect x="329" y="192" width="145" height="58" rx="10" fill="#eef2f9" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="339" y="217" font-size="16" font-weight="700" fill="#46536b">200 gray rows</text>
+    <text x="339" y="238" font-size="16" font-weight="700" fill="#46536b">"Searching"</text>
+    <rect x="480" y="192" width="145" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="490" y="217" font-size="16" font-weight="700" fill="#1f7a4a">96 rows</text>
+    <text x="490" y="238" font-size="16" font-weight="700" fill="#1f7a4a">all of B</text>
+    <rect x="631" y="192" width="145" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="641" y="217" font-size="16" font-weight="700" fill="#1f7a4a">200 of 414</text>
+    <text x="641" y="238" font-size="16" font-weight="700" fill="#1f7a4a">row 143 on top</text>
+    <rect x="782" y="192" width="145" height="58" rx="10" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="792" y="217" font-size="16" font-weight="700" fill="#1f7a4a">300 of 414</text>
+    <text x="792" y="238" font-size="16" font-weight="700" fill="#1f7a4a">row 143 on top</text>
+    <text x="28" y="286" font-size="18" font-weight="700" fill="#172033">List A</text>
+    <text x="28" y="308" font-size="16" fill="#46536b">in memory</text>
+    <rect x="178" y="260" width="598" height="58" rx="10" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="188" y="285" font-size="16" font-weight="700" fill="#6b41b0">200 rows, next: c_8f3</text>
+    <text x="188" y="306" font-size="16" font-weight="700" fill="#6b41b0">waits while B is on the screen</text>
+    <rect x="782" y="260" width="145" height="58" rx="10" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="792" y="285" font-size="16" font-weight="700" fill="#6b41b0">300 rows</text>
+    <text x="792" y="306" font-size="16" font-weight="700" fill="#6b41b0">next: c_d41</text>
+    <text x="28" y="354" font-size="18" font-weight="700" fill="#172033">List B</text>
+    <text x="28" y="376" font-size="16" fill="#46536b">in memory</text>
+    <rect x="329" y="328" width="145" height="58" rx="10" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="339" y="353" font-size="16" font-weight="700" fill="#6b41b0">no rows</text>
+    <text x="339" y="374" font-size="16" font-weight="700" fill="#6b41b0">next: start</text>
+    <rect x="480" y="328" width="447" height="58" rx="10" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="490" y="353" font-size="16" font-weight="700" fill="#6b41b0">96 rows, next: end</text>
+    <text x="490" y="374" font-size="16" font-weight="700" fill="#6b41b0">waits after Back</text>
+    <text x="28" y="422" font-size="18" font-weight="700" fill="#172033">Requests</text>
+    <text x="28" y="444" font-size="16" fill="#46536b">on the line</text>
+    <rect x="178" y="396" width="145" height="58" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="188" y="421" font-size="16" font-weight="700" fill="#a3370a">part 3 of A</text>
+    <text x="188" y="442" font-size="16" font-weight="700" fill="#a3370a">soon aborted</text>
+    <rect x="329" y="396" width="145" height="58" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="339" y="421" font-size="16" font-weight="700" fill="#a3370a">rows of B</text>
+    <text x="339" y="442" font-size="16" font-weight="700" fill="#a3370a">total of B</text>
+    <rect x="480" y="396" width="145" height="58" rx="10" fill="#eef2f9" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="490" y="431" font-size="16" font-weight="700" fill="#46536b">none</text>
+    <rect x="631" y="396" width="145" height="58" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="641" y="421" font-size="16" font-weight="700" fill="#a3370a">part 3 of A</text>
+    <text x="641" y="442" font-size="16" font-weight="700" fill="#a3370a">the same cursor</text>
+    <rect x="782" y="396" width="145" height="58" rx="10" fill="#eef2f9" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="792" y="431" font-size="16" font-weight="700" fill="#46536b">none</text>
+    <rect x="28" y="474" width="904" height="46" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="44" y="503" font-size="17" font-weight="700" fill="#172033">A late part 3 can do no harm: it joins list A only while c_8f3 is next there.</text>
+  </g>
+</svg>

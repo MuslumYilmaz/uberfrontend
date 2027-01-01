@@ -1,0 +1,58 @@
+{
+  "id": "js-nested-list-indent-and-totals",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "4a6c952d18db449bdde3d0b0b63fe54bfff5f9048551f8fce2152f7a92ef0f23",
+  "pageHash": "ce7d7048103ab974b5b39f9a114fe00a79a4522904be957bf561a0ff19af0f5b",
+  "checksHash": "41069ba0bf45e3b9f9afe2dcf4504fca1d29ee35e02728e92f527907d2bd29c6",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 14,
+      "passedAllChecks": 14
+    },
+    "A4": {
+      "count": 12,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "Speed is a rule of the task, so the large loads need the real clock. All right solutions of the reviews run the 42 tests together in about half a second, while the page allows one second for a single call. Only a solution that waits on purpose comes near the limit for a whole test. Not checked, and left like this: a name with spaces at its ends in boxesToRepack (the lines check such names), result objects that are used again for another limit, and a list of more than 50,000 heavy boxes.",
+    "A4": "Speed is a rule of the task, so the large loads need the real clock. All right solutions of the reviews run the 42 tests together in about half a second, while the page allows one second for a single call. Only a solution that waits on purpose comes near the limit for a whole test. Not checked, and left like this: a name with spaces at its ends in boxesToRepack (the lines check such names), result objects that are used again for another limit, and a list of more than 50,000 heavy boxes.",
+    "B4": "Speed is a rule of the task, so the large loads need the real clock. All right solutions of the reviews run the 42 tests together in about half a second, while the page allows one second for a single call. Only a solution that waits on purpose comes near the limit for a whole test. Not checked, and left like this: a name with spaces at its ends in boxesToRepack (the lines check such names), result objects that are used again for another limit, and a list of more than 50,000 heavy boxes.",
+    "C3": "Speed is a rule of the task, so the large loads need the real clock. All right solutions of the reviews run the 42 tests together in about half a second, while the page allows one second for a single call. Only a solution that waits on purpose comes near the limit for a whole test. Not checked, and left like this: a name with spaces at its ends in boxesToRepack (the lines check such names), result objects that are used again for another limit, and a list of more than 50,000 heavy boxes."
+  }
+}

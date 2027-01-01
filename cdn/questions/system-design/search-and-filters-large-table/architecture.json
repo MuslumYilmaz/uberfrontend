@@ -1,0 +1,48 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "The address leads, and every list belongs to one query",
+      "editorialRole": "canonical-model",
+      "text": "A click writes a new query into the address and calls show(query); writing alone fires no event. Back, a link and a saved search call it, too. It aborts the requests of other queries and takes the list of this query from memory or starts an empty one. Then it asks for missing rows and the total. A part joins a list only if it was asked for this query and for the cursor that is next there. That also holds after A, B and A again, even if list A was dropped and built anew. The lists of the last five history entries stay, for five minutes after she leaves them. After that, Back starts at the top."
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/search-and-filters-large-table/filter-query-flow.svg",
+      "alt": "A change goes through the address to a list in memory.",
+      "caption": "A click and the Back button take the same way.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Filters, address, show, lists, service, table."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: one maker less, then Back",
+      "steps": [
+        {
+          "title": "0.0 seconds, part 3 is on its way",
+          "text": "Ines is in the cellar with a tablet. Query A, the makers Weber and Adler in the cellar, finds 414 objects; 200 rows are here. Rows 143 to 158 are on her screen, so 42 are left below. That is less than three screens, so the page asks for part 3."
+        },
+        {
+          "title": "0.4 seconds, she removes Adler",
+          "text": "Remove Adler makes query B, a new history entry. Part 3 is aborted, and the page asks for the rows and the total of B. The 200 rows turn gray and inactive, the status line says \"Searching\" in place of 414, and the focus moves to Remove Weber. If part 3 was complete just before the abort, it joins list A, not the table."
+        },
+        {
+          "title": "1.0 seconds, the rows of B",
+          "text": "96 rows replace the gray ones, from the top, and next is \"end\": these are all. The status line says: 96 objects."
+        },
+        {
+          "title": "6.0 seconds, she presses Back",
+          "text": "The address says A again. List A comes from memory without a request: 200 rows, row 143 on top. Adler is back above the table, and the status line says: 414 objects."
+        },
+        {
+          "title": "6.6 seconds, part 3 at last",
+          "text": "With 42 rows left the page has asked again, with the same cursor. Rows 201 to 300 join."
+        }
+      ]
+    }
+  ]
+}
