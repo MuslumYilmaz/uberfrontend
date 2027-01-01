@@ -97,6 +97,7 @@
 /companies/american-express/preview
 /companies/anduril/preview
 /companies/apple/preview
+/companies/atlassian/preview
 /companies/autodesk/preview
 /companies/binance/preview
 /companies/bloomberg/preview
@@ -128,10 +129,12 @@
 /companies/notion/preview
 /companies/okta/preview
 /companies/openai/preview
+/companies/oracle/preview
 /companies/palo-alto-networks/preview
 /companies/postman/preview
 /companies/revolut/preview
 /companies/rippling/preview
+/companies/salesforce/preview
 /companies/servicenow/preview
 /companies/shopee/preview
 /companies/spotify/preview
@@ -157,6 +160,7 @@
 /css/coding/css-iceland-flag
 /css/coding/css-inline-centering
 /css/coding/css-loading-spinner
+/css/coding/css-overlapping-cards
 /css/coding/css-positioning-badge
 /css/coding/css-selectors-text-basics
 /css/coding/css-style-given-page
@@ -293,6 +297,7 @@
 /javascript/coding/js-array-warm-ups
 /javascript/coding/js-arrays-equal
 /javascript/coding/js-autocomplete-engine
+/javascript/coding/js-batch-by-size-or-time
 /javascript/coding/js-best-time-to-buy-and-sell-stock
 /javascript/coding/js-binary-search-toolkit
 /javascript/coding/js-build-tree-from-flat-list
@@ -342,6 +347,7 @@
 /javascript/coding/js-evaluate-formula-string
 /javascript/coding/js-event-emitter-mini
 /javascript/coding/js-expect-matchers
+/javascript/coding/js-feature-flag-client
 /javascript/coding/js-festival-ledger-four-levels
 /javascript/coding/js-fetch-json-timeout
 /javascript/coding/js-fewest-changes-and-lowest-pass
@@ -426,6 +432,7 @@
 /javascript/coding/js-recover-bst-swapped-nodes
 /javascript/coding/js-repair-desk-class
 /javascript/coding/js-repeated-character-runs
+/javascript/coding/js-repeating-signal-sequence
 /javascript/coding/js-resolve-package-exports
 /javascript/coding/js-retry-exponential-backoff
 /javascript/coding/js-retry-with-delay
@@ -542,6 +549,7 @@
 /javascript/trivia/js-for-in-vs-for-of
 /javascript/trivia/js-foreach-vs-map
 /javascript/trivia/js-garbage-collection-and-gc-pauses
+/javascript/trivia/js-generator-functions
 /javascript/trivia/js-graphql-client-cache-normalization
 /javascript/trivia/js-hide-api-key-frontend
 /javascript/trivia/js-higher-order-function
@@ -588,6 +596,7 @@
 /javascript/trivia/js-service-workers-modern-web-apis
 /javascript/trivia/js-shallow-vs-deep-copy
 /javascript/trivia/js-single-threaded
+/javascript/trivia/js-singleton-pattern
 /javascript/trivia/js-solid-principles
 /javascript/trivia/js-spa-oauth-token-storage
 /javascript/trivia/js-spread-vs-rest-parameters
@@ -616,18 +625,23 @@
 /javascript/trivia/js-what-happens-when-you-type-a-url
 /javascript/trivia/js-why-eval-function-considered-dangerous
 /javascript/trivia/js-window-history-api
+/javascript/trivia/js-window-vs-globalthis
 /javascript/trivia/js-xhr-withcredentials-fetch-credentials
 /javascript/trivia/js-xss-dom-sinks
 /javascript/trivia/prompt-engineering-frontend
 /javascript/trivia/sse-vs-websocket-real-time
 /javascript/trivia/web-app-several-languages
+/javascript/trivia/web-canvas-vs-svg-vs-dom
 /javascript/trivia/web-content-security-policy
 /javascript/trivia/web-core-web-vitals
 /javascript/trivia/web-csr-vs-ssr
+/javascript/trivia/web-low-frame-rate
 /javascript/trivia/web-mobile-friendly-website
 /javascript/trivia/web-monorepo
 /javascript/trivia/web-performance-optimize-load-time
+/javascript/trivia/web-resource-hints
 /javascript/trivia/web-single-sign-on
+/javascript/trivia/web-spa-vs-mpa
 /javascript/trivia/web-take-over-legacy-app
 /javascript/trivia/web-xss-vs-csrf
 /legal
@@ -727,6 +741,7 @@
 /react/coding/react-shopping-cart
 /react/coding/react-shuffle-and-deal-cards
 /react/coding/react-side-menu-practice-clocks
+/react/coding/react-signup-form-validation
 /react/coding/react-snake-game
 /react/coding/react-sortable-api-table
 /react/coding/react-star-catalogue-four-levels
@@ -738,9 +753,14 @@
 /react/coding/react-toast-notifications
 /react/coding/react-todo-list
 /react/coding/react-transfer-list
+/react/coding/react-tree-load-on-demand
 /react/coding/react-use-effect-once
+/react/coding/react-vanilla-accordion
+/react/coding/react-vanilla-bar-chart
+/react/coding/react-vanilla-crud-list
 /react/coding/react-vanilla-dropdown-port
 /react/coding/react-vanilla-hover-menu
+/react/coding/react-vanilla-line-game
 /react/coding/react-vanilla-moving-shapes
 /react/coding/react-vanilla-price-board
 /react/coding/react-vanilla-repair-a-list
@@ -829,6 +849,7 @@
 /system-design/hotel-search-page-frontend
 /system-design/image-upload-preview
 /system-design/infinite-scroll-list
+/system-design/link-shortener-front-to-back
 /system-design/live-chart-high-frequency-updates
 /system-design/live-comments-global-stream
 /system-design/messaging-inbox-frontend
@@ -848,9 +869,12 @@
 /system-design/schema-driven-admin-forms
 /system-design/search-and-filters-large-table
 /system-design/shared-calendar-frontend
+/system-design/shared-text-editor
 /system-design/shopping-cart-page-and-widget
+/system-design/team-task-board
 /system-design/ui-component-state-from-mock
 /system-design/web-file-browser
+/system-design/zoomable-map-in-the-browser
 /tools/cv
 /tracks
 /tracks/crash-7d/preview

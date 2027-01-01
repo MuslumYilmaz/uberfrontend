@@ -34,6 +34,8 @@ export class InlineCodeComponent {
       if (block !== undefined) parts.push({ text: block, code: true, block: true });
       else parts.push(code !== undefined ? { text: code, code: true } : { text: strong, strong: true });
       start = index + match[0].length;
+      // The block already ends its line; where line breaks are kept, this one would be an empty line.
+      if (block !== undefined && text[start] === '\n') start += 1;
     }
     if (start < text.length) parts.push({ text: text.slice(start) });
     this.parts = parts;

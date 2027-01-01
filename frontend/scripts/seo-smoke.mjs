@@ -1283,6 +1283,86 @@ const AUTHORED_GUIDE_SMOKE = [
     reportUrl: 'https://leetcode.com/discuss/post/6610549/',
   },
   {
+    label: 'Atlassian',
+    route: '/companies/atlassian/preview',
+    title: 'Atlassian Frontend Interview Questions: 26 Reported',
+    description:
+      'Atlassian frontend interview guide: what changed in 2026, the JavaScript and browser coding rounds, the board design, and 26 reported questions.',
+    h1: 'Atlassian Frontend Interview Questions',
+    kicker: 'Atlassian frontend prep guide',
+    headings: [
+      'Only three days left',
+      'What we could read, and what nobody reports',
+      'questions candidates reported',
+      'A 7-day Atlassian frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Atlassian reported these questions',
+    resources: [
+      '/javascript/coding/js-feature-flag-client',
+      '/react/coding/react-vanilla-line-game',
+      '/javascript/coding/js-batch-by-size-or-time',
+      '/react/coding/react-vanilla-bar-chart',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8652509/',
+  },
+  {
+    label: 'Oracle',
+    route: '/companies/oracle/preview',
+    title: 'Oracle Frontend Interview Questions: 32 Reported + Guide',
+    description:
+      'Oracle frontend interview guide: short questions on JavaScript and React, a small live build, and 32 reported questions with answers and a 7-day plan.',
+    h1: 'Oracle Frontend Interview Questions',
+    kicker: 'Oracle frontend prep guide',
+    headings: [
+      'Only three days left',
+      'Who these people are, and what is missing',
+      'questions candidates reported',
+      'A 7-day Oracle frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Oracle reported these questions',
+    resources: [
+      '/javascript/coding/js-valid-parentheses',
+      '/javascript/trivia/js-array-polyfill-read-and-explain',
+      '/javascript/trivia/js-prototypal-inheritance',
+      '/javascript/trivia/js-event-delegation',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/6963253/',
+  },
+  {
+    label: 'Salesforce',
+    route: '/companies/salesforce/preview',
+    title: 'Salesforce Frontend Interview Questions: 36 Reported + Guide',
+    description:
+      'Salesforce frontend interview guide: two design rounds, code review, the HackerRank test, 36 reported questions with answers, and a 7-day plan.',
+    h1: 'Salesforce Frontend Interview Questions',
+    kicker: 'Salesforce frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read',
+      'questions candidates reported',
+      'A 7-day Salesforce frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Salesforce reported these questions',
+    resources: [
+      '/react/coding/react-vanilla-bar-chart',
+      '/javascript/trivia/sse-vs-websocket-real-time',
+      '/javascript/trivia/web-core-web-vitals',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7369785/',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

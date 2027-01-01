@@ -21,6 +21,11 @@ describe('isUnlinkedSourceUrl', () => {
     expect(isUnlinkedSourceUrl('https://roundz.substack.com/p/x')).toBeFalse();
   });
 
+  it('drops the link for the LinkedIn address that stands for an unnamed post, and keeps the posts themselves linked', () => {
+    expect(isUnlinkedSourceUrl('https://www.linkedin.com/feed/')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.linkedin.com/posts/x-activity-1')).toBeFalse();
+  });
+
   it('drops the link for Glassdoor reviews and keeps GitHub linked outside the take-home repos listed by path', () => {
     expect(isUnlinkedSourceUrl('https://www.glassdoor.com/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://www.glassdoor.co.in/Interview/x.htm')).toBeTrue();

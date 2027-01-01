@@ -222,6 +222,11 @@
   color: var(--uf-text-secondary);
 }
 
+/* An open row can hold a whole answer: its paragraphs and lists keep their line breaks. */
+.cq-row__statement {
+  white-space: pre-line;
+}
+
 .cq-row__note {
   font-size: 14px;
 }

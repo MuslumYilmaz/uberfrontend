@@ -411,6 +411,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "coding",
+    "title": "CSS Overlapping Cards: Bring One to the Front on Hover",
+    "route": "/css/coding/css-overlapping-cards",
+    "access": "free"
+  },
+  {
+    "tech": "css",
+    "kind": "coding",
     "title": "Display & Centering: Center Inline Content",
     "route": "/css/coding/css-inline-centering",
     "access": "free"
@@ -971,6 +978,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Batch Events in JavaScript: Send a Group by Size or by Time",
+    "route": "/javascript/coding/js-batch-by-size-or-time",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Best Time to Buy and Sell Stock",
     "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock",
     "access": "free"
@@ -1365,6 +1379,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Falsy Bouncer",
     "route": "/javascript/coding/js-compact",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Feature Flag Client in JavaScript: One Shared Request and a Cache That Refreshes",
+    "route": "/javascript/coding/js-feature-flag-client",
     "access": "free"
   },
   {
@@ -1937,6 +1958,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Repeating Light Sequence: a JavaScript Loop with Delays, Start and Stop",
+    "route": "/javascript/coding/js-repeating-signal-sequence",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Resolve package.json Exports (Import vs Require)",
     "route": "/javascript/coding/js-resolve-package-exports",
     "access": "free"
@@ -2406,6 +2434,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Canvas vs SVG vs HTML elements: which one draws your data?",
+    "route": "/javascript/trivia/web-canvas-vs-svg-vs-dom",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "CSR vs SSR: what is the difference, and when do you choose which?",
     "route": "/javascript/trivia/web-csr-vs-ssr",
     "access": "free"
@@ -2457,6 +2492,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Garbage Collection (GC) in JavaScript: Memory Pressure and Jank",
     "route": "/javascript/trivia/js-garbage-collection-and-gc-pauses",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Generator functions in JavaScript: what does yield do?",
+    "route": "/javascript/trivia/js-generator-functions",
     "access": "free"
   },
   {
@@ -2693,6 +2735,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Low frame rate: how do you find out why a page stutters?",
+    "route": "/javascript/trivia/web-low-frame-rate",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "map vs filter vs reduce in JavaScript (Array Transformations)",
     "route": "/javascript/trivia/js-map-filter-reduce",
     "access": "free"
@@ -2791,6 +2840,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Resource hints: what do preload, prefetch, preconnect and dns-prefetch do?",
+    "route": "/javascript/trivia/web-resource-hints",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Shallow Copy vs Deep Copy in JavaScript (Objects, Arrays, References)",
     "route": "/javascript/trivia/js-shallow-vs-deep-copy",
     "access": "free"
@@ -2800,6 +2856,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Should computing load sit on the frontend or the backend?",
     "route": "/javascript/trivia/js-compute-on-frontend-or-backend",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Singleton pattern in JavaScript: a module, a class, and why tests hate it",
+    "route": "/javascript/trivia/js-singleton-pattern",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "SPA vs MPA: single-page app or many pages?",
+    "route": "/javascript/trivia/web-spa-vs-mpa",
     "access": "free"
   },
   {
@@ -3288,6 +3358,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "window vs globalThis: what is the global object in JavaScript?",
+    "route": "/javascript/trivia/js-window-vs-globalthis",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "XSS vs CSRF: what is the difference, and how do you stop each one?",
     "route": "/javascript/trivia/web-xss-vs-csrf",
     "access": "free"
@@ -3309,8 +3386,22 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "Accordion in Plain JavaScript: One Script for Every List",
+    "route": "/react/coding/react-vanilla-accordion",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "Article Translations Editor: Missing Languages, Progress and Validation",
     "route": "/react/coding/react-article-translations-editor",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Bar Chart in Plain JavaScript, Without a Library",
+    "route": "/react/coding/react-vanilla-bar-chart",
     "access": "free"
   },
   {
@@ -3428,6 +3519,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React Registration Form: Validation on Blur, Dependent Fields and a Server Error",
+    "route": "/react/coding/react-signup-form-validation",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React Side Menu with Practice Clocks: Time That Waits While a Page Is Closed",
     "route": "/react/coding/react-side-menu-practice-clocks",
     "access": "free"
@@ -3456,6 +3554,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React Tree View That Loads Its Branches on Demand",
+    "route": "/react/coding/react-tree-load-on-demand",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React: Log Out in Every Open Tab",
     "route": "/react/coding/react-logout-all-tabs",
     "access": "free"
@@ -3465,6 +3570,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Todo List (Component with Local State)",
     "route": "/react/coding/react-todo-list",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Two-Player Line Game in Plain JavaScript: Any Board Size",
+    "route": "/react/coding/react-vanilla-line-game",
     "access": "free"
   },
   {

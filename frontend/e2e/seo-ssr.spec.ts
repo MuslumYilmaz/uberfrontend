@@ -41,6 +41,9 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   'palo-alto-networks': 'Reported once, in 2024',
   autodesk: 'Reported once, in 2025',
   'morgan-stanley': 'Reported once, in 2025',
+  atlassian: 'Reported by 5 candidates, in 2023, 2024 and 2025',
+  oracle: 'Reported once, in 2024',
+  salesforce: 'Reported by 3 candidates, in 2023 and 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -2098,6 +2101,86 @@ const AUTHORED_GUIDE_CASES = [
     ],
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl: 'https://leetcode.com/discuss/post/6610549/',
+  },
+  {
+    label: 'Atlassian',
+    path: '/companies/atlassian/preview',
+    title: 'Atlassian Frontend Interview Questions: 26 Reported',
+    description:
+      'Atlassian frontend interview guide: what changed in 2026, the JavaScript and browser coding rounds, the board design, and 26 reported questions.',
+    h1: 'Atlassian Frontend Interview Questions',
+    kicker: 'Atlassian frontend prep guide',
+    headings: [
+      'Only three days left',
+      'What we could read, and what nobody reports',
+      'questions candidates reported',
+      'A 7-day Atlassian frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Atlassian reported these questions',
+    resources: [
+      '/javascript/coding/js-feature-flag-client',
+      '/react/coding/react-vanilla-line-game',
+      '/javascript/coding/js-batch-by-size-or-time',
+      '/react/coding/react-vanilla-bar-chart',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8652509/',
+  },
+  {
+    label: 'Oracle',
+    path: '/companies/oracle/preview',
+    title: 'Oracle Frontend Interview Questions: 32 Reported + Guide',
+    description:
+      'Oracle frontend interview guide: short questions on JavaScript and React, a small live build, and 32 reported questions with answers and a 7-day plan.',
+    h1: 'Oracle Frontend Interview Questions',
+    kicker: 'Oracle frontend prep guide',
+    headings: [
+      'Only three days left',
+      'Who these people are, and what is missing',
+      'questions candidates reported',
+      'A 7-day Oracle frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Oracle reported these questions',
+    resources: [
+      '/javascript/coding/js-valid-parentheses',
+      '/javascript/trivia/js-array-polyfill-read-and-explain',
+      '/javascript/trivia/js-prototypal-inheritance',
+      '/javascript/trivia/js-event-delegation',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/6963253/',
+  },
+  {
+    label: 'Salesforce',
+    path: '/companies/salesforce/preview',
+    title: 'Salesforce Frontend Interview Questions: 36 Reported + Guide',
+    description:
+      'Salesforce frontend interview guide: two design rounds, code review, the HackerRank test, 36 reported questions with answers, and a 7-day plan.',
+    h1: 'Salesforce Frontend Interview Questions',
+    kicker: 'Salesforce frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read',
+      'questions candidates reported',
+      'A 7-day Salesforce frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Salesforce reported these questions',
+    resources: [
+      '/react/coding/react-vanilla-bar-chart',
+      '/javascript/trivia/sse-vs-websocket-real-time',
+      '/javascript/trivia/web-core-web-vitals',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7369785/',
   },
   {
     label: 'Notion',
@@ -5119,6 +5202,33 @@ test.describe('seo-ssr', () => {
       practicePath: '/javascript/coding/js-valid-parentheses',
     },
     {
+      path: '/companies/atlassian/preview',
+      heading: 'Atlassian frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="atlassian-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/8652509/',
+      practicePath: '/javascript/trivia/js-event-loop-nested-microtask-output',
+    },
+    {
+      path: '/companies/oracle/preview',
+      heading: 'Oracle frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="oracle-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/6963253/',
+      practicePath: '/react/coding/react-todo-list',
+    },
+    {
+      path: '/companies/salesforce/preview',
+      heading: 'Salesforce frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="salesforce-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/7369785/',
+      practicePath: '/javascript/coding/js-k-diff-pairs-and-longest-run',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -5131,8 +5241,8 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'autodesk', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
-    'jpmorgan', 'meta', 'microsoft', 'morgan-stanley', 'netflix', 'notion', 'okta', 'openai', 'palo-alto-networks', 'postman', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'atlassian', 'autodesk', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
+    'jpmorgan', 'meta', 'microsoft', 'morgan-stanley', 'netflix', 'notion', 'okta', 'openai', 'oracle', 'palo-alto-networks', 'postman', 'revolut', 'rippling', 'salesforce', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
     'verkada', 'visa', 'walmart', 'waymo', 'wix', 'xai', 'yahoo', 'zalando', 'zscaler',
   ];
 

@@ -60,6 +60,24 @@ it('renders paired ** as strong while keeping ** inside code and unpaired marker
     expect(stripInlineMarkup('Use:\n```\nlet a = 1;\n```')).toBe('Use:\nlet a = 1;');
   });
 
+  it('leaves no empty line under a code block where line breaks are kept', () => {
+    const fixture = TestBed.createComponent(InlineCodeComponent);
+    const element: HTMLElement = fixture.nativeElement;
+    document.body.append(element);
+    element.style.cssText = 'display: block; white-space: pre-line; line-height: 20px; font-size: 16px';
+    fixture.componentRef.setInput('text', 'One.\n\nTwo:\n```\nlet a = 1;\n```\nThree.');
+    fixture.detectChanges();
+    const block = element.querySelector<HTMLElement>('code.is-block')!;
+    const gap = (from: number, to: number) => Math.round(to - from);
+    const box = block.getBoundingClientRect();
+    const all = element.getBoundingClientRect();
+    const margin = parseFloat(getComputedStyle(block).marginTop);
+    // Three lines above (the empty one parts the paragraphs), one line below.
+    expect(gap(all.top, box.top - margin)).toBe(60);
+    expect(gap(box.bottom + margin, all.bottom)).toBe(20);
+    element.remove();
+  });
+
   it('strips only the markup the component renders, so titles that name HTML tags keep them', () => {
     expect(stripInlineMarkup('Fix async race in `fetchWithCache`')).toBe('Fix async race in fetchWithCache');
     expect(stripInlineMarkup('What is the difference between <div> and <span>?'))

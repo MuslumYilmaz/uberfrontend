@@ -135,7 +135,9 @@ const THRESHOLDS = {
   // Postman brought /coding to 1,205,242 bytes; 1_215_000 leaves room for about 3 more cards.
   // Raised from 1_215_000 on 2027-01-01: the six coding tasks written for reported questions at Palo Alto Networks,
   // Autodesk and Morgan Stanley brought /coding to 1,221,276 bytes; 1_230_000 leaves room for about 3 more cards.
-  codingHtmlBytes: 1_230_000,
+  // Raised from 1_230_000 on 2027-01-01: the ten coding tasks written for reported questions at Oracle, Salesforce and
+  // Atlassian brought /coding to 1,247,993 bytes; 1_260_000 leaves room for about 4 more cards.
+  codingHtmlBytes: 1_260_000,
   // Raised from 80_000_000 on 2026-12-05: the same waves, two trivia pages of theirs and the OAuth token storage page
   // brought the prerendered HTML to 81,322,399 bytes; a free coding page adds 100 to 120 KB, a locked one about 50 KB.
   // Raised from 82_000_000 on 2026-12-09: three long free trivia pages (Prism in Angular SSR, mocked API vs contract
@@ -175,7 +177,10 @@ const THRESHOLDS = {
   // Raised from 112_000_000 on 2027-01-01: the Palo Alto Networks, Autodesk and Morgan Stanley guides (295,223, 322,177
   // and 351,586 bytes) and their thirteen new library pages (2,243,912 bytes) brought the total to 115,057,411 bytes.
   // 115_500_000 leaves room for one more guide with a few pages.
-  totalHtmlBytes: 115_500_000,
+  // Raised from 115_500_000 on 2027-01-01: the Oracle, Salesforce and Atlassian guides (356,473, 352,277 and 347,042
+  // bytes) and their 21 new library pages (3,696,211 bytes) brought the total to 120,616,217 bytes. 121_500_000 leaves
+  // room for one more guide with a few pages.
+  totalHtmlBytes: 121_500_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };
