@@ -857,6 +857,32 @@
     "assetRef": "questions/angular/trivia.json#angular-testing-strategy"
   },
   {
+    "id": "angular-custom-directive",
+    "family": "question",
+    "title": "How do you write a custom directive in Angular, attribute and structural?",
+    "route": "/angular/trivia/angular-custom-directive",
+    "tech": "angular",
+    "difficulty": "intermediate",
+    "summary": "A directive is a class that Angular puts on an element in a template. An attribute directive works on this element: it sets classes or properties, or listens to events.",
+    "tags": [
+      "directives",
+      "templates",
+      "components",
+      "signals",
+      "forms",
+      "events",
+      "inputs",
+      "lifecycle",
+      "testing",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/angular/trivia.json#angular-custom-directive"
+  },
+  {
     "id": "angular-ngif-dom-lifecycle",
     "family": "question",
     "title": "How does *ngIf affect the DOM and component lifecycle?",
@@ -1518,6 +1544,31 @@
     "assetRef": "questions/angular/trivia.json#angular-change-detection-strategies"
   },
   {
+    "id": "angular-signals",
+    "family": "question",
+    "title": "What are signals in Angular, and how do they compare with zone.js?",
+    "route": "/angular/trivia/angular-signals",
+    "tech": "angular",
+    "difficulty": "intermediate",
+    "summary": "A signal is a value that knows who has read it. When it changes, Angular marks the templates that have read it and can skip the rest. zone.js does not know what has changed.",
+    "tags": [
+      "angular",
+      "signals",
+      "change-detection",
+      "zonejs",
+      "onpush",
+      "rxjs",
+      "state-management",
+      "performance",
+      "migration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/angular/trivia.json#angular-signals"
+  },
+  {
     "id": "angular-services",
     "family": "question",
     "title": "What is an Angular service, how does DI provide it (providedIn/providers), and why do teams use services?",
@@ -1747,6 +1798,32 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/angular/trivia.json#angular-component-vs-service-responsibilities"
+  },
+  {
+    "id": "angular-latest-features",
+    "family": "question",
+    "title": "What's New in the Latest Angular Versions (19 to 22)?",
+    "route": "/angular/trivia/angular-latest-features",
+    "tech": "angular",
+    "difficulty": "intermediate",
+    "summary": "The latest Angular versions go in one direction: your code tells Angular what has changed. State lives in signals, new apps run without zone.js since version 21, and OnPush is the default since version 22.",
+    "tags": [
+      "angular",
+      "signals",
+      "zonejs",
+      "change-detection",
+      "standalone",
+      "templates",
+      "components",
+      "http",
+      "rxjs",
+      "migration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/angular/trivia.json#angular-latest-features"
   },
   {
     "id": "angular-lifecycle-constructor-oninit-afterviewinit-dom",
@@ -3433,6 +3510,26 @@
     "assetRef": "questions/html/trivia.json#html-a-tag"
   },
   {
+    "id": "js-knapsack-best-value",
+    "family": "question",
+    "title": "0/1 Knapsack in JavaScript: Best Value Under a Limit",
+    "route": "/javascript/coding/js-knapsack-best-value",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Rosa sells old things at a flea market. Her table is too short for all of them. Which things does she put on it, so that their prices together are as high as possible? Write two functions for her.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "optimization",
+      "performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-knapsack-best-value"
+  },
+  {
     "id": "js-three-sum",
     "family": "question",
     "title": "3Sum (find unique triplets that sum to zero)",
@@ -4465,6 +4562,34 @@
     "assetRef": "questions/javascript/coding.json#js-object-create"
   },
   {
+    "id": "web-csr-vs-ssr",
+    "family": "question",
+    "title": "CSR vs SSR: what is the difference, and when do you choose which?",
+    "route": "/javascript/trivia/web-csr-vs-ssr",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "With client-side rendering (CSR), the browser builds the page with a script that also asks for the data. With server-side rendering (SSR), the server sends HTML with the content for each request.",
+    "tags": [
+      "ssr",
+      "rendering",
+      "hydration",
+      "performance",
+      "web-performance",
+      "seo",
+      "caching",
+      "streaming",
+      "spa",
+      "react",
+      "browser",
+      "frontend-architecture"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-csr-vs-ssr"
+  },
+  {
     "id": "js-currency-conversion-rates",
     "family": "question",
     "title": "Currency Conversion over a Rate Graph",
@@ -4670,6 +4795,29 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-deep-equal"
+  },
+  {
+    "id": "js-deep-merge",
+    "family": "question",
+    "title": "Deep Merge Two Objects in JavaScript, with a Function That Decides Conflicts",
+    "route": "/javascript/coding/js-deep-merge",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A planetarium keeps its usual settings in one object: the dome, the light, the sound and the opening hour. For tonight's show there is a second object, and it holds only the changes.",
+    "tags": [
+      "objects",
+      "recursion",
+      "deep-copy",
+      "immutability",
+      "callbacks",
+      "prototypes",
+      "security"
+    ],
+    "access": "free",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-deep-merge"
   },
   {
     "id": "js-delegated-events-1",
@@ -6704,6 +6852,29 @@
     "assetRef": "questions/javascript/trivia.json#js-browser-tabs-processes-threads"
   },
   {
+    "id": "js-single-threaded",
+    "family": "question",
+    "title": "Is JavaScript single-threaded? Why a long loop freezes the page",
+    "route": "/javascript/trivia/js-single-threaded",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Yes, for the code of one page. It runs on one thread, the main thread, and does one thing at a time. The browser waits for files, timers and clicks outside of your code. Then it puts your callback into a queue.",
+    "tags": [
+      "event-loop",
+      "performance",
+      "async",
+      "web-workers",
+      "rendering",
+      "browser",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-single-threaded"
+  },
+  {
     "id": "js-static-vs-dynamic-typing",
     "family": "question",
     "title": "Is JavaScript static or dynamically typed?",
@@ -7746,6 +7917,28 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-primes-and-multiplication"
+  },
+  {
+    "id": "js-nested-list-indent-and-totals",
+    "family": "question",
+    "title": "Print a Nested List: Indents, Totals and Folded Levels",
+    "route": "/javascript/coding/js-nested-list-indent-and-totals",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write two JavaScript functions for the nested packing list of a puppet theatre. The first one prints the list with indents, and each box gets a number and a total weight. It can fold the deeper levels into one line.",
+    "tags": [
+      "tree",
+      "recursion",
+      "traversal",
+      "strings",
+      "performance",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-nested-list-indent-and-totals"
   },
   {
     "id": "js-priority-queue-class",
@@ -10585,6 +10778,32 @@
     "assetRef": "questions/javascript/trivia.json#js-spread-vs-rest-parameters"
   },
   {
+    "id": "js-number-literals-and-precision",
+    "family": "question",
+    "title": "Why is 0.1 + 0.2 not 0.3 in JavaScript? Numbers, precision and strange literals",
+    "route": "/javascript/trivia/js-number-literals-and-precision",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "JavaScript stores numbers in base 2, and 0.1, 0.2 and 0.3 have no exact form there. So the sum shows a tiny error: 0.30000000000000004. Whole numbers are safe only up to 2^53 − 1, that is 9,007,199,254,740,991.",
+    "tags": [
+      "numbers",
+      "precision",
+      "float",
+      "data-types",
+      "math",
+      "strict-mode",
+      "bigint",
+      "syntax",
+      "debugging",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-number-literals-and-precision"
+  },
+  {
     "id": "js-why-eval-function-considered-dangerous",
     "family": "question",
     "title": "Why is the eval() function considered dangerous in JavaScript?",
@@ -12625,6 +12844,33 @@
     "assetRef": "questions/react/coding.json#react-autocomplete-search-starter"
   },
   {
+    "id": "react-save-every-change",
+    "family": "question",
+    "title": "React Autosave List: Optimistic Updates over a Weak Connection",
+    "route": "/react/coding/react-save-every-change",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A mountain hut opens in two weeks. The warden walks through the storeroom with a phone, counts the supplies and marks what is ready. The connection there is weak, and sometimes there is none.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "async",
+      "api-calls",
+      "mutations",
+      "concurrency",
+      "closures",
+      "loading-states",
+      "error-handling",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-save-every-change"
+  },
+  {
     "id": "react-chessboard-click-highlight",
     "family": "question",
     "title": "React Chessboard Click/Highlight (N×N Board)",
@@ -13186,6 +13432,33 @@
     "assetRef": "questions/react/coding.json#react-progress-bar-thresholds"
   },
   {
+    "id": "react-quiz-app",
+    "family": "question",
+    "title": "React Quiz App: Skip, Go Back and Practise the Wrong Ones",
+    "route": "/react/coding/react-quiz-app",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A sailing school wants a small quiz for its new students. The questions of a topic come from a server. The page shows one question at a time. The student can check an answer, skip a question or go back to an earlier one.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "derived-state",
+      "event-handlers",
+      "forms",
+      "async",
+      "error-handling",
+      "effects",
+      "focus",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 50,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-quiz-app"
+  },
+  {
     "id": "react-shopping-cart",
     "family": "question",
     "title": "React Shopping Cart Mini",
@@ -13206,6 +13479,32 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-shopping-cart"
+  },
+  {
+    "id": "react-side-menu-practice-clocks",
+    "family": "question",
+    "title": "React Side Menu with Practice Clocks: Time That Waits While a Page Is Closed",
+    "route": "/react/coding/react-side-menu-practice-clocks",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A music student practices the cello, singing and music theory. The laptop stands beside the music, and an app measures how long each of them takes. Build this app in React and TypeScript.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "lifting-state",
+      "derived-state",
+      "effects",
+      "timers",
+      "navigation",
+      "focus",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-side-menu-practice-clocks"
   },
   {
     "id": "react-snake-game",
@@ -15197,6 +15496,34 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/schema-driven-admin-forms/meta.json"
+  },
+  {
+    "id": "search-and-filters-large-table",
+    "family": "question",
+    "title": "Design Search and Filters for a Large Table: Huge Dropdowns, Rows in Chunks",
+    "route": "/system-design/search-and-filters-large-table",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design the search field and the filters above a table of 640,000 museum objects whose rows arrive in parts. One filter lists 190,000 makers, and some people work on tablets with a weak line.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "error-handling",
+      "filtering",
+      "frontend-architecture",
+      "keyboard",
+      "pagination",
+      "performance",
+      "search",
+      "state-management",
+      "virtualization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/search-and-filters-large-table/meta.json"
   },
   {
     "id": "authenticated-app-component-architecture",

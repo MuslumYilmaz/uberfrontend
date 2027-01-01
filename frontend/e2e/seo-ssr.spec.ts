@@ -38,6 +38,9 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   wix: 'Reported by 4 candidates, in 2020 and 2024',
   yahoo: 'Reported once, in 2025',
   postman: 'Reported by 7 candidates, in 2021, 2022 and 2025',
+  'palo-alto-networks': 'Reported once, in 2024',
+  autodesk: 'Reported once, in 2025',
+  'morgan-stanley': 'Reported once, in 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -2014,6 +2017,87 @@ const AUTHORED_GUIDE_CASES = [
     ],
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl: 'https://leetcode.com/discuss/post/8283595/',
+  },
+  {
+    label: 'Palo Alto Networks',
+    path: '/companies/palo-alto-networks/preview',
+    title: 'Palo Alto Networks Frontend Interview Questions: 20 Reported',
+    description:
+      "Palo Alto Networks frontend interview guide: one candidate's senior UI day in 2024, web jobs in Israel, 20 reported questions, and a 7-day plan.",
+    h1: 'Palo Alto Networks Frontend Interview Questions',
+    kicker: 'Palo Alto Networks frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what to ask your recruiter',
+      'questions candidates reported',
+      'A 7-day Palo Alto Networks frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Palo Alto Networks reported these questions',
+    resources: [
+      '/javascript/coding/js-build-tree-from-flat-list',
+      '/react/coding/react-virtualized-list-recycling',
+      '/react/coding/react-autocomplete-search-starter',
+      '/react/coding/react-dashboard-with-filters',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/5984935/',
+  },
+  {
+    label: 'Autodesk',
+    path: '/companies/autodesk/preview',
+    title: 'Autodesk Frontend Interview Questions: 27 Reported + Guide',
+    description:
+      'Autodesk frontend interview guide: the first call on JavaScript, a React app that saves to an API, and 27 reported questions with answers.',
+    h1: 'Autodesk Frontend Interview Questions',
+    kicker: 'Autodesk frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what is missing',
+      'questions candidates reported',
+      'A 7-day Autodesk frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Autodesk reported these questions',
+    resources: [
+      '/javascript/coding/js-take-latest',
+      '/javascript/coding/js-build-tree-from-flat-list',
+      '/javascript/coding/js-valid-parentheses',
+      '/javascript/coding/js-grid-steps-groups-and-spread',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7345275/',
+  },
+  {
+    label: 'Morgan Stanley',
+    path: '/companies/morgan-stanley/preview',
+    title: 'Morgan Stanley Frontend Interview Questions: 34 Reported',
+    description:
+      'Morgan Stanley frontend interview guide: Angular or React, small live builds, JavaScript output, full-stack jobs, and 34 reported questions.',
+    h1: 'Morgan Stanley Frontend Interview Questions',
+    kicker: 'Morgan Stanley frontend prep guide',
+    headings: [
+      'Only three days left',
+      'What we could read, and what nobody reports',
+      'questions candidates reported',
+      'A 7-day Morgan Stanley frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Morgan Stanley reported these questions',
+    resources: [
+      '/javascript/trivia/js-promise-combinators-all-allsettled-race-any',
+      '/javascript/trivia/js-call-apply-bind',
+      '/javascript/trivia/js-number-literals-and-precision',
+      '/javascript/coding/js-best-time-to-buy-and-sell-stock',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/6610549/',
   },
   {
     label: 'Notion',
@@ -5008,6 +5092,33 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-virtualized-list-recycling',
     },
     {
+      path: '/companies/palo-alto-networks/preview',
+      heading: 'Palo Alto Networks frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="palo-alto-networks-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/5984935/',
+      practicePath: '/javascript/coding/js-filter-tree-render-indented',
+    },
+    {
+      path: '/companies/autodesk/preview',
+      heading: 'Autodesk frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="autodesk-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/7345275/',
+      practicePath: '/javascript/coding/js-implement-bind',
+    },
+    {
+      path: '/companies/morgan-stanley/preview',
+      heading: 'Morgan Stanley frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="morgan-stanley-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/6610549/',
+      practicePath: '/javascript/coding/js-valid-parentheses',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -5020,8 +5131,8 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
-    'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'okta', 'openai', 'postman', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'autodesk', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
+    'jpmorgan', 'meta', 'microsoft', 'morgan-stanley', 'netflix', 'notion', 'okta', 'openai', 'palo-alto-networks', 'postman', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
     'verkada', 'visa', 'walmart', 'waymo', 'wix', 'xai', 'yahoo', 'zalando', 'zscaler',
   ];
 

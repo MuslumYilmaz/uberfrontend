@@ -337,6 +337,22 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'Postman',
     monogram: 'P',
   },
+  'palo-alto-networks': {
+    slug: 'palo-alto-networks',
+    label: 'Palo Alto Networks',
+    logoUrl: `${COMPANY_LOGO_BASE}/palo-alto-networks.svg`,
+    monogram: 'P',
+  },
+  autodesk: {
+    slug: 'autodesk',
+    label: 'Autodesk',
+    monogram: 'A',
+  },
+  'morgan-stanley': {
+    slug: 'morgan-stanley',
+    label: 'Morgan Stanley',
+    monogram: 'M',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

@@ -49,6 +49,10 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     mixed: true,
     evidence: 'Screens and loops name React, JavaScript and TypeScript, and one reported autocomplete allowed Vue or React.',
   },
+  autodesk: {
+    framework: 'react',
+    evidence: 'Every build in the accounts that names a framework is in React, and no account has a question on Angular.',
+  },
   binance: {
     framework: 'react',
     mixed: true,
@@ -172,6 +176,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'React components in 2024 to 2025 accounts, plain JavaScript only in 2020 to 2021.',
   },
+  'morgan-stanley': {
+    framework: 'angular',
+    mixed: true,
+    evidence: 'The accounts name Angular for some teams and React for others, so ask which one your team uses.',
+  },
   netflix: {
     framework: 'javascript',
     mixed: true,
@@ -190,6 +199,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     mixed: true,
     evidence: 'React is the only framework named, in a 2023 exercise and a 2024 streaming UI report. Other accounts name JavaScript without a framework.',
+  },
+  'palo-alto-networks': {
+    framework: 'react',
+    mixed: true,
+    evidence: 'The builds of the senior jobs are in React. A web developer in Israel had questions on Angular in 2025.',
   },
   postman: {
     framework: 'react',

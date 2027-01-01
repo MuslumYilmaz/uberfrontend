@@ -34,8 +34,8 @@ describe('company interview processes', () => {
 
   it('covers the companies with enough sourced evidence, using known company slugs', () => {
     expect(entries.map(([slug]) => slug).sort()).toEqual([
-      'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit', 'jpmorgan',
-      'meta', 'microsoft', 'netflix', 'notion', 'okta', 'openai', 'postman', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
+      'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'autodesk', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit', 'jpmorgan',
+      'meta', 'microsoft', 'morgan-stanley', 'netflix', 'notion', 'okta', 'openai', 'palo-alto-networks', 'postman', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
       'verkada', 'visa', 'walmart', 'waymo', 'wix', 'xai', 'yahoo', 'zalando', 'zscaler',
     ]);
     for (const [slug] of entries) {

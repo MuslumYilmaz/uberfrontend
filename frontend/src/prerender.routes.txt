@@ -37,6 +37,7 @@
 /angular/trivia/angular-component-metadata
 /angular/trivia/angular-component-vs-service-responsibilities
 /angular/trivia/angular-controlvalueaccessor-vs-custom-two-way-binding
+/angular/trivia/angular-custom-directive
 /angular/trivia/angular-custom-two-way-binding
 /angular/trivia/angular-data-binding
 /angular/trivia/angular-dependency-injection
@@ -47,6 +48,7 @@
 /angular/trivia/angular-http-what-actually-cancels-request
 /angular/trivia/angular-input-output
 /angular/trivia/angular-interpolation-vs-property-binding
+/angular/trivia/angular-latest-features
 /angular/trivia/angular-lazy-loading
 /angular/trivia/angular-lifecycle-constructor-oninit-afterviewinit-dom
 /angular/trivia/angular-lifecycle-hooks
@@ -63,6 +65,7 @@
 /angular/trivia/angular-prism-syntax-highlighting-ssr-hydration
 /angular/trivia/angular-routing
 /angular/trivia/angular-services
+/angular/trivia/angular-signals
 /angular/trivia/angular-structural-vs-attribute-directives
 /angular/trivia/angular-template-compilation-and-binding
 /angular/trivia/angular-template-driven-vs-reactive-forms-which-scales
@@ -94,6 +97,7 @@
 /companies/american-express/preview
 /companies/anduril/preview
 /companies/apple/preview
+/companies/autodesk/preview
 /companies/binance/preview
 /companies/bloomberg/preview
 /companies/booking-com/preview
@@ -119,10 +123,12 @@
 /companies/jpmorgan/preview
 /companies/meta/preview
 /companies/microsoft/preview
+/companies/morgan-stanley/preview
 /companies/netflix/preview
 /companies/notion/preview
 /companies/okta/preview
 /companies/openai/preview
+/companies/palo-alto-networks/preview
 /companies/postman/preview
 /companies/revolut/preview
 /companies/rippling/preview
@@ -317,6 +323,7 @@
 /javascript/coding/js-deep-clone
 /javascript/coding/js-deep-clone-cycles-3
 /javascript/coding/js-deep-equal
+/javascript/coding/js-deep-merge
 /javascript/coding/js-delegated-events-1
 /javascript/coding/js-delegated-events-2
 /javascript/coding/js-delegated-events-3
@@ -371,6 +378,7 @@
 /javascript/coding/js-k-diff-pairs-and-longest-run
 /javascript/coding/js-keypad-steps-and-square-points
 /javascript/coding/js-keypad-words-and-letter-case
+/javascript/coding/js-knapsack-best-value
 /javascript/coding/js-kth-largest-number-string
 /javascript/coding/js-kv-store-transactions
 /javascript/coding/js-landing-and-meeting-times
@@ -391,6 +399,7 @@
 /javascript/coding/js-min-stack-and-sort-a-stack
 /javascript/coding/js-modular-power
 /javascript/coding/js-named-task-scheduler
+/javascript/coding/js-nested-list-indent-and-totals
 /javascript/coding/js-nested-list-iterator
 /javascript/coding/js-next-greater-and-daily-temperatures
 /javascript/coding/js-next-word-predictor
@@ -558,6 +567,7 @@
 /javascript/trivia/js-npm-versions-and-lockfile
 /javascript/trivia/js-null-coalescing-operator
 /javascript/trivia/js-null-undefined-undeclared
+/javascript/trivia/js-number-literals-and-precision
 /javascript/trivia/js-object-create-vs-new
 /javascript/trivia/js-object-creation-methods
 /javascript/trivia/js-object-destructuring
@@ -577,6 +587,7 @@
 /javascript/trivia/js-separation-of-concerns-single-file-components
 /javascript/trivia/js-service-workers-modern-web-apis
 /javascript/trivia/js-shallow-vs-deep-copy
+/javascript/trivia/js-single-threaded
 /javascript/trivia/js-solid-principles
 /javascript/trivia/js-spa-oauth-token-storage
 /javascript/trivia/js-spread-vs-rest-parameters
@@ -612,6 +623,7 @@
 /javascript/trivia/web-app-several-languages
 /javascript/trivia/web-content-security-policy
 /javascript/trivia/web-core-web-vitals
+/javascript/trivia/web-csr-vs-ssr
 /javascript/trivia/web-mobile-friendly-website
 /javascript/trivia/web-monorepo
 /javascript/trivia/web-performance-optimize-load-time
@@ -704,14 +716,17 @@
 /react/coding/react-points-into-formation
 /react/coding/react-poll-percentages
 /react/coding/react-progress-bar-thresholds
+/react/coding/react-quiz-app
 /react/coding/react-rest-and-graphql-list
 /react/coding/react-reusable-form-hook
 /react/coding/react-role-aware-routes
+/react/coding/react-save-every-change
 /react/coding/react-schema-form-submit
 /react/coding/react-seat-picker
 /react/coding/react-select-compound-api
 /react/coding/react-shopping-cart
 /react/coding/react-shuffle-and-deal-cards
+/react/coding/react-side-menu-practice-clocks
 /react/coding/react-snake-game
 /react/coding/react-sortable-api-table
 /react/coding/react-star-catalogue-four-levels
@@ -831,6 +846,7 @@
 /system-design/resilient-checkout-payment-flow
 /system-design/scalable-notifications-feed
 /system-design/schema-driven-admin-forms
+/system-design/search-and-filters-large-table
 /system-design/shared-calendar-frontend
 /system-design/shopping-cart-page-and-widget
 /system-design/ui-component-state-from-mock
