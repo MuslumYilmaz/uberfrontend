@@ -32,7 +32,8 @@
       "epam",
       "de-shaw",
       "zscaler",
-      "yahoo"
+      "yahoo",
+      "autodesk"
     ],
     "answer": {
       "blocks": [
@@ -650,7 +651,9 @@
       "epam",
       "zscaler",
       "wix",
-      "yahoo"
+      "yahoo",
+      "palo-alto-networks",
+      "morgan-stanley"
     ],
     "answer": {
       "blocks": [
@@ -937,7 +940,8 @@
       "ibm",
       "uipath",
       "wix",
-      "yahoo"
+      "yahoo",
+      "autodesk"
     ],
     "answer": {
       "blocks": [
@@ -1108,7 +1112,8 @@
       "american-express",
       "cisco",
       "zscaler",
-      "yahoo"
+      "yahoo",
+      "autodesk"
     ],
     "answer": {
       "blocks": [
@@ -1587,7 +1592,8 @@
       "ibm",
       "uipath",
       "yahoo",
-      "postman"
+      "postman",
+      "morgan-stanley"
     ],
     "answer": {
       "blocks": [
@@ -1794,7 +1800,8 @@
     "importance": 4,
     "companies": [
       "google",
-      "zscaler"
+      "zscaler",
+      "autodesk"
     ],
     "answer": {
       "blocks": [
@@ -2557,7 +2564,8 @@
       "google",
       "apple",
       "bloomberg",
-      "epam"
+      "epam",
+      "autodesk"
     ],
     "answer": {
       "blocks": [
@@ -3129,7 +3137,10 @@
       "cisco",
       "epam",
       "wix",
-      "yahoo"
+      "yahoo",
+      "palo-alto-networks",
+      "autodesk",
+      "morgan-stanley"
     ],
     "answer": {
       "blocks": [
@@ -3439,7 +3450,8 @@
     "companies": [
       "apple",
       "meta",
-      "walmart"
+      "walmart",
+      "morgan-stanley"
     ],
     "answer": {
       "blocks": [
@@ -3711,7 +3723,8 @@
       "binance",
       "american-express",
       "zscaler",
-      "yahoo"
+      "yahoo",
+      "palo-alto-networks"
     ],
     "answer": {
       "blocks": [
@@ -4093,7 +4106,8 @@
       "bloomberg",
       "ibm",
       "cisco",
-      "epam"
+      "epam",
+      "palo-alto-networks"
     ],
     "answer": {
       "blocks": [
@@ -5428,7 +5442,8 @@
       "amazon",
       "microsoft",
       "goldman-sachs",
-      "wix"
+      "wix",
+      "autodesk"
     ],
     "answer": {
       "blocks": [
@@ -6479,7 +6494,8 @@
     "companies": [
       "spotify",
       "deel",
-      "wix"
+      "wix",
+      "autodesk"
     ],
     "answer": {
       "blocks": [
@@ -8651,7 +8667,8 @@
       "american-express",
       "cisco",
       "epam",
-      "de-shaw"
+      "de-shaw",
+      "palo-alto-networks"
     ],
     "answer": {
       "blocks": [
@@ -9388,7 +9405,8 @@
       "openai",
       "walmart",
       "binance",
-      "visa"
+      "visa",
+      "morgan-stanley"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -11173,7 +11191,9 @@
       "best-practices"
     ],
     "importance": 4,
-    "companies": [],
+    "companies": [
+      "morgan-stanley"
+    ],
     "answer": {
       "blocks": [
         {
@@ -11511,7 +11531,8 @@
     ],
     "importance": 4,
     "companies": [
-      "zalando"
+      "zalando",
+      "palo-alto-networks"
     ],
     "answer": {
       "blocks": [
@@ -12259,7 +12280,8 @@
       "cisco",
       "de-shaw",
       "yahoo",
-      "postman"
+      "postman",
+      "palo-alto-networks"
     ],
     "answer": {
       "blocks": [
@@ -16814,7 +16836,8 @@
       "goldman-sachs",
       "expedia",
       "ibm",
-      "de-shaw"
+      "de-shaw",
+      "morgan-stanley"
     ],
     "answer": {
       "blocks": [
@@ -19172,7 +19195,8 @@
     ],
     "importance": 4,
     "companies": [
-      "american-express"
+      "american-express",
+      "morgan-stanley"
     ],
     "answer": {
       "blocks": [
@@ -25662,6 +25686,1048 @@
       "searchIntent": "A frontend candidate wants to know what an IIFE is, why it has brackets around it, what it was used for, and whether modules and const have made it useless.",
       "readerPromise": "You can say in 20 seconds what an IIFE is, show the bug that it prevents, compare it with a block and a module, and name the places where it still helps.",
       "uniqueAngle": "Two small scripts on a beach page use the same name, and one button shows the wrong time for the bus. The same bug is repaired with an IIFE, a block and a module. Every message comes from a run.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-single-threaded",
+    "title": "Is JavaScript single-threaded? Why a long loop freezes the page",
+    "description": "Yes, for the code of one page. It runs on one thread, the main thread, and does one thing at a time. The browser waits for files, timers and clicks outside of your code. Then it puts your callback into a queue. The main thread also updates the page, so a long loop holds back every click and almost every change. Do the work in parts with real pauses, or move it to a worker.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "event-loop",
+      "performance",
+      "async",
+      "web-workers",
+      "rendering",
+      "browser",
+      "fundamentals"
+    ],
+    "importance": 5,
+    "companies": [
+      "autodesk"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n**The code of a page has one thread,** the **main thread**. It has one call stack, the list of the running functions. So it does one thing at a time, and no other code can interrupt it.\n\n**The browser around it has more threads.** They load files, wait for timers and decode pictures. When a file is there or a timer is over, your callback goes into a queue. It runs when the main thread is free.\n\n**The main thread also updates the page.** It draws between two tasks, not in the middle of one. During a loop of one second, no new text appears, and a click has to wait.\n\n**What to do:** do less work, give the browser a turn often, or move the work to a worker. A worker has its own thread."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a button that seems to do nothing</strong>\n\nA wool shop turns a photo into a knitting pattern. The photo has 800 by 500 pixels, and each pixel becomes one stitch. For each stitch, the code looks for the closest of 900 wool colors: 360 million comparisons. `knitRow(row)` does them for one of the 500 rows."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<button id=\"make\">Make the pattern</button>\n<button id=\"stop\">Stop</button>\n<p id=\"info\">Ready</p>"
+        },
+        {
+          "type": "text",
+          "text": "The first version:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// without this line, \"stop\" would be the built-in function window.stop\nconst [make, stop, info] = document.querySelectorAll('#make, #stop, #info');\n\nmake.addEventListener('click', () => {\n  info.textContent = 'Working…';\n  for (let row = 0; row < 500; row += 1) knitRow(row);\n  info.textContent = 'Done';\n});"
+        },
+        {
+          "type": "text",
+          "text": "We clicked in Chromium 159, the base of Chrome. The page said \"Ready\" for 1.1 s, then \"Done\", and never \"Working…\". This is the order:\n\n1. The click starts a task. Its first line changes the text, but only in the DOM, not yet on the screen.\n2. The loop keeps the main thread busy.\n3. The last line changes the text again.\n4. The task ends. Only now can the browser draw the page, with the last text.\n\n**How do you find such a task?** A task of 50 ms or more is a **long task**. Paste this into the console of Chrome. It also prints earlier ones. Safari and Firefox report none."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "new PerformanceObserver((list) => {\n  for (const task of list.getEntries()) {\n    console.log('Long task:', Math.round(task.duration), 'ms');\n  }\n}).observe({ type: 'longtask', buffered: true });"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Long task: 1056 ms"
+        },
+        {
+          "type": "text",
+          "text": "The [Performance panel](/javascript/trivia/js-performance-profiling-workflow) shows which function took the time. The [INP](/javascript/trivia/web-core-web-vitals) is about the longest time from a click or key to the next picture. Good is up to 200 ms. Here, the first click takes 1.1 s."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>The trap: await alone is not a pause</strong>\n\nMany people split the loop like this, in an `async` function:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "for (let row = 0; row < 500; row += 1) {\n  knitRow(row);\n  await Promise.resolve(); // the browser gets no turn here\n}"
+        },
+        {
+          "type": "text",
+          "text": "We measured one long task of 997 ms, and still no \"Working…\". After an `await` on a finished promise, the rest runs as a [microtask](/javascript/trivia/js-microtasks-vs-macrotasks). The browser empties their queue before it draws the page or takes the next click. So 500 microtasks are as bad as one loop.\n\n`await fetch(...)` is different. There the code really waits, and the answer arrives in a later task, so \"Working…\" appears. But every row waits for the network."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scissors'></i> <strong>Do the work in parts</strong>\n\nFirst ask whether the work can get smaller. Our test picture, a drawing, has only 6,589 colors. If the code remembers the wool for each color, one second becomes about 25 ms. If that is not enough, split the work with real pauses. A real pause ends the task, and the rest of the work starts in a new one:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "let stopped = false;\nstop.addEventListener('click', () => { stopped = true; });\nmake.addEventListener('click', makePattern);\n\nasync function makePattern() {\n  make.disabled = true; // no second run at the same time\n  stopped = false;\n  info.textContent = 'Working…';\n  let start = performance.now();\n  for (let row = 0; row < 500 && !stopped; row += 1) {\n    knitRow(row);\n    if (performance.now() - start > 20) {\n      await pause();\n      start = performance.now();\n    }\n  }\n  info.textContent = stopped ? 'Stopped' : 'Done';\n  make.disabled = false;\n}\n\nfunction pause() {\n  if (globalThis.scheduler?.yield) return scheduler.yield();\n  return new Promise((resolve) => setTimeout(resolve)); // Safari and older browsers\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **The limit is a time, not a number of rows.** On a slow phone, a row takes longer, but a part still ends after 20 ms and the current row. We stay well below 50 ms, because the answer to a click needs time too.\n- **Other code runs in a pause.** So \"Stop\" works. But a second click on the other button would start a second run, so we disable it. If a row can fail, enable it in a `finally`."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version",
+            "Text shows after",
+            "Stop, clicked at 0.3 s, answered after",
+            "Long task",
+            "Done after"
+          ],
+          "rows": [
+            [
+              "All rows at once",
+              "Never",
+              "0.8 s",
+              "1056 ms",
+              "1.1 s"
+            ],
+            [
+              "`await Promise.resolve()` after each row",
+              "Never",
+              "0.8 s",
+              "997 ms",
+              "1.0 s"
+            ],
+            [
+              "Text first, all rows in a timer after the next picture",
+              "Under 50 ms",
+              "0.8 s",
+              "1084 ms",
+              "1.1 s"
+            ],
+            [
+              "`setTimeout` after each row",
+              "Under 50 ms",
+              "Under 50 ms",
+              "None",
+              "3.0 s"
+            ],
+            [
+              "`requestAnimationFrame`, then `setTimeout`, after each row",
+              "Under 50 ms",
+              "Under 50 ms",
+              "None",
+              "8.3 s"
+            ],
+            [
+              "`setTimeout` after 20 ms of work",
+              "Under 50 ms",
+              "Under 50 ms",
+              "None",
+              "1.2 s"
+            ],
+            [
+              "`scheduler.yield()` after 20 ms of work",
+              "Under 50 ms",
+              "Under 50 ms",
+              "None",
+              "1.1 s"
+            ],
+            [
+              "All rows in a worker",
+              "Under 50 ms",
+              "Under 50 ms",
+              "None",
+              "1.0 s"
+            ]
+          ],
+          "caption": "Medians (the middle values) of five runs in Chromium 159, and of five more with the click. Runs of one version differed by up to 0.2 s. \"Text\" is \"Working…\". Both times end with the next picture.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **Parts do not make the work faster.** The page only answers in between.\n- **Too many pauses cost time.** From about the fifth `setTimeout` in a chain, a browser waits at least 4 ms each time. With 500 pauses, that is two more seconds.\n- **A pause until the next picture is long.** `requestAnimationFrame` waits for the next of 60 pictures per second. So 500 rows took 8.3 s."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Which pause should you take?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Pause",
+            "Take it for",
+            "The second timer ran after"
+          ],
+          "rows": [
+            [
+              "`scheduler.yield()`",
+              "Work that the visitor is waiting for",
+              "1.1 s"
+            ],
+            [
+              "`setTimeout`",
+              "The same work, when other code must not wait, or in Safari",
+              "131 ms"
+            ],
+            [
+              "`scheduler.yield()` in a background task",
+              "Work that nobody is waiting for",
+              "110 ms"
+            ]
+          ],
+          "caption": "Chromium 159, 20 ms of work between two pauses. A second timer, set to 100 ms, shows how long other code has to wait.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The browser has several queues, for example for clicks and timers, and chooses the next one.\n\n- **Yielding has a price.** Clicks and keys come first, then your work goes on. Timers and network answers waited until the end. The page drew only 13 new pictures per second instead of 60, too few for an animation in JavaScript.\n- **A timer lets the others in.** Most of what was already waiting comes first. Our second timer came due in the middle of a part, and Chromium ran it only after the next part.\n- **A hidden tab slows timers down, to save power.** One `setTimeout` takes about a second, in Chrome later up to a minute. `requestAnimationFrame` stands still, the others and a worker go on.\n\nStart a background task like this. `prepareOtherPhotos` works in parts, and its pauses get the same low priority:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const options = { priority: 'background' };\nif (globalThis.scheduler?.yield) scheduler.postTask(prepareOtherPhotos, options);\nelse setTimeout(prepareOtherPhotos); // Safari and older browsers"
+        },
+        {
+          "type": "text",
+          "text": "`scheduler.yield()` works in Chrome and Edge since version 129, `scheduler.postTask()` since 94. Firefox has both since 142, Safari 27 has neither."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>A worker: a second thread</strong>\n\nA worker is a script with its own thread and memory. Its loop needs no pauses. The page and the worker both load `knit.js`, with `knitRow` and the array `pattern`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// knit-worker.js\nlet photo, wool; // knitRow reads these two\nimportScripts('knit.js'); // knitRow and the empty array \"pattern\"\n\nonmessage = ({ data }) => {\n  photo = data.photo;\n  wool = data.wool;\n  for (let row = 0; row < 500; row += 1) knitRow(row);\n  postMessage(pattern);\n};"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "make.addEventListener('click', () => {\n  make.disabled = true;\n  info.textContent = 'Working…';\n  const worker = new Worker('knit-worker.js');\n  worker.postMessage({ photo, wool }); // the worker gets copies\n  worker.onmessage = ({ data }) => {\n    pattern.set(data); // the result goes into the array of the page\n    finish('Done');\n  };\n  worker.onerror = () => finish('Failed');\n  stop.onclick = () => finish('Stopped');\n\n  function finish(text) {\n    worker.terminate(); // the page hears nothing more from it\n    stop.onclick = null;\n    info.textContent = text;\n    make.disabled = false;\n  }\n});"
+        },
+        {
+          "type": "text",
+          "text": "- **It cannot touch the page.** A worker has no `document`, because two threads could then change one element at the same time.\n- **Messages are copies, and copying takes time on the main thread.** The photo, one array with 1.6 million numbers, took about 1 ms. A list of 400,000 small objects took 90 ms, a long task of its own. Large arrays of numbers can be [handed over without a copy](/javascript/trivia/js-web-workers-basics).\n- **It needs time to start.** An almost empty one took 5 ms here. For a few milliseconds of work, it is not worthwhile.\n- **A stopped worker may still run.** After `terminate()`, the page gets no more messages. In Chromium, the loop itself went on for up to two seconds.\n\n**Parts or a worker?** Take parts when the work changes the page. Take a worker for a long calculation whose data is quick to copy, like our pattern."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-film'></i> <strong>What still moves while the main thread is busy</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What",
+            "With a busy main thread"
+          ],
+          "rows": [
+            [
+              "An animation of `transform` or `opacity` that is already running, from CSS or `element.animate()`",
+              "Goes on"
+            ],
+            [
+              "A CSS animation of `left`, `width` or `background-color`",
+              "Stands still"
+            ],
+            [
+              "An animation that JavaScript moves step by step",
+              "Stands still"
+            ],
+            [
+              "A video, and in Chromium also a GIF",
+              "Goes on"
+            ],
+            [
+              "Scrolling with the mouse wheel",
+              "Goes on, except over an element whose `wheel` listener could stop it (no `passive: true`)"
+            ],
+            [
+              "The blinking cursor, typing, `:hover`, selecting text",
+              "Stands still. Typed letters show afterwards"
+            ]
+          ],
+          "caption": "Chromium 159, while a loop ran for two seconds.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "What goes on is the work of other threads, above all the **compositor**. It moves parts of the page that are already drawn. So a spinner can turn smoothly on a page that answers nothing."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **\"An async function runs in the background.\"** It starts at once, on the same thread. Our loop in an `async` function blocked the page just as long. So does a loop in `new Promise(...)`.\n- **\"I put the work into a timer, so nothing freezes.\"** The text may show first, but the freeze still comes.\n- **Forgetting that things change in a pause.** The visitor may load another photo. Check this after each pause, as our loop does with `stopped`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"If there is only one thread, how can JavaScript be asynchronous?\"** Because waiting is not work. `fetch` starts the request and returns at once. The browser waits outside of JavaScript and then puts the rest of your code into a queue. From there, the [event loop](/javascript/trivia/js-event-loop) starts it.\n\n**\"Is it the language or the browser?\"** Both. The language never interrupts running code to start other code. The browser decides how many threads there are, and a worker is one more. They share no variables, only the memory of a `SharedArrayBuffer`. For that, the server normally sends the headers `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy`.\n\n**\"Does every tab have its own thread?\"** Usually, but not always. In Chromium on a computer, an iframe from our own server froze with our page. One from another website did not. [Tabs and processes](/javascript/trivia/js-browser-tabs-processes-threads) explains why.\n\n**\"Does React solve this?\"** Partly. With `startTransition`, React can [stop between two components](/react/trivia/react-concurrent-rendering) and answer a key first, but not inside your own loop. We gave React 19.3 one second of work and pressed a key after 0.2 s. With 200 components, the letter showed after 16 ms, with one slow component after 0.8 s.\n\n**\"And in Node.js?\"** The same: a long loop blocks all visitors of that process. Move it to a worker thread (`node:worker_threads`). Asynchronous file access and `dns.lookup()` use a few other threads, from the library libuv. Waiting for the network does not.\n\n**\"Can a page freeze without a loop?\"** Yes. The browser may have to lay out thousands of elements, or the engine cleans up memory, see [garbage collection](/javascript/trivia/js-garbage-collection-and-gc-pauses)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nOne main thread runs your code, takes the clicks and updates the page. An `await` on a finished promise is not a pause. Give the browser a real turn often, or use a worker."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "Is JavaScript Single-Threaded? Long Tasks Explained",
+      "description": "JavaScript runs on one main thread, so a long loop freezes the page. See how to break it up with scheduler.yield, setTimeout or a worker, with numbers."
+    },
+    "incidentCard": {
+      "title": "The Tables of the Wedding",
+      "scenario": "A page looks for the best tables for 120 wedding guests. It compares 40,000 plans in groups of 200, which takes four seconds. The work has to stay on the main thread. After each group, the code has `await Promise.resolve()`, so that the page can breathe. But the text \"Comparing plans…\" never appears, and the button \"Cancel\" answers only at the end. What do you change?",
+      "options": [
+        {
+          "id": "real-pause-after-each-group",
+          "label": "Wait for scheduler.yield() after each group, and for a timer in browsers without it."
+        },
+        {
+          "id": "promise-all-for-the-groups",
+          "label": "Start one promise for each group and wait for all of them with Promise.all, so that the groups run side by side."
+        },
+        {
+          "id": "text-in-animation-frame",
+          "label": "Set the text and the answer to \"Cancel\" in requestAnimationFrame, so that both come before the next group."
+        }
+      ],
+      "correctOptionId": "real-pause-after-each-group",
+      "rereadPrompt": "Not quite. Starting a promise runs its work on the same thread, and an await on a finished promise is only a microtask. So all 200 groups still run before the browser draws or takes a click. Promise.all starts no second thread, and requestAnimationFrame runs only when the browser gets a turn. Reread The trap: await alone is not a pause."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can connect one thread with a frozen page, and whether you know which pause really gives the browser a turn.",
+      "tests": [
+        "What one call stack means for clicks, timers and changes of the page, and who does the waiting for a request",
+        "Why an await on a finished promise does not help, and what setTimeout, scheduler.yield and requestAnimationFrame do instead",
+        "When a worker is the better way, and what it costs to send data to it"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-single-threaded.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-single-threaded.json",
+      "primaryKeyword": "is javascript single-threaded",
+      "searchIntent": "A frontend candidate wants to explain what it means that JavaScript is single-threaded, how it can still be asynchronous, why a long task holds back clicks and changes of the page, and how to break it up.",
+      "readerPromise": "You can say in half a minute what single-threaded means, show why a page freezes during a long loop, and choose between a pause, a background task and a worker.",
+      "uniqueAngle": "One button and one second of work, measured in eight versions in Chromium 159. The table shows which pause is no pause, and what each real one costs.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-csr-vs-ssr",
+    "title": "CSR vs SSR: what is the difference, and when do you choose which?",
+    "description": "With client-side rendering (CSR), the browser builds the page with a script that also asks for the data. With server-side rendering (SSR), the server sends HTML with the content for each request. On a first visit, SSR usually shows the content earlier, and readers without scripts get it too. But the server has more work, and most buttons still wait for the script.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "ssr",
+      "rendering",
+      "hydration",
+      "performance",
+      "web-performance",
+      "seo",
+      "caching",
+      "streaming",
+      "spa",
+      "react",
+      "browser",
+      "frontend-architecture"
+    ],
+    "importance": 5,
+    "companies": [
+      "autodesk",
+      "morgan-stanley"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nThe question is who turns the data into a page, and when.\n\n- **CSR**, client-side rendering: the browser does it. It gets an almost empty page and a script that asks for the data.\n- **SSR**, server-side rendering: the server does it, for each request. The browser can show the content before the script has arrived.\n- **SSG**, static site generation: the same as SSR, but once and ahead of time. Everybody gets the same file.\n\nOn a first visit, SSR and SSG usually show the content earlier. They also give it to readers that run no scripts, such as many link previews. But a finished page is not yet a working page: most buttons still wait for the script. With SSR, the server also has work for each request. So I choose for each page, not for the whole app."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one page, sent in three ways</strong>\n\nA cave shows its opening hours and the tours of the day. The tours come from a booking system that needs 0.3 seconds. We built the page with React 19.3. This component is the same in all versions:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "export function CavePage({ tours }) {\n  return (\n    <main>\n      <h1>Whispering Cave</h1>\n      <p>Open every day from 10 to 17.</p>\n      {tours ? <Tours tours={tours} /> : <p>Loading the tours…</p>}\n    </main>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "`Tours` shows six tours and the button \"Only short tours\", which hides the long ones.\n\n**CSR.** The server sends the same small file to everybody. The rest happens in the browser:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "function App() {\n  const [tours, setTours] = useState(null);\n  useEffect(() => {\n    fetch('/api/tours').then((answer) => answer.json()).then(setTours);\n  }, []);\n  return <CavePage tours={tours} />;\n}\n\ncreateRoot(document.getElementById('root')).render(<App />);"
+        },
+        {
+          "type": "text",
+          "text": "**SSR.** The server gets the tours first and then sends the finished page:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// On the server, for each request\nasync function sendPage(response) {\n  const tours = await loadTours(); // asks the booking system\n  const html = renderToString(<CavePage tours={tours} />);\n  response.setHeader('Content-Type', 'text/html; charset=utf-8');\n  response.end(fullPage(html, tours));\n}\n\n// In the browser (another file), when the script has arrived\nconst tours = JSON.parse(document.getElementById('tours').textContent);\nhydrateRoot(document.getElementById('root'), <CavePage tours={tours} />);"
+        },
+        {
+          "type": "text",
+          "text": "`fullPage` puts the HTML into a template and adds the tours as data, in a script tag with the id `tours`. `hydrateRoot` connects the component to the finished HTML and needs the same data for it. So the tours are in the file twice. Error handling is left out.\n\n**SSG.** A build script runs `renderToString` once and saves the page as a file.\n\nHere is the content of `<body>`, cut at `[...]`, with line breaks added:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!-- CSR -->\n<div id=\"root\"></div>\n\n<!-- SSR and SSG -->\n<div id=\"root\"><main><h1>Whispering Cave</h1>\n<p>Open every day from 10 to 17.</p>\n<button aria-pressed=\"false\">Only short tours</button>\n<ul><li>10:30 Lantern walk, 45 minutes, 12 places free. [...]</main></div>\n<script type=\"application/json\" id=\"tours\">[{\"time\":\"10:30\",[...]</script>"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>What we measured</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version",
+            "First byte",
+            "Heading",
+            "Tours",
+            "A click works",
+            "HTML, not compressed"
+          ],
+          "rows": [
+            [
+              "CSR",
+              "0.15 s",
+              "1.81 s",
+              "2.31 s",
+              "2.31 s",
+              "0.4 KB"
+            ],
+            [
+              "SSR",
+              "0.45 s",
+              "0.51 s",
+              "**0.51 s**",
+              "2.11 s",
+              "2.3 KB"
+            ],
+            [
+              "SSG",
+              "0.15 s",
+              "0.22 s",
+              "**0.22 s**",
+              "1.82 s",
+              "2.3 KB"
+            ]
+          ],
+          "caption": "Medians (the middle values) of six first visits with Chromium 159, set up like a slow phone: 1.6 Mbit/s, a processor slowed down 4 times, and 150 ms on the way for each request, without opening the connection. The script has 271 KB, compressed. 200 KB of it do nothing. They stand for the download of a real app, not for its work, and cost about 1 second.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The same as a picture. Each character is 0.1 seconds. `.` is an empty screen, `-` only the heading, `o` tours with a dead button, `#` a page that works:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "     0 s       1 s       2 s\nCSR  ..................-----##\nSSR  .....oooooooooooooooo####\nSSG  ..oooooooooooooooo#######"
+        },
+        {
+          "type": "text",
+          "text": "These times have names. The first byte is TTFB, Time to First Byte. The heading is FCP, First Contentful Paint. The largest text is a tour, so the tours are the [LCP](/javascript/trivia/web-core-web-vitals), Largest Contentful Paint.\n\n- **SSR shows the tours 1.8 seconds earlier.** The browser can [show HTML while it reads it](/html/trivia/html-parsing-rendering). It does not wait for our script, because its tag has `defer`.\n- **But SSR is not usable much earlier.** For 1.6 seconds, the button does nothing. We tapped it in this time, and the tap was lost.\n- **SSG does not wait for the booking system.** But its data are as old as the last build.\n- **On the second visit, the script comes from the cache of the browser.** Now CSR shows the heading first, after 0.35 seconds, but the tours only after 0.83. SSR needs 0.52 for both.\n\n**What if the booking system is slow?** The same visits with 3 seconds instead of 0.3:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version",
+            "Heading",
+            "Tours",
+            "A click works"
+          ],
+          "rows": [
+            [
+              "CSR",
+              "1.81 s",
+              "4.99 s",
+              "5.00 s"
+            ],
+            [
+              "SSR",
+              "3.22 s",
+              "3.22 s",
+              "4.82 s"
+            ],
+            [
+              "SSR, streamed",
+              "0.21 s",
+              "3.20 s",
+              "3.21 s"
+            ]
+          ],
+          "caption": "Medians of six first visits. \"Streamed\" means that the server sends the heading at once and the tours later.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Now the screen stays empty longer with SSR than with CSR. One slow query holds back the whole page, unless you stream it or leave it to the browser. With the stream, the button also works first: the script loads during the wait."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>CSR vs SSR vs SSG: the table to say aloud</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "CSR",
+            "SSR",
+            "SSG"
+          ],
+          "rows": [
+            [
+              "What is in the first HTML?",
+              "Almost nothing",
+              "The content",
+              "The content"
+            ],
+            [
+              "Who asks for the data?",
+              "The browser, after the script",
+              "The server, for each request",
+              "The build"
+            ],
+            [
+              "What does the first text wait for?",
+              "The script",
+              "The data on the server",
+              "Only the HTML and its CSS"
+            ],
+            [
+              "When does a click work?",
+              "After the script. Buttons that need the data work after the data",
+              "After the script",
+              "After the script"
+            ],
+            [
+              "May a [CDN](/javascript/trivia/http-caching-basics), a cache for all visitors, keep the HTML?",
+              "Yes, until the next release",
+              "Only without data of one visitor, and only as long as the data may be old",
+              "Yes, until the next build"
+            ],
+            [
+              "What does the server do?",
+              "Sends a file and the data",
+              "Builds the page",
+              "Sends a file"
+            ],
+            [
+              "Search engines and previews",
+              "It depends on the reader",
+              "They get the content",
+              "They get the content"
+            ],
+            [
+              "Private data",
+              "The browser asks for them after the login",
+              "In the HTML. The server must know the visitor, usually by a cookie",
+              "A finished file cannot know the visitor"
+            ],
+            [
+              "Offline, with a [service worker](/javascript/trivia/js-service-workers-modern-web-apis)",
+              "The app, if its files and data are stored",
+              "Stored pages",
+              "Stored pages"
+            ]
+          ],
+          "caption": "For the first page of a visit. In an interview, say the first five rows.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>SEO: what is documented</strong>\n\n- **Google runs JavaScript, but in a second step.** It reads the HTML first. Later, a browser without a window runs the scripts. Google says that this may take a few seconds, or longer.\n- **Google does not click or scroll.** Text that is loaded only after a tap can be missed.\n- **Not all bots run scripts.** Google says so in its own guide, and still advises rendering on the server or ahead of time. Applebot may render pages in a browser, says Apple. For most AI crawlers, we found no official statement (December 2026). Plan as if they run no scripts.\n- **A missing page** should have the status 404. Many CSR apps send 200 for every address. Google calls this a soft 404.\n- **Link previews** read the title, text and picture from meta tags in the HTML, such as `og:title`. Apple says that its previews in Messages run no JavaScript. So if a CSR app sends the same HTML file for all addresses, they all get the same preview.\n\nSSR alone does not make a page rank well."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Hydration, streaming, Server Components, ISR</strong>\n\n- **Hydration.** The HTML from the server has no click handlers. When the script runs, React [builds the same page again](/react/trivia/react-ssr-hydration) in memory and connects it to the elements that are already there. Only now \"I see it\" becomes \"I can use it\".\n- **Streaming.** The server sends one answer in parts: first the heading, later the tours. In React, you use `renderToPipeableStream` and put `<Suspense>` around the slow part. This part must wait for its data itself, for example with `use`. Without scripts, a late part stays hidden. The status code goes out with the first part. If the tours fail later, it cannot become a 500 any more.\n- **Server Components** run on the server or in the build, and the browser never gets their code. SSR is something else: the browser still gets the code of the components, for hydration.\n- **ISR**, incremental static regeneration, is a name from Next.js. A static page gets an age limit, for example 60 seconds. The first visitor after it still gets the old page, however old it is. Meanwhile, the server builds a new one. The general name is stale-while-revalidate."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>How to choose: by the page, not by the app</strong>\n\nMust people find the page or share it? Is it the same for everybody? How old may it be?"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Page",
+            "Decision",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "A shop page with price and stock",
+              "SSR without cart and name, and a CDN keeps the page for a minute",
+              "People find it by search and share it. A price that is a minute old does little harm if the order checks it again"
+            ],
+            [
+              "A dashboard behind a login",
+              "CSR",
+              "No search engine needs it, people stay long, and no server has to build pages"
+            ],
+            [
+              "A document that changes once a week",
+              "SSG, with a new build after each change",
+              "It is the same for everybody. [A help center](/system-design/help-center-publishing) works like this"
+            ],
+            [
+              "A map editor",
+              "CSR",
+              "It is empty without its script. HTML from the server could show only a frame"
+            ]
+          ],
+          "caption": "One decision for each page.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**And the cave?** A mix. Every night, we would build the opening hours and the tours of the day. The browser would ask for the free places, and the page would keep room for them.\n\nFrameworks let you choose for each route. In Angular, this is `RenderMode.Client`, `RenderMode.Server` or `RenderMode.Prerender`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**Reading the browser on the server.** We used `window.innerWidth` in a component, and Node.js stopped with `ReferenceError: window is not defined`. Read `window`, `document` and `localStorage` in an effect or a click handler. Both run only in the browser.\n\n**A clock or a random number in the page.** A sign used `new Date().getHours()`. At 11:00, our server in the time zone UTC wrote \"Open now\". The browser in New York said \"Closed now\". In development, React reported `Hydration failed because the server rendered text didn't match the client`, and built the whole page again, not only the sign. Always compute such a value in the time zone of the cave. With SSR, do it once on the server, and send it along as data. If the page is built ahead or cached, do it in an effect.\n\n**A name in a shared cache.** The server wrote \"Hello, Ada!\" into the page, with `Cache-Control: public, max-age=60`. In our test, a shared cache gave Ada's page to Ben. HTML with data of one visitor needs `Cache-Control: private` (only their own browser may keep it) or `no-store` (nobody may). Check that no CDN rule overrides it. Or leave the data out, and let the browser ask for them. Even without a cache, a name in one variable for all requests does the same harm.\n\n**Data in a script tag without care.** `JSON.stringify` does not change `<`. We put `</script>` and an image with an `onerror` into the text of a tour, and the code ran. Our `fullPage` therefore uses `JSON.stringify(tours).replace(/</g, '\\\\u003c')`. With only one backslash, this changes nothing."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"How do you make a CSR page faster?\"** Send [less script for the first page](/react/trivia/react-code-splitting-module-federation), and let the browser cache it for long, with a hash in the file name. Start the data request early: with `<link rel=\"preload\" href=\"/api/tours\" as=\"fetch\" crossorigin>`, our tours came after 1.87 seconds instead of 2.31. Without `crossorigin`, Chromium asked twice.\n\n**\"The page is there, but the button is dead. What do you do?\"** Send less script, for example with Server Components, and load large parts later. Use real links and forms: the browser [follows them](/javascript/trivia/js-what-happens-when-you-type-a-url) without your script. Angular can also repeat early clicks after hydration, with `withEventReplay`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nOn a first visit, finished HTML is usually seen earlier, but the script decides when it can be used."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "CSR vs SSR vs SSG: Differences and When to Use Each",
+      "description": "Client-side vs server-side rendering for interviews: one React page as CSR, SSR and SSG, with measured times, a comparison table, SEO facts and how to choose."
+    },
+    "incidentCard": {
+      "title": "The Greeting of the Chess Club",
+      "scenario": "The server of a chess club builds the home page for each request. At the top stands \"Hello\" with the name of the member, below are the dates of the next evenings. Since yesterday, a CDN keeps each page for five minutes, and the server has much less work. Today, Lena reads \"Hello, Tom!\". The dates should stay in the HTML, and the server should not get its old work back. What do you change?",
+      "options": [
+        {
+          "id": "keep-it-for-five-seconds",
+          "label": "Let the CDN keep the page for only five seconds. Then nobody gets the page of another member any more."
+        },
+        {
+          "id": "ask-for-the-name-afterwards",
+          "label": "Take the name out of the HTML. The browser asks for it afterwards, with a request that no shared cache may keep."
+        },
+        {
+          "id": "let-hydration-repair-it",
+          "label": "Keep the HTML as it is, and send the right name to the browser as data. During hydration, React then puts the right name in place of the wrong one."
+        }
+      ],
+      "correctOptionId": "ask-for-the-name-afterwards",
+      "rereadPrompt": "Not quite. Five seconds are enough to give Tom's page to Lena. Hydration comes too late: Tom's name is already in the HTML that Lena got. And if the data are in the same HTML, they are Tom's too. A shared cache must not keep the data of one person. Reread Common mistakes."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can say who builds the HTML and when, what each way costs, and which one fits a given page.",
+      "tests": [
+        "Why SSR shows the content earlier but does not make the page usable at the same moment",
+        "What a slow query, a shared cache and a reader without scripts change in the decision",
+        "How to choose for each page, with a reason, instead of one answer for the whole app"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-csr-vs-ssr.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-csr-vs-ssr.json",
+      "primaryKeyword": "csr vs ssr",
+      "searchIntent": "A frontend candidate is asked to compare client-side with server-side rendering, often together with static generation and ISR, and wants to say which one fits which page and why.",
+      "readerPromise": "You can say in half a minute who builds the HTML in CSR, SSR and SSG, name the price of each, and choose one for a given page with a reason.",
+      "uniqueAngle": "The same small React page is sent as CSR, SSR, SSG and as a stream. We measured when the content is there and when a click works, also with a slow query.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-number-literals-and-precision",
+    "title": "Why is 0.1 + 0.2 not 0.3 in JavaScript? Numbers, precision and strange literals",
+    "description": "JavaScript stores numbers in base 2, and 0.1, 0.2 and 0.3 have no exact form there. So the sum shows a tiny error: 0.30000000000000004. Whole numbers are safe only up to 2^53 − 1, that is 9,007,199,254,740,991. Count money in cents, compare measured values with a tolerance, and keep long ids as text.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "numbers",
+      "precision",
+      "float",
+      "data-types",
+      "math",
+      "strict-mode",
+      "bigint",
+      "syntax",
+      "debugging",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "morgan-stanley"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nJavaScript stores a number in 64 bits, in base 2. This is called a **floating-point number**. In base 2, 0.1 has no exact form, just as 1/3 has none in base 10. The same is true for 0.2 and 0.3. So JavaScript takes the nearest number that it can store. It rounds the sum in the same way. So a small error shows: `0.1 + 0.2` prints `0.30000000000000004`.\n\nJavaScript keeps 53 digits in base 2 (binary digits). So whole numbers are safe only up to 2^53 − 1, that is 9,007,199,254,740,991. Above 2^53, some whole numbers are missing.\n\n- **Money:** count in cents, as whole numbers.\n- **Measured values:** compare with a tolerance, not with `===`.\n- **Long ids:** keep them as text."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-question'></i> <strong>Why 0.1 + 0.2 in JavaScript is not 0.3</strong>\n\nIn base 10, the places after the point stand for 1/10, 1/100 and so on. In base 2, they stand for 1/2, 1/4, 1/8 and so on. One half needs one place. One tenth never comes out exactly. Here is base 10 on the left and base 2 on the right:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "0.5   = 0.1\n0.25  = 0.01\n0.1   = 0.0001100110011001..."
+        },
+        {
+          "type": "text",
+          "text": "In the last line, `0011` repeats without end. JavaScript keeps 53 digits, counted from the first 1, and rounds the rest away. The method `toFixed(20)` shows 20 places of what is stored:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You write",
+            "`console.log` prints",
+            "`toFixed(20)` gives"
+          ],
+          "rows": [
+            [
+              "`0.1`",
+              "`0.1`",
+              "`0.10000000000000000555`"
+            ],
+            [
+              "`0.2`",
+              "`0.2`",
+              "`0.20000000000000001110`"
+            ],
+            [
+              "`0.1 + 0.2`",
+              "`0.30000000000000004`",
+              "`0.30000000000000004441`"
+            ],
+            [
+              "`0.3`",
+              "`0.3`",
+              "`0.29999999999999998890`"
+            ]
+          ],
+          "caption": "What JavaScript stores, rounded to 20 decimals.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **The sum and 0.3 are two different numbers.** 0.1 and 0.2 are stored a little too high, and 0.3 a little too low. Then the sum is rounded up as well.\n- **The console hides the error where it can.** `console.log` prints the shortest decimal number that leads back to the same stored number. For the first row, `0.1` is enough. The sum needs 17 digits, because `0.3` already leads back to another stored number.\n- **Not every sum shows an error.** `0.5 + 0.25 === 0.75` is true, because all three fit in base 2. `0.1 + 0.3 === 0.4` is true only by chance: the rounded sum is the number stored for 0.4.\n\nThe standard behind this is called **IEEE 754**, and the format is a **double**. Python uses it too and prints the same digits, so this is not a bug of JavaScript."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-signs-post'></i> <strong>Whole numbers above 2^53</strong>\n\nThe 53 digits cover both sides of the point. A large number needs more of them before the point, so fewer are left after it. That is why the numbers that can be stored lie close together near 0, and the gaps grow further out. In the table, `e-17` means 16 zeros after the point:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Near this number",
+            "Gap"
+          ],
+          "rows": [
+            [
+              "0.1",
+              "About `1.4e-17`"
+            ],
+            [
+              "1",
+              "About `2.2e-16`, also called `Number.EPSILON`"
+            ],
+            [
+              "1,000",
+              "About `1.1e-13`"
+            ],
+            [
+              "From 2^52 to 2^53",
+              "1"
+            ],
+            [
+              "From 2^53 to 2^54",
+              "2"
+            ],
+            [
+              "58,210,467,739,120,483, an id with 17 digits",
+              "8"
+            ]
+          ],
+          "caption": "The gap between two neighbors that can be stored.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Up to 2^53, no whole number is missing. From there to 2^54, every second one is:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "9007199254740990\n9007199254740991  the safe limit\n9007199254740992  2^53\n9007199254740993  becomes ...992\n9007199254740994\n9007199254740995  becomes ...996\n9007199254740996"
+        },
+        {
+          "type": "text",
+          "text": "Each number that is missing here is exactly in the middle between its neighbors. JavaScript then takes the neighbor whose last binary digit is 0.\n\nThe safe limit has a name, `Number.MAX_SAFE_INTEGER`. Why does \"safe\" end at 2^53 − 1, although 2^53 can be stored? If you find 2^53 in a variable, you do not know whether 2^53 or 2^53 + 1 was meant. `2 ** 53 === 2 ** 53 + 1` is true. `Number.isSafeInteger(value)` checks this."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>Quiz: what does each line print?</strong>\n\nA number that you write in the code is called a **number literal**. This code runs as a normal script, without strict mode, like the console of Chrome. Answer before you look at the table:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "console.log(4.6 + 2.3);\nconsole.log(58210467739120483);\nconsole.log(45 * 10 ** 20);\nconsole.log(0264);\nconsole.log(0296);\nconsole.log(0xB4, 0o264, 0b10110100);\nconsole.log(Number('0264'));"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Code",
+            "Prints",
+            "Why"
+          ],
+          "rows": [
+            [
+              "`4.6 + 2.3`",
+              "`6.8999999999999995`",
+              "The same reason as for `0.1 + 0.2`"
+            ],
+            [
+              "`58210467739120483`",
+              "`58210467739120480`",
+              "The gap is 8 here, and this is the nearest number that exists"
+            ],
+            [
+              "`45 * 10 ** 20`",
+              "`4.5e+21`",
+              "From 10^21 on, and below 10^-6, a number is printed with `e`. This one means 4.5 × 10^21"
+            ],
+            [
+              "`0264`",
+              "`180`",
+              "A zero in front and only digits from 0 to 7: this is read in base 8. 2 × 64 + 6 × 8 + 4 = 180"
+            ],
+            [
+              "`0296`",
+              "`296`",
+              "9 is no digit of base 8, so this is read in base 10"
+            ],
+            [
+              "`0xB4`, `0o264`, `0b10110100`",
+              "`180 180 180`",
+              "`0x` stands for base 16 (hexadecimal), `0o` for base 8 (octal), `0b` for base 2 (binary)"
+            ],
+            [
+              "`Number('0264')`",
+              "`264`",
+              "In text, only `0x`, `0o` and `0b` count. Other zeros in front are ignored"
+            ]
+          ],
+          "caption": "The answers, from Chromium 159 and Node.js 22.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **In [strict mode](/javascript/trivia/js-use-strict-describe),** `0264` and `0296` are both a `SyntaxError`, and no line of the script runs. Modules are always strict. TypeScript refuses both too.\n- **An underscore between digits:** `1_250_000` is the same number as `1250000`, but `Number('1_250_000')` is `NaN`.\n- **Empty text:** `Number('')` is 0, so an empty field of a form looks like a real zero. [Type coercion](/javascript/trivia/js-type-coercion) has more cases."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>A long number with a zero in front</strong>\n\nTwo of these rules can meet in one line:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "console.log(0472510663041752302614);\n// 5668091503552595000"
+        },
+        {
+          "type": "text",
+          "text": "Go through it in three steps:\n\n1. **Which base?** The number starts with 0 and has no 8 and no 9. So a normal script reads it in base 8. In strict mode you can stop here: `SyntaxError`.\n2. **Is it too large?** Each digit in base 8 is three digits in base 2. So the 21 digits after the zero make 63, and only 53 are kept. JavaScript stores the nearest number that exists, and the end changes.\n3. **How is it printed?** In base 10, with as few digits as possible. Here 16 digits are enough to find the stored number again, and zeros fill the rest."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: the cash box of a mini golf course</strong>\n\nA mini golf course takes 4.60 euros from an adult and 2.30 euros from a child. In the evening, a page compares the sales with the money in the cash box:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const sales = [4.6, 2.3, 2.3, 4.6];\nconst counted = 13.8; // the money in the box\n\nconst total = sales.reduce((sum, price) => sum + price, 0);\nconsole.log(total); // 13.799999999999999\nconsole.log(total === counted); // false\nconsole.log(counted - total); // 1.7763568394002505e-15"
+        },
+        {
+          "type": "text",
+          "text": "The page says that the cash box is wrong, but not one cent is missing.\n\nThis bug comes and goes. With the same sales in the order 2.3, 4.6, 4.6, 2.3, the total is 13.8. JavaScript rounds after each step, and another order has other steps.\n\n**The repair: count in cents.** Whole numbers of this size are exact."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const sales = [460, 230, 230, 460]; // in cents\nconst counted = 1380;\n\nconst total = sales.reduce((sum, price) => sum + price, 0);\nconsole.log(total === counted); // true\n\nconst euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });\nconsole.log(euros.format(total / 100)); // €13.80"
+        },
+        {
+          "type": "text",
+          "text": "- **Go back to euros only for the output.** No calculation follows, so the small error of `total / 100` cannot grow.\n- **If a price arrives as 4.6,** use `Math.round(price * 100)`. This is safe for prices with at most two decimals. `Math.trunc` is not: `4.6 * 100` is 459.99999999999994, and it would make 459 of it.\n- **Not every currency has 100 parts.** The Japanese yen has no cents, and the Kuwaiti dinar has 1,000 parts. Count in the smallest unit, without a fixed 100."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-calculator'></i> <strong>Round to two decimals</strong>\n\nOn Mondays, children pay 15 percent less. 15 percent of 2.30 euros is 0.345 euros. If half a cent is rounded up, this is 0.35:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const discount = 2.3 * 0.15;\nconsole.log(discount); // 0.345\nconsole.log(discount.toFixed(2)); // 0.34"
+        },
+        {
+          "type": "text",
+          "text": "`toFixed` rounds the stored number, 0.34499999999999997, and not the 0.345 that the console prints. Other ways to round do not always agree:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Value",
+            "`toFixed(2)`",
+            "`Math.round(value * 100) / 100`",
+            "`Intl.NumberFormat`, 2 decimals"
+          ],
+          "rows": [
+            [
+              "`0.345`",
+              "`0.34`",
+              "`0.35`",
+              "`0.35`"
+            ],
+            [
+              "`2.135`",
+              "`2.13`",
+              "`2.13`",
+              "`2.14`"
+            ],
+            [
+              "`2.145`",
+              "`2.15`",
+              "`2.15`",
+              "`2.15`"
+            ]
+          ],
+          "caption": "Three ways to round to two decimals, in Chromium 159 and Node.js 22.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "`value * 100` is 34.5 in the first row, but 213.49999999999997 in the second. In these engines, `Intl.NumberFormat` rounds the short number that the console prints.\n\nA well-known trick is `Math.round((value + Number.EPSILON) * 100) / 100`. It repairs some values, but 2.135 still becomes 2.13.\n\nFor money, calculate in cents, with whole percents, and divide last: `Math.round(230 * 15 / 100)` is 35. Then subtract: 230 − 35 is 195. Do not round the new price as well: 195.5 becomes 196, and 35 + 196 is 231.\n\n- **toFixed and Intl.NumberFormat return text.** `discount.toFixed(2) + 1` is `'0.341'`. Use them for output, not for the next calculation.\n- **Negative halves go up too.** `Math.round(34.5)` is 35, but `Math.round(-34.5)` is −34. When you give money back, round first and then add the minus: `-Math.round(34.5)`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>Compare with a tolerance</strong>\n\nMeasured values are rarely exactly equal, also in whole millimeters. A lane of the course has two parts, 4.6 and 2.3 meters long. The plan says 6.9 meters:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function isClose(a, b, tolerance) {\n  return Math.abs(a - b) <= tolerance;\n}\n\nconsole.log(4.6 + 2.3 === 6.9); // false\nconsole.log(isClose(4.6 + 2.3, 6.9, 0.001)); // true, one millimeter\nconsole.log(isClose(4.6 + 2.3, 6.9, Number.EPSILON)); // false"
+        },
+        {
+          "type": "text",
+          "text": "Many answers on the web use `Number.EPSILON` as the tolerance. It works for `0.1 + 0.2`, but it is only the gap after 1. For tiny numbers it is too large: `1e-17` and `5e-17` count as equal. For large numbers it is too small: the gap after 6.9 is four times as large. If both numbers are 2 or larger, the check says the same as `===`.\n\nTake the tolerance from your problem: a millimeter, or a tenth of a degree. If you do not know how large the numbers are, let it grow with them: `Math.max(Math.abs(a), Math.abs(b)) * 1e-9` allows one part in a billion. Next to 0 this is too strict, so set a smallest tolerance too."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-server'></i> <strong>Long ids from a server</strong>\n\nMany databases use whole numbers of 64 bits as ids. JSON can hold all their digits. But `JSON.parse` turns them into a JavaScript number, without a warning:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const text = '{\"ticket\":58210467739120483}';\nconsole.log(JSON.parse(text).ticket); // 58210467739120480"
+        },
+        {
+          "type": "text",
+          "text": "The id of another ticket, 58210467739120479, becomes the same number. So a click can open the wrong ticket. `response.json()` and `Number(text)` round in the same way. `BigInt(answer.ticket)` comes too late, because the digits are gone. A type in TypeScript does not help: it is removed before the code runs.\n\n**The best repair is on the server.** It sends the id as text: `{\"ticket\":\"58210467739120483\"}`. You do not calculate with an id, so text is fine.\n\n**If the server cannot change,** read the original digits while you parse. Get the answer with `response.text()` first:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const answer = JSON.parse(text, (key, value, context) =>\n  key === 'ticket' && typeof value === 'number' ? context.source : value,\n);\nconsole.log(answer.ticket); // 58210467739120483, as text"
+        },
+        {
+          "type": "text",
+          "text": "This function runs once for each value. The `typeof` check leaves `null` and text as they are. The third argument came with Chrome 114, Firefox 135 and Safari 18.4. In an older browser, `context` is missing and this code throws an error. TypeScript 5.9 does not know `context` yet.\n\n**If you have to calculate with such numbers,** use [BigInt](/javascript/trivia/js-bigint-data-type), and make it from the text."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**Writing codes as numbers.** In an old script without strict mode, somebody fills up article numbers with zeros:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const articles = [0264, 0296];\nconsole.log(articles); // [ 180, 296 ]"
+        },
+        {
+          "type": "text",
+          "text": "One number has a new value, and both have lost the zero. Article numbers, postal codes and phone numbers are text, also in a database.\n\n- **Counting in decimal steps.** `for (let x = 0; x <= 0.6; x += 0.2)` runs for 0, 0.2 and 0.4, but not for 0.6. The third step gives 0.6000000000000001. Count whole steps, and use `step * 2 / 10`, because `3 * 0.2` has the same error.\n- **Cutting off decimals with parseInt.** `parseInt(0.0000004)` is 4. `parseInt` reads text, and the text is `4e-7`. Use `Math.trunc`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Only 52 of the 64 bits hold digits. Why 53 digits?\"** In base 2, the first digit is 1 for almost every number, so it is not stored. The other 12 bits hold the sign and the place of the point.\n\n**\"Is every number in JavaScript stored like this?\"** Yes, every value of the type `number`, also `5`. `BigInt` is a type of its own, for whole numbers of any length. There is no decimal type, but libraries such as big.js fill this gap.\n\n**\"And `NaN` and `-0`?\"** [Both have the type `number`](/javascript/trivia/js-check-data-type-with-typeof). `NaN === NaN` is false, and `-0 === 0` is true. [The page on ===](/javascript/trivia/js-equality-vs-strict-equality) explains both."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nJavaScript stores the nearest number that fits into 53 binary digits. If a result looks strange, ask what was really stored. Then choose between cents, a tolerance, BigInt and text."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "Why 0.1 + 0.2 Is Not 0.3 in JavaScript: Number Precision",
+      "description": "Why 0.1 + 0.2 is not 0.3, where whole numbers stop being exact, what a zero in front of a number does, and how to handle money, rounding and long ids."
+    },
+    "incidentCard": {
+      "title": "The Suitcase of Somebody Else",
+      "scenario": "The luggage room of a train station has a page with all suitcases. The server sends them as JSON, and each one has a number as its id, such as 71940382615507763. One evening, a click on a red suitcase opens the data of a blue one. In the database, the two ids are different. What do you change?",
+      "options": [
+        {
+          "id": "bigint-after-response-json",
+          "label": "Write BigInt(suitcase.id) right after response.json(). A BigInt can hold a whole number of any length."
+        },
+        {
+          "id": "send-the-id-as-text",
+          "label": "Let the server send the id as text, in quotes. The page only compares ids and never calculates with them."
+        },
+        {
+          "id": "declare-the-id-as-bigint",
+          "label": "Declare the id as bigint in the TypeScript interface. Then the compiler reports each place that uses it as a normal number."
+        }
+      ],
+      "correctOptionId": "send-the-id-as-text",
+      "rereadPrompt": "Not quite. When response.json() is done, the id is a number already, and its last digits can have changed. BigInt then gets the changed number. A type in TypeScript does not change the data while the page runs. An id that comes as text is not rounded at all. Reread Long ids from a server."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know how JavaScript stores numbers, and whether you can protect money, comparisons and ids from it.",
+      "tests": [
+        "Why 0.1 has no exact form in base 2, and why whole numbers are safe only up to 2^53 − 1",
+        "How to read an unusual number: base 8, base 2, base 16, strict mode, and lost digits",
+        "When to use cents, a tolerance, BigInt or text, and what toFixed really rounds"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-number-literals-and-precision.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-number-literals-and-precision.json",
+      "primaryKeyword": "0.1 + 0.2 in javascript",
+      "searchIntent": "A frontend candidate wants to explain why 0.1 + 0.2 is not 0.3, where whole numbers stop being exact, what a number with a zero in front means, and how to calculate with money.",
+      "readerPromise": "You can explain in half a minute why 0.1 + 0.2 is not 0.3, say what an unusual number prints and why, and choose between cents, a tolerance, BigInt and text.",
+      "uniqueAngle": "One idea carries the page: the gap between two numbers that can be stored. It explains the sum of 0.1 and 0.2, a long id that changes, and why Number.EPSILON fails. All output comes from runs in Chromium 159 and Node.js 22.",
       "factCheckedAt": "2026-12-31",
       "reviewedBy": "FrontendAtlas editorial"
     }

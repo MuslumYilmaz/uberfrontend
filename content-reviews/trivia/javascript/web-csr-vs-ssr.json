@@ -1,0 +1,167 @@
+{
+  "contentId": "web-csr-vs-ssr",
+  "tech": "javascript",
+  "query": "csr vs ssr interview question when to use ssg isr",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "web.dev: Rendering on the Web",
+      "url": "https://web.dev/articles/rendering-on-the-web",
+      "category": "canonical_docs",
+      "selectionReason": "The article of the Chrome team that many comparisons of CSR and SSR go back to. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The article is the most complete one on the subject. It explains what each way of rendering does to TTFB, FCP and INP, and why a hydrated page can look ready before it is, so followUpConfusion stays a tie. In the excerpts, it speaks of mixed sites in general. Our page takes four named pages, makes one decision for each and gives its reason. The excerpts show no page that is sent in every way. Ours has the code of one page as CSR, SSR and SSG, and the measured time until a click works.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A price that is a minute old does little harm if the order checks it again",
+          "The browser would ask for the free places, and the page would keep room for them."
+        ],
+        "actionableExamples": [
+          "**But SSR is not usable much earlier.**",
+          "Medians of six first visits.",
+          "return <CavePage tours={tours} />;"
+        ]
+      },
+      "theirStrengths": [
+        "Explains each way of rendering with its effect on the numbers of real visitors.",
+        "Covers streaming, partial hydration and prerendering in depth.",
+        "Warns that hydration sends the same content twice."
+      ],
+      "theirGaps": [
+        "In what could be read, no single page is sent in every way and measured.",
+        "The excerpts do not say what a shared cache does with a page that holds a name.",
+        "The excerpts do not name what link previews read."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of sites that render simple landing pages on the server and pages with many interactions in the browser."
+        ],
+        "actionableExamples": [
+          "Pictures and definitions of each way. No code of one page in several versions could be seen."
+        ],
+        "followUpConfusion": [
+          "Explains why a page from the server can look ready and still not answer a click."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the article once it can be reached, and compare its part on partial hydration with our section on hydration."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Explain server-side rendering of React applications and its benefits",
+      "url": "https://www.greatfrontend.com/questions/quiz/explain-server-side-rendering-of-react-applications-and-its-benefits",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. The answers of the site on hydration and on single-page apps came up as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The answer gives the benefits of SSR and its price, says that SSR should not be called always faster, and advises static pages when nothing depends on the request. That answers the usual wrong ideas, so followUpConfusion stays a tie. In the excerpts it speaks about SSR for React in general. Our page compares CSR, SSR and SSG on one page with measured times, and it decides for a shop page, a dashboard, a document and a map editor.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "No search engine needs it, people stay long, and no server has to build pages",
+          "It is empty without its script. HTML from the server could show only a frame"
+        ],
+        "actionableExamples": [
+          "Now the screen stays empty longer with SSR than with CSR.",
+          "The server gets the tours first and then sends the finished page:"
+        ]
+      },
+      "theirStrengths": [
+        "Short enough to be learned as an answer.",
+        "Names the server work, the later first byte and the cost of hydration.",
+        "Warns against SSR where static pages would do."
+      ],
+      "theirGaps": [
+        "In what could be read, no time is measured.",
+        "The excerpts are about React and do not compare CSR, SSR and SSG in one table.",
+        "The excerpts do not say which bots run scripts."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Says that content which is the same for each request is cheaper as a static page."
+        ],
+        "actionableExamples": [
+          "Short pieces of code for the server and for hydration. No page with its result could be seen."
+        ],
+        "followUpConfusion": [
+          "Says that SSR helps the first picture on the screen and can cost time until the page answers."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the answer once it can be reached, and compare its list of mistakes with our four."
+        ]
+      }
+    },
+    {
+      "label": "GeeksforGeeks: SSR Vs CSR Vs SSG",
+      "url": "https://www.geeksforgeeks.org/javascript/server-side-rendering-vs-client-side-rendering-vs-server-side-generation/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site that has all three names in its title. It was opened and read in full on 2026-12-31, together with a second page of the site on SSR and CSR. The date on it is October 2026.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page defines the three ways and closes with a table of advantages, disadvantages and uses. This is quick to read. It lists limited interactivity as a disadvantage of SSR, which mixes up the first HTML with what the script does later. It says that the browser shows the page without any more work, and hydration does not appear. There is no example and no number. Our page has one example in three versions, measured times, and a decision with a reason for each kind of page.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A dashboard behind a login",
+          "SSG, with a new build after each change"
+        ],
+        "actionableExamples": [
+          "**SSG.** A build script runs `renderToString` once and saves the page as a file.",
+          "The same as a picture. Each character is 0.1 seconds."
+        ],
+        "followUpConfusion": [
+          "We tapped it in this time, and the tap was lost.",
+          "Google runs JavaScript, but in a second step."
+        ]
+      },
+      "theirStrengths": [
+        "Explains the three ways with the same headings, so they are easy to compare.",
+        "Says that a static page has to be built again when its content changes.",
+        "Has a table at the end."
+      ],
+      "theirGaps": [
+        "Does not mention hydration, streaming or Server Components.",
+        "Has no code for the three versions and no numbers.",
+        "Calls interactivity limited with SSR."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names blogs and news for SSR, social media and shops for CSR, portfolios and landing pages for SSG, without a reason for each."
+        ],
+        "actionableExamples": [
+          "No code on this page. The second page has a small Express server with a template and a button that loads one text."
+        ],
+        "followUpConfusion": [
+          "Says that search engines may need more care with CSR, and does not say what they do."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

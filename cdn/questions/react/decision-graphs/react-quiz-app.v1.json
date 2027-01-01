@@ -1,0 +1,121 @@
+{
+  "questionId": "react-quiz-app",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState } from 'react';\nimport { loadQuiz } from './server';\nimport type { Question, Topic } from './server';\n\ninterface QuizProps {\n  topic: Topic;\n}\n\ninterface Round {\n  /** In the order in which the student meets them. */\n  questions: readonly Question[];\n  /** The checked answers, by the id of the question. */\n  answers: Readonly<Record<string, string>>;\n  /** The ids of all questions that were skipped, also of the ones with an answer by now. */\n  skipped: readonly string[];\n}\n\nconst startRound = (questions: readonly Question[]): Round => ({ questions, answers: {}, skipped: [] });\n\nexport function Quiz({ topic }: QuizProps) {\n  // Another topic gets a new component, so its state is new too.\n  return <QuizOfTopic key={topic} topic={topic} />;\n}\n\nfunction QuizOfTopic({ topic }: QuizProps) {\n  const [tries, setTries] = useState(1);\n  const [questions, setQuestions] = useState<readonly Question[] | null>(null);\n  const [failed, setFailed] = useState(false);\n\n  // Questions that arrive after this component has left the page change nothing.\n  useEffect(() => {\n    loadQuiz(topic).then(setQuestions, () => setFailed(true));\n  }, [topic, tries]);\n\n  function tryAgain() {\n    setFailed(false);\n    setTries(tries + 1);\n  }\n\n  if (questions && questions.length > 0) return <Rounds questions={questions} />;\n\n  let text = 'Loading the questions.';\n  if (failed) text = 'The questions did not load.';\n  else if (questions) text = 'This topic has no questions yet.';\n\n  return (\n    <section aria-label=\"Quiz\">\n      <p className=\"line\" role=\"status\">\n        {text}\n      </p>\n      {failed && (\n        <button type=\"button\" onClick={tryAgain}>\n          Try again\n        </button>\n      )}\n    </section>\n  );\n}\n\nfunction Rounds({ questions }: { questions: readonly Question[] }) {\n  const [round, setRound] = useState(startRound(questions));\n  const [place, setPlace] = useState(0);\n  const [chosen, setChosen] = useState<string | null>(null);\n  const heading = useRef<HTMLHeadingElement>(null);\n  const nextButton = useRef<HTMLButtonElement>(null);\n  const focusOn = useRef<'heading' | 'next' | null>(null);\n\n  // The click handlers only say where the focus has to go. Here, the new content is on the page.\n  useEffect(() => {\n    if (focusOn.current === 'heading') heading.current?.focus();\n    if (focusOn.current === 'next') nextButton.current?.focus();\n    focusOn.current = null;\n  });\n\n  const question: Question | undefined = round.questions[place];\n\n  function showQuestion(newPlace: number) {\n    setPlace(newPlace);\n    setChosen(null);\n    focusOn.current = 'heading';\n  }\n\n  // After the last question, there is none at this place.\n  if (!question) {\n    const wrong = round.questions.filter(({ id, answer }) => round.answers[id] !== answer);\n\n    const practise = () => {\n      setRound(startRound(wrong));\n      showQuestion(0);\n    };\n\n    return (\n      <section aria-label=\"Quiz\">\n        <h2 ref={heading} tabIndex={-1}>\n          {round.questions.length - wrong.length} of {round.questions.length} right\n        </h2>\n        {wrong.length > 0 && (\n          <>\n            <ul className=\"wrong\">\n              {wrong.map(({ id, text, answer }) => (\n                <li key={id}>\n                  {text} <strong>Right answer: {answer}</strong>\n                </li>\n              ))}\n            </ul>\n            <button type=\"button\" onClick={practise}>\n              Practise the wrong ones\n            </button>\n          </>\n        )}\n      </section>\n    );\n  }\n\n  const checked: string | undefined = round.answers[question.id];\n  const isChecked = checked !== undefined;\n  const open = round.questions.filter(({ id }) => round.answers[id] === undefined);\n  const skippedAndOpen = open.filter(({ id }) => round.skipped.includes(id));\n\n  const check = () => {\n    if (chosen === null) return;\n    setRound({ ...round, answers: { ...round.answers, [question.id]: chosen } });\n    focusOn.current = 'next';\n  };\n\n  const skip = () => {\n    setRound({\n      ...round,\n      questions: [...round.questions.filter((other) => other !== question), question],\n      skipped: [...round.skipped, question.id],\n    });\n    showQuestion(place);\n  };\n\n  return (\n    <section aria-label=\"Quiz\">\n      <p className=\"progress\">\n        Question {place + 1} of {round.questions.length}. Skipped: {skippedAndOpen.length}.\n      </p>\n      <fieldset disabled={isChecked}>\n        <legend>\n          <h2 ref={heading} tabIndex={-1}>\n            {question.text}\n          </h2>\n        </legend>\n        {question.options.map((option) => (\n          <label key={option}>\n            <input\n              type=\"radio\"\n              name=\"answer\"\n              checked={option === (checked ?? chosen)}\n              onChange={() => setChosen(option)}\n            />\n            {option}\n          </label>\n        ))}\n      </fieldset>\n      <p className=\"line\" role=\"status\">\n        {isChecked && `${checked === question.answer ? 'Right' : 'Wrong'}. ${question.reason}`}\n      </p>\n      <p className=\"buttons\">\n        <button type=\"button\" disabled={place === 0} onClick={() => showQuestion(place - 1)}>\n          Back\n        </button>\n        <button type=\"button\" disabled={isChecked || open.length === 1} onClick={skip}>\n          Skip\n        </button>\n        <button type=\"button\" disabled={isChecked || chosen === null} onClick={check}>\n          Check\n        </button>\n        <button ref={nextButton} type=\"button\" disabled={!isChecked} onClick={() => showQuestion(place + 1)}>\n          Next\n        </button>\n      </p>\n    </section>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-round",
+          "title": "A round is an order, the answers and the skipped ids",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 16,
+            "snippet": "interface Round {\n  /** In the order in which the student meets them. */\n  questions: readonly Question[];\n  /** The checked answers, by the id of the question. */\n  answers: Readonly<Record<string, string>>;\n  /** The ids of all questions that were skipped, also of the ones with an answer by now. */\n  skipped: readonly string[];\n}"
+          },
+          "why": "The order could be worked out from the list of the server and the skipped ids. We store it, because every other line reads it. The answers have the question id as key, so they still fit when `Skip` changes the order.",
+          "alternative": "Keep the answers in an array, at the place of the question.",
+          "tradeoff": "An array is short, and here it would work, because only open questions move. But the next rule, such as sorting the questions, would mix up the answers."
+        },
+        {
+          "id": "n2-key",
+          "title": "Another topic is another component",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "return <QuizOfTopic key={topic} topic={topic} />;"
+          },
+          "why": "With a new `key`, React takes the old component off the page and starts a new one. Every state in it is new, and late questions of the old topic have no component left that could show them.",
+          "alternative": "Set every value back in an effect that depends on `topic`, with a flag in the cleanup.",
+          "tradeoff": "Then all of the code stands in one component. But every new value needs a line in this effect, and the page is rendered once with the old values and the new topic. On the other hand, the line for the screen reader can stay the same element there. With the `key`, it is a new one for every topic."
+        },
+        {
+          "id": "n3-effect",
+          "title": "Only the effect starts a load",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 33,
+            "snippet": "useEffect(() => {\n    loadQuiz(topic).then(setQuestions, () => setFailed(true));\n  }, [topic, tries]);"
+          },
+          "why": "The topic and the number of tries are the only reasons for a load. `Try again` changes the number, so one click starts one load.",
+          "alternative": "Write a function `load`, and call it in the effect and in the click on `Try again`.",
+          "tradeoff": "The click then says directly what it does. But two places start a load, and it is easy to change a dependency of the effect in the same click."
+        },
+        {
+          "id": "n4-focus",
+          "title": "The focus moves after the render",
+          "anchor": {
+            "lineStart": 70,
+            "lineEnd": 72,
+            "snippet": "if (focusOn.current === 'heading') heading.current?.focus();\n    if (focusOn.current === 'next') nextButton.current?.focus();\n    focusOn.current = null;"
+          },
+          "why": "In the click on `Check`, the button `Next` is still disabled and cannot have the focus. After the render, it can. The effect empties the ref, so a choice or another render does not move the focus.",
+          "alternative": "Call `flushSync` in the click handler, and then `focus()`.",
+          "tradeoff": "Then the reason for the focus stands beside it, in the click. But React has to render in the middle of the handler, and this can make a big page slower."
+        },
+        {
+          "id": "n5-one-way-out",
+          "title": "One function leaves a question",
+          "anchor": {
+            "lineStart": 77,
+            "lineEnd": 81,
+            "snippet": "function showQuestion(newPlace: number) {\n    setPlace(newPlace);\n    setChosen(null);\n    focusOn.current = 'heading';\n  }"
+          },
+          "why": "`Next`, `Back`, `Skip` and the practice round all call it. So a choice without `Check` is always forgotten, and the focus always goes to the `<h2>`.",
+          "alternative": "An effect that sets the choice back when the question changes.",
+          "tradeoff": "The handlers get shorter. But the new question is rendered once with the old choice, and only then the effect corrects it."
+        },
+        {
+          "id": "n6-end",
+          "title": "The round is over when no question is at this place",
+          "anchor": {
+            "lineStart": 84,
+            "lineEnd": 85,
+            "snippet": "if (!question) {\n    const wrong = round.questions.filter(({ id, answer }) => round.answers[id] !== answer);"
+          },
+          "why": "After the last `Next`, the place is behind the last question. So the end needs no state such as `isOver`, and it cannot disagree with the place.",
+          "alternative": "A state `isOver` that `Next` sets at the last question.",
+          "tradeoff": "The name says clearly what it means. But the practice round has to set it back too."
+        },
+        {
+          "id": "n7-open",
+          "title": "The open questions are worked out",
+          "anchor": {
+            "lineStart": 117,
+            "lineEnd": 118,
+            "snippet": "const open = round.questions.filter(({ id }) => round.answers[id] === undefined);\n  const skippedAndOpen = open.filter(({ id }) => round.skipped.includes(id));"
+          },
+          "why": "Whether `Skip` is disabled and what the progress says both follow from this list. A question that was skipped twice is in it once.",
+          "alternative": "A counter that `Skip` raises and `Check` lowers.",
+          "tradeoff": "Then no render has to filter. But `Skip` must not raise it for a question that was skipped before, and `Check` must lower it only for a skipped one."
+        },
+        {
+          "id": "n8-check",
+          "title": "Check stores the option, and not right or wrong",
+          "anchor": {
+            "lineStart": 122,
+            "lineEnd": 122,
+            "snippet": "setRound({ ...round, answers: { ...round.answers, [question.id]: chosen } });"
+          },
+          "why": "`Back` has to show the chosen option again, so the option is needed anyway. Right or wrong follows from it and from the question.",
+          "alternative": "Store `{ option, isRight }` for each question.",
+          "tradeoff": "The comparison then stands in one place. But the page has two values that say nearly the same."
+        },
+        {
+          "id": "n9-radio",
+          "title": "One line decides which option is chosen",
+          "anchor": {
+            "lineStart": 151,
+            "lineEnd": 151,
+            "snippet": "checked={option === (checked ?? chosen)}"
+          },
+          "why": "A checked question shows its stored answer, and an open one shows the choice of now. React sets every radio button in every render, so nothing of the last question stays.",
+          "alternative": "Leave the choice to the browser, with `defaultChecked` and `key={question.id}` on the `<fieldset>`.",
+          "tradeoff": "Then a choice needs no render. But the code has to ask the page for the chosen option, and `Check` still needs to know whether there is one."
+        }
+      ]
+    }
+  }
+}

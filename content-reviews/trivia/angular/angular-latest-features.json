@@ -1,0 +1,164 @@
+{
+  "contentId": "angular-latest-features",
+  "tech": "angular",
+  "query": "latest angular features interview question",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "Angular Blog: Announcing Angular v22",
+      "url": "https://blog.angular.dev/announcing-angular-v22-c52bb83a4664",
+      "category": "canonical_docs",
+      "selectionReason": "The announcement by the Angular team and the primary source for what 22 added. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "theirs",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The post has an example for each new part, also for Angular Aria, which our page only names, and for services that load later and AI tools, which it leaves out. So realWorldUseCases goes to the post. Its examples show new code. In the excerpts, no old component is moved, and nothing says what an old component does in a new app. Our page shows one component in both forms and a table of the apps in which it still works. The post covers one version. Our page says since which version each feature is stable, and what ng update writes into an old app.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "What the page shows after the server has answered.",
+          "It wrote `track dish`, the whole object"
+        ],
+        "followUpConfusion": [
+          "Nothing tells Angular that the fields have new values",
+          "An update alone makes only your templates modern."
+        ]
+      },
+      "theirStrengths": [
+        "The primary source, with the reason for each change.",
+        "Shows a signal form, a request that follows a signal, and a service that is loaded later.",
+        "Covers Angular Aria and the tools for AI assistants."
+      ],
+      "theirGaps": [
+        "Covers one version, so a reader needs several posts for 19 to 22.",
+        "In the excerpts, no old component is compared with a new one.",
+        "The excerpts do not say what is left to do by hand after an update."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A form with a required field, weather data for a chosen city, and accessible menus and lists from Angular Aria."
+        ],
+        "actionableExamples": [
+          "Short pieces of new code for each feature. No result of a run could be seen."
+        ],
+        "followUpConfusion": [
+          "Says when the older Injectable is still needed. Nothing on a timer or a request that no longer updates the page could be seen."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the post once it can be reached, and compare its list with our table."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: 30 Angular Interview Questions and Answers (Angular 22)",
+      "url": "https://www.greatfrontend.com/blog/angular-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader, and up to date with version 22. The article of the site for experienced developers was looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The list has a timeline from 16 to 22, says that ng update adds Eager, and warns against the answer that signals replace RxJS. So followUpConfusion stays a tie. In the excerpts, each question stands alone, with a short answer. Our page follows one component from the old form to the new one, says what each migration command left behind, and has a plan for a large app and an honest answer for people on an old version.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Below a parent with OnPush, even our `Eager` child stayed at \"Loading\".",
+          "We are on Angular 16, because our table library supports nothing newer."
+        ],
+        "actionableExamples": [
+          "After all four commands, the component still needed zone.js.",
+          "Then we copied the old component"
+        ]
+      },
+      "theirStrengths": [
+        "Thirty questions on one page, with a short answer for each.",
+        "A timeline with the date of each version.",
+        "Says which answers worry an interviewer."
+      ],
+      "theirGaps": [
+        "In the excerpts, the migration commands and what they leave behind do not appear.",
+        "In the excerpts, no component is shown in both forms with its result.",
+        "It does not say how to answer when your own project is on an old version."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of an app that was updated with ng update and keeps Eager. No plan for a large app could be seen."
+        ],
+        "actionableExamples": [
+          "Short answers and a table of versions. No run with its result could be seen."
+        ],
+        "followUpConfusion": [
+          "Answers whether signals replace RxJS, and what zone.js still does in an updated app."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the list once it can be reached, and check whether it has a follow-up on the latest versions that our page lacks."
+        ]
+      }
+    },
+    {
+      "label": "DEV Community: Angular Signals and the v19 to v22 Upgrade Path",
+      "url": "https://dev.to/angular/angular-signals-the-v19-v22-upgrade-path-a-practical-migration-playbook-1e3c",
+      "category": "tutorial_reference",
+      "selectionReason": "The article that covers the same versions as our page and also speaks of moving an old app. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The article explains the state functions from 19 to 22, says what ng update writes into old components, and tells how to go back when an app breaks without zone.js. So realWorldUseCases stays a tie. In the excerpts it describes the breakage in words. Our page puts one old component into five set-ups and shows the result of each. The article is written for developers who update, not for an interview: a short answer, what stays the same and an answer for people on an old version could not be seen.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Old, and `Eager` in every component",
+          "With `track $index`, it moved to another dish when a new one came first."
+        ],
+        "followUpConfusion": [
+          "never say that it is gone",
+          "In 22.3, for example, `debounced()` is still experimental"
+        ]
+      },
+      "theirStrengths": [
+        "A table with the state of each function by version.",
+        "Tells how to bring zone.js back in 20 and in 21.",
+        "Explains when to use each of the state functions."
+      ],
+      "theirGaps": [
+        "In the excerpts, no result of a run is shown.",
+        "The excerpts do not name the migration commands one by one.",
+        "No short answer that a candidate can say aloud could be seen."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Follows teams that update from 19 to 22, with the advice to add zone.js again when something breaks."
+        ],
+        "actionableExamples": [
+          "Code for a request that follows a filter. The breakage without zone.js is described in words."
+        ],
+        "followUpConfusion": [
+          "Explains why a changed field goes unnoticed. The question of what stays the same could not be seen."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a sentence on how to bring zone.js back in a new app for a while, if a reader asks for it: the article has it for 20 and 21."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

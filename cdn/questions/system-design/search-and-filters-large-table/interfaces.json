@@ -1,0 +1,62 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface Option extends Named {\n  note: string; // such as town and years\n  count: Count | null;\n}\n\ninterface OptionsRequest {\n  letters: string; // looked up in name and note\n  below: string | null; // a place whose next level is wanted\n  query: Query;\n}\n\ntype NameReply =\n  | { kind: 'known'; option: Option }\n  | { kind: 'merged'; old: string; into: Option }\n  | { kind: 'gone'; old: string };\n\ninterface ObjectService {\n  rows(query: Query, after: 'start' | Cursor, signal: AbortSignal): Promise<{ rows: ObjectRow[]; next: Cursor | 'end' }>;\n  total(query: Query, signal: AbortSignal): Promise<Count>;\n  without(query: Query, signal: AbortSignal): Promise<{ field: Condition['field'] | 'words'; total: Count }[]>;\n  options(field: OptionField, request: OptionsRequest, signal: AbortSignal): Promise<{ chosen: Option[]; first: Option[]; fitting: Count }>;\n  names(field: OptionField, ids: string[]): Promise<NameReply[]>;\n  unknownNumbers(numbers: string[]): Promise<string[]>;\n  keepQuery(key: string, query: Query): Promise<void>;\n  readQuery(key: string): Promise<{ query: Query; removed: string[] } | null>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "search-and-filters-large-table-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "How the dropdowns behave",
+      "columns": [
+        "Situation",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "It opens",
+          "Chosen makers on top, then the 50 with the most objects: too few to need a window. A new choice moves up at the next opening."
+        ],
+        [
+          "\"wo\" is typed",
+          "50 names, exact ones first, and below them: 50 of about 11,000, add letters, a town or a year. A reply for other letters is thrown away."
+        ],
+        [
+          "She presses \"All 9,120 with workshop\"",
+          "Kept as a rule with exceptions; as ids they would add 100 kB to each request. The price: a maker added or renamed tomorrow changes the result."
+        ],
+        [
+          "A link brings ids",
+          "One request for each filter gets the names. Until then the button says: Maker, 2 chosen."
+        ],
+        [
+          "200 inventory numbers are pasted",
+          "Read in the paste event: a one-line field loses the line breaks. One request checks them: \"197 found, 3 unknown\"."
+        ],
+        [
+          "A place with 2,300 shelves",
+          "One id stands for everything below it. The tree loads one level at a time, 50 places of it; letters find the rest."
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "The dropdown without a mouse or a screen",
+      "text": "The field is a combobox with a list that allows several choices. The ARIA guide shows this for one choice, so test it with screen readers. Down and Up move through the options while the focus stays in the field. Enter chooses an option or takes it back, and the list stays open. Escape or Done closes it and returns to the filter button. A status line says \"50 of about 11,000 makers\" after letters and \"Adler chosen, 2 makers\" after Enter. \"414 objects\" follows when the number is here. The table states its number of rows, or -1 if it is not exact, and each row its place: only 32 are in the page."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Nothing found: which filter is in the way?",
+      "text": "Ines adds the search word glass to B, and the table is empty. Only now the page asks for the total without each condition and without the words, one count each. Three buttons say: 96 without glass, 3 without the cellar, 2,140 without Weber. If all are 0, no single filter is the reason; the page says so and offers Clear all."
+    }
+  ]
+}

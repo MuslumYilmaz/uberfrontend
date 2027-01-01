@@ -261,6 +261,9 @@
       "rendering",
       "basics"
     ],
+    "companies": [
+      "palo-alto-networks"
+    ],
     "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Render Purity Reality Check",
@@ -1922,7 +1925,8 @@
     "companies": [
       "shopee",
       "binance",
-      "expedia"
+      "expedia",
+      "autodesk"
     ],
     "difficulty": "intermediate",
     "importance": 5,
@@ -2158,6 +2162,9 @@
       "state",
       "inputs",
       "basics"
+    ],
+    "companies": [
+      "palo-alto-networks"
     ],
     "updatedAt": "2026-10-12",
     "seo": {
@@ -2886,6 +2893,9 @@
       "rendering",
       "basics"
     ],
+    "companies": [
+      "autodesk"
+    ],
     "updatedAt": "2026-12-27",
     "seo": {
       "title": "What do React fragments do and when should you use them?",
@@ -3391,7 +3401,8 @@
       "goldman-sachs",
       "ibm",
       "epam",
-      "zscaler"
+      "zscaler",
+      "palo-alto-networks"
     ],
     "description": "`useMemo` caches a computed value and `useCallback` caches a function, and both return the cached one until a dependency changes. They make a render slower when they save nothing, because both compare dependencies on every render and use memory. They pay off for slow calculations and for stable references that let a `React.memo` child or an effect skip work.",
     "seo": {
@@ -3670,7 +3681,8 @@
       "ibm",
       "american-express",
       "de-shaw",
-      "zscaler"
+      "zscaler",
+      "morgan-stanley"
     ],
     "seo": {
       "title": "React Reconciliation: How the Diffing Algorithm Works",
@@ -5807,7 +5819,8 @@
       "american-express",
       "cisco",
       "epam",
-      "de-shaw"
+      "de-shaw",
+      "morgan-stanley"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -9280,7 +9293,8 @@
     ],
     "importance": 4,
     "companies": [
-      "epam"
+      "epam",
+      "palo-alto-networks"
     ],
     "answer": {
       "blocks": [

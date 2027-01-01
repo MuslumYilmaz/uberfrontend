@@ -3383,7 +3383,8 @@
       "ibm",
       "uipath",
       "okta",
-      "epam"
+      "epam",
+      "palo-alto-networks"
     ],
     "description": {
       "summary": "As in a CSS coding test, the page is given, and a list says what your CSS has to do. The page belongs to Second Spin, a repair cafe: a header with three links, three cards, two lists and a footer. Write the CSS until the page meets all eight conditions. The HTML does not change.",

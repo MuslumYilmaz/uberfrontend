@@ -1,5 +1,76 @@
 [
   {
+    "id": "search-and-filters-large-table",
+    "title": "Design Search and Filters for a Large Table: Huge Dropdowns, Rows in Chunks",
+    "description": "Design the search field and 14 filters above a table of 640,000 museum objects: a dropdown with 190,000 makers, rows that arrive in parts, links that open the same search for a colleague, and a search that finds nothing.",
+    "discovery": {
+      "teaser": "A person removes one maker while rows of the old search are still arriving, and presses the Back button a few seconds later.",
+      "guideLabel": "Follow one change and Back"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "error-handling",
+      "filtering",
+      "frontend-architecture",
+      "keyboard",
+      "pagination",
+      "performance",
+      "search",
+      "state-management",
+      "virtualization"
+    ],
+    "companies": [
+      "palo-alto-networks"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "difficulty": "hard",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the search field and the 14 filters above a table of 640,000 museum objects. One filter lists 190,000 makers, another a tree of places. Rows arrive in parts. About 60 people use the page, some on tablets in the cellar with a weak line. Walk through the filter model, the address, the requests and the large dropdown. Then follow a person who removes a maker while rows are still arriving, and presses Back. Close with a search that finds nothing.",
+      "constraints": [
+        "Old rows never pass for the new result.",
+        "A link opens the same search for a colleague.",
+        "Keyboard and screen reader users can do everything."
+      ],
+      "expectedDecisions": [
+        "Describe search words, filters and sort order as one query; the page, the address, the server and a saved search all use it.",
+        "Let the server filter and send rows in parts, and add a part only to the list that asked for it.",
+        "Search the large option lists on the server, and keep the chosen options as ids or as a rule."
+      ],
+      "prerequisites": [
+        "History API",
+        "AbortController",
+        "ARIA combobox"
+      ],
+      "coreSkills": [
+        "Filters as data",
+        "Rows that arrive in parts",
+        "Very large option lists",
+        "Counts beside options"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "One query serves page, address and server.",
+          "The browser never filters half a list."
+        ],
+        "strongSignals": [
+          "The counts of a filter leave out that filter.",
+          "Back shows the old list from memory."
+        ],
+        "expertStretch": "Name the filter that empties the result.",
+        "redFlag": "Loading 190,000 names into a dropdown."
+      }
+    }
+  },
+  {
     "id": "online-spreadsheet",
     "title": "Design an Online Spreadsheet: Cells, Formulas and Two People Typing",
     "description": "Design a shared spreadsheet for a chain of bakeries: cells stored by id, formulas that run again only when needed, a grid that draws only what is visible, and edits that survive an inserted row and a lost connection.",

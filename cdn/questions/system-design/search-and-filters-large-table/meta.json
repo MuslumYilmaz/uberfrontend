@@ -1,0 +1,123 @@
+{
+  "id": "search-and-filters-large-table",
+  "title": "Design Search and Filters for a Large Table: Huge Dropdowns, Rows in Chunks",
+  "description": "Design the search field and 14 filters above a table of 640,000 museum objects: a dropdown with 190,000 makers, rows that arrive in parts, links that open the same search for a colleague, and a search that finds nothing.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "caching",
+    "error-handling",
+    "filtering",
+    "frontend-architecture",
+    "keyboard",
+    "pagination",
+    "performance",
+    "search",
+    "state-management",
+    "virtualization"
+  ],
+  "companies": [
+    "palo-alto-networks"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-31",
+  "seo": {
+    "title": "Table Filters System Design: Search and Huge Dropdowns",
+    "description": "Frontend system design for table filters: faceted search, a multi-select dropdown with thousands of options, rows in chunks, and links that keep a search."
+  },
+  "premiumPreview": {
+    "summary": "Design the search field and the filters above a table of 640,000 museum objects whose rows arrive in parts. One filter lists 190,000 makers, and some people work on tablets with a weak line.",
+    "learningOutcomes": [
+      "Decide in which form a search and its filters are kept, sent and shared.",
+      "Decide where the filtering runs, and what becomes of rows that are still arriving when a filter changes.",
+      "Decide how a dropdown over 190,000 makers behaves, also with a keyboard and a screen reader.",
+      "Choose which numbers stand beside the options, and what the page says when a search finds nothing."
+    ],
+    "unlockDescription": "Premium unlocks the worked example from one removed maker to the Back button, the typed query and service contracts, two diagrams, the behavior of the large dropdown, and the tables of choices and failures."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/search-and-filters-large-table.md",
+    "primaryKeyword": "table filters system design",
+    "searchIntent": "Prepare a frontend system design answer for search and filters above a large table, with dropdowns over far more names than a page can load.",
+    "readerPromise": "The reader can explain how a search is described as data, where the filtering runs, how a dropdown with 190,000 options works, what happens to rows of an old search, and what the page says when nothing is found.",
+    "uniqueAngle": "Follow one person in the cellar of a museum who removes a maker while the third part of the old rows is on its way, and then presses Back, with the same numbers in the text, the types and both diagrams.",
+    "factCheckedAt": "2026-12-31",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "palo-alto-networks",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/5984935/",
+        "sourceTitle": "Palo Alto Networks senior staff UI engineer interview, November 2024 (LeetCode Discuss)",
+        "checkedAt": "2026-12-31"
+      }
+    ]
+  },
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the search field and the 14 filters above a table of 640,000 museum objects. One filter lists 190,000 makers, another a tree of places. Rows arrive in parts. About 60 people use the page, some on tablets in the cellar with a weak line. Walk through the filter model, the address, the requests and the large dropdown. Then follow a person who removes a maker while rows are still arriving, and presses Back. Close with a search that finds nothing.",
+    "constraints": [
+      "Old rows never pass for the new result.",
+      "A link opens the same search for a colleague.",
+      "Keyboard and screen reader users can do everything."
+    ],
+    "expectedDecisions": [
+      "Describe search words, filters and sort order as one query; the page, the address, the server and a saved search all use it.",
+      "Let the server filter and send rows in parts, and add a part only to the list that asked for it.",
+      "Search the large option lists on the server, and keep the chosen options as ids or as a rule."
+    ],
+    "prerequisites": [
+      "History API",
+      "AbortController",
+      "ARIA combobox"
+    ],
+    "coreSkills": [
+      "Filters as data",
+      "Rows that arrive in parts",
+      "Very large option lists",
+      "Counts beside options"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "One query serves page, address and server.",
+        "The browser never filters half a list."
+      ],
+      "strongSignals": [
+        "The counts of a filter leave out that filter.",
+        "Back shows the old list from memory."
+      ],
+      "expertStretch": "Name the filter that empties the result.",
+      "redFlag": "Loading 190,000 names into a dropdown."
+    }
+  },
+  "contentSchemaVersion": 2
+}

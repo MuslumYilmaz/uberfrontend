@@ -1,0 +1,79 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "Search and filters in twenty minutes",
+      "editorialRole": "timeboxed-answer",
+      "steps": [
+        {
+          "title": "Say what the page is for",
+          "text": "The staff of a museum look for objects. The object service stores, searches and counts, and it is a black box behind its contract. Not covered: editing, export, rights, and changes by colleagues."
+        },
+        {
+          "title": "Make the search a piece of data",
+          "text": "A query holds the search words, at most one condition for each filter, and the sort order. An object has to meet every condition; inside one, any chosen value is enough. Makers and places stand there by id, because names change and two makers can share one. The page, the address and each request use this query; a saved search is a query with a name."
+        },
+        {
+          "title": "Let the service filter",
+          "text": "The service answers with 100 rows at a time and a cursor, a mark for where the next part begins. The browser may filter rows itself only when all of them are here."
+        },
+        {
+          "title": "Search inside the large filter",
+          "text": "The 190,000 makers never load together; the dropdown opens with 50. From two letters on, the service sends the first 50 that fit, with a number of objects beside each. The first five chosen makers get a Remove button above the table."
+        },
+        {
+          "title": "Show each change at once",
+          "text": "A click changes the address and asks for rows. Typing waits for a pause of 300 milliseconds; a click takes the waiting letters along, and Back drops them. The old rows stay, gray and inactive, until the first new ones are here. Back finds the old list in memory. If nothing is found, the page names the filter in the way."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Every object has one maker. Assumed: a maker is 70 bytes of JSON and a row 250, and gzip leaves a third of both. The weak line carries 1 Mbit/s, and each request takes 0.5 seconds more for trip and service. In the busiest hour everybody changes a filter every 10 seconds. Round limits, such as 300 milliseconds, are our choice."
+    },
+    {
+      "type": "table",
+      "title": "Five numbers behind the filter page",
+      "columns": [
+        "Number",
+        "Worked out from",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "36 seconds for all makers",
+          "190,000 × 70 bytes = 13.3 MB, a third after gzip, on the weak line",
+          "Search on the server; a short list, such as 800 materials, loads whole"
+        ],
+        [
+          "7 minutes for all rows",
+          "640,000 × 250 bytes = 160 MB, a third after gzip",
+          "The service filters"
+        ],
+        [
+          "0.6 seconds to the first rows",
+          "0.5, and 0.07 for 100 rows",
+          "Parts of 100: a part of 20 saves only 0.05 seconds"
+        ],
+        [
+          "12 requests a second",
+          "60 people × 2 requests (rows, total) ÷ 10 seconds, without dropdowns and scrolling",
+          "Each change applies at once"
+        ],
+        [
+          "32 rows in the page",
+          "704 px ÷ 44 px = 16 on a tablet, and 8 more on each side",
+          "The table draws only these; the scrollbar covers the loaded rows"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: filter the rows already here",
+      "text": "Ines, a curator, removes one of two makers while 200 of 414 rows are here. The browser alone would show the user 46 rows, but the service knows 96. The shortcut is right only if all rows are here, the change can only take rows away, and the row alone can decide. A row names its shelf, but not the room above it. When Ines ticks the state Damaged in the complete list of 96, the browser shows 7 rows without a request."
+    }
+  ]
+}

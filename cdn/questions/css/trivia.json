@@ -1092,7 +1092,8 @@
       "tesla",
       "shopee",
       "zscaler",
-      "yahoo"
+      "yahoo",
+      "morgan-stanley"
     ],
     "difficulty": "intermediate",
     "importance": 5,
@@ -1722,7 +1723,8 @@
     "companies": [
       "uber",
       "shopee",
-      "yahoo"
+      "yahoo",
+      "autodesk"
     ]
   },
   {

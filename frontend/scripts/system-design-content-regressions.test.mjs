@@ -100,6 +100,7 @@ const pilotExpectations = {
   'shopping-cart-page-and-widget': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'admin-user-management-console': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'help-center-publishing': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
+  'search-and-filters-large-table': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'online-spreadsheet': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
 };
 
@@ -1270,6 +1271,88 @@ const spreadsheetCells = 42 + 44 + 1200 * 4 + 40 * 150;
 for (const count of [spreadsheetFormulas, spreadsheetCells, 1203, 1203 * 44]) {
   assert.ok(spreadsheet.includes(count.toLocaleString('en-US')), `Online spreadsheet must print ${count.toLocaleString('en-US')}`);
 }
+
+const tableFilters = bundleText('search-and-filters-large-table');
+const tableFiltersContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('search-and-filters-large-table', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(tableFilters, /filter rows itself only when all of them are here/i, 'The browser must not filter a part of the rows');
+assert.match(tableFilters, /the row alone can decide. A row names its shelf, but not the room above it/i, 'The browser must not filter by the tree of places');
+assert.match(tableFilters, /only if it was asked for this query and for the cursor that is next there/i, 'A part must not join another list, and not twice');
+assert.match(tableFilters, /after A, B and A again, even if list A was dropped and built anew/i, 'A late part of the first A must follow the same rule');
+assert.match(tableFilters, /The lists of the last five history entries stay, for five minutes after she leaves them/i, 'Five changes in one visit must not push out the list that Back needs');
+assert.doesNotMatch(tableFilters, /last five lists/i, 'Lists are kept for history entries, not for queries');
+assert.match(tableFilters, /a click takes the waiting letters along, and Back drops them/i, 'A pause that is still waiting must not undo a click or Back');
+assert.match(tableFilters, /stay, gray and inactive/i, 'Old rows must be marked, and not by a color alone');
+assert.match(tableFilters, /the status line says \\"Searching\\" in place of 414/i, 'A screen reader must hear that the rows are old');
+assert.match(tableFilters, /Removes the gray rows: they are not the result of B/i, 'Old rows must not stay after a failed request');
+assert.match(tableFilters, /the maker filter itself is left out/i, 'The counts of a filter must leave out that filter');
+assert.match(tableFilters, /the old numbers disappear until the new ones are here/i, 'An old count must not stand beside an option');
+assert.match(tableFilters, /A reply for other letters is thrown away/i, 'Late options must not stand under other letters');
+assert.match(tableFilters, /exact ones first/i, 'A short name must be found among thousands of longer ones');
+assert.match(tableFilters, /Only now the page asks for the total without each condition/i, 'The way out of an empty result must cost nothing before');
+assert.match(tableFilters, /Merged: puts the new id in. Deleted: keeps the condition, or the result would grow unnoticed/i, 'A merged id finds nothing, and a lost option must not widen the result');
+assert.match(tableFilters, /The first change adds it, later ones replace it/i, 'Back must take back a visit, not a letter');
+assert.match(tableFilters, /Enter chooses an option or takes it back, and the list stays open/i, 'Several choices need an open list');
+for (const contract of [
+  'OptionField',
+  'Condition',
+  'Query',
+  'Count',
+  'ObjectRow',
+  'RowList',
+  'PageState',
+  'Option',
+  'OptionsRequest',
+  'NameReply',
+  'ObjectService',
+]) {
+  assert.match(
+    tableFiltersContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Table filters must define ${contract}`,
+  );
+}
+// A condition names options by id or by a rule; it carries no names that can change.
+const tableFiltersCondition = tableFiltersContractCode.match(/type Condition =[\s\S]*?;\n\n/)[0];
+assert.match(tableFiltersCondition, /ids: string\[\];/);
+assert.match(tableFiltersCondition, /rules: \{ letters: string; except: string\[\] \}\[\];/);
+assert.doesNotMatch(tableFiltersCondition, /\bname\b/, 'A condition must not carry a name');
+// A list knows where it goes on and whether it is complete.
+assert.match(tableFiltersContractCode, /next: 'start' \| Cursor \| 'end';/);
+assert.match(tableFiltersContractCode, /Cursor = `c_\$\{string\}`; \/\/ names the last row, not a count/);
+// The page knows whose rows are on the screen, and one running request cannot be taken for another.
+assert.match(tableFiltersContractCode, /shown: RowList;/);
+assert.match(tableFiltersContractCode, /request: AbortController \| 'failed' \| null;/);
+assert.match(tableFiltersContractCode, /leftAt: number \| null;/);
+// The numbers of the page follow from its assumptions.
+const tableFiltersWeakLine = (bytes) => bytes / 3 * 8 / 1_000_000;
+assert.equal(Math.round(0.5 + tableFiltersWeakLine(190_000 * 70)), 36);
+assert.equal(Math.round(tableFiltersWeakLine(640_000 * 250) / 60), 7);
+assert.equal((0.5 + tableFiltersWeakLine(100 * 250)).toFixed(1), '0.6');
+assert.equal(640_000 * 250 / 1_000_000, 160);
+assert.equal(60 * 2 / 10, 12);
+assert.equal(704 / 44 + 2 * 8, 32);
+for (const count of ['36 seconds', '13.3 MB', '7 minutes', '160 MB', '0.6 seconds', '12 requests a second', '32 rows']) {
+  assert.ok(tableFilters.includes(count), `Table filters must print ${count}`);
+}
+// The locked page shows these texts to everybody, so they name the topics and not the rules.
+const tableFiltersMeta = read('search-and-filters-large-table', 'meta');
+const tableFiltersEntry = index.find((item) => item.id === 'search-and-filters-large-table');
+assert.doesNotMatch(
+  JSON.stringify([
+    tableFiltersMeta.description,
+    tableFiltersMeta.seo,
+    tableFiltersMeta.premiumPreview,
+    tableFiltersMeta.practice.candidatePrompt,
+    tableFiltersMeta.practice.constraints,
+    tableFiltersEntry.discovery,
+  ]),
+  /\b(?:cursor|abort\w*|gray|memory|hash|left out|leaves? out|first 50|two letters|exceptions?|one query)\b/i,
+  'Public table filter texts must not give away the locked rules',
+);
 
 const autosave = bundleText('multi-step-form-autosave');
 assert.match(autosave, /schemaVersion/);
