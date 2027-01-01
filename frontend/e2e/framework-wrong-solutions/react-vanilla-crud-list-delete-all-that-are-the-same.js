@@ -71,7 +71,7 @@ export function setUpLendingList(page) {
     cancelButton.hidden = !entry;
   }
 
-  const focusEdit = (id) => list.querySelector(`[data-id="${id}"] .edit`).focus();
+  const focusEdit = (id) => list.querySelector(`[data-id="${id}"] .edit`)?.focus();
 
   function send(event) {
     event.preventDefault();

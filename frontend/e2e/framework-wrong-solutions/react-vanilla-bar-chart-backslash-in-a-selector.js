@@ -13,8 +13,8 @@ export function drawChart(figure, { title, records }) {
   const used = new Set();
   for (const { name, value, left } of places) {
     if (value === null) continue;
-    const quoted = name.replace(/"/g, '\\"');
-    const bar = layer.querySelector(`[data-bar="${quoted}"]`) ?? layer.appendChild(make('div', 'bar', '', { bar: name }));
+    const quote = name.includes('"') ? "'" : '"';
+    const bar = layer.querySelector(`[data-bar=${quote}${name}${quote}]`) ?? layer.appendChild(make('div', 'bar', '', { bar: name }));
     used.add(bar);
     const top = fromTop(Math.max(value, 0), scale);
     bar.classList.toggle('below', value < 0);
