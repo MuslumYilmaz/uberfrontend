@@ -1,0 +1,99 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/team-task-board/task-board-offline-drop.svg",
+      "alt": "The column Fitting in three places at three moments.",
+      "caption": "The same three minutes in three places.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "The archived boots keep the place for the cloak."
+    },
+    {
+      "type": "table",
+      "title": "Board choices, and when to change them",
+      "columns": [
+        "Question",
+        "Choice and price",
+        "Change it when"
+      ],
+      "rows": [
+        [
+          "Does the last move win?",
+          "Inside a column, and when both choose the same one, yes. Otherwise the second person is asked.",
+          "The order is a promise: ask there, too"
+        ],
+        [
+          "Numbers as positions?",
+          "Yes. Sometimes one move changes a whole column.",
+          "Pages set positions themselves: as strings, which get longer; two pages can choose the same"
+        ],
+        [
+          "Server-sent events or a WebSocket?",
+          "Events: only the service speaks, and each move needs its own answer.",
+          "Pages send all the time"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "When a move or the stream fails",
+      "columns": [
+        "Failure",
+        "What people see",
+        "What the page does"
+      ],
+      "rows": [
+        [
+          "No connection, or no answer",
+          "The card in its new place, with the clock; archive is off",
+          "Repeats the move with the same id"
+        ],
+        [
+          "Nora closes the page",
+          "The same when she opens it again within days; nothing is sent before",
+          "IndexedDB keeps the board, the waiting moves and unsaved text; a service worker opens the page offline"
+        ],
+        [
+          "A screen on the wall hears nothing for 15 seconds",
+          "\"Last news at 14:02\" above the board",
+          "Connects again; the service sends alive every 5 seconds"
+        ],
+        [
+          "Over 80 changes missed",
+          "The new board, with her moves in it",
+          "On load-again, the page sends its waiting moves first: the new board has no archived cards to mark a place"
+        ]
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "editorialRole": "references",
+      "items": [
+        {
+          "label": "Figma: Ordered sequences",
+          "href": "https://www.figma.com/blog/realtime-editing-of-ordered-sequences/",
+          "description": "Positions between neighbours."
+        },
+        {
+          "label": "W3C: Dragging movements",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements",
+          "description": "Why a Move button."
+        },
+        {
+          "label": "Exercise: Board with drag and drop",
+          "href": "/react/coding/react-drag-drop-board",
+          "description": "Build the moves."
+        },
+        {
+          "label": "Case: Shared text editor",
+          "href": "/system-design/shared-text-editor",
+          "description": "Two people in one text."
+        }
+      ]
+    }
+  ]
+}

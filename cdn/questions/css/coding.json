@@ -3384,7 +3384,9 @@
       "uipath",
       "okta",
       "epam",
-      "palo-alto-networks"
+      "palo-alto-networks",
+      "oracle",
+      "atlassian"
     ],
     "description": {
       "summary": "As in a CSS coding test, the page is given, and a list says what your CSS has to do. The page belongs to Second Spin, a repair cafe: a header with three links, three cards, two lists and a footer. Write the CSS until the page meets all eight conditions. The HTML does not change.",
@@ -5000,6 +5002,5376 @@
     "seo": {
       "title": "CSS Coding Test: Style a Given HTML Page (8 Conditions)",
       "description": "Practice for a CSS coding test: the HTML page is given, and your CSS has to meet eight conditions, from a header that stays in view to three equal cards."
+    }
+  },
+  {
+    "id": "css-overlapping-cards",
+    "title": "CSS Overlapping Cards: Bring One to the Front on Hover",
+    "type": "coding",
+    "technology": "css",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 30,
+    "tags": [
+      "css",
+      "z-index",
+      "stacking-context",
+      "layout",
+      "transform",
+      "focus",
+      "responsive",
+      "accessibility"
+    ],
+    "companies": [
+      "oracle"
+    ],
+    "description": {
+      "summary": "A print shop shows seven postcards in one row, and each card lies partly under the next one. With CSS only, bring a card to the front while the pointer is on it, or while it has the keyboard focus. Afterwards, it goes back to its place.",
+      "specs": {
+        "practice": [
+          "A row of cards that overlap, in every window",
+          "Which of two boxes lies in front",
+          "The same effect for the pointer and for the keyboard",
+          "Visitors who ask for less motion"
+        ],
+        "requirements": [
+          "Write CSS only, below the given rules. The HTML stays as it is. Your rules may overwrite a given one.",
+          "The row: all seven cards stand in one row and start at the same height. The first card starts at the left end of `.cards`, and the last card ends at its right end. Each card starts the same distance to the right of the card before it. This distance is a step.",
+          "The sizes: `.cards` is 740px wide, or narrower in a narrow window, as given. A card keeps its given size in every window: its `.card-link` is 140px wide and 200px high. So two cards overlap by 40px in a wide window, and by more in a narrow one. Down to a width of 320px, nothing is wider than the window.",
+          "The order: each card lies over all cards before it. It also lies over their badges `New`. The badges stay in the corners of their cards. The part of a badge that no other card covers stays visible.",
+          "To the front: a card lies in front of all others while the pointer is on it, or while it has the keyboard focus. Then nothing covers any part of it. You can read its whole caption, and its badge if it has one. The badge stays in its corner.",
+          "The size in front: the card is 1.1 times as large as before, so it is 154px wide and 220px high. It may grow in any direction, but no part of it may leave the window. It still covers the whole place where it was before.",
+          "The fourth card: it is tilted by 4 degrees around its middle, as given. It keeps this tilt all the time, also while it is in front.",
+          "The rest of the page: while one card is in front, all other cards keep their place, their size, their order and their look. They do not fade, and they get no `filter` and no other colors. The heading stays 24px above the row, and the text stays 32px below it, as given.",
+          "Afterwards: when the pointer or the focus leaves the card, the card goes back to its old place and its old size.",
+          "Less motion: visitors can ask their system for less motion (`prefers-reduced-motion: reduce`). For them, a card comes to the front too, but it does not grow and does not move."
+        ],
+        "expectedBehaviorIntro": "When you are done:",
+        "expectedBehavior": [
+          "In a wide window, you see about 100px of each card, and the whole last card.",
+          "Move the pointer slowly across the row in a wide window: one card after the other comes to the front.",
+          "Press Tab again and again: the same happens without the pointer. When the focus reaches `Order the set`, all cards are back.",
+          "Make the window narrower: the cards move closer together, and the row still fills `.cards`."
+        ],
+        "implementationNotes": [
+          "The checks measure boxes, and they look which element is in front at certain points. They do this in windows of several widths, from 320 to 1024 pixels. Any CSS that gives the right result passes.",
+          "You may add a transition. The checks look at its end.",
+          "After a click with the mouse, a card may stay in front until the focus leaves it.",
+          "The pointer can be on one card while another card has the focus. The checks do not try this, so it is up to you which of the two lies higher.",
+          "Do not put a rule or an `@media` inside another rule, with or without `&`. Do not write `:hover` or a focus selector inside `:not()`. The checks cannot see them there.",
+          "`:is()`, `:where()` and `:has()` work, and so does `@media` around whole rules. Ask for less motion with `@media`.",
+          "The fourth card is tilted, so its corners reach a few pixels over the other cards. Its measured box is larger than 140px by 200px. The checks know this.",
+          "In narrow windows, the fourth card may stand a few pixels higher or lower than the others. The checks only measure its height in the window of 1024px.",
+          "In a narrow window, the card in front covers several other cards. So a pointer that moves from left to right does not reach all of them. This is fine."
+        ],
+        "commonMistakes": [
+          "Trying only one card. Cards 2, 4 and 6 have a badge, card 4 is tilted, and card 7 stands at the right end.",
+          "Trying only the pointer. Also try the Tab key.",
+          "Looking at the row in one window only."
+        ],
+        "interviewExplanation": "Begin with the row, and say how long a step is and where this number comes from. Then say which rule brings a card to the front. Be ready for the next question: what do you check when this rule does nothing?",
+        "testingChecklist": [
+          "Look at the upper right corners of cards 2, 4 and 6 while no card is in front. How much of each badge can you see?",
+          "Put the pointer on all seven cards, one after the other. Look at all four edges of the card in front each time.",
+          "Put the pointer on card 1 and on card 7 in a window of 320px. No scroll bar may appear.",
+          "Turn on less motion in the developer tools of your browser or in the settings of your system. Then try the pointer and the Tab key again, on all seven cards.",
+          "In Safari on a Mac, the Tab key may skip links. Press Option and Tab there."
+        ]
+      },
+      "arguments": [
+        {
+          "name": ".cards",
+          "type": "list",
+          "desc": "The row. Its width is given."
+        },
+        {
+          "name": ".card",
+          "type": "list item",
+          "desc": "One place in the row. It holds one link. The fourth one also has the class `tilted`."
+        },
+        {
+          "name": ".card-link",
+          "type": "link",
+          "desc": "The card that you see, with a picture, a name and a caption. The checks measure this box. It takes the keyboard focus."
+        },
+        {
+          "name": ".badge",
+          "type": "label",
+          "desc": "The word `New` in the upper right corner of cards 2, 4 and 6."
+        }
+      ],
+      "returns": {
+        "type": "style",
+        "desc": "CSS that lays out the row and brings one card at a time to the front."
+      },
+      "examples": [
+        "Window 1024px wide: `.cards` is 740px wide, and each card starts 100px to the right of the card before it.",
+        "Window 750px wide: `.cards` is 718px wide, and a step is about 96px.",
+        "Window 375px wide: `.cards` is 343px wide, and a step is about 34px.",
+        "The pointer is on card 2 in a window of 1024px: you can read `New` and `Over the empty beach`. Card 3 still starts 200px to the right of card 1.",
+        "The fourth card is tilted, so its upper left corner is about 7px further left than without the tilt. Without the tilt, it would start 300px from the left end of `.cards` in a window of 1024px. In front, its measured box is about 169px wide and 230px high."
+      ]
+    },
+    "web": {
+      "starterHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Seven skies</title>\n</head>\n<body>\n  <main>\n    <h1>Seven skies</h1>\n\n    <ul class=\"cards\">\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#dawn\">\n          <span class=\"picture dawn\"></span>\n          <span class=\"name\">Dawn</span>\n          <span class=\"caption\">Above the fish market</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#noon\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture noon\"></span>\n          <span class=\"name\">Noon</span>\n          <span class=\"caption\">Over the empty beach</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#fog\">\n          <span class=\"picture fog\"></span>\n          <span class=\"name\">Fog</span>\n          <span class=\"caption\">Behind the water tower</span>\n        </a>\n      </li>\n      <li class=\"card tilted\">\n        <a class=\"card-link\" href=\"#storm\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture storm\"></span>\n          <span class=\"name\">Storm</span>\n          <span class=\"caption\">Seen from the night bus</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#sunset\">\n          <span class=\"picture sunset\"></span>\n          <span class=\"name\">Sunset</span>\n          <span class=\"caption\">From the library roof</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#dusk\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture dusk\"></span>\n          <span class=\"name\">Dusk</span>\n          <span class=\"caption\">Between two bridges</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#night\">\n          <span class=\"picture night\"></span>\n          <span class=\"name\">Night</span>\n          <span class=\"caption\">Far away from the city</span>\n        </a>\n      </li>\n    </ul>\n\n    <p class=\"below\">Seven postcards in one envelope. <a href=\"#order\">Order the set</a></p>\n  </main>\n</body>\n</html>\n",
+      "starterCss": "/* Given: the page and the look of one card. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #22303c;\n  background: #e9eeec;\n}\n\nmain {\n  padding: 24px 16px;\n}\n\nh1,\n.below {\n  max-width: 740px;\n  margin: 0 auto;\n}\n\nh1 {\n  margin-bottom: 24px;\n  font-size: 28px;\n  line-height: 36px;\n}\n\n.below {\n  margin-top: 32px;\n}\n\n.below a {\n  color: #1d5a8a;\n}\n\n.cards {\n  max-width: 740px;\n  margin: 0 auto;\n  padding: 0;\n  list-style: none;\n}\n\n.card-link {\n  position: relative;\n  display: block;\n  width: 140px;\n  height: 200px;\n  padding: 8px;\n  color: #22303c;\n  text-decoration: none;\n  background: #ffffff;\n  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);\n}\n\n/* The fourth card is not straight. */\n.tilted {\n  transform: rotate(-4deg);\n}\n\n/* The picture is a sky, and its ::after is the dark ground. */\n.picture {\n  position: relative;\n  display: block;\n  height: 112px;\n}\n\n.picture::after {\n  content: '';\n  position: absolute;\n  inset: auto 0 0;\n  height: 24px;\n  background: #26343b;\n}\n\n.dawn { background: linear-gradient(#f3a683, #fbe3c0); }\n.noon { background: linear-gradient(#4b9fd8, #c9e8f7); }\n.fog { background: linear-gradient(#aebbc0, #e6ebea); }\n.storm { background: linear-gradient(#3a4657, #8796a3); }\n.sunset { background: linear-gradient(#7c3f6b, #f2803f); }\n.dusk { background: linear-gradient(#2e3a6e, #b88bb0); }\n.night { background: linear-gradient(#0b1030, #2c3a69); }\n\n.name {\n  display: block;\n  margin-top: 8px;\n  font-weight: 700;\n  line-height: 20px;\n}\n\n.caption {\n  display: block;\n  font-size: 12px;\n  line-height: 16px;\n}\n\n/* The badge lies over the picture of its card. */\n.badge {\n  position: absolute;\n  top: 14px;\n  right: 8px;\n  z-index: 1;\n  width: 44px;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 20px;\n  text-align: center;\n  color: #ffffff;\n  background: #b3261e;\n}\n\n/* TODO the row: seven cards, from the left end of .cards to its right end. */\n\n/* TODO the order: each card over all cards before it, and over their badges. */\n\n/* TODO to the front: the card under the pointer, or with the keyboard focus. */\n\n/* TODO less motion: to the front without growing. */\n"
+    },
+    "decisionGraphAsset": "assets/questions/css/decision-graphs/css-overlapping-cards.v1.json",
+    "solutionBlock": {
+      "overview": "The row is a grid. Its first six columns are the steps, and the last one is as wide as a card. Each card except the last one is wider than its column, so it reaches into the next column. The browser paints a later card over an earlier one, so the order needs no number.\n\nThree short rules do the rest. `isolation: isolate` keeps the `z-index` of a badge inside its card. `z-index: 1` on the list item brings a card to the front. `scale: 1.1` lets it grow, and the rotation of card 4 stays.\n\n### z-index on hover does not work: four things to check\nThe browser compares a `z-index` only with boxes in the same stacking context. A stacking context is a box that the browser paints as one layer, with everything in it. From outside, only the `z-index` of this one box counts.\n- **The box cannot use a z-index.** `z-index` only works on boxes with a `position` other than `static`, and on flex and grid items. In a row of floats or inline blocks, nothing happens without `position: relative`.\n- **The box is inside another layer.** The `transform` makes card 4 a stacking context. With `z-index: 9999`, its link is in front of everything inside card 4, and still behind card 5. So the list item has to rise, and not the link. `opacity` below 1, `filter` and `isolation: isolate` have the same effect.\n- **Something in a neighbor has a number too.** A badge with `z-index: 1` lies over the next card, because this card has no number. Make each card a stacking context, and the badge stays in it.\n- **The pointer does not reach the box.** With `z-index: -1`, a card still looks right. But the boxes around it, such as `.cards`, now lie in front of it and catch the pointer.\n\n### Why the other cards do not move\n`scale` and `transform` change the picture of a box after the layout. The place in the row stays as large as before. A new `width`, `margin` or `padding` changes the layout, so the neighbors or the text below can move.",
+      "approaches": [
+        {
+          "title": "Approach 1: a grid for the steps, one layer for each card, and scale",
+          "decisionGraphKey": "approach1",
+          "prose": "1. `.cards` is 740px wide. The last column takes 140px, and six equal columns share the other 600px, so a step is 100px. In a window of 320px, the same rule gives about 25px.\n2. `1fr` alone does not work here. Such a column never gets narrower than its card, so nothing would overlap. `minmax(0, 1fr)` takes this limit away.\n3. `isolation: isolate` does only one thing: it makes the card a stacking context. Card 4 is already one, because it has a `transform`.\n4. `:has(:focus-visible)` finds the list item whose link has the keyboard focus. The list item itself never has the focus.\n5. `z-index: 1` is enough, because all other cards count as 0. The list items are grid items, so they need no `position`.\n6. `scale` is a property of its own. The browser applies it together with the given `transform`, so card 4 grows and stays tilted.\n7. Growing stands in a query for `no-preference`, and `z-index` stands outside of it. Visitors who ask for less motion get the card in front, and nothing else.",
+          "codeHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Seven skies</title>\n</head>\n<body>\n  <main>\n    <h1>Seven skies</h1>\n\n    <ul class=\"cards\">\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#dawn\">\n          <span class=\"picture dawn\"></span>\n          <span class=\"name\">Dawn</span>\n          <span class=\"caption\">Above the fish market</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#noon\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture noon\"></span>\n          <span class=\"name\">Noon</span>\n          <span class=\"caption\">Over the empty beach</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#fog\">\n          <span class=\"picture fog\"></span>\n          <span class=\"name\">Fog</span>\n          <span class=\"caption\">Behind the water tower</span>\n        </a>\n      </li>\n      <li class=\"card tilted\">\n        <a class=\"card-link\" href=\"#storm\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture storm\"></span>\n          <span class=\"name\">Storm</span>\n          <span class=\"caption\">Seen from the night bus</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#sunset\">\n          <span class=\"picture sunset\"></span>\n          <span class=\"name\">Sunset</span>\n          <span class=\"caption\">From the library roof</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#dusk\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture dusk\"></span>\n          <span class=\"name\">Dusk</span>\n          <span class=\"caption\">Between two bridges</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#night\">\n          <span class=\"picture night\"></span>\n          <span class=\"name\">Night</span>\n          <span class=\"caption\">Far away from the city</span>\n        </a>\n      </li>\n    </ul>\n\n    <p class=\"below\">Seven postcards in one envelope. <a href=\"#order\">Order the set</a></p>\n  </main>\n</body>\n</html>\n",
+          "codeCss": "/* Given: the page and the look of one card. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #22303c;\n  background: #e9eeec;\n}\n\nmain {\n  padding: 24px 16px;\n}\n\nh1,\n.below {\n  max-width: 740px;\n  margin: 0 auto;\n}\n\nh1 {\n  margin-bottom: 24px;\n  font-size: 28px;\n  line-height: 36px;\n}\n\n.below {\n  margin-top: 32px;\n}\n\n.below a {\n  color: #1d5a8a;\n}\n\n.cards {\n  max-width: 740px;\n  margin: 0 auto;\n  padding: 0;\n  list-style: none;\n}\n\n.card-link {\n  position: relative;\n  display: block;\n  width: 140px;\n  height: 200px;\n  padding: 8px;\n  color: #22303c;\n  text-decoration: none;\n  background: #ffffff;\n  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);\n}\n\n/* The fourth card is not straight. */\n.tilted {\n  transform: rotate(-4deg);\n}\n\n/* The picture is a sky, and its ::after is the dark ground. */\n.picture {\n  position: relative;\n  display: block;\n  height: 112px;\n}\n\n.picture::after {\n  content: '';\n  position: absolute;\n  inset: auto 0 0;\n  height: 24px;\n  background: #26343b;\n}\n\n.dawn { background: linear-gradient(#f3a683, #fbe3c0); }\n.noon { background: linear-gradient(#4b9fd8, #c9e8f7); }\n.fog { background: linear-gradient(#aebbc0, #e6ebea); }\n.storm { background: linear-gradient(#3a4657, #8796a3); }\n.sunset { background: linear-gradient(#7c3f6b, #f2803f); }\n.dusk { background: linear-gradient(#2e3a6e, #b88bb0); }\n.night { background: linear-gradient(#0b1030, #2c3a69); }\n\n.name {\n  display: block;\n  margin-top: 8px;\n  font-weight: 700;\n  line-height: 20px;\n}\n\n.caption {\n  display: block;\n  font-size: 12px;\n  line-height: 16px;\n}\n\n/* The badge lies over the picture of its card. */\n.badge {\n  position: absolute;\n  top: 14px;\n  right: 8px;\n  z-index: 1;\n  width: 44px;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 20px;\n  text-align: center;\n  color: #ffffff;\n  background: #b3261e;\n}\n\n/* The row: six equal steps, and a last column as wide as a card. A card is wider than its column, so it reaches into the next column. */\n.cards {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr)) 140px;\n}\n\n.card {\n  width: 140px;\n}\n\n/* The order: each card is a stacking context. The z-index of its badge counts only inside this card. */\n.card {\n  isolation: isolate;\n}\n\n/* To the front: raise the list item, because this is the box that overlaps the other list items. */\n.card:hover,\n.card:has(:focus-visible) {\n  z-index: 1;\n}\n\n/* Growing is only for visitors who have not asked for less motion. scale leaves the transform of the tilted card alone. */\n@media (prefers-reduced-motion: no-preference) {\n  .card {\n    transition: scale 0.2s;\n  }\n\n  .card:hover,\n  .card:has(:focus-visible) {\n    scale: 1.1;\n  }\n}\n"
+        },
+        {
+          "title": "Approach 2: negative margins, and a link that grows inside its list item",
+          "prose": "Many people think of a negative margin first. It also works in every window when the browser calculates it:\n1. Seven cards need 980px, and `.cards` has 740px. So 240px are missing, and each of the six overlaps takes 40px of them. In `margin-left`, `100%` is the width of `.cards`, so the formula is right in a narrow window too.\n2. A flex item can have a `z-index` without `position`. `z-index: 0` makes every card a stacking context, as `isolation` does.\n3. Two boxes share the work. The list item rises, and the link in it grows. The list item has the rotation of card 4 and the link has the `transform: scale()`, so no rule overwrites the other.\n4. `:focus-within` also matches after a click with the mouse. The card then stays in front until the focus leaves it. After a click on card 5, this card also covers a part of card 4 when the pointer goes there: both have the same `z-index`, and card 5 comes later. `z-index: 2` in a rule for `:hover` alone prevents this. Approach 1 does not have this problem after a click, because of `:focus-visible`.\n5. The rule for less motion comes last and takes the growing back. It has to repeat the long selectors. With `.card-link` alone it would be weaker than the rule with `:hover`, and the card would still grow.\n\nApproach 1 has no formula and nothing to take back. Approach 2 also works in older browsers that do not know `:has()` or the `scale` property.",
+          "codeHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Seven skies</title>\n</head>\n<body>\n  <main>\n    <h1>Seven skies</h1>\n\n    <ul class=\"cards\">\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#dawn\">\n          <span class=\"picture dawn\"></span>\n          <span class=\"name\">Dawn</span>\n          <span class=\"caption\">Above the fish market</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#noon\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture noon\"></span>\n          <span class=\"name\">Noon</span>\n          <span class=\"caption\">Over the empty beach</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#fog\">\n          <span class=\"picture fog\"></span>\n          <span class=\"name\">Fog</span>\n          <span class=\"caption\">Behind the water tower</span>\n        </a>\n      </li>\n      <li class=\"card tilted\">\n        <a class=\"card-link\" href=\"#storm\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture storm\"></span>\n          <span class=\"name\">Storm</span>\n          <span class=\"caption\">Seen from the night bus</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#sunset\">\n          <span class=\"picture sunset\"></span>\n          <span class=\"name\">Sunset</span>\n          <span class=\"caption\">From the library roof</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#dusk\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture dusk\"></span>\n          <span class=\"name\">Dusk</span>\n          <span class=\"caption\">Between two bridges</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#night\">\n          <span class=\"picture night\"></span>\n          <span class=\"name\">Night</span>\n          <span class=\"caption\">Far away from the city</span>\n        </a>\n      </li>\n    </ul>\n\n    <p class=\"below\">Seven postcards in one envelope. <a href=\"#order\">Order the set</a></p>\n  </main>\n</body>\n</html>\n",
+          "codeCss": "/* Given: the page and the look of one card. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #22303c;\n  background: #e9eeec;\n}\n\nmain {\n  padding: 24px 16px;\n}\n\nh1,\n.below {\n  max-width: 740px;\n  margin: 0 auto;\n}\n\nh1 {\n  margin-bottom: 24px;\n  font-size: 28px;\n  line-height: 36px;\n}\n\n.below {\n  margin-top: 32px;\n}\n\n.below a {\n  color: #1d5a8a;\n}\n\n.cards {\n  max-width: 740px;\n  margin: 0 auto;\n  padding: 0;\n  list-style: none;\n}\n\n.card-link {\n  position: relative;\n  display: block;\n  width: 140px;\n  height: 200px;\n  padding: 8px;\n  color: #22303c;\n  text-decoration: none;\n  background: #ffffff;\n  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);\n}\n\n/* The fourth card is not straight. */\n.tilted {\n  transform: rotate(-4deg);\n}\n\n/* The picture is a sky, and its ::after is the dark ground. */\n.picture {\n  position: relative;\n  display: block;\n  height: 112px;\n}\n\n.picture::after {\n  content: '';\n  position: absolute;\n  inset: auto 0 0;\n  height: 24px;\n  background: #26343b;\n}\n\n.dawn { background: linear-gradient(#f3a683, #fbe3c0); }\n.noon { background: linear-gradient(#4b9fd8, #c9e8f7); }\n.fog { background: linear-gradient(#aebbc0, #e6ebea); }\n.storm { background: linear-gradient(#3a4657, #8796a3); }\n.sunset { background: linear-gradient(#7c3f6b, #f2803f); }\n.dusk { background: linear-gradient(#2e3a6e, #b88bb0); }\n.night { background: linear-gradient(#0b1030, #2c3a69); }\n\n.name {\n  display: block;\n  margin-top: 8px;\n  font-weight: 700;\n  line-height: 20px;\n}\n\n.caption {\n  display: block;\n  font-size: 12px;\n  line-height: 16px;\n}\n\n/* The badge lies over the picture of its card. */\n.badge {\n  position: absolute;\n  top: 14px;\n  right: 8px;\n  z-index: 1;\n  width: 44px;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 20px;\n  text-align: center;\n  color: #ffffff;\n  background: #b3261e;\n}\n\n/* The row: seven cards need 980px. What .cards does not have is a negative number, and the six margins share it. */\n.cards {\n  display: flex;\n}\n\n.card + .card {\n  margin-left: calc((100% - 7 * 140px) / 6);\n}\n\n/* The order: on a flex item, z-index works without position. The 0 makes each card a stacking context. */\n.card {\n  z-index: 0;\n}\n\n/* To the front: the list item rises, and the link inside it grows. */\n.card:hover,\n.card:focus-within {\n  z-index: 1;\n}\n\n.card-link {\n  transition: transform 0.2s;\n}\n\n.card:hover .card-link,\n.card:focus-within .card-link {\n  transform: scale(1.1);\n}\n\n/* Less motion: the same selectors again, because a media query does not make a rule stronger. */\n@media (prefers-reduced-motion: reduce) {\n  .card:hover .card-link,\n  .card:focus-within .card-link {\n    transform: none;\n  }\n}\n"
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "`transform: scale(1.1)` on the list item takes the place of the given `rotate(-4deg)`. Card 4 is then straight while it is in front.",
+          "`justify-content: space-between` never lets flex items overlap. When there is not enough room, the cards start at the left end and the last ones leave the row.",
+          "`overflow: hidden` or `overflow-x: auto` on `.cards` cuts off the edges of the card that has grown.",
+          "One selector list for the pointer and the keyboard has a risk. A browser that does not know `:has()` skips the whole rule, so the pointer does nothing either. Approach 1 takes this risk, because the main browsers have known `:has()` since the end of 2023. Two separate rules are safer.",
+          "`100vw` also counts a scroll bar that takes some of the width, and then the row gets too wide. `100%` in the margin of a card is the width of `.cards`.",
+          "`transform-origin` on all cards also changes the point around which card 4 is tilted. Then this card stands in another place.",
+          "Keep the outline that the browser draws around the link with the focus. Without growing, a card in front is easy to miss."
+        ],
+        "edgeCases": [
+          "In a narrow window, the card in front hides the visible strips of several cards after it. From left to right, a mouse user then misses some cards. From right to left, and with the Tab key, every card gets its turn.",
+          "Most phones have no pointer that can rest on a card, and a tap opens the link. So nothing important may stand only in the covered part.",
+          "With an eighth card, the 6 and the 7 in these rules are wrong. Keep the number of cards in one custom property, and calculate both from it.",
+          "In a language that is written from right to left, the row starts at the right end. The grid turns around by itself. In approach 2, the margin has to be `margin-inline-start`."
+        ],
+        "techniques": [
+          "A stacking context for each component keeps the numbers inside it away from the rest of the page.",
+          "The properties `scale`, `rotate` and `translate` work together with `transform`, and do not replace it.",
+          "A grid item can be wider than its column. It then reaches over the next column, and the layout does not change."
+        ]
+      },
+      "followUp": [
+        "Why does the card jump behind its neighbor before it has finished shrinking? The `z-index` goes back at once, but the size needs 0.2 seconds. Let the `z-index` wait: write `transition: scale 0.2s, z-index 0s 0.2s` on every card, and `transition: scale 0.2s, z-index 0s` on the card in front. Every card then needs `z-index: 0`, because `auto` is no number, and the browser does not wait with it. This has a price: when the pointer goes to the left, the old card covers the new one for 0.2 seconds.",
+        "How do you find the box that lies in front? In the console, `document.elementFromPoint(x, y)` gives you the element on top at this point. Then go up from both boxes in the inspector, and look for a `transform`, an `opacity` or a `z-index` on their parents.",
+        "How would you show this row on a phone? Put the cards side by side without an overlap inside `@media (hover: none)`, and let the row scroll with `overflow-x: auto`. Then nothing is hidden that only a pointer could show.",
+        "What changes when every card is tilted, like a fan? Each list item then has a `transform` and is a stacking context, so the badges stay in their cards without `isolation`. The rule for the front has to stay on the list item.",
+        "Does it work without `z-index`? Yes. With `transform-style: preserve-3d` on `.cards`, the card in front can come nearer with `translate: 0 0 1px`. This is good to know, but other people read a `z-index` faster."
+      ],
+      "relatedLinks": [
+        {
+          "title": "Review how z-index works",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-z-index"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Review which box an absolute badge belongs to",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-position-relative-absolute-fixed"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Practice a card that lifts on hover",
+          "route": [
+            "/",
+            "css",
+            "coding",
+            "css-transitions-transforms-lift"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Practice a badge on a product picture",
+          "route": [
+            "/",
+            "css",
+            "coding",
+            "css-positioning-badge"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Practice a CSS test with a given page",
+          "route": [
+            "/",
+            "css",
+            "coding",
+            "css-style-given-page"
+          ],
+          "label": "CSS"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN: Stacking context",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context"
+        },
+        {
+          "title": "MDN: isolation",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/isolation"
+        },
+        {
+          "title": "MDN: scale",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scale"
+        },
+        {
+          "title": "MDN: :has()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:has"
+        },
+        {
+          "title": "MDN: prefers-reduced-motion",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+        }
+      ]
+    },
+    "webSolutionHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Seven skies</title>\n</head>\n<body>\n  <main>\n    <h1>Seven skies</h1>\n\n    <ul class=\"cards\">\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#dawn\">\n          <span class=\"picture dawn\"></span>\n          <span class=\"name\">Dawn</span>\n          <span class=\"caption\">Above the fish market</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#noon\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture noon\"></span>\n          <span class=\"name\">Noon</span>\n          <span class=\"caption\">Over the empty beach</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#fog\">\n          <span class=\"picture fog\"></span>\n          <span class=\"name\">Fog</span>\n          <span class=\"caption\">Behind the water tower</span>\n        </a>\n      </li>\n      <li class=\"card tilted\">\n        <a class=\"card-link\" href=\"#storm\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture storm\"></span>\n          <span class=\"name\">Storm</span>\n          <span class=\"caption\">Seen from the night bus</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#sunset\">\n          <span class=\"picture sunset\"></span>\n          <span class=\"name\">Sunset</span>\n          <span class=\"caption\">From the library roof</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#dusk\">\n          <span class=\"badge\">New</span>\n          <span class=\"picture dusk\"></span>\n          <span class=\"name\">Dusk</span>\n          <span class=\"caption\">Between two bridges</span>\n        </a>\n      </li>\n      <li class=\"card\">\n        <a class=\"card-link\" href=\"#night\">\n          <span class=\"picture night\"></span>\n          <span class=\"name\">Night</span>\n          <span class=\"caption\">Far away from the city</span>\n        </a>\n      </li>\n    </ul>\n\n    <p class=\"below\">Seven postcards in one envelope. <a href=\"#order\">Order the set</a></p>\n  </main>\n</body>\n</html>\n",
+    "webSolutionCss": "/* Given: the page and the look of one card. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #22303c;\n  background: #e9eeec;\n}\n\nmain {\n  padding: 24px 16px;\n}\n\nh1,\n.below {\n  max-width: 740px;\n  margin: 0 auto;\n}\n\nh1 {\n  margin-bottom: 24px;\n  font-size: 28px;\n  line-height: 36px;\n}\n\n.below {\n  margin-top: 32px;\n}\n\n.below a {\n  color: #1d5a8a;\n}\n\n.cards {\n  max-width: 740px;\n  margin: 0 auto;\n  padding: 0;\n  list-style: none;\n}\n\n.card-link {\n  position: relative;\n  display: block;\n  width: 140px;\n  height: 200px;\n  padding: 8px;\n  color: #22303c;\n  text-decoration: none;\n  background: #ffffff;\n  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);\n}\n\n/* The fourth card is not straight. */\n.tilted {\n  transform: rotate(-4deg);\n}\n\n/* The picture is a sky, and its ::after is the dark ground. */\n.picture {\n  position: relative;\n  display: block;\n  height: 112px;\n}\n\n.picture::after {\n  content: '';\n  position: absolute;\n  inset: auto 0 0;\n  height: 24px;\n  background: #26343b;\n}\n\n.dawn { background: linear-gradient(#f3a683, #fbe3c0); }\n.noon { background: linear-gradient(#4b9fd8, #c9e8f7); }\n.fog { background: linear-gradient(#aebbc0, #e6ebea); }\n.storm { background: linear-gradient(#3a4657, #8796a3); }\n.sunset { background: linear-gradient(#7c3f6b, #f2803f); }\n.dusk { background: linear-gradient(#2e3a6e, #b88bb0); }\n.night { background: linear-gradient(#0b1030, #2c3a69); }\n\n.name {\n  display: block;\n  margin-top: 8px;\n  font-weight: 700;\n  line-height: 20px;\n}\n\n.caption {\n  display: block;\n  font-size: 12px;\n  line-height: 16px;\n}\n\n/* The badge lies over the picture of its card. */\n.badge {\n  position: absolute;\n  top: 14px;\n  right: 8px;\n  z-index: 1;\n  width: 44px;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 20px;\n  text-align: center;\n  color: #ffffff;\n  background: #b3261e;\n}\n\n/* The row: six equal steps, and a last column as wide as a card. A card is wider than its column, so it reaches into the next column. */\n.cards {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr)) 140px;\n}\n\n.card {\n  width: 140px;\n}\n\n/* The order: each card is a stacking context. The z-index of its badge counts only inside this card. */\n.card {\n  isolation: isolate;\n}\n\n/* To the front: raise the list item, because this is the box that overlaps the other list items. */\n.card:hover,\n.card:has(:focus-visible) {\n  z-index: 1;\n}\n\n/* Growing is only for visitors who have not asked for less motion. scale leaves the transform of the tilted card alone. */\n@media (prefers-reduced-motion: no-preference) {\n  .card {\n    transition: scale 0.2s;\n  }\n\n  .card:hover,\n  .card:has(:focus-visible) {\n    scale: 1.1;\n  }\n}\n",
+    "frameworkTests": [
+      {
+        "id": "row",
+        "viewport": {
+          "width": 1024,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "In a window of 1024 px, the row fills .cards, and the steps from card to card are equal",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".cards",
+            "than": {
+              "selector": "main"
+            },
+            "left": 142,
+            "width": 740
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 100
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 400
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 500
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 600
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 293.2
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": -5.3
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "gap": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".below",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "below",
+            "gap": 32
+          }
+        ]
+      },
+      {
+        "id": "narrow",
+        "viewport": {
+          "width": 375,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "In a window of 375 px, the row still fills .cards, and nothing is wider than the window",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".cards",
+            "than": {
+              "selector": "main"
+            },
+            "left": 16,
+            "width": 343
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 33.83
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 67.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 135.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 169.17
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 203
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 94.7
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "gap": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".below",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "below",
+            "gap": 32
+          }
+        ]
+      },
+      {
+        "id": "order",
+        "viewport": {
+          "width": 1024,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "Each card lies over the cards before it, and over their badges",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 14,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 50,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 14,
+            "top": 24
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 14,
+            "top": 24
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 14,
+            "top": 24
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .badge",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "left": 88,
+            "top": 14
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .badge",
+            "left": 5,
+            "top": 10
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .badge",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "left": 88,
+            "top": 14
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .badge",
+            "left": 5,
+            "top": 10
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .badge",
+            "left": 5,
+            "top": 10
+          }
+        ]
+      },
+      {
+        "id": "pointer",
+        "viewport": {
+          "width": 1024,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "The card under the pointer lies in front of all others, is 1.1 times as large, and still covers its old place",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(2) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .badge"
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(2) .badge",
+            "than": {
+              "selector": ".card:nth-child(2) .picture"
+            },
+            "corner": "top-right",
+            "gap": 8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "atLeast": 4,
+            "atMost": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".below"
+            },
+            "side": "above",
+            "atLeast": 12,
+            "atMost": 32
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "right",
+            "atLeast": -54,
+            "atMost": -40
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(5) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .caption"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "atLeast": 4,
+            "atMost": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".below"
+            },
+            "side": "above",
+            "atLeast": 12,
+            "atMost": 32
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "side": "left",
+            "atLeast": -54,
+            "atMost": -40
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(1) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .caption"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "atLeast": 4,
+            "atMost": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".below"
+            },
+            "side": "above",
+            "atLeast": 12,
+            "atMost": 32
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "side": "left",
+            "atLeast": -54,
+            "atMost": -40
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(6) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .badge"
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(6) .badge",
+            "than": {
+              "selector": ".card:nth-child(6) .picture"
+            },
+            "corner": "top-right",
+            "gap": 8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "atLeast": 4,
+            "atMost": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".below"
+            },
+            "side": "above",
+            "atLeast": 12,
+            "atMost": 32
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "side": "right",
+            "atLeast": -54,
+            "atMost": -40
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(3) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .caption"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "atLeast": 4,
+            "atMost": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".below"
+            },
+            "side": "above",
+            "atLeast": 12,
+            "atMost": 32
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "side": "right",
+            "atLeast": -54,
+            "atMost": -40
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(7) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .caption"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "atLeast": 4,
+            "atMost": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".below"
+            },
+            "side": "above",
+            "atLeast": 12,
+            "atMost": 32
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "side": "right",
+            "atLeast": -54,
+            "atMost": -40
+          }
+        ]
+      },
+      {
+        "id": "keyboard",
+        "viewport": {
+          "width": 1024,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "The card with the keyboard focus lies in front of all others, is 1.1 times as large, and the others do not fade",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(1) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .caption"
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(2) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .badge"
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(2) .badge",
+            "than": {
+              "selector": ".card:nth-child(2) .picture"
+            },
+            "corner": "top-right",
+            "gap": 8
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(3) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .caption"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .picture",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .caption",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .picture",
+            "left": 4,
+            "top": 60
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .caption",
+            "left": 4,
+            "top": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .name",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .name",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .badge",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(6) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .badge"
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(6) .badge",
+            "than": {
+              "selector": ".card:nth-child(6) .picture"
+            },
+            "corner": "top-right",
+            "gap": 8
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(7) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .caption"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .picture",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .caption",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .picture",
+            "left": 4,
+            "top": 60
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .caption",
+            "left": 4,
+            "top": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .name",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .name",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .badge",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(5) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .caption"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "focus",
+            "selector": ".below a"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 4,
+            "top": 100
+          }
+        ]
+      },
+      {
+        "id": "tilted",
+        "viewport": {
+          "width": 1024,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "The fourth card comes to the front too, and it is always tilted by 4 degrees around its middle",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(4) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 168.97,
+            "height": 230.21
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 13,
+            "top": 115.11
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 155.97,
+            "top": 115.11
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 84.49,
+            "top": 11
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 84.49,
+            "top": 219.21
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 4,
+            "top": 30
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .badge"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "atLeast": -1.6,
+            "atMost": 19.4
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".below"
+            },
+            "side": "above",
+            "atLeast": 6.4,
+            "atMost": 27.4
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "side": "right",
+            "atLeast": -62.2,
+            "atMost": -46.8
+          },
+          {
+            "type": "unhover",
+            "selector": ".card:nth-child(4) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 4,
+            "top": 30
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(4) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 168.97,
+            "height": 230.21
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 13,
+            "top": 115.11
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 155.97,
+            "top": 115.11
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 84.49,
+            "top": 11
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 84.49,
+            "top": 219.21
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 4,
+            "top": 30
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .badge"
+          },
+          {
+            "type": "focus",
+            "selector": ".below a"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 4,
+            "top": 100
+          }
+        ]
+      },
+      {
+        "id": "others",
+        "viewport": {
+          "width": 750,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "In a window of 750 px, nothing else moves or fades while a card is in front, and afterwards this card goes back",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(3) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 96.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 385.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 481.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 578
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "gap": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".below",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "below",
+            "gap": 32
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 30,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 30,
+            "top": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .picture",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .caption",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .picture",
+            "left": 4,
+            "top": 60
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .caption",
+            "left": 4,
+            "top": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .name",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .name",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .badge",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .picture",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .caption",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .picture",
+            "left": 4,
+            "top": 60
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .caption",
+            "left": 4,
+            "top": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .name",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .name",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(6) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 96.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 192.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 385.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 578
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "gap": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".below",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "below",
+            "gap": 32
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 14,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 30,
+            "top": 24
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 30,
+            "top": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .picture",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .caption",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .picture",
+            "left": 4,
+            "top": 60
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .caption",
+            "left": 4,
+            "top": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .name",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .name",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .picture",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .caption",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .picture",
+            "left": 4,
+            "top": 60
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .caption",
+            "left": 4,
+            "top": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .name",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .name",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "unhover",
+            "selector": ".card:nth-child(6) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 96.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 192.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 385.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 481.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 578
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "gap": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".below",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "below",
+            "gap": 32
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 14,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 30,
+            "top": 24
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 30,
+            "top": 24
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 30,
+            "top": 24
+          }
+        ]
+      },
+      {
+        "id": "between",
+        "viewport": {
+          "width": 560,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "In a window of 560 px, the row is right too, and a card comes to the front with the pointer and with the keyboard focus",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 64.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 129.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 258.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 323.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 388
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "gap": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".below",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "below",
+            "gap": 32
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 14,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(3) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .caption"
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(6) .card-link"
+          },
+          {
+            "type": "unhover",
+            "selector": ".card:nth-child(3) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .badge"
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(6) .badge",
+            "than": {
+              "selector": ".card:nth-child(6) .picture"
+            },
+            "corner": "top-right",
+            "gap": 8
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          }
+        ]
+      },
+      {
+        "id": "less-motion",
+        "viewport": {
+          "width": 1024,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "reduce"
+        },
+        "name": "For visitors who ask for less motion, a card comes to the front without growing or moving, and the others do not fade",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(2) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "left": 100,
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 3,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 137,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 70,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 70,
+            "top": 197
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .badge"
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(2) .badge",
+            "than": {
+              "selector": ".card:nth-child(2) .picture"
+            },
+            "corner": "top-right",
+            "gap": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .picture",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .caption",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .picture",
+            "left": 4,
+            "top": 60
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .caption",
+            "left": 4,
+            "top": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .name",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .name",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "left": 100,
+            "top": 0
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(6) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "left": 100,
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 3,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 137,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 70,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 70,
+            "top": 197
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .badge"
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(6) .badge",
+            "than": {
+              "selector": ".card:nth-child(6) .picture"
+            },
+            "corner": "top-right",
+            "gap": 8
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(1) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(6) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "left": -100,
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 3,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 137,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 70,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 70,
+            "top": 197
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .caption"
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(7) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "left": 100,
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 3,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 137,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 70,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 70,
+            "top": 197
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .caption"
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(4) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 293.2
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": -5.3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 13,
+            "top": 104.64
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 140.61,
+            "top": 104.64
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 76.81,
+            "top": 11
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 76.81,
+            "top": 198.28
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 4,
+            "top": 30
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .badge"
+          },
+          {
+            "type": "unhover",
+            "selector": ".card:nth-child(4) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(5) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(5) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "left": -100,
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 3,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 137,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 70,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 70,
+            "top": 197
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .caption"
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(3) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(5) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(3) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "left": 100,
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 3,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 137,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 70,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 70,
+            "top": 197
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .caption"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .picture",
+            "property": "filter",
+            "value": "none"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .caption",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .picture",
+            "left": 4,
+            "top": 60
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .caption",
+            "left": 4,
+            "top": 8
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .name",
+            "property": "opacity",
+            "value": "1"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .name",
+            "property": "color",
+            "value": "rgb(34, 48, 60)"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "left": 100,
+            "top": 0
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(7) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(3) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(6) .card-link"
+            },
+            "left": 100,
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 3,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 137,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 70,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 70,
+            "top": 197
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .caption"
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(1) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "left": -100,
+            "top": 0
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 3,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 137,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 70,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 70,
+            "top": 197
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .caption"
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(4) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(4) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 293.2
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": -5.3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 13,
+            "top": 104.64
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 140.61,
+            "top": 104.64
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 76.81,
+            "top": 11
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 76.81,
+            "top": 198.28
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 4,
+            "top": 30
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .badge"
+          }
+        ]
+      },
+      {
+        "id": "narrowest",
+        "viewport": {
+          "width": 320,
+          "height": 700
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "name": "In a window of 320 px, the row is right, the card in front is completely visible, and nothing is wider than the window",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".cards",
+            "than": {
+              "selector": "main"
+            },
+            "left": 16,
+            "width": 288
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 24.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 49.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(3) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 98.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(5) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 123.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(6) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".cards"
+            },
+            "left": 148
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(4) .card-link",
+            "than": {
+              "selector": ".card:nth-child(4) .card-link"
+            },
+            "width": 153.61,
+            "height": 209.28
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 4,
+            "top": 30
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": "h1"
+            },
+            "side": "below",
+            "gap": 24
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".below",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "side": "below",
+            "gap": 32
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(3) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(4) .card-link",
+            "left": 14,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(6) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(5) .card-link",
+            "left": 12,
+            "top": 24
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 70,
+            "top": 24
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(1) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 1,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(1) .card-link",
+            "left": 130,
+            "top": 32
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "hover",
+            "selector": ".card:nth-child(7) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(1) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(7) .card-link",
+            "left": 153,
+            "top": 110
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(1) .card-link",
+            "than": {
+              "selector": ".card:nth-child(1) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 4,
+            "top": 100
+          },
+          {
+            "type": "focus",
+            "selector": ".card:nth-child(2) .card-link"
+          },
+          {
+            "type": "unhover",
+            "selector": ".card:nth-child(7) .card-link"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(2) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7)",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card:nth-child(7) .card-link",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(2) .card-link",
+            "than": {
+              "selector": ".card:nth-child(2) .card-link"
+            },
+            "width": 154,
+            "height": 220
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 3,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 151,
+            "top": 110
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 77,
+            "top": 3
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .card-link",
+            "left": 77,
+            "top": 217
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .picture"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .caption"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".card:nth-child(2) .badge"
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".card:nth-child(2) .badge",
+            "than": {
+              "selector": ".card:nth-child(2) .picture"
+            },
+            "corner": "top-right",
+            "gap": 8
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card:nth-child(7) .card-link",
+            "than": {
+              "selector": ".card:nth-child(7) .card-link"
+            },
+            "width": 140,
+            "height": 200
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          }
+        ]
+      }
+    ],
+    "access": "free",
+    "updatedAt": "2027-01-01",
+    "seo": {
+      "title": "CSS Overlapping Cards: Bring a Card to the Front on Hover",
+      "description": "Seven overlapping cards in one row: bring a card to the front on hover and on keyboard focus, keep the badges in order, and fit the row into every window."
     }
   }
 ]

@@ -1,0 +1,74 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A task board in twenty minutes",
+      "editorialRole": "timeboxed-answer",
+      "steps": [
+        {
+          "title": "Say what the board is for",
+          "text": "An opera house sews, dyes and repairs costumes. A card is one job, and the kanban columns are To do, Cutting, Sewing, Fitting and Done. The board service stores everything and is a black box behind its contract. Left out: sign-in, comments, files, and creating or renaming cards and columns."
+        },
+        {
+          "title": "Build it for one person",
+          "text": "Keep the cards in a map by id, and give each column a list of ids. One function, move(card, to, before), takes the id out of one list and puts it into another, above the card called before. While somebody drags, pointer events move a copy of the card, and a line marks the place; the function runs at the drop. A Move button on every card calls it. The components are Board, Column, Card and Move menu."
+        },
+        {
+          "title": "Load what people look at",
+          "text": "The four open columns load complete, 60 cards in all. Done holds 400; the page loads the newest 20 and the count."
+        },
+        {
+          "title": "Let a second person in",
+          "text": "Now two people change the same list. So the order goes from the column to the card, as a position: a number between those of its neighbours. A move then changes one card, not a list. Each move becomes a request that names the card below. The service checks it, sets the position, numbers the change and sends it to every open page."
+        },
+        {
+          "title": "Show a move before it is safe",
+          "text": "The card is in its new place at once. The move waits until its change is on the board, also without a connection. If the service refuses, the card goes to where everybody else sees it, and a message gives the reason."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Assumed: a card on the board is 300 bytes of JSON, and its text 2,000. In a busy hour, each of 25 people makes 12 changes. Fitting takes six cards: there are six stands. Round limits are our choice."
+    },
+    {
+      "type": "table",
+      "title": "Four numbers behind the task board",
+      "columns": [
+        "Number",
+        "Worked out from",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "24 kB to start",
+          "60 open cards and 20 of Done: 80 × 300 bytes",
+          "Load the open columns whole and draw every card"
+        ],
+        [
+          "1.06 MB for everything",
+          "460 cards × 2,300 bytes",
+          "Older cards of Done come 20 at a time, a text when its card opens"
+        ],
+        [
+          "5 changes a minute",
+          "25 people × 12 ÷ 60 minutes",
+          "Send each move alone, no bundles"
+        ],
+        [
+          "80 missed changes",
+          "80 × 300 bytes = 24 kB, about as much as a new start",
+          "After about 16 busy minutes, load the board again"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: send the new list of a column",
+      "text": "Nora's phone has no connection when she puts a cloak above the boots. A minute later Emil archives the boots. If her phone then sends its list for Fitting, the boots come back. With a version check, the user's move must be made again on the new list, although the two changes do not touch."
+    }
+  ]
+}

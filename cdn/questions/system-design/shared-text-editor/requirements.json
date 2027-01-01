@@ -1,0 +1,69 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A shared play in twenty minutes",
+      "editorialRole": "timeboxed-answer",
+      "steps": [
+        {
+          "title": "Say what the editor is for",
+          "text": "Four writers and a director finish a radio play. It has scene titles, speeches and sound directions. The text service stores the play and is a black box behind its contract. Out of scope: rights, tables, pictures and print."
+        },
+        {
+          "title": "Keep the text as data",
+          "text": "The play is a list of blocks. Each block has a kind, a speaker and pieces of text with marks, such as bold or a comment. The page is drawn from this list. HTML is never stored and never sent: bold can be b, strong or a styled span there, and pasted code could run."
+        },
+        {
+          "title": "Turn every input into a change",
+          "text": "The browser announces an input with the event beforeinput. The editor cancels it, changes its own data, draws the touched block again and sets the caret. An input method, as for Japanese, cannot be cancelled and gets its own way. Libraries such as ProseMirror do most of this work in their own way."
+        },
+        {
+          "title": "Let the service number the changes",
+          "text": "Your own change shows at once. It goes out over a WebSocket, with the number of the text in which its places count. If others were faster, these places are moved first. The service stores a change before it sends it. All browsers apply the same list in the same order, so all end with the same text."
+        },
+        {
+          "title": "Take back only what is yours",
+          "text": "Undo is a new change: the opposite of your own one, moved over everything that came later. A comment is a mark on letters, so it goes where they go."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Assumed: 150 words a minute, six letters a word with the space, 15 words a block, 150 bytes a change. In four hours, each of the five types a quarter of the time, two changes a second. The times are measured in our small test editor: a play of this size, Chromium 159, a sixth of our machine's speed."
+    },
+    {
+      "type": "table",
+      "title": "The numbers behind the radio play",
+      "columns": [
+        "Number",
+        "Worked out from",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "81,000 letters, 900 blocks",
+          "90 × 150 = 13,500 words; × 6; ÷ 15",
+          "All blocks stand in the page"
+        ],
+        [
+          "11 ms for a key, 8 ms for another person's change",
+          "Measured with layout: 95 of 100 stay below; a frame has 16.7 ms at 60 Hz",
+          "Draw only the touched block: all blocks take 75 ms"
+        ],
+        [
+          "36,000 changes, 5.4 MB",
+          "5 people × 14,400 seconds ÷ 4 × 2; × 150 bytes",
+          "All changes stay. The whole text is saved after every 200th; a new browser loads it and at most 30 kB more"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: draw the text on a canvas",
+      "text": "contenteditable brings the caret, touch, input methods and screen readers to every user. On a canvas we would build all that again. The price: browsers differ, and libraries even that out."
+    }
+  ]
+}

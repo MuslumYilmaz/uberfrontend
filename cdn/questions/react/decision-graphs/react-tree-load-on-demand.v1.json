@@ -1,0 +1,121 @@
+{
+  "questionId": "react-tree-load-on-demand",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport { BranchNote } from './BranchNote';\nimport { loadSideRivers, type River } from './server';\n\n/** What the page knows about the side rivers of one river: the list, or why there is no list. */\ntype Branch = readonly River[] | 'loading' | 'failed';\n\n/** Everything that a level of the tree needs. It goes down through all levels unchanged. */\ninterface TreeState {\n  /** One entry for each river that somebody has opened. The key is the id of the river. */\n  branches: ReadonlyMap<string, Branch>;\n  openIds: ReadonlySet<string>;\n  toggle: (id: string) => void;\n  load: (id: string) => void;\n}\n\ninterface RiverListProps {\n  rivers: readonly River[];\n  tree: TreeState;\n  className?: string;\n}\n\n/** One level of the tree. Below an open river stands the next level, with the same component. */\nfunction RiverList({ rivers, tree, className }: RiverListProps) {\n  // The styles take the bullets away. With role=\"list\", Safari still reads this as a list.\n  return (\n    <ul className={className} role=\"list\">\n      {rivers.map((river) => {\n        const isOpen = tree.openIds.has(river.id);\n        return (\n          <li key={river.id}>\n            <button type=\"button\" aria-expanded={isOpen} onClick={() => tree.toggle(river.id)}>\n              {river.name}\n            </button>\n            {isOpen && <SideRivers river={river} tree={tree} />}\n          </li>\n        );\n      })}\n    </ul>\n  );\n}\n\n/** What stands below an open river: its side rivers, or a note. */\nfunction SideRivers({ river, tree }: { river: River; tree: TreeState }) {\n  const branch = tree.branches.get(river.id) ?? 'loading';\n  if (typeof branch !== 'string' && branch.length > 0) return <RiverList rivers={branch} tree={tree} />;\n  const state = typeof branch === 'string' ? branch : 'empty';\n  return <BranchNote state={state} name={river.name} onTryAgain={() => tree.load(river.id)} />;\n}\n\nexport function RiverTree({ rivers }: { rivers: readonly River[] }) {\n  const [branches, setBranches] = useState<ReadonlyMap<string, Branch>>(new Map());\n  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());\n\n  async function load(id: string) {\n    // A function for the setter: during the request, answers for other rivers can come.\n    const keep = (branch: Branch) => setBranches((before) => new Map(before).set(id, branch));\n    keep('loading');\n    try {\n      keep(await loadSideRivers(id));\n    } catch {\n      keep('failed');\n    }\n  }\n\n  function toggle(id: string) {\n    const next = new Set(openIds);\n    if (openIds.has(id)) {\n      next.delete(id);\n    } else {\n      next.add(id);\n      const branch = branches.get(id);\n      if (branch === undefined || branch === 'failed') load(id);\n    }\n    setOpenIds(next);\n  }\n\n  return (\n    <>\n      <button type=\"button\" className=\"close-all\" onClick={() => setOpenIds(new Set())}>\n        Close all\n      </button>\n      <RiverList className=\"tree\" rivers={rivers} tree={{ branches, openIds, toggle, load }} />\n    </>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-branch",
+          "title": "One value says what the page knows",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "type Branch = readonly River[] | 'loading' | 'failed';"
+          },
+          "why": "A river has a list, or it is loading, or it has failed. It is never in two of these states at once, so one value is enough.",
+          "alternative": "Three fields: `list`, `isLoading` and `error`.",
+          "tradeoff": "This is a common form, and an error text has its own place there. But every step has to set all three, and a forgotten one shows two things at once."
+        },
+        {
+          "id": "n2-by-id",
+          "title": "Everything is kept by id, outside of the rivers",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 12,
+            "snippet": "branches: ReadonlyMap<string, Branch>;\n  openIds: ReadonlySet<string>;"
+          },
+          "why": "A closed river can leave the page, and its entry stays. The id is the only sign that belongs to one river: two rivers have the same name.",
+          "alternative": "Each river keeps its own state.",
+          "tradeoff": "A click then draws only this river and the ones below it. But closed rivers have to stay in the HTML, and `Close all` cannot reach them directly."
+        },
+        {
+          "id": "n3-recursion",
+          "title": "The component draws itself for the next level",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "{isOpen && <SideRivers river={river} tree={tree} />}"
+          },
+          "why": "Below an open river stands `SideRivers`, and it draws the next `RiverList`. One component is enough for any number of levels. It ends at every closed river.",
+          "alternative": "Walk through the open rivers in a loop, and draw one flat list.",
+          "tradeoff": "This is better for thousands of rivers and for arrow keys. But the levels are not in the HTML then, and the code has to say them with `aria-level`."
+        },
+        {
+          "id": "n4-empty",
+          "title": "An empty list is an answer",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "const state = typeof branch === 'string' ? branch : 'empty';"
+          },
+          "why": "The map keeps the empty list like any other answer. Only the drawing makes the note `No side rivers.` from it, so the river does not load again.",
+          "alternative": "Write a fourth word, `empty`, into the map.",
+          "tradeoff": "The drawing is a little easier then. But the code has to look at the length when the answer comes, and there is one more state to think of."
+        },
+        {
+          "id": "n5-setter",
+          "title": "The newest map, after the waiting",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "const keep = (branch: Branch) => setBranches((before) => new Map(before).set(id, branch));"
+          },
+          "why": "Between the click and the answer, other answers can come. The function gets the newest map from React, so it adds one entry and loses none.",
+          "alternative": "`setBranches(new Map(branches).set(id, branch))`.",
+          "tradeoff": "It is right as long as only one river loads. With two, the later answer brings the old map back."
+        },
+        {
+          "id": "n6-loading-first",
+          "title": "The word loading stands in the map before the request",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "keep('loading');"
+          },
+          "why": "The next click looks into the map and sees that a request is on its way. So quick clicks send nothing, and the river says `Loading…` at once.",
+          "alternative": "A set of running requests in a ref.",
+          "tradeoff": "It is also right when a request can begin twice before React renders. But the page needs the word anyway, so there would be two places with the same news."
+        },
+        {
+          "id": "n7-open-alone",
+          "title": "The answer says nothing about open and closed",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "keep(await loadSideRivers(id));"
+          },
+          "why": "The list goes into the map, and the set of open rivers stays as it is. So a river that was closed in the meantime stays closed, and its answer is kept.",
+          "alternative": "Stop the request when the river is closed.",
+          "tradeoff": "This saves data when the answers are large. But the next opening has to begin again, and the page asks for the other way."
+        },
+        {
+          "id": "n8-must-load",
+          "title": "Two reasons for a request, and no others",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 73,
+            "snippet": "if (branch === undefined || branch === 'failed') load(id);"
+          },
+          "why": "Nobody has asked yet, or the last request has failed. A river that is loading or has a list needs nothing. So a failure is never kept for ever.",
+          "alternative": "An effect that loads every open river without an entry.",
+          "tradeoff": "It also works when something else opens a river, for example an address. But it runs after each change, and after a failure it must not start again by itself."
+        },
+        {
+          "id": "n9-close-all",
+          "title": "Close all is an empty set",
+          "anchor": {
+            "lineStart": 80,
+            "lineEnd": 80,
+            "snippet": "<button type=\"button\" className=\"close-all\" onClick={() => setOpenIds(new Set())}>"
+          },
+          "why": "All open rivers are in one set, also those below a closed river. The map is not touched, so the answers and the running requests stay.",
+          "alternative": "Give the list a new `key`, so that React makes all rivers new.",
+          "tradeoff": "It is the quick way when the state is inside the rivers. But then the answers are lost too, and every river loads again."
+        }
+      ]
+    }
+  }
+}

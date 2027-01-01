@@ -1,0 +1,58 @@
+{
+  "id": "react-signup-form-validation",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "7e08db6da773e6fb195f8d1cd41a569e747433e4c109c13b6dc4163195c4dc86",
+  "pageHash": "c4d14ec534cf3403b79a8f7959763b4a60af22cb54ddfb0c049b797601f97d9d",
+  "checksHash": "2519cd66a0ca1679bbc453d1411ab45d40973b55503a3d13e2a1f307874bafd8",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 8
+    },
+    "A4": {
+      "count": 12,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "No complete correct version fails. The second way on the page passes all 11 checks when the app uses it. It failed here only because that run did not put it into the app.",
+    "A4": "Not checked, and left like this: the Enter key in a text field, because the preview cannot send a form with this key, so the check clicks the button while the focus stays in the field; spaces at the start and the end of a field, because the step that reads a field leaves them out (the spaces inside are read); and a field that the visitor leaves by a press on the empty page, because the focus always goes to another control in the checks.",
+    "B4": "Not checked, and left like this: the Enter key in a text field, because the preview cannot send a form with this key, so the check clicks the button while the focus stays in the field; spaces at the start and the end of a field, because the step that reads a field leaves them out (the spaces inside are read); and a field that the visitor leaves by a press on the empty page, because the focus always goes to another control in the checks.",
+    "C4": "The name of the check on typing says every space, and the check reads the spaces inside the text only. The hint on the rules says that the check leaves all fields once, and the checkbox is the last one that gets the focus there. Both say what the page asks for, so they stay."
+  }
+}

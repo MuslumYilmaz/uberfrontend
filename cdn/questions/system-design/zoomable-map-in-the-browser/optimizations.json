@@ -1,0 +1,79 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/zoomable-map-in-the-browser/pinch-timeline.svg",
+      "alt": "Six phone screens show which tiles stand in during one pinch.",
+      "caption": "The same pinch, screen by screen.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Zoom 9, then 10, then 12."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "An area for a walk without a connection",
+      "text": "At home Nadia presses \"Save this view\" on the phone; what a desk saves stays there. At zoom 11.2 her screen shows 9 × 16 km: 104 tiles from zoom 9 to 14, with all four of zoom 9. With places, cards, closed paths and the page itself the button says \"about 4 MB\". A service worker takes closed paths from the network, and from the cache when that fails or stays silent; everything else comes from the cache first. Browsers may delete stored data; the page asks for persistent storage, but may not get it. Safari deletes it after seven days of Safari use without a tap or click on the site. So the page asks her to open it the evening before and to tap \"Check\"."
+    },
+    {
+      "type": "table",
+      "title": "When something fails on the mountain",
+      "columns": [
+        "Failure",
+        "What Nadia sees",
+        "What the page does"
+      ],
+      "rows": [
+        [
+          "A tile fails, or no byte comes for 3 seconds",
+          "The coarser tile; for zoom 9, a plain area. Offline also \"Not saved here\"",
+          "Asks again after 2, 4, 8, 16 and 30 seconds, also during a drag, then only after the next touch. Never after a 404"
+        ],
+        [
+          "The list of closed paths does not come",
+          "\"Closed paths: not known\"",
+          "Shows the map without it; asks again as for a tile"
+        ],
+        [
+          "A path was closed after she saved the area",
+          "\"Closed paths: Tue 29 Dec, 18:10\"",
+          "Asks first for this list when the line is back. A late older list is thrown away"
+        ],
+        [
+          "A new edition of the tiles",
+          "\"New map, 4 MB\"",
+          "The list of closed paths names it. The page changes when zoom 9, the screen and the saved area are here"
+        ]
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "editorialRole": "references",
+      "items": [
+        {
+          "label": "MDN: Pinch zoom gestures",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events/Pinch_zoom_gestures",
+          "description": "Two fingers in code."
+        },
+        {
+          "label": "W3C: Dragging movements",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements",
+          "description": "Why a map needs buttons."
+        },
+        {
+          "label": "Canvas, SVG or HTML elements?",
+          "href": "/javascript/trivia/web-canvas-vs-svg-vs-dom",
+          "description": "Behind the two layers."
+        },
+        {
+          "label": "Offline email client",
+          "href": "/system-design/offline-email-client",
+          "description": "Changes made offline."
+        }
+      ]
+    }
+  ]
+}

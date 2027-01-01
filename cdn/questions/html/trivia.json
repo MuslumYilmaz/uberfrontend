@@ -829,7 +829,8 @@
     "companies": [
       "zalando",
       "tesla",
-      "expedia"
+      "expedia",
+      "salesforce"
     ],
     "answer": {
       "blocks": [
@@ -3074,7 +3075,8 @@
       "zalando",
       "gitlab",
       "cloudflare",
-      "cisco"
+      "cisco",
+      "salesforce"
     ],
     "description": "Browsers parse HTML progressively, build the DOM and CSSOM, then layout and paint what users see. Under the hood, synchronous scripts and render-blocking CSS can pause this pipeline and create hard-to-debug performance issues.",
     "seo": {

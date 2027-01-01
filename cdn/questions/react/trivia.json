@@ -1102,7 +1102,8 @@
       "netflix",
       "notion",
       "deel",
-      "american-express"
+      "american-express",
+      "oracle"
     ]
   },
   {
@@ -3682,7 +3683,8 @@
       "american-express",
       "de-shaw",
       "zscaler",
-      "morgan-stanley"
+      "morgan-stanley",
+      "oracle"
     ],
     "seo": {
       "title": "React Reconciliation: How the Diffing Algorithm Works",
@@ -4324,7 +4326,8 @@
     "technology": "react",
     "companies": [
       "jpmorgan",
-      "xai"
+      "xai",
+      "oracle"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -4847,7 +4850,8 @@
     "importance": 4,
     "companies": [
       "walmart",
-      "bloomberg"
+      "bloomberg",
+      "salesforce"
     ],
     "description": "Context gets slow because each new Provider value re-renders every component that reads it, even if the part it uses did not change. An inline object is new on every render, and wrapping the consumer in `memo()` does not stop this. The fixes are memoizing Provider values, splitting contexts, narrowing provider scope and, for fast-changing data, a store with selectors.",
     "answer": {
@@ -7565,7 +7569,8 @@
     ],
     "importance": 3,
     "companies": [
-      "bytedance"
+      "bytedance",
+      "salesforce"
     ],
     "answer": {
       "blocks": [

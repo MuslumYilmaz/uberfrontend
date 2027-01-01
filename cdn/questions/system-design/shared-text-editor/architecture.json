@@ -1,0 +1,48 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "One numbered list, with your own changes on top",
+      "editorialRole": "canonical-model",
+      "text": "The confirmed text is the play after the last number that this browser has applied. On top lie the change on its way and the waiting steps. Only one change is on its way at a time: a second one would count in a text without a number. A change of somebody else passes your steps one by one: each step moves over it, and it moves over the step. It passes the undo and redo lists in the same way, newest entry first, and moves all carets and notes. One function, move, does this here and in the service. A browser applies only the next number, skips older ones, asks again after a gap, and knows its own change by the id."
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/shared-text-editor/way-of-one-change.svg",
+      "alt": "One change on its way through browser and service.",
+      "caption": "Your own changes lie on top.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "An input becomes a change, shows at once, gets a number and goes to all browsers."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a bold sentence from the train",
+      "steps": [
+        {
+          "title": "20:04:00, Vera is offline",
+          "text": "Vera, a writer on a train, has everything up to 18,204. She bolds \"Close the hatch, the water is rising.\", places 30,412 to 30,449. The page says: Offline, 1 change kept."
+        },
+        {
+          "title": "20:04:10, Oscar deletes half of it",
+          "text": "Oscar, the director, deletes \", the water is rising\", 30,427 to 30,448: number 18,205. The comment on \"the water is rising\" has no letters left in the studio. It moves to the list \"Without a passage\"."
+        },
+        {
+          "title": "20:04:20, Tom adds a word",
+          "text": "Tom types \"heavy \" at place 120: number 18,206. Everything behind it moves by six."
+        },
+        {
+          "title": "20:04:40, Vera is online again",
+          "text": "She gets both changes. Her range loses 21 letters and then shifts by six: 30,418 to 30,434. As number 18,207 it makes \"Close the hatch.\" bold for everybody."
+        },
+        {
+          "title": "20:05:00, Oscar takes it back",
+          "text": "His undo is number 18,208. The 21 letters return at 30,433, and the comment hangs on them again. They are bold, because his undo entry lay inside Vera's range, before the full stop."
+        }
+      ]
+    }
+  ]
+}

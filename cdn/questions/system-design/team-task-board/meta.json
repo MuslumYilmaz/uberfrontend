@@ -1,0 +1,113 @@
+{
+  "id": "team-task-board",
+  "title": "Design a Task Board for a Team: Columns, Cards and Moves at the Same Time",
+  "description": "Design the frontend of a task board for the workshop of an opera house: columns and cards for one person first, then for 25 people at the same time, with a move made offline, a column that can be full and 400 finished jobs.",
+  "tags": [
+    "accessibility",
+    "components",
+    "concurrency",
+    "data-structures",
+    "drag-drop",
+    "error-handling",
+    "frontend-architecture",
+    "keyboard",
+    "offline-first",
+    "pagination",
+    "real-time",
+    "state-management"
+  ],
+  "companies": [
+    "atlassian"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2027-01-01",
+  "seo": {
+    "title": "Kanban Board System Design: A Task Board for a Team",
+    "description": "Frontend system design of a kanban board: cards and columns, drag and drop, optimistic moves, positions between cards, and two people on one board."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/team-task-board.md",
+    "primaryKeyword": "kanban board system design",
+    "searchIntent": "Prepare a frontend system design answer for a board with columns and cards, first for one person and then for a team that works on it at the same time.",
+    "readerPromise": "The reader can explain how a board is kept and drawn for one person, what exactly changes when a second person joins, and what happens to a move that is late, refused or made without a connection.",
+    "uniqueAngle": "Follow one cloak in the workshop of an opera house: dropped on a phone without a connection, while a colleague archives the boots that lay below it.",
+    "factCheckedAt": "2027-01-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "atlassian",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/4026651/",
+        "sourceTitle": "Atlassian senior frontend interview, September 2023 (LeetCode Discuss)",
+        "checkedAt": "2027-01-01"
+      }
+    ]
+  },
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the frontend of a task board for the workshop of an opera house. Each card is a job, such as a costume to mend, and moves through five columns. Start with one person and one page: data, state, components, moving a card with and without dragging. Then 25 people share the board, some on phones with a bad connection. Say exactly what changes. Follow a card that is dropped offline while a colleague archives the card below it. Close with 400 finished jobs.",
+    "constraints": [
+      "A moved card shows at once.",
+      "No card is pulled back by accident.",
+      "Every move also works without dragging."
+    ],
+    "expectedDecisions": [
+      "Keep cards by id, and put the order on the card once a second person joins.",
+      "Send one request for each move, and name the card below.",
+      "Show waiting moves on top of the confirmed board."
+    ],
+    "prerequisites": [
+      "Maps and sorting",
+      "Server-sent events",
+      "Pointer events"
+    ],
+    "coreSkills": [
+      "State by id",
+      "An order that two people change",
+      "Optimistic moves",
+      "Moving without dragging"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "One person first, then what the second one changes.",
+        "A move names a card, not a list."
+      ],
+      "strongSignals": [
+        "A refused move never brings back an old board.",
+        "The service guards the limit of a column."
+      ],
+      "expertStretch": "Say when positions run out of room.",
+      "redFlag": "Sending a whole column after each drop."
+    }
+  },
+  "contentSchemaVersion": 2
+}

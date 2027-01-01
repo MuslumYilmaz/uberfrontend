@@ -1,0 +1,57 @@
+{
+  "id": "react-tree-load-on-demand",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "bdb1a39431662274f2ea5da62414fd926d4392b49f8709a93fab5bb0394c57ef",
+  "pageHash": "172a4c3ccd5bef520e50ad62b349428451060ccee8f29cba17412075e5090a27",
+  "checksHash": "65b656f4a12bfb035c98f6133997b31c81e7f325a5a69b08ac8f2a6af421eaf9",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "No correct version fails. The second way on the page passes all 11 checks when the app uses it. It failed once here only because that run did not put it into the app.",
+    "A4": "Not checked, and left like this: a note that a closed river shows below its button while its answer is on the way, and a wrong role on the outer list alone. The roles of all lists and entries inside it are checked.",
+    "B4": "Not checked, and left like this: a note that a closed river shows below its button while its answer is on the way, and a wrong role on the outer list alone. The roles of all lists and entries inside it are checked."
+  }
+}

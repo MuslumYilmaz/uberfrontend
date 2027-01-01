@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="ttb-time-title ttb-time-desc">
+  <title id="ttb-time-title">A drop without a connection, seen in three places</title>
+  <desc id="ttb-time-desc">The top of the column Fitting at three moments, in three places; two more cards below are not drawn. At 14:02 Nora's phone shows Masks, Queen's cloak with the word waits, Soldier boots and Bridal veil, 6 of 6. The service and the wall have no cloak yet: Masks at 1000, Soldier boots at 2000, Bridal veil at 3000, 5 of 6. At 14:03 the boots are archived. They keep their position 2000 in the service, and they leave the wall, which shows 4 of 6. The phone has not changed. At 14:05 the service puts the cloak at 1500, above the archived boots, and all three show Masks, Queen's cloak, Bridal veil, 5 of 6.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="44" font-size="22" font-weight="700" fill="#172033">Fitting in three places</text>
+    <text x="932" y="44" font-size="16" fill="#46536b" text-anchor="end">two more cards below are not drawn</text>
+    <text x="168" y="72" font-size="17" font-weight="700" fill="#172033">14:02</text>
+    <text x="168" y="93" font-size="16" fill="#46536b">Nora drops the cloak</text>
+    <text x="430" y="72" font-size="17" font-weight="700" fill="#172033">14:03</text>
+    <text x="430" y="93" font-size="16" fill="#46536b">Emil archives the boots</text>
+    <text x="692" y="72" font-size="17" font-weight="700" fill="#172033">14:05</text>
+    <text x="692" y="93" font-size="16" fill="#46536b">The phone is back</text>
+    <text x="28" y="152" font-size="18" font-weight="700" fill="#172033">Nora's</text>
+    <text x="28" y="174" font-size="18" font-weight="700" fill="#172033">phone</text>
+    <text x="28" y="197" font-size="16" fill="#46536b">offline at first</text>
+    <text x="28" y="294" font-size="18" font-weight="700" fill="#172033">Board</text>
+    <text x="28" y="316" font-size="18" font-weight="700" fill="#172033">service</text>
+    <text x="28" y="339" font-size="16" fill="#46536b">with positions</text>
+    <text x="28" y="436" font-size="18" font-weight="700" fill="#172033">Wall</text>
+    <text x="28" y="458" font-size="18" font-weight="700" fill="#172033">screen</text>
+    <text x="28" y="481" font-size="16" fill="#46536b">always online</text>
+    <rect x="166" y="104" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="177" y="125" font-size="16" font-weight="700" fill="#46536b">Fitting, 6 of 6</text>
+    <rect x="176" y="133" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="150" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <rect x="176" y="158.5" width="232" height="23" rx="6" fill="#ecf1fe" stroke="#315ee8" stroke-width="1.5"/>
+    <text x="185" y="175.5" font-size="16" font-weight="700" fill="#2448b8">Queen's cloak</text>
+    <text x="399" y="175.5" font-size="16" fill="#46536b" text-anchor="end">waits</text>
+    <rect x="176" y="184" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="201" font-size="16" font-weight="700" fill="#172033">Soldier boots</text>
+    <rect x="176" y="209.5" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="226.5" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <rect x="428" y="104" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="439" y="125" font-size="16" font-weight="700" fill="#46536b">Fitting, 6 of 6</text>
+    <rect x="438" y="133" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="447" y="150" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <rect x="438" y="158.5" width="232" height="23" rx="6" fill="#ecf1fe" stroke="#315ee8" stroke-width="1.5"/>
+    <text x="447" y="175.5" font-size="16" font-weight="700" fill="#2448b8">Queen's cloak</text>
+    <text x="661" y="175.5" font-size="16" fill="#46536b" text-anchor="end">waits</text>
+    <rect x="438" y="184" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="447" y="201" font-size="16" font-weight="700" fill="#172033">Soldier boots</text>
+    <rect x="438" y="209.5" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="447" y="226.5" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <rect x="690" y="104" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="701" y="125" font-size="16" font-weight="700" fill="#46536b">Fitting, 5 of 6</text>
+    <rect x="700" y="133" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="709" y="150" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <rect x="700" y="158.5" width="232" height="23" rx="6" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <text x="709" y="175.5" font-size="16" font-weight="700" fill="#1f7a4a">Queen's cloak</text>
+    <rect x="700" y="184" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="709" y="201" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <rect x="166" y="246" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="177" y="267" font-size="16" font-weight="700" fill="#46536b">change 3117</text>
+    <rect x="176" y="275" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="292" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <text x="399" y="292" font-size="16" fill="#46536b" text-anchor="end">1000</text>
+    <rect x="176" y="300.5" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="317.5" font-size="16" font-weight="700" fill="#172033">Soldier boots</text>
+    <text x="399" y="317.5" font-size="16" fill="#46536b" text-anchor="end">2000</text>
+    <rect x="176" y="326" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="343" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <text x="399" y="343" font-size="16" fill="#46536b" text-anchor="end">3000</text>
+    <rect x="428" y="246" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="439" y="267" font-size="16" font-weight="700" fill="#46536b">change 3118</text>
+    <rect x="438" y="275" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="447" y="292" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <text x="661" y="292" font-size="16" fill="#46536b" text-anchor="end">1000</text>
+    <rect x="438" y="300.5" width="232" height="23" rx="6" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="447" y="317.5" font-size="16" font-weight="700" fill="#46536b">Soldier boots</text>
+    <text x="661" y="317.5" font-size="16" fill="#46536b" text-anchor="end">archived, 2000</text>
+    <rect x="438" y="326" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="447" y="343" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <text x="661" y="343" font-size="16" fill="#46536b" text-anchor="end">3000</text>
+    <rect x="690" y="246" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="701" y="267" font-size="16" font-weight="700" fill="#46536b">change 3119</text>
+    <rect x="700" y="275" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="709" y="292" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <text x="923" y="292" font-size="16" fill="#46536b" text-anchor="end">1000</text>
+    <rect x="700" y="300.5" width="232" height="23" rx="6" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <text x="709" y="317.5" font-size="16" font-weight="700" fill="#1f7a4a">Queen's cloak</text>
+    <text x="923" y="317.5" font-size="16" fill="#46536b" text-anchor="end">1500</text>
+    <rect x="700" y="326" width="232" height="23" rx="6" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="709" y="343" font-size="16" font-weight="700" fill="#46536b">Soldier boots</text>
+    <text x="923" y="343" font-size="16" fill="#46536b" text-anchor="end">archived, 2000</text>
+    <rect x="700" y="351.5" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="709" y="368.5" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <text x="923" y="368.5" font-size="16" fill="#46536b" text-anchor="end">3000</text>
+    <rect x="166" y="388" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="177" y="409" font-size="16" font-weight="700" fill="#46536b">Fitting, 5 of 6</text>
+    <rect x="176" y="417" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="434" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <rect x="176" y="442.5" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="459.5" font-size="16" font-weight="700" fill="#172033">Soldier boots</text>
+    <rect x="176" y="468" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="185" y="485" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <rect x="428" y="388" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="439" y="409" font-size="16" font-weight="700" fill="#46536b">Fitting, 4 of 6</text>
+    <rect x="438" y="417" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="447" y="434" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <rect x="438" y="442.5" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="447" y="459.5" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+    <rect x="690" y="388" width="252" height="134" rx="10" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="701" y="409" font-size="16" font-weight="700" fill="#46536b">Fitting, 5 of 6</text>
+    <rect x="700" y="417" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="709" y="434" font-size="16" font-weight="700" fill="#172033">Masks</text>
+    <rect x="700" y="442.5" width="232" height="23" rx="6" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <text x="709" y="459.5" font-size="16" font-weight="700" fill="#1f7a4a">Queen's cloak</text>
+    <rect x="700" y="468" width="232" height="23" rx="6" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="709" y="485" font-size="16" font-weight="700" fill="#172033">Bridal veil</text>
+  </g>
+</svg>

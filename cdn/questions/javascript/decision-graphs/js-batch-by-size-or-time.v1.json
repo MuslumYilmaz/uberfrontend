@@ -1,0 +1,127 @@
+{
+  "questionId": "js-batch-by-size-or-time",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function createWaveRadio({ size, wait, send, onLost }) {\n  let openGroup = [];\n  let timer; // It runs while openGroup has entries.\n  let isSending = false;\n  let isClosed = false;\n  // Ready groups and the marks of flush, the oldest first.\n  const line = [];\n\n  const deliver = async (group) => {\n    try {\n      await send(group);\n    } catch {\n      try {\n        await send(group);\n      } catch (error) {\n        onLost(group, error);\n      }\n    }\n  };\n\n  // Empties the line from the front. Only one of these loops runs at a time.\n  const workOffLine = async () => {\n    if (isSending) return;\n    isSending = true;\n    while (line.length > 0) {\n      const next = line.shift();\n      if (next.group) await deliver(next.group);\n      else next.markReached();\n    }\n    isSending = false;\n  };\n\n  const moveToLine = () => {\n    clearTimeout(timer);\n    if (openGroup.length === 0) return;\n    line.push({ group: openGroup });\n    openGroup = []; // The next entry begins a new group, also while this one is on its way.\n    workOffLine();\n  };\n\n  const flush = () => {\n    moveToLine();\n    return new Promise((resolve) => {\n      line.push({ markReached: resolve });\n      workOffLine();\n    });\n  };\n\n  return {\n    add(entry) {\n      if (isClosed) return false;\n      openGroup.push(entry);\n      if (openGroup.length === size) moveToLine();\n      else if (openGroup.length === 1) timer = setTimeout(moveToLine, wait);\n      return true;\n    },\n\n    flush,\n\n    close() {\n      isClosed = true;\n      return flush();\n    },\n  };\n}\n\nexport default createWaveRadio;\n",
+      "nodes": [
+        {
+          "id": "d1-marks-in-the-line",
+          "title": "Keep marks and groups in one line",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "const line = [];"
+          },
+          "why": "The place in the line says what comes before what. So flush needs no numbers and no second list.",
+          "alternative": "Count the ready groups and the finished ones, and compare the two numbers after every group.",
+          "tradeoff": "The line then holds groups only. But each flush has to remember the number that it waits for."
+        },
+        {
+          "id": "d2-two-tries",
+          "title": "Handle the failure next to send",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "const deliver = async (group) => {"
+          },
+          "why": "The array of the group never goes back into the line or into the open group. So nothing new can join it, and no other group can overtake it.",
+          "alternative": "Store a number of tries with the group and put it back to the front of the line.",
+          "tradeoff": "That is better for more than two tries or for a pause between them. But each part of the code then has to handle a group that failed before."
+        },
+        {
+          "id": "d3-one-loop",
+          "title": "Let only one loop run",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "if (isSending) return;"
+          },
+          "why": "Groups get ready in add, in the timer and in flush. All of them may call the loop, and only the first call starts it.",
+          "alternative": "Call a function for the next group at the end of each delivery, without a loop.",
+          "tradeoff": "It needs no await in a loop. But it needs the same flag, and you have to remember the call after a success and after a loss."
+        },
+        {
+          "id": "d4-take-the-array",
+          "title": "Take the array before you send",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "openGroup = []; // The next entry"
+          },
+          "why": "From here on, the old array belongs to this group only. An entry that comes during the sending goes into the new one.",
+          "alternative": "Copy the array with [...openGroup] and then set its length to 0.",
+          "tradeoff": "It works too, with one more copy. When you forget the copy, send holds an empty array."
+        },
+        {
+          "id": "d5-timer-of-the-first-entry",
+          "title": "Start the timer with the first entry",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "else if (openGroup.length === 1) timer = setTimeout(moveToLine, wait);"
+          },
+          "why": "The length is 1 only once in each group. So every group has one timer, and a later entry cannot move it.",
+          "alternative": "Store the time of the first entry and look at the clock regularly.",
+          "tradeoff": "One interval can then serve many radios. But a group goes out up to one step of the interval too late, and the rules here do not allow that."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function createWaveRadio({ size, wait, send, onLost }) {\n  let openGroup = [];\n  let timer; // It runs while openGroup has entries.\n  let isClosed = false;\n  // This promise is fulfilled when all ready groups have arrived or are lost.\n  let allSent = Promise.resolve();\n\n  const deliver = (group) =>\n    send(group)\n      .catch(() => send(group))\n      .catch((error) => {\n        onLost(group, error); // No return here: the chain does not wait for onLost.\n      });\n\n  const flush = () => {\n    clearTimeout(timer);\n    if (openGroup.length > 0) {\n      const group = openGroup; // A name of its own, because openGroup gets a new array.\n      openGroup = [];\n      allSent = allSent.then(() => deliver(group));\n    }\n    return allSent;\n  };\n\n  return {\n    add(entry) {\n      if (isClosed) return false;\n      openGroup.push(entry);\n      if (openGroup.length === size) flush();\n      else if (openGroup.length === 1) timer = setTimeout(flush, wait);\n      return true;\n    },\n\n    flush,\n\n    close() {\n      isClosed = true;\n      return flush();\n    },\n  };\n}\n\nexport default createWaveRadio;\n",
+      "nodes": [
+        {
+          "id": "d1-a-promise-as-the-line",
+          "title": "Use one promise as the line",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "let allSent = Promise.resolve();"
+          },
+          "why": "It begins fulfilled, so the first group needs no special case. It is also the answer of flush when nothing was ever added.",
+          "alternative": "An array of groups and a loop, as in approach 1.",
+          "tradeoff": "It is longer, but you can count, drop or join the groups that wait."
+        },
+        {
+          "id": "d2-retry-with-catch",
+          "title": "Write the second try as a catch",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": ".catch(() => send(group))"
+          },
+          "why": "The function runs only after a rejection. When the second try works, the next catch has nothing to do.",
+          "alternative": "try and catch in an async function.",
+          "tradeoff": "It is easier to read for people who know await better, and it grows better when more steps come in."
+        },
+        {
+          "id": "d3-keep-the-group",
+          "title": "Give the group a name of its own",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "const group = openGroup;"
+          },
+          "why": "The callback runs later. It needs the array of now, and the variable openGroup soon points to another one.",
+          "alternative": "Pass the array into a function such as sendLater(group).",
+          "tradeoff": "A parameter also keeps the value. It is one more function to name."
+        },
+        {
+          "id": "d4-put-it-behind",
+          "title": "Put the group behind the chain",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "allSent = allSent.then(() => deliver(group));"
+          },
+          "why": "then returns a new promise. The next group waits for this one, and older callers of flush keep the older promise.",
+          "alternative": "Collect all promises and return Promise.all of them from flush.",
+          "tradeoff": "That waits for everything as well, but it does not stop two groups from being on their way together."
+        }
+      ]
+    }
+  }
+}

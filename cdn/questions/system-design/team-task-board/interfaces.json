@@ -1,0 +1,72 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface BoardEvent {\n  change: number;\n  id: string; // of the move or request\n  by: string;\n  cards: Card[]; // every changed card, complete\n  doneTotal: number;\n}\n\ntype MoveReply = { change: number } & ( // moved: the new one; refused: the last one\n  | { kind: 'moved' }\n  | { kind: 'moved-by-other'; by: string; column: string }\n  | { kind: 'archived'; by: string }\n  | { kind: 'column-full' | 'not-allowed' }\n);\n\ntype TextReply =\n  | { kind: 'saved'; version: number }\n  | { kind: 'changed-by-other'; by: string; version: number; text: string }\n  | { kind: 'archived'; by: string };\n\ntype StreamMessage =\n  | { kind: 'event'; event: BoardEvent }\n  | { kind: 'alive'; change: number }\n  | { kind: 'load-again' };\n\ninterface BoardService {\n  load(board: string): // no archived cards\n    Promise<Omit<BoardState, 'waiting' | 'cards'> & { cards: Card[] }>;\n  olderDone(board: string, before: number):\n    Promise<{ cards: Card[]; doneFrom: number }>;\n  move(board: string, move: Move): Promise<MoveReply>;\n  archive(board: string, id: string, card: string): Promise<void>;\n  readText(card: string): Promise<{ text: string; version: number }>;\n  saveText(id: string, card: string, text: string, seenVersion: number):\n    Promise<TextReply>;\n  follow(board: string, after: number, next: (message: StreamMessage) => void):\n    () => void;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "team-task-board-contract"
+      }
+    },
+    {
+      "type": "text",
+      "text": "The service keeps each answer for 30 days under the id of the request. A repeated id gets its old answer, also a refusal, before any other check. After that, the page asks before it sends. Two waiting moves of a card share seen; when the first is taken, the second gets its change. A card that is already in the column needs no stand."
+    },
+    {
+      "type": "table",
+      "title": "When two people want the same card or place",
+      "columns": [
+        "Case",
+        "Service",
+        "What people see"
+      ],
+      "rows": [
+        [
+          "Emil moves the card to another column first",
+          "Refuses Nora's move: the card has changed column since seen, even if it is back",
+          "\"Emil moved Queen's cloak to Done. Move it to Fitting?\""
+        ],
+        [
+          "Both move it to Fitting",
+          "Takes both: already there",
+          "The place of the second move, no message"
+        ],
+        [
+          "Emil archives the card that Nora moves",
+          "Refuses",
+          "\"Emil archived Queen's cloak.\""
+        ],
+        [
+          "Two cards, one free stand",
+          "Takes the first, refuses the second",
+          "\"Fitting is full. Fur hat is in Sewing.\""
+        ],
+        [
+          "The card below is now in another column",
+          "Puts the card at the end",
+          "The status line gives the new place"
+        ],
+        [
+          "Both write in the same text",
+          "Refuses the second save, because its version is old",
+          "Both texts side by side, and Nora joins them"
+        ],
+        [
+          "Nora may not put cards into Done",
+          "Refuses",
+          "Done is gray as a target, also in the menu"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Moving a card without dragging",
+      "text": "Each column is a list under a heading with its count. The Move button opens a menu of columns and, outside Done, places: top, end, or above a card. With a finger, a long press starts a drag (touchmove must be cancelled); a swipe still scrolls. A status line says \"Queen's cloak: Fitting, place 2 of 6, not confirmed yet\", or why a move was refused; a question stays on the card. Undo, also in the menu, is a new move and can be refused. If the Move button had the focus, it keeps it, also after a refusal. The page has to set it: React builds a card anew in another list. Moves of colleagues are not read out."
+    }
+  ]
+}

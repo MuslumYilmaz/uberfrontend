@@ -33,7 +33,9 @@
       "de-shaw",
       "zscaler",
       "yahoo",
-      "autodesk"
+      "autodesk",
+      "oracle",
+      "salesforce"
     ],
     "answer": {
       "blocks": [
@@ -215,7 +217,8 @@
       "epam",
       "de-shaw",
       "wix",
-      "postman"
+      "postman",
+      "atlassian"
     ],
     "outputChallenge": {
       "language": "javascript",
@@ -653,7 +656,9 @@
       "wix",
       "yahoo",
       "palo-alto-networks",
-      "morgan-stanley"
+      "morgan-stanley",
+      "oracle",
+      "atlassian"
     ],
     "answer": {
       "blocks": [
@@ -1113,7 +1118,8 @@
       "cisco",
       "zscaler",
       "yahoo",
-      "autodesk"
+      "autodesk",
+      "oracle"
     ],
     "answer": {
       "blocks": [
@@ -3140,7 +3146,8 @@
       "yahoo",
       "palo-alto-networks",
       "autodesk",
-      "morgan-stanley"
+      "morgan-stanley",
+      "oracle"
     ],
     "answer": {
       "blocks": [
@@ -3451,7 +3458,8 @@
       "apple",
       "meta",
       "walmart",
-      "morgan-stanley"
+      "morgan-stanley",
+      "atlassian"
     ],
     "answer": {
       "blocks": [
@@ -6047,7 +6055,8 @@
       "zalando",
       "walmart",
       "okta",
-      "yahoo"
+      "yahoo",
+      "atlassian"
     ],
     "answer": {
       "blocks": [
@@ -8668,7 +8677,8 @@
       "cisco",
       "epam",
       "de-shaw",
-      "palo-alto-networks"
+      "palo-alto-networks",
+      "oracle"
     ],
     "answer": {
       "blocks": [
@@ -10705,7 +10715,8 @@
       "shopee",
       "crowdstrike",
       "okta",
-      "epam"
+      "epam",
+      "atlassian"
     ],
     "answer": {
       "blocks": [
@@ -11357,7 +11368,9 @@
       "runtime"
     ],
     "importance": 4,
-    "companies": [],
+    "companies": [
+      "oracle"
+    ],
     "answer": {
       "blocks": [
         {
@@ -12281,7 +12294,9 @@
       "de-shaw",
       "yahoo",
       "postman",
-      "palo-alto-networks"
+      "palo-alto-networks",
+      "oracle",
+      "atlassian"
     ],
     "answer": {
       "blocks": [
@@ -16837,7 +16852,8 @@
       "expedia",
       "ibm",
       "de-shaw",
-      "morgan-stanley"
+      "morgan-stanley",
+      "oracle"
     ],
     "answer": {
       "blocks": [
@@ -19511,7 +19527,8 @@
     ],
     "importance": 5,
     "companies": [
-      "ibm"
+      "ibm",
+      "atlassian"
     ],
     "answer": {
       "blocks": [
@@ -23236,7 +23253,8 @@
     ],
     "importance": 4,
     "companies": [
-      "de-shaw"
+      "de-shaw",
+      "salesforce"
     ],
     "answer": {
       "blocks": [
@@ -23609,7 +23627,8 @@
     ],
     "importance": 5,
     "companies": [
-      "yahoo"
+      "yahoo",
+      "salesforce"
     ],
     "answer": {
       "blocks": [
@@ -23989,7 +24008,8 @@
     "importance": 5,
     "companies": [
       "yahoo",
-      "postman"
+      "postman",
+      "oracle"
     ],
     "answer": {
       "blocks": [
@@ -26041,7 +26061,8 @@
     "importance": 5,
     "companies": [
       "autodesk",
-      "morgan-stanley"
+      "morgan-stanley",
+      "salesforce"
     ],
     "answer": {
       "blocks": [
@@ -26729,6 +26750,2300 @@
       "readerPromise": "You can explain in half a minute why 0.1 + 0.2 is not 0.3, say what an unusual number prints and why, and choose between cents, a tolerance, BigInt and text.",
       "uniqueAngle": "One idea carries the page: the gap between two numbers that can be stored. It explains the sum of 0.1 and 0.2, a long id that changes, and why Number.EPSILON fails. All output comes from runs in Chromium 159 and Node.js 22.",
       "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-window-vs-globalthis",
+    "title": "window vs globalThis: what is the global object in JavaScript?",
+    "description": "In a browser page, `window` is the global object: an object with names that all code can use, such as `Array`. In a worker it is called `self`, in Node.js `global`, and `globalThis` works in all of them. In a page, this object is also the browser tab, with the `document`. That part belongs to the browser and not to JavaScript, so code that uses it breaks on a server.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "browser",
+      "scope",
+      "variables",
+      "runtime",
+      "modules",
+      "iframe",
+      "ssr",
+      "web-workers",
+      "polyfills",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "oracle"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n**In a browser page, the two are one object.** \"Global object\" is the general idea of the language: an object with names that all code can use, such as `Array`. `window` is the name of this object in a page.\n\n**Other places have other names.** In a worker it is `self`, in Node.js `global`. `globalThis` works in all of them, since ES2020. Each page, each iframe and each worker has a global object of its own.\n\n**The difference is a second job.** In a page, this object is also the browser tab or frame, with its size, its history and the `document`. These things come from the browser, not from JavaScript. So a worker and Node.js have a global object, but no `document`.\n\n**In daily work,** I rarely put anything of my own on it. Modules share values with `import` and `export`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-table-list'></i> <strong>Which name exists where?</strong>\n\nWe tested seven places. Which of the four names exist there? What is `this` outside of all functions? And does `var apples = 120` become a property of the global object? A \"normal\" script has no `type`. The standard calls it a **classic script**."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Place",
+            "Names that exist",
+            "`this` at the top",
+            "A `var` becomes a property"
+          ],
+          "rows": [
+            [
+              "Page, normal `<script>`",
+              "`window`, `self`, `globalThis`",
+              "`window`",
+              "Yes"
+            ],
+            [
+              "Page, `<script type=\"module\">`",
+              "`window`, `self`, `globalThis`",
+              "`undefined`",
+              "No"
+            ],
+            [
+              "Iframe, normal `<script>`",
+              "`window`, `self`, `globalThis`",
+              "`window` of the iframe",
+              "Yes, on the `window` of the iframe"
+            ],
+            [
+              "Worker, normal file",
+              "`self`, `globalThis`",
+              "`self`",
+              "Yes"
+            ],
+            [
+              "Worker, module",
+              "`self`, `globalThis`",
+              "`undefined`",
+              "No"
+            ],
+            [
+              "Node.js, CommonJS file",
+              "`global`, `globalThis`",
+              "`module.exports`",
+              "No"
+            ],
+            [
+              "Node.js, ES module",
+              "`global`, `globalThis`",
+              "`undefined`",
+              "No"
+            ]
+          ],
+          "caption": "Chromium 159, the base of Chrome, and Node.js 22.24 and 24.24.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **The names in one line mean the same object.** In a page, `window === globalThis` is `true`.\n- **The word \"this\" is not a safe way to the global object.** In a [CommonJS file](/javascript/trivia/js-esm-vs-cjs) (the older kind, with `require`), it is the first `module.exports`. In a [plain call](/javascript/trivia/js-this-keyword) such as `pick()`, it is the global object, but in strict mode `undefined`.\n- **In Node.js, take globalThis too.** Its documentation marks `global` as old.\n- **With a bundler such as Vite or webpack,** a file with `import` or `export` follows the lines for modules."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>window, document and the rest: who brings the name?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Exists in",
+            "Examples",
+            "Comes from"
+          ],
+          "rows": [
+            [
+              "Page, worker, Node.js",
+              "`Array`, `JSON`, `Promise`, `globalThis`",
+              "The language"
+            ],
+            [
+              "Page, worker, Node.js",
+              "`fetch`, `URL`, `setTimeout`, `console`",
+              "The browser. Node.js has its own version"
+            ],
+            [
+              "Page, worker",
+              "`location`, `indexedDB`",
+              "The browser"
+            ],
+            [
+              "Page",
+              "`document`, `localStorage`, `history`, `alert`",
+              "The browser"
+            ],
+            [
+              "Node.js",
+              "`process`, `Buffer`",
+              "Node.js"
+            ]
+          ],
+          "caption": "Tested in Chromium 159 and Node.js 22.24. Since version 25, Node.js has a `localStorage` too, see below.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Is it the same as the document?** No. `window` is the tab or the frame. `document` is the HTML page in it, and it is one property of `window`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>What becomes a property of window?</strong>\n\nA farm sells apples. Its page has two normal scripts:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<script>\n  var apples = 120;\n  function pick() {}\n  let ladder = 'free';\n  const basket = 'large';\n  class Tree {}\n  boxes = 8; // a mistake: no declaration\n</script>\n<script>\n  for (const name of ['apples', 'pick', 'ladder', 'basket', 'Tree', 'boxes']) {\n    console.log(name, name in window);\n  }\n  console.log(ladder);\n</script>"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "apples true\npick true\nladder false\nbasket false\nTree false\nboxes true\nfree"
+        },
+        {
+          "type": "text",
+          "text": "- **Yes:** functions at the top, and each `var` outside of all functions, also in a loop. A `var` [inside a function](/javascript/trivia/js-var-hoisting-shadowing-output) stays inside.\n- **Yes:** a value without a declaration. In [strict mode](/javascript/trivia/js-use-strict-describe) and in ES modules, this line throws `ReferenceError: boxes is not defined`. `delete window.boxes` removes such a value, but `delete window.apples` does nothing.\n- **No:** `let`, `const` and `class`. They are global too, so the second script can read `ladder`. But the language keeps them in a second list, which is not an object. No name can be in this list twice, see [two scripts with one name](/javascript/trivia/js-iife).\n- **Nothing in an ES module,** also not a `var` or a function that you export."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Why does window break server rendering?</strong>\n\nWith [server rendering](/javascript/trivia/web-csr-vs-ssr), your components first run in Node.js. There, `window.innerWidth` throws an error. Two lines look like a repair, and only one is:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// try 1, on the server: ReferenceError: window is not defined\nwindow?.innerWidth ?? 0;\n\n// try 2, on the server: 0\ntypeof window === 'undefined' ? 0 : window.innerWidth;"
+        },
+        {
+          "type": "text",
+          "text": "`?.` helps with a value that is `undefined`, but not with [a name that nobody declared](/javascript/trivia/js-undefined-vs-not-defined). `typeof` works with both. But this check has limits:\n\n- **It can break hydration.** In **hydration**, React renders the page again in the browser and expects the same HTML. Our component showed a saved row, if there was a `window`. The server sent \"Choose a row\", the browser wanted \"Your row: 7\". In development, React 19.3 reported: `Hydration failed because the server rendered text didn't match the client`.\n- **It does not find the server.** A [worker](/javascript/trivia/js-web-workers-basics) has no `window` either. There, our check gave the answer \"server\". Tests with jsdom, an imitation of a page, run in Node.js and do have a `window`.\n- **For storage, the name is not enough.** Node.js has a `localStorage` since version 25, and it needs a file for the data. Without one, version 25 gives you an empty object, says the documentation.\n\n**The repair:** read the saved value in an effect. Effects never run on the server, so you need no check:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "const [row, setRow] = useState(null); // null on the server and in the first render\nuseEffect(() => setRow(localStorage.getItem('row')), []);"
+        },
+        {
+          "type": "text",
+          "text": "Now [the first render is the same](/react/trivia/react-ssr-hydration) on both sides. The visitor first reads \"Choose a row\", and then the text changes to \"Your row: 7\". `useSyncExternalStore` can do this too, with a separate value for the server. If a package reads `window` while it loads, load it with `import()` in the effect."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-eye'></i> <strong>An element with an id is on window too</strong>\n\nThe farm shows the weather. `weather.js` sets `window.weather = { rain: true }`. If the file is missing, the page should say so:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<p id=\"weather\">Loading…</p>\n<script src=\"weather.js\"></script>\n<script>\n  const info = document.querySelector('#weather');\n  if (window.weather) {\n    info.textContent = weather.rain ? 'Bring boots' : 'It stays dry';\n  } else {\n    info.textContent = 'No forecast today';\n  }\n</script>"
+        },
+        {
+          "type": "text",
+          "text": "We removed `weather.js`. The page said \"It stays dry\", and our script gave no error.\n\nThe reason is an old rule of the HTML standard: an element with an `id` is also available as a property of `window`. So `window.weather` is the paragraph now. It has no `rain`, and the code takes the second text.\n\n**The repair:** give the `id` another name, such as `weather-text`. Then the page says \"No forecast today\".\n\n- **What is stronger than the element?** A value that a script puts on `window`, and a built-in name such as `status`. With `const weather`, the name `weather` is your value, but `window.weather` is still the paragraph.\n- **Do not use these names on purpose.** Take `document.querySelector`.\n- **HTML from visitors can do this too.** An `id` in it can take the place of a missing value that your code checks for. This attack is called **DOM clobbering**."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-window-restore'></i> <strong>An iframe has its own global object</strong>\n\nAn [iframe](/html/trivia/html-iframe-tag) also has its own `Array`, `Date` and `Error`. The standard calls such a world of its own a **realm**. Here, a page reads a list that was made in an iframe of the same origin:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// after the iframe has loaded\nconst frame = document.querySelector('iframe').contentWindow;\nconst rows = frame.rows; // var rows = ['early', 'late'] in the iframe\n\nconsole.log(rows instanceof Array); // false\nconsole.log(rows instanceof frame.Array); // true\nconsole.log(Array.isArray(rows)); // true"
+        },
+        {
+          "type": "text",
+          "text": "`instanceof Array` asks for the `Array` of our page, but the list comes from the iframe. `Array.isArray` works for both. For errors, newer browsers have `Error.isError`. If the iframe has another origin, `frame.rows` throws a `SecurityError`. Then the two can only [send messages](/javascript/trivia/js-page-iframe-communication)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-screwdriver-wrench'></i> <strong>When do you need the global object?</strong>\n\n**For a polyfill.** It has to [add a missing function](/javascript/trivia/js-polyfill-vs-transpiler) for all code. Test first with `if (!globalThis.fetch)`: a missing property throws nothing.\n\n**In tests.** You can replace `globalThis.fetch` with a fake. Put the old function back after the test.\n\n**For one list that two copies of a package share.** This happens when two bundles of a page contain the package:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const key = Symbol.for('apple-farm.messages');\nconst messages = (globalThis[key] ??= []);"
+        },
+        {
+          "type": "text",
+          "text": "`Symbol.for` returns the same symbol for the same text, in both copies. No variable and no `id` can take its place. With a plain `[]`, each of our two bundles had its own list. Do this only in the browser. On a server, all visitors would share the list.\n\n**In TypeScript, declare the name first:**"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "declare global {\n  var farmConfig: { rows: number } | undefined; // var, not let\n}\n\nglobalThis.farmConfig = { rows: 12 };\nexport {}; // makes the file a module, or \"declare global\" is an error"
+        },
+        {
+          "type": "text",
+          "text": "`declare` only describes the name and creates no value. With `let`, TypeScript 5.9 says: `Property 'farmConfig' does not exist on type 'typeof globalThis'`. If you add the name to `interface Window`, `globalThis.farmConfig` still fails.\n\n**For everything else, take a module.** Any script can change a global value, and you do not see which one."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**A name that the browser already uses.** In a normal script, `var status = false` does not create a variable. It writes to the old property `window.status`, which turns every value into a text. So `if (status)` is true, because `'false'` is not empty. `name` does the same. With `const`, these two work. But `const top` is a `SyntaxError`, like `location`, `document` and `window`. In an ES module, you can declare them all.\n\n**Node.js code in the browser.** With Vite or esbuild, a package that reads `global` stops with `ReferenceError: global is not defined`. Look for a version for browsers first. If there is none, write `define: { global: 'globalThis' }` in `vite.config.ts`. webpack replaces the name by itself.\n\n**Data of one visitor in a global value on a server.** All requests share it. Our test server saved the name in `globalThis.visitor` and then waited for its data. Ines and Paul came at the same time, and both read \"Hello, Paul\". A variable at the top of a module has the same problem. Pass the name as an argument, or use `AsyncLocalStorage` of Node.js."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Why did JavaScript need globalThis?\"** Code for several places had to try `self`, `window` and `global` one after the other, each with `typeof`. Now one name is enough.\n\n**\"Should you replace every window with globalThis?\"** No. `window.innerWidth` tells the reader that this code needs a page. In Node.js, `globalThis.innerWidth` is `undefined`, and the mistake shows later. Take `globalThis` in code for several places."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nIn a page, `window`, `self` and `globalThis` are one object: the global object, which is also the browser tab. Keep your own values in modules."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2027-01-01",
+    "publishedAt": "2027-01-01",
+    "seo": {
+      "title": "window vs globalThis vs global in JavaScript, Explained",
+      "description": "What is the global object in JavaScript? window, self, global and globalThis compared in seven places, with var vs let, server rendering, ids and iframes."
+    },
+    "incidentCard": {
+      "title": "The Basket of the Flower Shop",
+      "scenario": "Two normal scripts at the end of a page share a list of flowers. Both begin with `window.basket ??= [];`, which sets the value only if there is none. Since this morning, a new box shows the number of flowers: `<div id=\"basket\">0</div>`. Now a click on \"Add\" gives `TypeError: window.basket.push is not a function`. What do you change?",
+      "options": [
+        {
+          "id": "load-both-with-defer",
+          "label": "Load both scripts with `defer`, so that they run when the HTML is complete."
+        },
+        {
+          "id": "import-the-list-from-a-module",
+          "label": "Make both scripts modules and import the list from a third file."
+        },
+        {
+          "id": "write-globalthis-instead",
+          "label": "Write `globalThis.basket ??= [];` in both files. The standard name does not contain the elements of the page."
+        }
+      ],
+      "correctOptionId": "import-the-list-from-a-module",
+      "rereadPrompt": "Not quite. The box has the `id` \"basket\", so `window.basket` is the box already, and `??=` sets nothing. With `defer`, the box is there just the same, and `globalThis` is the same object as `window`. In a module, the list is not on `window`, so no `id` can take its place. The smallest repair is one line: give the box another `id`. Reread the section \"An element with an id is on window too\"."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can separate the language from the browser around it, and whether you know what ends up on the global object.",
+      "tests": [
+        "Which name the global object has in a page, a worker and Node.js, and why globalThis was added",
+        "Why var at the top of a normal script becomes a property of window, and why let, const and modules do not do this",
+        "Why window is not defined during server rendering, and what a check with typeof does not solve"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-window-vs-globalthis.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-window-vs-globalthis.json",
+      "primaryKeyword": "window vs globalthis",
+      "searchIntent": "A frontend candidate is asked for the difference between window and the global object, and wants to know what window, self, global and globalThis mean, where each exists, and what ends up on them.",
+      "readerPromise": "You can say in half a minute what the global object is, which name it has in a page, a worker and Node.js, and why code with window breaks on the server.",
+      "uniqueAngle": "The same lines ran in seven places, from a normal script to an ES module in Node.js. The page then shows a wrong weather text that an element with an id causes without any error.",
+      "factCheckedAt": "2027-01-01",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-singleton-pattern",
+    "title": "Singleton pattern in JavaScript: a module, a class, and why tests hate it",
+    "description": "A singleton is one object that the whole program shares. In JavaScript, write it as a module: its code runs once, and every import gets the same object. A class that always returns the same object also works, but you rarely need it. The price is global state: tests share it, and on a server all visitors share it. When each test or each visitor needs its own object, create it there and pass it in.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "design-patterns",
+      "modules",
+      "classes",
+      "closures",
+      "testing",
+      "global-state",
+      "object-creation"
+    ],
+    "importance": 4,
+    "companies": [
+      "oracle"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nA **singleton** is one object that the whole program shares, with one place to get it.\n\n**In JavaScript, I write it as a module.** The code of a module runs once, and every `import` gets the same object. A class that always returns the same object also works, but I rarely need it.\n\n**\"Once\" has limits.** Each tab, iframe, worker and server process has its own modules, and so its own object.\n\n**The price is global state:** data that every file can reach and change. Tests share them, and on a server all visitors share them. So when each test or each visitor needs its own object, the module must not keep it. Then I create the object at the start of the program, the test or the request, and pass it to the functions."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one board for all buses</strong>\n\nA bus station has one large board for the next buses. Two parts of the program write on it: the timetable and the messages about delays. This class remembers which lines are taken. Sending the text to the real board is left out."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "class Board {\n  #lines = [];\n\n  show(text) {\n    return this.#lines.push(text); // the new length, so the number of the line\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "If each part creates its own `Board`, both begin on line 1. The second text covers the first:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "console.log(new Board().show('14:05 Lakeside')); // 1\nconsole.log(new Board().show('14:20 Harbor, 10 minutes late')); // 1"
+        },
+        {
+          "type": "text",
+          "text": "So both parts need the same object. There are three ways to write this.\n\n### 1. A module"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// board.js, below the class Board\nlet board; // only this file can see it\n\nexport function getBoard() {\n  board ??= new Board(); // only if board is still empty\n  return board;\n}"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// main.js\nimport { getBoard } from './board.js';\n\nconsole.log(getBoard().show('14:05 Lakeside')); // 1\nconsole.log(getBoard().show('14:20 Harbor, 10 minutes late')); // 2"
+        },
+        {
+          "type": "text",
+          "text": "The class is not exported, so no other file creates a second board by mistake. Even shorter is `export const board = new Board();`. Then the board is created as soon as the file is loaded.\n\n### 2. A class"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "class OnlyBoard {\n  static #only;\n  #lines = [];\n\n  constructor() {\n    if (OnlyBoard.#only) return OnlyBoard.#only;\n    OnlyBoard.#only = this;\n  }\n\n  show(text) {\n    return this.#lines.push(text);\n  }\n}\n\nconsole.log(new OnlyBoard() === new OnlyBoard()); // true"
+        },
+        {
+          "type": "text",
+          "text": "If a constructor returns an object, `new` gives you that object and not the new one. This surprises readers, so many people write a static method instead. The constructor is then a normal one:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// inside the class OnlyBoard\nstatic getInstance() {\n  OnlyBoard.#only ??= new OnlyBoard();\n  return OnlyBoard.#only;\n}"
+        },
+        {
+          "type": "text",
+          "text": "But now `new OnlyBoard()` makes a second board again. JavaScript has no private constructor, and TypeScript checks its own only before the program runs. To stop it, do not export the class, or let the constructor throw an error or return the old board.\n\n### 3. A closure, for scripts without modules"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const getBoard = (function () {\n  let board;\n  return function () {\n    if (!board) board = new Board();\n    return board;\n  };\n})();"
+        },
+        {
+          "type": "text",
+          "text": "The outer function [runs at once](/javascript/trivia/js-iife) and hides the variable, as the file does in the first version. The inner function [can still use it](/javascript/trivia/js-closures). Put the class inside too, or other scripts can call `new Board()`. The exercise [Once](/javascript/coding/js-once) trains the same idea.\n\n**Which one in an interview?** Write the module. If they want a class, show `getInstance()`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hourglass-half'></i> <strong>Two callers at the same time</strong>\n\nOften the program must first connect to the board, and that takes time. Then this version has a bug:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "let board;\n\nexport async function getBoard() {\n  if (!board) board = await connectBoard(); // wrong: two callers, two connections\n  return board;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The second caller comes while the first one is still waiting. The variable is empty, so both connect, and they get different boards. The repair: keep the promise, not the result."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "let ready; // the promise of the first call\n\nexport function getBoard() {\n  ready ??= connectBoard().catch((error) => {\n    ready = undefined; // the next call may try again\n    throw error; // the callers who wait must hear about it\n  });\n  return ready;\n}"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What the variable keeps",
+            "Connections for two calls at once",
+            "After a failure"
+          ],
+          "rows": [
+            [
+              "The board",
+              "2",
+              "The next call tries again"
+            ],
+            [
+              "The promise, without `catch`",
+              "1",
+              "Every later call gets the old error"
+            ],
+            [
+              "The promise, with `catch`",
+              "1",
+              "The next call tries again"
+            ]
+          ],
+          "caption": "Our `connectBoard` takes half a second. We called `getBoard` twice at once with the board on. Then we did the same with the board off, and called once more with the board on again.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **If the connection breaks later,** set `ready = undefined` too, but only if `ready` still holds this connection. Without this check, a late `close` event of the old connection threw away the new one in our test.\n- **If no answer ever comes,** all callers wait for ever. `connectBoard` needs a time limit.\n- **With `export const board = await connectBoard();`** there is also only one connection. But if it fails, no file that imports it runs. A later `import()` gets the same error, until the page is loaded again."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-question'></i> <strong>More awkward questions</strong>\n\n**\"What if the second caller wants other settings?\"** `OnlyBoard` would ignore them, and nobody gets an error. Give the settings once, and throw an error if somebody asks for different ones. Here, a board keeps its number of `rows`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "export function getBoard(rows) {\n  board ??= new Board(rows ?? 12);\n  if (rows && rows !== board.rows) throw new Error(`It has ${board.rows} rows`);\n  return board;\n}"
+        },
+        {
+          "type": "text",
+          "text": "If you need one board for each platform, keep them in a `Map`. Then it is no longer a singleton.\n\n**\"Can I extend the class?\"** Better not. After `new OnlyBoard()`, `new WideBoard()` gives you the old board, without the methods of `WideBoard`. A private field of `WideBoard` is added to this old board. The second `new WideBoard()` tries to add it again, and that throws a `TypeError`.\n\n**\"Does it help to freeze the object?\"** Only a little. After `Object.freeze(board)`, nobody can add, replace or delete a property of this object. But private fields still change: our frozen board went on to line 2. And `Board.prototype.show` can still be replaced."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Where \"one\" ends</strong>\n\nThe browser keeps each loaded module under its full address, separately for each page and each worker. If you find two boards, look here:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Where",
+            "How many boards",
+            "What helps"
+          ],
+          "rows": [
+            [
+              "One file under two addresses, `board.js` and `board.js?v=2`",
+              "Two",
+              "Import it under one address"
+            ],
+            [
+              "A package that is in `node_modules` twice, even in the same version",
+              "Two, also in the finished bundle",
+              "`npm ls` with its name shows both. `npm dedupe` removes one if one version fits all"
+            ],
+            [
+              "A package that has one file for `import` and one for `require`",
+              "Two, if both are loaded and each has its own code",
+              "Load it in [one way](/javascript/trivia/js-esm-vs-cjs)"
+            ],
+            [
+              "An iframe, a worker or a second tab",
+              "One more in each",
+              "Send messages, for example with `postMessage` or, between tabs, a `BroadcastChannel`"
+            ],
+            [
+              "Hot reload: a tool puts the changed `board.js` into the running program",
+              "A new one. The old one and its timers may live on",
+              "Load the page again. If it runs in the dev server, start the server again"
+            ]
+          ],
+          "caption": "Tried with Chromium 159, Node.js 22, Vite 7.3, webpack 5 and esbuild.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**On a server, one object can be too few.** One process answers many visitors with the same modules. We kept the favorite line of the visitor in a singleton. Ana's page saved \"Line 4\" and waited for the next buses. Meanwhile, Ben's page saved \"Line 9\". Then Ana read \"Line 9\". With one visitor at a time, you may not notice it. So never share the data of one visitor. Create them for each request, also for [pages that the server renders](/javascript/trivia/web-csr-vs-ssr).\n\nA pool of database connections is different. It belongs to no visitor, so one for each process is right."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-vial'></i> <strong>Why tests hate it</strong>"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// board.test.js\nimport { expect, test } from 'vitest';\nimport { getBoard } from './board.js';\n\ntest('the first bus stands on line 1', () => {\n  expect(getBoard().show('14:05 Lakeside')).toBe(1);\n});\n\ntest('a message stands on line 1 of an empty board', () => {\n  expect(getBoard().show('Platform 2 is closed')).toBe(1);\n});"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "FAIL  board.test.js > a message stands on line 1 of an empty board\nAssertionError: expected 2 to be 1 // Object.is equality"
+        },
+        {
+          "type": "text",
+          "text": "The second test is green when it runs alone. It fails because the first test has already used the board. By default, Vitest and Jest load the modules again for each test file, but not for each test."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Way",
+            "What the test does",
+            "The price"
+          ],
+          "rows": [
+            [
+              "A reset function",
+              "`beforeEach(resetBoard)`. In `board.js`, it sets `board = undefined`",
+              "This function exists only for tests. A file that saved the old board keeps it"
+            ],
+            [
+              "Load the module again",
+              "`vi.resetModules()`, then `await import('./board.js')`. In Jest: `jest.resetModules()`, then `require`",
+              "All files that were imported at the top keep the old board"
+            ],
+            [
+              "Pass the board in",
+              "Each test creates its own board",
+              "The functions need one more parameter"
+            ]
+          ],
+          "caption": "Three ways out. Each one made both tests green in Vitest 5.1.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The third way needs no trick in the test. In the program, only `main.js` creates the board:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// board.js\nexport function createBoard() {\n  const lines = [];\n  return { show: (text) => lines.push(text) };\n}\n\n// delays.js\nexport function announceDelay(board, bus, minutes) {\n  return board.show(`${bus}, ${minutes} minutes late`);\n}\n\n// main.js\nimport { createBoard } from './board.js';\nimport { announceDelay } from './delays.js';\n\nconst board = createBoard();\nannounceDelay(board, '14:20 Harbor', 10);"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// delays.test.js, with the same two imports\ntest('a delay stands on line 1 of an empty board', () => {\n  expect(announceDelay(createBoard(), '14:20 Harbor', 10)).toBe(1);\n});"
+        },
+        {
+          "type": "text",
+          "text": "The program still has one board, but strictly speaking no singleton: there is no place where every file can get it. This is called dependency injection. It helps with the [D in SOLID](/javascript/trivia/js-solid-principles).\n\n- **Keep the module** while one object is enough for everybody, such as a list of platforms or a pool on a server.\n- **Pass the object in** as soon as somebody needs their own: each test, each visitor on a server, or a second board. A test can then also pass a [fake](/react/trivia/react-testing-loading-component)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-atom'></i> <strong>In React</strong>\n\n- **One for the app:** create it outside of all components, and pass it in through a context:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// main.jsx. In another file: export const BoardContext = createContext(null);\nconst board = createBoard(); // on a server: once for each request\n\ncreateRoot(document.getElementById('root')).render(\n  <BoardContext value={board}>\n    <App />\n  </BoardContext>,\n);"
+        },
+        {
+          "type": "text",
+          "text": "- **One for each component:** `useState(() => new Board())` is fine. React calls this function only for the first render and keeps the result. In development, `StrictMode` calls it twice and throws one result away. So it must not open a connection. Do that in an effect.\n- **Never create it directly in a component.** With `new Board()` there, each render made a new board in our test.\n\nIf the page shows data of the object, React must hear about each change. A [store](/react/trivia/react-state-management-redux), usually one object in a module, does this for you."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Saving the object at the top of another file.** Say `delays.js` begins with `const board = getBoard()`. Then a reset in the tests does not reach this file. Call `getBoard()` inside the function.\n- **A public field for the object.** With `static only` and not `static #only`, any file that imports the class can write `OnlyBoard.only = null`. The next call then makes a second board."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"When is one object right?\"** When the thing behind it exists only once, or when sharing is the point. Examples are the audio player of a page, its connection to the server, or a pool of database connections.\n\n**\"Is the singleton an anti-pattern?\"** That means: a common solution that often does more harm than good. One object is often fine, but two things can go wrong. First, any function can reach it without saying so. `announceDelay('14:20 Harbor', 10)` does not show that it writes on the board, and a test cannot easily replace it. Passing it in solves this. Second, everybody who has the object can change it, so the order of the calls matters. Passing it in does not solve that.\n\n**\"Do you need a lock, as in Java?\"** A lock lets only one thread at a time into a piece of code. In one page, [only one piece of code runs at a time](/javascript/trivia/js-single-threaded) anyway. So no other code comes between the check and the new object. There are two exceptions: an `await` between them, and a constructor that calls `getBoard()` itself.\n\n**\"Where do you use one without noticing?\"** In Angular, a service with `providedIn: 'root'` is one object for the app. A component that provides it again gets its own. [Dependency injection](/angular/trivia/angular-dependency-injection) passes it in. Singleton is one of many [design patterns](/javascript/trivia/js-design-patterns)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nWrite it as a module, and keep the promise if you must wait for the object. When each test or each visitor needs its own object, create it there and pass it in."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2027-01-01",
+    "publishedAt": "2027-01-01",
+    "seo": {
+      "title": "Singleton Pattern in JavaScript: Module, Class, Tests",
+      "description": "Write a singleton in JavaScript as a module, a class or a closure. See what breaks with async creation, tests, servers and a second copy of the file."
+    },
+    "incidentCard": {
+      "title": "The Words of the Opera",
+      "scenario": "The page of an opera house shows the words of a song in Italian and in English, side by side. When it opens, ten parts of the page call `getWords(language)` at once, five for each language. Inside, it says `words ??= loadWords(language);` and then `return words;`. Now all ten parts show Italian. The words of each language should be requested only once. What do you change?",
+      "options": [
+        {
+          "id": "map-of-finished-words",
+          "label": "Keep a Map of words. If a language is missing, wait for loadWords(language), then put the words into the Map."
+        },
+        {
+          "id": "class-with-one-object",
+          "label": "Make it a class with a static private field. Its constructor takes the language and returns the object that is there."
+        },
+        {
+          "id": "map-of-promises",
+          "label": "Keep a Map of promises. If a language is missing, put the promise of loadWords(language) into the Map at once."
+        }
+      ],
+      "correctOptionId": "map-of-promises",
+      "rereadPrompt": "Not quite. The page needs one result for each language, so one shared object is not enough. A class that returns the old object has the same problem: it ignores the second language. And if the words come into the Map only after the wait, all five callers of a language find it empty. Then each of them sends its own request. Reread Two callers at the same time."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can write one shared object without more code than needed, and whether you see what global state does to tests and servers.",
+      "tests": [
+        "Why a module is usually enough, and what a class with a static private field or a closure adds",
+        "How two callers at the same time create two objects when creation takes time, and why keeping the promise repairs it",
+        "Where one object becomes two, why tests influence each other, and from when on you pass the object in"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-singleton-pattern.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-singleton-pattern.json",
+      "primaryKeyword": "singleton pattern in javascript",
+      "searchIntent": "A frontend candidate wants to write a singleton in JavaScript, say why a module is usually enough, and answer the questions that follow: creation that takes time, tests, servers, and whether it is an anti-pattern.",
+      "readerPromise": "You can write a singleton as a module, a class and a closure, keep it correct when creation takes time, and say when to pass the object in instead.",
+      "uniqueAngle": "One departures board in all versions, run in Node.js, Chromium, Vite and Vitest. The page shows where one object becomes two, and the red test that a shared object causes.",
+      "factCheckedAt": "2027-01-01",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-generator-functions",
+    "title": "Generator functions in JavaScript: what does yield do?",
+    "description": "A generator function can stop at a `yield`, hand out a value, and go on later. Calling it does not run its code yet. It returns an object, and each `next()` on this object runs the code up to the next `yield`. The object also works in a `for...of` loop. Use one when a list has no end, or when you may stop early, such as with the pages of an API.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "functions",
+      "iteration",
+      "loops",
+      "es6",
+      "async-await",
+      "pagination",
+      "api-calls",
+      "control-flow",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "atlassian"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nA **generator function** can stop in the middle and go on later. You write it with a star: `function*`. At each `yield` it hands out a value and waits.\n\n**Calling it runs none of the code in the braces.** The call gives you an object, the generator. Each `next()` on this object runs the code up to the next `yield` and returns `{ value, done }`. With `done: true`, the function has ended.\n\n**The object is an iterator, and it is iterable.** So it also works in a `for...of` loop and with the spread syntax `[...]`. Most code uses the loop and never calls `next()` by hand.\n\n**Take one** when a list has no end, or when you may not need all of it, such as the pages of an API. For a short list that you already have, an array is easier."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: the high tides of one day</strong>\n\nA harbor page shows when the water is high. On many coasts, the next high tide comes about 12 hours and 25 minutes later. That is 745 minutes. We count in minutes after midnight: 310 is 5:10, 480 is 8:00, 720 is 12:00, and the day ends at 1440."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function* highTides(time) {\n  while (time < 1440) {\n    yield time;\n    time += 745;\n  }\n  return time - 1440; // the first high tide of the next day\n}\n\nconst tides = highTides(310);\nconsole.log(tides.next()); // { value: 310, done: false }\nconsole.log(tides.next()); // { value: 1055, done: false }\nconsole.log(tides.next()); // { value: 360, done: true }\nconsole.log(tides.next()); // { value: undefined, done: true }"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Call",
+            "What runs",
+            "What comes back",
+            "Where the function waits"
+          ],
+          "rows": [
+            [
+              "`highTides(310)`",
+              "Nothing of the code in the braces",
+              "The generator",
+              "Before the first line"
+            ],
+            [
+              "First `next()`",
+              "The check of `while`, then `yield`",
+              "`310`, not done",
+              "At the `yield`"
+            ],
+            [
+              "Second `next()`",
+              "`time += 745`, the check, then `yield`",
+              "`1055`, not done",
+              "At the same `yield` again"
+            ],
+            [
+              "Third `next()`",
+              "`time += 745`, the check fails, then `return`",
+              "`360`, done",
+              "Nowhere, it has ended"
+            ],
+            [
+              "Fourth `next()`",
+              "Nothing",
+              "`undefined`, done",
+              "Nowhere"
+            ]
+          ],
+          "caption": "What happens in each call.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "While the function waits, it keeps its variables and its place in the code. Other code can run in the meantime.\n\nA loop makes these calls for you:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "for (const time of highTides(310)) console.log(time); // 310, then 1055\nconsole.log([...highTides(310)]); // [ 310, 1055 ]"
+        },
+        {
+          "type": "text",
+          "text": "- **The loop never sees the 360.** `for...of` and `[...]` stop at `done: true` and ignore the value that comes with it. Use `yield` for everything that belongs to the list.\n- **A generator works only once.** An array gives each loop a new iterator, but a generator gives itself. So a second loop over `tides` gets nothing. Call `highTides(310)` again for a new one."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>Iterator vs generator: four words</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Word",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Generator function",
+              "A function with a star",
+              "`highTides`"
+            ],
+            [
+              "Generator",
+              "The object that its call returns",
+              "`highTides(310)`"
+            ],
+            [
+              "Iterator",
+              "Any object with a `next()` method that returns `{ value, done }`",
+              "`tides`, or `[3, 7].values()`"
+            ],
+            [
+              "Iterable",
+              "Any object that can give an iterator to a loop, through the method `Symbol.iterator`",
+              "An array, a Map, and also `tides`"
+            ]
+          ],
+          "caption": "The words, with our example.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "So every generator is an iterator. You can also write an iterator by hand, as in [this exercise](/javascript/coding/js-nested-list-iterator). In a class, `*[Symbol.iterator]() { yield* this.items; }` is enough, and [`for...of`](/javascript/trivia/js-for-in-vs-for-of) works with its objects."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-right-left'></i> <strong>Values that go in: next(value)</strong>\n\nStrong wind can hold the water back, so the next high tide comes later. This generator has no end, and it wants to know the delay:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function* forecast(time) {\n  while (true) {\n    const delay = yield time;\n    console.log('delay:', delay);\n    time += 745 + delay;\n  }\n}\n\nconst tides = forecast(310);\nconsole.log(tides.next(30).value);\nconsole.log(tides.next(20).value);\nconsole.log(tides.next(0).value);"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "310\ndelay: 20\n1075\ndelay: 0\n1820"
+        },
+        {
+          "type": "text",
+          "text": "`yield` works in two directions. It hands `time` out and waits. Then `next(20)` puts the 20 in the place of the whole `yield time`, so `delay` is 20.\n\n**Where is the 30?** It is lost. The first `next()` starts the function at the top, and there is no waiting `yield` that could take a value. Give the first data to the function itself, as we do with the 310.\n\nIn a `for...of` loop, nothing goes in, and `delay` is `undefined`. So the loop would get 310 and then `NaN`. If both uses should work, write `time += 745 + (delay ?? 0);`. Without the brackets, it is still `NaN`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-broom'></i> <strong>return(), throw() and finally</strong>\n\nTwo more methods act at the `yield` where the function waits:\n\n- `tides.return(5)` ends the function there, as if this place said `return 5`. You get `{ value: 5, done: true }`.\n- `tides.throw(error)` throws the error there. The function can catch it and go on. If it does not, the error comes out of your `throw()` call, and the generator has ended.\n\nIn both cases, a `finally` block around the `yield` still runs. You will rarely call `return()` yourself, because a loop does it when it ends early:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function* waterLevels() {\n  console.log('sensor on');\n  try {\n    yield 2.1;\n    yield 2.6;\n    yield 3.2;\n  } finally {\n    console.log('sensor off');\n  }\n}\n\nfor (const level of waterLevels()) {\n  console.log(level);\n  if (level > 2.5) break;\n}\n// sensor on\n// 2.1\n// 2.6\n// sensor off"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "How you stop",
+            "Does `finally` run?"
+          ],
+          "rows": [
+            [
+              "You leave the loop early: `break`, an error, or a `return` from the function around it",
+              "Yes, at once"
+            ],
+            [
+              "`const [first] = waterLevels();`",
+              "Yes, after one value"
+            ],
+            [
+              "The loop runs to its end",
+              "Yes"
+            ],
+            [
+              "You call `next()` by hand and then stop",
+              "No, it only waits, also at the last `yield`"
+            ],
+            [
+              "You call `return()` before the first `next()`",
+              "No, the code has not started"
+            ]
+          ],
+          "caption": "Chromium 159 and Node.js 22.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**After a `break`, the generator has ended**, unless there is a `yield` in its `finally`. A second loop cannot go on with 3.2. To take some values now and more later, call `next()` yourself and look at `done`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function takeSome(generator, count) {\n  const some = [];\n  while (some.length < count) {\n    const { value, done } = generator.next();\n    if (done) break;\n    some.push(value);\n  }\n  return some;\n}\n\nconst levels = waterLevels();\nconst now = takeSome(levels, 2); // [ 2.1, 2.6 ]\nconst later = takeSome(levels, 2); // [ 3.2 ]"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-sitemap'></i> <strong>yield*: hand out another list</strong>\n\n`yield list` hands out the whole list as one value. `yield* list` hands out its items one by one. It takes every iterable, also another generator. So it fits a tree, such as a menu with submenus:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const harbor = [\n  { name: 'North pier', places: [{ name: 'N1' }, { name: 'N2' }] },\n  { name: 'Fish market' },\n];\n\nfunction* names(items) {\n  for (const { name, places = [] } of items) {\n    yield name;\n    yield* names(places);\n  }\n}\n\nconsole.log([...names(harbor)]); // [ 'North pier', 'N1', 'N2', 'Fish market' ]"
+        },
+        {
+          "type": "text",
+          "text": "`yield*` has a result too: the value of `return` in the inner generator. Here our 360 is useful:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function* week(time) {\n  for (const day of ['Mon', 'Tue', 'Wed']) {\n    yield day;\n    // result: the first high tide of the next day\n    time = yield* highTides(time);\n  }\n}\n\nconsole.log(...week(310)); // Mon 310 1055 Tue 360 1105 Wed 410 1155"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-repeat'></i> <strong>Endless lists and iterator helpers</strong>\n\nWhich are the next two high tides that come in a morning, between 8:00 and 12:00? Let the list have no end, and stop when you have two:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function* allTides(time) {\n  while (true) {\n    yield time;\n    time += 745;\n  }\n}\n\nconst isMorning = (time) => time % 1440 >= 480 && time % 1440 < 720;\n\nconst mornings = allTides(310)\n  .filter(isMorning)\n  .take(2)\n  .toArray();\nconsole.log(mornings);\n// [ 6270, 7760 ], that is 8:30 on day 5 and 9:20 on day 6"
+        },
+        {
+          "type": "text",
+          "text": "`while (true)` is no problem here, because the function runs only when somebody asks for a value. It is **lazy**. It made 11 values, and then `take` closed it. But `[...allTides(310)]` never ends and fills the memory. `take(2)` does not end either if `filter` finds only one.\n\n`filter`, `map`, `take` and others are the **iterator helpers**. The `filter` of an array first goes through the whole array. The helpers take one value through all steps, and only then ask for the next one. They work in Chrome since version 122, Firefox 131, Safari 18.4 and Node.js 22, so in all current browsers since March 2025. In `tsconfig.json`, TypeScript 5.9 needs `esnext` in `lib`, or as `target` without a `lib`. For TypeScript 6, `es2025` is enough.\n\nFor older browsers, you can write `take` yourself:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function* take(items, count) {\n  if (count <= 0) return;\n  for (const item of items) {\n    yield item;\n    count -= 1;\n    if (count <= 0) return; // this also closes items\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The check stands behind the `yield`. At the top of the loop, it would ask for one value too many. This matters when each value costs a request.\n\nSuch values usually come from an async generator, as in the next part. It has no helpers, and the `take` above throws a `TypeError` with it. Write `async function* take(items, count)` and `for await (const item of items)` there."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-server'></i> <strong>Async generators: pages from an API</strong>\n\nAn **async generator**, `async function*`, can use `await` and `yield`. Its `next()` returns a promise, and you read it with `for await`. A server sends the tides of a year in 12 pages. We want the first three days on which the water falls below 0.4 meters, so that visitors can walk to the island:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "async function* tideDays(url, signal) {\n  while (url) {\n    const response = await fetch(url, { signal });\n    if (!response.ok) throw new Error(`Tides: ${response.status}`);\n    const page = await response.json();\n    yield* page.days;\n    url = page.next; // address of the next page, or null\n  }\n}\n\n// in a module or in an async function\nconst controller = new AbortController();\nconst days = tideDays('/api/tides?month=1', controller.signal);\nconst walks = [];\ntry {\n  for await (const day of days) {\n    if (day.low < 0.4) walks.push(day.date);\n    if (walks.length === 3) break;\n  }\n} catch (error) {\n  if (!controller.signal.aborted) showError(error);\n}"
+        },
+        {
+          "type": "text",
+          "text": "The loop sees days and knows nothing about pages. In our test, the third of these days was in March, and the server got 3 requests, not 12.\n\n- **`break` closes the generator.** The line that would ask for page 4 never runs.\n- **A \"Stop\" button needs the `signal`.** While page 2 is loading, the loop waits and cannot `break`. So the button calls `controller.abort()`. The request is canceled, and an `AbortError` comes out of the loop like every other error. That is why `catch` looks at `aborted`.\n- **`days.return()` cancels no request.** While a page is loading, it waits until the generator reaches its next `yield` or its end. That last value still goes to the loop.\n- **The price:** one page comes after the other. With 100 ms for each answer, all 12 pages took about 1.3 s. If you need all of them and know the addresses, use `Promise.all`. That took about 0.2 s, because the browser sent six requests at a time."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>Quiz: what does it print?</strong>\n\nWrite down the output of each program, then compare it with the table:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// 1\nfunction* openBridge() {\n  console.log('lights on');\n  yield 'open';\n  console.log('lights off');\n}\nconst bridge = openBridge();\nconsole.log('ready');\nconsole.log(bridge.next().value);\nconsole.log([...bridge]);"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// 2\nfunction* load() {\n  let tons = 0;\n  while (tons < 10) tons += yield tons;\n  return 'full';\n}\nconst ferry = load();\nconsole.log(ferry.next(4).value, ferry.next(5).value, ferry.next(6).value);"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// 3\nfunction* lamps() {\n  yield 'red';\n  yield 'green';\n  return 'white';\n}\nconst ship = lamps();\nfor (const lamp of ship) {\n  console.log(lamp);\n  break;\n}\nconsole.log([...ship], [...lamps()]);"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Program",
+            "Prints",
+            "Why"
+          ],
+          "rows": [
+            [
+              "1",
+              "`ready`, `lights on`, `open`, `lights off`, `[]`",
+              "The call prints nothing. The spread runs the rest, and there is no second `yield`"
+            ],
+            [
+              "2",
+              "`0 5 full`",
+              "The 4 is lost. Then 0 + 5 is 5, and 5 + 6 is 11, so the loop ends"
+            ],
+            [
+              "3",
+              "`red`, then `[] [ 'red', 'green' ]`",
+              "`break` has closed `ship`. The new generator gives both lamps, but not the value of `return`"
+            ]
+          ],
+          "caption": "The answers, as Node.js 22 writes them. Chromium 159 gives the same values.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>When to use generator functions in JavaScript</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You have",
+            "Take"
+          ],
+          "rows": [
+            [
+              "Pages from an API, and you may stop early",
+              "An async generator"
+            ],
+            [
+              "Text that arrives in pieces, such as the answer of a chat assistant",
+              "An async generator"
+            ],
+            [
+              "A tree that many places in your code walk through",
+              "A generator with `yield*`"
+            ],
+            [
+              "A list without an end, or a very long one",
+              "A generator"
+            ],
+            [
+              "A list that is already in memory",
+              "An array. It has a length and an index, and you can read it twice"
+            ],
+            [
+              "One answer that comes later",
+              "An [async function](/javascript/trivia/js-promises-async-await)"
+            ],
+            [
+              "A long calculation that freezes the page",
+              "[Real pauses or a worker](/javascript/trivia/js-single-threaded)"
+            ]
+          ],
+          "caption": "Our advice for frontend code.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **Some older Redux projects use redux-saga.** Its functions yield plain objects such as \"call this function\". The library does it and sends the answer in with `next(answer)`. A test can do the same without a server.\n- **A generator is not faster than an array.** In Node.js 22, a loop over a million numbers took about 2 ms with an array and about 20 ms with a generator. You win when you stop early, save memory, or need the first value soon."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Calling the function again and again.** `button.onclick = () => show(highTides(310).next().value)` shows 310 at each click, because each call starts a new generator. Create it once, outside of the handler, and look at `done`.\n- **`yield` in a callback.** `items.forEach((item) => { yield item; })` is a `SyntaxError`, because the callback is a function of its own. Use `for...of`. There is also no arrow function with a star.\n- **`for...of` for an async generator.** It throws a `TypeError`. Use `for await`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"How are generators and async functions related?\"** Both stop in the middle and go on later. After an `await`, the function goes on by itself when the promise has its result. After a `yield`, it goes on when somebody calls `next()`. For old browsers, TypeScript can turn an async function into a generator, so you may find `yield` in a built file.\n\n**\"Does `yield` give the browser time to draw?\"** No. It gives the control back to the code that called `next()`, in the same task. The [event loop](/javascript/trivia/js-event-loop) gets its turn only when all of this code has ended, or waits for something that is not ready, such as a timer.\n\n**\"What can you write instead?\"** A [closure](/javascript/trivia/js-closures): a function that keeps `time` in a variable and returns an object with `next()`. For `for...of`, this object also needs `Symbol.iterator`, or you get a `TypeError`. For a tree, you have to remember your place yourself, in a stack.\n\n**\"What if the code in a generator throws?\"** The error comes out of `next()` or out of the loop. After that, the generator has ended."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\n`yield` hands a value out and waits, and `next(value)` brings one in. What you put into the first `next()` is lost. A loop closes the generator when it stops early. Use one when you may not need the whole list."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2027-01-01",
+    "publishedAt": "2027-01-01",
+    "seo": {
+      "title": "JavaScript Generator Functions: What Does yield Do?",
+      "description": "How generator functions work in JavaScript: what yield and next() do, why the first value is lost, iterator vs generator, async generators and when to use them."
+    },
+    "incidentCard": {
+      "title": "The Second Click",
+      "scenario": "A museum page gets its photos from an async generator, photos(). The page calls it once, at the start, and keeps the object in the variable \"list\". Each click on \"Show more\" runs a for await loop over \"list\" and leaves it with break after 20 photos. The first click shows 20 photos. The second click shows nothing, and there is no error. What do you change?",
+      "options": [
+        {
+          "id": "read-with-next",
+          "label": "Read up to 20 photos in each click with await list.next(), and stop when done is true."
+        },
+        {
+          "id": "leave-with-return",
+          "label": "Leave the loop with return and not with break, so that the object stays open for the next click."
+        },
+        {
+          "id": "new-object-in-each-click",
+          "label": "Call photos() again in each click, so that every loop gets an object that is still open."
+        }
+      ],
+      "correctOptionId": "read-with-next",
+      "rereadPrompt": "Not quite. A loop that ends early closes the object, with return as well as with break, and a closed generator gives nothing more. A new call of photos() starts at the first photo, so each click would show the same 20. Reread return(), throw() and finally."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can follow a function that stops and goes on, and whether you know when this is better than an array or an async function.",
+      "tests": [
+        "What the call returns, and what each next() runs and gives back, also with a value for next()",
+        "Why break closes a generator, when finally runs, and why the loop never sees the value of return",
+        "When an async generator fits, such as for the pages of an API, and when an array is the better choice"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-generator-functions.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-generator-functions.json",
+      "primaryKeyword": "generator functions in javascript",
+      "searchIntent": "A frontend candidate wants to explain how a generator function works, what yield and next() do with values in both directions, how a generator differs from an iterator, and when to use one in real code.",
+      "readerPromise": "You can explain in half a minute what a generator function is, say what each call of next() runs and returns, and choose between a generator, an array and an async function.",
+      "uniqueAngle": "One tide table carries the page: one day, a delay that goes in, a week, an endless list and twelve pages from an API. Every output comes from a run in Chromium 159 and Node.js 22, also which ways to stop run the finally block.",
+      "factCheckedAt": "2027-01-01",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-resource-hints",
+    "title": "Resource hints: what do preload, prefetch, preconnect and dns-prefetch do?",
+    "description": "Resource hints are lines in the HTML that tell the browser early what it will need. preload loads a file for this page, and preconnect opens a connection to another server. Use both only for what the page needs soon and the browser finds late, because a hint can slow down other files. dns-prefetch only looks up the address of a server that the page may need. prefetch loads what most visitors open next.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "performance",
+      "web-performance",
+      "html",
+      "link",
+      "fonts",
+      "http",
+      "caching",
+      "cors",
+      "browser",
+      "script-loading",
+      "devtools"
+    ],
+    "importance": 4,
+    "companies": [
+      "salesforce"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nThe browser finds the files of a page step by step: first in the HTML, then in the stylesheets, then in the scripts. A resource hint is a `<link>` that tells it earlier.\n\n- `preload` loads a file for **this page**, now.\n- `preconnect` opens a connection to another server for this page.\n- `dns-prefetch` only looks up the address of a server that this page may need.\n- `prefetch` loads what most visitors need on the **next page**, with low priority.\n\nOnly `preload` is a command: the HTML standard says that the browser must load the file. The others are advice. A preloaded stylesheet or script still needs its normal tag.\n\nA hint does not make the network faster. It changes what comes first, and other files may have to wait. So I use `preload` and `preconnect` only for what this page needs soon and the browser finds late. The other two are for what may come later: a request to another server, or the next page."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one page, one hint at a time</strong>\n\nA club sells balloon rides. Its home page has these two lines in the `<head>`:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<link rel=\"stylesheet\" href=\"/site.css\">\n<script src=\"/site.js\" defer></script>"
+        },
+        {
+          "type": "text",
+          "text": "The browser finds two things late:\n\n- **The font of the heading.** Only `site.css` names it, and the browser loads a font only when a text needs it.\n- **The free places of today.** `site.js` gets them with `fetch` from `https://booking.test`. This is another **origin**: another protocol, name or port. Before the first request, the browser looks up the address (DNS), connects (TCP) and agrees on the encryption (TLS). In our network, each of the three costs one trip there and back.\n\nWe added one of these lines at a time, above the stylesheet:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<link rel=\"preload\" href=\"/fonts/basket.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n\n<link rel=\"dns-prefetch\" href=\"https://booking.test\">\n\n<link rel=\"preconnect\" href=\"https://booking.test\" crossorigin>\n\n<link rel=\"preload\" href=\"https://booking.test/places\" as=\"fetch\" crossorigin>"
+        },
+        {
+          "type": "text",
+          "text": "- `as` names the kind of file, so the browser knows how urgent it is. Without `as`, Chromium loads nothing.\n- `type` names the format. A browser that does not know it skips the line.\n- `crossorigin` stands for a request under the rules for other origins (CORS), which sends them no cookies. Browsers ask for every font in this way, even on your own server. A normal `fetch` to another origin does the same. The hint and the later request must match."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Hint",
+            "First text",
+            "Heading",
+            "Free places"
+          ],
+          "rows": [
+            [
+              "None",
+              "0.90 s",
+              "1.35 s",
+              "2.28 s"
+            ],
+            [
+              "`preload` of the font",
+              "**1.04 s**",
+              "**1.15 s**",
+              "no change"
+            ],
+            [
+              "`dns-prefetch`",
+              "no change",
+              "no change",
+              "2.14 s"
+            ],
+            [
+              "`preconnect`",
+              "no change",
+              "no change",
+              "**1.81 s**"
+            ],
+            [
+              "`preload` of the places",
+              "no change",
+              "no change",
+              "**1.66 s**"
+            ]
+          ],
+          "caption": "Medians (the middle values) of 7 first visits with Chromium 159 over HTTP/2 and TLS 1.3. We slowed down the whole line: each trip there and back takes 150 ms, also for DNS and connections, and 1.6 Mbit arrive per second. The script has 101 KB, the font 35 KB. Without `font-display` in the CSS, Chromium hides the heading until its font is there, at most until 2.0 seconds.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **The font came earlier in every visit.** The price: Chromium holds back the first text for a preloaded font, but even for a very slow one only for about 0.1 seconds.\n- **The connection came earlier.** `dns-prefetch` saved one trip, and `preconnect` all three. `preload` also saved the trip for the request. But it needs the exact address, and a request without a header of its own."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>The four hints in one table</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Hint, and what the browser does",
+            "Take it for",
+            "It needs",
+            "If it is wrong",
+            "Works from"
+          ],
+          "rows": [
+            [
+              "`preload`: loads the file now",
+              "A file that this page needs soon and the browser finds late, such as a font",
+              "`as`. For a font or a normal `fetch`, also `crossorigin`",
+              "It slows down more important files",
+              "Chrome 50, Firefox 85, Safari 11.1"
+            ],
+            [
+              "`preconnect`: looks up the address, connects, agrees on the encryption",
+              "The few other servers that this page needs soon. DevTools warns above four",
+              "`crossorigin`, if fonts or a `fetch` without cookies use the connection",
+              "Work for a connection that nobody uses",
+              "Chrome 46, Firefox 115, Safari 11.1"
+            ],
+            [
+              "`dns-prefetch`: only looks up the address",
+              "Other servers that this page may need",
+              "Only the address",
+              "Almost nothing is lost",
+              "Firefox 127, Chrome and Safari long before"
+            ],
+            [
+              "`prefetch`: loads the file for later, with low priority",
+              "A page, script or stylesheet of your own site that most visitors need next",
+              "Headers that let the browser use the file again without asking, such as `max-age=300`",
+              "The visitor loads data for nothing",
+              "Chrome and Firefox: old versions too. Safari: switched off"
+            ]
+          ],
+          "caption": "Support: data of caniuse from 30 September 2026. Edge is like Chrome.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-forward'></i> <strong>prefetch: the next page</strong>\n\nThe next page, a list of flights, needs 0.3 seconds on the server, and then a script of 151 KB:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<link rel=\"prefetch\" href=\"/flights\">\n<link rel=\"prefetch\" href=\"/flights.js\">"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "On the home page",
+            "The list after the click"
+          ],
+          "rows": [
+            [
+              "No hint",
+              "1.69 s"
+            ],
+            [
+              "`prefetch` of the page",
+              "1.23 s"
+            ],
+            [
+              "`prefetch` of its script",
+              "0.69 s"
+            ],
+            [
+              "`prefetch` of both",
+              "**0.26 s**"
+            ],
+            [
+              "Both, the page with `Cache-Control: no-cache`",
+              "0.72 s"
+            ],
+            [
+              "Both with `no-store`",
+              "1.68 s"
+            ]
+          ],
+          "caption": "Medians of 7 visits, in the same network. We clicked after three seconds. The time runs until the list is on the screen.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "`prefetch` puts a file into the [HTTP cache](/javascript/trivia/http-caching-basics), so the headers decide. With `no-store`, Chromium loaded both files twice. With `no-cache`, it asked the server for the page again. But `max-age=300` has a price too: the list may be five minutes old.\n\n**Speculation Rules** are the newer way for whole pages. In January 2027, Firefox and Safari ignore them:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<script type=\"speculationrules\">\n  { \"prerender\": [{ \"urls\": [\"/flights\"] }] }\n</script>"
+        },
+        {
+          "type": "text",
+          "text": "- With `prerender`, the browser opens the next page in the background and runs it. The list was there 0.03 seconds after the click. But scripts that count visits or change data run too early, unless they check `document.prerendering`.\n- With `prefetch` instead of `prerender`, it only loads the HTML. In our test, this worked even with `no-store`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>The decision: a font, a large photo, a script from another origin</strong>\n\n\"Your page needs a font, a hero image and an analytics script from another origin. What do you write?\" Ask for each file: does the page need it soon, and does the browser find it late?\n\n- **The font:** soon and late. It gets a `preload`. The price is 0.1 seconds for the first text.\n- **The photo (the hero image):** soon, but it stands in the HTML, so the browser [finds it by itself](/html/trivia/html-parsing-rendering). It needs no hint. `fetchpriority=\"high\"` says that it is urgent.\n- **The script:** nobody waits for it. `async` is enough."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width\">\n  <title>Balloon rides</title>\n  <link rel=\"preload\" href=\"/fonts/basket.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n  <link rel=\"stylesheet\" href=\"/site.css\">\n  <script src=\"https://stats.test/count.js\" async></script>\n</head>\n<body>\n  <h1>Over the lake before breakfast</h1>\n  <img src=\"/lake.jpg\" fetchpriority=\"high\" width=\"1200\" height=\"600\"\n    alt=\"Four balloons over a lake\">"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version",
+            "First text",
+            "Heading",
+            "Photo complete"
+          ],
+          "rows": [
+            [
+              "No hints, no `fetchpriority`",
+              "0.94 s",
+              "1.46 s",
+              "1.89 s"
+            ],
+            [
+              "`preload` for all eleven files, no `fetchpriority`",
+              "1.02 s",
+              "1.17 s",
+              "**2.57 s**"
+            ],
+            [
+              "The code above",
+              "1.03 s",
+              "1.15 s",
+              "1.85 s"
+            ]
+          ],
+          "caption": "Medians of 8 first visits. The photo has 123 KB. The page also has a script of 101 KB for a map, with `defer`, and six small photos far below, with `loading=\"lazy\"`.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "With eleven hints, the photo came 0.7 seconds later. For a script with `defer` or `async`, a `preload` also raises the priority. The script of the map was now as urgent as the font, so its 101 KB went before the photo: 0.5 seconds on this line. Then the analytics script also took a share. The six small photos, which should wait, were loaded too.\n\n`fetchpriority` changed almost nothing here: without it, the code above needed 1.87 seconds. Chromium puts the first large pictures of the HTML before a script with `defer`. With six other pictures before the photo, it saved 0.5 seconds.\n\n**What if a script or the CSS brings in the photo?** Then the browser finds it late, as in a React app [without SSR](/javascript/trivia/web-csr-vs-ssr), and it needs a hint:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<script src=\"/app.js\" defer></script>\n<link rel=\"preload\" href=\"/lake.jpg\" as=\"image\">"
+        },
+        {
+          "type": "text",
+          "text": "In our test, the hint brought the photo from 2.27 to 2.11 seconds. Put it below the script. Above it, or with `fetchpriority=\"high\"`, the photo went first, and the first text came 0.6 seconds later.\n\nVite 7 puts a hash into file names, such as `basket-DMj2W1qZ.woff2`, and also into the hints of `index.html`. It moves the script into the `<head>`, so put your hint into the `<body>`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Which hint pays? Three steps in DevTools</strong>\n\n1. Open the Network panel, switch on \"Disable cache\", choose a slow network, and reload the page. Look at the waterfall (the bars): which file starts late, although the page needs it soon?\n2. Look at the column \"Initiator\". It names what asked for the file. If it is a stylesheet or a script, the file is found late. A right click on the column names switches on \"Priority\".\n3. Add one `preload` and load a few times. Does the file start earlier, and does the Performance panel show something earlier? If not, take the line out.\n\n**The other hints need another test.** For a `prefetch`, switch \"Disable cache\" off, or Chromium loads both files again after the click.\n\nFor a `preconnect`, do not trust the slow network of DevTools: it slows down requests, but not DNS, TCP and TLS. Open a new private window and look at the tab \"Timing\" of the request. \"DNS lookup\" and \"Initial connection\" must be gone. To measure the gain, slow down the whole line, as WebPageTest does."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**A font hint in the wrong mode.** Without `crossorigin`, the hint does not match the request for the font, so the browser asks a second time. Chromium warns that the preload \"is not used because the request credentials mode does not match\". With `no-store`, our font was loaded twice. With `max-age=3600`, the second request found the copy in the HTTP cache. Do not count on that: write `crossorigin`.\n\n**The wrong kind of connection.** Browsers use one connection for requests that may send cookies, and another for requests that may not. With a `preconnect` without `crossorigin`, our `fetch` needed a second connection: 2.15 seconds instead of 1.81.\n\nNormal images and scripts, and a `fetch` with `credentials: \"include\"`, need a `preconnect` without `crossorigin`. A `preload` for such a `fetch` needs `crossorigin=\"use-credentials\"`.\n\n**A hint for a file that nobody uses.** Three to four seconds after the page had loaded, Chromium warned: our photo \"was preloaded using link preload but not used within a few seconds\".\n\n**Loading ahead for another site.** Browsers keep a separate cache for each site that you visit. After our `prefetch` for a page of another site and its script, Chromium loaded both again."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"What else changes the order of loading?\"**\n\n- `fetchpriority` says how urgent a file is, but does not help the browser find it. See [the main picture of a page](/javascript/trivia/web-core-web-vitals).\n- `loading=\"lazy\"` is the opposite: a picture waits until it is [near the screen](/javascript/trivia/js-lazy-loading-intersection-observer).\n- `<script defer>` loads while the browser reads the HTML, so it needs no `preload`.\n- `modulepreload` is the `preload` for JavaScript modules. It helps when modules import each other in a chain.\n\n**\"Can the server give the hints?\"** Yes, with a header: `Link: </fonts/basket.woff2>; rel=preload; as=font; crossorigin`. With the status **103 Early Hints**, it can send this before the page is ready. Chrome needs HTTP/2 or HTTP/3 for this. Chrome and Firefox accept `preload` here, Safari only `preconnect`.\n\n**\"What do you write for Google Fonts?\"** The stylesheet, and `<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>` for the font files, because you do not know their names. Google's own second line, for `fonts.googleapis.com`, saved nothing in our copy.\n\n**\"When do you use no hints at all?\"** When the problem is [elsewhere](/javascript/trivia/web-performance-optimize-load-time): a large file, a slow server or too much script."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\n`preload` and `preconnect`: only for what this page needs soon and the browser finds late. `dns-prefetch`: for servers that it may need. `prefetch`: for what most visitors open next. Measure whether it helped."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2027-01-01",
+    "publishedAt": "2027-01-01",
+    "seo": {
+      "title": "Preload vs Prefetch vs Preconnect: Resource Hints Explained",
+      "description": "Resource hints for interviews: what preload, prefetch, preconnect and dns-prefetch do, measured on one page, with crossorigin traps, support and a full example."
+    },
+    "incidentCard": {
+      "title": "The Waiting Salt Mine",
+      "scenario": "React builds the page of a salt mine in the browser. Its script creates the large photo with `fetchpriority=\"high\"`. It also asks `https://times.test` for the free times, with `credentials: \"include\"`. The `<head>` has one hint: `<link rel=\"preconnect\" href=\"https://times.test\" crossorigin>`. Still, the photo and the times come late. What do you change so that both come earlier?",
+      "options": [
+        {
+          "id": "preload-and-other-connection",
+          "label": "Add a `preload` for the photo below the script, and take `crossorigin` out of the `preconnect`."
+        },
+        {
+          "id": "preload-only",
+          "label": "Add a `preload` for the photo below the script. The `preconnect` is right, because a `fetch` to another origin needs `crossorigin`."
+        },
+        {
+          "id": "connection-only",
+          "label": "Take `crossorigin` out of the `preconnect`. The photo needs no hint, because it is an `<img>` and already urgent."
+        }
+      ],
+      "correctOptionId": "preload-and-other-connection",
+      "rereadPrompt": "Not quite. Only the script creates the `<img>`, so the browser finds the photo late. A high priority does not change that. And this `fetch` may send cookies, so it cannot use a connection that was opened with `crossorigin`. Reread The decision and Common mistakes."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what each hint makes the browser do, for which page it does it, and what it costs.",
+      "tests": [
+        "Which hint loads a file, which one only opens a connection, and which one is for the next page",
+        "Why a font needs crossorigin in its hint, and what the cache headers have to do with prefetch",
+        "How to decide from the waterfall which files deserve a hint, and which ones do not"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-resource-hints.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-resource-hints.json",
+      "primaryKeyword": "preload vs prefetch",
+      "searchIntent": "A frontend candidate is asked which resource hints there are and what each one does, and wants to say when to use preload, prefetch, preconnect or dns-prefetch, and what can go wrong.",
+      "readerPromise": "You can say in half a minute what each of the four hints does, name its price, and write the head of a page that needs a font, a large photo and a script from another origin.",
+      "uniqueAngle": "Each hint was added alone to the same small page on a slow network with real connections. The page shows what it saved, and where a hint does nothing or harm.",
+      "factCheckedAt": "2027-01-01",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-canvas-vs-svg-vs-dom",
+    "title": "Canvas vs SVG vs HTML elements: which one draws your data?",
+    "description": "The browser remembers HTML elements and SVG shapes: it gives them their styles and finds the one that was clicked. A canvas is a picture that your code draws, and the browser keeps only its pixels. Canvas is faster when thousands of things change at the same time. But clicks on a single shape, keyboard focus, sharp zoom and text that can be copied are then your work.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "dom",
+      "html",
+      "performance",
+      "web-performance",
+      "rendering",
+      "browser",
+      "accessibility",
+      "charts",
+      "animation",
+      "web-apis",
+      "web-workers"
+    ],
+    "importance": 4,
+    "companies": [
+      "salesforce"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n**With HTML and SVG, the browser remembers the elements.** It draws them, gives them their styles and finds the one under the mouse. This is **retained mode**.\n\n**With a canvas, your code draws a picture.** The browser keeps its pixels, not the shapes. To move one dot, you usually draw everything again. This is **immediate mode**.\n\n**Two numbers decide about the speed:** how many elements the page has, and how many of them change. Canvas wins when both are large, because 20,000 dots on a canvas are one element. The limits depend on the computer: all limits here come from one without a graphics card.\n\n**The price:** selecting text, clicks on a single shape, keyboard focus and sharp zoom are now your work. So I start with HTML or SVG and measure. If it is too slow, I first show fewer elements, then I take canvas."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one flock, drawn in three ways</strong>\n\nOn a mountain, each sheep wears a collar that sends its place. Our plan is 1000 by 600 pixels, with a dot of 6 pixels for each sheep. `flock` is the list of all sheep, each with `name`, `x`, `y` and `color`.\n\n**HTML.** One element for each sheep:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const dots = flock.map((sheep) => {\n  const dot = document.createElement('div');\n  dot.className = 'sheep';\n  dot.style.background = sheep.color;\n  dot.style.transform = `translate(${sheep.x}px, ${sheep.y}px)`;\n  return dot;\n});\nplan.append(...dots);"
+        },
+        {
+          "type": "text",
+          "text": "In the CSS, a `.sheep` is 6 by 6 pixels, round and `position: absolute`. Its `margin: -3px` puts the middle of the dot on `x` and `y`, not the corner.\n\n**SVG.** Here, `plan` is an `<svg>`, and the lines that make the dot are different:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\ndot.setAttribute('r', 3);\ndot.setAttribute('fill', sheep.color);\ndot.setAttribute('transform', `translate(${sheep.x} ${sheep.y})`);"
+        },
+        {
+          "type": "text",
+          "text": "When a sheep moves, you change the `transform` of its dot.\n\n**Canvas.** One element for the whole flock. `ctx` is the drawing tool that you get from `canvas.getContext('2d')`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function draw() {\n  ctx.clearRect(0, 0, 1000, 600); // wipe the old picture\n  for (const sheep of flock) {\n    ctx.beginPath(); // start a new shape\n    ctx.arc(sheep.x, sheep.y, 3, 0, 2 * Math.PI); // radius 3, a full circle\n    ctx.fillStyle = sheep.color;\n    ctx.fill();\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "When a sheep moves, you change its `x` and `y` and call `draw()` again. Do this [once per frame](/javascript/trivia/js-request-animation-frame)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>What we measured</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What we measured",
+            "HTML",
+            "SVG",
+            "Canvas"
+          ],
+          "rows": [
+            [
+              "All 200 sheep move: work",
+              "2.0 ms",
+              "2.0 ms",
+              "1.1 ms"
+            ],
+            [
+              "All 2,000 move: work",
+              "8.5 ms",
+              "7.4 ms",
+              "4.2 ms"
+            ],
+            [
+              "All 20,000 move: work",
+              "95 ms",
+              "79 ms",
+              "34 ms"
+            ],
+            [
+              "All 20,000 move: pictures per second",
+              "11",
+              "13",
+              "29"
+            ],
+            [
+              "Only one of 2,000 moves: work",
+              "2.3 ms",
+              "2.2 ms",
+              "3.9 ms"
+            ],
+            [
+              "Only one of 20,000 moves: work",
+              "22 ms",
+              "19 ms",
+              "33 ms"
+            ]
+          ],
+          "caption": "Medians (the middle values) of at least five runs in Chromium 159, on a computer with four processor cores and no graphics card. \"Work\" is the time for one picture on the main thread, which also runs your code. For 60 pictures per second, the work has to stay below 16.7 ms.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **All move: canvas has the least work.** HTML stayed near 60 pictures per second up to about 3,000 sheep, SVG up to 4,000, canvas up to 10,000. With the processor slowed down 4 times, 2,000 were already too many: HTML showed 26, SVG 30, canvas 53.\n- **Why?** For 20,000 HTML dots, our own code took 15 ms and the styles 42 ms. Most of the rest prepared the drawing of each dot. Canvas skips styles and preparation, and filling its pixels took less. Layout is not the reason: HTML needed none here, SVG 3 ms.\n- **One moves: here, canvas has the most work.** It draws all sheep again, which can be avoided (see below). But HTML and SVG pay for the resting sheep too: after a new `transform`, Chromium goes through the list of all dots. With `cx` and `cy` on all 20,000 circles instead, one move took 9 ms, but moving them all took longer.\n- **So both numbers count.** In HTML, one moving sheep of 20,000 was more work than 2,000 of 2,000. When 2,000 of the 20,000 moved, HTML and canvas were equal. With 4,000, canvas was ahead of both.\n\n**What the numbers do not show.** Without a graphics card, the processor fills the pixels. For canvas, our main thread did this, and it was most of its work. For HTML and SVG, other threads did it, outside the table. With a graphics card, canvas may need much less. So each limit above holds for this computer only. Pixels count too: at twice the density, canvas fell from 29 to 17 pictures per second.\n\n**How do you measure your own page?** In the Performance panel of Chrome, set the CPU to \"4× slowdown\" and record the movement. In the line \"Main\", the work for each picture should stay below 16.7 ms. The lines \"Thread pool\" and \"GPU\" show who fills the pixels. The slowdown does not reach them, so try a real phone too. Then [find the part that takes the time](/javascript/trivia/web-low-frame-rate)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>Canvas vs SVG vs HTML: the table to say aloud</strong>\n\n\"Canvas or DOM?\" asks for canvas against the other two: HTML and SVG elements both stand in the [DOM](/html/trivia/html-dom-tree-structure), the tree of the page."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "HTML",
+            "SVG in the HTML",
+            "Canvas"
+          ],
+          "rows": [
+            [
+              "What does the browser remember?",
+              "Each element",
+              "Each shape",
+              "Only the pixels"
+            ],
+            [
+              "How do you find what was clicked?",
+              "The element gets the event",
+              "The shape gets the event",
+              "You calculate it"
+            ],
+            [
+              "Can visitors select and search the text?",
+              "Yes",
+              "Yes",
+              "No"
+            ],
+            [
+              "Is it sharp after zooming?",
+              "Yes, except photos",
+              "Yes",
+              "Only with more pixels, drawn again"
+            ]
+          ],
+          "caption": "In an interview, say the first three rows.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Why is the canvas blurred? The cure</strong>\n\nA canvas has two sizes. The attributes `width` and `height` say how many pixels it has: 300 by 150 if you leave them out. CSS says how large it is on the page. The browser stretches the picture to this size, which blurs it.\n\nWith a `devicePixelRatio` of 2, one CSS pixel is also two screen pixels wide. So give the canvas its size in CSS, and calculate the rest:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function fitCanvas() {\n  const ratio = window.devicePixelRatio;\n  canvas.width = Math.round(canvas.clientWidth * ratio); // also resets the scale\n  canvas.height = Math.round(canvas.clientHeight * ratio);\n  ctx.scale(ratio, ratio); // from now on, we draw in CSS pixels\n}\n\nfunction start() {\n  fitCanvas();\n  draw();\n  matchMedia(`(resolution: ${devicePixelRatio}dppx)`)\n    .addEventListener('change', start, { once: true });\n}\nstart();"
+        },
+        {
+          "type": "text",
+          "text": "- **Thin lines still gray?** At a ratio of 1, draw them at `x = 10.5`, not at 10. Then a line fills one pixel, not two halves.\n- **The ratio can change,** for example on another screen. The query watches one value, so `start` makes a new one each time.\n- **The size must come from CSS.** Otherwise, each call makes the canvas larger on a dense screen.\n- **The picture is gone afterwards,** and so are all settings. So `draw()` comes right after it.\n- **If the element changes its size,** a `ResizeObserver` tells you. Calculate new places there, then call `fitCanvas()` and `draw()`, not `start()`: that would add one more listener each time."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrow-pointer'></i> <strong>Which sheep was clicked?</strong>\n\nThe canvas gets the click, but it knows no sheep. Three ways:\n\n**1. Ask your data,** the best start. `offsetX` and `offsetY` count in CSS pixels, like our places:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "canvas.addEventListener('click', ({ offsetX, offsetY }) => {\n  let found;\n  let best = 8; // a dot of 6 pixels is hard to hit\n  for (const sheep of flock) {\n    const distance = Math.hypot(sheep.x - offsetX, sheep.y - offsetY);\n    const rated = Math.max(distance, 3); // inside the dot, all count the same\n    if (rated <= best) {\n      best = rated;\n      found = sheep;\n    }\n  }\n  if (found) showCard(found); // an HTML element above the canvas\n});"
+        },
+        {
+          "type": "text",
+          "text": "Of several dots under the pointer, the last one wins, because it lies on top. Beside the dots, the nearest one wins. With 20,000 sheep, a search usually took 0.6 ms.\n\n**2. Ask the shape.** Keep the border of a pasture as a `Path2D`. Then `ctx.isPointInPath(border, x, y)` says whether a point is inside. Here, `x` and `y` are `offsetX` and `offsetY`, multiplied by the ratio.\n\n**3. Ask a hidden canvas.** Draw each shape there in a color of its own, and read the color under the mouse with `getImageData`. But each change has to be drawn twice, soft edges give wrong colors, and some browsers change them a little against tracking. So check the answer with way 1 or 2."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-universal-access'></i> <strong>What you owe the user</strong>\n\n- **A text.** A screen reader gets nothing from the pixels. Give the canvas `role=\"img\"` and a short `aria-label`, and put the facts into a table or a list next to it. Empty dots in HTML or SVG need a role and a name too.\n- **The keyboard.** You can put real buttons between `<canvas>` and `</canvas>`. They cannot be seen, but Tab and screen readers reach them. At the end of `draw()`, call `drawFocusIfNeeded(path, button)` for each one, and draw again when the focus changes. Their clicks reach the canvas too: check `event.target`. Leave out `role=\"img\"` then, because it says \"one picture, nothing inside\". For 20,000 sheep, offer a search field.\n- **Dark mode.** An SVG in the HTML can take its colors from CSS. A canvas keeps its old pixels, and `ctx.fillStyle = 'var(--ink)'` does nothing. Read the color with `getComputedStyle`, and draw again when the mode changes.\n- **Zoom.** With Ctrl and +, the ratio changes in Chrome and Firefox, and `start` draws again. Test it in Safari: there, it did not change for many years. With two fingers, the ratio stays, and the canvas is blurred. A map needs its own zoom."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bolt'></i> <strong>How does a canvas get faster?</strong>\n\nWith 20,000 sheep, on the same computer:\n\n- **A second canvas on top** for the one sheep that moves: 1.3 ms of work instead of 33 ms.\n- **Only the changed part:** `clip()` to a small rectangle, clear it, and draw only the dots that touch it: 0.9 ms.\n- **Simple shapes:** when all moved, small squares took 13 ms, circles 34 ms.\n\nTwo usual tips were slower here: one path for all dots of a color (67 ms), and copying a ready dot with `drawImage` (76 ms). A graphics card can change this."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Mixed forms: you can have both</strong>\n\n- **Canvas below, HTML above.** The card of the chosen sheep is an HTML element on top, with its name and a button. So text and focus work. Decoration on top needs `pointer-events: none`, or it takes the mouse from the canvas.\n- **OffscreenCanvas.** `canvas.transferControlToOffscreen()` lets a [worker](/javascript/trivia/js-web-workers-basics) draw. After `getContext`, it throws an error. Drawing does not get faster, but clicks no longer wait for it.\n- **WebGL** is another way to draw on a canvas. It gives all points to the graphics card at once. Take it for very many points and for 3D."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>How to choose: five cases</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Case",
+            "Decision",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "An icon that changes its color",
+              "SVG, written into the HTML",
+              "With `fill=\"currentColor\"`, it takes the color of the text. In an `<img>`, it does not"
+            ],
+            [
+              "A bar chart with 12 bars",
+              "SVG or HTML",
+              "Each bar can have text, click and focus, and twelve elements cost almost nothing"
+            ],
+            [
+              "A signature, written with a finger",
+              "Canvas",
+              "Each stroke is only added. Keep the points: when the size changes, you draw them again"
+            ],
+            [
+              "A map with 30,000 places",
+              "Canvas for the land, HTML buttons for the places",
+              "Nobody clicks the lines of the land. Join places that lie close together, and few enough are left for buttons"
+            ],
+            [
+              "50,000 points that all move",
+              "Fewer points, or WebGL",
+              "Our 2D canvas managed 11 pictures per second, without a graphics card"
+            ]
+          ],
+          "caption": "One decision for each case.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **The old picture stays.** Without `clearRect`, each sheep leaves a trail.\n- **The shape never ends.** Without `beginPath`, all circles belong to one shape that grows with each picture. Wiped sheep come back, all in one color. With 20 sheep, our page fell from 60 to 10 pictures per second within four seconds.\n- **Settings stay.** After three pictures with `ctx.translate(10, 0)`, everything is moved by 30. Put `ctx.save()` before the change and `ctx.restore()` after it.\n- **A photo from another origin.** You can draw it, but then the canvas is **tainted**: `getImageData` and `toBlob` throw a `SecurityError`. Otherwise, a page could read pictures that only this visitor may see. The other server has to allow it with CORS, and the image needs `crossOrigin`, best set before `src`. Without the permission, it then does not load at all. See [how html2canvas works](/javascript/trivia/js-html2canvas-how-it-works)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Your SVG is too slow. Is canvas the next step?\"** Fewer elements come first: join close ones, or keep only the visible ones, as in a [virtualized list](/react/coding/react-virtualized-list-recycling). If the whole plan moves, give the `<svg>` itself one layer with `will-change: transform`. Then our 20,000 dots moved with 60 pictures per second, because [a layer is not painted again](/css/trivia/css-hardware-acceleration). But not one layer for each circle: with 15,000, our page showed less than one picture per second."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nHTML and SVG remember the elements, a canvas keeps only the pixels. Take canvas when very many things change at once, and keep the text and the chosen thing in HTML."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2027-01-01",
+    "publishedAt": "2027-01-01",
+    "seo": {
+      "title": "Canvas vs SVG vs DOM: Performance and When to Use Each",
+      "description": "Canvas, SVG or HTML elements? One flock of 20,000 dots drawn in all three and measured: why canvas beats the DOM, sharp lines, clicks, accessibility."
+    },
+    "incidentCard": {
+      "title": "The Night of the Lightning",
+      "scenario": "A weather page plays back last night: a canvas shows 15,000 flashes that grow and fade. The playback is smooth enough. When visitors pause it, a ring follows the mouse to the nearest flash. For each move, the code searches all flashes, then draws the map and the ring. The ring lags behind. What do you change first?",
+      "options": [
+        {
+          "id": "search-in-a-grid",
+          "label": "Make the search faster: sort the flashes into a grid, and compare only those in the same field."
+        },
+        {
+          "id": "back-to-svg",
+          "label": "Go back to SVG circles: then the browser finds the flash itself, and only one circle has to change."
+        },
+        {
+          "id": "ring-of-its-own",
+          "label": "Draw the ring as an element of its own, above the map."
+        }
+      ],
+      "correctOptionId": "ring-of-its-own",
+      "rereadPrompt": "Not quite. In our test, a move took 25 ms, the search only 0.5 ms of it. The rest drew 15,000 dots that had not changed. SVG finds only the flash under the mouse, not the nearest one. And with all 15,000 dots moving, it showed 18 pictures per second, canvas 38. With a ring of its own, a move took 1.3 ms. Reread Mixed forms: you can have both."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what the browser does for elements and not for a canvas, and whether you choose by need and by measurement.",
+      "tests": [
+        "Why a canvas is faster when thousands of things change, and why this can be different when only one does",
+        "How to get sharp lines, find what was clicked and keep the page usable with a keyboard and a screen reader",
+        "How to choose for a given case, and when to mix a canvas with HTML elements"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-canvas-vs-svg-vs-dom.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-canvas-vs-svg-vs-dom.json",
+      "primaryKeyword": "canvas vs svg",
+      "searchIntent": "A frontend candidate is asked what a canvas is and when it draws faster than SVG or ordinary page elements, and wants to choose one for a given case with a reason.",
+      "readerPromise": "You can say in half a minute how a canvas differs from SVG and HTML elements, when it is faster, what it costs the user, and which one you take for an icon, a small chart, a signature and a large map.",
+      "uniqueAngle": "The same flock of 200, 2,000 and 20,000 dots is drawn as HTML, SVG and canvas. We measured pictures in which all dots move, some do or only one does, and five ways to a faster canvas. We also say what a graphics card can change.",
+      "factCheckedAt": "2027-01-01",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-spa-vs-mpa",
+    "title": "SPA vs MPA: single-page app or many pages?",
+    "description": "In a multi-page app (MPA), the browser handles a click on a link: it loads a new HTML document. In a single-page app (SPA), your code handles it and changes the page in the same document. So state, connections and sound can survive the click. But the first page usually needs more JavaScript, and your code must take care of title, focus, scroll position and errors.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "spa",
+      "routing",
+      "navigation",
+      "browser",
+      "history",
+      "performance",
+      "web-performance",
+      "seo",
+      "accessibility",
+      "rendering",
+      "architecture",
+      "frontend-architecture"
+    ],
+    "importance": 5,
+    "companies": [
+      "salesforce"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nThe question is who handles a click on a link.\n\n- **MPA**, multi-page app: the browser does it. It asks for a new HTML document, and the old page goes away.\n- **SPA**, single-page app: your code does it. It stops the browser, changes the address with the [History API](/javascript/trivia/js-window-history-api) and puts the new page into the same document.\n\n**Advantages of an SPA:** state, open connections and a playing sound can survive the click. A link to a page whose data is still in memory can show it at once.\n\n**Disadvantages:** the first page usually needs more JavaScript. And your code must do what the browser does in an MPA: title, focus, scroll position, loading sign and errors.\n\nI take an SPA when people jump for hours between screens that share data. I take an MPA for pages that people find, read and leave. One site can have both."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>SPA or MPA says nothing about who makes the content</strong>\n\nWho makes the content of the first page is a second question. In **CSR**, client-side rendering, the server sends an almost empty document, and the browser makes the content. In **SSR**, server-side rendering, [the server makes it](/javascript/trivia/web-csr-vs-ssr). All four pairs exist:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Who handles the next click?",
+            "The first document is almost empty (CSR)",
+            "The first document has the content"
+          ],
+          "rows": [
+            [
+              "**Your code: SPA**",
+              "A React app made with Vite and a router",
+              "Next.js: the server sends the first page, then its `Link` takes over"
+            ],
+            [
+              "**The browser: MPA**",
+              "Vite with several HTML files: each page is a small React app of its own",
+              "A WordPress blog, or Astro with its default settings"
+            ]
+          ],
+          "caption": "One example for each pair.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one click, followed in both</strong>\n\nThe site of a forest hotel has a list of 24 tree houses, a page for each house and a booking form. We built it twice with the same React 19.3 components. In the SPA, React runs in the browser. In the MPA, it runs only on the server, and a few lines of plain JavaScript filter the list. The link is the same:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<a href=\"/houses/rowan\">Rowan</a>"
+        },
+        {
+          "type": "text",
+          "text": "For this click, the MPA needs nothing more. The SPA needs a router:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "document.addEventListener('click', (event) => {\n  const link = event.target.closest('a');\n  if (!link || !isPlainClick(event, link)) return; // leave it to the browser\n  event.preventDefault(); // the browser loads nothing\n  history.pushState(null, '', link.href); // the new address. This fires no popstate\n  showPage(true);\n});\n\nwindow.addEventListener('popstate', () => showPage(false)); // Back, Forward and # links\n\nasync function showPage(byClick) { // byClick is for the next part\n  const page = await load(location.pathname + location.search); // asks the server for JSON\n  root.render(<Page {...page} />); // React changes the same document\n}\n\nshowPage(false); // the first page"
+        },
+        {
+          "type": "text",
+          "text": "`isPlainClick` is false for a click with Ctrl, Cmd, Shift or Alt, for links with a `#` or a `target`, for downloads and other sites. `load` gets the data, and the code of the form when it is needed. It throws for a status such as 404 or 500.\n\nWe clicked on \"Rowan\", far down in the list, in Chromium 159, the base of Chrome:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "After the click",
+            "MPA: the browser",
+            "SPA: the short router"
+          ],
+          "rows": [
+            [
+              "Request",
+              "The new document, 1.1 KB",
+              "The data, 0.7 KB"
+            ],
+            [
+              "A variable, a playing sound, an open WebSocket",
+              "The new page starts without them",
+              "All three go on, as they live outside of the page component"
+            ],
+            [
+              "Title",
+              "The new one",
+              "Still the old one"
+            ],
+            [
+              "Scroll position",
+              "At the top",
+              "Not at the top. The new page is shorter, so we saw its end"
+            ],
+            [
+              "Focus: the next press of Tab goes to",
+              "The first link of the page",
+              "\"Book this house\", in the middle. Chromium goes on from where the old content was"
+            ],
+            [
+              "During the wait",
+              "The browser shows that it loads, with a Stop button",
+              "Nothing"
+            ],
+            [
+              "The server is down",
+              "The browser's error page. A reload tries again",
+              "The old page under the new address. The error is only in the console"
+            ],
+            [
+              "Back",
+              "The old page comes from memory, with its filter, scroll position and focus. No request",
+              "The list is asked for again. It is scrolled as before, but the filter is off"
+            ]
+          ],
+          "caption": "Real routers do some of this for you.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Why was Back so good in the MPA?** The browser can keep a page for some time, in the **back/forward cache** (bfcache). Even our variable was back, and so was a name in the form. Only the sound was paused, and the WebSocket was closed. Which pages stay out of this cache depends on the browser. In our test, it took both: `Cache-Control: no-store` and an open WebSocket.\n\n**Why was the filter off in the SPA?** It was the state of a component, and React drops it with the component. Keep what must survive in the address, in a store, or in a component around all pages. From one house to the next, the same component stays, and so does its state. In a version with photos, Owl was at photo 3, so Jay started at photo 3 too. `key={house.id}` repairs this."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hand-pointer'></i> <strong>What your code must do after the click</strong>\n\nThis `showPage` replaces the one above:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "let newest = 0;\n\nasync function showPage(byClick) {\n  const mine = ++newest;\n  let page;\n  try {\n    page = await load(location.pathname + location.search);\n  } catch {\n    page = failedPage; // with a title, an h1 and a button to try again\n  }\n  if (mine !== newest) return; // a later click has won, also over an error\n  flushSync(() => root.render(<Page {...page} />)); // from react-dom: now the page is in the DOM\n  document.title = `${page.title} | Forest hotel`;\n  if (!byClick) return; // after Back, the browser usually restores the position\n  const heading = document.querySelector('h1');\n  heading.tabIndex = -1; // it can take the focus, but Tab does not stop here\n  heading.focus({ preventScroll: true });\n  window.scrollTo(0, 0);\n}"
+        },
+        {
+          "type": "text",
+          "text": "Without `flushSync`, `querySelector` still found the old heading.\n\nA screen reader normally reads the heading aloud when it gets the focus. Else, it often says nothing after the click. After Back, focus the link that was clicked, as the MPA does. During the wait, show a bar above the old page.\n\nCheck which part [your router](/react/trivia/react-router-client-side-routing) does. React Router sets the scroll position only with a data router and `<ScrollRestoration />`, and leaves the focus to you."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>The bugs of an SPA</strong>\n\n- **Back lands at the top.** The browser tries to restore the scroll position. In Chromium this worked when the old page stayed during the wait. It failed when our router showed only \"Loading\", because that page had nothing to scroll. It is safer to keep the list in memory and draw it at once.\n- **The slower answer wins.** With the short router, we clicked on Owl, and then on Jay. Jay came first, and then Owl replaced it, under the address of Jay. The longer `showPage` drops old answers and old errors with `mine !== newest`. An `AbortController` can cancel the old request too, but it does not stop an `import()`.\n- **Old timers go on.** Each house page asked for the weather twice a second. After ten houses, the SPA sent 60 requests in 3 seconds, and the MPA 6. A new document ends or pauses old timers. In an SPA, each page has to stop its timers, listeners and connections, or memory grows too. In React, use cleanup functions.\n- **An old tab after a release.** A release often deletes the old script files. Then somebody clicks on \"Book this house\" in a tab from yesterday, and the `import()` of the form fails. Keep the old files for some days. And let the button on the error page load the address as a document, with `location.assign(url)`. The new HTML has the new file names, if the browser [asks for it again](/javascript/trivia/http-caching-basics) at each load. `location.reload()` is not enough for routers that change the address only after loading.\n- **404 for a real page, 200 for a wrong one.** A server that sends only files has none for `/houses/rowan`, so a reload there gives 404. Without SSR, it must send the HTML of the app for each address. Then a house that does not exist gets status 200: Google calls this a soft 404. Let the server check the address, or keep the error page out of the search with a `noindex` tag.\n- **Visits are missing in the statistics.** A script that counts at loading counted three pages in the MPA and one in the SPA. Count after each change of the page, with the new title."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>What we measured</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Page",
+            "MPA, content from the server",
+            "SPA with CSR"
+          ],
+          "rows": [
+            [
+              "1. The list. A short visit ends here",
+              "3 requests, 3.7 KB, seen after 0.39 s",
+              "5 requests, 75.6 KB, seen after 1.02 s"
+            ],
+            [
+              "2. One house",
+              "1 request, 1.1 KB, 0.24 s",
+              "1 request, 0.7 KB, 0.23 s"
+            ],
+            [
+              "3. Its booking form",
+              "1 request, 0.8 KB, 0.25 s",
+              "2 requests, 0.9 KB, 0.23 s"
+            ],
+            [
+              "All three",
+              "5.6 KB",
+              "77.2 KB"
+            ]
+          ],
+          "caption": "Medians (the middle values) of ten visits, Chromium 159 on Linux, like a slow phone: 1.6 Mbit/s, processor slowed down 4 times, 150 ms before each answer. The SPA is a repaired version of the short router. \"Seen\" is the time until the new heading. Sizes are compressed, without pictures.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **Who reads one page pays for React too.** 72 KB of the SPA are React and our code. Its first heading came 0.6 seconds later.\n- **New pages were not clearly faster in the SPA.** Both sites wait for the server.\n- **The SPA is fast with data that it already has.** On the same slow line, we went from a house to the list again. The MPA asked the server and needed 0.26 seconds. The SPA had kept the list and needed 0.05.\n- **The SPA does not save traffic here.** It loads 0.4 KB less for a house, but 72 KB more for the first page.\n- **The late first page comes from CSR, not from the SPA.** With SSR, people should see it about as early as in an MPA. We did not measure this. The number for it is [LCP](/javascript/trivia/web-core-web-vitals), the time until the largest part is painted."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock-rotate-left'></i> <strong>What has changed</strong>\n\n- **View transitions between documents.** An MPA can now fade from page to page, with one CSS rule in both pages: `@view-transition { navigation: auto; }`. It works in Chrome and Edge since version 126, in Safari since 18.2 and in Firefox since 162 (MDN, December 2026).\n- **Speculation rules.** A list in the page tells the browser which pages it may load ahead. Our MPA fetched a house while the mouse was on its link, so the click did not wait for the server. So far, this is mainly for Chrome and Edge.\n- **Frameworks that do both.** Next.js, and React Router with a server, send the first page as HTML and handle later clicks in the browser. An Astro site is an MPA until you add its router, `ClientRouter`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>How to choose</strong>\n\nHow long do people stay? What must survive a click? Do they come from a search?"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Product",
+            "Decision",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "An internal tool, used by 40 people all day",
+              "SPA",
+              "Hundreds of clicks a day, between screens that share the same data. Filters and half-finished work can stay in a store. Save the work in `sessionStorage` too, because a new document empties the store"
+            ],
+            [
+              "The help pages of a shop",
+              "MPA",
+              "People come from a search, read one page and leave. Title and Back work without any code, and the server sends a real 404"
+            ],
+            [
+              "A shop with a small account area",
+              "MPA for both",
+              "The shop pages need no framework in the browser. Orders and addresses are a few lists and forms. If the account grows into a tool, it can become an SPA under `/account`"
+            ]
+          ],
+          "caption": "Three products, three decisions.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n**\"An SPA is faster.\"** Without SSR, its first page usually comes later. Later clicks are clearly faster when the data is already there, or when the MPA would run a lot of script again.\n\n**\"An SPA is bad for SEO.\"** The click does not matter to a search engine. Google runs JavaScript, but not all crawlers do. So what counts is the HTML of each address, a real `<a href>` and the right status code.\n\n**\"An MPA loads everything again with each click.\"** In our test, a click loaded one document. The CSS and the script came from the cache, but the script ran again. There was no white screen: Chromium kept the old page until the new one had something to show.\n\n**\"An MPA cannot keep state.\"** It can, in the address, in a cookie, in `sessionStorage` or on the server. After a click, only what lives in memory is gone."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"How do you move from one to the other?\"** One area at a time, [not with a rewrite](/javascript/trivia/web-take-over-legacy-app). In an MPA, one area becomes an app with its own router. In an SPA, the router leaves the links to the new area to the browser.\n\n**\"When does an MPA stop being enough?\"** When something must go on during a click, such as a call, a player or an upload."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nAn SPA keeps the page alive between clicks. In return, your code has to do the work of the browser."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2027-01-01",
+    "publishedAt": "2027-01-01",
+    "seo": {
+      "title": "SPA vs MPA: Differences, Pros and Cons, and How to Choose",
+      "description": "Single-page vs multi-page application for interviews: one click followed in both, measured requests and bytes, the typical bugs of an SPA, and how to choose."
+    },
+    "incidentCard": {
+      "title": "The Voice in the Old Mill",
+      "scenario": "A mill is a museum now. Its site has 400 pages, and each one is a document. Most visitors come from a search and read one page. Twelve pages are the audio tour, one page for each room. One long recording leads through all twelve rooms. Today, it stops at each click on \"Next room\". It should go on without a gap. What do you change?",
+      "options": [
+        {
+          "id": "one-app-for-all-pages",
+          "label": "Rewrite the whole site as one React app with a router. After that, the recording goes on from page to page."
+        },
+        {
+          "id": "start-again-at-the-position",
+          "label": "Keep the documents. A script stores the position of the recording in `sessionStorage`, and the next page starts it again at the same place."
+        },
+        {
+          "id": "one-app-for-the-twelve-rooms",
+          "label": "Turn only the twelve rooms into an app with its own router. The player stays outside of the room that changes."
+        }
+      ],
+      "correctOptionId": "one-app-for-the-twelve-rooms",
+      "rereadPrompt": "Not quite. A new document always ends the sound, so a stored position still leaves a gap. One app for all 400 pages would work, but most visitors read one page and would load it for nothing. Reread Likely follow-ups."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can say who handles a click on a link, what follows from that, and which one fits a given product.",
+      "tests": [
+        "That SPA or MPA is about the next click, and CSR or SSR about who makes the content",
+        "What the browser does for an MPA and what your code has to do in an SPA: title, focus, scroll position, errors, status codes",
+        "How to choose by the length of a visit and by what must survive a click, also with both in one site"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-spa-vs-mpa.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-spa-vs-mpa.json",
+      "primaryKeyword": "spa vs mpa",
+      "searchIntent": "A frontend candidate is asked to compare a single-page application with a multi-page application, and wants to name the real difference, the advantages and disadvantages of an SPA, and a reason for a choice.",
+      "readerPromise": "You can say in half a minute who handles a click in an SPA and in an MPA, name what your code has to do in an SPA, and choose one for a given product with a reason.",
+      "uniqueAngle": "The same small site was built as an MPA and as an SPA. We followed one click in both, measured requests, bytes and times, and made the bugs of a short router happen.",
+      "factCheckedAt": "2027-01-01",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-low-frame-rate",
+    "title": "Low frame rate: how do you find out why a page stutters?",
+    "description": "Repeat the stutter with a CPU slowdown and record it in the Performance panel. Look at the longest frames, because an average hides them. Then find the part that takes the time: script, styles and layout, paint, layers or memory. Each part has its own cure. Change one thing and measure again. At 60 Hz, a new picture is due every 16.7 milliseconds.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "performance",
+      "rendering",
+      "devtools",
+      "browser",
+      "layout",
+      "animation",
+      "fundamentals"
+    ],
+    "importance": 5,
+    "companies": [
+      "salesforce"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n**The frame rate is the number of new pictures (frames) per second.** It is a first hint whether scrolling, dragging and animations look smooth. At 60 Hz, the screen is ready for a new picture every 16.7 ms, at 120 Hz every 8.3 ms.\n\n**It hides two things.** Three seconds with 55 pictures per second on average can contain a pause of a quarter of a second. And a list can scroll with 60 while the code of the page is far too slow.\n\n**So I look at the longest frames and find the part that eats the time.** I repeat the stutter with a CPU slowdown or on a real phone, and record it in the Performance panel. There I see whether script, layout, paint or something else takes the time.\n\n**I change one thing and measure again,** in the same way."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-film'></i> <strong>What has to happen for one picture</strong>\n\nWhen your code or a style changes the page, the main thread runs the code, works out styles and layout, and prepares the paint. Other threads fill the pixels. In the end, the **compositor**, a thread of its own, puts the finished layers together. A layer is a part of the page with its own picture.\n\n- **Not every change needs every step.** A new `left` needs layout, paint and compositor, a new `background-position` only paint and compositor. `transform` and `opacity` need only the compositor if the element has a layer of its own. Without one, they save only the layout.\n- **Too late means a gap.** At 60 Hz, one turn is 16.7 ms. One picture that needs 20 ms misses its turn, and the old one stays for two turns, 33 ms. This is a dropped frame. Visible stutter of this kind is called **jank**.\n- **Many late pictures do not halve the rate.** Chromium starts the next one at once. With 20 ms for each, our test page drew 48 per second, and not 30. So at 60 Hz, most stay for one turn and some for two.\n- **A page that stands still draws nothing.** So a low frame rate means something only while something moves."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-ol'></i> <strong>The way to the cause, in six steps</strong>\n\n1. **Reproduce it.** On which device, with how much data, after which action?\n2. **Record it.** Take the production build and a window without extensions. In the Performance panel of Chrome, click the gear at the top right and set CPU to \"4× slowdown\". Press Record, repeat the action, stop. This slows down only the main thread. For paint and layers, use a real phone.\n3. **Look at the longest frames.** In the line \"Frames\", look for wide boxes, also green ones. Red ones were dropped, yellow ones lack a part, white ones are idle. In the line \"Main\" below it, a red corner marks only tasks of more than 50 ms.\n4. **Name the part.** The tab \"Summary\" at the bottom adds up the time of the main thread by color. For the function, click a long task and open the tab \"Bottom-up\" next to it.\n5. **Change one thing,** the one that fits this part.\n6. **Measure again,** several times. If the number did not clearly move, take the change back."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Part",
+            "How you see it",
+            "What usually helps"
+          ],
+          "rows": [
+            [
+              "Script",
+              "Mostly yellow, \"Scripting\"",
+              "Do less, do it once, [split the work](/javascript/trivia/js-single-threaded), or move it to a [Web Worker](/javascript/trivia/js-web-workers-basics)"
+            ],
+            [
+              "Styles and layout",
+              "Mostly purple, \"Rendering\". On the left, \"Insights\" often lists \"Forced reflow\" (reflow means layout)",
+              "Read sizes first, write afterwards, touch fewer elements"
+            ],
+            [
+              "Paint",
+              "The line \"Thread pool\" is full, with a graphics card the line \"GPU\". Paint flashing shows green",
+              "Move finished layers, paint smaller areas, fewer large shadows and blurs"
+            ],
+            [
+              "Layers",
+              "\"Main\" has little to do, Paint flashing shows nothing, Layer borders shows many or large layers. \"GPU\" can be full here too",
+              "Fewer and smaller [layers](/css/trivia/css-hardware-acceleration)"
+            ],
+            [
+              "Memory",
+              "Many entries \"Minor GC\" or \"Major GC\" while something moves",
+              "Create fewer objects per frame, see [garbage collection](/javascript/trivia/js-garbage-collection-and-gc-pauses)"
+            ],
+            [
+              "Waiting for data",
+              "Even frames, but empty rows, and open requests in the Network panel",
+              "It only looks like stutter. Load earlier, or show a placeholder"
+            ]
+          ],
+          "caption": "What the recording shows, and what usually helps.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Recording 1: the same layout, again and again</strong>\n\nA sailing club shows the replay of a race with 400 boats. A slider changes the time, and the names of the first 150 (`boats` in the code) move over the map. Each label has `position: absolute` and `white-space: nowrap`, and starts at its boat. Where it does not fit, it moves to the left side of the boat:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "time.addEventListener('input', showBoats);\n\nfunction showBoats() {\n  for (const boat of boats) {\n    const { x, y } = positionAt(boat, time.value);\n    boat.label.style.top = `${y}px`;\n    boat.label.style.left = `${x}px`;\n    if (x + boat.label.offsetWidth > map.clientWidth) {\n      boat.label.style.left = `${x - boat.label.offsetWidth}px`;\n    }\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The labels moved only 11 times per second.\n\n**Which tool showed it?** The Summary was mostly purple, and \"Insights\" listed \"Forced reflow\". The code moves a label and then asks for `offsetWidth`. To answer, the browser has to do the layout at once. This is a **forced layout**. Many in a row are called **layout thrashing**. Each picture needed about 150 layouts, one for each label.\n\n**The cure:** on one line, a name keeps its width. So we measure once, before anything moves:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "let mapWidth;\nfunction measure() {\n  mapWidth = map.clientWidth;\n  for (const boat of boats) boat.labelWidth = boat.label.offsetWidth;\n}\nmeasure();\n\ntime.addEventListener('input', showBoats);\n\nfunction showBoats() {\n  for (const boat of boats) {\n    const { x, y } = positionAt(boat, time.value);\n    const fits = x + boat.labelWidth <= mapWidth;\n    boat.label.style.top = `${y}px`;\n    boat.label.style.left = `${fits ? x : x - boat.labelWidth}px`;\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "Now each picture needs one layout. Call `measure()` again when a web font arrives or the map changes its size. With `transform` instead of `left` and `top`, the labels need no layout at all."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-paintbrush'></i> <strong>Recording 2: a large drawing, painted for every picture</strong>\n\nBehind the boats, the wind drifts over the map. `wind.svg` has 3,000 small arrows, is 1,200 pixels wide and repeats:"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": ".wind {\n  position: absolute;\n  inset: 0;\n  background: url(wind.svg);\n  animation: drift 20s linear infinite;\n}\n@keyframes drift {\n  to { background-position-x: 1200px; }\n}"
+        },
+        {
+          "type": "text",
+          "text": "Without a graphics card, the wind moved only 27 times per second, and no JavaScript was running.\n\n**Which tool showed it?** The line \"Thread pool\" was full: these threads fill the pixels. The Summary was mostly empty, because it counts only the main thread. Its largest part was green, \"Painting\". With **Paint flashing**, the whole map was green all the time. For each new `background-position`, the browser draws the arrows again.\n\n**The cure:** paint once, then move the finished layer. An animation of `transform` gets a layer of its own. The element is now one drawing wider than the map, and the map has `overflow: hidden`:"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": ".wind {\n  position: absolute;\n  inset: 0 0 0 -1200px;\n  background: url(wind.svg);\n  animation: drift 20s linear infinite;\n}\n@keyframes drift {\n  to { transform: translateX(1200px); }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The price is memory for a layer of 2,400 × 640 pixels."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrows-up-down'></i> <strong>Recording 3: a long loop behind each scroll event</strong>\n\nBelow the map is a logbook. One pixel of it is one second of the race. While you scroll, a text beside it shows how far all 400 boats have sailed. `legs` has 431,600 entries, one for each boat and every ten seconds, in the order of time:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "log.addEventListener('scroll', showDistance);\n\nfunction showDistance() {\n  const second = log.scrollTop;\n  let km = 0;\n  for (const leg of legs) {\n    if (leg.second > second) break;\n    km += distance(leg.from, leg.to);\n  }\n  info.textContent = `${Math.round(km)} km`;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The text changed only 11 times per second. But the frame counter of Chrome said 60.\n\n**Why?** The compositor scrolls the logbook without waiting for the loop. Only the text and every click have to wait. But with a `wheel`, `touchstart` or `touchmove` listener on the list, without `passive: true`, the compositor waits too. And scrolling with the keyboard goes through the main thread first.\n\n**Which tool showed it?** The line \"Main\" was full and yellow. The line \"Frames\" had only 35 boxes in three seconds, all green, but wide. Pictures that only scroll the list were not in it. In \"Bottom-up\", `distance` took 90 percent of a long task, called by `showDistance`.\n\n**The cure:** add up once, then only look up:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const kmUntil = { 0: 0 };\nlet sum = 0;\nfor (const leg of legs) {\n  sum += distance(leg.from, leg.to);\n  kmUntil[leg.second] = sum;\n}\n\nlog.addEventListener('scroll', showDistance);\n\nfunction showDistance() {\n  const second = Math.max(0, Math.floor(log.scrollTop / 10) * 10);\n  info.textContent = `${Math.round(kmUntil[second])} km`;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The text is the same as before. `Math.max` is for Safari: while a list bounces at the top, `scrollTop` is negative, and the text would be \"NaN km\". With the slowdown, the sums take 211 ms, once, while the page loads."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Before and after</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Recording",
+            "Changes per second",
+            "Longest time between two changes",
+            "Pictures per second"
+          ],
+          "rows": [
+            [
+              "1, before",
+              "11",
+              "106 ms",
+              "11"
+            ],
+            [
+              "1, after",
+              "60",
+              "About 20 ms",
+              "60"
+            ],
+            [
+              "2, before",
+              "27",
+              "43 ms",
+              "27"
+            ],
+            [
+              "2, after",
+              "60",
+              "About 20 ms",
+              "60"
+            ],
+            [
+              "3, before",
+              "11",
+              "169 ms",
+              "60"
+            ],
+            [
+              "3, after",
+              "60",
+              "About 20 ms",
+              "60"
+            ]
+          ],
+          "caption": "Medians (the middle values) of four recordings in Chromium 159, two seconds each, with the main thread slowed down 4 times. The computer has no graphics card.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Without the slowdown,** we counted 30 changes per second in recording 1 and 36 in recording 3. So a fast computer hides part of the fault. Recording 2 stayed at 26, because the slowdown never reached the threads that fill the pixels."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-screwdriver-wrench'></i> <strong>Which tool answers which question?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Tool",
+            "What it shows",
+            "What it does not show"
+          ],
+          "rows": [
+            [
+              "Frame rendering stats",
+              "Pictures per second, live. Blue lines are complete frames, yellow ones lack a part, red ones were dropped",
+              "The cause. In recording 3, it said 60 although the main thread was busy"
+            ],
+            [
+              "Paint flashing",
+              "Green where the page is painted again",
+              "How long the paint takes"
+            ],
+            [
+              "Layer borders",
+              "Orange edges around layers",
+              "Whether a layer is worth its memory"
+            ],
+            [
+              "A counter in [requestAnimationFrame](/javascript/trivia/js-request-animation-frame)",
+              "How often the main thread got its turn, in every browser",
+              "New pictures. It counted 60 per second on a page that stood still"
+            ],
+            [
+              "`long-animation-frame`",
+              "Long frames of real visitors, often with the function that the browser called",
+              "Frames up to 50 ms, and the work of other threads"
+            ]
+          ],
+          "caption": "The first three are switches in the Rendering tab of Chrome DevTools: the three dots, More tools, Rendering.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-users'></i> <strong>Long frames of real visitors</strong>"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "new PerformanceObserver((list) => {\n  for (const frame of list.getEntries()) {\n    console.log(`Long frame: ${Math.round(frame.duration)} ms`);\n    for (const script of frame.scripts) {\n      const { invoker, sourceFunctionName, duration, forcedStyleAndLayoutDuration } = script;\n      console.log(`- ${invoker}, ${sourceFunctionName}: ${Math.round(duration)} ms,`,\n        `forced layout ${Math.round(forcedStyleAndLayoutDuration)} ms`);\n    }\n  }\n}).observe({ type: 'long-animation-frame', buffered: true });"
+        },
+        {
+          "type": "text",
+          "text": "Recordings 1 and 3 gave such lines:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Long frame: 80 ms\n- INPUT#time.oninput, showBoats: 76 ms, forced layout 73 ms\n\nLong frame: 148 ms\n- DIV#log.onscroll, showDistance: 147 ms, forced layout 0 ms"
+        },
+        {
+          "type": "text",
+          "text": "- **Chrome and Edge have it since version 123.** Firefox and Safari do not (MDN, January 2027).\n- **Only frames longer than 50 ms are reported.** With 40 ms of script for each picture, our test page drew about 25 per second and gave not one line.\n- **To get the lines to your server,** collect them and call `navigator.sendBeacon()` when the page becomes hidden. A production build has short names, so send `sourceURL` and `sourceCharPosition`.\n\n**Can you take the INP instead?** No. The [INP](/javascript/trivia/web-core-web-vitals) is about the time from an input (click, tap, key) to the next picture. Scrolling and animations do not count, and a drag counts only with its press and its release. In recording 1, both were answered within 120 ms. That is a good INP (up to 200 ms) at 11 pictures per second. But it notices an input that waits. In recording 3, a key took up to 368 ms, because three loops ran before its answer was visible."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-ban'></i> <strong>What does not help against a long loop</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Change",
+            "Changes of the text per second",
+            "Long frames"
+          ],
+          "rows": [
+            [
+              "None",
+              "11",
+              "About 20"
+            ],
+            [
+              "`will-change: transform` on all elements",
+              "11",
+              "About 20"
+            ],
+            [
+              "The loop runs in `requestAnimationFrame`",
+              "11",
+              "About 20"
+            ],
+            [
+              "The loop runs at most every 200 ms",
+              "5",
+              "9"
+            ],
+            [
+              "Sums worked out once",
+              "60",
+              "None"
+            ]
+          ],
+          "caption": "Recording 3 again, with the usual first ideas. Medians of four recordings, long frames (over 50 ms) in two seconds.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **`will-change` prepares a layer** for something that will move. It does not make a loop shorter, and layers have a price: with 30 large moving ones, a test page drew only 10 pictures per second (no graphics card).\n- **`requestAnimationFrame` chooses the moment, not the length.** The `scroll` event comes at most once per turn.\n- **Throttling makes the long frames rarer, but they stay long.** Take it last, when the work cannot get smaller."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Trusting the average.** Ask for the longest frame, and for the action during it.\n- **Curing before recording.** The cure for paint does nothing for a long loop."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"It is smooth at 60 Hz, but it stutters at 120 Hz. Why?\"** There are only 8.3 ms for each picture, and in Chrome, `requestAnimationFrame` calls your code twice as often.\n\n**\"The list scrolls smoothly, but parts of it stay empty for a moment. Why?\"** The compositor is ahead of the other threads, or the data is still on its way. Make the work for each row smaller. If the list draws [only the rows in view](/react/coding/react-virtualized-list-recycling), let it draw more of them ahead."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nLook at the longest frame, name the part that takes the time, change one thing, and measure again."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2027-01-01",
+    "publishedAt": "2027-01-01",
+    "seo": {
+      "title": "Low Frame Rate on a Web Page: How to Find the Cause",
+      "description": "A page stutters. See how to find the cause in the Performance panel, with three recorded examples: forced layout, paint in every frame, a slow scroll handler."
+    },
+    "incidentCard": {
+      "title": "The Calendar of the Choir",
+      "scenario": "A choir shows its year as a strip of 365 days. On phones, it stutters while you drag it. In a recording of three seconds, you see 325 ms Scripting, 2,467 ms Rendering and 9 ms Painting. For each day, the drag handler sets a new `left`. Then it asks the same day for `getBoundingClientRect()`, to color it if it is visible. What do you change first?",
+      "options": [
+        {
+          "id": "layer-for-each-day",
+          "label": "Give each day `will-change: transform`. Then it has a layer of its own, and a move costs almost nothing."
+        },
+        {
+          "id": "visible-days-from-the-offset",
+          "label": "Work out from the drag distance which days are visible. Then the loop only writes."
+        },
+        {
+          "id": "loop-in-animation-frame",
+          "label": "Run the loop in `requestAnimationFrame`. Then it runs once for each picture, and the browser can put the layouts together."
+        }
+      ],
+      "correctOptionId": "visible-days-from-the-offset",
+      "rereadPrompt": "Not quite. The time goes into Rendering, because each `getBoundingClientRect()` after a change forces a new layout. A layer does not prevent this. In `requestAnimationFrame`, the loop still changes and asks 365 times for each picture. Stronger than all three is one `transform` for the whole strip. In our test, the main thread then had about 40 percent less to do than with the best of them. Reread Recording 1."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you look for the cause of a stutter with a recording before you change code, and whether you know which cure fits which part.",
+      "tests": [
+        "What a frame rate says, what an average hides, and why the longest frame counts",
+        "How a recording separates script, layout and paint, and which function or style is behind it",
+        "Why will-change, requestAnimationFrame and throttling do not repair slow code by themselves"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-low-frame-rate.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-low-frame-rate.json",
+      "primaryKeyword": "low frame rate",
+      "searchIntent": "A frontend candidate is asked what the frame rate says about a page, or what to do when a page runs at a low frame rate, and wants to name the steps, the tools and the usual causes.",
+      "readerPromise": "You can say in half a minute what the frame rate tells you and what it hides, find the part that eats the time in a recording, and choose the cure that fits it.",
+      "uniqueAngle": "Three stuttering parts of one page, each recorded before and after its cure in Chromium 159. In one of them, the frame counter says 60 while the page lags.",
+      "factCheckedAt": "2027-01-01",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="zmb-pinch-title zmb-pinch-desc">
+  <title id="zmb-pinch-title">One even pinch on a weak line: which tiles fill the screen</title>
+  <desc id="zmb-pinch-desc">Six phone screens, one after the other. Zoom 10: at zoom 10.1 the screen shows four tiles of zoom 9, and 10/546/361 and 10/546/362 are on the line. Zoom 11: at zoom 11.1 the screen shows two tiles of zoom 9, and 10/546/361 and 10/546/362 are on the line. Fingers up, after 0.7 seconds: at zoom 12.1 the screen shows one tile of zoom 9, and 10/546/361 and 10/546/362 are on the line. Both are here: at zoom 12.1 the screen shows one tile of zoom 10, and 12/2185/1447 and 12/2184/1447 are on the line. Two of zoom 12: at zoom 12.1 the screen shows one tile of zoom 10 and two tiles of zoom 12, and 12/2185/1446 and 12/2184/1446 are on the line. All four here, after 2.4 seconds: at zoom 12.1 the screen shows four tiles of zoom 12, and nothing is on the line. Larch Hut stays at the same point of the screen in all six.</desc>
+  <defs>
+    <clipPath id="zmb-p0"><rect x="28" y="124" width="118" height="212" rx="10"/></clipPath>
+    <clipPath id="zmb-p1"><rect x="183" y="124" width="118" height="212" rx="10"/></clipPath>
+    <clipPath id="zmb-p2"><rect x="338" y="124" width="118" height="212" rx="10"/></clipPath>
+    <clipPath id="zmb-p3"><rect x="493" y="124" width="118" height="212" rx="10"/></clipPath>
+    <clipPath id="zmb-p4"><rect x="648" y="124" width="118" height="212" rx="10"/></clipPath>
+    <clipPath id="zmb-p5"><rect x="803" y="124" width="118" height="212" rx="10"/></clipPath>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="46" font-size="24" font-weight="700" fill="#172033">One even pinch on a weak line</text>
+    <text x="28" y="82" font-size="18" font-weight="700" fill="#172033">Zoom 10</text>
+    <text x="28" y="364" font-size="16" font-weight="700" fill="#172033">zoom 10.1</text>
+    <text x="28" y="392" font-size="16" fill="#46536b">on the line:</text>
+    <text x="28" y="416" font-size="16" font-weight="700" fill="#a3370a">10/546/361</text>
+    <text x="28" y="438" font-size="16" font-weight="700" fill="#a3370a">10/546/362</text>
+    <text x="183" y="82" font-size="18" font-weight="700" fill="#172033">Zoom 11</text>
+    <text x="183" y="364" font-size="16" font-weight="700" fill="#172033">zoom 11.1</text>
+    <text x="183" y="392" font-size="16" fill="#46536b">on the line:</text>
+    <text x="183" y="416" font-size="16" font-weight="700" fill="#a3370a">10/546/361</text>
+    <text x="183" y="438" font-size="16" font-weight="700" fill="#a3370a">10/546/362</text>
+    <text x="338" y="82" font-size="18" font-weight="700" fill="#172033">Fingers up</text>
+    <text x="338" y="106" font-size="16" fill="#46536b">after 0.7 seconds</text>
+    <text x="338" y="364" font-size="16" font-weight="700" fill="#172033">zoom 12.1</text>
+    <text x="338" y="392" font-size="16" fill="#46536b">on the line:</text>
+    <text x="338" y="416" font-size="16" font-weight="700" fill="#a3370a">10/546/361</text>
+    <text x="338" y="438" font-size="16" font-weight="700" fill="#a3370a">10/546/362</text>
+    <text x="493" y="82" font-size="18" font-weight="700" fill="#172033">Both are here</text>
+    <text x="493" y="364" font-size="16" font-weight="700" fill="#172033">zoom 12.1</text>
+    <text x="493" y="392" font-size="16" fill="#46536b">on the line:</text>
+    <text x="493" y="416" font-size="16" font-weight="700" fill="#a3370a">12/2185/1447</text>
+    <text x="493" y="438" font-size="16" font-weight="700" fill="#a3370a">12/2184/1447</text>
+    <text x="648" y="82" font-size="18" font-weight="700" fill="#172033">Two of zoom 12</text>
+    <text x="648" y="364" font-size="16" font-weight="700" fill="#172033">zoom 12.1</text>
+    <text x="648" y="392" font-size="16" fill="#46536b">on the line:</text>
+    <text x="648" y="416" font-size="16" font-weight="700" fill="#a3370a">12/2185/1446</text>
+    <text x="648" y="438" font-size="16" font-weight="700" fill="#a3370a">12/2184/1446</text>
+    <text x="803" y="82" font-size="18" font-weight="700" fill="#172033">All four here</text>
+    <text x="803" y="106" font-size="16" fill="#46536b">after 2.4 seconds</text>
+    <text x="803" y="364" font-size="16" font-weight="700" fill="#172033">zoom 12.1</text>
+    <text x="803" y="392" font-size="16" fill="#46536b">on the line:</text>
+    <text x="803" y="416" font-size="16" font-weight="700" fill="#a3370a">nothing</text>
+    <rect x="28" y="474" width="904" height="46" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="1.5"/>
+    <rect x="42" y="488" width="18" height="18" rx="4" fill="#dfe5ef" stroke="#46536b" stroke-width="2"/>
+    <text x="68" y="503" font-size="16" fill="#172033">a tile of zoom 9</text>
+    <rect x="212" y="488" width="18" height="18" rx="4" fill="#f3eefb" stroke="#6b41b0" stroke-width="2"/>
+    <text x="238" y="503" font-size="16" fill="#172033">of zoom 10</text>
+    <rect x="344" y="488" width="18" height="18" rx="4" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="370" y="503" font-size="16" fill="#172033">of zoom 12</text>
+    <circle cx="502" cy="497" r="5" fill="#c2410c"/>
+    <text x="515" y="503" font-size="16" fill="#172033">Larch Hut, always at the same point</text>
+    <circle cx="820" cy="497" r="8" fill="none" stroke="#315ee8" stroke-width="2.5"/>
+    <text x="836" y="503" font-size="16" fill="#172033">a finger</text>
+  </g>
+  <g clip-path="url(#zmb-p0)">
+    <rect x="43.4" y="-86" width="338.7" height="338.7" fill="#dfe5ef" stroke="#46536b" stroke-width="1.5"/>
+    <rect x="43.4" y="252.7" width="338.7" height="338.7" fill="#dfe5ef" stroke="#46536b" stroke-width="1.5"/>
+    <rect x="-295.3" y="-86" width="338.7" height="338.7" fill="#dfe5ef" stroke="#46536b" stroke-width="1.5"/>
+    <rect x="-295.3" y="252.7" width="338.7" height="338.7" fill="#dfe5ef" stroke="#46536b" stroke-width="1.5"/>
+  </g>
+  <rect x="28" y="124" width="118" height="212" rx="10" fill="none" stroke="#172033" stroke-width="2.5"/>
+  <g font-family="Arial, sans-serif">
+    <text x="94.7" y="194.3" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">9</text>
+    <text x="94.7" y="300.3" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">9</text>
+    <text x="35.7" y="194.3" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">9</text>
+    <text x="35.7" y="300.3" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">9</text>
+  </g>
+  <circle cx="90" cy="223.8" r="5" fill="#c2410c"/>
+  <circle cx="90" cy="210.5" r="9" fill="none" stroke="#315ee8" stroke-width="2.5"/>
+  <circle cx="90" cy="237.1" r="9" fill="none" stroke="#315ee8" stroke-width="2.5"/>
+  <g clip-path="url(#zmb-p1)">
+    <rect x="152.6" y="-389.8" width="670.7" height="670.7" fill="#dfe5ef" stroke="#46536b" stroke-width="1.5"/>
+    <rect x="152.6" y="280.9" width="670.7" height="670.7" fill="#dfe5ef" stroke="#46536b" stroke-width="1.5"/>
+  </g>
+  <rect x="183" y="124" width="118" height="212" rx="10" fill="none" stroke="#172033" stroke-width="2.5"/>
+  <g font-family="Arial, sans-serif">
+    <text x="277" y="208.5" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">9</text>
+    <text x="242" y="314.5" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">9</text>
+  </g>
+  <circle cx="245" cy="223.8" r="5" fill="#c2410c"/>
+  <circle cx="245" cy="197.5" r="9" fill="none" stroke="#315ee8" stroke-width="2.5"/>
+  <circle cx="245" cy="250.2" r="9" fill="none" stroke="#315ee8" stroke-width="2.5"/>
+  <g clip-path="url(#zmb-p2)">
+    <rect x="217" y="-991.3" width="1328.3" height="1328.3" fill="#dfe5ef" stroke="#46536b" stroke-width="1.5"/>
+  </g>
+  <rect x="338" y="124" width="118" height="212" rx="10" fill="none" stroke="#172033" stroke-width="2.5"/>
+  <g font-family="Arial, sans-serif">
+    <text x="432" y="236" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">9</text>
+  </g>
+  <circle cx="400" cy="223.8" r="5" fill="#c2410c"/>
+  <circle cx="400" cy="171.7" r="9" fill="none" stroke="#315ee8" stroke-width="2.5"/>
+  <circle cx="400" cy="276" r="9" fill="none" stroke="#315ee8" stroke-width="2.5"/>
+  <g clip-path="url(#zmb-p3)">
+    <rect x="372" y="-327.2" width="664.1" height="664.1" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+  </g>
+  <rect x="493" y="124" width="118" height="212" rx="10" fill="none" stroke="#172033" stroke-width="2.5"/>
+  <g font-family="Arial, sans-serif">
+    <text x="587" y="236" font-size="17" font-weight="700" fill="#6b41b0" text-anchor="middle">10</text>
+  </g>
+  <circle cx="555" cy="223.8" r="5" fill="#c2410c"/>
+  <g clip-path="url(#zmb-p4)">
+    <rect x="527" y="-327.2" width="664.1" height="664.1" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <rect x="693.1" y="170.9" width="166" height="166" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <rect x="527" y="170.9" width="166" height="166" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+  </g>
+  <rect x="648" y="124" width="118" height="212" rx="10" fill="none" stroke="#172033" stroke-width="2.5"/>
+  <g font-family="Arial, sans-serif">
+    <text x="707" y="153.4" font-size="17" font-weight="700" fill="#6b41b0" text-anchor="middle">10</text>
+    <text x="729.5" y="259.4" font-size="17" font-weight="700" fill="#1f7a4a" text-anchor="middle">12</text>
+    <text x="670.5" y="259.4" font-size="17" font-weight="700" fill="#1f7a4a" text-anchor="middle">12</text>
+  </g>
+  <circle cx="710" cy="223.8" r="5" fill="#c2410c"/>
+  <g clip-path="url(#zmb-p5)">
+    <rect x="848.1" y="170.9" width="166" height="166" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <rect x="682" y="170.9" width="166" height="166" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <rect x="848.1" y="4.8" width="166" height="166" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+    <rect x="682" y="4.8" width="166" height="166" fill="#eaf6ef" stroke="#1f7a4a" stroke-width="1.5"/>
+  </g>
+  <rect x="803" y="124" width="118" height="212" rx="10" fill="none" stroke="#172033" stroke-width="2.5"/>
+  <g font-family="Arial, sans-serif">
+    <text x="884.5" y="259.4" font-size="17" font-weight="700" fill="#1f7a4a" text-anchor="middle">12</text>
+    <text x="825.5" y="259.4" font-size="17" font-weight="700" fill="#1f7a4a" text-anchor="middle">12</text>
+    <text x="884.5" y="153.4" font-size="17" font-weight="700" fill="#1f7a4a" text-anchor="middle">12</text>
+    <text x="825.5" y="153.4" font-size="17" font-weight="700" fill="#1f7a4a" text-anchor="middle">12</text>
+  </g>
+  <circle cx="865" cy="223.8" r="5" fill="#c2410c"/>
+</svg>

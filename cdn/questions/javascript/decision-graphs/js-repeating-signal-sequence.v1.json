@@ -1,0 +1,139 @@
+{
+  "questionId": "js-repeating-signal-sequence",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Waits until ms milliseconds are over or until the signal is aborted. Its timer never stays behind.\nfunction sleep(ms, signal) {\n  return new Promise((resolve) => {\n    if (signal.aborted) {\n      resolve();\n      return;\n    }\n    const wake = () => {\n      clearTimeout(timer);\n      signal.removeEventListener('abort', wake);\n      resolve();\n    };\n    const timer = setTimeout(wake, ms);\n    signal.addEventListener('abort', wake);\n  });\n}\n\nfunction createLampLoop(steps, show) {\n  let running = null; // the AbortController of the run that goes on now\n  let promise; // the promise of this run\n\n  async function play(controller, rounds) {\n    try {\n      let planned = performance.now();\n      for (let round = 1; round <= rounds; round += 1) {\n        for (const { name, ms } of steps) {\n          show(name, round);\n          planned += ms;\n          await sleep(planned - performance.now(), controller.signal);\n          if (controller.signal.aborted) {\n            return 'stopped';\n          }\n        }\n      }\n      return 'done';\n    } finally {\n      // After stop, the next run may have begun already. Its state must stay.\n      if (running === controller) {\n        running = null;\n      }\n    }\n  }\n\n  return {\n    start(rounds = Infinity) {\n      if (!running) {\n        running = new AbortController();\n        promise = play(running, rounds);\n      }\n      return promise;\n    },\n    stop() {\n      if (running) {\n        running.abort();\n        running = null;\n      }\n    },\n  };\n}\n\nexport default createLampLoop;\n",
+      "nodes": [
+        {
+          "id": "d1-the-wait-can-end-early",
+          "title": "Let the wait end early",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "signal.addEventListener('abort', wake);"
+          },
+          "why": "stop has to work in the middle of a step. The same function wakes the loop up when the time is over and when somebody stops it.",
+          "alternative": "Promise.race between a normal sleep and a promise that stop resolves.",
+          "tradeoff": "The race ends at once too, but the timer of the sleep stays behind. You have to clear it yourself."
+        },
+        {
+          "id": "d2-resolve-and-do-not-reject",
+          "title": "Resolve when the run is stopped",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "return 'stopped';"
+          },
+          "why": "Somebody wanted the stop, so it is a normal end. Only an error of show rejects the promise.",
+          "alternative": "Reject with an AbortError, as fetch does.",
+          "tradeoff": "Callers know this form from fetch, but everybody who starts the lamp then needs a catch for a normal stop."
+        },
+        {
+          "id": "d3-plan-in-place-of-a-length",
+          "title": "Wait until a moment",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "await sleep(planned - performance.now(), controller.signal);"
+          },
+          "why": "Each late timer makes only its own step late. The next wait is shorter, and the loop is back on the plan. A browser cuts off the fraction of the delay, so a step can come a part of a millisecond early.",
+          "alternative": "await sleep(ms)",
+          "tradeoff": "It is shorter to read. With 5 ms of delay in each step, a loop with a step every second is about 18 seconds late after an hour."
+        },
+        {
+          "id": "d4-only-its-own-state",
+          "title": "Set back only your own state",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "if (running === controller) {"
+          },
+          "why": "After stop and a quick start, the old run ends when the new one has begun already. Without this question, it would delete the controller of the new run.",
+          "alternative": "Count the runs, and compare the number of this run with the newest number.",
+          "tradeoff": "It works as well, and it is one more variable."
+        },
+        {
+          "id": "d5-one-controller-for-each-run",
+          "title": "Make a new controller for each run",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "running = new AbortController();"
+          },
+          "why": "An aborted signal stays aborted. So a controller is good for one run only.",
+          "alternative": "One flag for the whole loop.",
+          "tradeoff": "The next start has to set the flag back, and the old loop can then think that it may go on."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function createLampLoop(steps, show) {\n  let current = null; // the run that goes on now\n\n  // Every run ends here: its timer goes away, and start can begin the next run.\n  function end(run) {\n    clearTimeout(run.timer);\n    current = null;\n  }\n\n  function nextStep(run) {\n    if (run.count === run.rounds * steps.length) {\n      end(run);\n      run.resolve('done');\n      return;\n    }\n\n    const step = steps[run.count % steps.length];\n    const round = Math.floor(run.count / steps.length) + 1;\n    try {\n      show(step.name, round);\n    } catch (error) {\n      end(run);\n      run.reject(error);\n      return;\n    }\n    if (current !== run) {\n      return; // show has called stop\n    }\n\n    run.count += 1;\n    run.planned += step.ms;\n    run.timer = setTimeout(() => nextStep(run), run.planned - performance.now());\n  }\n\n  return {\n    start(rounds = Infinity) {\n      if (current) {\n        return current.promise;\n      }\n      let resolve;\n      let reject;\n      const promise = new Promise((onEnd, onError) => {\n        resolve = onEnd;\n        reject = onError;\n      });\n      const run = { rounds, count: 0, planned: performance.now(), timer: undefined, promise, resolve, reject };\n      current = run;\n      nextStep(run);\n      return promise;\n    },\n    stop() {\n      if (current) {\n        const run = current;\n        end(run);\n        run.resolve('stopped');\n      }\n    },\n  };\n}\n\nexport default createLampLoop;\n",
+      "nodes": [
+        {
+          "id": "d1-one-way-out",
+          "title": "End every run in one place",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "function end(run) {"
+          },
+          "why": "The last round, stop and an error all have to clear the timer and forget the run. One function cannot forget one of these in one of the three cases.",
+          "alternative": "Write the two lines in each of the three places.",
+          "tradeoff": "There is no jump to another function, but the three places can become different later."
+        },
+        {
+          "id": "d2-count-all-steps",
+          "title": "Count the steps, not the rounds",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const step = steps[run.count % steps.length];"
+          },
+          "why": "One number gives the place in the list, the round and the end of the run.",
+          "alternative": "Two counters, one for the place and one for the round.",
+          "tradeoff": "Each one is easier to read, but you have to set the first one back at the end of each round."
+        },
+        {
+          "id": "d3-catch-the-error",
+          "title": "Catch the error of show",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "} catch (error) {"
+          },
+          "why": "Later steps run from a timer, so no caller can catch the error. In the first step, it would come out of start. The promise is the right way for both.",
+          "alternative": "Let the error go to the global error event.",
+          "tradeoff": "It is shorter, and the console shows the error. But the promise never ends."
+        },
+        {
+          "id": "d4-ask-after-show",
+          "title": "Ask again after show",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (current !== run) {"
+          },
+          "why": "show is code of somebody else. It can call stop, and then no new timer may begin.",
+          "alternative": "Set the timer first and call show after it.",
+          "tradeoff": "stop then finds the timer and clears it. But when show throws, the timer waits already, and you must not forget it."
+        },
+        {
+          "id": "d5-time-from-the-plan",
+          "title": "Take the time from the plan",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "run.timer = setTimeout(() => nextStep(run), run.planned - performance.now());"
+          },
+          "why": "The timer gets the rest of the time until the planned moment. The time that show used is then already taken off.",
+          "alternative": "setTimeout(nextStep, step.ms)",
+          "tradeoff": "The delays of all steps add up, and two lamps that began together are soon different."
+        }
+      ]
+    }
+  }
+}

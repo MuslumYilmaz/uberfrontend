@@ -1,0 +1,52 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "Ask for little, and have a stand-in",
+      "editorialRole": "canonical-model",
+      "text": "After each change of the view the page lists the wanted tiles: zoom 9 in sight, then the screen from the middle, then the rest of zoom 9. Requests come from this list, never from an event, and on this line only two run. That limit does the work: with it the pinch below needs six requests instead of at least ten, and the middle is sharp sooner. A new view stops only requests above zoom 9 that have no byte yet: those whose land has left the screen, or whose level is now too fine. For a missing tile the nearest coarser one is cut and drawn larger; finer ones lie on top. The four tiles of zoom 9 cover the park and always stay. Once they are here, every gap in the park has a stand-in. A reply or an error counts only if its request is still noted for the tile. It stays noted until the tile is unpacked."
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/zoomable-map-in-the-browser/view-to-layers.svg",
+      "alt": "Fingers and keys change one view, and each frame draws two layers.",
+      "caption": "One view, one frame, two layers.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Hand, view, layers."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: one even pinch from zoom 9 to 12",
+      "steps": [
+        {
+          "title": "Two fingers at zoom 9.8",
+          "text": "Nadia stands on a ridge, on the weak line. Her map shows four tiles of zoom 9, drawn 1.74 times as large. Larch Hut lies between two fingers, 70 pixels apart."
+        },
+        {
+          "title": "Zoom 10: two requests",
+          "text": "It needs four tiles. The page asks for 10/546/361 and 10/546/362, and no more may start. Zoom 9 stands in."
+        },
+        {
+          "title": "Zoom 11: none",
+          "text": "Both tiles are still on their way."
+        },
+        {
+          "title": "Zoom 12.1: fingers up after 0.7 seconds",
+          "text": "Now 345 pixels lie between the fingers, 4.9 times as many: 2.3 levels. The land of 10/546/362 has left the screen, but most of it is here, so it goes on."
+        },
+        {
+          "title": "Both tiles are here",
+          "text": "The whole screen lies inside 10/546/361, so more paths appear. The page asks for 12/2185/1447, in the middle, and its left neighbour."
+        },
+        {
+          "title": "The last tile of zoom 12, after 2.4 seconds, unpacking not counted",
+          "text": "The status line says: Zoom 12, 390 places."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "questionId": "react-vanilla-accordion",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Counts all parts, so that no id is there twice.\nlet partNumber = 0;\n\nconst isOpen = (part) => part.querySelector('.question').getAttribute('aria-expanded') === 'true';\n\n/** The first question and the first answer in a part are always its own. The ones of an accordion inside come later. */\nfunction setOpen(part, open) {\n  part.querySelector('.question').setAttribute('aria-expanded', String(open));\n  part.querySelector('.answer').hidden = !open;\n}\n\n/** Only the parts of this accordion, and not those of an accordion in one of its answers. */\nconst partsOf = (accordion) => Array.from(accordion.querySelectorAll(':scope > .part'));\n\n/** Everything that one part needs before somebody uses it. */\nfunction prepare(part) {\n  const question = part.querySelector('.question');\n  const answer = part.querySelector('.answer');\n  partNumber += 1;\n  question.id = `question-${partNumber}`;\n  answer.id = `answer-${partNumber}`;\n  question.setAttribute('aria-controls', answer.id);\n  answer.setAttribute('role', 'region');\n  answer.setAttribute('aria-labelledby', question.id);\n  setOpen(part, false);\n}\n\n/** The place that gets the focus, or undefined for every other key. */\nfunction nextPlace(key, place, count) {\n  if (key === 'ArrowDown') return (place + 1) % count;\n  if (key === 'ArrowUp') return (place - 1 + count) % count;\n  if (key === 'Home') return 0;\n  if (key === 'End') return count - 1;\n  return undefined;\n}\n\n/** Makes every accordion in `page` work. The page calls it once, when it opens. */\nexport function setUpAccordions(page) {\n  page.querySelectorAll('.part').forEach(prepare);\n\n  page.addEventListener('click', (event) => {\n    const question = event.target.closest('.question');\n    if (!question) return;\n    const part = question.closest('.part');\n    const accordion = question.closest('.accordion');\n    const opens = !isOpen(part);\n    if (opens && accordion.dataset.open === 'one') {\n      partsOf(accordion).forEach((other) => setOpen(other, false));\n    }\n    setOpen(part, opens);\n  });\n\n  page.addEventListener('keydown', (event) => {\n    const question = event.target.closest('.question');\n    if (!question || event.ctrlKey || event.altKey || event.metaKey) return; // Ctrl+Home belongs to the browser\n    const questions = partsOf(question.closest('.accordion')).map((part) => part.querySelector('.question'));\n    const next = nextPlace(event.key, questions.indexOf(question), questions.length);\n    if (next === undefined) return;\n    event.preventDefault(); // these keys would also scroll the page\n    questions[next].focus();\n  });\n}\n\n/** Puts a new part at the end of this accordion. The button `Add a question` under the page calls it. */\nexport function addPart(accordion, part) {\n  prepare(part);\n  accordion.append(part);\n}\n",
+      "nodes": [
+        {
+          "id": "n1-both-together",
+          "title": "One function opens and closes",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 10,
+            "snippet": "function setOpen(part, open) {\n  part.querySelector('.question').setAttribute('aria-expanded', String(open));\n  part.querySelector('.answer').hidden = !open;\n}"
+          },
+          "why": "An open answer is two facts: `aria-expanded` on the question, and no `hidden` on the answer. Only this function writes them. So they always agree, also when an answer closes because another one opens.",
+          "alternative": "Write both attributes at each place that opens or closes something.",
+          "tradeoff": "It is a few lines shorter at first. But there are three such places, and one of them is easy to forget. People with a screen reader then hear the wrong state."
+        },
+        {
+          "id": "n2-own-parts",
+          "title": "Only the parts of this accordion",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "const partsOf = (accordion) => Array.from(accordion.querySelectorAll(':scope > .part'));"
+          },
+          "why": "`:scope > .part` finds the parts that stand directly in the accordion. The parts of an accordion inside an answer are deeper, so the keys and the rule for `one` never touch them.",
+          "alternative": "Take all `.part` elements in the accordion, and keep those with `part.closest('.accordion') === accordion`.",
+          "tradeoff": "This also works when somebody puts one more `div` between the accordion and its parts. It is longer, and the reason has to stand in a comment."
+        },
+        {
+          "id": "n3-counter",
+          "title": "Ids from a counter",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "partNumber += 1;"
+          },
+          "why": "The counter is outside of all functions, and it only goes up. Two accordions, two equal questions and a later part all get different ids.",
+          "alternative": "Ids from the words of the question, such as `question-when-do-i-get-on`.",
+          "tradeoff": "You can read them, and they stay the same when the order changes. That is good for a link to one question. But two lists have the same question here. The name of the list in the id is not enough either: the third press of `Add a question` brings a question that is in this list already."
+        },
+        {
+          "id": "n4-one-listener",
+          "title": "One click listener for the whole page",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "page.addEventListener('click', (event) => {"
+          },
+          "why": "A click goes up from the question to the page. So this one listener also hears the questions that come later, and it hears each click once, also one from an accordion inside an answer.",
+          "alternative": "A listener on every question.",
+          "tradeoff": "Each listener knows its question, and you need no `closest`. But `addPart` has to add one more, and a question from another script stays silent. The second approach goes this way."
+        },
+        {
+          "id": "n5-closest",
+          "title": "From the pressed element to the question",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 43,
+            "snippet": "const question = event.target.closest('.question');\n    if (!question) return;"
+          },
+          "why": "`event.target` is the innermost element under the pointer, and this can be the sign in the button. `closest` starts there and goes up to the button. A press on the text of an answer finds no question, so nothing happens.",
+          "alternative": "`event.target.matches('.question')`, and `pointer-events: none` for the sign in the CSS.",
+          "tradeoff": "It works for a real pointer. But the next person who puts an icon into the button does not know about the line in the CSS."
+        },
+        {
+          "id": "n6-ask-first",
+          "title": "Ask before you close",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "const opens = !isOpen(part);"
+          },
+          "why": "With `one`, all parts of the accordion close before the pressed one opens. After that, nobody can see any more if it was open. So the answer to this question is stored first.",
+          "alternative": "Leave the pressed part out when the others close, and then turn its state around.",
+          "tradeoff": "The order does not matter then. It needs one more condition in the loop."
+        },
+        {
+          "id": "n7-fresh-list",
+          "title": "Read the questions at each key",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "const questions = partsOf(question.closest('.accordion')).map((part) => part.querySelector('.question'));"
+          },
+          "why": "The list is made when somebody presses a key, so it knows every question that has come since the start. And the place comes from the question with the focus, also when a click or `Tab` has moved the focus there.",
+          "alternative": "Make the list once in `setUpAccordions`, and store the current place in a variable.",
+          "tradeoff": "It saves a search of a few elements that nobody can feel. In return, two things can be out of date: the list after `addPart`, and the place after a click."
+        },
+        {
+          "id": "n8-only-four-keys",
+          "title": "Stop only the keys that you use",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 59,
+            "snippet": "if (next === undefined) return;\n    event.preventDefault(); // these keys would also scroll the page"
+          },
+          "why": "`preventDefault` keeps the page still while the focus moves. It stands after the `return`, so `Tab`, `Enter`, the space bar and all letters do what they always do.",
+          "alternative": "A list with the four names, and a test at the top of the listener.",
+          "tradeoff": "You see at once which keys count. But the names then stand at two places, and a new key has to go into both."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "contentId": "js-singleton-pattern",
+  "tech": "javascript",
+  "query": "singleton pattern javascript interview question",
+  "reviewedAt": "2027-01-01",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "GreatFrontEnd: Explain the concept of the Singleton pattern",
+      "url": "https://www.greatfrontend.com/questions/quiz/explain-the-concept-of-the-singleton-pattern",
+      "category": "interview_prep",
+      "selectionReason": "The page of this site on exactly this question. The site also has a paid coding exercise on a singleton class. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer names the limits of one instance well: module graph, worker, iframe, process and a second bundle. It also says when a plain export, a factory or an explicit dependency is better. So realWorldUseCases stays a tie. In two searches, the excerpts had nothing on two callers that wait for the same object, although this is the usual next question. Our page shows the version that connects twice, the repair, and what each version does after a failure. It prints a red test and names the price of each way out. It also answers the question about a lock.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Every later call gets the old error",
+          "AssertionError: expected 2 to be 1 // Object.is equality"
+        ],
+        "followUpConfusion": [
+          "a constructor that calls `getBoard()` itself",
+          "A file that saved the old board keeps it"
+        ]
+      },
+      "theirStrengths": [
+        "Says first that one instance holds only inside a limit.",
+        "Recommends a module export and a factory for settings that differ.",
+        "Asks what closes the shared object at the end of a process."
+      ],
+      "theirGaps": [
+        "In the excerpts, no code for two callers that wait for the same connection.",
+        "The excerpts do not show a test that fails because of shared state.",
+        "The excerpts do not say what a reset or a new load of the modules costs in tests."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names a registry for measurements and a pool of connections, and warns of data for one user or one request."
+        ],
+        "actionableExamples": [
+          "A module that creates a pool from its settings on the first call."
+        ],
+        "followUpConfusion": [
+          "Corrects that one instance is valid for the whole system, names workers, iframes, processes and second bundles, and says that a constructor with an old object surprises subclasses."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one sentence on closing the shared object when a process or a test ends.",
+          "Open the page once it can be reached, and compare its list of uses with ours."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "patterns.dev: Singleton Pattern",
+      "url": "https://www.patterns.dev/vanilla/singleton-pattern/",
+      "category": "tutorial_reference",
+      "selectionReason": "A well-known page on patterns in JavaScript that is often linked for this question. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page asks first whether a value in a module is enough, shows a class with a private static field, and names a reset and passing the object in for tests. So realWorldUseCases stays a tie. Its example loads data behind a flag that, as far as the excerpts show, is set only after the answer. Then two callers at the same time both start a request, and the excerpts do not mention it. Our page shows this mistake, the repair with a promise and the case of a failure, all with results. It also lists what the excerpts leave out: two addresses, hot reload, other settings and a frozen object.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The repair: keep the promise, not the result.",
+          "Three ways out. Each one made both tests green in Vitest 5.1."
+        ],
+        "followUpConfusion": [
+          "throw an error if somebody asks for different ones",
+          "One file under two addresses"
+        ]
+      },
+      "theirStrengths": [
+        "Starts with the question whether you need the pattern at all.",
+        "Has an example from a real app, switches for new features.",
+        "Warns of a counter in a Node.js process that all requests share."
+      ],
+      "theirGaps": [
+        "The excerpts do not cover creation with a promise.",
+        "The excerpts do not cover hot reload or a package that is in the bundle twice."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Switches for new features that the whole app reads."
+        ],
+        "actionableExamples": [
+          "A class with a private static field and a static method, and a reset before each test."
+        ],
+        "followUpConfusion": [
+          "Says that a module runs once for each realm, that subclasses are awkward, and that a class with its own static field needs more than new modules in a test."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a second short case from a normal web page, for example one audio player."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: JavaScript Design Patterns Interview Questions",
+      "url": "https://www.geeksforgeeks.org/system-design/top-30-javascript-design-patterns-interview-questions/",
+      "category": "tutorial_reference",
+      "selectionReason": "Its question 6 is exactly this one. The page was opened and read on 2027-01-01, and so was the longer page of the site on the singleton in several languages.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer gives a definition, five uses in one sentence and one closure with a method that returns the instance. It compares two results and prints true. Modules, creation that takes time, tests and servers do not appear in this answer. Our page covers these points with one story and shows the output.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Meanwhile, Ben's page saved \"Line 9\".",
+          "A package that is in `node_modules` twice"
+        ],
+        "actionableExamples": [
+          "export function announceDelay(board, bus, minutes)",
+          "ready = undefined; // the next call may try again"
+        ],
+        "followUpConfusion": [
+          "JavaScript has no private constructor",
+          "The next call then makes a second board."
+        ]
+      },
+      "theirStrengths": [
+        "Short definition that can be learned.",
+        "The code is complete and has its output.",
+        "The longer page compares the constructor in several languages."
+      ],
+      "theirGaps": [
+        "Does not say that a module already gives one instance.",
+        "Does not mention tests.",
+        "Does not mention servers or a second realm."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists logging, driver objects, caches, thread pools and database connections, without a story."
+        ],
+        "actionableExamples": [
+          "One closure with a method that returns the instance, and a comparison that prints true."
+        ],
+        "followUpConfusion": [
+          "The longer page says that a constructor can throw an error on a second call. No question after that is answered for JavaScript."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "Confirmed cards, with the waiting moves on top",
+      "editorialRole": "canonical-model",
+      "text": "The store keeps the cards as the service confirmed them, and the moves of this page that still wait. The function cardsOf below works out each column from both. Moves go out one at a time, in the order of the drops. A move stops waiting when the change in its reply is on the board, or when an event brings its id. A refused move leaves in the same way. The card's next move is still checked; a message comes only if its last one is refused. The store never puts back an old copy of the board. While somebody holds a card or has its menu open, new events wait, or the cards would slide away."
+    },
+    {
+      "type": "table",
+      "title": "What the second person changes",
+      "columns": [
+        "Part",
+        "One person",
+        "A team"
+      ],
+      "rows": [
+        [
+          "Order of the cards",
+          "A list of ids in each column",
+          "A position on each card; the page sorts"
+        ],
+        [
+          "Saving",
+          "The changed lists",
+          "One request for each move, with an id"
+        ],
+        [
+          "The call move(card, to, before)",
+          "Changes the lists",
+          "The same call; it adds a waiting move"
+        ],
+        [
+          "Limits and rights",
+          "The page checks the limit",
+          "The page warns, the service decides and numbers every change"
+        ],
+        [
+          "Colleagues",
+          "None",
+          "Changes arrive in one stream. If a number is missing, the page asks again from its last one"
+        ],
+        [
+          "Text of a card",
+          "Saved",
+          "Refused if a colleague has saved in between"
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/team-task-board/task-board-move-flow.svg",
+      "alt": "One move, from Nora's page to every screen.",
+      "caption": "Dragging and the Move button take the same way.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "From the drop to every open page."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a drop without a connection",
+      "steps": [
+        {
+          "title": "14:02, Nora drops a cloak",
+          "text": "Nora's phone has no connection; her board is at change 3117. She drags Queen's cloak from Sewing to Fitting and drops it above Soldier boots. She sees the cloak in second place with a clock; Fitting says 6 of 6."
+        },
+        {
+          "title": "14:03, Emil archives the boots",
+          "text": "This is change 3118. The boots leave the other screens, and Fitting has 4 of 6. In the service the boots keep their column and their position, 2000."
+        },
+        {
+          "title": "14:05, the phone is back",
+          "text": "Her page asks for everything after 3117 and gets only 3118. The boots disappear. The cloak stays between Masks and Bridal veil, because cardsOf takes archived cards out only at the end."
+        },
+        {
+          "title": "The move goes out",
+          "text": "The service checks in this order: the cloak is not archived, it has not changed column since 3117, Nora may use Fitting, and a stand is free. The boots still mark the place. The cloak gets 1500, between Masks at 1000 and the boots at 2000."
+        },
+        {
+          "title": "Everybody sees the cloak",
+          "text": "Change 3119 goes to all pages, and the reply to Nora names it. The clock disappears. Fitting has 5 of 6."
+        }
+      ]
+    }
+  ]
+}
