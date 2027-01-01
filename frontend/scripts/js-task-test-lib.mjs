@@ -62,7 +62,16 @@ export async function importSolution(source, language, label) {
   return (await import(`data:text/javascript;base64,${encoded}#${label}-${language}`)).default;
 }
 
+// A task's tests run once for every fixture of the task, so their transpiled code is kept.
+const preparedTests = new Map();
+
 function prepareTests(source, language, fileName) {
+  const key = `${fileName}\n${source}`;
+  if (!preparedTests.has(key)) preparedTests.set(key, prepareTestsOnce(source, language, fileName));
+  return preparedTests.get(key);
+}
+
+function prepareTestsOnce(source, language, fileName) {
   let importedName = '';
   const withoutImport = source.replace(
     /^\s*import\s+([A-Za-z_$][\w$]*)\s+from\s+['"][^'"]+['"];?\s*$/m,

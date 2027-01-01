@@ -1120,6 +1120,88 @@ const AUTHORED_GUIDE_SMOKE = [
     reportUrl: 'https://medium.com/p/df8bd862aaf3',
   },
   {
+    label: 'Wix',
+    route: '/companies/wix/preview',
+    title: 'Wix Frontend Interview Questions: 36 Reported + Prep Guide',
+    description:
+      'Wix frontend interview guide: the online spreadsheet, small tools by hand, a take-home with AI, and 36 reported questions.',
+    h1: 'Wix Frontend Interview Questions',
+    kicker: 'Wix frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what to ask your recruiter',
+      'questions candidates reported',
+      'A 7-day Wix frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Wix reported these questions',
+    resources: [
+      '/javascript/trivia/js-iteration-vs-recursion',
+      '/javascript/coding/js-ways-to-climb-stairs',
+      '/javascript/trivia/http-rest-api',
+      '/javascript/trivia/js-mock-vs-stub-vs-spy',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://www.theworker.co.il/company/interviews/Wix/Wix/%D7%9E%D7%A4%D7%AA%D7%97%20WEB#report-62148',
+  },
+  {
+    label: 'Yahoo',
+    route: '/companies/yahoo/preview',
+    title: 'Yahoo Frontend Interview Questions: 31 Reported + Prep Guide',
+    description:
+      'Yahoo frontend interview guide: a broken page to repair, live values in plain JavaScript, short CSS questions, and 31 reported questions.',
+    h1: 'Yahoo Frontend Interview Questions',
+    kicker: 'Yahoo frontend prep guide',
+    headings: [
+      'Only three days left',
+      'Where these candidates interviewed',
+      'questions candidates reported',
+      'A 7-day Yahoo frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Yahoo reported these questions',
+    resources: [
+      '/javascript/trivia/js-performance-profiling-workflow',
+      '/javascript/trivia/sse-vs-websocket-real-time',
+      '/javascript/trivia/js-this-keyword',
+      '/javascript/coding/js-quicksort-ranks-and-k-smallest',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://vocus.cc/article/68e4e6adfd8978000143621c',
+  },
+  {
+    label: 'Postman',
+    route: '/companies/postman/preview',
+    title: 'Postman Frontend Interview Questions: 24 Reported + Guide',
+    description:
+      'Postman frontend interview guide: the file explorer in the machine coding round, a design interview, and 24 reported questions.',
+    h1: 'Postman Frontend Interview Questions',
+    kicker: 'Postman frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what is missing',
+      'questions candidates reported',
+      'A 7-day Postman frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Postman reported these questions',
+    resources: [
+      '/system-design/web-file-browser',
+      '/javascript/trivia/js-typescript-interface-vs-type',
+      '/react/trivia/react-testing-loading-component',
+      '/javascript/trivia/web-take-over-legacy-app',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8283595/',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

@@ -1,0 +1,133 @@
+{
+  "questionId": "react-match-pairs-game",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState } from 'react';\nimport type { Pair } from './topics';\n\ninterface MatchGameProps {\n  /** The words of this game. */\n  pairs: readonly Pair[];\n  /** Returns a new list with the same items in a mixed order. */\n  shuffle: <Item>(items: readonly Item[]) => Item[];\n  /** How long a wrong pair stays marked, in milliseconds. */\n  markMs: number;\n}\n\n/** One button. Two of them can have the same text, so the code compares these objects. The id is the key of the button. */\ninterface Word {\n  id: string;\n  side: 'who' | 'what';\n  text: string;\n}\n\n/** One word of each side that the player has put together. */\ninterface Try {\n  who: Word;\n  what: Word;\n}\n\nfunction mixWords({ pairs, shuffle }: Pick<MatchGameProps, 'pairs' | 'shuffle'>): readonly Word[] {\n  const sides = ['who', 'what'] as const;\n  return shuffle(sides.flatMap((side) => pairs.map((pair, at) => ({ id: `${side}-${at}`, side, text: pair[side] }))));\n}\n\nexport function MatchGame({ pairs, shuffle, markMs }: MatchGameProps) {\n  const [words, setWords] = useState(() => mixWords({ pairs, shuffle }));\n  const [chosen, setChosen] = useState<Word | null>(null);\n  const [tries, setTries] = useState<readonly Try[]>([]);\n  const [marked, setMarked] = useState<Try | null>(null);\n  const board = useRef<HTMLDivElement>(null);\n  const playAgain = useRef<HTMLButtonElement>(null);\n\n  // The rest follows from the tries. Two pairs can have the same `what`, so the texts decide and not the ids.\n  const isRight = ({ who, what }: Try) => pairs.some((pair) => pair.who === who.text && pair.what === what.text);\n  const found = tries.filter(isRight);\n  const wordsLeft = words.filter((word) => !found.some((pair) => pair[word.side] === word));\n\n  useEffect(() => {\n    if (!marked) return;\n    const timer = setTimeout(() => setMarked(null), markMs);\n    return () => clearTimeout(timer);\n  }, [marked, markMs]);\n\n  useEffect(() => {\n    if (found.length === 0) return;\n    const firstWord = board.current?.querySelector('button');\n    (firstWord ?? playAgain.current)?.focus();\n  }, [found.length]);\n\n  function clickWord(word: Word) {\n    setMarked(null);\n    if (!chosen || chosen.side === word.side) {\n      setChosen(chosen === word ? null : word);\n      return;\n    }\n    const newTry = word.side === 'who' ? { who: word, what: chosen } : { who: chosen, what: word };\n    setTries([...tries, newTry]);\n    setChosen(null);\n    if (!isRight(newTry)) setMarked(newTry);\n  }\n\n  function startAgain() {\n    setWords(mixWords({ pairs, shuffle }));\n    setChosen(null);\n    setTries([]);\n    setMarked(null);\n  }\n\n  let news = '';\n  if (found.length === pairs.length) news = 'Game over. ';\n  else if (tries.length > 0) news = isRight(tries[tries.length - 1]) ? 'Right. ' : 'Wrong. ';\n\n  return (\n    <section aria-label=\"Game\">\n      <div ref={board} className=\"board\" role=\"group\" aria-label=\"Words\">\n        {wordsLeft.map((word) => (\n          <button\n            key={word.id}\n            type=\"button\"\n            className={marked?.[word.side] === word ? 'wrong' : undefined}\n            aria-pressed={word === chosen}\n            onClick={() => clickWord(word)}\n          >\n            {word.text}\n          </button>\n        ))}\n      </div>\n      <p className=\"status\" role=\"status\">\n        {news}Tries: {tries.length}. Pairs found: {found.length} of {pairs.length}.\n      </p>\n      <button ref={playAgain} type=\"button\" onClick={startAgain}>\n        Play again\n      </button>\n      <h2>Found pairs</h2>\n      <ol className=\"found\">\n        {found.map(({ who, what }) => (\n          <li key={who.id}>\n            {who.text}: {what.text}\n          </li>\n        ))}\n      </ol>\n    </section>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-word-object",
+          "title": "A word is an object, and not only a text",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 18,
+            "snippet": "interface Word {\n  id: string;\n  side: 'who' | 'what';\n  text: string;\n}"
+          },
+          "why": "`scissors` is on the board twice. As two objects, they are two different words, and `===` tells them apart. The `id` is only the `key` of the button. The `side` says whether a second click makes a try or only changes the choice.",
+          "alternative": "Keep the place of the word in the mixed list, and nothing else.",
+          "tradeoff": "A number is short, and it also tells two equal words apart. But the reader has to look into the list to see which word it means. The side has to be worked out from the number."
+        },
+        {
+          "id": "n2-one-list",
+          "title": "Both sides go into one list before it is mixed",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 28,
+            "snippet": "const sides = ['who', 'what'] as const;\n  return shuffle(sides.flatMap((side) => pairs.map((pair, at) => ({ id: `${side}-${at}`, side, text: pair[side] }))));"
+          },
+          "why": "The page asks for all `who` words first, and then all `what` words. `flatMap` goes through the two sides in this order, so the code for a word stands there only once.",
+          "alternative": "Two calls of `pairs.map`, one for each side, joined with `[...who, ...what]`.",
+          "tradeoff": "This is easier to read for somebody who does not know `flatMap`. The object for a word is then written twice."
+        },
+        {
+          "id": "n3-lazy-start",
+          "title": "React calls the function for the first render only",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "const [words, setWords] = useState(() => mixWords({ pairs, shuffle }));"
+          },
+          "why": "Every call of `shuffle` mixes again. With a function in `useState`, a game mixes its words once, and no later render calls `shuffle` again.",
+          "alternative": "Write `useState(mixWords({ pairs, shuffle }))`.",
+          "tradeoff": "The page looks right, because React ignores the value after the first render. But every render mixes the words for nothing, and the page asks for one call in each game."
+        },
+        {
+          "id": "n4-tries",
+          "title": "The state keeps all tries, right and wrong",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "const [tries, setTries] = useState<readonly Try[]>([]);"
+          },
+          "why": "The number of tries, the found pairs, the words that are left and the start of the line all follow from this list. A click adds one try, and everything else is correct in the same render.",
+          "alternative": "One state for the found pairs, one for the number of tries and one for the last result.",
+          "tradeoff": "Each value is then easy to see. But a right pair has to change all three together, and a wrong pair two of them. A new game has to set back all three."
+        },
+        {
+          "id": "n5-texts-decide",
+          "title": "The texts decide whether a pair is right",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "const isRight = ({ who, what }: Try) => pairs.some((pair) => pair.who === who.text && pair.what === what.text);"
+          },
+          "why": "The player sees only the words. When `scissors` is right for the tailor, both buttons with this word have to be right.",
+          "alternative": "Give both words of a pair the same number, and compare the numbers.",
+          "tradeoff": "This is shorter and fine when every word is there once. In this game, one of the two `scissors` would count as wrong for no reason that the player can see."
+        },
+        {
+          "id": "n6-objects-leave",
+          "title": "The objects decide which button leaves the board",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "const wordsLeft = words.filter((word) => !found.some((pair) => pair[word.side] === word));"
+          },
+          "why": "Here `===` compares the word objects and not the texts. So the clicked `scissors` leaves the board, and the other one stays for the hairdresser.",
+          "alternative": "Take the two words out of a stored list when a pair is found.",
+          "tradeoff": "Then no render has to filter the words. But the full list is gone, and the board and the found pairs are two values that have to fit together."
+        },
+        {
+          "id": "n7-timer-effect",
+          "title": "The timer belongs to the marked pair",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 48,
+            "snippet": "useEffect(() => {\n    if (!marked) return;\n    const timer = setTimeout(() => setMarked(null), markMs);\n    return () => clearTimeout(timer);\n  }, [marked, markMs]);"
+          },
+          "why": "Every wrong try is a new object, so it starts the effect again. The cleanup stops the old timer when the mark changes for any reason, and also when the game leaves the page.",
+          "alternative": "Start the timer in the click handler, and keep its number in a ref.",
+          "tradeoff": "Then the timer starts where the mistake happens, and this is easy to follow. But the next click, `Play again` and the end of the component all have to stop it."
+        },
+        {
+          "id": "n8-focus-effect",
+          "title": "The focus moves after the new board is on the page",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 53,
+            "snippet": "if (found.length === 0) return;\n    const firstWord = board.current?.querySelector('button');\n    (firstWord ?? playAgain.current)?.focus();"
+          },
+          "why": "At the moment of the click, the old buttons are still there. The effect runs after the render, so the first button that it finds is a word that is left. A new game sets the number to 0, and then the focus stays on `Play again`.",
+          "alternative": "Call `flushSync` in the click handler, and then `focus()`.",
+          "tradeoff": "Then the reason for the focus stands beside it, in the click. But React has to render in the middle of the handler, and this can make a big page slower."
+        },
+        {
+          "id": "n9-same-side",
+          "title": "One condition for three cases",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 61,
+            "snippet": "if (!chosen || chosen.side === word.side) {\n      setChosen(chosen === word ? null : word);\n      return;\n    }"
+          },
+          "why": "No word is chosen, the same word is clicked again, or another word of the same side is clicked. In all three cases, only the choice changes, and nothing is counted.",
+          "alternative": "Three `if` blocks, one for each case.",
+          "tradeoff": "Each block then has a clear name, and a new rule for one case is easy to add. With the rules of today, two of the blocks would have the same content."
+        },
+        {
+          "id": "n10-same-line",
+          "title": "Only the text of the line changes, and not the element",
+          "anchor": {
+            "lineStart": 95,
+            "lineEnd": 95,
+            "snippet": "{news}Tries: {tries.length}. Pairs found: {found.length} of {pairs.length}."
+          },
+          "why": "A screen reader watches the element with `role=\"status\"` and reads its new text. The number of tries grows with every try, so the text is also new after two wrong pairs in a row.",
+          "alternative": "Another element for the end of the game, such as `<p role=\"status\">Game over.</p>`.",
+          "tradeoff": "It can have its own look. But an element that comes new onto the page together with its text may not be read out."
+        }
+      ]
+    }
+  }
+}

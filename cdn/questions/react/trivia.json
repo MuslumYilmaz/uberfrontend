@@ -444,7 +444,8 @@
       "deel",
       "goldman-sachs",
       "expedia",
-      "american-express"
+      "american-express",
+      "postman"
     ],
     "seo": {
       "title": "Functional vs class components in React: what is the difference?",
@@ -4629,6 +4630,9 @@
       "performance",
       "state-management"
     ],
+    "companies": [
+      "postman"
+    ],
     "updatedAt": "2026-12-27",
     "seo": {
       "title": "React State Batching: Why Updates Are Batched",
@@ -8401,7 +8405,8 @@
       "cisco",
       "epam",
       "de-shaw",
-      "zscaler"
+      "zscaler",
+      "yahoo"
     ],
     "answer": {
       "blocks": [

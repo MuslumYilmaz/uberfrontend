@@ -1,0 +1,166 @@
+{
+  "contentId": "js-iife",
+  "tech": "javascript",
+  "query": "what is an IIFE in javascript why use iife vs module async iife",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN Glossary: IIFE",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/IIFE",
+      "category": "canonical_docs",
+      "selectionReason": "The entry that most other pages quote for the word. The MDN page on the function expression was looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The entry defines the word and names the uses: a scope of its own, await where it is not allowed, private data. The page on the function expression adds that modules and block scope have taken over many of them. That is the same list as ours, so realWorldUseCases stays a tie. In the excerpts no page breaks because of a shared name, and no error message is shown. Our page starts from such a bug, repairs it in three ways and says what each repair lets out.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "We clicked on both buttons in Chromium 159",
+          "After each repair, the same two clicks print the right times"
+        ],
+        "followUpConfusion": [
+          "`const` alone does not repair this.",
+          "A `var` gets out"
+        ]
+      },
+      "theirStrengths": [
+        "Defines the word in one sentence that a beginner can repeat.",
+        "Names async code as a use that is left, with the condition that top-level await is missing.",
+        "Says that newer syntax has taken over many uses."
+      ],
+      "theirGaps": [
+        "In what could be read, two scripts with the same name do not appear.",
+        "It does not compare a block and a module with the function point by point.",
+        "It does not say which error a reader sees when the brackets are missing."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists global names, async code and private data as uses, and names modules and block scope as the newer way."
+        ],
+        "actionableExamples": [
+          "The excerpts show short pieces of code, but no run with a wrong result and its repair."
+        ],
+        "followUpConfusion": [
+          "Says that the syntax without brackets is a declaration. The other forms are not compared in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the entry once it can be reached and compare its list of uses with our last table."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Explain why the following doesn't work as an IIFE",
+      "url": "https://www.greatfrontend.com/questions/quiz/explain-why-the-following-doesnt-work-as-an-iife-function-foo--what-needs-to-be-changed-to-properly-make-it-an-iife",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. It is the interview question on the syntax of the IIFE. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The answer explains clearly why the parser takes the line for a declaration, what the empty brackets then mean, and that void or an exclamation mark work too. That is the part that candidates mix up most, so followUpConfusion stays a tie. The excerpts stay with the syntax. Our page also shows the bug that the pattern prevents, the form that fails without any error, and what a module or a block does instead.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "One changed file is enough to keep the two apart.",
+          "It hides your names and works with a normal script tag"
+        ],
+        "actionableExamples": [
+          "so there is no error, and `show` is never called",
+          "So it always needs brackets of its own"
+        ]
+      },
+      "theirStrengths": [
+        "Goes straight to the reason: declaration or expression.",
+        "Shows several forms that work.",
+        "Warns that void throws the result away."
+      ],
+      "theirGaps": [
+        "In what could be read, the reason why anybody wants an IIFE is not shown with a bug.",
+        "It does not compare the IIFE with a module or a block.",
+        "It does not name a build tool that still writes one."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The excerpts speak of the syntax. Another answer of the site calls the IIFE an older use of anonymous functions."
+        ],
+        "actionableExamples": [
+          "Shows the broken line and its repaired forms. No run with its message could be seen."
+        ],
+        "followUpConfusion": [
+          "Explains the empty brackets after a declaration, void, and the exclamation mark."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the page once it can be reached and compare its list of forms with our table."
+        ]
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Immediately Invoked Function Expressions (IIFE) in JavaScript",
+      "url": "https://www.geeksforgeeks.org/javascript/immediately-invoked-function-expressions-iife-in-javascript/",
+      "category": "tutorial_reference",
+      "selectionReason": "It stands high in the results for the search and is written for beginners. The page was opened and read in full on 2026-12-31.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page shows the shape, a sum that is returned and a counter with private state, each with its output and two sentences of explanation. A beginner gets the idea in two minutes. It lists the uses in five short lines without code, though. It shows no bug, no error message, no async code, and does not say that modules or blocks have taken over. A reader cannot answer the second half of our question with it.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A script for other people's websites",
+          "A 404 or a 500 is an answer too"
+        ],
+        "actionableExamples": [
+          "The bus leaves at 14:20, so people come too late for it.",
+          "When `stop` changed, React threw"
+        ],
+        "followUpConfusion": [
+          "that is called right where it is written.",
+          "A line that starts with `(` can belong to the line above"
+        ]
+      },
+      "theirStrengths": [
+        "Very short, with one idea in each example.",
+        "Shows a returned value early.",
+        "Shows that the private variable is undefined from outside."
+      ],
+      "theirGaps": [
+        "No word on let, const, blocks or modules.",
+        "No error message and no reason why the brackets are needed.",
+        "Names await and require as uses without showing them."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Five lines: global names, closures, public and private members, async code, require."
+        ],
+        "actionableExamples": [
+          "An empty shape, a sum of two numbers, and a counter with three methods."
+        ],
+        "followUpConfusion": [
+          "Says that the function is wrapped in brackets, but not what happens without them."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

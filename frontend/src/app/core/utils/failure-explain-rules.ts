@@ -21516,6 +21516,3749 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-some-every-none-negate-some-answer',
+    questionId: 'js-some-every-none-negate',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['some is true when']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-some-answer',
+      title: 'Follow some through three short lists',
+      why: buildProgressAwareWhy(snapshot, 'This test asks for hives with 11 kilos or more. The heavy hive stands first, in the middle or last, and one list has no heavy hive.'),
+      actions: [
+        'Write down for [6, 14, 4] what your loop does with the 6. Is anything certain after this first no?',
+        'When only the last place fails, compare the last index of your loop with the last index of the list.',
+        'When is it certain that no item gets a yes? Your code can return this answer only then.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-every-answer',
+    questionId: 'js-some-every-none-negate',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['every is true when']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-every-answer',
+      title: 'Ask which single item decides for every',
+      why: buildProgressAwareWhy(snapshot, 'This test has lists in which only one hive is too light. It stands first, in the middle or last.'),
+      actions: [
+        'Write down for [14, 6, 15] what your loop does with each number.',
+        'Which answer, yes or no, makes the result certain before the end?',
+        'When you use another of your functions for every, read your line aloud as a sentence. Does it say "all", or does it say "no one"?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-none-answer',
+    questionId: 'js-some-every-none-negate',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['none is true when']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-none-answer',
+      title: 'Do not mix up "none" and "not all"',
+      why: buildProgressAwareWhy(snapshot, 'This test has lists where some hives are heavy and others are light. For them, none has to be false.'),
+      actions: [
+        'Take [14, 6, 4]. Is it right to say that no hive is heavy? Is it right to say that not all hives are heavy?',
+        'Your code needs the first of these two sentences. Which one does it answer?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-stop',
+    questionId: 'js-some-every-none-negate',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['stops at the first yes', 'stops at the first no']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-stop',
+      title: 'Count the calls of check',
+      why: buildProgressAwareWhy(snapshot, 'These tests write down each item that check was asked about. The message shows these items and the expected ones.'),
+      actions: [
+        'Try this line: some([6, 4, 14, 8, 15], (kilos) => { console.log(kilos); return kilos >= 11; }). Which numbers come after the 14?',
+        'Does your loop end when the answer is certain, or does it only remember the answer?',
+        'Does the message show one item two times in a row? Then your code calls check two times for it. Call it once and keep the answer in a variable.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-empty',
+    questionId: 'js-some-every-none-negate',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['some is false for an empty list', 'every is true for an empty list', 'none is true for an empty list']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-empty',
+      title: 'Go through your code with an empty list',
+      why: buildProgressAwareWhy(snapshot, 'These tests call your functions with [] as the list. Your loop has nothing to do then.'),
+      actions: [
+        'Which line runs next when the loop never starts? What does it return?',
+        'Compare this with the rules for an empty list. They are not the same for all functions.',
+        'Is check called at all? There is no item that it could look at.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-opposite',
+    questionId: 'js-some-every-none-negate',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['gives the opposite answer', 'once for each call']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-opposite',
+      title: 'Look at when check runs',
+      why: buildProgressAwareWhy(snapshot, 'One of these tests compares the answers of check and of the new function. The other one counts the calls of check, and a hive gets sick between two of them.'),
+      actions: [
+        'Log typeof negate(check). It has to be a function.',
+        'Is check called while negate runs, or while the new function runs?',
+        'Put the new function into negate again. The answers have to be the first ones again.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-arguments',
+    questionId: 'js-some-every-none-negate',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['all of its arguments']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-arguments',
+      title: 'Compare what goes in with what arrives',
+      why: buildProgressAwareWhy(snapshot, 'This test calls the new function with one argument, with two, with five and with none. One argument is a list, and one is undefined. The test writes down what check gets.'),
+      actions: [
+        'Try this line: negate((a, b, c, d, e) => console.log(a, b, c, d, e))(14, 6, 15, 4, 12). Do all five numbers arrive?',
+        'Does your new function name its arguments one by one? How many can it pass on then?',
+        'Pass on each argument as it came. A list stays one argument, and undefined is an argument too.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-this',
+    questionId: 'js-some-every-none-negate',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['the same this']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-this',
+      title: 'Find out who this is',
+      why: buildProgressAwareWhy(snapshot, 'This test puts a negated method on a class and calls it on two hives. The method reads this.honey.'),
+      actions: [
+        'Log this in your new function, and call it as a method of a hive. Is it the hive?',
+        'Who decides what this is in your new function: the place where you wrote it, or the call?',
+        'When the function knows its this and check does not, look at the way you call check.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-at-least-number',
+    questionId: 'js-some-every-none-negate',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['yes for n items or more', 'adds one for each yes']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-at-least-number',
+      title: 'Write the counter down after each item',
+      why: buildProgressAwareWhy(snapshot, 'These tests ask the same list with n from 1 to 4. In one test, check returns the number of sick bees, for example 3.'),
+      actions: [
+        'Go through [14, 6, 15, 4, 12] with n = 3 and write down your counter after each item.',
+        'What happens to your counter when check returns 3 and not true?',
+        'More than n is fine too: with five heavy hives, the answer for n = 3 is true.',
+        'Is the first answer right and a later one wrong? Then something is left over from the call before, for example a counter or a changed list.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-at-least-stop',
+    questionId: 'js-some-every-none-negate',
+    priority: 76,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['stops when it has n yes answers', 'too few items are left', 'when n is 0 or larger', 'only when n is 0']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-at-least-stop',
+      title: 'Find the call that nobody needed',
+      why: buildProgressAwareWhy(snapshot, 'Most of these tests write down each item that atLeast asked about, and the message shows these items and the expected ones. Some tests use n = 0, a very large n or an empty list.'),
+      actions: [
+        'Take the list from the failing line and write yes or no under each item. After which item do you know the answer, and how do you know it?',
+        'Does the message show one item too many? The item that you asked about last is no longer left.',
+        'Does it show too few items? Then the answer was still open: exactly enough items were left.',
+        'Try n = 0 with [14, 6]. Which line of your code runs before the first call of check?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-call',
+    questionId: 'js-some-every-none-negate',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['gets the item, the index and the list']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-call',
+      title: 'Look at the three arguments of check',
+      why: buildProgressAwareWhy(snapshot, 'This test runs all four functions and writes down everything that check gets. The message begins with the name of the function.'),
+      actions: [
+        'Try this line: some(["Linden", "Birch"], (item, index, list) => console.log(item, index, list)). Is one of the three values undefined?',
+        'Is the index a number? In a message, 0 is a number and "0" is a text.',
+        'The third argument has to be the list itself and not a copy. A fourth one is too many.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-truthy',
+    questionId: 'js-some-every-none-negate',
+    priority: 68,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['a truthy value means yes', 'the result is true or false', 'a number from check']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-truthy',
+      title: 'Let check return something other than true',
+      why: buildProgressAwareWhy(snapshot, 'In these tests, check returns values such as 3, 0, an empty array, an empty string or nothing. They count as a yes or as a no, and they end the search like true and false.'),
+      actions: [
+        'Does your code compare the answer with true or with false? What happens then to a 3 and to a 0?',
+        'Try console.log(some([1], () => 3)). It has to print true, and not 3.',
+        'The function from negate has to follow the same rules: negate(() => 3)() is false.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-items',
+    questionId: 'js-some-every-none-negate',
+    priority: 66,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['for a hole in the list', 'an empty string count too']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-items',
+      title: 'Look at the items that seem to be nothing',
+      why: buildProgressAwareWhy(snapshot, 'These tests use a list with a hole, and a list with 0, an empty string, null and undefined as items. All of them have to reach check.'),
+      actions: [
+        'Log each index that your loop visits for ["Linden", , "Willow"]. Is there a 1?',
+        'What ends your loop: the number of items, or the value of an item?',
+        'When a list has a hole, not every kind of loop visits it. Try your loop alone.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-again',
+    questionId: 'js-some-every-none-negate',
+    priority: 65,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['call the same function again']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-again',
+      title: 'Let two calls run at the same time',
+      why: buildProgressAwareWhy(snapshot, 'In this test, the list has lists as its items. While your function goes through the outer list, check calls the same function for an inner list.'),
+      actions: [
+        'Which variables does your function use, and where are they created? Two calls must not share a counter or an index.',
+        'Print your counter before and after the call of check. Has the inner call changed it?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-unchanged',
+    questionId: 'js-some-every-none-negate',
+    priority: 64,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['stays as it is']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-unchanged',
+      title: 'Look at the list after the call',
+      why: buildProgressAwareWhy(snapshot, 'This test compares each list before and after the call. The list has a hole, and some of the calls end early.'),
+      actions: [
+        'Print the list before and after your function runs. Is an item missing, is one in another place, or is the hole gone?',
+        'Which line in your code writes to the list?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-own-loop',
+    questionId: 'js-some-every-none-negate',
+    priority: 62,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['are not used']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-own-loop',
+      title: 'Write the loop yourself',
+      why: buildProgressAwareWhy(snapshot, 'During this test, the built-in methods that go through a list with a function throw an error. The message names the method.'),
+      actions: [
+        'Search your code for the method in the message.',
+        'Which kinds of loops can end in the middle?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-long',
+    questionId: 'js-some-every-none-negate',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(name, ['20,000 items']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-long',
+      title: 'Try a long list',
+      why: buildProgressAwareWhy(snapshot, 'This test uses lists with 2,000 and with 20,000 items, and check is asked about all of them.'),
+      actions: [
+        'When the message speaks of the call stack, a function calls itself once for each item. What can you write in its place?',
+        'When the test takes too long, look for a copy of the list inside your loop.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-some-every-none-negate-default',
+    questionId: 'js-some-every-none-negate',
+    priority: 10,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-some-every-none-negate-default',
+      title: 'Take one function at a time',
+      why: buildProgressAwareWhy(snapshot, 'Each function has its own tests, and you can solve them in the order of the starter. The tests at the end need all functions.'),
+      actions: [
+        'Begin with some, and call it with [6, 14, 4] and a check for 11 or more.',
+        'Let the tests run after each function. When its tests pass, write the next one.',
+        'A function that still throws "Not implemented" fails its own tests and the ones at the end.',
+        'When a message begins with "Stopped after", a loop did not end. Which line brings it nearer to its end?',
+        'Keep the default export with all five functions.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-levels-changed',
+    questionId: 'js-evaluate-formula-string',
+    priority: 110,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['changed the levels']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-levels-changed',
+      title: 'Compare the levels before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'Your function changed the list of levels that it got. The museum uses the same list for the next formula, so that one can get a wrong answer.'),
+      actions: [
+        'Log `JSON.stringify(levels)` at the start and at the end of your function.',
+        'Look up each array method that you call on `levels` or on one of its entries. Does it return a new array, or does it change the array itself?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-no-end',
+    questionId: 'js-evaluate-formula-string',
+    priority: 109,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(({ name, errorLine }) => includesAny(errorLine, ['stopped after']) && !includesAny(name, ['in time'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-no-end',
+      title: 'Look for a loop that does not end',
+      why: buildProgressAwareWhy(snapshot, 'One check was stopped because your code kept the browser busy. Its formulas are short, so an endless loop is more likely than a slow one. The checks after it did not run.'),
+      actions: [
+        'The message "Stopped after" stands at one check only. Call your function with the first formula of this check.',
+        'Log the position in every round of each loop. At which character does it stay the same?',
+        'What does your loop do at the end of the text, where no character is left?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-call-stack',
+    questionId: 'js-evaluate-formula-string',
+    priority: 108,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['call stack', 'too much recursion']) &&
+          (!includesAny(name, ['in time']) || !anyFailingTestNameIncludes(snapshot, ['from left to right', 'stronger level before'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-call-stack',
+      title: 'Look at the calls inside calls',
+      why: buildProgressAwareWhy(snapshot, 'The message "Maximum call stack size exceeded", or in Firefox "too much recursion", means that too many calls were open at the same time.'),
+      actions: [
+        'Does it happen with a short formula? Then log the arguments of each call. Does every call get a smaller task than the one before?',
+        'Does it happen only with a long formula? Then count the open calls for `1 + 1 + 1 + 1`. How many are there when you add one more number?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-eval',
+    questionId: 'js-evaluate-formula-string',
+    priority: 107,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['page does not allow this']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-eval',
+      title: 'Work out the steps in your own code',
+      why: buildProgressAwareWhy(snapshot, 'Your code hands a text to `eval` or to `new Function`. Both run it as JavaScript code. The page does not allow that, because the text comes from a visitor.'),
+      actions: [
+        'Find the place where your code makes a text and runs it. Which numbers and which operator does this text hold?',
+        'Which operators can stand in this text? What would your own code have to know about each of them?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-other-error',
+    questionId: 'js-evaluate-formula-string',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'call stack', 'too much recursion']) &&
+          includesAny(errorLine, ['expected a FormulaError']) &&
+          includesAny(errorLine, ['but the function threw']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators', 'stands in brackets first', 'brackets inside brackets', 'same levels inside']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-other-error',
+      title: 'Look at the error that your code throws',
+      why: buildProgressAwareWhy(snapshot, 'For a text that is not a formula, your function threw an error, but not a `FormulaError`. The message shows its name.'),
+      actions: [
+        'Do you know the error from the message? When your code throws it with `throw`, compare that line with the comment in the starter.',
+        'When it is a `TypeError` or a `RangeError`, your code went on after the mistake. Call your function with the text from the message, and look at the line that throws.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-no-error',
+    questionId: 'js-evaluate-formula-string',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(errorLine, ['but the function returned']) &&
+          includesAny(name, ['throws for']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators', 'stands in brackets first', 'brackets inside brackets', 'same levels inside']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-no-error',
+      title: 'This text is not a formula, but your code gave an answer',
+      why: buildProgressAwareWhy(snapshot, 'The message shows the text and what your function returned. Somewhere, your code went on although the text was already wrong.'),
+      actions: [
+        'Read the text one character at a time, and say what can come next: a number, an operator, a bracket, or the end. Where does it not fit?',
+        'Log what your code does at this place. Does it skip the character, or does it take it as something else?',
+        'Did your code reach the end of the text? What was still missing there?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-end-of-text',
+    questionId: 'js-evaluate-formula-string',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['ends too early']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators', 'throws for a character', 'throws for two values']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-end-of-text',
+      title: 'Look at the end of the text',
+      why: buildProgressAwareWhy(snapshot, 'In this check, nothing in the text is wrong, but something is missing at the end: a number, a bracket, or the whole formula.'),
+      actions: [
+        'Call your function with `\'3 +\'`, with `\'(3 + 1\'` and with an empty text. For each one, say what is missing.',
+        'What does your code know when it reaches the end of the text? Is a number still missing then, or a closing bracket?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-numbers',
+    questionId: 'js-evaluate-formula-string',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['reads one number', 'one operator between two']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-numbers',
+      title: 'Begin with one number and one operator',
+      why: buildProgressAwareWhy(snapshot, 'These checks have one number, or two numbers with one operator between them. Some numbers have several digits or a point, and there can be spaces around the operator.'),
+      actions: [
+        'Call your function with `\'1306\'`, with `\'40.075\'`, with `\'18+7\'` and with `\'18 + 7\'`. Log every part that your code reads.',
+        'Which of the four texts is the first with a wrong part? What does your code do at a space, and what at a point?',
+        'What does your code do with the answer at the end? Does it stay a number, and does it keep all its digits?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-spaces',
+    questionId: 'js-evaluate-formula-string',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['many spaces and without']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'stronger level before']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-spaces',
+      title: 'Write one formula with spaces and without them',
+      why: buildProgressAwareWhy(snapshot, 'Spaces can stand between two parts, but they do not have to. This check uses the same formulas with no spaces and with many.'),
+      actions: [
+        'Log the parts that your code finds in `\'14+30*2\'`, in `\'15-6\'` and in `\'  14   +30 *  2 \'`.',
+        'Where does your code expect a space? What happens there when it is missing, or when there are three?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-left-to-right',
+    questionId: 'js-evaluate-formula-string',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['from left to right']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-left-to-right',
+      title: 'Write down the steps for 9 - 4 - 2',
+      why: buildProgressAwareWhy(snapshot, 'All operators in this formula are on one level. The page says in which direction the machine goes.'),
+      actions: [
+        'Log each step of your code with its two numbers. Which step comes first, `9 - 4` or `4 - 2`?',
+        'Do the same for `2 - 7 + 4`. Do `+` and `-` come in the order of the text?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-order',
+    questionId: 'js-evaluate-formula-string',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-order',
+      title: 'Write down the steps in the order of the machine',
+      why: buildProgressAwareWhy(snapshot, 'These checks give your function machines with different levels. The message shows the formula, the levels and both answers. The first level in the list is the weakest one.'),
+      actions: [
+        'Underline the strongest operator of the formula from the message. Your code should work it out before its neighbors. Does it?',
+        'Log each step of your code with its two numbers and its operator, and compare with your steps on paper.',
+        'Does your code name an operator such as `*` when it decides about the order? What tells you that it is strong on this machine?',
+        'How many levels does the machine have? Does your code look at all of them?',
+        'Is the answer right when you make only this one call? Then look for something that your code keeps from an earlier call.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-distance',
+    questionId: 'js-evaluate-formula-string',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['distance between two numbers']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'front of a number as a sign']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-distance',
+      title: 'Draw a line for the operator ~',
+      why: buildProgressAwareWhy(snapshot, 'The operator `~` tells how far two numbers are away from each other. One of the numbers, or both, can be less than 0.'),
+      actions: [
+        'Mark -4 and 9 on a line of numbers. How many steps are between them?',
+        'Log what your code gives for `3 ~ 8`, `8 ~ 3` and `2 ~ -5`.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-sign',
+    questionId: 'js-evaluate-formula-string',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['front of a number as a sign', 'front of a bracket as a sign', 'sign before every operator', 'knows the minus sign']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators', 'stands in brackets first']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-sign',
+      title: 'Ask for every minus what it is',
+      why: buildProgressAwareWhy(snapshot, 'A minus can stand between two values, or in front of one. These checks have both kinds, also directly behind each other.'),
+      actions: [
+        'Take the formula from the message, and write O or S over each minus: O for an operator, S for a sign. How did you know?',
+        'Log what your code takes each minus for. Where is it different from your notes?',
+        'What belongs to a sign: the next number, a whole bracket, or everything behind it? Try `-2 ~ 5` and `-(2 + 1)`.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-brackets',
+    questionId: 'js-evaluate-formula-string',
+    priority: 89,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['stands in brackets first', 'brackets inside brackets', 'same levels inside']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-brackets',
+      title: 'Follow the formula into the bracket and out again',
+      why: buildProgressAwareWhy(snapshot, 'A bracket holds a formula of its own, and it can hold more brackets. The levels of the machine are the same inside and outside.'),
+      actions: [
+        'Try `\'9 - (2 * 3)\'` with the levels `[[\'*\'], [\'-\']]`. Log each step of your code.',
+        'Then try two brackets inside each other. Which `)` belongs to which `(` in your code?',
+        'What does your code remember while it is in the bracket: the number in front of it, the operator, the sign?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-random',
+    questionId: 'js-evaluate-formula-string',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['made at random']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators', 'front of a number as a sign', 'front of a bracket as a sign', 'sign before every operator', 'knows the minus sign', 'stands in brackets first', 'brackets inside brackets', 'same levels inside', 'divides by 0', '0 at every other place', 'distance between']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-random',
+      title: 'Make the formula from the message shorter',
+      why: buildProgressAwareWhy(snapshot, 'This check mixes everything: levels, signs, brackets, spaces and divisions by 0. The message shows a formula where your answer is different.'),
+      actions: [
+        'Take away one operator with its number, and call your function again. Go on until the answer gets right. What did you take away last?',
+        'Work out the short formula on paper, and compare each step with a log of your code.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-zero-and-mistake',
+    questionId: 'js-evaluate-formula-string',
+    priority: 83,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['also has a mistake']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators', 'throws for']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-zero-and-mistake',
+      title: 'Read on behind the division by 0',
+      why: buildProgressAwareWhy(snapshot, 'These texts have a division by 0 and also a mistake. The page says which of the two is more important.'),
+      actions: [
+        'Call your function with `\'4 / 0\'` and with `\'4 / 0 +\'`. The answers have to be different.',
+        'At which moment does your code decide to return `null`? What has it read until then?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-zero',
+    questionId: 'js-evaluate-formula-string',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['divides by 0', '0 at every other place']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-zero',
+      title: 'Look at each step with a 0',
+      why: buildProgressAwareWhy(snapshot, 'Only a division by 0 gives `null`, but it can also happen in the middle of a formula. A 0 at any other place is a normal number, and it can also be the answer.'),
+      actions: [
+        'Log each step of `5 / (1 / 0)`. What does JavaScript give for `1 / 0`, and what for the next step?',
+        'Log each step of `0 / 5` and of `0 * 8 + 3`. Does your code use a number as a condition there?',
+        'Is the number behind the `/` always written as 0 in the text? Look at `6 / (3 - 3)`.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-again',
+    questionId: 'js-evaluate-formula-string',
+    priority: 105,
+    matches: (snapshot) =>
+      anyFailingErrorIncludes(snapshot, ['first answer was right, but not']) ||
+      (snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['again after other calls']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators', 'front of a number as a sign', 'front of a bracket as a sign', 'sign before every operator', 'knows the minus sign', 'stands in brackets first', 'brackets inside brackets', 'same levels inside'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-again',
+      title: 'Call your function more than once',
+      why: buildProgressAwareWhy(snapshot, 'This check calls your function several times with the same formula. The levels change in between, and there are also calls with a mistake or a division by 0. One of the later answers was not right.'),
+      actions: [
+        'Which variables stand outside of your function? What do they hold after a call that threw an error?',
+        'Does your code remember something from an earlier call, such as an answer or a table? What has to be the same, so that you can use it again?',
+        'The check has one list for the levels, and turns it round between two calls. Does your code notice that?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-round',
+    questionId: 'js-evaluate-formula-string',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['does not round']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['reads one number', 'one operator between two', 'from left to right', 'stronger level before', 'other machines', 'one level for each', 'only some of the operators']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-round',
+      title: 'Compare the two numbers digit by digit',
+      why: buildProgressAwareWhy(snapshot, 'The page asks for the normal numbers of JavaScript, and this check looks at their last digits. The message shows your answer and the right one.'),
+      actions: [
+        'At which digit does the difference begin? Which formulas of this check have another answer, and at which digit?',
+        'Log the result of every step, before and after your code does something else with it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-speed',
+    questionId: 'js-evaluate-formula-string',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run']) &&
+          includesAny(errorLine, ['one call took', 'stopped after']) &&
+          includesAny(name, ['in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-speed',
+      title: 'Count the steps for a longer text',
+      why: buildProgressAwareWhy(snapshot, 'These checks use longer and longer formulas, up to 3,000 characters, and up to 100 brackets inside each other. Usually, the message names the length at which your code got too slow.'),
+      actions: [
+        'Count how often your code reads the same character. Do it for 5 brackets inside each other, and then for 6.',
+        'For a long formula without brackets, compare the time for 1,000 and for 2,000 characters. Is it twice as long, or four times?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-long-formulas',
+    questionId: 'js-evaluate-formula-string',
+    priority: 76,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-long-formulas',
+      title: 'The answer for a longer formula is wrong, not late',
+      why: buildProgressAwareWhy(snapshot, 'This check is about long formulas, but its message does not name a time. Your code was fast enough here, and the answer was not right.'),
+      actions: [
+        'The message names the length or shows the formula. Cut the formula into halves until you find a short one with a wrong answer.',
+        'Does your code hold a fixed number, for example for the length or for the number of brackets?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-evaluate-formula-string-default',
+    questionId: 'js-evaluate-formula-string',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-evaluate-formula-string-default',
+      title: 'Begin with two numbers and one operator',
+      why: buildProgressAwareWhy(snapshot, 'You can write this function in small steps. The first group of tests uses short formulas, and the long ones come at the end.'),
+      actions: [
+        'Return the right number for a text with one number, such as `7`.',
+        'Go on with one operator, and then with several operators of the same level.',
+        'Then add the levels, the brackets and the sign, one after the other. Leave the mistakes and the division by 0 for later.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-no-end',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 101,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['stopped after']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-no-end',
+      title: 'One test did not come to an end',
+      why: buildProgressAwareWhy(snapshot, 'The page stopped this test after a second and a half, so the tests after it did not run at all. A loop in your code has no end, or it does far too many steps.'),
+      actions: [
+        'Find the test whose message begins with "Stopped after". Call your function with a very small mat of this kind.',
+        'Log every tile when your code begins to look at it. Does the same tile come back again and again?',
+        'When does your loop end? Log the value that decides this, once in each round.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-inputs',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(errorLine, ['changed a mat of', 'that was there before', 'returned the mat itself']) ||
+          (includesAny(name, ['does not change']) && includesAny(errorLine, ['equal'])),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-inputs',
+      title: 'Compare the input before and after the call',
+      why: buildProgressAwareWhy(snapshot, 'The tests look at the mat, the start object and the list of cups again after the call. They have to be the same as before.'),
+      actions: [
+        'Log the input before the call and after it, and note what is different.',
+        'Look at every line in which your code writes to a list or to an object. Did your function make this list itself?',
+        'A copy of a list of rows is a new list. Are the rows in it new too? Try `copy[0] === mat[0]`.',
+        'Does another name in your code stand for the same object or list as `start` or `cups`?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-call-stack',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 99,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['call stack', 'too much recursion']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-call-stack',
+      title: 'Too many calls are open at the same time',
+      why: buildProgressAwareWhy(snapshot, 'The message is "Maximum call stack size exceeded", or in Firefox "too much recursion". It comes when too many calls wait inside other calls.'),
+      actions: [
+        'Which of your functions calls itself? Log how deep the calls are, for a small mat and for a larger one.',
+        'How deep can they get when one patch covers all 40,000 tiles?',
+        'Does the function also stop at a tile that it has seen before? Without that, two tiles can call each other without an end.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-car-forward',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['drives forward in all four directions']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-car-forward',
+      title: 'Follow the car for one step',
+      why: buildProgressAwareWhy(snapshot, 'These drives have only steps forward, and nothing stands in the way. The car drives to where its front points, and the row at the top has the number 0.'),
+      actions: [
+        'Take a car in row 2 and column 2. Write down its row and its column after one step up, right, down and left. Compare that with your code.',
+        'Does your object have exactly the entries row, column, facing and bumps? facing is one of the four texts.',
+        'How does your code read one tile? The row comes first, and then the column.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-car-turns',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['turns left and right without leaving']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-car-turns',
+      title: 'Write down all eight turns',
+      why: buildProgressAwareWhy(snapshot, 'A turn changes only the direction of the front, and never the tile. Left and right are the sides of a driver who sits in the car.'),
+      actions: [
+        'Make a small table with the four directions. Where does the front point after a turn to the left, and where after a turn to the right?',
+        'Turn the car to the left four times in a row, and log the direction after each turn. After the fourth one, it has the direction from the start again.',
+        'The car faces down. Where is the left hand of the driver on the mat?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-car-edges',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['at all four edges']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['stays in front of a box']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-car-edges',
+      title: 'Try a step over each edge',
+      why: buildProgressAwareWhy(snapshot, 'At the edge of the mat, the car stays on its tile, and that counts as a bump. There are four edges.'),
+      actions: [
+        'What does your code read for the row above the first one? And what for the column before the first one? Log both.',
+        'Do you get an error, a car outside of the mat, or a missing bump? Compare the four edges with each other.',
+        'Try a mat that has more columns than rows, and one that has more rows than columns.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-car-bumps',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['stays in front of a box', 'goes on with the next step after a bump']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-car-bumps',
+      title: 'Look at the moment of a bump',
+      why: buildProgressAwareWhy(snapshot, 'When the next tile is not free, only one thing changes: the number of bumps. The place and the direction stay the same, and the drive goes on.'),
+      actions: [
+        'Let the car drive against the same box three times. How many bumps do you count?',
+        'Log the place, the direction and the bumps after every step of the drive in the test. Where is the first difference?',
+        'Does your code look at the next tile before the car moves, or after that?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-car-long-drive',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['after every step of a longer drive', 'works without any step']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-car-long-drive',
+      title: 'Find the first step with a wrong result',
+      why: buildProgressAwareWhy(snapshot, 'The drive in this check mixes steps, turns, boxes and edges. The message names the steps up to the first difference.'),
+      actions: [
+        'Draw the mat from the test on paper, and move a coin over it, one step after the other.',
+        'Call your function twice with the same input. Do you get the same result both times?',
+        'With an empty text of steps, the result has the place and the direction from the start, and 0 bumps.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-patches-corners',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['meet only at a corner']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['wherever it stands']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-patches-corners',
+      title: 'Look at two tiles that meet at a corner',
+      why: buildProgressAwareWhy(snapshot, 'Two tiles touch only when they share a side. So every tile touches at most four others.'),
+      actions: [
+        'Call colorPatches with a mat of two rows: red, blue and then blue, red. Each color has two patches there.',
+        'Take the tile in the middle of a mat with three rows and three columns. Which other tiles does your code look at from there?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-patches-empty',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['an empty list for an empty mat']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-patches-empty',
+      title: 'Call colorPatches with an empty list',
+      why: buildProgressAwareWhy(snapshot, 'An empty mat has no row and no color. So the result is a list without any entry.'),
+      actions: [
+        'Log colorPatches([]). It should be an empty list, and not null, undefined or an error.',
+        'Which line of your code expects at least one row?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-patches-order',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['in the order in which they come first']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-patches-order',
+      title: 'Look at the order of the colors',
+      why: buildProgressAwareWhy(snapshot, 'The colors come in the order in which a reader meets them: the top row first, and each row from left to right.'),
+      actions: [
+        'Read the mat from the test aloud like a page, and write down every color when you hear it for the first time.',
+        'Does your code sort the result, or does it go through the columns first?',
+        'Where does your code store the colors? Does this place keep the order in which they come in?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-patches-any-text',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['any text as a color']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['counts the patches of every color']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-patches-any-text',
+      title: 'Try colors with unusual names',
+      why: buildProgressAwareWhy(snapshot, 'A color is any text, so it can look like a number, or like a name that JavaScript uses itself. Two texts are the same color only when they are exactly equal.'),
+      actions: [
+        'Try the colors "12" and "7", in this order. Are they still in this order in your result?',
+        'Try the color "constructor". What does your code find when it looks this color up for the first time?',
+        'Does your code change a text before it compares it?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-patches-groups',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 89,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['counts the patches of every color', 'any shape as one patch', 'wherever it stands', 'one row, one column', 'patches of 40 small mats']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-patches-groups',
+      title: 'Color the patches on paper',
+      why: buildProgressAwareWhy(snapshot, 'All connected tiles of one color are one patch, whatever shape it has. Each tile belongs to exactly one patch.'),
+      actions: [
+        'Draw the mat of the failing test, and give every patch a number. Then log which number your code gives to each tile.',
+        'Add up the sizes of all patches that your code finds. Is the sum the number of tiles on the mat? If it is larger, some tile was counted twice.',
+        'Take a patch with the shape of a U. Does your code find one patch or two?',
+        'patches and largest are two numbers for each color. What happens to largest when a smaller patch comes later?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-one-cup',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['every tile around one cup']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-one-cup',
+      title: 'Fill in the minutes for one cup by hand',
+      why: buildProgressAwareWhy(snapshot, 'Here is one cup on a mat with plain tiles only. The tile with the cup has the minute 0, and each step away from it adds one minute.'),
+      actions: [
+        'Draw the mat from the test, and write the minutes into the tiles. Compare each row with your result.',
+        'Are all rows of your result the same? Then write a number into one row, and look at the other rows.',
+        'Does your code also give a new minute to the tile with the cup?',
+        'In minute 1, only the tiles next to the cup get wet. Can your code go further in one minute?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-all-cups',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 87,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['all cups run at the same time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-all-cups',
+      title: 'Let two cups fall over',
+      why: buildProgressAwareWhy(snapshot, 'All cups fall over in minute 0. For each tile, only the juice that comes first counts.'),
+      actions: [
+        'Take a row of seven plain tiles with a cup at each end. Write the minutes down by hand. The middle tile has the largest one.',
+        'When does the second cup start in your code, and what does the mat look like at this moment?',
+        'What happens in your code when the juice reaches a tile that has a minute already?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-quiet-minute',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['no tile gets wet for a minute']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['faster way around wool', 'around boxes', 'never gets wet']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-quiet-minute',
+      title: 'Watch a minute in which nothing seems to happen',
+      why: buildProgressAwareWhy(snapshot, 'Juice can be on its way into a wool tile, and then no tile gets wet in this minute. The juice still goes on after that.'),
+      actions: [
+        'Take one plain tile with a cup and two wool tiles after it. Write down for each minute which tile gets wet.',
+        'When does your code decide that the juice has stopped?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-wool',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['a wool tile two minutes']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-wool',
+      title: 'Follow the juice into a wool tile',
+      why: buildProgressAwareWhy(snapshot, 'A wool tile gets wet two minutes after the first tile that touches it got wet. A second wet tile beside it changes nothing.'),
+      actions: [
+        'Take a plain tile with a cup, then a wool tile, then a plain tile. The minutes are 0, 2 and 3. What do you get?',
+        'Which tile decides how long a step takes in your code: the wet one, or the one that gets wet?',
+        'From which minute on does your wool tile pass the juice on?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-faster-way',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['faster way around wool']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['around boxes', 'never gets wet']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-faster-way',
+      title: 'Compare two ways to the same tile',
+      why: buildProgressAwareWhy(snapshot, 'The way with fewer tiles is not always the faster one, because wool needs two minutes. The tile takes the smallest minute of all ways.'),
+      actions: [
+        'Take a mat of the failing test, and find a tile with a wrong minute. Write down both ways to it with their minutes.',
+        'Log the tiles in the order in which your code looks at their neighbors, each with its minute. Do the minutes ever get smaller in this list?',
+        'What does your code do when it finds a tile for the second time?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-under-a-cup',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 83,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['under every cup in minute 0']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-under-a-cup',
+      title: 'Put a cup on a wool tile',
+      why: buildProgressAwareWhy(snapshot, 'A tile with a cup is wet in minute 0, whatever kind of tile it is.'),
+      actions: [
+        'Try a mat with one wool tile and a cup on it. The result is one row with a 0.',
+        'Try two wool tiles with a cup on the first one. The minutes are 0 and 2.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-boxes',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['around boxes and never over a corner']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['never gets wet']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-boxes',
+      title: 'Let the juice run around a box',
+      why: buildProgressAwareWhy(snapshot, 'The juice goes only over tiles that share a side, so it needs more time when boxes stand in the way. It can also have to go back up.'),
+      actions: [
+        'Draw the mat from the test, and follow the juice with a pencil. Where does it turn?',
+        'Which minute do the tiles behind a box get in your code, and which way does this minute belong to?',
+        'Can the juice pass between two boxes that meet at a corner? By the rules, it cannot.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-dry-tiles',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 81,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, ['never gets wet', 'without a cup']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-dry-tiles',
+      title: 'Look at the tiles that stay dry',
+      why: buildProgressAwareWhy(snapshot, 'The result has an entry for every tile. A tile that never gets wet has null there, and that is also true for a tile with a box.'),
+      actions: [
+        'Log the result for a mat without any cup. Every entry is null, and not undefined, -1 or Infinity.',
+        'What does your code store for a tile with a box, when the tile beside it gets wet?',
+        'For an empty mat, the result is an empty list. Which line of your code expects a first row?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-soak-more-mats',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'took']) &&
+          includesAny(name, ['minutes for 40 small mats', '30 rows and 30 columns', 'very long way']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-soak-more-mats',
+      title: 'Take the mat of the failing test',
+      why: buildProgressAwareWhy(snapshot, 'The checks for single rules passed. These mats mix several rules, or the way of the juice is very long.'),
+      actions: [
+        'Find the first tile with a different minute. Which of its neighbors got wet first?',
+        'Take rows and columns away from the mat, as long as your answer stays wrong. A small mat shows the mistake best.',
+        'Is only a large mat wrong? Then look at how your code decides that it has finished. A minute can also have four digits.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-large-answer',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'took', 'exceeded']) &&
+          includesAny(name, ['in time']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-large-answer',
+      title: 'The answer for a larger mat is wrong, not late',
+      why: buildProgressAwareWhy(snapshot, 'This check is about large mats, but its message does not name a time. Your code was fast enough here, and a number in the answer is not right.'),
+      actions: [
+        'size in the message is the number of rows and columns. Make a mat with the same pattern and this size, and call your function with it.',
+        'Is it right for 10 rows and wrong for 20? Then think about what changes when a row or a column has two digits.',
+        'Can two different tiles look like the same one in your code?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-large-speed',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 77,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, [' took ', 'used up its']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-large-speed',
+      title: 'Count how often your code looks at a tile',
+      why: buildProgressAwareWhy(snapshot, 'One call must finish within half a second. A message with "took" names the function and the size of the mat for which your code was too slow.'),
+      actions: [
+        'Count the steps of your code for a mat with 1,000 tiles and for one with 2,000. Are there twice as many, or four times as many?',
+        'How does your code find out whether it has seen a tile before? How many entries does it read for this?',
+        'Look for copies and searches of whole lists inside your loops.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-grid-steps-groups-and-spread-default',
+    questionId: 'js-grid-steps-groups-and-spread',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-grid-steps-groups-and-spread-default',
+      title: 'Write one function, run the tests, then write the next one',
+      why: buildProgressAwareWhy(snapshot, 'The three functions do not need each other. The name of each group of tests tells you which function it calls.'),
+      actions: [
+        'Begin with driveCar. First let the car drive forward, then add the turns, and then the boxes and the edges.',
+        'For colorPatches, begin with a mat of two rows, and write the answer down by hand first.',
+        'For soakTimes, begin with one cup and plain tiles only. Then add more cups, the boxes and the wool.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-no-end',
+    questionId: 'js-tiny-test-library',
+    priority: 111,
+    matches: (snapshot) =>
+      snapshot.failedTests.some(({ errorLine }) => includesAny(errorLine, ['stopped after'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-no-end',
+      title: 'Look for a loop that does not end',
+      why: buildProgressAwareWhy(snapshot, 'One test was stopped, because your code kept the browser busy. The tests after it did not run at all.'),
+      actions: [
+        'Only one test has the message "Stopped after". Its name tells you whether the loop is in createChecks or in same.',
+        'Log a line in every round of each loop. What has to change so that the loop ends, and does it change?',
+        'await alone does not help: a loop that waits only for promises that are already done keeps the browser busy too.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-not-written-yet',
+    questionId: 'js-tiny-test-library',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(({ name, errorLine }) => !name.startsWith('same') && includesAny(errorLine, ['not implemented'])),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-not-written-yet',
+      title: 'One function of createChecks is not written yet',
+      why: buildProgressAwareWhy(snapshot, 'Some tests end with "Not implemented". So at least one of the functions group, check, prepare and run still has the line of the starter.'),
+      actions: [
+        'Begin with check and run. Get the report for one check that passes right.',
+        'Then add one thing at a time: a check that throws, promises, groups, prepare functions, and the time limit at the end.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-run-stays-open',
+    questionId: 'js-tiny-test-library',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      includesAny(snapshot.errorLine, ['run() has not ended']) &&
+      !includesAny(snapshot.firstFailName, ['the time limit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-run-stays-open',
+      title: 'Find the promise that your run waits for',
+      why: buildProgressAwareWhy(snapshot, 'In this test, nothing is left to wait for, but the promise from run is still open.'),
+      actions: [
+        'Log a line before and after each await in your code. Which line comes last?',
+        'Which promise is this, and who fulfils it? When a check has ended, nobody has to wait for its clock.',
+        'A promise that you make by hand ends only when your code calls resolve or reject. Is there a way through your code without such a call?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-reading-the-file',
+    questionId: 'js-tiny-test-library',
+    priority: 102,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['a check waits for run']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-reading-the-file',
+      title: 'Find the function that runs at the wrong time',
+      why: buildProgressAwareWhy(snapshot, 'This check writes a line into a list whenever a function runs. While the file is read, only the functions of the groups run. The function of a check comes later.'),
+      actions: [
+        'Find every line of your code that calls fn. At which moment is this line reached?',
+        'The function of a group has to be finished before the line after group(…) runs.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-first-report',
+    questionId: 'js-tiny-test-library',
+    priority: 104,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['whatever its function returns']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-first-report',
+      title: 'Get the simplest report right first',
+      why: buildProgressAwareWhy(snapshot, 'This test has no groups and no failure: a few checks run, and all of them pass. Get this report right before you look at the others.'),
+      actions: [
+        'Compare your report with the one in the message, field by field. Is a field missing, or is there one too many?',
+        'Is the list empty or too short? Then find out what your run waits for before it returns.',
+        'The checks return false, a text and an error object. Does your code look at the returned value?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-order',
+    questionId: 'js-tiny-test-library',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['only when the one before has ended']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-order',
+      title: 'Log when each check starts and ends',
+      why: buildProgressAwareWhy(snapshot, 'The checks in this test wait until the test lets them go. The next check must not start before that.'),
+      actions: [
+        'Write a log line before and after each check. In the right order, no start comes between the start and the end of another check.',
+        'Which line of your code waits for a check? Is it inside of a function that nobody waits for?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-names',
+    questionId: 'js-tiny-test-library',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['joins the names']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-names',
+      title: 'Follow the groups from top to bottom',
+      why: buildProgressAwareWhy(snapshot, 'This test looks at names and order: checks before, inside and after inner groups.'),
+      actions: [
+        'Log the full name at the moment when a check is written. Do it for a check that stands after an inner group.',
+        'Which group is open when the function of an inner group has ended? Write it down for three levels.',
+        'Do two checks need two different functions in your code? Here, all of them have the same one.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-same-names',
+    questionId: 'js-tiny-test-library',
+    priority: 87,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['can have the same name']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-same-names',
+      title: 'Look for names that are used as keys',
+      why: buildProgressAwareWhy(snapshot, 'In this test, two groups have the same name, and one of them has two checks with the same name. All of them must stay apart.'),
+      actions: [
+        'Search your code for a place where a name is a key, or where you look for something by its name. What happens there with the same name twice?',
+        'Which prepare function runs before each check? The second group has its own one.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-two-libraries',
+    questionId: 'js-tiny-test-library',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['createChecks begins with nothing']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-two-libraries',
+      title: 'Make two libraries and compare them',
+      why: buildProgressAwareWhy(snapshot, 'This check makes several libraries, and some of them have no check. Each of them must know only what was written in it.'),
+      actions: [
+        'Which variables of your code stand outside of createChecks? Do they keep something between two calls?',
+        'What does run return when there is nothing to run?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-failures',
+    questionId: 'js-tiny-test-library',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['the others still run', 'is not an error', 'is a failure too']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-failures',
+      title: 'Go through the ways in which a function can end',
+      why: buildProgressAwareWhy(snapshot, 'A function can return, throw, or return a promise that is fulfilled or rejected. These checks also throw values that are not errors, such as undefined and an empty string.'),
+      actions: [
+        'Try each way with one small check. Which one gives a wrong result, or stops the run?',
+        'How does your code decide that a check has failed? Try this decision with undefined and with an empty string.',
+        'Call the part that makes the message with null, with 404 and with a TypeError.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-second-run',
+    questionId: 'js-tiny-test-library',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['every run does everything']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-second-run',
+      title: 'Compare the reports of the four runs',
+      why: buildProgressAwareWhy(snapshot, 'This test calls run four times. One check fails in the third run only, and in the fourth run it passes again. The earlier reports must stay as they are.'),
+      actions: [
+        'Print the report after each run. Which numbers or entries are left from the run before?',
+        'Is the list of checks still complete after the first run?',
+        'Which objects are used by more than one run?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-prepare',
+    questionId: 'js-tiny-test-library',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['prepare runs before each check', 'prepare does not run for', 'prepare can stand below', 'a prepare function']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-prepare',
+      title: 'Write down which prepare functions belong to a check',
+      why: buildProgressAwareWhy(snapshot, 'A check can have prepare functions from several groups, and each of them can fail or return a promise.'),
+      actions: [
+        'Take the check from the message. List all groups around it, from the outside to the inside, with their prepare functions.',
+        'At which moment does your code put this list together? Which prepare functions are known then?',
+        'What does your code do with the promise of a prepare function?',
+        'When one of them fails, which functions must not run any more?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-limit',
+    questionId: 'js-tiny-test-library',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['calls wait once', 'that never ends fails', 'together', 'a wait that ends after', 'a wait of the first run', 'after its limit']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-limit',
+      title: 'Think of the check and its clock as two runners',
+      why: buildProgressAwareWhy(snapshot, 'A check and its clock run at the same time, and either of them can end first. The later one still ends at some moment, often while the next check is running.'),
+      actions: [
+        'Log each call of wait. There is one for each check, and it comes when this check starts.',
+        'What does your code do when the clock ends after the check? And when the check ends after the clock?',
+        'Does a clock know its check and its run?',
+        'A check can reject after its limit, and a clock of yours can reject after its check. Who listens to these promises? Try it with a check that throws at once.',
+        'When the message says that run() has not ended, look for a promise that your code waits for without a need.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-same-single',
+    questionId: 'js-tiny-test-library',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['writes both values', 'knows NaN']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-same-single',
+      title: 'Begin with single values',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare numbers, texts, booleans, null and undefined, and also NaN and negative zero. The message has to show the difference between 9 and "9".'),
+      actions: [
+        'Write a small function that turns one value into its text, and try it alone with every type from the rules.',
+        'Which comparison does the page name for single values? What does it say about NaN, and about 0 and -0?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-same-path',
+    questionId: 'js-tiny-test-library',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['says nothing when', 'names the path', 'a missing key', 'an item that is missing', 'the object itself has', 'names only the first']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-same-path',
+      title: 'Follow the path with your finger',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare arrays and objects with other arrays and objects inside. For the message, every step into a value needs the path so far, and the keys have to come in the right order.'),
+      actions: [
+        'Print the path at every step of your function. Where does it differ from the one in the message?',
+        'Which keys does your code go through, and in which order? Try two objects that each have a key that the other one does not have.',
+        'How do you find out whether a key is there? Try your way with the key toString and with a value that is undefined.',
+        'Is there a second difference later in the two values? Only the first one counts.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-same-kinds',
+    questionId: 'js-tiny-test-library',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['four different things', 'stand for the same moment']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-same-kinds',
+      title: 'Find out what kind of value you have',
+      why: buildProgressAwareWhy(snapshot, 'For typeof, an array, a date, an object and null all have the same type. The rules treat them in four different ways.'),
+      actions: [
+        'Print typeof for an array, a date, null and an object. Then print Object.keys for all of them but null. What does this tell you, and what does it not?',
+        'What does your code do when the two values are of a different kind?',
+        'When are two dates the same, and how can you read this from a date?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-message-in-the-report',
+    questionId: 'js-tiny-test-library',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          includesAny(name, ['gets into the report']) &&
+          !includesAny(errorLine, ['not run:', 'stopped after']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-message-in-the-report',
+      title: 'Use both functions together',
+      why: buildProgressAwareWhy(snapshot, 'This check calls same inside of a check and reads the report. So it needs both functions.'),
+      actions: [
+        'First look at the other checks. When those for same pass, the mistake is on the way from the error to the report.',
+        'Does same throw an Error, or does it only return something?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-tiny-test-library-default',
+    questionId: 'js-tiny-test-library',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tiny-test-library-default',
+      title: 'Begin with one check',
+      why: buildProgressAwareWhy(snapshot, 'The two functions do not need each other, so you can write them one after the other.'),
+      actions: [
+        'Make one check that passes and one that throws. Get run to return the right report for these two.',
+        'Then add one thing at a time: promises, groups, prepare functions, and the time limit at the end.',
+        'For same, begin with two numbers. Then compare two objects with one key.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-no-end',
+    questionId: 'js-repair-desk-class',
+    priority: 110,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['stopped after']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-no-end',
+      title: 'Look for a loop that does not end',
+      why: buildProgressAwareWhy(snapshot, 'One check was stopped because your code kept the browser busy. The checks after it did not run.'),
+      actions: [
+        'Find the check with the message "Stopped after". Make its calls one by one, with a log before and after each of them. Which call does not come back?',
+        'Log the line in every round of your loop. Is anything different from the round before?',
+        'When does your loop stop? Try it with jobs in the line for which nobody is free.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-basics',
+    questionId: 'js-repair-desk-class',
+    priority: 102,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'to a helper who has the skill',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-basics',
+      title: 'Follow one job from the guest to the helper',
+      why: buildProgressAwareWhy(snapshot, 'This check uses two helpers and four jobs. Nobody can repair the last one. It compares what every call returns, and what jobsOf and waiting return.'),
+      actions: [
+        'Read the message: it shows what your code returned and what the test wanted. Is an entry missing, or does an object have other properties?',
+        'Compare one entry from bring with one entry from jobsOf. They have different forms. The page describes both.',
+        'Log what the desk stores after each call. Is every value still the one that the guest gave, also a 0?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-fewest',
+    questionId: 'js-repair-desk-class',
+    priority: 98,
+    matches: (snapshot) => {
+      const ran = snapshot.failedTests.filter(({ errorLine }) => !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']));
+      const failed = (needles: string[]) => ran.some(({ name }) => includesAny(name, needles));
+      // arrive or finish does not give out anything yet: the rule about the waiting jobs fits better.
+      const givesNothing =
+        !failed(['counts only jobs that are not finished']) &&
+        ran.some(
+          ({ name, errorLine }) =>
+            includesAny(errorLine, ['expected [] to']) && includesAny(name, ['waiting jobs to a helper who arrives', 'to the helper who has room again']),
+        );
+      return (
+        snapshot.passCount > 0 &&
+        !givesNothing &&
+        failed([
+          'with the fewest open jobs',
+          'more open jobs than the limit',
+          'counts only jobs that are not finished',
+        ])
+      );
+    },
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-fewest',
+      title: 'Write down the open jobs of every helper',
+      why: buildProgressAwareWhy(snapshot, 'These checks compare helpers by the number of jobs that are open at this moment, and they look at the limit of each helper.'),
+      actions: [
+        'Make a small table for the failing test: one row for each helper, with the skills, the limit and the open jobs. Change it after every call and compare it with a log of your desk.',
+        'Which number do you compare: open jobs, free places, or all jobs of the day?',
+        'What does your code do with a limit of 0? And what does it do when the helper that it likes best is full?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-equal',
+    questionId: 'js-repair-desk-class',
+    priority: 99,
+    matches: (snapshot) => {
+      const ran = snapshot.failedTests.filter(({ errorLine }) => !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']));
+      const failed = (needles: string[]) => ran.some(({ name }) => includesAny(name, needles));
+      // arrive or finish does not give out anything yet: the rule about the waiting jobs fits better.
+      const givesNothing =
+        !failed(['counts only jobs that are not finished']) &&
+        ran.some(
+          ({ name, errorLine }) =>
+            includesAny(errorLine, ['expected [] to']) && includesAny(name, ['waiting jobs to a helper who arrives', 'to the helper who has room again']),
+        );
+      return (
+        snapshot.passCount > 0 &&
+        !givesNothing &&
+        failed([
+          'between helpers with equally many jobs',
+          'when a job was given out',
+          'a job from the line as a last job',
+        ]) &&
+        !failed(['with the fewest open jobs', 'more open jobs than the limit']) &&
+        (!failed(['counts only jobs that are not finished']) || failed(['between helpers with equally many jobs']))
+      );
+    },
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-equal',
+      title: 'Look at the helpers who have equally many jobs',
+      why: buildProgressAwareWhy(snapshot, 'In these checks, several helpers have the same number of open jobs. Then the last job that each of them got decides.'),
+      actions: [
+        'Write down in which order the jobs of the failing test went out. For each helper, mark the last one.',
+        'When does your code change what it remembers about the last job? Compare this moment with the rule on the page.',
+        'What does your code remember for a helper who has not got a job yet?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-line',
+    questionId: 'js-repair-desk-class',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'sorts the line by urgency',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-line',
+      title: 'Compare the line with the order of the calls',
+      why: buildProgressAwareWhy(snapshot, 'This check brings eight jobs without a helper and reads the line. Some jobs have the same urgency, and some ids look like numbers.'),
+      actions: [
+        'Write the eight jobs on paper with their urgency, in the order in which they come. Sort them by hand and compare.',
+        'Are the most urgent jobs right? Then look only at the jobs with the same urgency. In which order does your code store them?',
+        'Try 9 and 10, and also 0. Does your code compare numbers?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-next-job',
+    questionId: 'js-repair-desk-class',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'nobody at the desk can repair it',
+            'waiting jobs to a helper who arrives',
+            'to the helper who has room again',
+            'when no waiting job fits',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-next-job',
+      title: 'Check every waiting job, one by one',
+      why: buildProgressAwareWhy(snapshot, 'In these checks, jobs wait in line when a helper arrives, when a job is finished, or when a guest brings one more. The first job in line is not always one that a free helper can do.'),
+      actions: [
+        'Write down the line before the failing call. Which of these jobs can the helper do, and how many of them fit into the limit?',
+        'What does your code do after it finds a job that nobody can take?',
+        'How many jobs can your code give out in one call?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-refused',
+    questionId: 'js-repair-desk-class',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'refuses a name or an id',
+            'refuses to list the jobs',
+            'refuses to finish a job',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-refused',
+      title: 'Look at the desk after a refused call',
+      why: buildProgressAwareWhy(snapshot, 'These checks make calls that cannot work. Each of them has to throw an Error, and the desk has to be the same as before.'),
+      actions: [
+        'Read the message. If a function was expected to throw, find the call in the test that did not. Which rule on the page refuses it?',
+        'Log waiting and jobsOf before and after the refused call. What has changed?',
+        'An id can belong to a job that waits, to an open job or to a finished job. What does your code do in each of the three cases?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-shared',
+    questionId: 'js-repair-desk-class',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'when the caller changes a list or a job',
+            'keeps two desks apart',
+            'when the caller changes an answer',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-shared',
+      title: 'Find out who else holds your objects',
+      why: buildProgressAwareWhy(snapshot, 'These checks change the lists and objects that they gave to the desk or got from it, and they use two desks at the same time.'),
+      actions: [
+        'List every object that comes in through arrive and bring. What does your desk keep of each one?',
+        'List every object that goes out through a return. Is it the same object that the desk goes on using? Look inside the lists too.',
+        'Is there any data that does not belong to one desk, for example a list outside the class?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-go-home',
+    questionId: 'js-repair-desk-class',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'who goes home to others',
+            'at its old place in line',
+            'when a job moves twice',
+            'lets the rest wait',
+            'right after somebody has gone home',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-go-home',
+      title: 'Write down the desk before and after goHome',
+      why: buildProgressAwareWhy(snapshot, 'These checks send a helper home who has open jobs. Then they look at every job: who has it now, or where does it stand in line?'),
+      actions: [
+        'Before the call, write down the line and the open jobs of the helper. Then put these jobs into the line by hand. In which order do they stand?',
+        'Compare the answer of goHome with this order. Did a job go to the helper who leaves, or to somebody who is full?',
+        'After the call, finish one of the jobs that got a new helper. Who gets room by that, and what does your desk think?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-comes-back',
+    questionId: 'js-repair-desk-class',
+    priority: 84,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'who comes back as a new one',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-comes-back',
+      title: 'Look for what is left of a helper who went home',
+      why: buildProgressAwareWhy(snapshot, 'In this check, two helpers go home. One of them arrives again, with other skills and another limit.'),
+      actions: [
+        'Log everything that the desk stores about this name after goHome. What is still there?',
+        'What does your code know about the last job of this helper, and about the place among those who arrived?',
+        'Does arrive accept the name again?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-one-call',
+    questionId: 'js-repair-desk-class',
+    priority: 83,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'jobs that one call has given out',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-one-call',
+      title: 'Compare the jobs that go out in one call',
+      why: buildProgressAwareWhy(snapshot, 'In this check, one call gives a job to each of two helpers. After that, both have one open job, and the next job has to find the right one of them.'),
+      actions: [
+        'Log what your code remembers about the last job of both helpers after this call. Can it tell which of the two jobs went out first?',
+        'Where does this value come from, and how often does it change during one call?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-refused-home',
+    questionId: 'js-repair-desk-class',
+    priority: 82,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'refuses to send somebody home',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-refused-home',
+      title: 'Call goHome with a wrong name',
+      why: buildProgressAwareWhy(snapshot, 'This check sends somebody home who never came, and sends the same helper home twice. Both calls have to throw an Error and leave the desk as it was.'),
+      actions: [
+        'What does your code find for a name that is not at the desk? What does it do then?',
+        'Log waiting and jobsOf before and after the refused call. Is there any difference?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-whole-day',
+    questionId: 'js-repair-desk-class',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'on which helpers come and go',
+            'a busy day with a long line',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-whole-day',
+      title: 'Find the first call with another answer',
+      why: buildProgressAwareWhy(snapshot, 'These checks play a whole day, call by call, and stop at the first wrong answer. The message names this call.'),
+      actions: [
+        'Play the day up to this call and log the line and the open jobs of every helper. What does the page say about this situation?',
+        'Leave out calls as long as the mistake stays. A short list is easier to follow on paper.',
+        'Often, the mistake was made earlier. Which call left something in the desk that is not right?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-random-days',
+    questionId: 'js-repair-desk-class',
+    priority: 78,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after']) &&
+          includesAny(name, [
+            'days with random calls',
+          ]),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-random-days',
+      title: 'Ask where every job is',
+      why: buildProgressAwareWhy(snapshot, 'This check makes random calls. After each one, it asks the desk where every job is, whether the line is in order, and whether anybody has too many jobs. The message names the call and the mistake.'),
+      actions: [
+        'Read the message and find the rule that it breaks.',
+        'Write a small function that logs the line and the open jobs of all helpers, and call it after each call of the failing day.',
+        'Does your desk store the same fact in two places? Compare the two after each call.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-repair-desk-class-default',
+    questionId: 'js-repair-desk-class',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repair-desk-class-default',
+      title: 'Begin with step 1, and add one rule at a time',
+      why: buildProgressAwareWhy(snapshot, 'The tests stand in the order of the three steps. When the first ones pass, many of the later ones get easier.'),
+      actions: [
+        'Write arrive and bring for one helper with one skill. Then add the limit, the line, and the choice between several helpers.',
+        'Go on with finish, and run the tests of step 1 again after every change.',
+        'Read the rules of goHome before you write it. What does your desk have to know about a job for this?',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-no-end',
+    questionId: 'js-quiet-logger',
+    priority: 104,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['stopped after', 'not run:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-no-end',
+      title: 'Look for a loop that does not end',
+      why: buildProgressAwareWhy(snapshot, 'Your code kept the browser busy for so long that the run was stopped. The calls in these checks have little to do, so an endless loop is more likely than a slow one. The checks after it did not run.'),
+      actions: [
+        'The message "Stopped after" stands at one check only. Make the calls of this check one by one. Which call does not come back?',
+        'Count the rounds of every loop, and throw an error of your own after 1,000 rounds. Which loop is it?',
+        'What does this loop change in the Map or the list that it goes through?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-two-messengers',
+    questionId: 'js-quiet-logger',
+    priority: 103,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      ((snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['keeps two messengers apart']),
+      ) &&
+      anyFailingTestNameIncludes(snapshot, ['compares only the fields']) &&
+      !anyFailingTestNameIncludes(snapshot, ['when groupSize warnings are waiting'])) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['keeps two messengers apart']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['when groupSize warnings are waiting', 'whose quiet time is over']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-two-messengers',
+      title: 'Look at what stands outside the function',
+      why: buildProgressAwareWhy(snapshot, 'The check makes two messengers with different options. What one of them remembers must not change the other one.'),
+      actions: [
+        'Which variables does your file have outside createMessenger?',
+        'Call createMessenger twice and report the same warning to both. Is the second one held back?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-rejection',
+    questionId: 'js-quiet-logger',
+    priority: 89,
+    matches: (snapshot) => anyFailingErrorIncludes(snapshot, ['no connection']) && !anyFailingTestNameIncludes(snapshot, ['flush sends the whole waiting list', 'holds the same warning back', 'lets the last warning that was held back', 'whose quiet time is over', 'the urgent warning is the last one']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-rejection',
+      title: 'Look for the promise that nobody handles',
+      why: buildProgressAwareWhy(snapshot, 'The error "No connection" comes from the send function of the test. It means that a group was lost, and that the error came out of your code.'),
+      actions: [
+        'Which line of your code gets the promise from send? What happens there when it is rejected?',
+        'Does the function around it return a promise too? Who handles that one?',
+        'A group can go out because of report, tick, reportUrgent or flush. Is its promise handled in all four cases?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-send-in-time',
+    questionId: 'js-quiet-logger',
+    priority: 101,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['flush sends the whole waiting list']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-send-in-time',
+      title: 'Find out when send is called',
+      why: buildProgressAwareWhy(snapshot, 'The check reads the group directly after flush has returned. It does not wait. When the page closes, there is no later moment either.'),
+      actions: [
+        'Put a console.log in front of your call of send, and one after your call of flush. Which one comes first?',
+        'Is there an await, a then or a setTimeout in front of send?',
+        'Does flush also send a list that is short and young?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-twice',
+    questionId: 'js-quiet-logger',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      ((snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['sends nothing twice']),
+      ) &&
+      anyFailingTestNameIncludes(snapshot, ['when groupSize warnings are waiting'])) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['sends nothing twice']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['has waited maxWait seconds', 'nothing is waiting', 'holds the same warning back']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-twice',
+      title: 'Call flush while a group is on its way',
+      why: buildProgressAwareWhy(snapshot, 'The promise of the first group is still open in this check. Other calls come in the meantime.'),
+      actions: [
+        'Print your waiting list directly before and directly after the call of send.',
+        'What does a second flush find in this list?',
+        'A new group is due while the first one is on its way. Does your code send it, or does it wait for the answer?',
+        'What happens to a warning that joins while the group is on its way, when the promise is then fulfilled?',
+        'The promise is fulfilled with an object. What does your code do with this value?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-inputs',
+    questionId: 'js-quiet-logger',
+    priority: 99,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      ((snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['does not change a warning, or a list']),
+      ) &&
+      anyFailingTestNameIncludes(snapshot, ['when groupSize warnings are waiting']) &&
+      !anyFailingTestNameIncludes(snapshot, ['has waited maxWait seconds'])) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['does not change a warning, or a list']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['waiting time also when a warning joins', 'holds the same warning back', 'exactly quietFor seconds', 'starts the quiet time when the warning joins', 'lets the last warning that was held back', 'puts a group that failed back', 'does not try again by itself', 'keeps heldBack when a group fails']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-inputs',
+      title: 'Compare the data before and after',
+      why: buildProgressAwareWhy(snapshot, 'The check keeps the warnings that it reported and the arrays that send got. Later, it looks at them again.'),
+      actions: [
+        'Does your code write anything on a warning?',
+        'Is the array that you give to send the same one that you change afterwards?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-same-warning',
+    questionId: 'js-quiet-logger',
+    priority: 98,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      ((snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['compares only the fields', 'different values for the same warning']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['holds the same warning back'])) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['compares only the fields']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['counts for every warning on its own']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-same-warning',
+      title: 'Print the key of two warnings',
+      why: buildProgressAwareWhy(snapshot, 'Your code has to decide whether two warnings are the same. In these checks, it says yes for two different ones, or no for two equal ones.'),
+      actions: [
+        'Print what your code compares for { bed: \'roses\', kind: \'too dry\' } and for { kind: \'too dry\', bed: \'roses\' }.',
+        'Do the same for { bed: \'a-b\', kind: \'c\' } and { bed: \'a\', kind: \'b-c\' }, and also with other signs than the dash.',
+        'Is the number 7 still different from the text "7" in what your code compares?',
+        'Does a field that is not in sameFields have any part in it?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-empty-group',
+    questionId: 'js-quiet-logger',
+    priority: 97,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['nothing is waiting']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['when groupSize warnings are waiting', 'has waited maxWait seconds']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-empty-group',
+      title: 'Call flush twice',
+      why: buildProgressAwareWhy(snapshot, 'The check calls flush and tick when the waiting list is empty. Then send must not be called at all.'),
+      actions: [
+        'What does your code give to send when the list is empty?',
+        'What does your code read from the first entry when there is no entry?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-groups',
+    questionId: 'js-quiet-logger',
+    priority: 96,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      ((snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['when groupSize warnings are waiting', 'has waited maxWait seconds', 'waiting time also when a warning joins', 'groupSize is 1']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['holds the same warning back', 'exactly quietFor seconds'])) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['groupSize is 1']),
+      ) &&
+      anyFailingTestNameIncludes(snapshot, ['when groupSize warnings are waiting']) &&
+      anyFailingTestNameIncludes(snapshot, ['has waited maxWait seconds']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-groups',
+      title: 'Write down who waits, and since when',
+      why: buildProgressAwareWhy(snapshot, 'There are two reasons to send a group: enough entries, or an entry that has waited long enough. These checks look at the exact second.'),
+      actions: [
+        'At which second did the first entry of the list join? Is this the entry that your code looks at?',
+        'What does your code do when exactly maxWait seconds have passed?',
+        'Do report and tick both check both reasons?',
+        'Does a report that is held back do more than counting?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-number',
+    questionId: 'js-quiet-logger',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      ((snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['has the right number in heldBack']),
+      ) &&
+      anyFailingTestNameIncludes(snapshot, ['counts for every warning on its own']) &&
+      !anyFailingTestNameIncludes(snapshot, ['compares only the fields'])) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['counts for every warning on its own', 'does not change heldBack while']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['holds the same warning back', 'exactly quietFor seconds', 'starts the quiet time when the warning joins'])) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['does not change heldBack while']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['exactly quietFor seconds', 'starts the quiet time when the warning joins']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-number',
+      title: 'Follow the number of one warning',
+      why: buildProgressAwareWhy(snapshot, 'heldBack counts the repeats since the same warning was let through the last time. It is fixed when the entry joins the list.'),
+      actions: [
+        'Print the number of one warning after every report. When does it go back to 0?',
+        'Report the same warning three times and call flush. The only entry has heldBack 0. What do you get?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-quiet-time',
+    questionId: 'js-quiet-logger',
+    priority: 94,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['holds the same warning back', 'exactly quietFor seconds', 'starts the quiet time when the warning joins', 'counts for every warning on its own', 'does not change heldBack while']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['when groupSize warnings are waiting']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-quiet-time',
+      title: 'Draw the quiet time on a line',
+      why: buildProgressAwareWhy(snapshot, 'The quiet time starts when a warning is let through, and it lasts quietFor seconds. A report that is held back does not change its end.'),
+      actions: [
+        'With a start at second 0 and 90 seconds, what does your code do at the seconds 89 and 90?',
+        'In these checks, the clock begins at 0. Does your code see that something started at 0?',
+        'Which lines change the start of the quiet time? Do they run for a report that is held back, or when a group goes out?',
+        'Which water value and which heldBack does the message show, and which ones does it want?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-one-group-per-tick',
+    questionId: 'js-quiet-logger',
+    priority: 93,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      ((snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['at most one group']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['lets the last warning that was held back', 'whose quiet time is over', 'does not try again by itself'])) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['at most one group']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['lets the last warning that was held back', 'whose quiet time is over']) &&
+      anyFailingErrorIncludes(snapshot, ['no connection']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-one-group-per-tick',
+      title: 'Count the groups of one tick',
+      why: buildProgressAwareWhy(snapshot, 'In one tick, quiet times end while a warning is waiting already. Everything that waits then belongs in one group, also when the waiting warning was already old enough.'),
+      actions: [
+        'How often does your tick reach the line that can start a group?',
+        'How many warnings have joined when it gets there?',
+        'In which order does your tick do its two jobs?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-tick-lets-through',
+    questionId: 'js-quiet-logger',
+    priority: 92,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['lets the last warning that was held back', 'also when another one has just started', 'that tick has let through']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-tick-lets-through',
+      title: 'Ask what tick does with a repeat',
+      why: buildProgressAwareWhy(snapshot, 'After the quiet time, a warning that was held back is let through by tick, without a new report. It is a normal entry from then on.'),
+      actions: [
+        'Which of the reports does the message want to see: the first one, or the last one that was held back?',
+        'The entry joins the list in this tick. From which second on does its waiting time count?',
+        'What happens to the same warning when it is reported one second after this tick?',
+        'What does your tick do exactly at the end of the quiet time?',
+        'Two quiet times end one after the other, and the first warning is reported again. Does your tick still find the second one?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-urgent',
+    questionId: 'js-quiet-logger',
+    priority: 91,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['the urgent warning is the last one', 'has the right number in heldBack', 'a new quiet time for report and tick']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-urgent',
+      title: 'Compare reportUrgent with report',
+      why: buildProgressAwareWhy(snapshot, 'An urgent warning is let through like any other one. Only two things are different: the quiet time cannot stop it, and the group goes out at once.'),
+      actions: [
+        'Who else is in the group, and at which place is the urgent warning?',
+        'Does the urgent warning take the number of repeats with it, and does the count then start again?',
+        'After reportUrgent at second 60 with 90 seconds of quiet time, what does your code do with a report at second 95?',
+        'Do report and reportUrgent change the same data?',
+        'Can the same warning be in your waiting list twice?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-forget',
+    questionId: 'js-quiet-logger',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['whose quiet time is over', 'more and more warnings']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-forget',
+      title: 'Print remembered after every tick',
+      why: buildProgressAwareWhy(snapshot, 'After a tick, only warnings with a running quiet time are remembered. In a greenhouse that runs for months, everything else would fill the memory.'),
+      actions: [
+        'Report one warning once, and call tick after its quiet time. What does remembered say?',
+        'Which line of your code makes the number smaller, and when does it run?',
+        'Does an urgent warning have a quiet time in your code, also when it was never reported before?',
+        'Is a warning still remembered only because its entry is in the waiting list?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-order-after-failure',
+    questionId: 'js-quiet-logger',
+    priority: 88,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      ((snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['puts a group that failed back']),
+      )) ||
+      (snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['keeps the order when several groups fail']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['does not try again by itself']))),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-order-after-failure',
+      title: 'Write down who joined first',
+      why: buildProgressAwareWhy(snapshot, 'After a lost group, the list has to be in the order in which the entries first joined. In one check, two groups are on their way and both are lost.'),
+      actions: [
+        'Let one group with two entries fail, and print the list. Are both there, and which one is first?',
+        'Now let two groups fail, first the older one and then the other way round.',
+        'In one check, all entries join in the same second. What does your code know about their order then?',
+        'The reason of a rejection can be anything, also null. Does your code look at it?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-next-try',
+    questionId: 'js-quiet-logger',
+    priority: 86,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['does not try again by itself', 'waiting time of a failed warning']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-next-try',
+      title: 'Ask which call starts the next try',
+      why: buildProgressAwareWhy(snapshot, 'Coming back into the list does not start a group. The next report, tick, reportUrgent or flush does it, by the usual rules.'),
+      actions: [
+        'How often is send called when nobody calls a method after the failure?',
+        'Four entries wait, and groupSize is 3. Does your check still see that a group is due?',
+        'How many entries does your code take out of the list for one group?',
+        'Since which second has an entry that came back been waiting?',
+        'One check loses the same group many times, and it calls tick twice in one second. Does your code stop at some point?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-urgent-after-failure',
+    questionId: 'js-quiet-logger',
+    priority: 87,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['brings a failed group of reportUrgent back']),
+      ) &&
+      !anyFailingTestNameIncludes(snapshot, ['puts a group that failed back', 'waiting time of a failed warning']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-urgent-after-failure',
+      title: 'Compare the ways in which a group goes out',
+      why: buildProgressAwareWhy(snapshot, 'In this check, reportUrgent has sent one of the two lost groups. Its entries come back in the same way as all others.'),
+      actions: [
+        'Which lines of your code call send? What happens after each of them when the group is lost?',
+        'Which data does an entry of report have in your list? Does an entry of reportUrgent have the same?',
+        'Print the list after both groups are lost. Is it in the order in which the entries first joined?',
+        'Which time does your code compare with maxWait after the second loss?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-number-after-failure',
+    questionId: 'js-quiet-logger',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      snapshot.failedTests.some(
+        ({ name, errorLine }) =>
+          !includesAny(errorLine, ['not implemented', 'not run', 'stopped after', 'no connection', 'group 1 is missing']) &&
+          includesAny(name, ['keeps heldBack when a group fails']),
+      ),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-number-after-failure',
+      title: 'Separate the entry from the quiet time',
+      why: buildProgressAwareWhy(snapshot, 'An entry that comes back is the same as before. The quiet time and the count of new repeats go on, as if nothing had failed.'),
+      actions: [
+        'What does your code change in an entry when it comes back?',
+        'A repeat comes after the failure. Is it held back, and which number does it raise?',
+        'The same warning can be in the list twice, or on its way and in the list. Does your code keep the two entries apart?',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-quiet-logger-default',
+    questionId: 'js-quiet-logger',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quiet-logger-default',
+      title: 'Begin with report and flush',
+      why: buildProgressAwareWhy(snapshot, 'The rules build on each other, so you can add them one by one. The groups of tests are in a good order for that.'),
+      actions: [
+        'First, let every report join the waiting list, and let flush send the list.',
+        'Then add the two reasons for a group: enough entries, or enough waiting time.',
+        'After that, add the quiet time and the count. tick, reportUrgent and lost groups come last.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-runs',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Start: the time runs']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-runs',
+      title: 'Watch the first second',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on Start and reads the big time five times in the first 1.1 seconds. It wants 0:00.0, 0:00.1, 0:00.2, 0:00.9 and 0:01.0, each a little before the next tenth.'),
+      actions: [
+        'Click on Start and watch the last digit. Does it go through all ten numbers?',
+        'How often does your page write the time in one second?',
+        'What does your code write for 95 milliseconds? And for 1,095?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-clock',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The time follows the clock']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-clock',
+      title: 'Click on Skip while the time runs',
+      why: buildProgressAwareWhy(snapshot, 'This check jumps with the two Skip buttons, so much time passes with few ticks. It reads the big time just before one minute, just after it, and later than one hour.'),
+      actions: [
+        'Click on Start and then on Skip 59 seconds. What does the page show after the next tick?',
+        'Where does the number on the page come from? What happens to it when ten ticks are missing?',
+        'What does your code write for 59,970 milliseconds? And for 3,660,395?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-pause',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Pause stops the time at the click']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-pause',
+      title: 'Pause many times in one second',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on Start and Pause again and again, with very short pieces in between. Some of the pauses are long. The sum of the pieces has to be right to the tenth.'),
+      actions: [
+        'Click on Start, on Pause, on Skip 30 minutes and on Start. Does the time go on from the old number?',
+        'Which time does your page show after Pause: the one of the click, or the one of the last tick?',
+        'From which number does the next Start go on?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-extra-clicks',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Start while the time runs']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-extra-clicks',
+      title: 'Click once more on the same button',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on Reset, Pause and Lap before the first Start. Then it clicks on Start six times in half a second. In the pause it clicks on Pause and Lap again. The time, the table and the status line must not notice the extra clicks.'),
+      actions: [
+        'Click on Start several times, fast. Does the time fall back or run faster?',
+        'Click on Pause, wait, and click on Pause again. Does the time change?',
+        'Which of your handlers know whether the time runs?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-laps',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Lap adds a row at the top']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-laps',
+      title: 'Compare the lap times with the total',
+      why: buildProgressAwareWhy(snapshot, 'This check ends four laps. The third one has a long pause in it, and the fourth one has two pauses. After each lap it reads the cells of the rows.'),
+      actions: [
+        'Where does the new row stand? Which cell comes first, second and third?',
+        'Click on Lap, on Pause, on Skip 30 minutes, on Start and on Lap. How long is the second lap?',
+        'Pause two times in one lap, and then end another lap without a pause. Are both lap times right?',
+        'Do the lap time and the total both use the time of the click?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-fastest',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With two or more finished laps, the word fastest']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-fastest',
+      title: 'Look for the word after every lap',
+      why: buildProgressAwareWhy(snapshot, 'This check ends six laps of 355, 358, 352, 356, 1,040 and 360 milliseconds. After each one it reads the first cells of all rows.'),
+      actions: [
+        'Which row has the word after one lap? And after two?',
+        'Compare the cell with the example `2 fastest`. Which word comes first? Is there a space?',
+        'The first four laps have the same text on the page. What does your code compare?',
+        'Does the word leave the old row when a faster lap comes?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-line',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A screen reader hears each finished lap once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-line',
+      title: 'Listen to the page with your eyes closed',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the status line before the first lap, after three laps, and also between them and in a pause. The third lap takes more than a minute. It looks at the roles of the status line and of the big time. Nothing else on the page may be read out by itself.'),
+      actions: [
+        'What does the status line say five seconds after a lap? Does the text change without a click?',
+        'Inspect the status line while you click on Lap. Is it the same element as before? Is it on the page and not hidden while it is empty, in a pause and after Reset?',
+        'Compare the text with the example on the page, with the colon and the spaces.',
+        'Do the status line and the big time still have their roles from the starter? Does another element have aria-live, or a role that is read out, such as log? An output element has such a role from the start.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-reset',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Reset stops the time and clears everything']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-reset',
+      title: 'Start again after a reset',
+      why: buildProgressAwareWhy(snapshot, 'This check uses Reset two times: while the time runs, and in a pause. Each time it looks at the big time, the table and the status line. After the first reset, it clicks on Lap and Pause while the time is stopped. Then it starts again and ends one or two laps.'),
+      actions: [
+        'Click on Reset while the time runs, and then on Lap and on Pause. Does the time stay at 0:00.0?',
+        'Write down all values that your code remembers, in the state and in refs. What does Reset do with each of them?',
+        'What are the number, the time and the total of the first lap after a reset?',
+        'Reset, start again and end two laps. Does the word fastest look only at these two?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-no-timers',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 40,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['No timer is left']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-no-timers',
+      title: 'Ask who stops the timer',
+      why: buildProgressAwareWhy(snapshot, 'This check counts the timers that your code has started and not stopped. It counts before the first Start, in two pauses, after a reset, and after the component is removed from the page. Before the second pause, it clicks on Start twice.'),
+      actions: [
+        'Which clicks start a timer, and which ones stop it?',
+        'What happens to the first timer when a second one starts?',
+        'Who stops the timer when the component is removed while the time runs?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-stopwatch-with-laps-default',
+    questionId: 'react-stopwatch-with-laps',
+    priority: 10,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-stopwatch-with-laps-default',
+      title: 'Begin with a time that runs',
+      why: buildProgressAwareWhy(snapshot, 'The page has five parts: a time that runs, a pause, a table of laps, the fastest lap, and a reset. All checks begin with the first part.'),
+      actions: [
+        'Let Start and Pause work first, and look only at the big time.',
+        'Which values must your code remember from one click to the next?',
+        'Then write the first lap into the table.',
+        'Keep the classes, the roles and the names of the buttons from the starter.',
+      ],
+      confidence: 0.6,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-board',
+    questionId: 'react-match-pairs-game',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Every word is a button on the board']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-board',
+      title: 'Compare the board with the list of pairs',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the text of every button from the start to the end of the board. Then it chooses the second topic and reads its board too.'),
+      actions: [
+        'How many buttons does the board have for six pairs?',
+        'What is in the list that you give to shuffle, and in which order?',
+        'How often does your code call shuffle before the first click?',
+        'Choose Animals and homes. Does the board show the new words?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-choose',
+    questionId: 'react-match-pairs-game',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['One word is chosen at a time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-choose',
+      title: 'Click on words that are no pair, and watch aria-pressed',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on Baker, then between the buttons and on the title of the page, and on Baker again. Then it clicks on Baker and Tailor, on both buttons with scissors, and three times on telescope. After most of the steps it counts the buttons with aria-pressed true and false. No try may be counted until the last click, which makes a right pair.'),
+      actions: [
+        'Click twice on Baker, and then twice on telescope. Is a word still chosen?',
+        'Click on Baker, and then on Tailor. How many buttons are chosen, and what does the line say?',
+        'Click on one of the two buttons with scissors. Is only this one chosen?',
+        'Do the words stand in the same places after a click?',
+        'Which value does aria-pressed have on a word that is not chosen?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-right-pair',
+    questionId: 'react-match-pairs-game',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A right pair goes from the board to the end of the list']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-right-pair',
+      title: 'Find three pairs, and read the list',
+      why: buildProgressAwareWhy(snapshot, 'This check finds four pairs. Twice it clicks on the second word of the pair first. It counts the buttons, reads the list and the line, and looks at the order of the words that are left. The last pair is Hairdresser and the first button that says scissors.'),
+      actions: [
+        'Click on telescope first and then on Astronomer. What does the list say?',
+        'Where does the third pair stand in the list?',
+        'Which words are left on the board, and in which order?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-same-word',
+    questionId: 'react-match-pairs-game',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Both buttons with the same word fit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-same-word',
+      title: 'Play with the two buttons that say scissors',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on the second button that says scissors, and then on Hairdresser. After that, it puts Tailor together with the other button. In the second topic, it clicks on the second den first, and then on Bear. Then it puts Fox together with the other den.'),
+      actions: [
+        'Click on one of the two scissors first, and then on Hairdresser. In a new game, take the other one. Is the result the same?',
+        'Which two buttons leave the board after a right pair?',
+        'How does your code know which of the two buttons somebody clicked?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-wrong-pair',
+    questionId: 'react-match-pairs-game',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A wrong pair is marked and stays on the board']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-wrong-pair',
+      title: 'Make a mistake, and click again at once',
+      why: buildProgressAwareWhy(snapshot, 'This check makes wrong pairs and looks for the class wrong on both words. Once it clicks between the buttons and on the title of the page, and the mark has to stay. Then it clicks on another word, and later on a word that is still marked. It also reads the line after each try.'),
+      actions: [
+        'Click on Baker and rake. Which buttons have the class wrong? Is one of them still chosen?',
+        'Make a wrong pair, and click between the buttons. Does the mark stay?',
+        'Click on a third word immediately. Is it chosen, and is the mark gone?',
+        'Make the same mistake twice in a row. What does the line say?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-mark-time',
+    questionId: 'react-match-pairs-game',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Without a click the mark ends after markMs']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-mark-time',
+      title: 'Make two mistakes quickly, and watch the second mark',
+      why: buildProgressAwareWhy(snapshot, 'This check waits after a wrong pair and reads the mark shortly before and after its time. Then it makes a second wrong pair while the time of the first one is still running. It also chooses a word during this time and waits. At the end it does the first step again in the second topic.'),
+      actions: [
+        'Make two wrong pairs, one second apart. How long does the second mark stay?',
+        'Make a wrong pair, choose a word and wait until the time is over. Is the word still chosen?',
+        'What does the line say after the mark is gone?',
+        'How long is the time in the second topic?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-line',
+    questionId: 'react-match-pairs-game',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['One line tells the result of every try']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-line',
+      title: 'Play both topics to the end, and read the line',
+      why: buildProgressAwareWhy(snapshot, 'This check first plays Jobs and tools to the end. Then it plays Animals and homes with two mistakes. It reads the line after the tries, and also after a click that is no try and after some time. It looks whether the line is still the same element that a screen reader watches. Then it starts a new game and reads the line again.'),
+      actions: [
+        'Which word does the line begin with after a right pair, after a mistake and after the last pair?',
+        'Find a pair, and then choose one word and wait. Does the line still say the same?',
+        'Does the number of tries also grow after a right pair?',
+        'Mark the line in the inspector of your browser. Is it the same element after the game is over, and after Play again?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-focus',
+    questionId: 'react-match-pairs-game',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After a right pair the focus goes to the first word']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-focus',
+      title: 'Play one game without the mouse',
+      why: buildProgressAwareWhy(snapshot, 'This check plays the second topic, nearly always with the Enter key. After every right pair it looks where the focus is. It also looks after a choice, after a wrong pair and after the end of its mark. It changes the topic and presses Play again, and looks there too. Then it does this once more in the second game, also with the mouse, and with the focus on the topic and on Play again.'),
+      actions: [
+        'Choose two words with Tab and Enter. Which element has the focus after a right pair?',
+        'Where is the focus after a wrong pair, after the end of its mark, and after the last pair?',
+        'Press Enter on Play again, at the end of a game and in the middle of one. Does the focus stay there?',
+        'Choose another topic. Does the focus stay in this field?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-play-again',
+    questionId: 'react-match-pairs-game',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Play again starts a new game at any moment']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-play-again',
+      title: 'Press Play again in the middle of a game',
+      why: buildProgressAwareWhy(snapshot, 'This check presses Play again while a pair is marked, later while a word is chosen, and once before the first click of a game. It reads the board, the list and the line. In the second game it makes a wrong pair soon and waits. At the end it makes two wrong pairs, one soon after the other, and one more in another topic. Then it takes the game off the page and counts the timers that still run.'),
+      actions: [
+        'Find a pair, make a mistake, and press Play again at once. What is left of the old game?',
+        'Make a mistake right after that. How long does its mark stay?',
+        'How often does your code call shuffle in one game? Write a line to the console to see it.',
+        'Which timer still runs when somebody chooses another topic?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-match-pairs-game-default',
+    questionId: 'react-match-pairs-game',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-match-pairs-game-default',
+      title: 'Begin with the words on the board',
+      why: buildProgressAwareWhy(snapshot, 'Every check looks for the words as buttons in the element with the class board. As long as the board is empty, all checks fail.'),
+      actions: [
+        'Open the preview. Is there a button for each word of the topic?',
+        'Click on a word. Where does your game keep which word is chosen?',
+        'Click on a word that fits. What has to change on the page?',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-opens',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['At the start, the garden is chosen']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-opens',
+      title: 'Read your page before the first click',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on nothing. The menu has the garden and its five children, and the breadcrumb has one step. The check reads the text of each entry, aria-expanded and aria-current, and the accessible name of the nav.'),
+      actions: [
+        'Count the buttons in the menu. Is the garden there, and are all of its children closed?',
+        'Which entries have aria-expanded? The roses and the playground have no children.',
+        'How many buttons have aria-current="true"? There is one in the menu and one in the breadcrumb.',
+        'What does a screen reader say when it comes to the nav?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-one-way-open',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A click opens the way to an entry']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-one-way-open',
+      title: 'Open the warm room, and then the terrace',
+      why: buildProgressAwareWhy(snapshot, 'This check goes down to the east side of the warm room and reads the whole menu. Then it clicks on the terrace, where the glass house has to close. It goes down again and clicks on the glass house, which is still open then. At the end, it goes down to the orchids and compares the left edges on the deepest levels.'),
+      actions: [
+        'Click on Glass house, Warm room and East side. Which entries are open now, and which one is chosen?',
+        'Then click on Terrace. What tells your code that the glass house is closed now?',
+        'Go down again, and click on Glass house. It is on the way, but it is not the chosen entry. What should this click do?',
+        'Compare the left edge of a child button with the one of its parent, down to the vanilla. Does the button itself move, or only its text?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-same-label',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Two places with the same label']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-same-label',
+      title: 'Go to the other East side',
+      why: buildProgressAwareWhy(snapshot, 'This check goes to the east side of the cool room, and down to the camellias. The warm room has an east side and a bed 1, too. Then the check goes back in the breadcrumb, to the step Bed 1 and to the step East side. At the end, it clicks on the pond in the cool room, while the other pond is on the page, too.'),
+      actions: [
+        'Click on Glass house, Cool room and East side. Which room does the breadcrumb name?',
+        'How does your code look for a place, and what do the two east sides have in common?',
+        'How does the menu decide which entry is open and which one is chosen?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-second-click',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A click on the chosen entry']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-second-click',
+      title: 'Click twice on the same entry',
+      why: buildProgressAwareWhy(snapshot, 'This check clicks on the chosen entry a second time: on the warm room, on the glass house, on the garden and on the roses. Each of them has to give the choice to its parent. Only the garden keeps it. At the end, it chooses the glass house in the breadcrumb and then clicks it in the menu.'),
+      actions: [
+        'Click on Glass house, Warm room and Warm room. Which place is chosen now?',
+        'What does your code do when somebody clicks on the garden, and the garden is already chosen?',
+        'The roses have no children. Does the second click go up from there, too?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-steps-back',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A click on a step goes back']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-steps-back',
+      title: 'Go back in the breadcrumb',
+      why: buildProgressAwareWhy(snapshot, 'This check goes to the west side of the warm room. In the breadcrumb, it clicks on Warm room, once more on Warm room, and then on Garden. After each click, it reads both views.'),
+      actions: [
+        'Does a click on a step change the menu, too?',
+        'After the first click, Warm room is the last step. Is it still a button that works, and what happens when you click on it again?',
+        'A click on the chosen place has another meaning in the menu than in the breadcrumb. Does your code know where the click came from?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-long-way',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['From five steps on']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-long-way',
+      title: 'Count the steps of the breadcrumb on each level',
+      why: buildProgressAwareWhy(snapshot, 'This check goes down to a way of four steps, then of five, and then of seven. Then it goes back in the breadcrumb, one step at a time, to the way of four steps. Each time, it reads the breadcrumb.'),
+      actions: [
+        'A way of four steps shows all of them. With five, there are three buttons, and the three dots after the first one. Is this so?',
+        'Is it the character …, or are there three periods? Do the dots stand in an li of their own, and are they plain text?',
+        'How many li elements are in the breadcrumb? The check counts one for each step that is shown, and one for the dots.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-moved-place',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With a new plan, the chosen place']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-moved-place',
+      title: 'Take the lemon tree into the winter',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses the lemon tree and clicks on Winter plan. The big pots stand in the cool room then. It goes back to the summer, and it also brings the same summer plan a second time. Then it chooses the big pots, brings the winter plan, and clicks on the big pots again. At the end, it chooses the playground, which has another label in winter.'),
+      actions: [
+        'Click on Terrace, Big pots, Lemon tree and Winter plan. Which way does the breadcrumb show?',
+        'Which of your values were made before the new plan came? Do they still fit?',
+        'Every plan has new objects. What does your code compare: objects, labels or ids?',
+        'Choose Big pots in the summer, and click on Winter plan and then on Big pots. Which place is chosen now, and which plan does your click handler know?',
+        'An empty list of children counts as no children. What does the pond beside the terrace show in winter?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-place-is-gone',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When the chosen place is gone']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-place-is-gone',
+      title: 'Follow a place that disappears',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses the water lilies, the vanilla and the lemon tree, and then brings other plans. For the vanilla, the nearest parent has moved, and other parents are gone. The lemon tree first moves and is gone with the next plan.'),
+      actions: [
+        'Choose the water lilies and click on Winter plan. Which place is chosen, and what does its entry look like without children?',
+        'Then click on Summer plan. Does the choice stay where it is?',
+        'Where does your code look for the parents of a place that is not in the new plan?',
+        'Choose the lemon tree, and click on Winter plan and then on Spring plan. Which plan says who its parents were?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-focus',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The focus stays on the button']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-focus',
+      title: 'Watch the focus after each click',
+      why: buildProgressAwareWhy(snapshot, 'This check puts the focus on a button and clicks on it: in the menu, and on four steps of the breadcrumb, while the way becomes shorter and shorter. Then it puts the focus on an entry of the menu and brings a new plan, five times. In some of these plans, the chosen place is gone. One entry with the focus loses all its children. At the end it goes from a long way back to the garden, and it chooses the terrace while the glass house above it is open.'),
+      actions: [
+        'Use the Tab key and the Enter key. After which click is the focus gone, or on another button?',
+        'Does React keep the button that was clicked, or does it make a new one? What tells React that two buttons are the same?',
+        'In winter, the roses are gone, and the playground has another label. Which button has the focus then?',
+        'Choose Water lilies, put the focus on Terrace, and bring the winter plan. Is there a moment in which your menu is closed?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-nested-menu-and-breadcrumb-default',
+    questionId: 'react-nested-menu-and-breadcrumb',
+    priority: 30,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-nested-menu-and-breadcrumb-default',
+      title: 'Draw the garden first',
+      why: buildProgressAwareWhy(snapshot, 'Every check starts with the menu. As long as there is no button in an li inside the element with the class menu, all checks fail in the same place.'),
+      actions: [
+        'Draw the entry of the garden and its children first, and leave the breadcrumb for later.',
+        'Then let a click choose a place, and draw the next level.',
+        'When the menu works on every level, build the breadcrumb, and do the new plans last.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-remove',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Remove takes away the thing in this row']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-remove',
+      title: 'Remove something during a search',
+      why: buildProgressAwareWhy(snapshot, 'This check removes a rope during a search, a sign while a box is chosen, and one of the two rolls of tape. After each one it empties the search and the box, and looks at the whole list.'),
+      actions: [
+        'Search for "rope", and press Remove at the long one. Which name is in the message?',
+        'Do the same without a search. What is different?',
+        'Search for "tape", and remove the second roll. Empty the search. How many rolls are left, and which one?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-pack',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A press on the small van']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-pack',
+      title: 'Press the van, and then the words',
+      why: buildProgressAwareWhy(snapshot, 'This check sends clicks to the van in the button and to the button itself. After each one it reads the packed pieces in the row, the numbers above the list and the focus.'),
+      actions: [
+        'Which lines of your code run after a press on the van, and which after a press on the words?',
+        'Press the van at the long rope twice. Does the row say 2 of 2, and then 0 of 2?',
+        'Press Pack one with the keyboard. Is the focus still on this button afterwards?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-undo',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Undo brings back only the thing that was removed last']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-undo',
+      title: 'Remove, undo, and do it again',
+      why: buildProgressAwareWhy(snapshot, 'This check removes the wig and brings it back, and then the crown. After that it removes two things one after the other, and presses Undo only once.'),
+      actions: [
+        'Remove the wig, press Undo, remove the crown, and press Undo. How often is the wig on the list?',
+        'Remove two things, and press Undo once. Does only the second one come back?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-undo-place',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Undo puts the thing back at its old place']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-undo-place',
+      title: 'Look where the thing comes back',
+      why: buildProgressAwareWhy(snapshot, 'This check removes the long rope during a search and brings it back. Then it empties the search and reads the names around it. Then it packs one piece of the crown, removes it with a box chosen, chooses another box and waits half a minute before it presses Undo.'),
+      actions: [
+        'Remove the long rope during a search for "rope", and press Undo. Is it above the short one, and does its row still say 1 of 2?',
+        'Empty the search. Which things stand before it and after it?',
+        'Do the same without a search. What is different?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-search-and-box',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The search and the box work together']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-search-and-box',
+      title: 'Use both fields at the same time',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses a box and types a text, in both orders. It reads the names and the numbers. It also types capitals and spaces, and a text that fits nothing in the box.'),
+      actions: [
+        'Choose Costumes and search for "black". Which of the things on the page are not costumes?',
+        'Follow your code with a pencil: a text and a box are both set. Which line decides?',
+        'Now empty the search field, and leave the box as it is. Do all costumes show?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-names',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Every name shows as the server sent it']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-names',
+      title: 'Read the names of four things',
+      why: buildProgressAwareWhy(snapshot, 'This check compares all thirteen names with src/things.js. It also reads the labels of the buttons at the mirror, the crown, the sign and the scripts, and the message after a Remove. And it searches for a part of a name, and for lt and amp.'),
+      actions: [
+        'Compare the names on the page with the ones in src/things.js, letter by letter. Which ones are different?',
+        'Read the labels of both buttons at the mirror in the DevTools of your browser. Where do they end?',
+        'The mirror has a double quote in its name, and the crown has a single one. Are the labels of both complete?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-failure',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When the list does not load']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-failure',
+      title: 'Take the network away',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the page without a network. It reads the message, looks for Try again, and brings the network back. After one press, the list has to be there, and its buttons have to work as always.'),
+      actions: [
+        'Tick No network, and press "Open the page again". What does a person see who does not have the console open?',
+        'Which line of your code runs when the request fails? What does this line do for the person?',
+        'Bring the network back, and press Try again. Are the message and the button gone when the list is there?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-failure-again',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Try again can fail more than once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-failure-again',
+      title: 'Let it fail again and again, and count the requests',
+      why: buildProgressAwareWhy(snapshot, 'This check lets the request fail three times and work the fourth time. It reads "Requests so far" under the page after each press.'),
+      actions: [
+        'Press Try again without a network, and look at "Requests so far". Does the number go up by one each time?',
+        'Does the message say that the list loads again, and is the button hidden for this moment?',
+        'Do it three times without a network. Is the number after the third press right, too?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-count',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 45,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The numbers above the list always count']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-count',
+      title: 'Compare the numbers with the rows',
+      why: buildProgressAwareWhy(snapshot, 'This check uses everything together: a search, a box, Pack one, Remove and Undo. After each step it compares the numbers with what the list shows. At the end it reads the words on the buttons, and it presses a name, the texts beside it and the empty part of the row.'),
+      actions: [
+        'Search for "black", choose Lights, and press Pack one at the cable. Then remove it, and press Undo. What do the numbers say after each step?',
+        'Press on the name of a thing. Does an error show in the console?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-repair-a-list-default',
+    questionId: 'react-vanilla-repair-a-list',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-repair-a-list-default',
+      title: 'Take the first report, and make it happen',
+      why: buildProgressAwareWhy(snapshot, 'There is at least one check for every report. A check fails until the cause of its report is gone, so you can repair one report and run the checks again.'),
+      actions: [
+        'Do what the first report says, step by step, in the preview. What do you see, and what did you expect?',
+        'Find the function that runs at this press, and read it line by line with the values of this moment.',
+        'Say the cause aloud in one sentence. Then change the code, and try the same steps again.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-first-list',
+    questionId: 'react-vanilla-price-board',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The board joins the valley in the field']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-first-list',
+      title: 'Follow the first half second',
+      why: buildProgressAwareWhy(snapshot, 'This check looks at the state and at the table before the connection opens, after it, and when the list is there. Then it compares each name and each time with the message of the server. The mark is still empty in every row.'),
+      actions: [
+        'Look at "The server has got" in the test bench. Does it say "join Fox Valley", and only once?',
+        'Which event tells you that the connection is ready, and which one that there is something to show?',
+        'What does the row of a lift without a queue say? Its time is 0.',
+        'Is the name with the pointed brackets complete? How does your code put a name into the row?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-changes',
+    questionId: 'react-vanilla-price-board',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A new time shows with a sign']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-changes',
+      title: 'Send two changes for one lift',
+      why: buildProgressAwareWhy(snapshot, 'This check switches off the changes that the server sends by itself, and it writes messages by hand. It reads the text and both classes of the mark after each one. Some messages bring the same time again. Twice, two messages for one lift come at the same moment.'),
+      actions: [
+        'Send a change for one lift by hand, and then a second one in the other direction. Which classes does the element have now?',
+        'What was the last time that a person has seen in this row? Does your code compare with this one?',
+        'Send a change with the time that stands in the row already. What happens to the mark?',
+        'Send a change for a lift whose time is 0. Is there a mark?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-rows-stay',
+    questionId: 'react-vanilla-price-board',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A lift keeps its row']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-rows-stay',
+      title: 'Tick a lift, and watch its row',
+      why: buildProgressAwareWhy(snapshot, 'This check ticks two lifts, puts the focus on one of them, and sends a change. Then it sends a full list in which the other one is missing and a new lift is there. In the last list, the missing lift is back, in a new row without a tick. "Drawings outside an animation frame" has to stay at 0. The number at "Rows put into the table" goes up only for the new rows.'),
+      actions: [
+        'Tick a lift and send a change for it. What does "Rows put into the table" say before and after that?',
+        'When a list comes, how does your code find out which rows are there already?',
+        'What happens to the row of a lift that the new list does not have?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-in-frames',
+    questionId: 'react-vanilla-price-board',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The table changes only in animation frames']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-in-frames',
+      title: 'Press "Send 100 quick changes"',
+      why: buildProgressAwareWhy(snapshot, 'This check sends five messages at the same moment, and then one hundred in 300 milliseconds. "Drawings outside an animation frame" has to stay at 0 from the first list on. It also reads the table while the messages still come.'),
+      actions: [
+        'Press "Send 100 quick changes". What does "Drawings outside an animation frame" say after that?',
+        'What does your code do with the second message while the first one is still not on the page?',
+        'Does the table move while the messages come, or only at the end?',
+        'How many rows did you put into the table for these messages?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-numbers',
+    questionId: 'react-vanilla-price-board',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A change that is older than the last message for its lift']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-numbers',
+      title: 'Send the numbers in the wrong order',
+      why: buildProgressAwareWhy(snapshot, 'This check sends changes for several lifts in the wrong order. Then it sends a full list with a small number, and changes with smaller and larger numbers after it.'),
+      actions: [
+        'Send number 45 for the first lift, and then number 43 for the second one. Is the second message old?',
+        'Send 45, 42 and 44 for the same lift. With which number does your code compare the last one?',
+        'Which number does a lift have when the list has just come?',
+        'Send a list with the number 10. Does everything show that is in it? Which number counts for the next change?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-other-valley',
+    questionId: 'react-vanilla-price-board',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With another valley, the old rows go']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-other-valley',
+      title: 'Choose a valley, and then the next one',
+      why: buildProgressAwareWhy(snapshot, 'This check ticks a lift, chooses another valley while a drawing is still waiting, and looks at the table right after that. It sends messages for the old valley before and after the new list, and one early change for the new valley. Then it makes two quick choices. The server has to get "leave" and "join" for each choice, all on the first connection.'),
+      actions: [
+        'Choose another valley. What do the table and the state say before the list comes?',
+        'Read the list "The server has got". Is there a "leave" before each new "join"?',
+        'After the choice, send a change for the old valley by hand. Whose row changes?',
+        'Make two choices quickly. The list for the first one still comes. What does your code do with it?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-pauses',
+    questionId: 'react-vanilla-price-board',
+    priority: 60,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After a lost connection, the page tries again']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-pauses',
+      title: 'Switch the server off, and count the seconds',
+      why: buildProgressAwareWhy(snapshot, 'This check switches the server off and goes through five pauses. It counts the connections shortly before and after the end of each pause. Then the server comes back for a moment, and the connection is lost again before the list is there. In the last try but one, the check also chooses other valleys before the list comes, and a list for the valley from before arrives.'),
+      actions: [
+        'Switch the server off. Do the rows stay, and does the state say how long the pause is?',
+        'What does "Connections in all" say after each try? Does it go up by one each time?',
+        'Which events come when a connection cannot open? How many of them plan the next try?',
+        'At which moment does your code go back to the first pause? Is the list there at this moment?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-back',
+    questionId: 'react-vanilla-price-board',
+    priority: 50,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a new connection, the page joins again']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-back',
+      title: 'Switch the server off and on again',
+      why: buildProgressAwareWhy(snapshot, 'This check ticks a lift, cuts the connection, and lets the server come back. The full list then has other times and smaller numbers. After that, the check chooses another valley and reads every message that the server has got.'),
+      actions: [
+        'Does the server get a second "join" after the break?',
+        'Is the tick still there after the break, and does the mark show the difference to the time before it?',
+        'After the break, choose another valley. How often does the server get "leave" and "join"?',
+        'Which listeners does your code add for each new connection? Are some of them there already?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-choice-while-lost',
+    questionId: 'react-vanilla-price-board',
+    priority: 45,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A choice without a connection opens one at once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-choice-while-lost',
+      title: 'Choose a valley in the pause',
+      why: buildProgressAwareWhy(snapshot, 'This check chooses another valley while the page waits for its next try, once with the server down and once with the server back. After the first choice, it also goes through the next pauses. Later it chooses twice while a connection is opening. It counts the connections all the time.'),
+      actions: [
+        'Switch the server off and choose another valley. Does "Connections in all" go up at once?',
+        'What happens to the try that was planned before? Wait for some seconds and count again.',
+        'Which things can your code find when somebody chooses: no connection, one that is opening, one that is open? What does it do in each case?',
+        'Which valley does your code join when a connection opens: the one of now, or the one of the beginning?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-end',
+    questionId: 'react-vanilla-price-board',
+    priority: 42,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['After the returned function has run']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-end',
+      title: 'Press "End the board" at three moments',
+      why: buildProgressAwareWhy(snapshot, 'This check ends a board while the connection is open, another one in a pause, and a third one while its connection is opening. After the first two ends, it also chooses another valley. After each end, it waits for nine seconds. "Connections in all" must not go up, and the table and the state must not change.'),
+      actions: [
+        'Press "End the board". What does "Connections now" say?',
+        'What does your code do when its own connection tells it that it is closed?',
+        'Press "End the board" in a pause, and right after "New board". What is left in each case?',
+        'Make a list of everything that setUpBoard has started. Does the function that you return end each of these things?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-vanilla-price-board-default',
+    questionId: 'react-vanilla-price-board',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-vanilla-price-board-default',
+      title: 'Bring the first list to the page',
+      why: buildProgressAwareWhy(snapshot, 'Every check begins with the first list, so nothing can pass before the table has rows. The test bench under the board shows what the server gets from you.'),
+      actions: [
+        'Open a connection, and look at "Connections now" in the test bench.',
+        'Send the first message, and look at "The server has got". When are you allowed to send?',
+        'Then read the answer, and make one row for each lift.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

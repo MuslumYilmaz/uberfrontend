@@ -1,0 +1,145 @@
+{
+  "questionId": "react-vanilla-price-board",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import { newRow } from './boardHtml';\nimport { openConnection, type Lift, type PageMessage, type ServerMessage } from './liftServer';\n\n/** The pauses before the next tries, in seconds. The last one is for all tries after that. */\nconst PAUSES = [1, 2, 4, 8];\n\n/** Keeps one connection to the server, and one valley joined on it. It knows nothing about the table. */\nexport function keepJoined(firstValley: string, say: (state: string) => void, take: (message: ServerMessage) => void) {\n  let valley = firstValley;\n  let socket: WebSocket | null = null; // from openConnection() until its close event\n  let pausesUsed = 0;\n  let timer = 0;\n\n  function connect() {\n    const mine = openConnection();\n    socket = mine;\n    say('Loading');\n    mine.addEventListener('open', () => send('join'));\n    mine.addEventListener('message', (event) => {\n      const message = JSON.parse(event.data) as ServerMessage;\n      if (message.valley !== valley) return; // it was on its way when we left this valley\n      if (message.type === 'list') {\n        pausesUsed = 0;\n        say('Live');\n      }\n      take(message);\n    });\n    mine.addEventListener('close', () => {\n      if (socket !== mine) return; // `end` has closed it\n      socket = null;\n      const pause = PAUSES[Math.min(pausesUsed, PAUSES.length - 1)];\n      pausesUsed += 1;\n      say(`No connection. Next try in ${pause} s`);\n      timer = window.setTimeout(connect, pause * 1000);\n    });\n  }\n\n  function send(type: PageMessage['type']) {\n    const message: PageMessage = { type, valley };\n    socket!.send(JSON.stringify(message));\n  }\n\n  connect();\n  return {\n    choose(nextValley: string) {\n      const isOpen = socket?.readyState === WebSocket.OPEN;\n      if (isOpen) send('leave');\n      valley = nextValley;\n      say('Loading');\n      if (isOpen) send('join');\n      if (socket) return; // one that is still opening joins when it is open\n      window.clearTimeout(timer);\n      pausesUsed = 0;\n      connect();\n    },\n    end() {\n      window.clearTimeout(timer);\n      const last = socket;\n      socket = null;\n      last?.close();\n    },\n  };\n}\n\n/** Makes the board work. The function that it returns ends everything again. */\nexport function setUpBoard(board: HTMLElement): () => void {\n  const field = board.querySelector<HTMLSelectElement>('.valley')!;\n  const state = board.querySelector<HTMLElement>('.state')!;\n  const table = board.querySelector<HTMLElement>('.lifts')!;\n\n  // What the server has said last about each lift, and what stands in the table.\n  const lifts = new Map<number, Lift & { number: number }>();\n  const rows = new Map<number, { row: HTMLElement; minutes: number | null }>();\n  let frame = 0; // 0 while the table is up to date\n\n  function take(message: ServerMessage) {\n    if (message.type === 'list') {\n      lifts.clear();\n      for (const lift of message.lifts) lifts.set(lift.id, { ...lift, number: message.number });\n    } else {\n      const lift = lifts.get(message.id);\n      if (!lift || message.number < lift.number) return;\n      lift.minutes = message.minutes;\n      lift.number = message.number;\n    }\n    if (!frame) frame = requestAnimationFrame(draw);\n  }\n\n  /** Brings the table to where `lifts` is. It only touches what has changed. */\n  function draw() {\n    cancelAnimationFrame(frame);\n    frame = 0;\n    for (const [id, { row }] of rows) {\n      if (lifts.has(id)) continue;\n      row.remove();\n      rows.delete(id);\n    }\n    for (const { id, name, minutes } of lifts.values()) {\n      if (!rows.has(id)) addRow(id, name);\n      const shown = rows.get(id)!;\n      if (shown.minutes === minutes) continue;\n      shown.row.querySelector('.minutes')!.textContent = `${minutes} min`;\n      if (shown.minutes !== null) markChange(shown.row.querySelector('.change')!, minutes - shown.minutes);\n      shown.minutes = minutes;\n    }\n  }\n\n  function addRow(id: number, name: string) {\n    const row = newRow();\n    row.querySelector('.name')!.textContent = name;\n    table.append(row);\n    rows.set(id, { row, minutes: null });\n  }\n\n  const connection = keepJoined(field.value, (text) => { state.textContent = text; }, take);\n\n  function chooseValley() {\n    lifts.clear();\n    draw(); // now, and not with the next frame: the lifts of the next valley have the same ids\n    connection.choose(field.value);\n  }\n\n  field.addEventListener('change', chooseValley);\n  return () => {\n    field.removeEventListener('change', chooseValley);\n    connection.end();\n    cancelAnimationFrame(frame);\n  };\n}\n\n/** Writes how the time has changed. The colors come from the two classes. */\nexport function markChange(cell: Element, difference: number) {\n  const isLonger = difference > 0;\n  cell.textContent = isLonger ? `▲ ${difference} longer` : `▼ ${-difference} shorter`;\n  cell.classList.toggle('longer', isLonger);\n  cell.classList.toggle('shorter', !isLonger);\n}\n",
+      "nodes": [
+        {
+          "id": "n1-pauses",
+          "title": "The pauses stand in an array",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "const PAUSES = [1, 2, 4, 8];"
+          },
+          "why": "Everybody can read the four pauses, and the last one is the limit. `Math.min` keeps the index at this last one.",
+          "alternative": "Double a number after every failure: `pause = Math.min(pause * 2, 8)`.",
+          "tradeoff": "It is just as short, and a change of the limit is one number. But the reader has to work out the pauses in the head, and a pause such as 5 seconds in the middle is not possible."
+        },
+        {
+          "id": "n2-two-halves",
+          "title": "The connection knows nothing about the table",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "export function keepJoined(firstValley: string, say: (state: string) => void, take: (message: ServerMessage) => void) {"
+          },
+          "why": "`keepJoined` gets two functions: `say` for the state and `take` for a message. So you can read, test and change one half without the other. The second approach uses it as it is.",
+          "alternative": "Write everything into `setUpBoard`, with variables that both halves can see.",
+          "tradeoff": "It saves a few lines. But then every function can change everything, and you have to read all of it to understand one timer."
+        },
+        {
+          "id": "n3-valley-of-the-message",
+          "title": "The message says which valley it is for",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "if (message.valley !== valley) return; // it was on its way when we left this valley"
+          },
+          "why": "After `leave`, some messages are still on their way. Two valleys use the same ids, so such a message would change a wrong row. One comparison with the valley of this moment stops every message for another valley.",
+          "alternative": "Open a new connection for each valley, and ignore the old one.",
+          "tradeoff": "Then no message needs a valley. But each choice costs a new connection, which takes longer than a message, and the old one must be closed every time."
+        },
+        {
+          "id": "n4-reset-with-the-list",
+          "title": "The pauses begin again with the list, and not with `open`",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 24,
+            "snippet": "pausesUsed = 0;\n        say('Live');"
+          },
+          "why": "The list shows that the server really works again. `Live` belongs to the same moment, because the times on the page are now new.",
+          "alternative": "Set the pauses back in the `open` event.",
+          "tradeoff": "This is what many people write first, and it works while the server is healthy. If the server takes the connection and then breaks at `join`, every page tries again each second."
+        },
+        {
+          "id": "n5-close-only",
+          "title": "Listen to `close`, and not to `error`",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 29,
+            "snippet": "mine.addEventListener('close', () => {\n      if (socket !== mine) return; // `end` has closed it"
+          },
+          "why": "Every connection ends with `close`, also one that could not open. So each loss is counted once. The comparison with `mine` leaves out a connection that `end` has closed.",
+          "alternative": "Take the listener away before your own `close()`.",
+          "tradeoff": "Then the listener needs no comparison. But it needs a name, and everybody who closes the connection has to think of it."
+        },
+        {
+          "id": "n6-choice",
+          "title": "One question decides what a choice does",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 54,
+            "snippet": "if (socket) return; // one that is still opening joins when it is open\n      window.clearTimeout(timer);\n      pausesUsed = 0;\n      connect();"
+          },
+          "why": "`socket` is there from `openConnection()` until the `close` event. An open one has just got its two messages. One that is opening joins later, and `send` then reads the new valley. Without a socket, a timer is waiting. So stop it, begin the pauses again and connect now.",
+          "alternative": "A variable for the state, such as `waiting`, `opening`, `joined` or `live`.",
+          "tradeoff": "With more states this is easier to follow, and each one can have its own code. For three cases it is one more thing that must change at the right moment."
+        },
+        {
+          "id": "n7-two-maps",
+          "title": "What the server has said, and what the table shows",
+          "anchor": {
+            "lineStart": 72,
+            "lineEnd": 73,
+            "snippet": "const lifts = new Map<number, Lift & { number: number }>();\n  const rows = new Map<number, { row: HTMLElement; minutes: number | null }>();"
+          },
+          "why": "Messages change only `lifts`. `rows` holds the row of each lift and the time that stands in it. The difference between the two maps is all the work for the next drawing.",
+          "alternative": "Read the old time from the table: `parseInt(cell.textContent)`.",
+          "tradeoff": "Then there is one map less. But a text for people becomes a source of data, and a change from `12 min` to `about 12 min` breaks the marks."
+        },
+        {
+          "id": "n8-number-of-the-lift",
+          "title": "Each lift keeps the number of its own last message",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 82,
+            "snippet": "if (!lift || message.number < lift.number) return;"
+          },
+          "why": "A late change is only old if there is newer news about the same lift. The list gives its number to all lifts, so an older change cannot win against it.",
+          "alternative": "One number for the whole valley.",
+          "tradeoff": "It is one variable, and it is right when messages cannot overtake each other. Here, it would throw away a late change that no other message repeats."
+        },
+        {
+          "id": "n9-one-frame",
+          "title": "Ask for a frame only when none is waiting",
+          "anchor": {
+            "lineStart": 86,
+            "lineEnd": 86,
+            "snippet": "if (!frame) frame = requestAnimationFrame(draw);"
+          },
+          "why": "`frame` is 0 while the table is up to date. The first message asks for a frame, and the others find it there. When nothing happens, the page does no work at all.",
+          "alternative": "A loop that asks for the next frame in every frame and draws when something has changed.",
+          "tradeoff": "It cannot be asked for twice, so it is hard to get wrong. But it runs 60 times a second also when no message comes, and this costs battery."
+        },
+        {
+          "id": "n10-compare-with-the-row",
+          "title": "The mark compares with the row",
+          "anchor": {
+            "lineStart": 101,
+            "lineEnd": 104,
+            "snippet": "if (shown.minutes === minutes) continue;\n      shown.row.querySelector('.minutes')!.textContent = `${minutes} min`;\n      if (shown.minutes !== null) markChange(shown.row.querySelector('.change')!, minutes - shown.minutes);\n      shown.minutes = minutes;"
+          },
+          "why": "The person has seen the time in the row, and not the ones between two frames. If the time is the same, nothing is written, and the last mark stays. In a new row `shown.minutes` is `null`, and `null` is not the same as 0.",
+          "alternative": "Work out the mark in `take`, where the message comes in.",
+          "tradeoff": "The old and the new time are both there. But with two messages in one frame, the mark tells only the second half of the change."
+        },
+        {
+          "id": "n11-empty-at-once",
+          "title": "A choice draws at once",
+          "anchor": {
+            "lineStart": 118,
+            "lineEnd": 119,
+            "snippet": "lifts.clear();\n    draw(); // now, and not with the next frame: the lifts of the next valley have the same ids"
+          },
+          "why": "All rows go before the next list can come. The lifts of both valleys have the ids 1, 2 and 3, so an old row could otherwise get the time of a new lift.",
+          "alternative": "Use the valley and the id together as the key of the maps.",
+          "tradeoff": "Then the rows can never be mixed up, and the table could wait for the next frame. But the key becomes a text that has to be put together everywhere."
+        }
+      ]
+    }
+  }
+}

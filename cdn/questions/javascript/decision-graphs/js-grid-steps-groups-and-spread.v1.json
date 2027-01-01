@@ -1,0 +1,175 @@
+{
+  "questionId": "js-grid-steps-groups-and-spread",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Up, right, down, left. Each side is written as [rows, columns].\nconst SIDES = [[-1, 0], [0, 1], [1, 0], [0, -1]];\nconst FACINGS = ['up', 'right', 'down', 'left'];\n\nfunction driveCar(mat, start, steps) {\n  let { row, column } = start;\n  let side = FACINGS.indexOf(start.facing);\n  let bumps = 0;\n  for (const step of steps) {\n    if (step === '>') {\n      side = (side + 1) % 4;\n    } else if (step === '<') {\n      side = (side + 3) % 4; // three turns to the right are one turn to the left\n    } else {\n      const [rows, columns] = SIDES[side];\n      // Outside of the mat, this reads undefined. That is not a free tile.\n      if (mat[row + rows]?.[column + columns] === '.') {\n        row += rows;\n        column += columns;\n      } else {\n        bumps += 1;\n      }\n    }\n  }\n  return { row, column, facing: FACINGS[side], bumps };\n}\n\n// Counts the tiles of one patch and marks them in seen.\nfunction patchSize(mat, seen, firstRow, firstColumn) {\n  const color = mat[firstRow][firstColumn];\n  const waiting = [[firstRow, firstColumn]];\n  seen[firstRow][firstColumn] = true;\n  let size = 0;\n  while (waiting.length > 0) {\n    const [row, column] = waiting.pop();\n    size += 1;\n    for (const [rows, columns] of SIDES) {\n      const nextRow = row + rows;\n      const nextColumn = column + columns;\n      if (mat[nextRow]?.[nextColumn] !== color || seen[nextRow][nextColumn]) continue;\n      seen[nextRow][nextColumn] = true; // marked now, so that no other tile adds it again\n      waiting.push([nextRow, nextColumn]);\n    }\n  }\n  return size;\n}\n\nfunction colorPatches(mat) {\n  const seen = mat.map((row) => row.map(() => false));\n  const results = new Map(); // a Map keeps the colors in the order in which they come first\n  for (let row = 0; row < mat.length; row += 1) {\n    for (let column = 0; column < mat[row].length; column += 1) {\n      if (seen[row][column]) continue;\n      const color = mat[row][column];\n      const size = patchSize(mat, seen, row, column);\n      const { patches, largest } = results.get(color) ?? { patches: 0, largest: 0 };\n      results.set(color, { color, patches: patches + 1, largest: Math.max(largest, size) });\n    }\n  }\n  return [...results.values()];\n}\n\nfunction soakTimes(mat, cups) {\n  const times = mat.map((row) => Array(row.length).fill(null));\n  for (const { row, column } of cups) times[row][column] = 0;\n\n  // wetAt[5] holds the tiles that get wet in minute 5.\n  const wetAt = [cups.map(({ row, column }) => [row, column])];\n  for (let minute = 0; minute < wetAt.length; minute += 1) {\n    for (const [row, column] of wetAt[minute] ?? []) { // in some minutes, no tile gets wet\n      for (const [rows, columns] of SIDES) {\n        const nextRow = row + rows;\n        const nextColumn = column + columns;\n        const tile = mat[nextRow]?.[nextColumn];\n        if (tile === undefined || tile === '#' || times[nextRow][nextColumn] !== null) continue;\n        const time = minute + (tile === '~' ? 2 : 1);\n        times[nextRow][nextColumn] = time;\n        (wetAt[time] ??= []).push([nextRow, nextColumn]);\n      }\n    }\n  }\n  return times;\n}\n\n// The tests take the three functions from here.\nconst playMat = { driveCar, colorPatches, soakTimes };\nexport default playMat;\n",
+      "nodes": [
+        {
+          "id": "d1-direction-as-a-number",
+          "title": "Keep the direction as a number",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "side = (side + 3) % 4;"
+          },
+          "why": "The directions stand in the order of the turns to the right. So a turn is one addition, and `% 4` closes the circle.",
+          "alternative": "Write a table that names the next direction for each turn, as approach 2 does.",
+          "tradeoff": "The table is longer, but there is no calculation in it. With numbers, `side - 1` is an easy mistake, because `-1 % 4` is -1 in JavaScript."
+        },
+        {
+          "id": "d2-one-question",
+          "title": "Ask only whether the next tile is free",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "if (mat[row + rows]?.[column + columns] === '.') {"
+          },
+          "why": "Outside of the mat, `?.` and the missing character both give `undefined`. So one comparison with `'.'` covers the boxes and all four edges.",
+          "alternative": "Compare the row and the column with 0 and with the size of the mat first.",
+          "tradeoff": "That says the rule about the edges in words, but it needs four more comparisons. One of them is easy to get wrong when the mat is not a square."
+        },
+        {
+          "id": "d3-own-list",
+          "title": "Keep the waiting tiles in a list of your own",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "const waiting = [[firstRow, firstColumn]];"
+          },
+          "why": "A list can hold as many tiles as the patch has. The call stack has a limit, and a call for each of 40,000 tiles is too much for Node 22.",
+          "alternative": "Let the function call itself for each of the four sides.",
+          "tradeoff": "That is shorter and fine for small mats. For one large patch, Node 22 stops with \"Maximum call stack size exceeded\"."
+        },
+        {
+          "id": "d4-mark-early",
+          "title": "Mark a tile when it goes into the list",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "seen[nextRow][nextColumn] = true; // marked now"
+          },
+          "why": "Two tiles can have the same neighbor. When the first one marks it at once, the second one does not add it again.",
+          "alternative": "Mark the tile when it comes out of the list, and skip it there when it is marked already.",
+          "tradeoff": "That is right too, as long as you do not forget to skip. The list gets longer, because it can hold a tile up to four times."
+        },
+        {
+          "id": "d5-map-for-colors",
+          "title": "Collect the colors in a Map",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "const results = new Map(); // a Map keeps"
+          },
+          "why": "A `Map` keeps the colors in the order in which they come in, and any text can be a key.",
+          "alternative": "Use a plain object with the colors as keys.",
+          "tradeoff": "It works for names such as red. But keys such as `7` move to the front, and `constructor` is found in an empty object."
+        },
+        {
+          "id": "d6-group-per-minute",
+          "title": "Keep one group of tiles for each minute",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "const wetAt = [cups.map(({ row, column }) => [row, column])];"
+          },
+          "why": "A wool tile goes into a later group than a plain one. So the code reads the tiles in the order in which they get wet. The first time that a tile gets is then right.",
+          "alternative": "Put all tiles into one queue, and look at a tile again whenever it gets a better time.",
+          "tradeoff": "That needs no groups, and it is right too. But a tile can be read several times, and you have to explain why the loop ends."
+        },
+        {
+          "id": "d7-all-cups-first",
+          "title": "Put all cups in before the loop starts",
+          "anchor": {
+            "lineStart": 65,
+            "lineEnd": 65,
+            "snippet": "for (const { row, column } of cups) times[row][column] = 0;"
+          },
+          "why": "All cups are at minute 0 before any juice runs. After that, the loop does not know how many cups there were.",
+          "alternative": "Search from each cup alone, and take the smallest minute for each tile.",
+          "tradeoff": "It gives the same result, but the work grows with the number of cups."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// For each direction: where one step leads, and the new direction after a turn.\nconst MOVES = {\n  up: { rows: -1, columns: 0, '<': 'left', '>': 'right' },\n  right: { rows: 0, columns: 1, '<': 'up', '>': 'down' },\n  down: { rows: 1, columns: 0, '<': 'right', '>': 'left' },\n  left: { rows: 0, columns: -1, '<': 'down', '>': 'up' },\n};\nconst SIDES = Object.values(MOVES);\n\nfunction driveCar(mat, start, steps) {\n  const car = { row: start.row, column: start.column, facing: start.facing, bumps: 0 };\n  for (const step of steps) {\n    const move = MOVES[car.facing];\n    if (step !== '^') {\n      car.facing = move[step];\n      continue;\n    }\n    const row = car.row + move.rows;\n    const column = car.column + move.columns;\n    if (mat[row]?.[column] === '.') {\n      car.row = row;\n      car.column = column;\n    } else {\n      car.bumps += 1;\n    }\n  }\n  return car;\n}\n\nfunction colorPatches(mat) {\n  const rest = mat.map((row) => [...row]); // a copy: every counted tile becomes null here\n  const results = new Map();\n  for (let firstRow = 0; firstRow < rest.length; firstRow += 1) {\n    for (let firstColumn = 0; firstColumn < rest[firstRow].length; firstColumn += 1) {\n      const color = rest[firstRow][firstColumn];\n      if (color === null) continue;\n\n      const patch = [[firstRow, firstColumn]];\n      rest[firstRow][firstColumn] = null;\n      // The list grows while the loop runs, and the loop also reaches the new tiles.\n      for (const [row, column] of patch) {\n        for (const { rows, columns } of SIDES) {\n          if (rest[row + rows]?.[column + columns] !== color) continue;\n          rest[row + rows][column + columns] = null;\n          patch.push([row + rows, column + columns]);\n        }\n      }\n\n      const result = results.get(color);\n      if (result === undefined) {\n        results.set(color, { color, patches: 1, largest: patch.length });\n      } else {\n        result.patches += 1;\n        result.largest = Math.max(result.largest, patch.length);\n      }\n    }\n  }\n  return [...results.values()];\n}\n\nfunction soakTimes(mat, cups) {\n  // Infinity means: no way to this tile is known yet.\n  const times = mat.map((row) => Array(row.length).fill(Infinity));\n  for (const { row, column } of cups) times[row][column] = 0;\n\n  let changed = true;\n  while (changed) {\n    changed = false;\n    for (let row = 0; row < mat.length; row += 1) {\n      for (let column = 0; column < mat[row].length; column += 1) {\n        if (mat[row][column] === '#') continue;\n        const around = SIDES.map(({ rows, columns }) => times[row + rows]?.[column + columns] ?? Infinity);\n        const time = Math.min(...around) + (mat[row][column] === '~' ? 2 : 1);\n        if (time < times[row][column]) {\n          times[row][column] = time;\n          changed = true;\n        }\n      }\n    }\n  }\n  return times.map((row) => row.map((time) => (time === Infinity ? null : time)));\n}\n\n// The tests take the three functions from here.\nconst playMat = { driveCar, colorPatches, soakTimes };\nexport default playMat;\n",
+      "nodes": [
+        {
+          "id": "d1-table-of-moves",
+          "title": "Write the turns down as a table",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "up: { rows: -1, columns: 0, '<': 'left', '>': 'right' },"
+          },
+          "why": "Each line says everything about one direction. You can check it with a look at the mat.",
+          "alternative": "Number the directions from 0 to 3, and add 1 for a turn to the right.",
+          "tradeoff": "That is shorter. But the reader has to know that the order of the list matters."
+        },
+        {
+          "id": "d2-new-car",
+          "title": "Make a new object for the car",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "const car = { row: start.row, column: start.column, facing: start.facing, bumps: 0 };"
+          },
+          "why": "The function changes this object after every step. The caller still needs the start object as it was.",
+          "alternative": "Copy it with `{ ...start, bumps: 0 }`.",
+          "tradeoff": "That is shorter. It also copies every other entry that the start object may have, and then the result has these entries too."
+        },
+        {
+          "id": "d3-copy-every-row",
+          "title": "Copy every row, not only the list",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "const rest = mat.map((row) => [...row]);"
+          },
+          "why": "The function writes `null` into the rows. With a new list and the old rows, it would write into the mat of the caller.",
+          "alternative": "Keep the mat as it is, and store the seen tiles in a `Set` or in a second grid.",
+          "tradeoff": "Then there are two things to look at for every tile. With texts such as `3,7` as keys, a `Set` is also slower, because a new text is made for each look."
+        },
+        {
+          "id": "d4-growing-list",
+          "title": "Go through a list while it grows",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "for (const [row, column] of patch) {"
+          },
+          "why": "`for...of` also reaches the tiles that are added in the loop. At the end, the list is the whole patch, and its length is the size.",
+          "alternative": "Take the first tile out with `shift()` until the queue is empty.",
+          "tradeoff": "Both are right. With `shift()`, you need a counter for the size, and on a very long queue every call has to move many entries."
+        },
+        {
+          "id": "d5-infinity",
+          "title": "Start with Infinity",
+          "anchor": {
+            "lineStart": 63,
+            "lineEnd": 63,
+            "snippet": ".fill(Infinity));"
+          },
+          "why": "Every real minute is smaller than `Infinity`. So the same comparison works for a tile without a time and for a time that gets better.",
+          "alternative": "Start with `null`, and ask for it before each comparison.",
+          "tradeoff": "Then nothing has to be changed at the end. But `null < 5` is true in JavaScript, so a forgotten question gives wrong minutes."
+        },
+        {
+          "id": "d6-until-nothing-changes",
+          "title": "Repeat until nothing changes",
+          "anchor": {
+            "lineStart": 67,
+            "lineEnd": 67,
+            "snippet": "while (changed) {"
+          },
+          "why": "The rule for one tile is short, and the order of the tiles does not matter. When a whole pass changes nothing, every tile fits its neighbors.",
+          "alternative": "Read the tiles in the order of their minutes, as approach 1 does.",
+          "tradeoff": "Then each tile gets its time only once. That is much faster on a large mat with long narrow ways, but it needs the groups."
+        }
+      ]
+    }
+  }
+}

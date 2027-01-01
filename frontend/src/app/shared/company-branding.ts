@@ -321,6 +321,22 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/zscaler.svg`,
     monogram: 'Z',
   },
+  wix: {
+    slug: 'wix',
+    label: 'Wix',
+    logoUrl: `${COMPANY_LOGO_BASE}/wix.svg`,
+    monogram: 'W',
+  },
+  yahoo: {
+    slug: 'yahoo',
+    label: 'Yahoo',
+    monogram: 'Y',
+  },
+  postman: {
+    slug: 'postman',
+    label: 'Postman',
+    monogram: 'P',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

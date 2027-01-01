@@ -63,6 +63,7 @@ describe('company branding helpers', () => {
       'notion',
       'okta',
       'openai',
+      'postman',
       'revolut',
       'rippling',
       'servicenow',
@@ -76,7 +77,9 @@ describe('company branding helpers', () => {
       'visa',
       'walmart',
       'waymo',
+      'wix',
       'xai',
+      'yahoo',
       'zalando',
       'zscaler',
     ];

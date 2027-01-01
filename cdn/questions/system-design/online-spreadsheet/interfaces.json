@@ -1,0 +1,71 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface AcceptedOperation extends Operation {\n  revision: number;\n  by: string;\n}\n\ninterface SheetPart {\n  revision: number;\n  rows: Row[]; // the whole order\n  columns: string[];\n  cells: (StoredCell & { value: Value })[];\n}\n\ntype Reply =\n  | { kind: 'accepted'; revision: number }\n  | { kind: 'changed-meanwhile'; current: StoredCell[] }\n  | { kind: 'row-gone'; rows: string[] }\n  | { kind: 'closed' };\n\ntype StreamMessage =\n  | { kind: 'operation'; operation: AcceptedOperation }\n  | { kind: 'caught-up' | 'alive' };\n\ninterface SheetService {\n  // later parts name the revision of the first one; typing and the stream start after the last\n  load(day: string, fromRow: number, count: number, revision?: number): Promise<SheetPart>;\n  send(day: string, operation: Operation): Promise<Reply>;\n  follow(day: string, after: number, next: (message: StreamMessage) => void): () => void;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "online-spreadsheet-contract"
+      }
+    },
+    {
+      "type": "code",
+      "language": "http",
+      "code": "POST /sheets/2026-12-31/operations HTTP/1.1\nHost: sheets.example\nContent-Type: application/json\n\n{\"id\":\"marta-118\",\"seen\":8802,\"ifChanged\":\"overwrite\",\"changes\":[{\"kind\":\"set\",\"at\":{\"row\":\"p_rye\",\"column\":\"s_mill\"},\"input\":\"60\"}]}\n\nHTTP/1.1 200 OK\n\n{\"kind\":\"accepted\",\"revision\":8804}",
+      "validation": {
+        "kind": "protocol",
+        "protocol": "http"
+      }
+    },
+    {
+      "type": "text",
+      "text": "The service keeps every operation of the day with its answer. A known id gets its old answer before any other check, also after 06:00. A refusal is a 409. Without a reply, or after a 5xx, the browser reads the stream (server-sent events) until caught-up and then sends the same id again. Undo, deleting a row and edits that have waited go out with refuse. The service then checks whether somebody else has changed one of the cells, or any cell of the row, after seen. If somebody else replaces or deletes a value, the browser of its author sees this in the stream and says so."
+    },
+    {
+      "type": "table",
+      "title": "When two edits of the sheet meet",
+      "columns": [
+        "Case",
+        "Service",
+        "What people see"
+      ],
+      "rows": [
+        [
+          "Same cell, both online",
+          "Takes both; the last number wins",
+          "\"Jonas replaced your 70 with 55. Put 70 back?\""
+        ],
+        [
+          "Edit has waited, and somebody else changed the cell",
+          "Refuses",
+          "One question with the newest values"
+        ],
+        [
+          "Undo",
+          "The old input as a new operation; refused if somebody else changed the cell after that edit",
+          "Only the own edit is taken back"
+        ],
+        [
+          "Edit in a deleted row",
+          "Refuses; the row and its cells are kept, but not shown or counted",
+          "The value and a button: Restore row"
+        ],
+        [
+          "Row deleted, with a new value in it",
+          "Refuses",
+          "The value and: Delete anyway?"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "A sheet without a mouse or a screen",
+      "text": "The grid states its full size, at first 1,203 rows and 44 columns, and each cell its real position. Product and shop names are headers, and selected cells say so. Arrow keys move the active cell, typing or Enter opens the editor, Enter saves, Escape cancels, and Tab leaves the grid. The active cell stays in the page when it scrolls out of view, so focus is not lost. A status region reads out refused and replaced edits and names the key to the question."
+    }
+  ]
+}

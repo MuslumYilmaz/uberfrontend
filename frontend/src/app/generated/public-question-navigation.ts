@@ -516,6 +516,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "trivia",
+    "title": "Tailwind CSS: what are its advantages and drawbacks?",
+    "route": "/css/trivia/css-tailwind-pros-and-cons",
+    "access": "free"
+  },
+  {
+    "tech": "css",
+    "kind": "trivia",
     "title": "visibility: hidden vs display: none: layout, focus, and screen readers",
     "route": "/css/trivia/css-visibility-vs-display",
     "access": "free"
@@ -964,6 +971,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Build a Tiny JavaScript Test Library: Groups, Checks and a Time Limit",
+    "route": "/javascript/coding/js-tiny-test-library",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Build a Tree from a Flat List of Nodes",
     "route": "/javascript/coding/js-build-tree-from-flat-list",
     "access": "free"
@@ -1023,6 +1037,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Clamp",
     "route": "/javascript/coding/js-number-clamp",
     "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Class Design in JavaScript: A Repair Desk in Three Steps",
+    "route": "/javascript/coding/js-repair-desk-class",
+    "access": "premium"
   },
   {
     "tech": "javascript",
@@ -1286,6 +1307,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Evaluate a Formula String with Your Own Operator Order",
+    "route": "/javascript/coding/js-evaluate-formula-string",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Evaluate a Spreadsheet of Cell References",
     "route": "/javascript/coding/js-spreadsheet-evaluation",
     "access": "premium"
@@ -1422,6 +1450,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Frame Player Controller: Play, Seek and Change Speed on a Clock",
     "route": "/javascript/coding/js-frame-player-controller",
     "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Grid Warm-Ups: Follow Steps, Count Groups, Time a Spread",
+    "route": "/javascript/coding/js-grid-steps-groups-and-spread",
+    "access": "free"
   },
   {
     "tech": "javascript",
@@ -1818,6 +1853,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Quiet Logger: Deduplicate Repeated Messages and Send Them in Batches",
+    "route": "/javascript/coding/js-quiet-logger",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
     "route": "/javascript/coding/js-randomized-set",
     "access": "free"
@@ -2189,6 +2231,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Write some, every, none and negate by Hand in JavaScript",
+    "route": "/javascript/coding/js-some-every-none-negate",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Write the Tests: Catch Every Broken Copy of an API Function",
     "route": "/javascript/coding/js-tests-that-catch-bugs",
     "access": "premium"
@@ -2338,6 +2387,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "ESM vs CommonJS in JavaScript: Interop, Packaging, and Build Behavior",
     "route": "/javascript/trivia/js-esm-vs-cjs",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "event.target vs event.currentTarget: what is the difference?",
+    "route": "/javascript/trivia/js-event-target-vs-currenttarget",
     "access": "free"
   },
   {
@@ -2763,6 +2819,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What are Core Web Vitals (LCP, INP and CLS), and how do you improve each one?",
+    "route": "/javascript/trivia/web-core-web-vitals",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
     "route": "/javascript/trivia/sse-vs-websocket-real-time",
     "access": "free"
@@ -2833,8 +2896,22 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is a Content Security Policy (CSP), and what is it not?",
+    "route": "/javascript/trivia/web-content-security-policy",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is a higher-order function in JavaScript?",
     "route": "/javascript/trivia/js-higher-order-function",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is a monorepo, and how do you structure and upgrade one?",
+    "route": "/javascript/trivia/web-monorepo",
     "access": "free"
   },
   {
@@ -2849,6 +2926,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is a REST API? Explained for frontend developers",
     "route": "/javascript/trivia/http-rest-api",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is an IIFE in JavaScript, and do you still need one?",
+    "route": "/javascript/trivia/js-iife",
     "access": "free"
   },
   {
@@ -3141,6 +3225,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "XSS vs CSRF: what is the difference, and how do you stop each one?",
+    "route": "/javascript/trivia/web-xss-vs-csrf",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "You take over a legacy frontend app: what do you do first?",
     "route": "/javascript/trivia/web-take-over-legacy-app",
     "access": "free"
@@ -3171,6 +3262,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
     "route": "/react/coding/react-dashboard-with-filters",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Debug a Plain JavaScript List: Six Bug Reports",
+    "route": "/react/coding/react-vanilla-repair-a-list",
     "access": "free"
   },
   {
@@ -3239,6 +3337,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React Match Pairs Game: Which Words Belong Together?",
+    "route": "/react/coding/react-match-pairs-game",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React N × N Grid: Give Out the Lowest Free Key",
     "route": "/react/coding/react-locker-grid",
     "access": "free"
@@ -3255,6 +3360,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "React Sortable Table: Load Rows from an API and Sort by Any Column",
     "route": "/react/coding/react-sortable-api-table",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Stopwatch with Laps: Start, Pause, Reset and the Fastest Lap",
+    "route": "/react/coding/react-stopwatch-with-laps",
     "access": "free"
   },
   {

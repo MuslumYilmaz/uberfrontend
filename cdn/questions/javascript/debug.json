@@ -529,7 +529,7 @@
             ]
         },
         "access": "premium",
-        "companies": ["notion", "coinbase"],
+        "companies": ["notion", "coinbase", "wix", "yahoo"],
         "previewSample": {
             "label": "One of the four failing tests",
             "quote": "redraws only the block that changed",

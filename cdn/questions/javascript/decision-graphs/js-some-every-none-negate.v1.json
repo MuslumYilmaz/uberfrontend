@@ -1,0 +1,115 @@
+{
+  "questionId": "js-some-every-none-negate",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function some(list, check) {\n  for (let index = 0; index < list.length; index += 1) {\n    if (check(list[index], index, list)) {\n      return true;\n    }\n  }\n  return false;\n}\n\nfunction every(list, check) {\n  for (let index = 0; index < list.length; index += 1) {\n    if (!check(list[index], index, list)) {\n      return false;\n    }\n  }\n  return true;\n}\n\nfunction none(list, check) {\n  for (let index = 0; index < list.length; index += 1) {\n    if (check(list[index], index, list)) {\n      return false;\n    }\n  }\n  return true;\n}\n\nfunction negate(check) {\n  // Not an arrow function: this one gets its own `this` at every call.\n  return function (...args) {\n    return !check.apply(this, args);\n  };\n}\n\nfunction atLeast(list, n, check) {\n  // How many yes answers are still missing.\n  let missing = n;\n  // Go on while something is missing and enough items are left for it.\n  for (let index = 0; missing > 0 && missing <= list.length - index; index += 1) {\n    if (check(list[index], index, list)) {\n      missing -= 1;\n    }\n  }\n  return missing === 0;\n}\n\n// The tests take the five functions from here.\nconst listHelpers = { some, every, none, negate, atLeast };\nexport default listHelpers;\n",
+      "nodes": [
+        {
+          "id": "d1-return-in-the-loop",
+          "title": "Return from inside the loop",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "return true;"
+          },
+          "why": "some, every and none can end with a return in the loop. No hive is opened after the answer is certain, and no variable has to hold the answer.",
+          "alternative": "Keep the answer in a variable and return it after the loop.",
+          "tradeoff": "The loop then also needs a break or a second condition. Without one, all items are asked."
+        },
+        {
+          "id": "d2-own-loop-for-none",
+          "title": "Give none its own loop",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "function none(list, check) {"
+          },
+          "why": "Next to each other, some and none show that they stop at the same item and return opposite answers.",
+          "alternative": "!some(list, check), as in approach 2.",
+          "tradeoff": "It is one line, but the reader has to look at some first."
+        },
+        {
+          "id": "d3-a-normal-function",
+          "title": "Return a function with its own this",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "return function (...args) {"
+          },
+          "why": "The caller decides what this is, for example a hive. A normal function gets it at every call.",
+          "alternative": "(...args) => !check(...args)",
+          "tradeoff": "It is shorter, and it is enough for a check that does not use this. For a method it fails."
+        },
+        {
+          "id": "d4-count-down",
+          "title": "Count what is missing",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "missing > 0 && missing <= list.length - index"
+          },
+          "why": "The two reasons to stop are in one condition. It also handles n = 0 and an n that is larger than the list, before the first call.",
+          "alternative": "Count the yes answers from 0 and compare with n after each item.",
+          "tradeoff": "It is what most people write first. It needs an extra line for n = 0 and another one for too few items."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function negate(check) {\n  // Not an arrow function: this one gets its own `this` at every call.\n  return function (...args) {\n    return !check.apply(this, args);\n  };\n}\n\n// The only loop in this file.\nfunction some(list, check) {\n  for (let index = 0; index < list.length; index += 1) {\n    if (check(list[index], index, list)) {\n      return true;\n    }\n  }\n  return false;\n}\n\n// All say yes = there is no item that says no.\nfunction every(list, check) {\n  return !some(list, negate(check));\n}\n\nfunction none(list, check) {\n  return !some(list, check);\n}\n\nfunction atLeast(list, n, check) {\n  let missing = n;\n  let left = list.length;\n  const isCertain = () => missing === 0 || missing > left;\n\n  if (!isCertain()) {\n    // For some, a yes means \"stop\". So this inner check says yes when the answer is certain.\n    some(list, (item, index) => {\n      left -= 1;\n      if (check(item, index, list)) {\n        missing -= 1;\n      }\n      return isCertain();\n    });\n  }\n  return missing === 0;\n}\n\n// The tests take the five functions from here.\nconst listHelpers = { some, every, none, negate, atLeast };\nexport default listHelpers;\n",
+      "nodes": [
+        {
+          "id": "d1-only-one-loop",
+          "title": "Let one function own the loop",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "function some(list, check) {"
+          },
+          "why": "The order, the holes and the moment to stop are in one place for some, every and none. Only atLeast still counts the items itself.",
+          "alternative": "A loop in every function, as in approach 1.",
+          "tradeoff": "Each function can be read alone, but a changed rule has to be changed in four loops."
+        },
+        {
+          "id": "d2-turn-the-question-around",
+          "title": "Turn the question around",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "return !some(list, negate(check));"
+          },
+          "why": "The first no of check is the first yes of negate(check). So every stops exactly where it should.",
+          "alternative": "A second loop that looks for the first no.",
+          "tradeoff": "It saves one function call for each item, and nobody has to think about two negations."
+        },
+        {
+          "id": "d3-ask-before-the-loop",
+          "title": "Ask before the loop too",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "if (!isCertain()) {"
+          },
+          "why": "some calls its check at least once when the list has items. For n = 0 that is one call too many.",
+          "alternative": "Two early returns, one for n = 0 and one for an n that is larger than the list.",
+          "tradeoff": "It is easy to read, but the two rules then stand in two places."
+        },
+        {
+          "id": "d4-yes-means-stop",
+          "title": "Use a yes to stop",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "return isCertain();"
+          },
+          "why": "some ends at the first yes, so the inner check can end the loop whenever it wants.",
+          "alternative": "Use forEach or filter for counting.",
+          "tradeoff": "They are well known for such work, but they cannot end early, and they skip holes."
+        }
+      ]
+    }
+  }
+}

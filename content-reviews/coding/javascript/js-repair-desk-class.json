@@ -1,0 +1,57 @@
+{
+  "id": "js-repair-desk-class",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "fdce32f983f0884d08ae63909b0fa36e0adb73e4599445929089c4535558f755",
+  "pageHash": "956fc493526be1a517b3ddfbd14b53b08f2f41f4e9cfb3af1f7808351cd339e3",
+  "checksHash": "1d2033205049c6f52b4d2b3453d2916a5b5e52904287ddeb3b4f366dd5f278dc",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 11,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Every mistake found in four rounds of review is kept as a wrong fixture and fails now. What can still pass is rare: a helper or a skill with the name of a built-in object property, such as constructor, in one more place than the checks look at, and an empty list that only goHome gives out again and again. The same mistakes with a job id, with the name of a helper, and with the answers of arrive, bring and finish are checked. The limit of 10 is a size and not a rule of its own; the longest check has 30 jobs, and 12 days have random calls.",
+    "A5": "Every mistake found in four rounds of review is kept as a wrong fixture and fails now. What can still pass is rare: a helper or a skill with the name of a built-in object property, such as constructor, in one more place than the checks look at, and an empty list that only goHome gives out again and again. The same mistakes with a job id, with the name of a helper, and with the answers of arrive, bring and finish are checked. The limit of 10 is a size and not a rule of its own; the longest check has 30 jobs, and 12 days have random calls.",
+    "B4": "Every mistake found in four rounds of review is kept as a wrong fixture and fails now. What can still pass is rare: a helper or a skill with the name of a built-in object property, such as constructor, in one more place than the checks look at, and an empty list that only goHome gives out again and again. The same mistakes with a job id, with the name of a helper, and with the answers of arrive, bring and finish are checked. The limit of 10 is a size and not a rule of its own; the longest check has 30 jobs, and 12 days have random calls."
+  }
+}

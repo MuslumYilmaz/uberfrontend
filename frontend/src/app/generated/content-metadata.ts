@@ -1540,8 +1540,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 766,
-  "premiumPracticeCount": 309,
+  "totalQuestions": 785,
+  "premiumPracticeCount": 314,
   "companyCounts": {
     "agoda": {
       "all": 14,
@@ -1795,6 +1795,13 @@ export const SHOWCASE_STATS = {
       "system": 1,
       "debug": 0
     },
+    "postman": {
+      "all": 24,
+      "coding": 16,
+      "trivia": 8,
+      "system": 0,
+      "debug": 0
+    },
     "revolut": {
       "all": 8,
       "coding": 4,
@@ -1886,12 +1893,26 @@ export const SHOWCASE_STATS = {
       "system": 1,
       "debug": 1
     },
+    "wix": {
+      "all": 34,
+      "coding": 22,
+      "trivia": 10,
+      "system": 1,
+      "debug": 1
+    },
     "xai": {
       "all": 10,
       "coding": 5,
       "trivia": 4,
       "system": 1,
       "debug": 0
+    },
+    "yahoo": {
+      "all": 32,
+      "coding": 10,
+      "trivia": 21,
+      "system": 0,
+      "debug": 1
     },
     "zalando": {
       "all": 25,

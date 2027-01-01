@@ -31,7 +31,8 @@
       "uipath",
       "epam",
       "de-shaw",
-      "zscaler"
+      "zscaler",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -211,7 +212,9 @@
       "spotify",
       "okta",
       "epam",
-      "de-shaw"
+      "de-shaw",
+      "wix",
+      "postman"
     ],
     "outputChallenge": {
       "language": "javascript",
@@ -645,7 +648,9 @@
       "cisco",
       "uipath",
       "epam",
-      "zscaler"
+      "zscaler",
+      "wix",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -930,7 +935,9 @@
       "goldman-sachs",
       "expedia",
       "ibm",
-      "uipath"
+      "uipath",
+      "wix",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -1100,7 +1107,8 @@
       "ibm",
       "american-express",
       "cisco",
-      "zscaler"
+      "zscaler",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -1577,7 +1585,9 @@
       "booking-com",
       "crowdstrike",
       "ibm",
-      "uipath"
+      "uipath",
+      "yahoo",
+      "postman"
     ],
     "answer": {
       "blocks": [
@@ -3117,7 +3127,9 @@
       "ibm",
       "american-express",
       "cisco",
-      "epam"
+      "epam",
+      "wix",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -3321,7 +3333,8 @@
     "importance": 4,
     "companies": [
       "american-express",
-      "de-shaw"
+      "de-shaw",
+      "wix"
     ],
     "answer": {
       "blocks": [
@@ -3697,7 +3710,8 @@
       "shopee",
       "binance",
       "american-express",
-      "zscaler"
+      "zscaler",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -5193,7 +5207,8 @@
       "walmart",
       "bloomberg",
       "expedia",
-      "epam"
+      "epam",
+      "wix"
     ],
     "answer": {
       "blocks": [
@@ -5412,7 +5427,8 @@
       "meta",
       "amazon",
       "microsoft",
-      "goldman-sachs"
+      "goldman-sachs",
+      "wix"
     ],
     "answer": {
       "blocks": [
@@ -6015,7 +6031,8 @@
     "companies": [
       "zalando",
       "walmart",
-      "okta"
+      "okta",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -6461,7 +6478,8 @@
     "importance": 4,
     "companies": [
       "spotify",
-      "deel"
+      "deel",
+      "wix"
     ],
     "answer": {
       "blocks": [
@@ -7489,7 +7507,9 @@
       "array-methods"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "wix"
+    ],
     "answer": {
       "blocks": [
         {
@@ -7789,7 +7809,8 @@
       "netflix",
       "meta",
       "apple",
-      "crowdstrike"
+      "crowdstrike",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -12236,7 +12257,9 @@
       "shopee",
       "google",
       "cisco",
-      "de-shaw"
+      "de-shaw",
+      "yahoo",
+      "postman"
     ],
     "answer": {
       "blocks": [
@@ -22051,7 +22074,8 @@
     ],
     "importance": 3,
     "companies": [
-      "epam"
+      "epam",
+      "wix"
     ],
     "answer": {
       "blocks": [
@@ -23535,6 +23559,2110 @@
       "readerPromise": "You can answer in under a minute in five steps, say what comes first when there is one day only, and name what a test in the browser does not show.",
       "uniqueAngle": "One small page is opened at 360 px, before and after the repair. The page gives the sizes and downloads that we measured in Chromium, says which parts must go live together, and what each step costs.",
       "factCheckedAt": "2026-12-30",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-core-web-vitals",
+    "title": "What are Core Web Vitals (LCP, INP and CLS), and how do you improve each one?",
+    "description": "Core Web Vitals are three numbers from real visits. LCP says when the largest picture or text shows. INP says how fast the page answers a tap, a click or a key. CLS says how much it jumps by itself. Good is 2.5 seconds, 200 milliseconds and 0.1 or less, for at least 75 of 100 visits.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "performance",
+      "web-performance",
+      "browser",
+      "rendering",
+      "layout",
+      "images",
+      "lazy-loading",
+      "events",
+      "spa",
+      "debugging",
+      "ux",
+      "best-practices"
+    ],
+    "importance": 5,
+    "companies": [
+      "yahoo"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nCore Web Vitals are three numbers from real visits.\n\n- **LCP**, Largest Contentful Paint: when does the largest picture or text show? Good is up to 2.5 seconds. To improve it: a fast server, and the main picture in the HTML.\n- **INP**, Interaction to Next Paint: how fast does the page answer a tap, a click or a key? Good is up to 200 milliseconds. To improve it: less JavaScript, and pauses in long work.\n- **CLS**, Cumulative Layout Shift: how much does the page jump by itself? Good is up to 0.1. To improve it: keep room for everything that comes late.\n\nAt least 75 of 100 visits should stay within each limit. I start with the worst number, find its cause, and change one thing."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>The three numbers and their limits</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Number",
+            "Good",
+            "Poor",
+            "What counts"
+          ],
+          "rows": [
+            [
+              "**LCP**",
+              "2.5 s or less",
+              "Over 4 s",
+              "The largest picture or text on the screen, until the first tap, click, key or scroll"
+            ],
+            [
+              "**INP**",
+              "200 ms or less",
+              "Over 500 ms",
+              "The slowest tap, click or key of the visit. For every 50 of them, one is left out"
+            ],
+            [
+              "**CLS**",
+              "0.1 or less",
+              "Over 0.25",
+              "Jumps with less than one second between them are added up, for at most five seconds. The worst group is the CLS"
+            ]
+          ],
+          "caption": "The limits of web.dev, the guide by the makers of Chrome, as of December 2026. Between good and poor, it says \"needs improvement\".",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**What is the 75th percentile?** Sort the visits from fast to slow. The value that 75 of 100 visits stay within is the 75th percentile, or p75. The limits are for this value, for phones and computers separately.\n\n**FID or INP?** INP took the place of FID, First Input Delay, in March 2024. FID looked only at the first press of a finger, mouse button or key, and only at the wait before its code started. The slow filter in the example below had a FID of less than 10 ms, but an INP of 272 ms."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one page with three faults</strong>\n\nA harbour sells boat trips to the seals. The page has a photo, two filter buttons, a list of 1,472 trips and a notice about the weather."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<script src=\"map.js\" defer></script>\n<script src=\"season.js\" defer></script> <!-- the trips -->\n<script src=\"trips.js\" defer></script>\n<main>\n  <h1>Boat trips to the seals</h1>\n  <img data-src=\"seals.jpg\" width=\"1200\" height=\"800\" alt=\"Seals on a sandbank\">\n  <p>Two hours at sea, with a stop at the sandbank. Boats leave from pier 2.</p>\n  <button value=\"all\" aria-pressed=\"true\">All trips</button>\n  <button value=\"morning\" aria-pressed=\"false\">Mornings</button>\n  <ul id=\"trips\"></ul>\n</main>"
+        },
+        {
+          "type": "text",
+          "text": "`map.js` takes the place of a map library: 200 KB that do nothing. The faults are in `trips.js`. The lines that call `show` at the start and on a tap are left out:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Fault 1: a script loads the photo when it comes into view\nconst watcher = new IntersectionObserver((entries) => {\n  for (const { isIntersecting, target } of entries) {\n    if (!isIntersecting) continue;\n    target.src = target.dataset.src;\n    watcher.unobserve(target);\n  }\n});\nfor (const img of document.querySelectorAll('img[data-src]')) watcher.observe(img);\n\n// Fault 2: a tap on a button builds the whole list again\nfunction show(choice) {\n  const found = trips.filter((trip) => choice === 'all' || trip.hour < 12);\n  list.replaceChildren(...found.map(toRow));\n}\n\nfunction toRow(trip) {\n  const row = document.createElement('li');\n  const day = new Date(trip.start).toLocaleDateString('en-GB', {\n    weekday: 'short', day: 'numeric', month: 'long',\n  });\n  row.textContent = `${day}, ${trip.hour}:30, ${trip.boat}, ${trip.places} places`;\n  return row;\n}\n\n// Fault 3: the notice goes on top when the weather service has answered\nfetch('notice').then((answer) => answer.text()).then((text) => {\n  const notice = document.createElement('p');\n  notice.className = 'notice';\n  notice.textContent = text;\n  document.querySelector('main').prepend(notice);\n});"
+        },
+        {
+          "type": "text",
+          "text": "We repaired one fault at a time:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version of the page",
+            "LCP",
+            "INP",
+            "CLS"
+          ],
+          "rows": [
+            [
+              "Before",
+              "**3.03 s**",
+              "**272 ms**",
+              "**0.119**"
+            ],
+            [
+              "1. The photo stands in the HTML",
+              "**1.23 s**",
+              "272 ms",
+              "0.119"
+            ],
+            [
+              "2. The filter does less work",
+              "1.24 s",
+              "**64 ms**",
+              "0.119"
+            ],
+            [
+              "3. The notice has a place",
+              "1.23 s",
+              "72 ms",
+              "**0**"
+            ]
+          ],
+          "caption": "Medians (the middle values) of nine visits with Chromium 159, the base of Chrome, on one computer set up as a phone: 412 by 823 pixels, a processor slowed down 4 times, 1.6 Mbit/s. Each answer takes 150 ms, the weather service 1.2 seconds more. In each visit, one tap on \"Mornings\". Each row keeps the repairs above it.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Here, each repair moved one number and left the others almost alone. First find out which number is bad, and then what is behind it. Paste this into the console of Chrome, and tap or click on something. Chrome may ask you to type `allow pasting` first."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const watch = (type, print) =>\n  new PerformanceObserver((news) => news.getEntries().forEach(print))\n    .observe({ type, buffered: true, durationThreshold: 40 });\n\nwatch('largest-contentful-paint', (entry) => {\n  console.log('LCP so far', Math.round(entry.startTime), entry.element);\n});\n\nwatch('event', (entry) => {\n  if (!entry.interactionId) return; // not a click, a tap or a key\n  const wait = entry.processingStart - entry.startTime;\n  const code = entry.processingEnd - entry.processingStart;\n  const draw = entry.duration - wait - code;\n  console.log(entry.name, entry.duration, [wait, code, draw].map(Math.round), entry.target);\n});\n\nwatch('layout-shift', (entry) => {\n  if (entry.hadRecentInput) return; // the visitor did it\n  console.log('Moved', entry.value.toFixed(3), entry.sources.map((source) => source.node));\n});"
+        },
+        {
+          "type": "text",
+          "text": "On our first version, the console shows this. We shortened the elements to their names:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "LCP so far 376 <p>\nLCP so far 3044 <img>\nMoved 0.119 [<img>, <ul>, <p>, <h1>, <button>]\nclick 272 [14, 215, 43] <button>"
+        },
+        {
+          "type": "text",
+          "text": "`LCP so far` comes again when something larger shows. The last of these lines counts, here the photo. `Moved` shows single jumps, so add up those that belong together. With `buffered`, you also see what happened before the paste.\n\nThe three numbers after `click 272` are the wait before the code starts, the code, and the time until the screen changes. A mouse also prints a line for `pointerup`, but only the one for `click` shows your code. Because of `durationThreshold`, taps under 40 ms print nothing.\n\n**Without code:** press Record in the Performance panel of Chrome, tap, and stop. The line \"Interactions\" shows the same three parts, and \"LCP breakdown\" the four parts of the LCP."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-image'></i> <strong>LCP: the main picture comes late</strong>\n\nThe element is the photo. Its time has four parts:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Part",
+            "Before",
+            "After",
+            "What often makes it long"
+          ],
+          "rows": [
+            [
+              "Until the first byte of the HTML (TTFB)",
+              "0.16 s",
+              "0.16 s",
+              "A slow server, a redirect"
+            ],
+            [
+              "Wait before the download",
+              "**1.82 s**",
+              "0.03 s",
+              "A script, or `loading=\"lazy\"`"
+            ],
+            [
+              "Download",
+              "1.03 s",
+              "1.03 s",
+              "A file that is too large, a slow server for pictures"
+            ],
+            [
+              "Until it shows",
+              "0.02 s",
+              "0.01 s",
+              "Styles that are still loading, busy scripts"
+            ]
+          ],
+          "caption": "Where the time of the photo goes, before and after the repair.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The wait was the fault. Scripts with `defer` run in their order, so `trips.js` waited for `map.js` until 1.35 s. Then it built the list for 0.5 s, and only then did the photo get its address. **The repair:** the address stands in the HTML, so the browser finds it at once."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<img src=\"seals.jpg\" fetchpriority=\"high\" width=\"1200\" height=\"800\" alt=\"Seals on a sandbank\">"
+        },
+        {
+          "type": "text",
+          "text": "- **No `loading=\"lazy\"` for the main picture.** With it, the LCP was 2.28 s. The browser asked for the photo 0.2 s later, and by then `map.js` was ahead of it. In a test without `map.js`, only 0.2 s were lost. Keep it for [pictures far below](/javascript/trivia/js-lazy-loading-intersection-observer).\n- **`fetchpriority=\"high\"` helps when other files come first.** Here it changed nothing, because Chromium already gives the only picture a higher priority than these scripts. With a closed menu of six pictures above the photo, the LCP was 2.98 s without it and 1.25 s with it. Lazy loading for the six helped as much. Use `high` for one picture only. The server has to respect it, as ours does.\n- **Is the download the long part?** Send a smaller file: a format such as WebP or AVIF, in a size that fits the screen, with [srcset](/html/trivia/html-img-srcset). More is in [load time](/javascript/trivia/web-performance-optimize-load-time).\n- **Is the server slow?** Keep finished HTML in a CDN, a cache close to the visitors. The main text and picture should be in this HTML, not built by a script later. [Next.js](/react/trivia/react-nextjs-slow-page) can do this for you.\n- **Is the largest element a text?** Then it waits for styles, scripts and often its font. In our test, `font-display: swap` showed it at once."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hand-pointer'></i> <strong>INP: the answer to a tap comes late</strong>\n\nThe console says `[14, 215, 43]`, so the long part is our own code. A [profile](/javascript/trivia/js-performance-profiling-workflow) names the function: `toRow`. `toLocaleDateString` with options is slow, because it prepares the date format again for each of the 736 rows.\n\n**Repair 1: do less.** One formatter is enough for all rows:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const dayFormat = new Intl.DateTimeFormat('en-GB', {\n  weekday: 'short', day: 'numeric', month: 'long',\n});\n\n// In toRow:\nconst day = dayFormat.format(new Date(trip.start));"
+        },
+        {
+          "type": "text",
+          "text": "**Repair 2: give the browser a turn.** Some work cannot get smaller. Do it in parts. In the pause after each one, the browser can draw the page and take the next tap."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "let newest = 0;\n\nasync function show(choice) {\n  const run = (newest += 1);\n  const found = trips.filter((trip) => choice === 'all' || trip.hour < 12);\n  list.replaceChildren();\n  for (let i = 0; i < found.length; i += 50) {\n    list.append(...found.slice(i, i + 50).map(toRow));\n    await pause();\n    if (run !== newest) return; // somebody has tapped again\n  }\n}\n\nfunction pause() {\n  if (globalThis.scheduler?.yield) return scheduler.yield();\n  return new Promise((resolve) => setTimeout(resolve)); // for Safari and older browsers\n}"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version of the filter",
+            "INP",
+            "The list is complete after"
+          ],
+          "rows": [
+            [
+              "Before",
+              "272 ms",
+              "225 ms"
+            ],
+            [
+              "With pauses",
+              "48 ms",
+              "289 ms"
+            ],
+            [
+              "One date formatter",
+              "64 ms",
+              "26 ms"
+            ],
+            [
+              "Both",
+              "32 ms",
+              "65 ms"
+            ]
+          ],
+          "caption": "Both repairs, alone and together. The last column is the time from the tap until the last row is in the page, but not yet drawn.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The pauses make the number good and show the first 50 rows early, but the last row comes later than before. So first do less, then pause. Without the line with `newest`, a tap on \"All trips\" and a quick one on \"Mornings\" gave a list with rows from both.\n\n- **Is the wait the long part?** Then the browser was busy when the tap came, mostly with a script. Load it later, or give it pauses if it is yours.\n- **Is it a long calculation?** A [web worker](/javascript/trivia/js-web-workers-basics) can do it beside the page.\n- **Is the last part long?** Then the page often changes too many elements at once. Show fewer rows, and read about [reflow and repaint](/javascript/trivia/js-repaint-reflow).\n- **Which tap is slow for real visitors?** The library `web-vitals` has a build, `web-vitals/attribution`, that names the button and the three parts of each INP."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrows-up-down'></i> <strong>CLS: the page jumps</strong>\n\nThe notice came late and pushed the page down by 112 pixels. That is 0.136 of the height of the screen. The area where something moved is 0.874 of the screen. One times the other is the value of the jump: 0.119.\n\n**The repair:** the line is there from the start, and only its text changes."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<p class=\"notice\">Today: we are asking the harbour about the weather…</p>"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": ".notice { min-height: 6rem; } /* as high as the finished notice on this phone */"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "fetch('notice').then((answer) => answer.text()).then((text) => {\n  document.querySelector('.notice').textContent = text;\n}); // left out: what the line says when no answer comes"
+        },
+        {
+          "type": "text",
+          "text": "- **Pictures, videos and ads** need a size before they arrive: `width` and `height`, or a box with a `min-height`.\n- **A cookie banner** with `position: fixed` pushes nothing.\n- **Fonts:** a web font that arrives late can move the lines. In our test, `font-display: swap` made a small jump, and `optional` made none.\n- **Animations** with `transform` do not count. The same movement with `top` or `margin-top` does.\n- **After a tap, the page has 500 ms.** A jump in this time does not count, because the visitor asked for it. In our test, a box after 300 ms did not count, and a box after 900 ms did. So show a placeholder at once when the answer is slow. Scrolling does not start these 500 ms."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-users'></i> <strong>Real visits and Lighthouse</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Where",
+            "Whose visits",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "**CrUX** (field), the public data of Chrome. PageSpeed Insights shows it, next to a fresh Lighthouse test",
+              "Chrome users who share their data, over 28 days. For a page with few visitors, you see the whole site or nothing. Chrome on the iPhone is not in it",
+              "Where you stand. Google uses this data"
+            ],
+            [
+              "**Your own visitors** (field), with the library `web-vitals`",
+              "Everybody whose browser can measure. From Safari (26.2 or newer) and Firefox, you get no CLS",
+              "Which page, which button, which version of your app"
+            ],
+            [
+              "**Lighthouse** (lab)",
+              "Nobody. It is one load, by default on a simulated phone",
+              "Finding causes, and stopping a bad change before it goes live"
+            ]
+          ],
+          "caption": "Three places for the numbers. \"Field\" means real visitors, \"lab\" means a test.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Why does Lighthouse have no INP?** It usually opens the page, and nobody taps. In its place, it shows TBT, Total Blocking Time: it adds up what each long task takes beyond 50 ms during the load. This is only a hint.\n\n**A library or your own observer?** For real visits, take `web-vitals`. It can report CLS and INP more than once, so keep the last value for each `id`. [This page](/javascript/trivia/web-performance-optimize-load-time) shows the code."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Single-page apps: what counts after a change of route?</strong>\n\nIn a single-page app, a script changes the content and the address, and no new page loads. In December 2026, the official numbers still treat this as one long visit. LCP belongs to the first page only. INP and CLS go on, and they count for the address where the visit started.\n\nThis is changing. Since version 151, from July 2026, Chrome can notice such a \"soft navigation\". CrUX now publishes a second, experimental set of numbers that includes them. Chrome aims to end the experiment in May 2027. For your own data, `web-vitals` has the option `reportSoftNavs` since version 6."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **\"Lighthouse shows 100, so our vitals are good.\"** The score comes from one test load. Your visitors have other phones and connections. They also tap, scroll and see the late jumps.\n- **\"Our average LCP is 2.15 seconds, so it is good.\"** Eight visits took 1.1, 1.3, 1.4, 1.6, 1.8, 2.9, 3.4 and 3.7 seconds. The average is low, because the fast visits hide the slow ones. The p75 is the sixth of the eight, 2.9, and that is not good.\n- **\"INP is the time until the data is there.\"** It ends when the browser draws the page the next time. A button that looks pressed is enough. So a good INP does not mean that the result came fast.\n- **\"We repaired it yesterday, and PageSpeed Insights is still red.\"** Its numbers from real visits cover the last 28 days. Only the Lighthouse part is new. Your own data shows the change sooner."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"How would you follow performance over time?\"**\n\n1. **Numbers from real visitors.** I store them by kind of page, by phone or computer, and with the version of the app. Then I look at the p75 of each day.\n2. **A limit in CI,** the checks before a change goes live. Lighthouse opens a few pages several times. If the median of LCP, CLS or TBT is over the limit, or the JavaScript is too large, the build fails.\n3. **An alert.** It comes when a p75 stays over the limit for some days, not after one bad hour.\n4. **One owner.** One person gets the alert and decides what happens next.\n\n**\"Which number do you repair first?\"** The one that is worst on the pages with the most visits.\n\n**\"Do the numbers matter for Google?\"** Yes, a little. Google says that its ranking uses them, together with many other signals."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nLCP: is the main thing there? INP: does the page answer? CLS: does it stay still? Take the p75 of real visits, find the element behind the bad number, and change one thing."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "Core Web Vitals Interview Answer: LCP, INP and CLS",
+      "description": "What LCP, INP and CLS measure, which values are good, why INP replaced FID, and how to improve each one, with a slow page repaired step by step."
+    },
+    "incidentCard": {
+      "title": "The Button in the Music School",
+      "scenario": "On the website of a music school, people book a trial lesson. For phones, the p75 of LCP is 1.9 s, of CLS 0.02 and of INP 640 ms. The slow taps are on the button \"Choose a time\", in the first seconds of the visit. In a typical one, 590 ms pass before the code behind the button starts. This code needs 40 ms, and the screen changes 10 ms later. A recording shows that a chat from another company starts in this time. What do you change first?",
+      "options": [
+        {
+          "id": "split-the-button-code",
+          "label": "Split the code behind the button into parts with pauses, so that the browser can answer in between."
+        },
+        {
+          "id": "photo-first",
+          "label": "Give the main photo fetchpriority=\"high\". Then the page is ready sooner, and so is the answer to a tap."
+        },
+        {
+          "id": "chat-on-demand",
+          "label": "Show a small chat button of our own, and load the chat only when somebody taps on it."
+        }
+      ],
+      "correctOptionId": "chat-on-demand",
+      "rereadPrompt": "Not quite. Of the 640 ms, 590 pass before the code behind the button starts. The chat script keeps the browser busy in this time. Pauses in the code behind the button save only a part of its 40 ms. The photo belongs to LCP, and LCP is good already. Reread INP: the answer to a tap comes late."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can find the cause of a bad number on the page, and how you know the number from real visitors.",
+      "tests": [
+        "What each of the three numbers measures, its limit, and why the 75th percentile counts",
+        "How to find the element, the tap or the jump behind a bad number, and which repair fits",
+        "Why Lighthouse and real visitors give different numbers, and how to follow them over time"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-core-web-vitals.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-core-web-vitals.json",
+      "primaryKeyword": "core web vitals",
+      "searchIntent": "A frontend candidate wants to know what LCP, INP and CLS measure, which values are good and why INP replaced FID. They also want to improve each one and explain it in an interview.",
+      "readerPromise": "You can say in half a minute what the three numbers mean. You can find the picture, the tap or the jump behind a bad one, and name a repair that fits.",
+      "uniqueAngle": "One small page with one fault for each number. Each repair is measured alone. One of them makes the INP good while the last row of the list comes later.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-xss-vs-csrf",
+    "title": "XSS vs CSRF: what is the difference, and how do you stop each one?",
+    "description": "XSS puts someone else's code into your page. CSRF makes the user's browser send your server a request that the user did not want. You repair XSS where the page shows text, and CSRF where the server accepts a change. A CSRF token does not stop XSS, and safe text does not stop CSRF.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "security",
+      "xss",
+      "cookies",
+      "http",
+      "headers",
+      "cors",
+      "same-origin",
+      "forms",
+      "browser",
+      "fundamentals"
+    ],
+    "importance": 5,
+    "companies": [
+      "yahoo",
+      "postman"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nBoth attacks act in the name of your user. The difference is where they start.\n\n- **XSS** (cross-site scripting): someone else's code runs **in your page**. The browser treats it like your own code. So it can read the page, send requests and read the answers.\n- **CSRF** (cross-site request forgery, also written XSRF): **another site** makes the user's browser send a request to yours. If the browser adds your cookie, your server takes the request for the user's own. The other site cannot read the answer.\n\nAgainst XSS, show text as text, and clean the HTML that you have to accept. Against CSRF, set `SameSite=Lax` on the session cookie, and let the server check where each change comes from."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>XSS vs CSRF, side by side</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "XSS",
+            "CSRF"
+          ],
+          "rows": [
+            [
+              "What is the mistake?",
+              "The page treats someone's text as HTML or code",
+              "The server accepts a change and does not check which site sent it"
+            ],
+            [
+              "What does the user do?",
+              "Opens your page, sometimes with a prepared link",
+              "Opens a page or a link from someone else while signed in to yours"
+            ],
+            [
+              "What can it do?",
+              "Read and change the page, send requests and read the answers",
+              "Send a request that changes something. It cannot read the answer, unless your CORS settings allow it"
+            ],
+            [
+              "Does the user have to be signed in?",
+              "No, but then there is usually less to gain",
+              "Usually yes, or your server does not know the user"
+            ],
+            [
+              "What stops it?",
+              "Text stays text, and HTML is cleaned. A second wall is a CSP: rules for which scripts may run",
+              "`SameSite=Lax` or `Strict`, plus a check on the server (`Origin` or a token). And no `GET` changes anything"
+            ]
+          ],
+          "caption": "The two attacks next to each other.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one club site, attacked in both ways</strong>\n\nLena is a member of a badminton club. On its site, members book courts and leave notes on a board. Another site has a quiz. We built both with Node.js 22 and Express 5.2, and opened them in Chromium 159:\n\n- the club: `http://club.localhost:4000`\n- the quiz: `http://quiz.localhost:5000`\n\nIn Chromium, both names lead to your own computer. They count as two different sites, like two names below `.com`.\n\nWhen Lena signs in, the club sets this cookie with a random id:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Set-Cookie: sid=…; Path=/; HttpOnly; Secure; SameSite=None"
+        },
+        {
+          "type": "text",
+          "text": "The club chose `None` so that the town's site can show Lena's bookings in a frame. Chromium takes such a cookie only with `Secure`, and on `localhost` it takes `Secure` without HTTPS. This is how the server books a court:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "app.post('/bookings', (req, res) => {\n  const member = sessions.get(req.cookies.sid); // undefined: nobody is signed in\n  if (!member) return res.status(401).send('Please sign in');\n  const court = Number(req.body.court);\n  bookings.push({ member, court });\n  res.status(201).json({ member, court });\n});"
+        },
+        {
+          "type": "text",
+          "text": "`sessions` is a `Map` from each cookie value to a member. `cookie-parser` fills `req.cookies`, and `express.urlencoded()` puts the data of a form into `req.body`. A real server also checks the court number."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-file-code'></i> <strong>XSS: a note that runs as code</strong>\n\nThe page shows the notes with this code:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "for (const note of notes) {\n  const item = document.createElement('li');\n  item.innerHTML = `${note.member}: ${note.text}`; // the mistake\n  board.append(item);\n}"
+        },
+        {
+          "type": "text",
+          "text": "Omar, another member, writes this note:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "See you on Friday! <img src=\"none.png\" onerror=\"\n  fetch('/bookings', { method: 'POST', body: new URLSearchParams({ court: 3 }) });\n\">"
+        },
+        {
+          "type": "text",
+          "text": "`innerHTML` reads the text as HTML. The picture does not exist, so the browser runs the code in `onerror`. It sends the same data as a form. When Lena opens the board, court 3 is booked in her name.\n\nThere are three kinds of XSS, and they can overlap:\n\n- **Stored:** the code lies in the database, like Omar's note.\n- **Reflected:** the code comes with the request, mostly in a link, and the server puts it into its answer. Example: a search page answers \"No results for …\" and writes the words from the address into its HTML.\n- **DOM XSS:** the page's own JavaScript makes the mistake. Example: a script takes those words from the address and shows them with `innerHTML`. Omar's note is DOM XSS too. See [the functions that turn text into HTML](/javascript/trivia/js-xss-dom-sinks).\n\nWe opened the board again, each time with one change:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Change",
+            "Result"
+          ],
+          "rows": [
+            [
+              "`item.textContent = …` in place of `innerHTML`",
+              "The whole note shows as text. Nothing is booked"
+            ],
+            [
+              "`item.innerHTML = DOMPurify.sanitize(…)`",
+              "The picture stays, but `onerror` is gone. Nothing is booked"
+            ],
+            [
+              "A CSP with `script-src 'self'`, and the mistake still in the code",
+              "The browser does not run `onerror`. Nothing is booked"
+            ],
+            [
+              "`HttpOnly` on the cookie (there from the start)",
+              "The code cannot read the cookie, but the court is booked"
+            ],
+            [
+              "`SameSite=Strict` and the `Origin` check from the next section",
+              "The court is booked. It comes from the club's own page"
+            ]
+          ],
+          "caption": "What happened to Omar's note. Each row is one run in Chromium 159.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **`textContent` is the repair.** React does the same with `{note.text}`, and Vue and Angular with `{{ note.text }}`. So look for the places that switch this off: `dangerouslySetInnerHTML`, `v-html`, and `bypassSecurityTrustHtml` in Angular.\n- **DOMPurify, a library that cleans HTML,** is for pages that have to accept some, such as bold text. Allow only the few tags that you need. By default it keeps `<form>`: in our test, one click on a cleaned form booked a court. See [escaping vs sanitizing](/javascript/trivia/js-escape-vs-sanitize).\n- **A CSP is a second wall** for the place that you forgot. See [what a Content Security Policy does](/javascript/trivia/web-content-security-policy)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrow-right-arrow-left'></i> <strong>CSRF: a quiz that books a court</strong>\n\nThis is the first page of the quiz:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<h1>Which sport fits you?</h1>\n<form method=\"post\"\n      action=\"http://club.localhost:4000/bookings\">\n  <input type=\"hidden\" name=\"court\" value=\"3\">\n  <button>Start the quiz</button>\n</form>"
+        },
+        {
+          "type": "text",
+          "text": "Lena clicks the button. A form may send its data to any site. The browser adds the club's cookie, because `SameSite=None` allows it. This is the log of the club, first for Omar's note and then for the quiz:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "POST /bookings  Origin: http://club.localhost:4000  cookie: yes  201  Lena, court 3\nPOST /bookings  Origin: http://quiz.localhost:5000  cookie: yes  201  Lena, court 3"
+        },
+        {
+          "type": "text",
+          "text": "The first line looks like a booking by Lena herself. The second one has another origin: the scheme, the host and the port of the page that sent the request. So the server has to look at the origin too. This code stands above the routes:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "app.use((req, res, next) => {\n  // next() passes the request on to the routes\n  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();\n  if (req.get('Origin') === 'http://club.localhost:4000') return next();\n  res.status(403).send('This request does not come from our pages');\n});"
+        },
+        {
+          "type": "text",
+          "text": "Now the quiz gets a `403`. Current browsers send `Origin` with every `POST`. A page can turn it into `null`, but it cannot put the name of another site there.\n\nIf you have several addresses, compare with a list of whole origins, never with a part of the text. Phone apps usually send no `Origin`. They need a route above this check, with its own protection."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-cookie-bite'></i> <strong>SameSite: which cookies go along?</strong>\n\n`SameSite` is one of the [cookie options](/javascript/trivia/js-cookie-options). It tells the browser when to add a cookie to a request from another site. We let the club set three cookies, one for each value:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Request",
+            "`Strict`",
+            "`Lax`",
+            "`None`"
+          ],
+          "rows": [
+            [
+              "The quiz has a link to the club",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "The quiz sends a form with `POST`",
+              "No",
+              "No",
+              "Yes"
+            ],
+            [
+              "The quiz uses `fetch` with `credentials: 'include'`, or shows a picture from the club",
+              "No",
+              "No",
+              "Yes"
+            ],
+            [
+              "A page on `news.club.localhost` does any of these",
+              "Yes",
+              "Yes",
+              "Yes"
+            ]
+          ],
+          "caption": "Did Chromium 159 send the cookie to the club? Third-party cookies were allowed.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "With `Lax` or `Strict`, the quiz got a `401` for its form. For most session cookies, `Lax` is a good start: with `Strict`, Lena would look signed out after a link from another site. The frame on the town's site then needs a second cookie with `None`, only for reading.\n\n`SameSite` alone has gaps:\n\n- **`Lax` lets links through.** The `Origin` check above lets a `GET` pass too. So a `GET` must never change anything.\n- **Your own subdomains are the same site.** A site is the scheme and the main domain, for example `https` and `club.example`. If someone takes over one of its subdomains, requests from there bring even `Strict` cookies. The `Origin` check refuses them.\n- **Blocked third-party cookies do not stop a form.** Third-party cookies belong to another site than the one in the address bar. Safari blocks them by default, and Firefox keeps them apart for each site. When we blocked them in Chromium, `fetch` came without the `None` cookie. The form still brought it, because it opens the club as the whole page.\n- **Without the attribute, it depends on the browser.** Chrome treats the cookie like `Lax`. But for two minutes after it was set, a form with `POST` still brings it. Firefox and Safari have no such default (December 2026). So always write `Lax` or `Strict`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>How to stop CSRF on a real site</strong>\n\nTake `SameSite=Lax` or `Strict`, and at least one check on the server:\n\n- **`Origin`,** as in the code above. Or `Sec-Fetch-Site`, which current browsers send over HTTPS and on `localhost`. For a change, accept only its value `same-origin`.\n- **A header of your own,** such as `X-Club: 1`. The server refuses a change without it. A form cannot add one. With `fetch`, the browser of the visitor first asks your server (a preflight), and your server says no.\n- **A CSRF token.** The server makes a random secret value for each session and writes it into the page. The other site cannot read your page, so it does not know the value. Your code sends it along:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// The server wrote <meta name=\"csrf-token\" content=\"…\"> into the page\nconst token = document.querySelector('meta[name=\"csrf-token\"]').content;\nfetch('/bookings', {\n  method: 'POST',\n  headers: { 'X-CSRF-Token': token },\n  body: new URLSearchParams({ court: 1 }),\n});"
+        },
+        {
+          "type": "text",
+          "text": "The server compares it with the token of this session. If it accepted every token that it ever made, Omar could put his own one into the quiz.\n\nMany server frameworks have tokens built in. On your own origin, Angular's `HttpClient` copies the cookie `XSRF-TOKEN`, which your server sets, into the header `X-XSRF-TOKEN`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **\"Our CORS settings stop CSRF.\"** They do not. We let the quiz send the booking with `fetch` and `credentials: 'include'` (cookie with `None`, third-party cookies allowed). The quiz got `TypeError: Failed to fetch`. But the court was booked. [CORS](/javascript/trivia/js-secure-cors-handling) decides who may read the answer. The request is held back only when the browser has to ask first and gets a no, for example for `Content-Type: application/json`.\n- **\"We have CSRF tokens, so XSS cannot book anything.\"** We gave the club a token too. One more line in Omar's note read it from the page, and the court was booked.\n- **Locking out your own forms.** If your page has the header `Referrer-Policy: no-referrer`, its forms send `Origin: null` and get a `403`. Helmet, a common package for Express, sets this header by default. Change its value to `same-origin`. Do not allow `null`, because other sites can send it too."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Which one is worse?\"** Usually XSS. Its code can send the same requests, and it can also read the answers. The usual protections against CSRF do not stop it. So repair XSS first.\n\n**\"Does React protect you from both?\"** From most XSS, because it shows text as text. But look at links that users write: an address with <code>javascript:</code> runs code after a click. React 19 blocks it, older versions do not. React does nothing against CSRF, because the server decides which requests it accepts.\n\n**\"Does an API with a token in the `Authorization` header need protection against CSRF?\"** Not for these requests: your code adds the header, and another site does not have the token. But the request for a new token often uses a cookie. And code from XSS can copy a token out of `localStorage` and use it on another computer. See [JWT vs session cookies](/javascript/trivia/js-jwt-vs-session-cookies) and [where to keep tokens](/javascript/trivia/js-spa-oauth-token-storage).\n\n**\"Can CSRF hit someone who is not signed in?\"** Yes, at the sign-in form. Another site can sign Lena in with Omar's account. Omar can then read what she saves. So the check belongs in front of the sign-in too.\n\n**\"And what is clickjacking?\"** Another site shows your page in a frame and leads the user to click in it. The `Origin` is then your own. The header `Content-Security-Policy: frame-ancestors 'none'` forbids such frames.\n\n**\"How do you test your own site?\"** For XSS, write `<b>hello</b>` into each field. If it shows up in bold, check that this place cleans its HTML. Test links on their own. For CSRF, repeat a change with the cookie, but with another `Origin` and without the token. The server should refuse it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nAsk whether someone else's code runs in your page. If it does, it is XSS, and text has to stay text. If someone only makes the browser send a request, it is CSRF, and the server has to check who sent the change."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "XSS vs CSRF: Differences, Examples and How to Stop Both",
+      "description": "XSS runs code in your page, CSRF sends a request from another site. See both on one small site, which cookies SameSite holds back, and what stops each one."
+    },
+    "incidentCard": {
+      "title": "The Vanishing Plant Offers",
+      "scenario": "On a site for swapping plants, members delete their own offers with the link /offers/81/delete. Since yesterday, offers vanish. The log says that the owners deleted them. Each owner had just clicked a link that someone sent them in a garden forum. The session cookie has HttpOnly, Secure and SameSite=Lax. What do you change first?",
+      "options": [
+        {
+          "id": "limit-cors-to-your-site",
+          "label": "The forum is another origin. Send CORS headers that allow only your own site, so that the browser blocks the requests from the forum."
+        },
+        {
+          "id": "show-offers-as-text",
+          "label": "Someone has put code into an offer, and it runs when the owner opens the page. Show the text of all offers with textContent."
+        },
+        {
+          "id": "delete-only-after-a-post",
+          "label": "A Lax cookie goes along when someone follows a link. Delete only after a POST, which your own page sends with a button."
+        }
+      ],
+      "correctOptionId": "delete-only-after-a-post",
+      "rereadPrompt": "Not quite. The owners came by a link from another site, so this is CSRF. No code ran in your page, so textContent changes nothing here. CORS plays no part when someone follows a link: the browser opens the address as a new page. Look at the first row of the cookie table, and reread SameSite: which cookies go along?"
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can say where each attack starts, what it can do there, and which protection helps against which one.",
+      "tests": [
+        "Why code from XSS can read answers, while a page on another site can only send a request",
+        "Which cookies the browser adds to a request from another site, and what SameSite leaves open",
+        "Why CORS does not stop CSRF, and why a CSRF token does not stop XSS"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-xss-vs-csrf.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-xss-vs-csrf.json",
+      "primaryKeyword": "xss vs csrf",
+      "searchIntent": "A frontend candidate wants to know what XSS and CSRF are, how they differ, which cookies SameSite holds back, and which protection helps against which attack.",
+      "readerPromise": "You can explain both attacks in half a minute, say from the server's log which one it was, and pick the protection that really helps.",
+      "uniqueAngle": "One small club site is attacked in both ways and repaired. Every log line, every table of cookies and every failed protection comes from a run in Chromium.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-content-security-policy",
+    "title": "What is a Content Security Policy (CSP), and what is it not?",
+    "description": "A Content Security Policy (CSP) is a list that your server sends in a header. It tells the browser which scripts, styles, images and connections your page may use. It is the second wall against XSS: when foreign code gets into the page, a strict policy keeps the browser from running most of it. CORS is something else: with it, a server lets foreign pages read its answers.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "security",
+      "xss",
+      "cors",
+      "headers",
+      "http",
+      "browser",
+      "scripts",
+      "html",
+      "best-practices",
+      "debugging"
+    ],
+    "importance": 4,
+    "companies": [
+      "postman"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nThe browser cannot see who wrote a script. When foreign text gets into your page as HTML, its code runs with the same rights as your own. This attack is called [XSS](/javascript/trivia/web-xss-vs-csrf). A CSP gives the browser a list, and most foreign code is not on it.\n\nBy default, foreign pages cannot read the answers of your server. This rule is called the **same-origin policy**.\n\n- **CORS** loosens this rule: a server says which **foreign pages** may read its answers.\n- **CSP** adds limits: your server says what **your own page** may load and run, and who may show it in a frame."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>Two walls against XSS</strong>\n\n- **First wall:** your code shows foreign text as text and never as HTML. React, Angular and Vue do this by default when you put text into a template.\n- **Second wall:** a strict CSP. When the first wall has a hole, the browser still refuses most foreign code.\n\nThe word \"strict\" matters. A policy that allows every inline script (code that stands directly in the HTML) stops very little."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: the page of an ice rink</strong>\n\nAn ice rink has a small page. Visitors can leave notes, and the server puts them into the HTML as they are. That is the hole:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<h1>Open until 9 pm</h1>\n<p>Free places: <b id=\"free\">?</b></p>\n<img src=\"http://localhost:3001/ice.png\" alt=\"The ice this morning\">\n\n<h2>Notes from visitors</h2>\n<p>Great ice today!</p>\n<p><img src=\"\" onerror=\"document.querySelector('h1').textContent = 'Closed today'\"></p>\n\n<script>const places = 40;</script>\n<script src=\"/rink.js\"></script>"
+        },
+        {
+          "type": "text",
+          "text": "The second note is an attack. Its image has no address, so the browser runs the code in `onerror`. The file `rink.js` has one line, which writes `places` into the page.\n\nWe ran each step in Chromium 159 with two small Node.js servers. Our page comes from port 3000, the picture from port 3001. Scheme, host and port make up the **origin** of a page. The ports differ, so these are two origins.\n\n**Step 1: no policy.** The heading says `Closed today`. The console is empty.\n\n**Step 2: a policy that only reports.** Our server adds this header to the page:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Content-Security-Policy-Report-Only: default-src 'self'; report-uri /reports"
+        },
+        {
+          "type": "text",
+          "text": "`'self'` means the origin of the page. The browser blocks nothing, it only says what it would block. The page looks as in step 1, and the console has three kinds of messages. We cut them at `[...]` and added line breaks:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Loading the image 'http://localhost:3001/ice.png' violates the following\nContent Security Policy directive: \"default-src 'self'\". [...]\n\nExecuting inline event handler violates the following\nContent Security Policy directive 'default-src 'self''. [...]\n\nExecuting inline script violates the following\nContent Security Policy directive 'default-src 'self''. [...]"
+        },
+        {
+          "type": "text",
+          "text": "The picture and the inline script are ours, so the policy has to allow them. The event handler belongs to the note and should be blocked.\n\n**What if we block at once?** With the same list in the header `Content-Security-Policy`, the heading was right again. But the picture was missing, and the number of free places stayed `?`.\n\n**Step 3: a strict policy.** This function sends the page:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "import { randomBytes } from 'node:crypto';\n\nfunction sendPage(response) {\n  const nonce = randomBytes(16).toString('base64'); // 128 random bits, new for each answer\n  response.setHeader('Content-Security-Policy', [\n    \"default-src 'self'\", // for what has no line of its own\n    `script-src 'nonce-${nonce}'`, // only script tags with this value\n    \"img-src 'self' http://localhost:3001\",\n    \"object-src 'none'\", // no <object>, also not with an uploaded file\n    \"base-uri 'none'\", // no <base> tag\n    \"form-action 'self'\", // no form may send data to another server\n    \"frame-ancestors 'none'\", // no page may show ours in a frame\n    'report-uri /reports',\n  ].join('; '));\n  response.setHeader('Content-Type', 'text/html; charset=utf-8');\n  response.end(page(nonce));\n}"
+        },
+        {
+          "type": "text",
+          "text": "A **nonce** is a random value that belongs to one answer only. Our function `page` returns the HTML, with the same value in our two script tags and nowhere else:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<script nonce=\"kPxYsErGYpmwoZpWk4TZmg==\">const places = 40;</script>\n<script nonce=\"kPxYsErGYpmwoZpWk4TZmg==\" src=\"/rink.js\"></script>"
+        },
+        {
+          "type": "text",
+          "text": "Now the heading says `Open until 9 pm`, the picture is there, and 40 places are free. One message is left:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Executing inline event handler violates the following\nContent Security Policy directive 'script-src 'nonce-kPxYsErGYpmwoZpWk4TZmg==''.\n[...] The action has been blocked."
+        },
+        {
+          "type": "text",
+          "text": "This message is good news: the code of the note did not run. But another note, `<h1>Closed today</h1>`, needs no script, so the policy let it through. The real repair is to [show notes as text](/javascript/trivia/js-escape-vs-sanitize)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>How to read a policy</strong>\n\nA policy is a list of directives with a `;` between them. A directive has a name and then its sources. One source that fits is enough, with two exceptions in the next section."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Directive",
+            "What it controls",
+            "Uses `default-src`?"
+          ],
+          "rows": [
+            [
+              "`script-src`",
+              "Script files, inline scripts, event handlers in HTML, `eval`",
+              "Yes"
+            ],
+            [
+              "`style-src`",
+              "CSS files, `<style>` tags, `style` attributes in HTML",
+              "Yes"
+            ],
+            [
+              "`img-src`, `font-src`",
+              "Images, fonts",
+              "Yes"
+            ],
+            [
+              "`connect-src`",
+              "Connections that scripts open, such as `fetch` and WebSocket",
+              "Yes"
+            ],
+            [
+              "`worker-src`",
+              "Files for a [worker](/javascript/trivia/js-web-workers-basics)",
+              "Yes, but `script-src` comes first"
+            ],
+            [
+              "`object-src`",
+              "`<object>` and `<embed>`, once used for plugins",
+              "Yes"
+            ],
+            [
+              "`frame-src`",
+              "Pages that your page shows in an `<iframe>`",
+              "Yes"
+            ],
+            [
+              "`frame-ancestors`",
+              "Pages that may show your page in an `<iframe>`. It replaces the older header `X-Frame-Options`",
+              "No"
+            ],
+            [
+              "`base-uri`",
+              "The `<base>` tag, which changes where relative addresses lead",
+              "No"
+            ],
+            [
+              "`form-action`",
+              "Where forms may be sent",
+              "No"
+            ]
+          ],
+          "caption": "Common directives. The last column says whether `default-src` is used when the directive is missing.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **A directive replaces `default-src`, it does not add to it.** With `default-src 'self'; img-src http://localhost:3001`, our own images were blocked. So step 3 names `'self'` again.\n- **Without `default-src`, almost everything that is not named is open.** A policy with only `img-src` does not limit scripts.\n- **Two policies both count.** A script must pass both, so a second header can only make the rules stricter.\n- **`'self'` is narrow.** It fits neither a subdomain nor `data:` images. The quotes belong to it: without them, `self` is the name of a host.\n\n`base-uri` is easy to forget. In a test with a nonce but without `base-uri`, we let a note add `<base href=\"http://localhost:3001/\">` above our scripts. Then `/rink.js` came from the other server and ran, because our own tag had the right nonce."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-key'></i> <strong>Nonce, hash and strict-dynamic</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Source",
+            "What it allows",
+            "When it fits"
+          ],
+          "rows": [
+            [
+              "`'nonce-...'`",
+              "A script tag with this value in its `nonce` attribute",
+              "The server writes the HTML for each request"
+            ],
+            [
+              "`'sha256-...'`, a hash",
+              "An inline script with exactly this text. The hash is a short fingerprint of the text",
+              "The HTML is built ahead of time"
+            ],
+            [
+              "`'strict-dynamic'`, next to a nonce or hash",
+              "Also scripts that an allowed script adds with `createElement`",
+              "An allowed script loads more files, for example a map"
+            ],
+            [
+              "`'unsafe-inline'`",
+              "All inline scripts and event handlers, also foreign ones",
+              "Better not at all"
+            ]
+          ],
+          "caption": "Four ways to allow scripts in `script-src`.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Why must a nonce be new for each answer?** If it stays the same, an attacker copies it from the source of your page into a note. We tried it, and the script of the note ran. So a CDN must not store such a page.\n\n**Pages that are built ahead of time.** Every visitor gets the same file, often from a CDN, so a nonce does not fit. Three ways out:\n\n- Have no inline scripts, and use `script-src 'self'`. A small app built with Vite 7.3 ran under `default-src 'self'`. With a small image it also needed `data:` in `img-src`.\n- Let the build compute a hash for each inline script. Chrome also prints the hash in its message. Copy it only if the script is yours.\n- Write the nonce in later, on a server that answers each request.\n\n**`'unsafe-inline'`** in `script-src` makes the message go away, and most of the protection too: the note of our example ran again. Current browsers ignore `'unsafe-inline'` when a nonce or a hash stands in the same list.\n\n**`'strict-dynamic'`** switches off `'self'` and all host names in `script-src`. So your own files need the nonce too. If you use hashes, Chromium wants the hash of a file also in the `integrity` attribute of its tag.\n\n**A list of hosts is weaker than a nonce.** With `script-src 'self'`, a note could load a `.js` file that somebody had uploaded to our server. The nonce stopped it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-screwdriver-wrench'></i> <strong>What changes in frontend code</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Code",
+            "Result",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "`onclick=\"...\"` in HTML, and code in the `href` of a link",
+              "Blocked, a nonce does not help",
+              "`addEventListener`. The `onClick` of React works"
+            ],
+            [
+              "`style=\"...\"` in HTML",
+              "Ignored, a nonce does not help",
+              "A class, [not inline CSS](/css/trivia/css-inline-internal-external)"
+            ],
+            [
+              "`element.style.color = 'red'`",
+              "Works. The `style` prop of React does the same in the browser",
+              "Nothing"
+            ],
+            [
+              "A tool that adds `<style>` tags",
+              "Ignored",
+              "Add `style-src 'self' 'nonce-...'` and give the tool the nonce, for example with `ngCspNonce` in Angular"
+            ],
+            [
+              "`eval(text)`, `new Function(text)`",
+              "`EvalError`",
+              "[Write it without `eval`](/javascript/trivia/js-why-eval-function-considered-dangerous)"
+            ],
+            [
+              "`<img src=\"data:...\">`",
+              "Blocked",
+              "Add `data:` to `img-src`"
+            ],
+            [
+              "`new Worker('/worker.js')`",
+              "Blocked, because `worker-src` is missing and `script-src` has only the nonce",
+              "Add `worker-src 'self'`"
+            ]
+          ],
+          "caption": "What our policy from step 3 does to common code.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **React on the server** writes `style` attributes into the HTML. They stayed ignored after React had started in the browser.\n- **`import()`** ran without a change, because the script that calls it had the nonce."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>CSP vs CORS: one request, two checks</strong>\n\nNow our page calls an API on port 3001. For the API, our page is the foreign one. Both sides have to allow the call."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "`connect-src` of our page",
+            "`Access-Control-Allow-Origin` from the API",
+            "What happened"
+          ],
+          "rows": [
+            [
+              "`'self'`",
+              "Yes",
+              "The browser sent nothing. The message names `connect-src 'self'`"
+            ],
+            [
+              "`http://localhost:3001`",
+              "No",
+              "The API got the request, but our page could not read the answer"
+            ],
+            [
+              "`http://localhost:3001`",
+              "Yes",
+              "Our page read the answer"
+            ]
+          ],
+          "caption": "The same `GET` with `fetch` in Chromium 159, three times.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "A `POST` with JSON is different. The browser first asks with an `OPTIONS` request, the **preflight**. Without the CORS header, the API got only that one.\n\nSo read the message first. In Chrome, look for these words:\n\n- **\"Content Security Policy\":** your own page forbids it. If the request is yours, add its address to the policy. If not, change nothing: the policy did its job.\n- **\"CORS policy\":** the API has to [change its answer](/javascript/trivia/js-secure-cors-handling).\n\nA CSP does not decide who may read your page. When our server sent `Access-Control-Allow-Origin: *`, a page on port 3001 could read ours, although our policy was very strict. But with `*`, the browser allows this only without cookies."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>How to bring a policy to a running site</strong>\n\nThe header comes from your server, or from the settings of your static host or CDN.\n\n1. **Clean up.** Replace inline handlers and `style` attributes. Move inline scripts into files, or give them a nonce.\n2. **Report only.** Send the policy that you want as `Content-Security-Policy-Report-Only`. The browser sends violations as JSON to the address in `report-uri`. For our picture, the object `csp-report` names `img-src` and the blocked address.\n3. **Sort the reports.** Allow or repair what is yours. Filter out those that come from browser extensions of your visitors.\n4. **Switch.** Send the same policy as `Content-Security-Policy` and keep the reports. Later you can send a stricter one next to it that only reports.\n\nWe used `report-uri` because it needs only one header and works in Chromium 159. But it is deprecated. The new way is `report-to` with a second header, `Reporting-Endpoints`. A browser that knows `report-to` ignores a `report-uri` next to it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-ban'></i> <strong>What a CSP does not do</strong>\n\n- **It does not repair the hole.** Foreign text can still add headings and links to the page.\n- **It does not check the code that you allowed.** If your server writes foreign text into a script with the right nonce, that text can run as code. The same goes for an allowed script that [builds code or addresses from foreign text](/javascript/trivia/js-xss-dom-sinks).\n- **It does not stop CSRF** (cross-site request forgery). There, a foreign page sends the request, and your policy does not count for that page. In our test, a form on port 3001 sent a booking to our server, although our policy had `form-action 'none'`. The defense is [a token or a `SameSite` cookie](/javascript/trivia/web-xss-vs-csrf).\n- **It does not close every way out.** If foreign code runs anyway, it can still send data away. In a test with `default-src 'none'` and a nonce for one script, Chromium blocked `fetch` and an image. But `location.href = 'http://localhost:3001/?data=...'` went through.\n- **A `<meta>` tag cannot do everything.** `<meta http-equiv=\"Content-Security-Policy\" content=\"...\">` helps where you cannot set headers. But `frame-ancestors`, `report-uri` and report-only do not work there, and a script above the tag still ran."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**Writing the nonce into the finished HTML with search and replace:**"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "html.replaceAll('<script', `<script nonce=\"${nonce}\"`); // do not do this"
+        },
+        {
+          "type": "text",
+          "text": "A script tag in a note gets the nonce too. In our test it ran. Write the nonce only into the tags of your own template.\n\n**Sending the header only with the API or the script files.** The policy of a page comes with its HTML."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Explain XSS, CSP and CORS.\"** XSS is an attack: foreign code runs in your page. CSP is the second wall against it. CORS is no defense against XSS. It opens answers that the same-origin policy keeps closed.\n\n**\"Which policy would you start with in a new app?\"** The one from step 3, if you know what the page loads. In a large app, begin with scripts only: `script-src 'nonce-...' 'strict-dynamic'; object-src 'none'; base-uri 'none'`. Allowed scripts may then load more scripts, and styles, images and connections stay open for now."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nA CSP tells the browser what your own page may load and run. Start with report-only, use a new nonce for each answer, and leave out `'unsafe-inline'`. Still show foreign text as text, because the policy is only the second wall."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "Content Security Policy: Nonce, Hash and CSP vs CORS",
+      "description": "What a CSP is and what it is not: read a policy, choose nonce or hash, start with report-only, and tell CSP from CORS. With real console messages."
+    },
+    "incidentCard": {
+      "title": "The Message Board of the Harbor",
+      "scenario": "A harbor shows the water level and short messages from boat owners. The server writes the page for each visitor, with script-src 'nonce-mT4xQ2'. The value stands in the config file of the server and changes with each release. In a test, a message with a script tag and this nonce ran. From now on, the server shows messages as text. What do you change in the policy, as the second wall?",
+      "options": [
+        {
+          "id": "make-the-nonce-longer",
+          "label": "The nonce is too short and can be guessed. Put a longer one into the config file, made from 32 random bytes."
+        },
+        {
+          "id": "new-nonce-for-each-answer",
+          "label": "The nonce stays the same for weeks, so a message can copy it. Make a new one for each answer."
+        },
+        {
+          "id": "add-self-next-to-it",
+          "label": "The nonce opens the page for every script tag. Write 'self' next to it, so that only files from the harbor's own server can run."
+        }
+      ],
+      "correctOptionId": "new-nonce-for-each-answer",
+      "rereadPrompt": "Not quite. Six characters are too few, but a longer value can be copied in the same way: everybody can read it in the source of the page. The sources in a list add up: with 'self' next to it, a script tag with the nonce still runs. A stored message cannot know a nonce that is made for the next answer. Reread Nonce, hash and strict-dynamic."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can say what a CSP stops, which mistakes make it useless, and where CORS begins.",
+      "tests": [
+        "Why a CSP is only the second wall against XSS, and why it does not stop CSRF",
+        "How to read a policy: what default-src covers, what it does not, and what a nonce allows",
+        "How to bring a policy to a running site without breaking it, and what changes in frontend code"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-content-security-policy.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-content-security-policy.json",
+      "primaryKeyword": "content security policy",
+      "searchIntent": "A frontend candidate wants to explain what a Content Security Policy does, how it differs from CORS, what a nonce is for, and what to do when the console says that an inline script violates the policy.",
+      "readerPromise": "You can say in half a minute what a CSP is and how it differs from CORS, read a policy directive by directive, and bring one to a running site without breaking it.",
+      "uniqueAngle": "One small page with a hole goes through three steps: no policy, report-only, strict. Every console message and result comes from a run in Chromium 159.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "web-monorepo",
+    "title": "What is a monorepo, and how do you structure and upgrade one?",
+    "description": "A monorepo is one repository for several apps and the packages they share. The idea is easy, but the next questions are not: who may import whom, which tests must run after a change, and how do you bring twelve packages to a new version of React? This page answers them with a small repository that we built, broke and repaired.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "architecture",
+      "frontend-architecture",
+      "structure",
+      "tooling",
+      "build",
+      "modules",
+      "migration",
+      "testing",
+      "react",
+      "scalability",
+      "maintainability",
+      "best-practices"
+    ],
+    "importance": 3,
+    "companies": [
+      "postman",
+      "yahoo"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nA **monorepo** is one repository with several apps in it, and with the packages that these apps share. One pull request can change a package and every app that uses it.\n\n- **Structure:** `apps/` has what goes live, `packages/` has what the apps share. Apps import packages. A package never imports an app, and an app never imports another app. A tool checks this.\n- **Cost:** more tooling. CI must find out what a change affects, and test only that. All packages share one lockfile, so pull requests often conflict there.\n- **Big upgrade:** prepare the packages one by one in small pull requests. Then switch all apps in one small pull request, and check that only one version of React is left.\n\nA monorepo is not one big app. Each app is still built and released on its own."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-folder-tree'></i> <strong>How to structure a frontend monorepo</strong>\n\nA plant nursery has a shop for customers, and an office tool with which five colleagues print labels. Both show prices in the same way:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "plants/\n  package.json        # says where the packages are\n  package-lock.json   # one lockfile for all\n  apps/\n    shop/             # the site for customers\n    office/           # the tool for colleagues\n  packages/\n    design/           # shared components, such as buttons\n    prices/           # shared functions for prices"
+        },
+        {
+          "type": "text",
+          "text": "The `package.json` at the top turns the folders into **workspaces**. This is npm's word for packages that live in one repository:"
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "code": "{\n  \"name\": \"plants\",\n  \"private\": true,\n  \"workspaces\": [\"apps/*\", \"packages/*\"]\n}"
+        },
+        {
+          "type": "text",
+          "text": "Each app and each package has a `package.json` of its own. This is the one in `apps/office`:"
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "code": "{\n  \"name\": \"@plants/office\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": { \"test\": \"node test.js\" },\n  \"dependencies\": { \"@plants/design\": \"*\" }\n}"
+        },
+        {
+          "type": "text",
+          "text": "`@plants/` is a prefix for our own packages. `private` stops npm from publishing the package, and `*` accepts every version. Now `npm install` downloads nothing. It puts links into `node_modules`, and `npm ls` prints them as arrows. `deduped` marks a package that the tree shows in another place too. We cut the first line, the path of the folder:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "├─┬ @plants/design@1.0.0 -> ./packages/design\n│ └── @plants/prices@1.0.0 deduped -> ./packages/prices\n├─┬ @plants/office@1.0.0 -> ./apps/office\n│ └── @plants/design@1.0.0 deduped -> ./packages/design\n├── @plants/prices@1.0.0 -> ./packages/prices\n└─┬ @plants/shop@1.0.0 -> ./apps/shop\n  └── @plants/design@1.0.0 deduped -> ./packages/design"
+        },
+        {
+          "type": "text",
+          "text": "So `@plants/design` is the folder `packages/design` itself and not a copy. A change in it is in the code of both apps at once, and nobody has to publish a version.\n\n**An app gets the folder only if the version of the folder fits its range.** If it does not fit, npm gives this app a copy from the registry, the server that it downloads packages from. If no copy there fits, the install stops with an error.\n\npnpm and Yarn (from version 2) know the range `workspace:*`, which accepts only the folder. pnpm 10 needs it by default, and wants the list of folders in `pnpm-workspace.yaml`. npm 10 and 11 stop with an error when they read it.\n\n**Does a shared package deliver source or a build?** With source, the bundler of each app compiles it. A change shows up in the dev server at once, and nothing has to be built first. With a build, the package is compiled once, before the apps, and a cache can keep the result. We would start with source. A package that you publish usually needs a build."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>Who may import whom</strong>\n\n- **Apps import packages.** What two apps need moves into a package.\n- **A package never imports an app,** and an app never imports another app. Otherwise you cannot build and test one without the other.\n- **No circles.** `design` imports `prices`, so `prices` must not import `design`.\n- **Only through the front door.** The line `\"exports\": \"./index.js\"` in the `package.json` of `design` makes `index.js` the only file that others can import by the package's name.\n\nA tool has to check these rules. npm does not: it links all packages into one `node_modules`, so `prices` can import `@plants/office/label.js` without listing it. This part of an ESLint config stops imports from an app, and paths into a package:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// eslint.config.mjs\nexport default [\n  {\n    rules: {\n      'no-restricted-imports': ['error', {\n        patterns: [{\n          group: ['@plants/shop', '@plants/office', '**/apps/**', '**/packages/**'],\n          message: 'Import a package by its name, and never an app',\n        }],\n      }],\n    },\n  },\n];"
+        },
+        {
+          "type": "text",
+          "text": "The rule reads only the text of a static import. `import('@plants/office')` gets through, and so does `../office/label.js` in a file of the shop. It does not find circles either. Nx has a rule that knows the projects and finds circles."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one change, and which tests must run</strong>\n\n`priceTag` returns text here, to keep the example short:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// packages/design/index.js\nimport { formatPrice } from '@plants/prices';\n\nexport function priceTag(plant) {\n  return `${plant.name}: ${formatPrice(plant.cents)}`;\n}\n\n// apps/office/label.js\nimport { priceTag } from '@plants/design';\n\n// The label printer needs the name and the price on two lines\nexport const [name, price] = priceTag({ name: 'Fern', cents: 1250 }).split(': ');"
+        },
+        {
+          "type": "text",
+          "text": "Somebody wants `Fern for 12.50 €` in the shop, so they change the text in `design`, and its test. The option `-w` runs a script in one package only:"
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "npm test -w @plants/design\nnpm test -w @plants/office"
+        },
+        {
+          "type": "text",
+          "text": "Without the lines that npm adds, the first command prints this:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "design: ok"
+        },
+        {
+          "type": "text",
+          "text": "The second one stops with an error:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '12.50 €'"
+        },
+        {
+          "type": "text",
+          "text": "The new text has no `: `, so `split` finds only one part, and `price` is `undefined`. So CI has to test the changed package **and everybody who uses it**, also through another package. These are the **affected** packages.\n\nA tool asks git which files changed. Then it reads every `package.json` to see who uses whom, and follows these links backwards:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Change in",
+            "Test"
+          ],
+          "rows": [
+            [
+              "`prices`",
+              "`prices`, `design`, `shop`, `office`"
+            ],
+            [
+              "`design`",
+              "`design`, `shop`, `office`"
+            ],
+            [
+              "`office`",
+              "`office`"
+            ],
+            [
+              "A file at the top, such as the lockfile",
+              "Everything, to be safe"
+            ]
+          ],
+          "caption": "Which tests must run after a change. The first three rows are the answer of pnpm 10.28, the last one is our advice.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "npm has no command for this: `npm test --workspaces` tests everything. pnpm, Yarn, Turborepo and Nx have one. In pnpm it is `pnpm --filter \"...[origin/main]\" test`. The brackets mean \"changed since the main branch\", and the three dots add everybody who uses it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Monorepo vs polyrepo</strong>\n\nA **polyrepo** is the opposite: each app and each shared package has a repository of its own."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "Monorepo",
+            "Polyrepo"
+          ],
+          "rows": [
+            [
+              "`design` changes, and two apps use it. How many pull requests?",
+              "One",
+              "One for `design`, then a new version, then one for each app"
+            ],
+            [
+              "Which `design` does an app use?",
+              "Usually the one in the same commit",
+              "The version it updated to last. Two apps can differ for months"
+            ],
+            [
+              "What if the change is wrong?",
+              "It can break both apps at once, so the tests must stop it",
+              "It reaches an app only when that app updates"
+            ],
+            [
+              "What does CI need?",
+              "A list of what is affected, and soon a cache",
+              "Little, but shared packages usually need a registry"
+            ]
+          ],
+          "caption": "One change in a shared package, and what follows from it.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Use a monorepo if** the apps share code that often changes together, and the teams can agree on the same tools.\n\n**Think twice if** one of these is true:\n\n- There is one app and nothing to share. Then [folders in one package](/javascript/trivia/js-structure-new-repository) are enough.\n- The teams share no code and no plans.\n- Many people may see only a part of the code, for example agencies.\n- Nobody has time to look after the tooling."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>How do you upgrade React in a monorepo?</strong>\n\nThe nursery has grown. Two apps and ten shared packages use React 18, and all twelve should move to React 19:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Way",
+            "Good",
+            "Bad"
+          ],
+          "rows": [
+            [
+              "Everything in one branch",
+              "No package has to work with both versions",
+              "The branch lives for weeks, while others change the same files"
+            ],
+            [
+              "One app after the other",
+              "Small steps",
+              "Two versions of React for weeks: an app can load both, and the packages must work with both"
+            ],
+            [
+              "Prepare one by one, then switch together",
+              "Small steps, and the repository has one version of React at any time",
+              "For some weeks, the packages must work with both versions. One app that is not ready stops the switch"
+            ]
+          ],
+          "caption": "Three ways to bring twelve packages to a new major version.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "We would take the third way:\n\n**1. Look, and write down numbers.** `npm ls react` shows who uses which version. Note today's numbers: errors in the browser, size of the JavaScript, loading time, minutes in CI.\n\n**2. Go to React 18.3 first.** It works like 18.2, but it warns about things that React 19 changes. One example is `defaultProps` on a function component. React 19 ignores it in JSX: in our test, `12.50 €` became `12.50`, without any error.\n\n**3. Repair one package at a time.** Each one gets a small pull request, and it goes live with React 18. A shared package lists React under `peerDependencies`, which means \"the app brings it\". There it accepts both versions: `\"peerDependencies\": { \"react\": \"^18.3.0 || ^19.0.0\" }`. React never belongs in its `dependencies`, or an app can get a second copy. A second job in CI installs React 19 instead, runs `npm dedupe` (the next section says why), tests everything, and opens the finished apps. For work that repeats, use a **codemod**, a script that rewrites code. The React team offers some for this upgrade.\n\n**4. Write an adapter** where no code works with both versions. This is a small package of your own, and the others import from it. At the switch, only this package has to change. For React 18.3 and 19 you rarely need one.\n\n**5. Switch in one small pull request.** It changes `react` and `react-dom` in every `package.json` that installs them, also under `devDependencies`. The lockfile, the adapter and, with TypeScript, the two `@types` packages change too. Nothing else belongs in it. Run `npm dedupe` here too.\n\n**6. Release one app at a time.** The office tool goes first, because five colleagues can call you. Then the shop follows, for a few visitors first if your hosting can do that. Compare the numbers from step 1. Do not wait long: the next urgent repair of the shop goes live with React 19 too.\n\n**7. Keep the way back open, then clean up.** If the errors go up, put the last build online again, then revert the pull request. This works only as long as no code needs React 19. So wait a week or two before you use its new features. Then the old range, the adapter and the second job in CI can go.\n\nA **feature flag**, a switch in the running app, can turn off a part that you rewrote in step 3. It cannot turn React 19 back into 18.\n\n**Who does the work, and what if somebody is not ready?** One team leads. It keeps a list with an owner and a date for each package, and repairs the shared ones. The owners repair their own apps. If a library from outside does not accept React 19, update it while you are still on 18, or replace it. If an app misses the date, move the switch, or let this app stay on 18 for a short time, with a new date."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>The trap: two copies of React</strong>\n\nWe tried step 5 with two apps and `design`, in npm 10.9 and 11.21:"
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "npm install react@19 react-dom@19 -w @plants/shop -w @plants/office"
+        },
+        {
+          "type": "text",
+          "text": "npm printed no warning. But `npm ls react` still showed two versions. The tree says who uses which copy, and not where the copy is (first line cut):"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "├─┬ @plants/design@1.0.0 -> ./packages/design\n│ └── react@18.3.1\n├─┬ @plants/office@1.0.0 -> ./apps/office\n│ ├─┬ react-dom@19.3.1\n│ │ └── react@19.3.1 deduped\n│ └── react@19.3.1\n└─┬ @plants/shop@1.0.0 -> ./apps/shop\n  ├─┬ react-dom@19.3.1\n  │ └── react@19.3.1 deduped\n  └── react@19.3.1"
+        },
+        {
+          "type": "text",
+          "text": "React 18.3.1 was at the top, in `plants/node_modules`, and `design` accepts both versions. npm left this copy there and gave each app a React 19 of its own. A second `npm install` changed nothing.\n\nWhich copy does `design` find? `node_modules/@plants/design` is a link, and tools follow it to the real folder first. From `packages/design`, they go up folder by folder and look for `node_modules`. They find React 18 at the top, and never pass the folder of an app. This is a component in `design`:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { useState } from 'react'; // React 18.3.1\n\nexport function AmountPicker() {\n  const [amount, setAmount] = useState(1);\n  return <button onClick={() => setAmount(amount + 1)}>{amount} plants</button>;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The app draws the page with React 19, and the button calls `useState` of React 18. That React is not drawing anything, so the call fails. We saw this:\n\n- **A test in Node.js** printed `Invalid hook call` and three possible reasons. Here it was the third: \"You might have more than one copy of React in the same app\". Then it stopped with `TypeError: Cannot read properties of null (reading 'useState')`.\n- **The finished build** of Vite 7.3 showed an empty page, and only the `TypeError`.\n- **The dev server** of Vite worked. There, the app and `design` got the same copy.\n\nWith version 4.7 of Vite's React plugin, the build worked too. Version 5.2 does not help.\n\n**`npm dedupe` repaired it.** This command looks for packages that are there twice, and puts one fitting copy at the top for all. After it, there was only 19.3.1, and both builds worked. It cannot help while one `package.json` still asks for React 18. Read what it changed in the lockfile, look at `npm ls react`, and open the finished build before you release it.\n\n**If one app has to stay on React 18 for a while,** both versions are needed, and `npm dedupe` cannot help. The peer range does not help either. It says which versions are fine, and not which copy is found.\n\nWe moved only the office tool to React 19, and it broke. Then, as a test, we deleted `node_modules` and the lockfile and installed again. Now `design` found React 19 at the top. So the shop, still on React 18, broke, although nobody had changed it. The bundler of each app has to take the app's own copy. In Vite, one setting does it:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// add this to the vite.config.js of each app\nexport default {\n  resolve: { dedupe: ['react', 'react-dom'] },\n};"
+        },
+        {
+          "type": "text",
+          "text": "In webpack 5, `resolve.alias` did the same. A test that runs without a bundler reads neither of them. pnpm has the setting `injected`: the app gets its own copy of `design`, which finds the React of this app."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What is hard about working in a monorepo?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Problem",
+            "Usual answer"
+          ],
+          "rows": [
+            [
+              "CI gets slow",
+              "Test only what is affected, and keep results in a cache, so that the same files are not tested twice"
+            ],
+            [
+              "One red test on the main branch stops everybody",
+              "Revert first, repair later. To prevent it, a merge queue tests each pull request together with those that wait before it"
+            ],
+            [
+              "Nobody knows who decides",
+              "A `CODEOWNERS` file names a team for each folder. GitHub asks it for a review, and a branch rule can make this a must"
+            ],
+            [
+              "Everything needs one package, so each change in it tests everything",
+              "Split it by topic, and move what only one app needs into that app"
+            ],
+            [
+              "Versions and releases",
+              "Packages that only your own apps use can stay at 1.0.0. For published ones, a tool such as Changesets raises the versions and writes the changelog"
+            ],
+            [
+              "Everybody can read everything",
+              "Put secret code into a repository of its own"
+            ],
+            [
+              "The clone gets big",
+              "`git clone --filter=blob:none --sparse`, then `git sparse-checkout set apps/shop packages`. Install there with `npm ci`: in our test, `npm install` took the missing app out of the lockfile"
+            ]
+          ],
+          "caption": "Seven problems, each with the usual answer.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-screwdriver-wrench'></i> <strong>npm, pnpm and Yarn workspaces, Turborepo and Nx</strong>\n\nA package manager links the packages. Turborepo and Nx sit on top and run the scripts.\n\n- **npm workspaces** (tried with 10.9 and 11.21): links, one lockfile, and a script in one package or in all.\n- **pnpm workspaces** (tried with 10.28): by name, a package finds only what it lists itself, or what the top `package.json` lists. So `prices` cannot import `@plants/office`. A library that forgot to list something can break.\n- **Yarn workspaces** (documentation, Yarn 4): also `workspace:*`, and constraints, for example the same React in all `package.json` files.\n- **Turborepo** (documentation, 2.11): runs scripts in the order that you describe, and keeps their results in a cache that a team can share. `turbo run test --affected` tests the affected packages.\n- **Nx** (documentation, 24): does the same, with `nx affected -t test`. It also has `nx migrate`, which updates packages and can change your code for them.\n\nStart with the workspaces of the package manager that you have. Add Turborepo or Nx when CI gets slow."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Imports like `../../packages/design/index.js`.** They go around `exports`, and the app does not list `design`. In our test, pnpm then did not count the office tool as affected.\n- **A cache that knows too little.** If a build reads an environment variable that the cache was not told about, you can get the result of another environment."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Must all packages use the same version of everything?\"** For React, yes, at least inside one app. Many teams want this for every library, a **single version policy**. Then nobody has to compare [ranges](/javascript/trivia/js-npm-versions-and-lockfile), but one slow package can hold up an update for all.\n\n**\"How do you start an upgrade in an old app without tests?\"** With tests for the flows that earn money. [Taking over a legacy app](/javascript/trivia/web-take-over-legacy-app) shows the order."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nApps at the top, shared packages below, and imports in one direction only. Test what a change affects, not only what it touches. For a new major version, prepare in small steps, switch once, and check that one copy is left."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "Frontend Monorepo: Structure, Upgrades and Trade-offs",
+      "description": "What a frontend monorepo is, how to structure apps and packages, monorepo vs polyrepo, Nx vs Turborepo, and how to upgrade React without two copies."
+    },
+    "incidentCard": {
+      "title": "The New Button in the Pottery Shop",
+      "scenario": "A pottery studio has a shop, an office tool and the package @pottery/design in one repository, with npm workspaces. A partner uses the package too, so its versions are also published. One pull request gives the button a new look, raises @pottery/design from 1.4.0 to 2.0.0 and sets the range ^2.0.0 in the shop. After the release, the shop has the new button, and the office tool has the old one. Nothing failed, and a build on an empty machine, without any cache, gives the same result. What do you change?",
+      "options": [
+        {
+          "id": "raise-the-range-in-the-office-tool",
+          "label": "The office tool still asks for ^1.4.0, so npm takes the published 1.4.0 and not the folder. Set ^2.0.0 there too."
+        },
+        {
+          "id": "clear-the-cache",
+          "label": "None of the files in the office tool changed, so its old result came out of the cache. Clear the cache and release the office tool again."
+        },
+        {
+          "id": "import-the-folder-by-path",
+          "label": "An import by name always gives an app a copy, and this copy is old. Import the button from ../../packages/design, so that the office tool reads the folder."
+        }
+      ],
+      "correctOptionId": "raise-the-range-in-the-office-tool",
+      "rereadPrompt": "Not quite. A build without any cache gave the same result. And the shop imports by name too, but it has the new button. What differs is the range: 2.0.0 does not fit ^1.4.0, so npm gives the office tool a copy from the registry and not the folder. A path into packages would only hide this use from the tools. After the correction, run npm install and then npm ci. In our test, npm install changed the lockfile but left the old copy on the disk, and npm ci alone changed neither. Reread How to structure a frontend monorepo."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can keep several apps and their shared packages in one repository without slowing everybody down, and how you plan a change that touches all of them.",
+      "tests": [
+        "Which way imports may go, and what checks it",
+        "Why CI must test everybody who uses a changed package, and how a tool finds them",
+        "How to bring many packages to a new major version in small steps, with one copy of React and a way back"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/web-monorepo.md",
+      "competitorReview": "content-reviews/trivia/javascript/web-monorepo.json",
+      "primaryKeyword": "frontend monorepo",
+      "searchIntent": "A frontend candidate wants to answer what a monorepo is, how to structure one with apps and packages, how it compares with several repositories, what is hard about it, and how to upgrade React in it.",
+      "readerPromise": "You can say in half a minute what a monorepo gives and costs, draw the folders and the import rules, and explain how you would bring twelve packages to a new major version of React without a second copy of it.",
+      "uniqueAngle": "A small repository was really built and broken: a change passes its own test and breaks another app, and an upgrade of all apps in one command still leaves two versions of React, which only the finished build shows.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-event-target-vs-currenttarget",
+    "title": "event.target vs event.currentTarget: what is the difference?",
+    "description": "event.target is the element where the event started, for a click usually the deepest element under the pointer. event.currentTarget is the element whose listener runs right now. A click on an icon in a button also reaches the listeners of the button and of the card around it: target stays the icon, currentTarget changes. After the event, currentTarget is null.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "easy",
+    "tags": [
+      "events",
+      "dom",
+      "bubbling",
+      "capturing",
+      "event-propagation",
+      "event-delegation",
+      "react",
+      "typescript",
+      "async-await",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "yahoo"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nPicture one click on an icon. The icon is in a button, and the button is in a card. The listeners of all three run.\n\n- **`event.target`** is the icon in each of them, because the event started there.\n- **`event.currentTarget`** is the element whose listener runs right now. It is the button in the button's listener and the card in the card's listener.\n\nSo use `currentTarget` for the element that has the listener. Use `target` when one listener serves many elements."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>event.target vs event.currentTarget: where it started, where it is now</strong>\n\nThe browser first decides which element is the `target`. Then it takes one event object along a fixed path: from the window down to the target and, for most events, back up again. At every element with a listener, it sets `currentTarget` to that element and calls the listener."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Point",
+            "`event.target`",
+            "`event.currentTarget`"
+          ],
+          "rows": [
+            [
+              "What it is",
+              "The element where the event started",
+              "The element whose listener runs now"
+            ],
+            [
+              "On the way through the page",
+              "Stays the same, except with web components (see Shadow DOM below)",
+              "Changes from element to element"
+            ],
+            [
+              "After the event",
+              "Stays the same, with the same exception",
+              "`null`"
+            ],
+            [
+              "Typical use",
+              "One listener for many elements, or \"was it exactly this element?\"",
+              "The data of the element that has the listener"
+            ]
+          ],
+          "caption": "The two properties of one event, for example of a click.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The two are the same when the event starts on the element that has the listener."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one click on an icon, six listeners</strong>\n\nA plant app shows a card for each plant. The card has a button, and the button contains an icon:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<article id=\"card\">\n  <h2>Fern</h2>\n  <button id=\"button\" type=\"button\" data-plant=\"fern\">\n    <span id=\"icon\" aria-hidden=\"true\">💧</span> Water\n  </button>\n</article>"
+        },
+        {
+          "type": "text",
+          "text": "Each of the three elements gets two listeners, one for the way up and one for the way down:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const card = document.querySelector('#card');\nconst button = document.querySelector('#button');\nconst icon = document.querySelector('#icon');\n// names for the numbers in event.eventPhase, 0 means that the event is over\nconst phases = ['none', 'capture', 'target', 'bubble'];\n\nfunction log(event) {\n  console.log(phases[event.eventPhase], event.target.id, event.currentTarget.id);\n}\n\nfor (const element of [icon, button, card]) {\n  element.addEventListener('click', log); // the way up, the default\n  element.addEventListener('click', log, { capture: true }); // the way down\n}"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Step",
+            "Listener on",
+            "Phase",
+            "`target`",
+            "`currentTarget`"
+          ],
+          "rows": [
+            [
+              "1",
+              "The card, with `capture`",
+              "`capture`",
+              "`icon`",
+              "`card`"
+            ],
+            [
+              "2",
+              "The button, with `capture`",
+              "`capture`",
+              "`icon`",
+              "`button`"
+            ],
+            [
+              "3",
+              "The icon, with `capture`",
+              "`target`",
+              "`icon`",
+              "`icon`"
+            ],
+            [
+              "4",
+              "The icon",
+              "`target`",
+              "`icon`",
+              "`icon`"
+            ],
+            [
+              "5",
+              "The button",
+              "`bubble`",
+              "`icon`",
+              "`button`"
+            ],
+            [
+              "6",
+              "The card",
+              "`bubble`",
+              "`icon`",
+              "`card`"
+            ]
+          ],
+          "caption": "One click on the icon in Chromium 159. The listeners run in this order.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The same six steps as a picture:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "          down ↓   up ↑\ncard        1        6\nbutton      2        5\nicon          3 + 4"
+        },
+        {
+          "type": "text",
+          "text": "- **Down: the capturing phase.** The event comes from the window and goes through the elements around the icon, from the outside to the inside. Of their listeners, only those with `capture: true` run now.\n- **At the target.** Both listeners of the icon run. The one with `capture` comes first, although the code added it later. Older browsers took the order of the code here.\n- **Up: the bubbling phase.** The event goes back to the outside. Most listeners wait here, because this is the default.\n\nThe icon needs no listener to be the `target`. If you remove its two listeners, steps 3 and 4 are gone, and the other lines stay the same."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hand-pointer'></i> <strong>Why event.target.dataset breaks when you click the icon</strong>\n\nThis listener should water the plant that belongs to the button:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "button.addEventListener('click', (event) => {\n  water(event.target.dataset.plant); // wrong\n});"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "The user",
+            "`target`",
+            "Plant from `target`",
+            "Plant from `currentTarget`"
+          ],
+          "rows": [
+            [
+              "Clicks on the icon",
+              "`icon`",
+              "`undefined`",
+              "`fern`"
+            ],
+            [
+              "Clicks on the word Water",
+              "`button`",
+              "`fern`",
+              "`fern`"
+            ],
+            [
+              "Goes to the button with Tab and presses Enter",
+              "`button`",
+              "`fern`",
+              "`fern`"
+            ]
+          ],
+          "caption": "What the listener on the button finds, depending on what the user does. The last two columns show `dataset.plant`. Run in Chromium 159.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Reading the data gives no error, and two of three ways work. So the bug can survive a quick test. Text is not an element, so a click on the word belongs to the button. With an SVG icon, `target` is often the `<path>` inside the `<svg>`.\n\nThe repair depends on the number of listeners:\n\n- **Each button has its own listener:** read `event.currentTarget.dataset.plant`.\n- **One listener on the list around all cards:** now `currentTarget` is the list. Start at `target` and look for the button with `closest`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const list = document.querySelector('#list'); // the element around all cards\n\nlist.addEventListener('click', (event) => {\n  const clicked = event.target.closest('button[data-plant]');\n  if (!clicked) return; // the click was not on such a button\n  water(clicked.dataset.plant);\n});"
+        },
+        {
+          "type": "text",
+          "text": "`closest` begins with the element itself and goes up until the selector fits. This pattern is called [event delegation](/javascript/trivia/js-event-delegation), and its page explains when it is worth it.\n\nSome projects set `pointer-events: none` on their icons. Then the button is the `target`. That works too, but the code now depends on a CSS rule that somebody may remove."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hourglass-half'></i> <strong>Why event.currentTarget is null after an await</strong>\n\nThe browser sets `currentTarget` before each listener. When the event is over, the browser sets it to `null`. `target` keeps its value. A listener that waits comes back too late:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// stands for a request that takes 100 milliseconds\nconst save = () => new Promise((resolve) => setTimeout(resolve, 100));\n\nbutton.addEventListener('click', async (event) => {\n  console.log(event.currentTarget); // the button\n  await save();\n  console.log(event.currentTarget); // null\n});"
+        },
+        {
+          "type": "text",
+          "text": "The same happens in the callback of a `setTimeout`, or of a `then` that waits for a request. Put the element in a variable before you wait:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "button.addEventListener('click', async (event) => {\n  const clicked = event.currentTarget;\n  await save();\n  clicked.classList.add('watered');\n});"
+        },
+        {
+          "type": "text",
+          "text": "`event.target` after the `await` is not a repair. It gives no error, but after a click on the icon, the icon gets the class.\n\nThree things make this confusing:\n\n- **Sometimes it works.** An `await` can wait for something that is already there, for example an answer from a cache. After a real click, `currentTarget` was still the button in this case. The rest of the listener waits as a **microtask**, and the browser runs microtasks as soon as no other code is running. After a real click, that is right after the listener, before the event moves on.\n- **The same code fails in a test.** Many unit tests call `button.click()`. Now the test is the code that is still running, so the microtask has to wait. When its turn comes, the event is over, and `currentTarget` is `null`. So always read it before the first `await`.\n- **The console shows `null`.** `console.log(event)` keeps the event and not a copy. When you open the line, the event is over. Log `event.currentTarget` itself."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-atom'></i> <strong>e.target vs e.currentTarget in React</strong>\n\n**Your everyday `onChange` is fine.** On an `<input>`, `event.target.value` and `event.currentTarget.value` give the same text. This event always starts on the input itself. The difference matters when the element with the handler contains other elements. A button with an icon is one example. A form with one `onChange` for all fields is another: there, `target` is the field, and `currentTarget` is the form.\n\n**React sets `currentTarget` itself.** It does not add your `onClick` to the button. Since version 17, it listens for most events at the root container, the element that your app is rendered into. Before that, it listened at `document`. [Why React uses event delegation](/react/trivia/react-why-event-delegation) gives the reasons. For each handler, React sets `currentTarget` to the element on which you wrote it.\n\nSo our card gave the same ids in the same order in React 19.3. We used `onClickCapture` for the way down and `onClick` for the way up. Only the phase `target` never appeared. For the browser, the event was at the root container, as `event.nativeEvent.currentTarget` shows.\n\n**In React, `null` comes earlier.** React clears `currentTarget` as soon as your handler returns. So there it is `null` after every `await`, even if the answer was already there.\n\n**The function in a state setter can run late.** This input looks fine:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "function PlantForm() {\n  const [plant, setPlant] = useState({ name: '' });\n  return (\n    <input\n      value={plant.name}\n      onChange={(event) => {\n        // wrong: React may call the inner function after the handler\n        setPlant((old) => ({ ...old, name: event.currentTarget.value }));\n      }}\n    />\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "React decides when the inner function runs. In React 19.3, it ran at once for the first letter, and the letter appeared. This is a shortcut inside React, and React does not always take it. For the second letter, it ran during the next render, after the handler. Chrome reported `TypeError: Cannot read properties of null (reading 'value')`, and our whole app disappeared from the page. In a development build with `<StrictMode>`, the first letter already gave this error.\n\nRead the value first, and the time of the call no longer matters:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "onChange={(event) => {\n  const name = event.currentTarget.value;\n  setPlant((old) => ({ ...old, name }));\n}}"
+        },
+        {
+          "type": "text",
+          "text": "`event.target.value` in the inner function also worked in our test, because React does not clear `target`. The variable is still the better habit."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-tags'></i> <strong>Why TypeScript knows the type of only one of them</strong>\n\nThis is the button of the card in React:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "<button\n  data-plant=\"fern\"\n  onClick={(event) => {\n    water(event.currentTarget.dataset.plant); // fine\n    water(event.target.dataset.plant); // Property 'dataset' does not exist on type 'EventTarget'.\n  }}\n/>"
+        },
+        {
+          "type": "text",
+          "text": "You wrote the handler on a `<button>`, so `currentTarget` is an `HTMLButtonElement`. Nobody can know before the click which element inside it will be the `target`. In the `onChange` of an `<input>` or a `<select>`, `event.target.value` has a type as well, because this event always starts on the field itself. The types do not warn you about `null` after an `await`.\n\nWithout React, `addEventListener` gives both only the type `EventTarget | null`. The listener on the list needs two additions:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "list.addEventListener('click', (event) => {\n  if (!(event.target instanceof Element)) return;\n  const clicked = event.target.closest<HTMLElement>('button[data-plant]');\n  if (!clicked) return;\n  water(clicked.dataset.plant);\n});"
+        },
+        {
+          "type": "text",
+          "text": "- **`instanceof Element`** is not only for the compiler. When the page scrolls, for example, `target` is `document`, which has no `closest`.\n- **`<HTMLElement>`** says what `closest` will find. Without it, the result is an `Element`, which has no `dataset`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-cubes'></i> <strong>Shadow DOM and relatedTarget</strong>\n\n- **[Shadow DOM](/html/trivia/html-shadow-dom).** A web component can hide its inner elements in a shadow tree, a small DOM of its own. A listener outside gets the component as `target`, not the icon inside it. A listener inside gets the icon, but only during the event. After a click, `target` is the component there too. After an event that stays inside, such as `change`, it is `null`.\n- **`event.composedPath()`** lists every element on the way. If the component made its shadow tree with `mode: 'open'`, the icon is the first entry. After the event, the list is empty.\n- **`relatedTarget`** is the other element of a move: the one that the pointer or the focus comes from or goes to. It is `null` if there is none."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**Closing a dialog on every click.** The dialog lies inside a dark area, the backdrop, and the listener is on this backdrop. So clicks in the dialog arrive there too. Close it only if `target` and `currentTarget` are the same.\n\nOne trap is left. Somebody selects text in the dialog and lets go of the mouse button outside. In Chrome, the `target` of this click is the backdrop. So remember where the press began:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "let startedOutside = false;\n\nbackdrop.addEventListener('pointerdown', (event) => {\n  startedOutside = event.target === event.currentTarget;\n});\nbackdrop.addEventListener('click', (event) => {\n  if (startedOutside && event.target === event.currentTarget) closeDialog();\n});"
+        },
+        {
+          "type": "text",
+          "text": "A native `<dialog>` that was opened with `showModal()` has no element for its backdrop. A click beside it has the `<dialog>` itself as `target`, and so has a click on its padding.\n\n- **Looking for an element that is gone.** A menu contains a button with a heart icon. A click swaps the icon for another one. The menu should close on clicks outside, so a listener on `document` asks `menu.contains(event.target)`. But `target` is the old icon, which is no longer in the page. The answer is `false`, and the menu closes. `event.composedPath().includes(menu)` was still `true`, because the path is fixed at the start.\n- **Trying `stopPropagation()`.** It does not change `target`. It only keeps the event from going further, and then a listener on the list or on `document` may never run.\n- **Calling `event.persist()` in React to keep `currentTarget`.** It comes from the time before version 17. In a browser, it does nothing today.\n- **Expecting that `currentTarget` contains `target` in React.** With a [portal](/react/trivia/react-portals), a component puts its dialog in another place of the page. A click in the dialog still reaches the handler of the React parent. There, `event.currentTarget.contains(event.target)` is `false`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Is `this` the same as `event.currentTarget`?\"** In a listener that is written with `function`, yes, until the first `await`. After it, `this` is still the element, but `currentTarget` is `null`. An arrow function has no `this` of its own and takes it from the code around it. In a module, that is often `undefined`. [Why `this` gets lost](/javascript/trivia/js-this-keyword) shows more cases.\n\n**\"Does every event go down and up?\"** Down, yes. Up, only if it bubbles. `click`, `input` and `keydown` do, `focus` and `blur` do not. A listener on a form hears `focus` only with `capture: true`. Or it uses `focusin`, which bubbles. In React, `onFocus` on a form hears its fields anyway."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\n`target` is where the event started, and `currentTarget` is where it is now. Read `currentTarget` for your own element, and read it before the first `await`. With one listener for many elements, start at `target` and use `closest`."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "event.target vs event.currentTarget in JS and React",
+      "description": "One click on an icon in a button, six listeners: what target and currentTarget hold in each, when currentTarget is null, and which one to use in React."
+    },
+    "incidentCard": {
+      "title": "The Green List",
+      "scenario": "A dog walker's page has one button \"Picked up\" for each dog, with a paw icon in it. Each button had its own listener: const clicked = event.currentTarget; await send(); clicked.classList.add('done'); and the button turned green. New dogs can arrive during the day, so a colleague moved this listener to the list around all the buttons. Now one tap turns the whole list green. What do you change?",
+      "options": [
+        {
+          "id": "compare-target-and-current-target",
+          "label": "A tap on the list itself must not count. Run the code only if event.target === event.currentTarget, and leave the rest as it is."
+        },
+        {
+          "id": "save-target",
+          "label": "Save event.target in the variable instead. It is the element that was tapped, and it keeps its value after the await."
+        },
+        {
+          "id": "save-the-closest-button",
+          "label": "Save event.target.closest('button') in the variable instead, and stop if there is no such button."
+        }
+      ],
+      "correctOptionId": "save-the-closest-button",
+      "rereadPrompt": "Not quite. The listener is on the list now, so currentTarget is the list. target is the button only after a tap on its words. After a tap on the paw, it is the paw, and only the icon turns green. With target === currentTarget, the code runs only for a tap on the list itself, and then the whole list still turns green. closest starts at the paw and goes up to the button. Reread the section \"Why event.target.dataset breaks when you click the icon\"."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know what an event object tells you while the event goes through the page, and which property your handler can rely on.",
+      "tests": [
+        "What both properties hold in the capturing phase, at the target and in the bubbling phase",
+        "Why a click on an icon breaks event.target.dataset, and when to use closest or currentTarget",
+        "Why currentTarget is null after an await, and what React and TypeScript make of the two"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-event-target-vs-currenttarget.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-event-target-vs-currenttarget.json",
+      "primaryKeyword": "event.target vs event.currentTarget",
+      "searchIntent": "A frontend candidate wants to know what e.target and e.currentTarget hold, which one to use in a click handler, why currentTarget is sometimes null, and why TypeScript knows the type of only one of them in React.",
+      "readerPromise": "You can say in half a minute how the two properties differ, predict both for each listener of a click, and avoid the two bugs that they cause: the icon inside the button, and the null after an await.",
+      "uniqueAngle": "One click on an icon in a button goes through six listeners in Chromium 159, and the same card goes through React. Every value on the page comes from a run.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-iife",
+    "title": "What is an IIFE in JavaScript, and do you still need one?",
+    "description": "An IIFE is a function that you write and call in one step. The letters stand for immediately invoked function expression. What you declare inside it stays inside, so it was the usual way to keep the scripts of a page apart. Modules and blocks do this today, but a few uses are left.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "easy",
+    "tags": [
+      "functions",
+      "scope",
+      "variables",
+      "modules",
+      "closure",
+      "syntax",
+      "script-loading",
+      "async-await",
+      "build",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "yahoo"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n`(function () { … })();` is an IIFE (say \"iffy\"). The outer brackets hold a function, and the pair at the end calls it at once. A name that you declare inside is not visible outside.\n\nOld JavaScript had no modules, no `let` and no `const`. A function was the usual way to hide a name from the other scripts on the page, so a whole file was often one IIFE.\n\nToday a module hides its names by itself. A block `{ }` hides `const` and `let`, but not `var`. So new code rarely needs an IIFE for this. It can still help when you want `await` in a script that is not a module, or one value from several steps."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: two scripts, one name</strong>\n\nThe website of a beach has two buttons. One shows the next bus to town, the other the next boat. Two people wrote the files:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<button id=\"bus\">Next bus</button>\n<button id=\"boat\">Next boat</button>\n\n<script src=\"bus.js\"></script>\n<script src=\"boat.js\"></script>"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// bus.js\nvar next = '14:20';\ndocument.querySelector('#bus').addEventListener('click', function () {\n  console.log('Next bus: ' + next);\n});\n\n// boat.js\nvar next = '16:05';\ndocument.querySelector('#boat').addEventListener('click', function () {\n  console.log('Next boat: ' + next);\n});"
+        },
+        {
+          "type": "text",
+          "text": "We clicked on both buttons in Chromium 159:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Next bus: 16:05\nNext boat: 16:05"
+        },
+        {
+          "type": "text",
+          "text": "The bus leaves at 14:20, so people come too late for it.\n\nA script tag without a `type` loads a **classic script**. All classic scripts of a page share one **global scope**. A second `var` with the same name is allowed there and gives no error. So there is only one variable `next`, and `boat.js` writes its own time into it. The clicks come later and read that value.\n\n**`const` alone does not repair this.** Outside all braces, `const` and `let` are global too, although they are not on `window`. With `const next` in both files, `boat.js` stops with `SyntaxError: Identifier 'next' has already been declared`. (All error texts on this page are those of Chrome.) No line of the file runs, so the second button does nothing. The error is the same if only one of the two files uses `const` or `let`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Three repairs: IIFE, block, module</strong>\n\nEach repair gives `bus.js` a scope of its own. One changed file is enough to keep the two apart. We changed both, so a third script finds no `next` either."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Repair 1: an IIFE around the file\n(function () {\n  var next = '14:20';\n  document.querySelector('#bus').addEventListener('click', function () {\n    console.log('Next bus: ' + next);\n  });\n})();"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Repair 2: a block around the file, and const\n{\n  const next = '14:20';\n  document.querySelector('#bus').addEventListener('click', function () {\n    console.log('Next bus: ' + next);\n  });\n}"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!-- Repair 3: modules. The two files stay as they are. -->\n<script type=\"module\" src=\"bus.js\"></script>\n<script type=\"module\" src=\"boat.js\"></script>"
+        },
+        {
+          "type": "text",
+          "text": "After each repair, the same two clicks print the right times:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Next bus: 14:20\nNext boat: 16:05"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Point",
+            "IIFE",
+            "Block with `const`",
+            "Module"
+          ],
+          "rows": [
+            [
+              "Stays inside",
+              "Every name that you declare, also with `var`",
+              "`const`, `let` and `class`. A `var` gets out",
+              "Every name that you declare"
+            ],
+            [
+              "Runs",
+              "When the browser reaches the tag",
+              "When the browser reaches the tag",
+              "After the browser has read the HTML"
+            ],
+            [
+              "Shares a name on purpose",
+              "`window.next = next`",
+              "`window.next = next`",
+              "`export` and `import`"
+            ],
+            [
+              "Can use `await`",
+              "If the function is `async`",
+              "No",
+              "Yes"
+            ],
+            [
+              "Good to know",
+              "Works in very old browsers too",
+              "Without strict mode, a `function` in it gets out as well",
+              "Always in strict mode. Does not load if you open the HTML from your disk (`file://`)"
+            ]
+          ],
+          "caption": "The three repairs, with the tags as printed above.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "[Strict mode](/javascript/trivia/js-use-strict-describe) means stricter rules. A classic script gets them with `'use strict';` in its first line.\n\nFor a new page, take [modules](/javascript/trivia/js-esm-vs-cjs). If Vite or webpack bundles your files, every file has a scope of its own already."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-question'></i> <strong>Why the brackets around the function?</strong>\n\nA statement that starts with the word `function` is a [function declaration](/javascript/trivia/js-hoisting). A declaration needs a name, and it is not a value, so you cannot call it on the spot.\n\nThe brackets `( )`, also called parentheses, change that. After an opening bracket, JavaScript expects a value. So it reads the same words as a **function expression**, and a value can be called."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You write",
+            "What happens"
+          ],
+          "rows": [
+            [
+              "`function () { … }()`",
+              "`SyntaxError: Function statements require a function name`"
+            ],
+            [
+              "`function show() { … }()`",
+              "`SyntaxError: Unexpected token ')'`"
+            ],
+            [
+              "`function show() { … }('14:20')`",
+              "No error, but `show` does not run"
+            ],
+            [
+              "`(function () { … })()`",
+              "The function runs"
+            ],
+            [
+              "`(function () { … }())`",
+              "The function runs"
+            ],
+            [
+              "`!function () { … }()` and `void function () { … }()`",
+              "The function runs, because the operators `!` and `void` need a value too. What it returns gets lost. Some minified files use `!`"
+            ],
+            [
+              "`const time = function () { … }()`",
+              "The function runs, because a value has to follow `=`"
+            ],
+            [
+              "`(() => { … })()`",
+              "The function runs"
+            ],
+            [
+              "`() => { … }()` and `(() => { … }())`",
+              "`SyntaxError: Unexpected token '('`"
+            ]
+          ],
+          "caption": "The sign … stands for the body of the function.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "In the second row, the declaration ends at `}`. What is left is `()`, and empty brackets are not a value. In the third row, `('14:20')` is left. That is a value, so there is no error, and `show` is never called.\n\nAn arrow function is a value already, but JavaScript allows no call directly after its `}`. So it always needs brackets of its own, also after `=`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-screwdriver-wrench'></i> <strong>Where you still meet an IIFE in JavaScript</strong>\n\n**`await` in a classic script.** Outside an `async` function, Chrome refuses the whole file: `SyntaxError: await is only valid in async functions and the top level bodies of modules`. An IIFE can be such a function:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "(async () => {\n  const response = await fetch('/bus/next.json');\n  if (!response.ok) throw new Error('Status ' + response.status);\n  const bus = await response.json();\n  console.log('Next bus: ' + bus.time);\n})().catch((error) => {\n  console.log('No bus times: ' + error.message);\n});\n\nconsole.log('This line does not wait');\n// This line does not wait\n// Next bus: 14:20"
+        },
+        {
+          "type": "text",
+          "text": "The function starts at once and runs up to the first `await`. Then the code below goes on. The call returns a promise, so add `.catch`. `fetch` itself fails only when no answer comes. A 404 or a 500 is an answer too, so the code checks `response.ok`. A `try` around the whole IIFE is over before these errors come. Inside the function, `try` works.\n\n**`await` in `useEffect`.** React wants [an effect](/react/trivia/react-useeffect-purpose) to return nothing or a cleanup function. An `async` function always returns a promise. So the async part goes inside. Here `stop` is a prop of the component, and `time` is its state:"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "useEffect(() => {\n  let current = true;\n  (async () => {\n    const response = await fetch(`/bus/${stop}.json`);\n    if (!response.ok) throw new Error('Status ' + response.status);\n    const bus = await response.json();\n    if (current) setTime(bus.time); // ignores an answer for an old stop\n  })().catch(() => {\n    if (current) setTime('unknown');\n  });\n  return () => { current = false; };\n}, [stop]);"
+        },
+        {
+          "type": "text",
+          "text": "We also tried `useEffect(async () => { … }, [stop])`. The development build of React 19.3 gave a warning. When `stop` changed, React threw `TypeError: destroy is not a function`. Nothing caught it, so the page was empty. In `StrictMode` this happened at the start.\n\n**One value from several steps.** Without a function, you need a `let` that several lines change, or a nested `? :`. An IIFE keeps `label` a `const`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const free = 3;\n\nconst label = (() => {\n  if (free === 0) return 'Full';\n  if (free < 5) return `Only ${free} seats left`;\n  return 'Seats available';\n})();\n\nconsole.log(label); // Only 3 seats left"
+        },
+        {
+          "type": "text",
+          "text": "A small function with a name is often better: `const label = seatLabel(free);`. The name says what the lines do, and you can test the function and use it again. The IIFE is fine for short steps that you need once.\n\n**The output of build tools.** We gave esbuild 0.28 a file with two lines and the option `--format=iife`. The output starts with `(() => {` and ends with `})();`. For a browser bundle this is the default, and webpack 5 usually does the same. Vite loads its files as modules, so they need no wrapper.\n\n**Old libraries.** Before modules, a library was often one variable that got its value from an IIFE. This is the **module pattern**: public functions around private data."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "var board = (function () {\n  var notices = []; // no other code can reach this variable\n  function add(text) { notices.push(text); }\n  function last() { return notices[notices.length - 1]; }\n  return { add: add, last: last };\n})();\n\nboard.add('The bus at 14:20 is full');\nconsole.log(board.last()); // The bus at 14:20 is full\nconsole.log(board.notices); // undefined"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-table-list'></i> <strong>IIFE or something newer?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "You want",
+            "Write"
+          ],
+          "rows": [
+            [
+              "Keep the names of a file to yourself",
+              "A module"
+            ],
+            [
+              "Keep a helper variable out of the lines below",
+              "A block with `const`"
+            ],
+            [
+              "Private data behind a few functions",
+              "A module that exports the functions, or a class with a private field such as `#notices`"
+            ],
+            [
+              "`await` in a classic script or in an effect",
+              "An async IIFE, or an async function with a name"
+            ],
+            [
+              "One value from several steps",
+              "A small function with a name, or a short IIFE"
+            ],
+            [
+              "A script for other people's websites",
+              "An IIFE. It hides your names and works with a normal script tag"
+            ]
+          ],
+          "caption": "In new code.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**A missing semicolon before the bracket.** This code stops before the function runs:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const next = '14:20'\n(function () {\n  console.log('Next bus: ' + next);\n})();\n// TypeError: \"14:20\" is not a function"
+        },
+        {
+          "type": "text",
+          "text": "JavaScript does not end a statement at every line break. A line that starts with `(` can belong to the line above, so the text `'14:20'` is called like a function. TypeScript and the ESLint rule `no-unexpected-multiline` report this before the code runs. Projects without semicolons write `;(function () {`.\n\n- **No call at the end.** `(function () { … });` creates a function and does nothing with it, without an error. After `const label = (() => { … });`, `label` is the function and not the text.\n- **A forgotten declaration.** Without `var`, `let` or `const`, the line `next = '14:20';` inside an IIFE writes to a global variable. If there is none, JavaScript creates it. Strict mode throws `ReferenceError: next is not defined` then, but it does not protect a variable that exists.\n- **Names that the HTML needs.** `<button onclick=\"showBus()\">` looks for a global function. In an IIFE or a module it is not global, and a click gives `ReferenceError: showBus is not defined`. Use `addEventListener` in the file. If you cannot change the HTML, write `window.showBus = showBus;`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Is an IIFE a closure?\"** They are two different things. An IIFE is a function that is called right where it is written. A [closure](/javascript/trivia/js-closures) is a function together with the variables around it that it still uses. The two often meet: in the first repair, the click handler is a closure over `next`, and the IIFE gives it a `next` of its own.\n\n**\"Why not declare a function and call it in the next line?\"** You can, and in a module or an effect it is often easier to read. In a classic script, the name of that function is global again.\n\n**\"What did an IIFE do for `var` in a loop?\"** It gave every step of the loop its own copy of the variable. `let` does this today, as [the loop with `setTimeout`](/javascript/trivia/js-block-scoped-or-function-scoped) shows.\n\n**\"Can an IIFE have arguments and a name?\"** Yes, both. Many jQuery plugins start with `(function ($) {` and end with `})(jQuery);`, so inside, `$` is jQuery. The name in `(function start() { … })()` is known only inside the function.\n\n**\"Arrow function or `function`?\"** Without `this` and `arguments` in the body, both do the same. An [arrow function](/javascript/trivia/js-arrow-functions) takes `this` from the code around it. In `(function () { … })()`, `this` is `window`, or `undefined` in strict mode."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nAn IIFE is a function that you call in the place where you write it. Its old job was to hide names, and modules and blocks do that job today. An IIFE still fits for `await` in a classic script, for one value from a few short steps, and for a script on other people's websites."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "IIFE in JavaScript: What It Is and When You Need One",
+      "description": "What an IIFE is, why it has brackets around it, how it compares with a module and a block with const, and where an async IIFE still helps."
+    },
+    "incidentCard": {
+      "title": "The Chat Button in the Museum",
+      "scenario": "The website of a museum loads two files with normal script tags: first its own file tickets.js, then chat.js from another company. Both files contain the line const config = { … } outside all functions. The chat button does not appear, and the console says: SyntaxError: Identifier 'config' has already been declared. You cannot change chat.js, and no other file uses a name from tickets.js. What do you do?",
+      "options": [
+        {
+          "id": "wrap-tickets-in-an-iife",
+          "label": "Put all the code of tickets.js into an IIFE, so that its config stays inside."
+        },
+        {
+          "id": "declare-config-with-var",
+          "label": "Write var instead of const in tickets.js. A name that is declared with var may be declared a second time."
+        },
+        {
+          "id": "load-tickets-with-defer",
+          "label": "Add defer to the tag of tickets.js, so that it runs after chat.js. Then the two files no longer get in each other's way."
+        }
+      ],
+      "correctOptionId": "wrap-tickets-in-an-iife",
+      "rereadPrompt": "Not quite. Classic scripts share one global scope, and const works there only with a name that no other script has declared. With var in tickets.js the name is taken too, so chat.js stops with the same error. With defer the order changes: chat.js gets the name, and now tickets.js stops. Reread Example: two scripts, one name."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know why scripts on one page can disturb each other, and what replaced the IIFE as the repair.",
+      "tests": [
+        "What an IIFE keeps inside, and why const alone does not separate two scripts",
+        "Why a function needs brackets around it before you can call it on the spot",
+        "When a module, a block or a function with a name is the better choice today"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-iife.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-iife.json",
+      "primaryKeyword": "IIFE in JavaScript",
+      "searchIntent": "A frontend candidate wants to know what an IIFE is, why it has brackets around it, what it was used for, and whether modules and const have made it useless.",
+      "readerPromise": "You can say in 20 seconds what an IIFE is, show the bug that it prevents, compare it with a block and a module, and name the places where it still helps.",
+      "uniqueAngle": "Two small scripts on a beach page use the same name, and one button shows the wrong time for the bus. The same bug is repaired with an IIFE, a block and a module. Every message comes from a run.",
+      "factCheckedAt": "2026-12-31",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

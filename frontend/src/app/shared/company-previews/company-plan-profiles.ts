@@ -191,6 +191,10 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     mixed: true,
     evidence: 'React is the only framework named, in a 2023 exercise and a 2024 streaming UI report. Other accounts name JavaScript without a framework.',
   },
+  postman: {
+    framework: 'react',
+    evidence: 'Every account that names a framework names React, and so do the open jobs that we saw in a search.',
+  },
   revolut: {
     framework: 'react',
     evidence: 'An hour of React and TypeScript live coding.',
@@ -252,10 +256,19 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'angular',
     evidence: 'The 2026 frontend account debugged Angular UI code, and a 2023 commenter names Angular and JavaScript.',
   },
+  wix: {
+    framework: 'react',
+    evidence: 'Every account that names a framework names React, and so do the frontend adverts that we saw in a search.',
+  },
   xai: {
     framework: 'react',
     aliases: ['x.ai'],
     evidence: 'Postings ask for a small React app in TypeScript.',
+  },
+  yahoo: {
+    framework: 'react',
+    mixed: true,
+    evidence: 'Two builds are in React, and three accounts since 2023 have a task in plain JavaScript.',
   },
   zalando: {
     framework: 'react',

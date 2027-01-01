@@ -83,11 +83,11 @@ test('dashboard metadata survives hydration and hash navigation, then clears on 
   await expect(page).toHaveURL(/#sec-A$/);
   await expect(page.locator('#sec-A')).toHaveAttribute('open', '');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', CANONICAL + DASHBOARD);
-  await page.locator('a[href="/system-design/infinite-scroll-list"]').first().click();
-  await expect(page).toHaveURL(/\/system-design\/infinite-scroll-list$/);
+  await page.locator('a[href="/system-design/ai-agent-run-inspector"]').first().click();
+  await expect(page).toHaveURL(/\/system-design\/ai-agent-run-inspector$/);
   await expect(page.getByTestId('dashboard-short-answer')).toHaveCount(0);
-  await expect(page).toHaveTitle('Infinite Scroll System Design: Frontend Interview Guide');
-  expect((await article(page)).url).toBe(CANONICAL + '/system-design/infinite-scroll-list');
+  await expect(page).toHaveTitle('AI Agent Run Inspector Frontend System Design');
+  expect((await article(page)).url).toBe(CANONICAL + '/system-design/ai-agent-run-inspector');
 });
 
 for (const path of FOOTER_PATHS) {
