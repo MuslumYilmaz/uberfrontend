@@ -36,6 +36,15 @@ import { OKTA_COMPANY_PREVIEW } from './okta-preview-content';
 import { UIPATH_COMPANY_PREVIEW } from './uipath-preview-content';
 import { DE_SHAW_COMPANY_PREVIEW } from './de-shaw-preview-content';
 import { ZSCALER_COMPANY_PREVIEW } from './zscaler-preview-content';
+import { WIX_COMPANY_PREVIEW } from './wix-preview-content';
+import { YAHOO_COMPANY_PREVIEW } from './yahoo-preview-content';
+import { POSTMAN_COMPANY_PREVIEW } from './postman-preview-content';
+import { PALO_ALTO_NETWORKS_COMPANY_PREVIEW } from './palo-alto-networks-preview-content';
+import { AUTODESK_COMPANY_PREVIEW } from './autodesk-preview-content';
+import { MORGAN_STANLEY_COMPANY_PREVIEW } from './morgan-stanley-preview-content';
+import { ATLASSIAN_COMPANY_PREVIEW } from './atlassian-preview-content';
+import { ORACLE_COMPANY_PREVIEW } from './oracle-preview-content';
+import { SALESFORCE_COMPANY_PREVIEW } from './salesforce-preview-content';
 import { SPOTIFY_COMPANY_PREVIEW } from './spotify-preview-content';
 import { WAYMO_COMPANY_PREVIEW } from './waymo-preview-content';
 import { XAI_COMPANY_PREVIEW } from './xai-preview-content';
@@ -87,6 +96,15 @@ export const AUTHORED_COMPANY_PREVIEWS: Readonly<Record<string, AuthoredCompanyP
   uipath: UIPATH_COMPANY_PREVIEW,
   'de-shaw': DE_SHAW_COMPANY_PREVIEW,
   zscaler: ZSCALER_COMPANY_PREVIEW,
+  wix: WIX_COMPANY_PREVIEW,
+  yahoo: YAHOO_COMPANY_PREVIEW,
+  postman: POSTMAN_COMPANY_PREVIEW,
+  'palo-alto-networks': PALO_ALTO_NETWORKS_COMPANY_PREVIEW,
+  autodesk: AUTODESK_COMPANY_PREVIEW,
+  'morgan-stanley': MORGAN_STANLEY_COMPANY_PREVIEW,
+  atlassian: ATLASSIAN_COMPANY_PREVIEW,
+  oracle: ORACLE_COMPANY_PREVIEW,
+  salesforce: SALESFORCE_COMPANY_PREVIEW,
 };
 
 export type AuthoredCompanyPreviewRegistry = Readonly<Record<string, AuthoredCompanyPreview>>;

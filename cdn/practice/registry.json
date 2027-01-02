@@ -857,6 +857,32 @@
     "assetRef": "questions/angular/trivia.json#angular-testing-strategy"
   },
   {
+    "id": "angular-custom-directive",
+    "family": "question",
+    "title": "How do you write a custom directive in Angular, attribute and structural?",
+    "route": "/angular/trivia/angular-custom-directive",
+    "tech": "angular",
+    "difficulty": "intermediate",
+    "summary": "A directive is a class that Angular puts on an element in a template. An attribute directive works on this element: it sets classes or properties, or listens to events.",
+    "tags": [
+      "directives",
+      "templates",
+      "components",
+      "signals",
+      "forms",
+      "events",
+      "inputs",
+      "lifecycle",
+      "testing",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/angular/trivia.json#angular-custom-directive"
+  },
+  {
     "id": "angular-ngif-dom-lifecycle",
     "family": "question",
     "title": "How does *ngIf affect the DOM and component lifecycle?",
@@ -1518,6 +1544,31 @@
     "assetRef": "questions/angular/trivia.json#angular-change-detection-strategies"
   },
   {
+    "id": "angular-signals",
+    "family": "question",
+    "title": "What are signals in Angular, and how do they compare with zone.js?",
+    "route": "/angular/trivia/angular-signals",
+    "tech": "angular",
+    "difficulty": "intermediate",
+    "summary": "A signal is a value that knows who has read it. When it changes, Angular marks the templates that have read it and can skip the rest. zone.js does not know what has changed.",
+    "tags": [
+      "angular",
+      "signals",
+      "change-detection",
+      "zonejs",
+      "onpush",
+      "rxjs",
+      "state-management",
+      "performance",
+      "migration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/angular/trivia.json#angular-signals"
+  },
+  {
     "id": "angular-services",
     "family": "question",
     "title": "What is an Angular service, how does DI provide it (providedIn/providers), and why do teams use services?",
@@ -1749,6 +1800,32 @@
     "assetRef": "questions/angular/trivia.json#angular-component-vs-service-responsibilities"
   },
   {
+    "id": "angular-latest-features",
+    "family": "question",
+    "title": "What's New in the Latest Angular Versions (19 to 22)?",
+    "route": "/angular/trivia/angular-latest-features",
+    "tech": "angular",
+    "difficulty": "intermediate",
+    "summary": "The latest Angular versions go in one direction: your code tells Angular what has changed. State lives in signals, new apps run without zone.js since version 21, and OnPush is the default since version 22.",
+    "tags": [
+      "angular",
+      "signals",
+      "zonejs",
+      "change-detection",
+      "standalone",
+      "templates",
+      "components",
+      "http",
+      "rxjs",
+      "migration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/angular/trivia.json#angular-latest-features"
+  },
+  {
     "id": "angular-lifecycle-constructor-oninit-afterviewinit-dom",
     "family": "question",
     "title": "What’s the difference between constructor, ngOnInit, and ngAfterViewInit, and which one is correct for DOM/ViewChild access?",
@@ -1876,6 +1953,30 @@
     "updatedAt": "2026-04-05",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-font-family"
+  },
+  {
+    "id": "css-overlapping-cards",
+    "family": "question",
+    "title": "CSS Overlapping Cards: Bring One to the Front on Hover",
+    "route": "/css/coding/css-overlapping-cards",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "A print shop shows seven postcards in one row, and each card lies partly under the next one. With CSS only, bring a card to the front while the pointer is on it, or while it has the keyboard focus.",
+    "tags": [
+      "css",
+      "z-index",
+      "stacking-context",
+      "layout",
+      "transform",
+      "focus",
+      "responsive",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/coding.json#css-overlapping-cards"
   },
   {
     "id": "css-inline-centering",
@@ -2200,6 +2301,32 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/coding.json#css-selectors-text-basics"
+  },
+  {
+    "id": "css-tailwind-pros-and-cons",
+    "family": "question",
+    "title": "Tailwind CSS: what are its advantages and drawbacks?",
+    "route": "/css/trivia/css-tailwind-pros-and-cons",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "Tailwind CSS gives you many small classes, such as p-4 for a padding of 1rem, and you put the design together in the HTML. Its strong side is one scale of sizes and colors for many components.",
+    "tags": [
+      "css",
+      "styling",
+      "tooling",
+      "build",
+      "components",
+      "maintainability",
+      "design-tokens",
+      "responsive",
+      "dark-mode",
+      "cascade"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-tailwind-pros-and-cons"
   },
   {
     "id": "css-theme-variables-dark-mode",
@@ -3407,6 +3534,26 @@
     "assetRef": "questions/html/trivia.json#html-a-tag"
   },
   {
+    "id": "js-knapsack-best-value",
+    "family": "question",
+    "title": "0/1 Knapsack in JavaScript: Best Value Under a Limit",
+    "route": "/javascript/coding/js-knapsack-best-value",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Rosa sells old things at a flea market. Her table is too short for all of them. Which things does she put on it, so that their prices together are as high as possible? Write two functions for her.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "optimization",
+      "performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-knapsack-best-value"
+  },
+  {
     "id": "js-three-sum",
     "family": "question",
     "title": "3Sum (find unique triplets that sum to zero)",
@@ -3692,6 +3839,28 @@
     "assetRef": "questions/javascript/coding.json#js-autocomplete-engine"
   },
   {
+    "id": "js-batch-by-size-or-time",
+    "family": "question",
+    "title": "Batch Events in JavaScript: Send a Group by Size or by Time",
+    "route": "/javascript/coding/js-batch-by-size-or-time",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A buoy measures high waves and sends their height in cm to the harbour by radio. Starting the radio costs a lot of battery. So the buoy does not send every height alone. It collects entries and sends them in groups.",
+    "tags": [
+      "async",
+      "promises",
+      "timers",
+      "closure",
+      "events",
+      "error-handling"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-batch-by-size-or-time"
+  },
+  {
     "id": "js-best-time-to-buy-and-sell-stock",
     "family": "question",
     "title": "Best Time to Buy and Sell Stock",
@@ -3838,6 +4007,28 @@
     "assetRef": "questions/javascript/coding.json#js-dom-renderer"
   },
   {
+    "id": "js-tiny-test-library",
+    "family": "question",
+    "title": "Build a Tiny JavaScript Test Library: Groups, Checks and a Time Limit",
+    "route": "/javascript/coding/js-tiny-test-library",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a small JavaScript test library from nothing: groups inside groups, checks that run one after another, a time limit, and a comparison that names the place of the first difference.",
+    "tags": [
+      "testing",
+      "async",
+      "promises",
+      "error-handling",
+      "closure",
+      "recursion"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-tiny-test-library"
+  },
+  {
     "id": "js-build-tree-from-flat-list",
     "family": "question",
     "title": "Build a Tree from a Flat List of Nodes",
@@ -3876,6 +4067,33 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-foreach-vs-map"
+  },
+  {
+    "id": "web-canvas-vs-svg-vs-dom",
+    "family": "question",
+    "title": "Canvas vs SVG vs HTML elements: which one draws your data?",
+    "route": "/javascript/trivia/web-canvas-vs-svg-vs-dom",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "The browser remembers HTML elements and SVG shapes: it gives them their styles and finds the one that was clicked. A canvas is a picture that your code draws, and the browser keeps only its pixels.",
+    "tags": [
+      "dom",
+      "html",
+      "performance",
+      "web-performance",
+      "rendering",
+      "browser",
+      "accessibility",
+      "charts",
+      "animation",
+      "web-apis",
+      "web-workers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-canvas-vs-svg-vs-dom"
   },
   {
     "id": "js-capitalize-words",
@@ -4077,6 +4295,27 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-number-clamp"
+  },
+  {
+    "id": "js-repair-desk-class",
+    "family": "question",
+    "title": "Class Design in JavaScript: A Repair Desk in Three Steps",
+    "route": "/javascript/coding/js-repair-desk-class",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript class for the repair desk of a campsite, in three steps. Helpers have skills and a limit of open jobs, and jobs have an urgency. The desk decides who gets a job and which jobs wait in line.",
+    "tags": [
+      "classes",
+      "oop",
+      "data-structures",
+      "sorting",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-repair-desk-class"
   },
   {
     "id": "js-create-cleanup-bag",
@@ -4396,6 +4635,34 @@
     "assetRef": "questions/javascript/coding.json#js-object-create"
   },
   {
+    "id": "web-csr-vs-ssr",
+    "family": "question",
+    "title": "CSR vs SSR: what is the difference, and when do you choose which?",
+    "route": "/javascript/trivia/web-csr-vs-ssr",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "With client-side rendering (CSR), the browser builds the page with a script that also asks for the data. With server-side rendering (SSR), the server sends HTML with the content for each request.",
+    "tags": [
+      "ssr",
+      "rendering",
+      "hydration",
+      "performance",
+      "web-performance",
+      "seo",
+      "caching",
+      "streaming",
+      "spa",
+      "react",
+      "browser",
+      "frontend-architecture"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-csr-vs-ssr"
+  },
+  {
     "id": "js-currency-conversion-rates",
     "family": "question",
     "title": "Currency Conversion over a Rate Graph",
@@ -4601,6 +4868,29 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-deep-equal"
+  },
+  {
+    "id": "js-deep-merge",
+    "family": "question",
+    "title": "Deep Merge Two Objects in JavaScript, with a Function That Decides Conflicts",
+    "route": "/javascript/coding/js-deep-merge",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A planetarium keeps its usual settings in one object: the dome, the light, the sound and the opening hour. For tonight's show there is a second object, and it holds only the changes.",
+    "tags": [
+      "objects",
+      "recursion",
+      "deep-copy",
+      "immutability",
+      "callbacks",
+      "prototypes",
+      "security"
+    ],
+    "access": "free",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-deep-merge"
   },
   {
     "id": "js-delegated-events-1",
@@ -4944,6 +5234,26 @@
     "assetRef": "questions/javascript/trivia.json#js-esm-vs-cjs"
   },
   {
+    "id": "js-evaluate-formula-string",
+    "family": "question",
+    "title": "Evaluate a Formula String with Your Own Operator Order",
+    "route": "/javascript/coding/js-evaluate-formula-string",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "An online museum shows old calculating machines. Write `evaluateFormula(text, levels)`, which works out a formula such as `'8 - 2 * 3'` in the way one of these machines would do it. `text` is the formula.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "parsing",
+      "math"
+    ],
+    "access": "free",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-evaluate-formula-string"
+  },
+  {
     "id": "js-spreadsheet-evaluation",
     "family": "question",
     "title": "Evaluate a Spreadsheet of Cell References",
@@ -4981,6 +5291,32 @@
     "updatedAt": "2026-02-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-event-emitter-mini"
+  },
+  {
+    "id": "js-event-target-vs-currenttarget",
+    "family": "question",
+    "title": "event.target vs event.currentTarget: what is the difference?",
+    "route": "/javascript/trivia/js-event-target-vs-currenttarget",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "event.target is the element where the event started, for a click usually the deepest element under the pointer. event.currentTarget is the element whose listener runs right now.",
+    "tags": [
+      "events",
+      "dom",
+      "bubbling",
+      "capturing",
+      "event-propagation",
+      "event-delegation",
+      "react",
+      "typescript",
+      "async-await",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-event-target-vs-currenttarget"
   },
   {
     "id": "js-closures",
@@ -5022,6 +5358,29 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-compact"
+  },
+  {
+    "id": "js-feature-flag-client",
+    "family": "question",
+    "title": "Feature Flag Client in JavaScript: One Shared Request and a Cache That Refreshes",
+    "route": "/javascript/coding/js-feature-flag-client",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A ferry line tries out new parts of its web page, such as a new timetable and payment in the app. Each part has a feature flag: a name with the value `true` or `false`.",
+    "tags": [
+      "async",
+      "promises",
+      "caching",
+      "closure",
+      "error-handling",
+      "api-calls",
+      "concurrency"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-feature-flag-client"
   },
   {
     "id": "js-festival-ledger-four-levels",
@@ -5549,6 +5908,52 @@
     "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-garbage-collection-and-gc-pauses"
+  },
+  {
+    "id": "js-generator-functions",
+    "family": "question",
+    "title": "Generator functions in JavaScript: what does yield do?",
+    "route": "/javascript/trivia/js-generator-functions",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A generator function can stop at a `yield`, hand out a value, and go on later. Calling it does not run its code yet. It returns an object, and each `next()` on this object runs the code up to the next `yield`.",
+    "tags": [
+      "functions",
+      "iteration",
+      "loops",
+      "es6",
+      "async-await",
+      "pagination",
+      "api-calls",
+      "control-flow",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-generator-functions"
+  },
+  {
+    "id": "js-grid-steps-groups-and-spread",
+    "family": "question",
+    "title": "Grid Warm-Ups: Follow Steps, Count Groups, Time a Spread",
+    "route": "/javascript/coding/js-grid-steps-groups-and-spread",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A kindergarten has a play mat made of square tiles. Write three small functions for it, and each of them works on a grid. `driveCar(mat, start, steps)` moves a toy car over the mat, one step after the other.",
+    "tags": [
+      "algorithms",
+      "grid",
+      "arrays",
+      "traversal",
+      "edge-cases"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-grid-steps-groups-and-spread"
   },
   {
     "id": "js-group-by",
@@ -6568,6 +6973,29 @@
     "assetRef": "questions/javascript/trivia.json#js-browser-tabs-processes-threads"
   },
   {
+    "id": "js-single-threaded",
+    "family": "question",
+    "title": "Is JavaScript single-threaded? Why a long loop freezes the page",
+    "route": "/javascript/trivia/js-single-threaded",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Yes, for the code of one page. It runs on one thread, the main thread, and does one thing at a time. The browser waits for files, timers and clicks outside of your code. Then it puts your callback into a queue.",
+    "tags": [
+      "event-loop",
+      "performance",
+      "async",
+      "web-workers",
+      "rendering",
+      "browser",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-single-threaded"
+  },
+  {
     "id": "js-static-vs-dynamic-typing",
     "family": "question",
     "title": "Is JavaScript static or dynamically typed?",
@@ -6887,6 +7315,29 @@
     "updatedAt": "2026-11-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-longest-substring-without-repeating"
+  },
+  {
+    "id": "web-low-frame-rate",
+    "family": "question",
+    "title": "Low frame rate: how do you find out why a page stutters?",
+    "route": "/javascript/trivia/web-low-frame-rate",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Repeat the stutter with a CPU slowdown and record it in the Performance panel. Look at the longest frames, because an average hides them.",
+    "tags": [
+      "performance",
+      "rendering",
+      "devtools",
+      "browser",
+      "layout",
+      "animation",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-low-frame-rate"
   },
   {
     "id": "js-tree-path-between-nodes",
@@ -7612,6 +8063,28 @@
     "assetRef": "questions/javascript/coding.json#js-primes-and-multiplication"
   },
   {
+    "id": "js-nested-list-indent-and-totals",
+    "family": "question",
+    "title": "Print a Nested List: Indents, Totals and Folded Levels",
+    "route": "/javascript/coding/js-nested-list-indent-and-totals",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write two JavaScript functions for the nested packing list of a puppet theatre. The first one prints the list with indents, and each box gets a number and a total weight. It can fold the deeper levels into one line.",
+    "tags": [
+      "tree",
+      "recursion",
+      "traversal",
+      "strings",
+      "performance",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-nested-list-indent-and-totals"
+  },
+  {
     "id": "js-priority-queue-class",
     "family": "question",
     "title": "Priority Queue Class in JavaScript, and Two More Tasks",
@@ -7796,6 +8269,29 @@
     "assetRef": "questions/javascript/coding.json#js-quicksort-ranks-and-k-smallest"
   },
   {
+    "id": "js-quiet-logger",
+    "family": "question",
+    "title": "Quiet Logger: Deduplicate Repeated Messages and Send Them in Batches",
+    "route": "/javascript/coding/js-quiet-logger",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write a small logger in JavaScript for the sensors of a greenhouse. It holds repeated messages back for some time and counts them. It sends the other messages in groups, so that the server gets fewer requests.",
+    "tags": [
+      "deduplication",
+      "async",
+      "promises",
+      "closure",
+      "classes",
+      "hash-map",
+      "memory"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-quiet-logger"
+  },
+  {
     "id": "js-randomized-set",
     "family": "question",
     "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
@@ -7927,6 +8423,29 @@
     "assetRef": "questions/javascript/coding.json#js-dom-to-html-string"
   },
   {
+    "id": "js-repeating-signal-sequence",
+    "family": "question",
+    "title": "Repeating Light Sequence: a JavaScript Loop with Delays, Start and Stop",
+    "route": "/javascript/coding/js-repeating-signal-sequence",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "The lamp of a lighthouse repeats one pattern all night: light for 1 second, dark for 2, light for 1, dark for 6, and then the same again. Captains know the lighthouse by these times. Write `createLampLoop(steps, show)`.",
+    "tags": [
+      "async",
+      "timers",
+      "loops",
+      "async-await",
+      "promise",
+      "abort-controller",
+      "cancellation"
+    ],
+    "access": "free",
+    "estimatedMinutes": 35,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-repeating-signal-sequence"
+  },
+  {
     "id": "js-resolve-package-exports",
     "family": "question",
     "title": "Resolve package.json Exports (Import vs Require)",
@@ -7949,6 +8468,33 @@
     "updatedAt": "2026-02-05",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-resolve-package-exports"
+  },
+  {
+    "id": "web-resource-hints",
+    "family": "question",
+    "title": "Resource hints: what do preload, prefetch, preconnect and dns-prefetch do?",
+    "route": "/javascript/trivia/web-resource-hints",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Resource hints are lines in the HTML that tell the browser early what it will need. preload loads a file for this page, and preconnect opens a connection to another server.",
+    "tags": [
+      "performance",
+      "web-performance",
+      "html",
+      "link",
+      "fonts",
+      "http",
+      "caching",
+      "cors",
+      "browser",
+      "script-loading",
+      "devtools"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-resource-hints"
   },
   {
     "id": "js-retry-with-delay",
@@ -8335,6 +8881,29 @@
     "assetRef": "questions/javascript/trivia.json#js-compute-on-frontend-or-backend"
   },
   {
+    "id": "js-singleton-pattern",
+    "family": "question",
+    "title": "Singleton pattern in JavaScript: a module, a class, and why tests hate it",
+    "route": "/javascript/trivia/js-singleton-pattern",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A singleton is one object that the whole program shares. In JavaScript, write it as a module: its code runs once, and every import gets the same object.",
+    "tags": [
+      "design-patterns",
+      "modules",
+      "classes",
+      "closures",
+      "testing",
+      "global-state",
+      "object-creation"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-singleton-pattern"
+  },
+  {
     "id": "js-sleep",
     "family": "question",
     "title": "Sleep / Delay Promise",
@@ -8394,6 +8963,34 @@
     "updatedAt": "2026-02-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-array-sort"
+  },
+  {
+    "id": "web-spa-vs-mpa",
+    "family": "question",
+    "title": "SPA vs MPA: single-page app or many pages?",
+    "route": "/javascript/trivia/web-spa-vs-mpa",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "In a multi-page app (MPA), the browser handles a click on a link: it loads a new HTML document. In a single-page app (SPA), your code handles it and changes the page in the same document.",
+    "tags": [
+      "spa",
+      "routing",
+      "navigation",
+      "browser",
+      "history",
+      "performance",
+      "web-performance",
+      "seo",
+      "accessibility",
+      "rendering",
+      "architecture",
+      "frontend-architecture"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-spa-vs-mpa"
   },
   {
     "id": "js-queue-vs-stack",
@@ -9140,6 +9737,34 @@
     "assetRef": "questions/javascript/trivia.json#js-classes"
   },
   {
+    "id": "web-core-web-vitals",
+    "family": "question",
+    "title": "What are Core Web Vitals (LCP, INP and CLS), and how do you improve each one?",
+    "route": "/javascript/trivia/web-core-web-vitals",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Core Web Vitals are three numbers from real visits. LCP says when the largest picture or text shows. INP says how fast the page answers a tap, a click or a key. CLS says how much it jumps by itself.",
+    "tags": [
+      "performance",
+      "web-performance",
+      "browser",
+      "rendering",
+      "layout",
+      "images",
+      "lazy-loading",
+      "events",
+      "spa",
+      "debugging",
+      "ux",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-core-web-vitals"
+  },
+  {
     "id": "sse-vs-websocket-real-time",
     "family": "question",
     "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
@@ -9374,6 +9999,32 @@
     "assetRef": "questions/javascript/trivia.json#js-what-happens-when-you-type-a-url"
   },
   {
+    "id": "web-content-security-policy",
+    "family": "question",
+    "title": "What is a Content Security Policy (CSP), and what is it not?",
+    "route": "/javascript/trivia/web-content-security-policy",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A Content Security Policy (CSP) is a list that your server sends in a header. It tells the browser which scripts, styles, images and connections your page may use.",
+    "tags": [
+      "security",
+      "xss",
+      "cors",
+      "headers",
+      "http",
+      "browser",
+      "scripts",
+      "html",
+      "best-practices",
+      "debugging"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-content-security-policy"
+  },
+  {
     "id": "js-higher-order-function",
     "family": "question",
     "title": "What is a higher-order function in JavaScript?",
@@ -9392,6 +10043,34 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-higher-order-function"
+  },
+  {
+    "id": "web-monorepo",
+    "family": "question",
+    "title": "What is a monorepo, and how do you structure and upgrade one?",
+    "route": "/javascript/trivia/web-monorepo",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A monorepo is one repository for several apps and the packages they share.",
+    "tags": [
+      "architecture",
+      "frontend-architecture",
+      "structure",
+      "tooling",
+      "build",
+      "modules",
+      "migration",
+      "testing",
+      "react",
+      "scalability",
+      "maintainability",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-monorepo"
   },
   {
     "id": "js-polyfill-vs-transpiler",
@@ -9445,6 +10124,32 @@
     "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#http-rest-api"
+  },
+  {
+    "id": "js-iife",
+    "family": "question",
+    "title": "What is an IIFE in JavaScript, and do you still need one?",
+    "route": "/javascript/trivia/js-iife",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "An IIFE is a function that you write and call in one step. The letters stand for immediately invoked function expression.",
+    "tags": [
+      "functions",
+      "scope",
+      "variables",
+      "modules",
+      "closure",
+      "syntax",
+      "script-loading",
+      "async-await",
+      "build",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-iife"
   },
   {
     "id": "js-currying",
@@ -10318,6 +11023,32 @@
     "assetRef": "questions/javascript/trivia.json#js-spread-vs-rest-parameters"
   },
   {
+    "id": "js-number-literals-and-precision",
+    "family": "question",
+    "title": "Why is 0.1 + 0.2 not 0.3 in JavaScript? Numbers, precision and strange literals",
+    "route": "/javascript/trivia/js-number-literals-and-precision",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "JavaScript stores numbers in base 2, and 0.1, 0.2 and 0.3 have no exact form there. So the sum shows a tiny error: 0.30000000000000004. Whole numbers are safe only up to 2^53 − 1, that is 9,007,199,254,740,991.",
+    "tags": [
+      "numbers",
+      "precision",
+      "float",
+      "data-types",
+      "math",
+      "strict-mode",
+      "bigint",
+      "syntax",
+      "debugging",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-number-literals-and-precision"
+  },
+  {
     "id": "js-why-eval-function-considered-dangerous",
     "family": "question",
     "title": "Why is the eval() function considered dangerous in JavaScript?",
@@ -10384,6 +11115,32 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-base64-inline-images"
+  },
+  {
+    "id": "js-window-vs-globalthis",
+    "family": "question",
+    "title": "window vs globalThis: what is the global object in JavaScript?",
+    "route": "/javascript/trivia/js-window-vs-globalthis",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "In a browser page, `window` is the global object: an object with names that all code can use, such as `Array`. In a worker it is called `self`, in Node.js `global`, and `globalThis` works in all of them.",
+    "tags": [
+      "browser",
+      "scope",
+      "variables",
+      "runtime",
+      "modules",
+      "iframe",
+      "ssr",
+      "web-workers",
+      "polyfills",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-window-vs-globalthis"
   },
   {
     "id": "js-word-abbreviation",
@@ -10469,6 +11226,28 @@
     "assetRef": "questions/javascript/coding.json#js-inherit-by-hand"
   },
   {
+    "id": "js-some-every-none-negate",
+    "family": "question",
+    "title": "Write some, every, none and negate by Hand in JavaScript",
+    "route": "/javascript/coding/js-some-every-none-negate",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A beekeeper has many hives, the wooden boxes in which bees live. Before the winter there are questions about them. Is one of the hives sick? Do all of them have enough honey?",
+    "tags": [
+      "arrays",
+      "callbacks",
+      "higher-order-functions",
+      "polyfills",
+      "truthy-falsy",
+      "this"
+    ],
+    "access": "free",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-some-every-none-negate"
+  },
+  {
     "id": "js-tests-that-catch-bugs",
     "family": "question",
     "title": "Write the Tests: Catch Every Broken Copy of an API Function",
@@ -10489,6 +11268,32 @@
     "updatedAt": "2026-12-29",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-tests-that-catch-bugs"
+  },
+  {
+    "id": "web-xss-vs-csrf",
+    "family": "question",
+    "title": "XSS vs CSRF: what is the difference, and how do you stop each one?",
+    "route": "/javascript/trivia/web-xss-vs-csrf",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "XSS puts someone else's code into your page. CSRF makes the user's browser send your server a request that the user did not want. You repair XSS where the page shows text, and CSRF where the server accepts a change.",
+    "tags": [
+      "security",
+      "xss",
+      "cookies",
+      "http",
+      "headers",
+      "cors",
+      "same-origin",
+      "forms",
+      "browser",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#web-xss-vs-csrf"
   },
   {
     "id": "web-take-over-legacy-app",
@@ -10544,6 +11349,32 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-axios-vs-ajax-fetch-xhr"
+  },
+  {
+    "id": "react-vanilla-accordion",
+    "family": "question",
+    "title": "Accordion in Plain JavaScript: One Script for Every List",
+    "route": "/react/coding/react-vanilla-accordion",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "The website of a night train answers the questions of its passengers. There is one list for people with a bed and one for people with a seat. At the moment every answer shows, and the page is long.",
+    "tags": [
+      "react",
+      "javascript",
+      "dom",
+      "ui-components",
+      "event-handlers",
+      "event-delegation",
+      "keyboard",
+      "focus",
+      "accessibility",
+      "aria"
+    ],
+    "access": "free",
+    "estimatedMinutes": 40,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-accordion"
   },
   {
     "id": "react-ai-assistant-three-changes",
@@ -10619,6 +11450,31 @@
     "updatedAt": "2026-12-29",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-vanilla-suggestions-box"
+  },
+  {
+    "id": "react-vanilla-bar-chart",
+    "family": "question",
+    "title": "Bar Chart in Plain JavaScript, Without a Library",
+    "route": "/react/coding/react-vanilla-bar-chart",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A village counts the nests of its swifts, building by building. Draw the numbers as a bar chart: lines with round steps, bars that go up and down from 0, and a text at each bar.",
+    "tags": [
+      "react",
+      "javascript",
+      "dom",
+      "css",
+      "charts",
+      "math",
+      "positioning",
+      "responsive",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 60,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-bar-chart"
   },
   {
     "id": "react-battery-site-layout",
@@ -10948,6 +11804,59 @@
     "updatedAt": "2026-07-15",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-contact-form-starter"
+  },
+  {
+    "id": "react-vanilla-crud-list",
+    "family": "question",
+    "title": "CRUD App in Plain JavaScript: Add, Edit, Delete and Undo",
+    "route": "/react/coding/react-vanilla-crud-list",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a small CRUD app in plain JavaScript, without a framework: one form adds and changes entries, a deleted entry can come back for six seconds, and the list is still there after a reload.",
+    "tags": [
+      "react",
+      "javascript",
+      "dom",
+      "forms",
+      "lists",
+      "state",
+      "event-delegation",
+      "local-storage",
+      "timers",
+      "focus",
+      "accessibility"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-crud-list"
+  },
+  {
+    "id": "react-vanilla-repair-a-list",
+    "family": "question",
+    "title": "Debug a Plain JavaScript List: Six Bug Reports",
+    "route": "/react/coding/react-vanilla-repair-a-list",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A theater group packs a van for a guest performance, and a web page shows what has to go in. The page is finished, but it has bugs, and six people have written about them. Find the cause of each report and repair it.",
+    "tags": [
+      "react",
+      "javascript",
+      "dom",
+      "debugging",
+      "event-handlers",
+      "event-delegation",
+      "filtering",
+      "async",
+      "error-handling",
+      "security"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-repair-a-list"
   },
   {
     "id": "react-debug-double-render",
@@ -12284,6 +13193,33 @@
     "assetRef": "questions/react/coding.json#react-autocomplete-search-starter"
   },
   {
+    "id": "react-save-every-change",
+    "family": "question",
+    "title": "React Autosave List: Optimistic Updates over a Weak Connection",
+    "route": "/react/coding/react-save-every-change",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A mountain hut opens in two weeks. The warden walks through the storeroom with a phone, counts the supplies and marks what is ready. The connection there is weak, and sometimes there is none.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "async",
+      "api-calls",
+      "mutations",
+      "concurrency",
+      "closures",
+      "loading-states",
+      "error-handling",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-save-every-change"
+  },
+  {
     "id": "react-chessboard-click-highlight",
     "family": "question",
     "title": "React Chessboard Click/Highlight (N×N Board)",
@@ -12658,6 +13594,33 @@
     "assetRef": "questions/react/coding.json#react-looping-image-carousel"
   },
   {
+    "id": "react-match-pairs-game",
+    "family": "question",
+    "title": "React Match Pairs Game: Which Words Belong Together?",
+    "route": "/react/coding/react-match-pairs-game",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A language school wants a small game for its lessons. The board shows words in a mixed order. Each word has a partner: `Baker`, for example, belongs to `oven`. The player clicks on one word and then on its partner.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "derived-state",
+      "event-handlers",
+      "timers",
+      "effects",
+      "lists",
+      "focus",
+      "keyboard",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-match-pairs-game"
+  },
+  {
     "id": "react-locker-grid",
     "family": "question",
     "title": "React N × N Grid: Give Out the Lowest Free Key",
@@ -12727,6 +13690,33 @@
     "assetRef": "questions/react/coding.json#react-nested-comments"
   },
   {
+    "id": "react-nested-menu-and-breadcrumb",
+    "family": "question",
+    "title": "React Nested Menu and Breadcrumb: One Tree, Two Views",
+    "route": "/react/coding/react-nested-menu-and-breadcrumb",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write the guide of a botanical garden in React and TypeScript. One tree of places becomes a menu with any depth and a breadcrumb, and both stay right when a new plan moves or removes places.",
+    "tags": [
+      "react",
+      "typescript",
+      "recursion",
+      "tree",
+      "navigation",
+      "state",
+      "derived-state",
+      "keys",
+      "focus",
+      "accessibility",
+      "aria"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-nested-menu-and-breadcrumb"
+  },
+  {
     "id": "react-order-book-flash-and-stream",
     "family": "question",
     "title": "React Order Book: Add Orders, Flash Changed Rows, Move Streamed Trades",
@@ -12791,6 +13781,60 @@
     "assetRef": "questions/react/coding.json#react-progress-bar-thresholds"
   },
   {
+    "id": "react-quiz-app",
+    "family": "question",
+    "title": "React Quiz App: Skip, Go Back and Practise the Wrong Ones",
+    "route": "/react/coding/react-quiz-app",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A sailing school wants a small quiz for its new students. The questions of a topic come from a server. The page shows one question at a time. The student can check an answer, skip a question or go back to an earlier one.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "derived-state",
+      "event-handlers",
+      "forms",
+      "async",
+      "error-handling",
+      "effects",
+      "focus",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 50,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-quiz-app"
+  },
+  {
+    "id": "react-signup-form-validation",
+    "family": "question",
+    "title": "React Registration Form: Validation on Blur, Dependent Fields and a Server Error",
+    "route": "/react/coding/react-signup-form-validation",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "On a flat coast, the sea goes back twice a day. Then guides take small groups for a walk on the sea floor. Visitors sign up with a form that asks for a name, an email address, the walk, the number of guests and the day.",
+    "tags": [
+      "react",
+      "typescript",
+      "forms",
+      "validation",
+      "controlled-inputs",
+      "state",
+      "derived-state",
+      "async",
+      "error-handling",
+      "focus",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 50,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-signup-form-validation"
+  },
+  {
     "id": "react-shopping-cart",
     "family": "question",
     "title": "React Shopping Cart Mini",
@@ -12811,6 +13855,32 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-shopping-cart"
+  },
+  {
+    "id": "react-side-menu-practice-clocks",
+    "family": "question",
+    "title": "React Side Menu with Practice Clocks: Time That Waits While a Page Is Closed",
+    "route": "/react/coding/react-side-menu-practice-clocks",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A music student practices the cello, singing and music theory. The laptop stands beside the music, and an app measures how long each of them takes. Build this app in React and TypeScript.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "lifting-state",
+      "derived-state",
+      "effects",
+      "timers",
+      "navigation",
+      "focus",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-side-menu-practice-clocks"
   },
   {
     "id": "react-snake-game",
@@ -12884,6 +13954,30 @@
     "assetRef": "questions/react/coding.json#react-star-rating"
   },
   {
+    "id": "react-stopwatch-with-laps",
+    "family": "question",
+    "title": "React Stopwatch with Laps: Start, Pause, Reset and the Fastest Lap",
+    "route": "/react/coding/react-stopwatch-with-laps",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A rowing coach stands on a bridge with a phone. A boat rows around the lake and passes the bridge once in every lap. Write the stopwatch for the coach in React and TypeScript.",
+    "tags": [
+      "react",
+      "typescript",
+      "timers",
+      "effects",
+      "state",
+      "derived-state",
+      "tables",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-stopwatch-with-laps"
+  },
+  {
     "id": "react-tabs-switcher",
     "family": "question",
     "title": "React Tabs / Multi-View Switcher",
@@ -12947,6 +14041,33 @@
     "assetRef": "questions/react/coding.json#react-transfer-list"
   },
   {
+    "id": "react-tree-load-on-demand",
+    "family": "question",
+    "title": "React Tree View That Loads Its Branches on Demand",
+    "route": "/react/coding/react-tree-load-on-demand",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A canoe club has a guide to the rivers of its region. Small rivers flow into each big one, and still smaller ones flow into those. There are thousands of them, so the page does not load the whole guide at once.",
+    "tags": [
+      "react",
+      "typescript",
+      "tree",
+      "recursion",
+      "state",
+      "async",
+      "lazy-loading",
+      "api-calls",
+      "loading-states",
+      "error-handling",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-tree-load-on-demand"
+  },
+  {
     "id": "react-logout-all-tabs",
     "family": "question",
     "title": "React: Log Out in Every Open Tab",
@@ -12969,6 +14090,32 @@
     "updatedAt": "2026-12-27",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-logout-all-tabs"
+  },
+  {
+    "id": "react-vanilla-price-board",
+    "family": "question",
+    "title": "Real-Time Dashboard in Plain JavaScript over a WebSocket",
+    "route": "/react/coding/react-vanilla-price-board",
+    "tech": "react",
+    "difficulty": "hard",
+    "summary": "Write a live board in plain JavaScript, without a framework: fill a table from a WebSocket, change its rows in place, draw once in each frame, and connect again after the connection is lost.",
+    "tags": [
+      "react",
+      "typescript",
+      "dom",
+      "real-time",
+      "streams",
+      "timers",
+      "performance",
+      "error-handling",
+      "rendering",
+      "accessibility"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-price-board"
   },
   {
     "id": "react-file-upload-dropzone-progress",
@@ -13213,6 +14360,32 @@
     "updatedAt": "2026-11-20",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-living-room-home"
+  },
+  {
+    "id": "react-vanilla-line-game",
+    "family": "question",
+    "title": "Two-Player Line Game in Plain JavaScript: Any Board Size",
+    "route": "/react/coding/react-vanilla-line-game",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Two people play on a board that they have drawn in the sand. One of them has shells, and the other one has pebbles. The first one with enough pieces in a line wins.",
+    "tags": [
+      "react",
+      "javascript",
+      "dom",
+      "grid",
+      "arrays",
+      "algorithms",
+      "state",
+      "event-delegation",
+      "forms",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 50,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-line-game"
   },
   {
     "id": "react-useeffect-vs-uselayouteffect",
@@ -14336,6 +15509,34 @@
     "assetRef": "questions/system-design/hotel-search-page-frontend/meta.json"
   },
   {
+    "id": "link-shortener-front-to-back",
+    "family": "question",
+    "title": "Design a Link Shortener: Form, Redirect and Click Counts",
+    "route": "/system-design/link-shortener-front-to-back",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design a link shortener for a city office whose 400 people print short addresses and QR codes on posters. Paper cannot be corrected, and the pages behind it keep moving.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "error-handling",
+      "forms",
+      "frontend-architecture",
+      "http",
+      "http-cache",
+      "pagination",
+      "security",
+      "validation"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/link-shortener-front-to-back/meta.json"
+  },
+  {
     "id": "object-triage-console",
     "family": "question",
     "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
@@ -14495,6 +15696,34 @@
     "assetRef": "questions/system-design/shared-calendar-frontend/meta.json"
   },
   {
+    "id": "shared-text-editor",
+    "family": "question",
+    "title": "Design a Shared Text Editor: Typing Together Without Losing Words",
+    "route": "/system-design/shared-text-editor",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design an editor in which four writers and a director finish a radio play on the evening before the recording. They type in the same speeches, and one of them is on a train with a bad connection.",
+    "tags": [
+      "accessibility",
+      "concurrency",
+      "frontend-architecture",
+      "history",
+      "keyboard",
+      "offline-first",
+      "performance",
+      "real-time",
+      "security",
+      "state-management",
+      "text",
+      "web-apis"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/shared-text-editor/meta.json"
+  },
+  {
     "id": "shopping-cart-page-and-widget",
     "family": "question",
     "title": "Design a Shopping Cart Page and Cart Widget",
@@ -14521,6 +15750,34 @@
     "updatedAt": "2026-12-24",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/shopping-cart-page-and-widget/meta.json"
+  },
+  {
+    "id": "team-task-board",
+    "family": "question",
+    "title": "Design a Task Board for a Team: Columns, Cards and Moves at the Same Time",
+    "route": "/system-design/team-task-board",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design the frontend of a task board for the workshop of an opera house: columns and cards for one person first, then for 25 people at the same time, with a move made offline, a column that can be full and 400 finished jobs.",
+    "tags": [
+      "accessibility",
+      "components",
+      "concurrency",
+      "data-structures",
+      "drag-drop",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "offline-first",
+      "pagination",
+      "real-time",
+      "state-management"
+    ],
+    "access": "free",
+    "estimatedMinutes": 20,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/team-task-board/meta.json"
   },
   {
     "id": "notification-toast-system",
@@ -14575,6 +15832,34 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/web-file-browser/meta.json"
+  },
+  {
+    "id": "zoomable-map-in-the-browser",
+    "family": "question",
+    "title": "Design a Zoomable Map in the Browser: Tiles, Gestures and Markers",
+    "route": "/system-design/zoomable-map-in-the-browser",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "A map of a national park, for a desk at home and for a phone on the mountain with a weak line. The page decides on tiles, gestures, markers and a saved area, and follows one pinch from the first touch to the last tile.",
+    "tags": [
+      "accessibility",
+      "caching",
+      "cancellation",
+      "events",
+      "frontend-architecture",
+      "memory",
+      "offline-first",
+      "performance",
+      "rendering",
+      "service-worker",
+      "state-management",
+      "web-workers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2027-01-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/zoomable-map-in-the-browser/meta.json"
   },
   {
     "id": "admin-user-management-console",
@@ -14701,6 +15986,33 @@
     "assetRef": "questions/system-design/electric-meter-usage-portal/meta.json"
   },
   {
+    "id": "online-spreadsheet",
+    "family": "question",
+    "title": "Design an Online Spreadsheet: Cells, Formulas and Two People Typing",
+    "route": "/system-design/online-spreadsheet",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design a shared spreadsheet for a chain of bakeries: cells stored by id, formulas that run again only when needed, a grid that draws only what is visible, and edits that survive an inserted row and a lost connection.",
+    "tags": [
+      "accessibility",
+      "concurrency",
+      "data-structures",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "offline-first",
+      "performance",
+      "real-time",
+      "state-management",
+      "virtualization"
+    ],
+    "access": "free",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/online-spreadsheet/meta.json"
+  },
+  {
     "id": "schema-driven-admin-forms",
     "family": "question",
     "title": "Design Schema-Driven Forms for a Back-Office Console",
@@ -14725,6 +16037,34 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/schema-driven-admin-forms/meta.json"
+  },
+  {
+    "id": "search-and-filters-large-table",
+    "family": "question",
+    "title": "Design Search and Filters for a Large Table: Huge Dropdowns, Rows in Chunks",
+    "route": "/system-design/search-and-filters-large-table",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design the search field and the filters above a table of 640,000 museum objects whose rows arrive in parts. One filter lists 190,000 makers, and some people work on tablets with a weak line.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "error-handling",
+      "filtering",
+      "frontend-architecture",
+      "keyboard",
+      "pagination",
+      "performance",
+      "search",
+      "state-management",
+      "virtualization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-31",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/search-and-filters-large-table/meta.json"
   },
   {
     "id": "authenticated-app-component-architecture",

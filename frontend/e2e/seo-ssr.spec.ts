@@ -35,6 +35,15 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   uipath: 'Reported by 5 candidates, in 2025 and 2026',
   'de-shaw': 'Reported by 2 candidates, in 2024 and 2026',
   zscaler: 'Reported by 2 candidates, in 2023 and 2025',
+  wix: 'Reported by 4 candidates, in 2020 and 2024',
+  yahoo: 'Reported once, in 2025',
+  postman: 'Reported by 7 candidates, in 2021, 2022 and 2025',
+  'palo-alto-networks': 'Reported once, in 2024',
+  autodesk: 'Reported once, in 2025',
+  'morgan-stanley': 'Reported once, in 2025',
+  atlassian: 'Reported by 5 candidates, in 2023, 2024 and 2025',
+  oracle: 'Reported once, in 2024',
+  salesforce: 'Reported by 3 candidates, in 2023 and 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -1931,6 +1940,249 @@ const AUTHORED_GUIDE_CASES = [
     reportUrl: 'https://medium.com/p/df8bd862aaf3',
   },
   {
+    label: 'Wix',
+    path: '/companies/wix/preview',
+    title: 'Wix Frontend Interview Questions: 36 Reported + Prep Guide',
+    description:
+      'Wix frontend interview guide: the online spreadsheet, small tools by hand, a take-home with AI, and 36 reported questions.',
+    h1: 'Wix Frontend Interview Questions',
+    kicker: 'Wix frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what to ask your recruiter',
+      'questions candidates reported',
+      'A 7-day Wix frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Wix reported these questions',
+    resources: [
+      '/javascript/trivia/js-iteration-vs-recursion',
+      '/javascript/coding/js-ways-to-climb-stairs',
+      '/javascript/trivia/http-rest-api',
+      '/javascript/trivia/js-mock-vs-stub-vs-spy',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://www.theworker.co.il/company/interviews/Wix/Wix/%D7%9E%D7%A4%D7%AA%D7%97%20WEB#report-62148',
+  },
+  {
+    label: 'Yahoo',
+    path: '/companies/yahoo/preview',
+    title: 'Yahoo Frontend Interview Questions: 31 Reported + Prep Guide',
+    description:
+      'Yahoo frontend interview guide: a broken page to repair, live values in plain JavaScript, short CSS questions, and 31 reported questions.',
+    h1: 'Yahoo Frontend Interview Questions',
+    kicker: 'Yahoo frontend prep guide',
+    headings: [
+      'Only three days left',
+      'Where these candidates interviewed',
+      'questions candidates reported',
+      'A 7-day Yahoo frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Yahoo reported these questions',
+    resources: [
+      '/javascript/trivia/js-performance-profiling-workflow',
+      '/javascript/trivia/sse-vs-websocket-real-time',
+      '/javascript/trivia/js-this-keyword',
+      '/javascript/coding/js-quicksort-ranks-and-k-smallest',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://vocus.cc/article/68e4e6adfd8978000143621c',
+  },
+  {
+    label: 'Postman',
+    path: '/companies/postman/preview',
+    title: 'Postman Frontend Interview Questions: 24 Reported + Guide',
+    description:
+      'Postman frontend interview guide: the file explorer in the machine coding round, a design interview, and 24 reported questions.',
+    h1: 'Postman Frontend Interview Questions',
+    kicker: 'Postman frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what is missing',
+      'questions candidates reported',
+      'A 7-day Postman frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Postman reported these questions',
+    resources: [
+      '/system-design/web-file-browser',
+      '/javascript/trivia/js-typescript-interface-vs-type',
+      '/react/trivia/react-testing-loading-component',
+      '/javascript/trivia/web-take-over-legacy-app',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8283595/',
+  },
+  {
+    label: 'Palo Alto Networks',
+    path: '/companies/palo-alto-networks/preview',
+    title: 'Palo Alto Networks Frontend Interview Questions: 20 Reported',
+    description:
+      "Palo Alto Networks frontend interview guide: one candidate's senior UI day in 2024, web jobs in Israel, 20 reported questions, and a 7-day plan.",
+    h1: 'Palo Alto Networks Frontend Interview Questions',
+    kicker: 'Palo Alto Networks frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what to ask your recruiter',
+      'questions candidates reported',
+      'A 7-day Palo Alto Networks frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Palo Alto Networks reported these questions',
+    resources: [
+      '/javascript/coding/js-build-tree-from-flat-list',
+      '/react/coding/react-virtualized-list-recycling',
+      '/react/coding/react-autocomplete-search-starter',
+      '/react/coding/react-dashboard-with-filters',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/5984935/',
+  },
+  {
+    label: 'Autodesk',
+    path: '/companies/autodesk/preview',
+    title: 'Autodesk Frontend Interview Questions: 27 Reported + Guide',
+    description:
+      'Autodesk frontend interview guide: the first call on JavaScript, a React app that saves to an API, and 27 reported questions with answers.',
+    h1: 'Autodesk Frontend Interview Questions',
+    kicker: 'Autodesk frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read, and what is missing',
+      'questions candidates reported',
+      'A 7-day Autodesk frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Autodesk reported these questions',
+    resources: [
+      '/javascript/coding/js-take-latest',
+      '/javascript/coding/js-build-tree-from-flat-list',
+      '/javascript/coding/js-valid-parentheses',
+      '/javascript/coding/js-grid-steps-groups-and-spread',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7345275/',
+  },
+  {
+    label: 'Morgan Stanley',
+    path: '/companies/morgan-stanley/preview',
+    title: 'Morgan Stanley Frontend Interview Questions: 34 Reported',
+    description:
+      'Morgan Stanley frontend interview guide: Angular or React, small live builds, JavaScript output, full-stack jobs, and 34 reported questions.',
+    h1: 'Morgan Stanley Frontend Interview Questions',
+    kicker: 'Morgan Stanley frontend prep guide',
+    headings: [
+      'Only three days left',
+      'What we could read, and what nobody reports',
+      'questions candidates reported',
+      'A 7-day Morgan Stanley frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Morgan Stanley reported these questions',
+    resources: [
+      '/javascript/trivia/js-promise-combinators-all-allsettled-race-any',
+      '/javascript/trivia/js-call-apply-bind',
+      '/javascript/trivia/js-number-literals-and-precision',
+      '/javascript/coding/js-best-time-to-buy-and-sell-stock',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/6610549/',
+  },
+  {
+    label: 'Atlassian',
+    path: '/companies/atlassian/preview',
+    title: 'Atlassian Frontend Interview Questions: 26 Reported',
+    description:
+      'Atlassian frontend interview guide: what changed in 2026, the JavaScript and browser coding rounds, the board design, and 26 reported questions.',
+    h1: 'Atlassian Frontend Interview Questions',
+    kicker: 'Atlassian frontend prep guide',
+    headings: [
+      'Only three days left',
+      'What we could read, and what nobody reports',
+      'questions candidates reported',
+      'A 7-day Atlassian frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Atlassian reported these questions',
+    resources: [
+      '/javascript/coding/js-feature-flag-client',
+      '/react/coding/react-vanilla-line-game',
+      '/javascript/coding/js-batch-by-size-or-time',
+      '/react/coding/react-vanilla-bar-chart',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/8652509/',
+  },
+  {
+    label: 'Oracle',
+    path: '/companies/oracle/preview',
+    title: 'Oracle Frontend Interview Questions: 32 Reported + Guide',
+    description:
+      'Oracle frontend interview guide: short questions on JavaScript and React, a small live build, and 32 reported questions with answers and a 7-day plan.',
+    h1: 'Oracle Frontend Interview Questions',
+    kicker: 'Oracle frontend prep guide',
+    headings: [
+      'Only three days left',
+      'Who these people are, and what is missing',
+      'questions candidates reported',
+      'A 7-day Oracle frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Oracle reported these questions',
+    resources: [
+      '/javascript/coding/js-valid-parentheses',
+      '/javascript/trivia/js-array-polyfill-read-and-explain',
+      '/javascript/trivia/js-prototypal-inheritance',
+      '/javascript/trivia/js-event-delegation',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/6963253/',
+  },
+  {
+    label: 'Salesforce',
+    path: '/companies/salesforce/preview',
+    title: 'Salesforce Frontend Interview Questions: 36 Reported + Guide',
+    description:
+      'Salesforce frontend interview guide: two design rounds, code review, the HackerRank test, 36 reported questions with answers, and a 7-day plan.',
+    h1: 'Salesforce Frontend Interview Questions',
+    kicker: 'Salesforce frontend prep guide',
+    headings: [
+      'Only three days left',
+      'How much we could read',
+      'questions candidates reported',
+      'A 7-day Salesforce frontend interview preparation plan',
+      'Questions about the process and the job',
+      'What you can practise for free',
+      'How this guide was made',
+    ],
+    trustFragment: 'People who had an interview at Salesforce reported these questions',
+    resources: [
+      '/react/coding/react-vanilla-bar-chart',
+      '/javascript/trivia/sse-vs-websocket-real-time',
+      '/javascript/trivia/web-core-web-vitals',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl: 'https://leetcode.com/discuss/post/7369785/',
+  },
+  {
     label: 'Notion',
     path: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',
@@ -2944,8 +3196,8 @@ test.describe('seo-ssr', () => {
     ], '/machine-coding');
 
     // The first and the last company, and the last card: the lists are whole without a click or JavaScript.
-    expect(rounds.match(/data-testid="machine-round"/g)).toHaveLength(19);
-    expectTextOrder(rawVisibleTextPreserveCase(rounds), ['Flipkart', '13 more companies', 'Eightfold', 'Companies with a full guide here'], 'the company list');
+    expect(rounds.match(/data-testid="machine-round"/g)).toHaveLength(18);
+    expectTextOrder(rawVisibleTextPreserveCase(rounds), ['Flipkart', '12 more companies', 'Eightfold', 'Companies with a full guide here'], 'the company list');
     expect(questions.match(/data-testid="machine-question-\d+"/g)).toHaveLength(20);
     expectCleanRawLink(questions, '/react/coding/react-transfer-list', '/machine-coding');
 
@@ -4896,6 +5148,87 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-finish-the-piano-guide',
     },
     {
+      path: '/companies/wix/preview',
+      heading: 'Wix frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="wix-prep-faq"',
+      reportUrl: 'https://www.theworker.co.il/company/interviews/Wix/Wix/%D7%9E%D7%A4%D7%AA%D7%97%20WEB#report-62148',
+      practicePath: '/guides/interview-blueprint/dsa-for-fe',
+    },
+    {
+      path: '/companies/yahoo/preview',
+      heading: 'Yahoo frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="yahoo-prep-faq"',
+      reportUrl: 'https://vocus.cc/article/68e4e6adfd8978000143621c',
+      practicePath: '/react/coding/react-sortable-api-table',
+    },
+    {
+      path: '/companies/postman/preview',
+      heading: 'Postman frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="postman-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/8283595/',
+      practicePath: '/react/coding/react-virtualized-list-recycling',
+    },
+    {
+      path: '/companies/palo-alto-networks/preview',
+      heading: 'Palo Alto Networks frontend interview process',
+      tables: 3,
+      after: '<h1',
+      before: 'id="palo-alto-networks-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/5984935/',
+      practicePath: '/javascript/coding/js-filter-tree-render-indented',
+    },
+    {
+      path: '/companies/autodesk/preview',
+      heading: 'Autodesk frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="autodesk-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/7345275/',
+      practicePath: '/javascript/coding/js-implement-bind',
+    },
+    {
+      path: '/companies/morgan-stanley/preview',
+      heading: 'Morgan Stanley frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="morgan-stanley-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/6610549/',
+      practicePath: '/javascript/coding/js-valid-parentheses',
+    },
+    {
+      path: '/companies/atlassian/preview',
+      heading: 'Atlassian frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="atlassian-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/8652509/',
+      practicePath: '/javascript/trivia/js-event-loop-nested-microtask-output',
+    },
+    {
+      path: '/companies/oracle/preview',
+      heading: 'Oracle frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="oracle-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/6963253/',
+      practicePath: '/react/coding/react-todo-list',
+    },
+    {
+      path: '/companies/salesforce/preview',
+      heading: 'Salesforce frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="salesforce-prep-faq"',
+      reportUrl: 'https://leetcode.com/discuss/post/7369785/',
+      practicePath: '/javascript/coding/js-k-diff-pairs-and-longest-run',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4908,9 +5241,9 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
-    'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'okta', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
-    'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando', 'zscaler',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'american-express', 'anduril', 'apple', 'atlassian', 'autodesk', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cisco', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'de-shaw', 'deel', 'disney', 'doordash', 'elevenlabs', 'epam', 'expedia', 'gitlab', 'goldman-sachs', 'google', 'ibm', 'intuit',
+    'jpmorgan', 'meta', 'microsoft', 'morgan-stanley', 'netflix', 'notion', 'okta', 'openai', 'oracle', 'palo-alto-networks', 'postman', 'revolut', 'rippling', 'salesforce', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber', 'uipath',
+    'verkada', 'visa', 'walmart', 'waymo', 'wix', 'xai', 'yahoo', 'zalando', 'zscaler',
   ];
 
   test('raw company previews render a sourced process table for every company', async ({ request }) => {

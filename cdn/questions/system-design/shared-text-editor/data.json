@@ -1,0 +1,79 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type Mark = 'bold' | 'italic' | `comment:${string}`;\n\ninterface Span {\n  text: string;\n  marks: Mark[];\n}\n\ninterface BlockEnd {\n  kind: 'scene' | 'speech' | 'sound';\n  speaker: string;\n}\n\ninterface Block extends BlockEnd {\n  spans: Span[];\n}\n\ninterface Thread {\n  id: string;\n  quote: string;\n  answers: { author: string; text: string }[];\n  done: boolean;\n}\n\ninterface Play {\n  version: number;\n  blocks: Block[];\n  threads: Thread[];\n}\n\n// A place counts the letters and block ends before it, from 0. The last end is never deleted.\ntype Step =\n  | { kind: 'insert'; at: number; content: (Span | BlockEnd)[] }\n  | { kind: 'delete'; from: number; to: number }\n  | { kind: 'mark'; from: number; to: number; mark: Mark; on: boolean }\n  | { kind: 'block'; at: number; set: Partial<BlockEnd> }\n  | { kind: 'answer'; thread: string; quote: string; text: string } // the first one opens the thread\n  | { kind: 'done'; thread: string; done: boolean };",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "shared-text-editor-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Two edits in one word: Old boats creaking",
+      "columns": [
+        "Way",
+        "Ruth removes the s at place 8, after Oscar has put row at place 4",
+        "Result",
+        "Price"
+      ],
+      "rows": [
+        [
+          "The last text wins",
+          "Send: Old boat creaking.",
+          "Old boat creaking.",
+          "The word row is lost"
+        ],
+        [
+          "Plain places",
+          "Delete place 8",
+          "Old rowbats creaking.",
+          "A wrong letter is gone"
+        ],
+        [
+          "Moved places (operational transformation, OT)",
+          "Delete place 8 + 3 = 11",
+          "Old rowboat creaking.",
+          "One service must set the order; move needs a rule for each pair of steps"
+        ],
+        [
+          "Ids for letters (a CRDT, as in Yjs and Automerge)",
+          "Delete the letter ruth-9, the ninth that Ruth typed in this line",
+          "Old rowboat creaking.",
+          "Ids, and a trace of each deleted letter"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Two waiting steps meet one change in the same line",
+      "columns": [
+        "Ruth, offline",
+        "Tom puts softly and a space at 10",
+        "After they have met"
+      ],
+      "rows": [
+        [
+          "First: put Fog. and a space at 0",
+          "Still at 10",
+          "Ruth stays at 0, Tom moves to 15"
+        ],
+        [
+          "Then: delete the s, now at 13",
+          "Now at 15",
+          "Ruth stays at 13: Fog. Old boat softly creaking. Against 10 she would move to 20 and delete the y of softly"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Why undo is not a step back in the list",
+      "text": "Going back to the text before 18,205 would take Tom's word, too. So Oscar's browser keeps the opposite of each own change to the text: here, insert these 21 letters with their marks at 30,427. After Tom's word the entry says 30,433. Typing without a pause is one entry, and an empty entry is skipped. Until a change has its number, its entry is worked out anew with each arrival: else words that two people deleted could return twice. The page catches Ctrl+Z, and historyUndo where a menu sends it."
+    }
+  ]
+}

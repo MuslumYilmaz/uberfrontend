@@ -1,0 +1,164 @@
+{
+  "contentId": "angular-signals",
+  "tech": "angular",
+  "query": "angular signals vs zone.js interview question zoneless",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "Angular documentation: Zoneless, with the guides on signals",
+      "url": "https://angular.dev/guide/zoneless",
+      "category": "canonical_docs",
+      "selectionReason": "The official guide, and the first page that most articles link to. The excerpts of the guides on signals and effects were read as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The guide is complete and current. It lists what notifies Angular, warns about reactive forms, and explains tests and the removal of zone.js, so realWorldUseCases stays a tie. Signals and zoneless stand on separate pages. In the excerpts, nobody counts how often a template is checked. Our page builds one page with zone.js, with OnPush and with signals, prints the counts, and also shows what each single step brings.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "How often Angular checked each template.",
+          "10 / 10 / 10"
+        ],
+        "followUpConfusion": [
+          "The signal alone saved no check.",
+          "no error came, and the page kept the old value."
+        ]
+      },
+      "theirStrengths": [
+        "Lists every API that starts a check without zone.js.",
+        "Says that signals read after an asynchronous step are not tracked, and how to read them before it.",
+        "Covers tests, server rendering and the build settings for the move."
+      ],
+      "theirGaps": [
+        "In what could be read, signals and zone.js are not compared side by side.",
+        "The excerpts show no counts for a real page.",
+        "The excerpts do not say what happens when an app has signals but keeps zone.js and Eager components."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Says that setValue and patchValue of a reactive form do not start a check, and offers markForCheck or a signal."
+        ],
+        "actionableExamples": [
+          "Shows the provider and the lines to remove from the build settings. No measured page could be seen."
+        ],
+        "followUpConfusion": [
+          "Advises computed or linkedSignal in place of an effect, and explains untracked. The mixed versions of an app do not appear in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the guide once it can be reached, and compare its advice on server rendering with step 4 of our plan, which has only one sentence on it."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: 30 Angular Interview Questions and Answers (Angular 22)",
+      "url": "https://www.greatfrontend.com/blog/angular-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader, and up to date with Angular 22. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The article answers signals, effects, linkedSignal, OnPush and zoneless as single questions, with the version of each change. Its answers to the next questions are good and short, so followUpConfusion stays a tie. In the excerpts there is no plan for an old app, no form that stays old and no count of checks. Our page has all three from real runs.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "In our test, a timer called `name.setValue('Ben')`.",
+          "`ng update` to version 21 adds this line if it is missing."
+        ],
+        "actionableExamples": [
+          "A boat comes back, `rented` goes from 5 to 4",
+          "The signal marks only the template that has read it."
+        ]
+      },
+      "theirStrengths": [
+        "Short answers that can be learned.",
+        "Explains why combineLatest can send a half-finished pair and computed does not.",
+        "Gives the version in which OnPush and zoneless became the default."
+      ],
+      "theirGaps": [
+        "In what could be read, there is no step-by-step plan for an app with zone.js.",
+        "The excerpts do not show that a click still marks the parents when signals are used.",
+        "The topic is spread over several questions of a long list."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Describes a list in a service that is changed in place, so that a component with OnPush stays old."
+        ],
+        "actionableExamples": [
+          "Shows linkedSignal with a chosen shipping option. No result of a run could be seen."
+        ],
+        "followUpConfusion": [
+          "Answers whether signals replace RxJS, when to use an effect, and why a page can stay old."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add the half-finished pair of combineLatest to the part on RxJS, if readers ask for one more reason to use computed. The run for it exists."
+        ]
+      }
+    },
+    {
+      "label": "Syncfusion: Angular Without Zone.js, Zoneless Change Detection Explained (2026)",
+      "url": "https://www.syncfusion.com/blogs/post/angular-zoneless-change-detection",
+      "category": "tutorial_reference",
+      "selectionReason": "One of the first articles in the search for this question, and it separates OnPush from zoneless as we do. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The article is practical: it names foreign libraries, forms and test helpers, and it has a checklist. That is as useful as our plan, so realWorldUseCases stays a tie. It is about zoneless and not about signals as a whole. The excerpts do not lead to the usual next questions, computed against effect and signals against RxJS, and they show no counts. Our page does both.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "We built this page three times and counted how often Angular checked each template",
+          "the numbers of the last column, but the timer still started 10 passes."
+        ],
+        "followUpConfusion": [
+          "Right after `rented.set(4)`, `free` was still 7",
+          "`toObservable` sends only the newest value."
+        ]
+      },
+      "theirStrengths": [
+        "Says clearly that zoneless and OnPush are two different settings.",
+        "Warns about foreign libraries that change a field in a callback.",
+        "Gives a checklist for the build, the tests and the removal of the package."
+      ],
+      "theirGaps": [
+        "In what could be read, there are no counts that show what each step saves.",
+        "The excerpts do not explain computed, linkedSignal or toSignal.",
+        "The excerpts do not say that a normal field in a component with OnPush gives no error."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Goes through foreign libraries, reactive forms and test helpers that need zone.js."
+        ],
+        "actionableExamples": [
+          "Turns a field that a map library changes into a signal. No numbers before and after could be seen."
+        ],
+        "followUpConfusion": [
+          "Separates OnPush from zoneless and advises to measure before and after. It does not go on to signals against RxJS in the excerpts."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Say in step 5 of our plan how to rewrite a test that uses fakeAsync, or link the page on testing an Angular app there. Now the step only says that such tests still need zone.js."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

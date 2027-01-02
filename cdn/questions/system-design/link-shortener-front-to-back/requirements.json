@@ -1,0 +1,69 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A link shortener in twenty minutes",
+      "editorialRole": "timeboxed-answer",
+      "steps": [
+        {
+          "title": "Start from the paper",
+          "text": "A city office prints short addresses on posters, and paper cannot be corrected. So a short address never changes and never passes to another link, while its target may change any day. The link service is a contract: we show what it promises, not how its database works."
+        },
+        {
+          "title": "Check the address in two places",
+          "text": "The form accepts only http and https. The service does every check itself, because a request can come without the form. No short address is shown before the service has saved it, because somebody could print it. A request repeated after a lost reply, or while the first one still runs, brings back the same link."
+        },
+        {
+          "title": "Draw the code at random",
+          "text": "A drawn code has six letters or digits; staff may choose an ending instead. The service inserts without asking first, because two requests could get the same yes. A unique index refuses a code that is taken, and the service draws again. The same target twice makes two links, because each poster has its own count and future."
+        },
+        {
+          "title": "Make the phone ask every time",
+          "text": "A scan gets a 302. Each reply of go.example has the header no-store, so the phone asks again each time. A new target reaches everybody who scans again."
+        },
+        {
+          "title": "Count later, stop misuse early",
+          "text": "The redirect replies first and counts afterwards, without storing who scanned. Only staff create links, and only the owning department or the web team edits them. If a target turns harmful, the web team can stop its domain. When two people edit one link, the second sees the first change before anything is replaced."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Assumed, like all limits here: 30 new links on each of 250 working days, so 150,000 in 20 years. A link takes about 200 bytes, so all of them need 30 MB of memory. At the busiest moment 15,000 people scan one code within ten minutes. A code uses 28 letters and digits, without l, 0 and 1, the easiest to mix up. Vowels are out, so it hardly ever spells a word."
+    },
+    {
+      "type": "table",
+      "title": "Three numbers behind a short code",
+      "columns": [
+        "Number",
+        "Worked out from",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "1 in 3,213",
+          "28⁶ = 481,890,304 codes, ÷ 150,000: how often, after 20 years, a wrongly typed code is another link",
+          "Six characters: with five it is 1 in 115. Five and a check letter would catch any one wrong letter, but make guessing 28 times easier. A code is still no password"
+        ],
+        [
+          "About 23 clashes in 20 years",
+          "150,000² ÷ 2 pairs of links, and a pair is equal once in 481,890,304",
+          "Draw again, five draws at most"
+        ],
+        [
+          "25 scans a second on average",
+          "15,000 ÷ 600 seconds",
+          "One server could answer even 500; two run in case one fails"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: a permanent redirect",
+      "text": "A 301 saves a request on a second scan. But a browser may keep it for months. A reader who scanned yesterday lands on the old page, and the city cannot clear that cache. A 301 with no-store is not kept, but it still promises that the target stays."
+    }
+  ]
+}

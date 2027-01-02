@@ -56,6 +56,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
+      "source": "/feed-guides.xml",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
       "source": "/interview",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },

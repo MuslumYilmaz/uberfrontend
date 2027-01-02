@@ -1,0 +1,53 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface Person { name: string; department: string }\n\ninterface Draft {\n  target: string;\n  name: string;\n  ending: string; // small a to z, digits, hyphens; empty: the service draws\n}\n\ninterface Link {\n  code: string;\n  target: string;\n  name: string;\n  state: { kind: 'live' } | { kind: 'ended'; message: string }; // the code stays taken\n  version: number;\n  department: string; // the owner\n  savedBy: string;\n  savedAt: string;\n}\n\ninterface Stop { what: { code: string } | { domain: string }; message: string }\n\ninterface Store {\n  // both are unique; after any clash it looks for the request id first and returns its link\n  insert(requestId: string, code: string, draft: Draft, by: Person): Promise<Link | 'taken'>;\n}\n\nconst LETTERS = '23456789bcdfghjkmnpqrstvwxyz';\n\nfunction drawCode(): string {\n  let code = '';\n  while (code.length < 6) {\n    const [byte] = crypto.getRandomValues(new Uint8Array(1));\n    if (byte < 252) code += LETTERS[byte % 28]; // 252 = 9 × 28, so no letter is more likely\n  }\n  return code;\n}\n\nasync function shorten(requestId: string, draft: Draft, by: Person, store: Store): Promise<Link | 'taken' | 'no-free-code'> {\n  const ending = draft.ending.toLowerCase();\n  for (let draws = 0; draws < 5; draws += 1) {\n    const saved = await store.insert(requestId, ending || drawCode(), draft, by);\n    if (saved !== 'taken' || ending) return saved; // a chosen ending gets one try\n  }\n  return 'no-free-code';\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "link-shortener-front-to-back-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "What a browser does with each status",
+      "columns": [
+        "Status",
+        "Three opens without a cache header, Chromium 159 (others not tested)",
+        "For a link on paper"
+      ],
+      "rows": [
+        [
+          "301, 308",
+          "One request: it is kept",
+          "No, as explained above"
+        ],
+        [
+          "302, 307",
+          "Three requests",
+          "302, with no-store in case a proxy or a default header would keep it. 307 differs only for a POST"
+        ],
+        [
+          "410",
+          "One request",
+          "For an ended or stopped link: gone, probably for good. It may come back, so it needs no-store"
+        ],
+        [
+          "404",
+          "Three requests",
+          "For an unknown code. Other caches may keep it, so it needs no-store, too"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "What a scan leaves behind",
+      "text": "The server replies, then adds 1 to the sum of this link. Every 10 seconds it sends the sums with an id, so a repeated send counts once. A crash loses what one server has not sent: about 125 scans (25 × 10 ÷ 2) at the busiest moment, more while the database is down. Known bots do not count. Others do, and a person who scans twice counts twice, so the list says \"about 1,200\". Below 10 the service says only \"under 10\", because a link may be printed for one person. None of our servers stores a network address, a cookie or a browser name."
+    }
+  ]
+}

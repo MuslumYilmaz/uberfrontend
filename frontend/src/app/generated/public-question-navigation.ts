@@ -138,6 +138,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "angular",
     "kind": "trivia",
+    "title": "How do you write a custom directive in Angular, attribute and structural?",
+    "route": "/angular/trivia/angular-custom-directive",
+    "access": "free"
+  },
+  {
+    "tech": "angular",
+    "kind": "trivia",
     "title": "How does *ngIf affect the DOM and component lifecycle?",
     "route": "/angular/trivia/angular-ngif-dom-lifecycle",
     "access": "free"
@@ -278,6 +285,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "angular",
     "kind": "trivia",
+    "title": "What are signals in Angular, and how do they compare with zone.js?",
+    "route": "/angular/trivia/angular-signals",
+    "access": "free"
+  },
+  {
+    "tech": "angular",
+    "kind": "trivia",
     "title": "What is an Angular service, how does DI provide it (providedIn/providers), and why do teams use services?",
     "route": "/angular/trivia/angular-services",
     "access": "free"
@@ -355,6 +369,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "angular",
     "kind": "trivia",
+    "title": "What's New in the Latest Angular Versions (19 to 22)?",
+    "route": "/angular/trivia/angular-latest-features",
+    "access": "free"
+  },
+  {
+    "tech": "angular",
+    "kind": "trivia",
     "title": "What’s the difference between constructor, ngOnInit, and ngAfterViewInit, and which one is correct for DOM/ViewChild access?",
     "route": "/angular/trivia/angular-lifecycle-constructor-oninit-afterviewinit-dom",
     "access": "free"
@@ -385,6 +406,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "CSS Coding Test: Style a Given Page to Meet Eight Conditions",
     "route": "/css/coding/css-style-given-page",
+    "access": "free"
+  },
+  {
+    "tech": "css",
+    "kind": "coding",
+    "title": "CSS Overlapping Cards: Bring One to the Front on Hover",
+    "route": "/css/coding/css-overlapping-cards",
     "access": "free"
   },
   {
@@ -511,6 +539,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "position: fixed vs absolute vs relative, and why absolute ignores the parent",
     "route": "/css/trivia/css-position-relative-absolute-fixed",
+    "access": "free"
+  },
+  {
+    "tech": "css",
+    "kind": "trivia",
+    "title": "Tailwind CSS: what are its advantages and drawbacks?",
+    "route": "/css/trivia/css-tailwind-pros-and-cons",
     "access": "free"
   },
   {
@@ -887,6 +922,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "0/1 Knapsack in JavaScript: Best Value Under a Limit",
+    "route": "/javascript/coding/js-knapsack-best-value",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "3Sum (find unique triplets that sum to zero)",
     "route": "/javascript/coding/js-three-sum",
     "access": "premium"
@@ -936,6 +978,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Batch Events in JavaScript: Send a Group by Size or by Time",
+    "route": "/javascript/coding/js-batch-by-size-or-time",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Best Time to Buy and Sell Stock",
     "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock",
     "access": "free"
@@ -959,6 +1008,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Build a DOM Renderer from a Nested Object",
     "route": "/javascript/coding/js-dom-renderer",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Build a Tiny JavaScript Test Library: Groups, Checks and a Time Limit",
+    "route": "/javascript/coding/js-tiny-test-library",
     "access": "premium"
   },
   {
@@ -1023,6 +1079,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Clamp",
     "route": "/javascript/coding/js-number-clamp",
     "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Class Design in JavaScript: A Repair Desk in Three Steps",
+    "route": "/javascript/coding/js-repair-desk-class",
+    "access": "premium"
   },
   {
     "tech": "javascript",
@@ -1195,6 +1258,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Deep Merge Two Objects in JavaScript, with a Function That Decides Conflicts",
+    "route": "/javascript/coding/js-deep-merge",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Delegated Event Handler (E)",
     "route": "/javascript/coding/js-delegated-events-1",
     "access": "premium"
@@ -1286,6 +1356,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Evaluate a Formula String with Your Own Operator Order",
+    "route": "/javascript/coding/js-evaluate-formula-string",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Evaluate a Spreadsheet of Cell References",
     "route": "/javascript/coding/js-spreadsheet-evaluation",
     "access": "premium"
@@ -1302,6 +1379,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Falsy Bouncer",
     "route": "/javascript/coding/js-compact",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Feature Flag Client in JavaScript: One Shared Request and a Cache That Refreshes",
+    "route": "/javascript/coding/js-feature-flag-client",
     "access": "free"
   },
   {
@@ -1422,6 +1506,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Frame Player Controller: Play, Seek and Change Speed on a Clock",
     "route": "/javascript/coding/js-frame-player-controller",
     "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Grid Warm-Ups: Follow Steps, Count Groups, Time a Spread",
+    "route": "/javascript/coding/js-grid-steps-groups-and-spread",
+    "access": "free"
   },
   {
     "tech": "javascript",
@@ -1762,6 +1853,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Print a Nested List: Indents, Totals and Folded Levels",
+    "route": "/javascript/coding/js-nested-list-indent-and-totals",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Priority Queue Class in JavaScript, and Two More Tasks",
     "route": "/javascript/coding/js-priority-queue-class",
     "access": "premium"
@@ -1818,6 +1916,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Quiet Logger: Deduplicate Repeated Messages and Send Them in Batches",
+    "route": "/javascript/coding/js-quiet-logger",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
     "route": "/javascript/coding/js-randomized-set",
     "access": "free"
@@ -1849,6 +1954,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "title": "Render a DOM Object Tree to an HTML String",
     "route": "/javascript/coding/js-dom-to-html-string",
     "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Repeating Light Sequence: a JavaScript Loop with Delays, Start and Stop",
+    "route": "/javascript/coding/js-repeating-signal-sequence",
+    "access": "free"
   },
   {
     "tech": "javascript",
@@ -2189,6 +2301,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Write some, every, none and negate by Hand in JavaScript",
+    "route": "/javascript/coding/js-some-every-none-negate",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Write the Tests: Catch Every Broken Copy of an API Function",
     "route": "/javascript/coding/js-tests-that-catch-bugs",
     "access": "premium"
@@ -2315,6 +2434,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Canvas vs SVG vs HTML elements: which one draws your data?",
+    "route": "/javascript/trivia/web-canvas-vs-svg-vs-dom",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "CSR vs SSR: what is the difference, and when do you choose which?",
+    "route": "/javascript/trivia/web-csr-vs-ssr",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Debounce vs Throttle in JavaScript: Which One Should You Use for Search Inputs?",
     "route": "/javascript/trivia/debounce-vs-throttle-search-input",
     "access": "free"
@@ -2343,6 +2476,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "event.target vs event.currentTarget: what is the difference?",
+    "route": "/javascript/trivia/js-event-target-vs-currenttarget",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Explain Closures in JavaScript",
     "route": "/javascript/trivia/js-closures",
     "access": "free"
@@ -2352,6 +2492,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Garbage Collection (GC) in JavaScript: Memory Pressure and Jank",
     "route": "/javascript/trivia/js-garbage-collection-and-gc-pauses",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Generator functions in JavaScript: what does yield do?",
+    "route": "/javascript/trivia/js-generator-functions",
     "access": "free"
   },
   {
@@ -2546,6 +2693,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Is JavaScript single-threaded? Why a long loop freezes the page",
+    "route": "/javascript/trivia/js-single-threaded",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Is JavaScript static or dynamically typed?",
     "route": "/javascript/trivia/js-static-vs-dynamic-typing",
     "access": "free"
@@ -2576,6 +2730,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "JWT vs session cookies: how does each one keep a user signed in?",
     "route": "/javascript/trivia/js-jwt-vs-session-cookies",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Low frame rate: how do you find out why a page stutters?",
+    "route": "/javascript/trivia/web-low-frame-rate",
     "access": "free"
   },
   {
@@ -2679,6 +2840,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Resource hints: what do preload, prefetch, preconnect and dns-prefetch do?",
+    "route": "/javascript/trivia/web-resource-hints",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Shallow Copy vs Deep Copy in JavaScript (Objects, Arrays, References)",
     "route": "/javascript/trivia/js-shallow-vs-deep-copy",
     "access": "free"
@@ -2688,6 +2856,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Should computing load sit on the frontend or the backend?",
     "route": "/javascript/trivia/js-compute-on-frontend-or-backend",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Singleton pattern in JavaScript: a module, a class, and why tests hate it",
+    "route": "/javascript/trivia/js-singleton-pattern",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "SPA vs MPA: single-page app or many pages?",
+    "route": "/javascript/trivia/web-spa-vs-mpa",
     "access": "free"
   },
   {
@@ -2763,6 +2945,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What are Core Web Vitals (LCP, INP and CLS), and how do you improve each one?",
+    "route": "/javascript/trivia/web-core-web-vitals",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
     "route": "/javascript/trivia/sse-vs-websocket-real-time",
     "access": "free"
@@ -2833,8 +3022,22 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is a Content Security Policy (CSP), and what is it not?",
+    "route": "/javascript/trivia/web-content-security-policy",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is a higher-order function in JavaScript?",
     "route": "/javascript/trivia/js-higher-order-function",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is a monorepo, and how do you structure and upgrade one?",
+    "route": "/javascript/trivia/web-monorepo",
     "access": "free"
   },
   {
@@ -2849,6 +3052,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is a REST API? Explained for frontend developers",
     "route": "/javascript/trivia/http-rest-api",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is an IIFE in JavaScript, and do you still need one?",
+    "route": "/javascript/trivia/js-iife",
     "access": "free"
   },
   {
@@ -3120,6 +3330,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Why is 0.1 + 0.2 not 0.3 in JavaScript? Numbers, precision and strange literals",
+    "route": "/javascript/trivia/js-number-literals-and-precision",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Why is the eval() function considered dangerous in JavaScript?",
     "route": "/javascript/trivia/js-why-eval-function-considered-dangerous",
     "access": "free"
@@ -3141,6 +3358,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "window vs globalThis: what is the global object in JavaScript?",
+    "route": "/javascript/trivia/js-window-vs-globalthis",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "XSS vs CSRF: what is the difference, and how do you stop each one?",
+    "route": "/javascript/trivia/web-xss-vs-csrf",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "You take over a legacy frontend app: what do you do first?",
     "route": "/javascript/trivia/web-take-over-legacy-app",
     "access": "free"
@@ -3155,8 +3386,22 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "Accordion in Plain JavaScript: One Script for Every List",
+    "route": "/react/coding/react-vanilla-accordion",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "Article Translations Editor: Missing Languages, Progress and Validation",
     "route": "/react/coding/react-article-translations-editor",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Bar Chart in Plain JavaScript, Without a Library",
+    "route": "/react/coding/react-vanilla-bar-chart",
     "access": "free"
   },
   {
@@ -3171,6 +3416,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
     "route": "/react/coding/react-dashboard-with-filters",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Debug a Plain JavaScript List: Six Bug Reports",
+    "route": "/react/coding/react-vanilla-repair-a-list",
     "access": "free"
   },
   {
@@ -3211,6 +3463,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React Autosave List: Optimistic Updates over a Weak Connection",
+    "route": "/react/coding/react-save-every-change",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React Counter (Guarded Decrement)",
     "route": "/react/coding/react-counter",
     "access": "free"
@@ -3239,8 +3498,36 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React Match Pairs Game: Which Words Belong Together?",
+    "route": "/react/coding/react-match-pairs-game",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React N × N Grid: Give Out the Lowest Free Key",
     "route": "/react/coding/react-locker-grid",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Quiz App: Skip, Go Back and Practise the Wrong Ones",
+    "route": "/react/coding/react-quiz-app",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Registration Form: Validation on Blur, Dependent Fields and a Server Error",
+    "route": "/react/coding/react-signup-form-validation",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Side Menu with Practice Clocks: Time That Waits While a Page Is Closed",
+    "route": "/react/coding/react-side-menu-practice-clocks",
     "access": "free"
   },
   {
@@ -3260,6 +3547,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "React Stopwatch with Laps: Start, Pause, Reset and the Fastest Lap",
+    "route": "/react/coding/react-stopwatch-with-laps",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "React Tree View That Loads Its Branches on Demand",
+    "route": "/react/coding/react-tree-load-on-demand",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React: Log Out in Every Open Tab",
     "route": "/react/coding/react-logout-all-tabs",
     "access": "free"
@@ -3269,6 +3570,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Todo List (Component with Local State)",
     "route": "/react/coding/react-todo-list",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Two-Player Line Game in Plain JavaScript: Any Board Size",
+    "route": "/react/coding/react-vanilla-line-game",
     "access": "free"
   },
   {

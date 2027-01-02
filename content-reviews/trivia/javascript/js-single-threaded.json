@@ -1,0 +1,167 @@
+{
+  "contentId": "js-single-threaded",
+  "tech": "javascript",
+  "query": "is javascript single threaded interview question long task",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "web.dev: Optimize long tasks",
+      "url": "https://web.dev/articles/optimize-long-tasks",
+      "category": "canonical_docs",
+      "selectionReason": "The guide by the makers of Chrome on the second half of the question: why a long task holds up the page and how to split it. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The guide has a realistic function that saves settings, says what the visitor needs first and advises pauses by time. So realWorldUseCases stays a tie. In the excerpts it gives one time after the repair and recommends scheduler.yield. Our page measures the same second of work in eight versions, also the ones that do not help. It shows the price of scheduler.yield, which the excerpts do not mention: timers and network answers wait until the end, and the page draws few new pictures. It also answers the first half of the question, which the guide only touches.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Text first, all rows in a timer after the next picture",
+          "**Too many pauses cost time.**"
+        ],
+        "followUpConfusion": [
+          "Timers and network answers waited until the end",
+          "takes about a second, in Chrome later up to a minute"
+        ]
+      },
+      "theirStrengths": [
+        "Says which work the visitor needs first and puts the pause behind it.",
+        "Explains why scheduler.yield is better than setTimeout when scripts of others wait in the queue.",
+        "Has the versions of the browsers and a fallback."
+      ],
+      "theirGaps": [
+        "In the excerpts, no version without an effect is measured, for example an await on a finished promise.",
+        "The excerpts do not say what waits behind scheduler.yield.",
+        "The excerpts say nothing on what happens in a hidden tab."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A function that checks a form, shows a spinner, saves and sends analytics, with the pause after the visible part."
+        ],
+        "actionableExamples": [
+          "The function before and after the pause, with one time for the click after the repair, and a helper with a fallback."
+        ],
+        "followUpConfusion": [
+          "Says why isInputPending is not recommended any more and why a pause should depend on the time."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a sentence on order: first the work that the visitor sees, then a pause, then saving and analytics.",
+          "Open the guide once it can be reached, and compare its advice on 50 ms with our 20 ms."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: What is the event loop in JavaScript runtimes?",
+      "url": "https://www.greatfrontend.com/questions/quiz/what-is-event-loop-what-is-the-difference-between-call-stack-and-task-queue",
+      "category": "interview_prep",
+      "selectionReason": "The answer of this site that is closest to the question. It has no page of its own on the single thread in the results. Its texts on microtasks and on workers were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The answers explain the stack and both queues well, name the 50 ms and say clearly that microtasks give the browser no turn. So followUpConfusion stays a tie. In the excerpts, all of this is told and not shown on a page. Our page follows one button from the missing text to a repair, with a table of measured times. It also says which pause fits which kind of work, and what a visitor in another tab gets.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Work that the visitor is waiting for",
+          "**Parts or a worker?** Take parts when the work changes the page"
+        ],
+        "actionableExamples": [
+          "Runs of one version differed by up to 0.2 s.",
+          "With 500 pauses, that is two more seconds."
+        ]
+      },
+      "theirStrengths": [
+        "Short model answers that can be learned.",
+        "Says that only a new task lets the browser draw, not a microtask.",
+        "Goes on to the phases of Node.js."
+      ],
+      "theirGaps": [
+        "In what could be read, no page is measured.",
+        "The excerpts name three ways to split work, but not when each one fits.",
+        "The excerpts do not say what still moves on a frozen page."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Says that a heavy loop blocks clicks and drawing, and that the Performance panel shows it."
+        ],
+        "actionableExamples": [
+          "Short snippets with the order of the output. No page with its times could be seen."
+        ],
+        "followUpConfusion": [
+          "Corrects that await stops the page, that async means parallel, and that a chain of microtasks is harmless."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add the MessageChannel as an older way to get a new task without the 4 ms, if a reader asks for it."
+        ]
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Why JavaScript is a single-thread language that can be non-blocking",
+      "url": "https://www.geeksforgeeks.org/javascript/why-javascript-is-a-single-thread-language-that-can-be-non-blocking/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site on exactly this question. It was opened and read in full on 2026-12-31. The date on it is July 2025. The shorter page of the site on multithreading was read too.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page explains the call stack, the callback queue and the event loop with one timer, then lists callbacks, promises and async functions. It says that async functions keep the main thread free. That is true for waiting, but the page does not say that a calculation in such a function still blocks. Microtasks, drawing, long tasks and workers do not appear. Our page covers these points on one button and shows the times.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Work that nobody is waiting for",
+          "So a spinner can turn smoothly on a page that answers nothing."
+        ],
+        "actionableExamples": [
+          "The limit is a time, not a number of rows.",
+          "the loop itself went on for up to two seconds"
+        ],
+        "followUpConfusion": [
+          "It starts at once, on the same thread.",
+          "The text may show first, but the freeze still comes."
+        ]
+      },
+      "theirStrengths": [
+        "Answers the question in the first sentence.",
+        "Follows one timer step by step through stack and queue.",
+        "Shows fetch with then and with await side by side."
+      ],
+      "theirGaps": [
+        "Does not say why the page freezes during a calculation.",
+        "Does not name microtasks, although promises are explained.",
+        "Does not mention long tasks, pauses or workers."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names files, API calls and user input in general. No page with a problem is described."
+        ],
+        "actionableExamples": [
+          "One timer of two seconds between two log lines, and a fetch from a public test API."
+        ],
+        "followUpConfusion": [
+          "Says that async code does not block. The question what happens with a long loop is not asked."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

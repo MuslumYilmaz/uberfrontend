@@ -1,0 +1,109 @@
+{
+  "questionId": "react-vanilla-bar-chart",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const MOST_LINES = 6;\n\n/** Draws a list into the figure. The page calls it at the start and again for each other list. */\nexport function drawChart(figure, { title, records }) {\n  const drawing = figure.querySelector('.drawing');\n  const plot = figure.querySelector('.plot');\n  drawing.setAttribute('role', 'img');\n  drawing.setAttribute('aria-label', title);\n\n  const scale = fitScale(records.map(({ value }) => value));\n  const width = 100 / records.length; // of a column, in percent of the plot\n  const places = records.map(({ name, value }, index) => ({ name, value, left: index * width, width }));\n\n  part(plot, 'lines').replaceChildren(...makeLines(scale));\n  drawBars(part(plot, 'bars'), places, scale);\n  drawValues(part(plot, 'values'), places, scale);\n  fillNames(part(drawing, 'names'), records);\n}\n\n/** Finds the lowest and the highest line, and the step from one line to the next. */\nexport function fitScale(values) {\n  const counted = values.filter((value) => value !== null);\n  const smallest = Math.min(0, ...counted);\n  const largest = Math.max(0, ...counted);\n  if (smallest === largest) return { lowest: 0, highest: 1, step: 1 };\n\n  for (let size = 1; ; size *= 10) {\n    for (const step of [size, 2 * size, 5 * size]) {\n      const lowest = Math.floor(smallest / step) * step;\n      const highest = Math.ceil(largest / step) * step;\n      if ((highest - lowest) / step + 1 <= MOST_LINES) return { lowest, highest, step };\n    }\n  }\n}\n\n/** How far a number is from the top of the plot, in percent of its height. */\nfunction fromTop(number, { lowest, highest }) {\n  return ((highest - number) / (highest - lowest)) * 100;\n}\n\n/** The lines and their numbers. `App.css` has their places from left to right. */\nfunction makeLines(scale) {\n  const elements = [];\n  for (let number = scale.lowest; number <= scale.highest; number += scale.step) {\n    const top = `${fromTop(number, scale)}%`;\n    const line = make('div', number === 0 ? 'line zero-line' : 'line', '', { line: number });\n    line.style.top = top;\n    const label = make('span', 'line-number', number, { scale: number });\n    label.style.top = top;\n    elements.push(line, label);\n  }\n  return elements;\n}\n\nfunction drawBars(layer, places, scale) {\n  const counted = places.filter(({ value }) => value !== null);\n  for (const [bar, { value, left, width }] of keepElements(layer, 'bar', counted)) {\n    const top = fromTop(Math.max(value, 0), scale);\n    const bottom = fromTop(Math.min(value, 0), scale);\n    bar.classList.toggle('below', value < 0);\n    place(bar, {\n      left: `${left + width / 4}%`,\n      width: `${width / 2}%`,\n      top: `${top}%`,\n      height: `${bottom - top}%`,\n    });\n  }\n}\n\n/** A value stands above its bar, and below it when it is negative. */\nfunction drawValues(layer, places, scale) {\n  for (const [text, { value, left, width }] of keepElements(layer, 'value', places)) {\n    text.textContent = value ?? '?';\n    place(text, {\n      left: `${left}%`,\n      width: `${width}%`,\n      top: `${fromTop(value ?? 0, scale)}%`,\n      transform: value < 0 ? 'none' : 'translateY(-100%)',\n    });\n  }\n}\n\n/** Gives every place its element. The ones that are there stay, and the ones that nobody needs any more go away. */\nfunction keepElements(layer, kind, places) {\n  const old = new Map(Array.from(layer.children, (element) => [element.dataset[kind], element]));\n  const pairs = places.map((one) => {\n    const element = old.get(one.name) ?? layer.appendChild(make('div', kind, '', { [kind]: one.name }));\n    old.delete(one.name);\n    return [element, one];\n  });\n  for (const element of old.values()) element.remove();\n  return pairs;\n}\n\n/** One grid column for each name. The names are turned, so a long one only makes the row higher. */\nexport function fillNames(layer, records) {\n  Object.assign(layer.style, {\n    display: 'grid',\n    gridTemplateColumns: `repeat(${records.length}, minmax(0, 1fr))`,\n    justifyItems: 'center',\n    marginTop: '24px', // room for the value of a bar that reaches the lowest line\n  });\n  layer.replaceChildren(\n    ...records.map(({ name }) => {\n      const text = make('span', 'name', name, { name });\n      text.style.writingMode = 'vertical-rl';\n      return text;\n    }),\n  );\n}\n\n/** A part of the drawing. The first drawing makes it, and the next ones find it again. */\nexport function part(parent, className) {\n  return parent.querySelector(`.${className}`) ?? parent.appendChild(make('div', className));\n}\n\nfunction make(tag, className, text = '', data = {}) {\n  const element = document.createElement(tag);\n  element.className = className;\n  element.textContent = text;\n  Object.assign(element.dataset, data);\n  return element;\n}\n\nfunction place(element, styles) {\n  Object.assign(element.style, { position: 'absolute', ...styles });\n}\n",
+      "nodes": [
+        {
+          "id": "n1-state-in-the-page",
+          "title": "The page is the memory",
+          "anchor": {
+            "lineStart": 85,
+            "lineEnd": 85,
+            "snippet": "const old = new Map(Array.from(layer.children, (element) => [element.dataset[kind], element]));"
+          },
+          "why": "Bars and values have to stay when their place is in the new list. This line finds them again in the page, so the function needs no variable outside. Two charts on one page cannot mix up their bars.",
+          "alternative": "A `WeakMap` outside of the function, with the figure as the key and its bars as the value.",
+          "tradeoff": "Nothing has to be looked up in the page then. But there are two memories, the page and the map, and they can disagree when other code changes the page."
+        },
+        {
+          "id": "n2-zero-counts",
+          "title": "0 is always one of the numbers",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 24,
+            "snippet": "const smallest = Math.min(0, ...counted);\n  const largest = Math.max(0, ...counted);"
+          },
+          "why": "A bar starts at the line for 0, so this line has to be on the scale. The extra 0 takes care of it. It also gives an empty list a smallest and a largest number.",
+          "alternative": "Let the scale start near the smallest value, for example at 40 when all values are between 41 and 47.",
+          "tradeoff": "Small differences are easier to see. But people compare the lengths of bars, and a bar twice as long would no longer mean twice as many. For a line chart it can be the right choice."
+        },
+        {
+          "id": "n3-try-the-steps",
+          "title": "Try the steps from small to large",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 32,
+            "snippet": "for (const step of [size, 2 * size, 5 * size]) {\n      const lowest = Math.floor(smallest / step) * step;\n      const highest = Math.ceil(largest / step) * step;\n      if ((highest - lowest) / step + 1 <= MOST_LINES) return { lowest, highest, step };\n    }"
+          },
+          "why": "The rule on the page is \"the smallest step that needs at most six lines\", and the loop says exactly this. The lines are counted after the ends are rounded, so no special case is left.",
+          "alternative": "Divide the range by five, take the power of ten with `Math.log10`, and round up to 1, 2, 5 or 10.",
+          "tradeoff": "There is no loop. But rounding the two ends can add a line, and then the step is too small after all. You have to check it once more."
+        },
+        {
+          "id": "n4-percent",
+          "title": "Percent, and not pixels",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 12,
+            "snippet": "const width = 100 / records.length; // of a column, in percent of the plot\n  const places = records.map(({ name, value }, index) => ({ name, value, left: index * width, width }));"
+          },
+          "why": "The place and the width of a column are shares of the plot. The browser works out the pixels, and it does so again when the page gets narrower. The heights are in percent too, but pixels would do there: the plot is always 240 px high.",
+          "alternative": "Measure the plot with `clientWidth`, and work in pixels.",
+          "tradeoff": "You can round to whole pixels then, and draw on a `canvas`. But the code has to hear about every new size, for example from a `ResizeObserver`, and draw again."
+        },
+        {
+          "id": "n5-null",
+          "title": "null is not 0",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "const counted = places.filter(({ value }) => value !== null);"
+          },
+          "why": "This line asks for exactly one thing. A 0 goes on and gets its flat bar. A place without a number is not in this list, so its old bar goes away. It keeps its column, because the columns were worked out before.",
+          "alternative": "Remove the records without a number from the list at the start.",
+          "tradeoff": "No other line has to think about `null`. But then the places also lose their columns and their names, and nobody sees that a number is missing."
+        },
+        {
+          "id": "n6-two-ends",
+          "title": "The two ends of a bar",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 59,
+            "snippet": "const top = fromTop(Math.max(value, 0), scale);\n    const bottom = fromTop(Math.min(value, 0), scale);"
+          },
+          "why": "A bar lies between 0 and its value. The larger of the two is the upper end, the smaller one is the lower end, and the height is the difference. It is never negative.",
+          "alternative": "One box for the numbers above 0, and another one for the numbers below. The bars stand at the bottom of the first box and hang from the top of the second.",
+          "tradeoff": "The CSS becomes easy, with one `height` for each bar. But a bar that changes from 5 to -3 has to go into the other box, so it cannot stay where it is and move."
+        },
+        {
+          "id": "n7-names",
+          "title": "Turn every name",
+          "anchor": {
+            "lineStart": 106,
+            "lineEnd": 106,
+            "snippet": "text.style.writingMode = 'vertical-rl';"
+          },
+          "why": "A turned name is as wide as one line of text, whatever its length is. It fits into a column of 27 px. The browser counts the turned text in the layout, so the row gets as high as the longest name.",
+          "alternative": "`transform: rotate(90deg)` for the text.",
+          "tradeoff": "It is the better known way, and every angle is possible. But a transform does not change the layout. The browser still keeps a wide and low box for the name, and the text lies on the table."
+        },
+        {
+          "id": "n8-one-picture",
+          "title": "One picture and one table",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 8,
+            "snippet": "drawing.setAttribute('role', 'img');\n  drawing.setAttribute('aria-label', title);"
+          },
+          "why": "The texts of a drawing only make sense together with their places. A screen reader reads them without the places. So it gets the title of the picture, and the table has the numbers.",
+          "alternative": "Put all numbers into the `aria-label`.",
+          "tradeoff": "It needs no table. But a label is read from the beginning to the end, and nobody can go to one place in it. For eight places, this is a long sentence."
+        }
+      ]
+    }
+  }
+}

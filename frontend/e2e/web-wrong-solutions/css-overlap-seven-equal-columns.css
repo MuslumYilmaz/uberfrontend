@@ -1,0 +1,33 @@
+/* Wrong: The last card starts in the last of seven equal columns and sticks out of the row. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #22303c; background: #e9eeec; }
+main { padding: 24px 16px; }
+h1, .below { max-width: 740px; margin: 0 auto; }
+h1 { margin-bottom: 24px; font-size: 28px; line-height: 36px; }
+.below { margin-top: 32px; }
+.below a { color: #1d5a8a; }
+.cards { max-width: 740px; margin: 0 auto; padding: 0; list-style: none; }
+.card-link { position: relative; display: block; width: 140px; height: 200px; padding: 8px; color: #22303c; text-decoration: none; background: #ffffff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.35); }
+.tilted { transform: rotate(-4deg); }
+.picture { position: relative; display: block; height: 112px; }
+.picture::after { content: ''; position: absolute; inset: auto 0 0; height: 24px; background: #26343b; }
+.dawn { background: linear-gradient(#f3a683, #fbe3c0); }
+.noon { background: linear-gradient(#4b9fd8, #c9e8f7); }
+.fog { background: linear-gradient(#aebbc0, #e6ebea); }
+.storm { background: linear-gradient(#3a4657, #8796a3); }
+.sunset { background: linear-gradient(#7c3f6b, #f2803f); }
+.dusk { background: linear-gradient(#2e3a6e, #b88bb0); }
+.night { background: linear-gradient(#0b1030, #2c3a69); }
+.name { display: block; margin-top: 8px; font-weight: 700; line-height: 20px; }
+.caption { display: block; font-size: 12px; line-height: 16px; }
+.badge { position: absolute; top: 14px; right: 8px; z-index: 1; width: 44px; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; color: #ffffff; background: #b3261e; }
+
+/* Own rules. */
+.cards { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.card { width: 140px; }
+.card { isolation: isolate; }
+.card:hover, .card:has(:focus-visible) { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: scale 0.2s; }
+  .card:hover, .card:has(:focus-visible) { scale: 1.1; }
+}

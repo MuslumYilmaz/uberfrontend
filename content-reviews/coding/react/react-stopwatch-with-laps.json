@@ -1,0 +1,59 @@
+{
+  "id": "react-stopwatch-with-laps",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "bf3e4dbef308c390a05a459db4e342b5360c128a9573be2627f7fdb4f62112d9",
+  "pageHash": "1de9ea41d965bd9d65dca5cdfc902378df941d5033cfc0ac60af78779f97000c",
+  "checksHash": "a25c465cbb2a5f39199ff65998dfc8d7382d369e4f269d3190f2a42fea5f636c",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 10,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 12,
+      "passedAllChecks": 7
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "No right solution failed. One version was reported as failed because its file asked for a component that was not in the workspace; the second solution, with a store, passed all nine checks in a run of its own. The runner cannot count animation frames, and it counts only timers that begin after the check has started; the page tells the reader about the frames. Two mistakes stay open: a status line that is hidden only while the time runs, and a tick of 104 ms in place of 100. The checks look at the line before the start, in a pause and after Reset, and slower ticks fail.",
+    "B4": "No right solution failed. One version was reported as failed because its file asked for a component that was not in the workspace; the second solution, with a store, passed all nine checks in a run of its own. The runner cannot count animation frames, and it counts only timers that begin after the check has started; the page tells the reader about the frames. Two mistakes stay open: a status line that is hidden only while the time runs, and a tick of 104 ms in place of 100. The checks look at the line before the start, in a pause and after Reset, and slower ticks fail.",
+    "C2": "No right solution failed. One version was reported as failed because its file asked for a component that was not in the workspace; the second solution, with a store, passed all nine checks in a run of its own. The runner cannot count animation frames, and it counts only timers that begin after the check has started; the page tells the reader about the frames. Two mistakes stay open: a status line that is hidden only while the time runs, and a tick of 104 ms in place of 100. The checks look at the line before the start, in a pause and after Reset, and slower ticks fail.",
+    "C4": "No right solution failed. One version was reported as failed because its file asked for a component that was not in the workspace; the second solution, with a store, passed all nine checks in a run of its own. The runner cannot count animation frames, and it counts only timers that begin after the check has started; the page tells the reader about the frames. Two mistakes stay open: a status line that is hidden only while the time runs, and a tick of 104 ms in place of 100. The checks look at the line before the start, in a pause and after Reset, and slower ticks fail.",
+    "A3": "No right solution failed. One version was reported as failed because its file asked for a component that was not in the workspace; the second solution, with a store, passed all nine checks in a run of its own. The runner cannot count animation frames, and it counts only timers that begin after the check has started; the page tells the reader about the frames. Two mistakes stay open: a status line that is hidden only while the time runs, and a tick of 104 ms in place of 100. The checks look at the line before the start, in a pause and after Reset, and slower ticks fail."
+  }
+}

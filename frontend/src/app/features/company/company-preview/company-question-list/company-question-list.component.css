@@ -222,6 +222,11 @@
   color: var(--uf-text-secondary);
 }
 
+/* An open row can hold a whole answer: its paragraphs and lists keep their line breaks. */
+.cq-row__statement {
+  white-space: pre-line;
+}
+
 .cq-row__note {
   font-size: 14px;
 }
@@ -362,6 +367,16 @@
 
 .cq-guide__miss {
   color: var(--uf-text-secondary);
+}
+
+/* A long piece of code breaks inside the guide, and does not make the row wider than a phone. */
+.cq-row__body,
+.cq-guide,
+.cq-guide__part,
+.cq-guide__box,
+.cq-guide__outline--locked,
+.cq-guide ul {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* What it measures and what to clarify sit side by side in two quiet boxes. */

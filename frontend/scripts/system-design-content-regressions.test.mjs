@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 import { repoRoot } from './content-paths.mjs';
 
 const root = path.join(repoRoot, 'cdn', 'questions', 'system-design');
@@ -100,6 +101,12 @@ const pilotExpectations = {
   'shopping-cart-page-and-widget': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'admin-user-management-console': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'help-center-publishing': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
+  'team-task-board': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'zoomable-map-in-the-browser': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'link-shortener-front-to-back': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'shared-text-editor': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'search-and-filters-large-table': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'online-spreadsheet': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
 };
 
 for (const [id, expected] of Object.entries(pilotExpectations)) {
@@ -1216,6 +1223,629 @@ assert.match(helpCenterContractCode, /type StoredEntry = \{ key: string; publish
 assert.match(helpCenterContractCode, /publish\(articleId: number, lang: Lang, version: number, replaces: number \| null\)/);
 // The browser asks on every visit; only the edge, which can be purged by tag, may keep a page.
 assert.match(helpCenter, /[^-]Cache-Control: no-cache\\nCDN-Cache-Control: max-age=300, stale-if-error=86400\\nCache-Tag: en-1042/);
+
+const spreadsheet = bundleText('online-spreadsheet');
+const spreadsheetContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('online-spreadsheet', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(spreadsheet, /never an address such as H214/i, 'Cells must be stored by row id and column id');
+assert.match(spreadsheet, /ids in place of addresses/i, 'A formula must not leave the browser with addresses');
+assert.match(spreadsheet, /confirmed cells change through the stream alone, in number order/i, 'A reply must not change the confirmed cells');
+assert.match(spreadsheet, /leaves once the confirmed cells have reached its number/i, 'A waiting edit must not cover a cell for ever');
+assert.match(spreadsheet, /so the 60 lands in rye bread/i, 'An inserted row must not move an edit to another product');
+assert.match(spreadsheet, /it leaves the queue and is not sent again/i, 'A lost reply must not repeat an operation');
+assert.match(spreadsheet, /A known id gets its old answer before any other check/i, 'A repeated order must stay accepted after the close');
+assert.match(spreadsheet, /every waiting edit, also a repeated one, goes out as \\"refuse if changed\\"/, 'An edit that has waited must not win without a question');
+assert.match(spreadsheet, /Undo, deleting a row and edits that have waited go out with refuse/i, 'Undo and delete must not take away an unknown value');
+assert.match(spreadsheet, /This becomes 8806, and Selin is told/i, 'Nobody may lose a value without a message');
+assert.match(spreadsheet, /its two ends decide which cells belong to it/i, 'A sum must not find itself through its own column');
+assert.match(spreadsheet, /every new product lies between the ends/i, 'A product at the edge must be in the sums');
+assert.match(spreadsheet, /Two valid edits can close a circle/i, 'A circle is a result in the cells, not a refusal');
+assert.match(spreadsheet, /The active cell stays in the page when it scrolls out of view/i, 'A window of cells must not lose the focus');
+for (const contract of [
+  'CellRef',
+  'Formula',
+  'Value',
+  'StoredCell',
+  'Change',
+  'Operation',
+  'Sheet',
+  'AcceptedOperation',
+  'Reply',
+  'StreamMessage',
+  'SheetService',
+]) {
+  assert.match(
+    spreadsheetContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Online spreadsheet must define ${contract}`,
+  );
+}
+// The browser sends what was typed. Its operation has no value, no author and no number.
+const spreadsheetOperation = spreadsheetContractCode.match(/interface Operation \{[\s\S]*?\n\}/)[0];
+assert.doesNotMatch(spreadsheetOperation, /\b(?:value|by|revision)\b/, 'An operation must not carry a value, an author or a number');
+assert.match(spreadsheetOperation, /seen: number;/);
+assert.match(spreadsheetOperation, /ifChanged: 'overwrite' \| 'refuse';/);
+// Rows are named by id: a new row says which row it follows, not at which position it stands.
+assert.match(spreadsheetContractCode, /kind: 'insert-row'; row: string; after: string/);
+// The counts of the page follow from the sheet it describes: 40 shops, 1,200 products, 150 orders for each shop.
+const spreadsheetFormulas = 1200 * 2 + 42;
+const spreadsheetCells = 42 + 44 + 1200 * 4 + 40 * 150;
+for (const count of [spreadsheetFormulas, spreadsheetCells, 1203, 1203 * 44]) {
+  assert.ok(spreadsheet.includes(count.toLocaleString('en-US')), `Online spreadsheet must print ${count.toLocaleString('en-US')}`);
+}
+
+const tableFilters = bundleText('search-and-filters-large-table');
+const tableFiltersContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('search-and-filters-large-table', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(tableFilters, /filter rows itself only when all of them are here/i, 'The browser must not filter a part of the rows');
+assert.match(tableFilters, /the row alone can decide. A row names its shelf, but not the room above it/i, 'The browser must not filter by the tree of places');
+assert.match(tableFilters, /only if it was asked for this query and for the cursor that is next there/i, 'A part must not join another list, and not twice');
+assert.match(tableFilters, /after A, B and A again, even if list A was dropped and built anew/i, 'A late part of the first A must follow the same rule');
+assert.match(tableFilters, /The lists of the last five history entries stay, for five minutes after she leaves them/i, 'Five changes in one visit must not push out the list that Back needs');
+assert.doesNotMatch(tableFilters, /last five lists/i, 'Lists are kept for history entries, not for queries');
+assert.match(tableFilters, /a click takes the waiting letters along, and Back drops them/i, 'A pause that is still waiting must not undo a click or Back');
+assert.match(tableFilters, /stay, gray and inactive/i, 'Old rows must be marked, and not by a color alone');
+assert.match(tableFilters, /the status line says \\"Searching\\" in place of 414/i, 'A screen reader must hear that the rows are old');
+assert.match(tableFilters, /Removes the gray rows: they are not the result of B/i, 'Old rows must not stay after a failed request');
+assert.match(tableFilters, /the maker filter itself is left out/i, 'The counts of a filter must leave out that filter');
+assert.match(tableFilters, /the old numbers disappear until the new ones are here/i, 'An old count must not stand beside an option');
+assert.match(tableFilters, /A reply for other letters is thrown away/i, 'Late options must not stand under other letters');
+assert.match(tableFilters, /exact ones first/i, 'A short name must be found among thousands of longer ones');
+assert.match(tableFilters, /Only now the page asks for the total without each condition/i, 'The way out of an empty result must cost nothing before');
+assert.match(tableFilters, /Merged: puts the new id in. Deleted: keeps the condition, or the result would grow unnoticed/i, 'A merged id finds nothing, and a lost option must not widen the result');
+assert.match(tableFilters, /The first change adds it, later ones replace it/i, 'Back must take back a visit, not a letter');
+assert.match(tableFilters, /Enter chooses an option or takes it back, and the list stays open/i, 'Several choices need an open list');
+for (const contract of [
+  'OptionField',
+  'Condition',
+  'Query',
+  'Count',
+  'ObjectRow',
+  'RowList',
+  'PageState',
+  'Option',
+  'OptionsRequest',
+  'NameReply',
+  'ObjectService',
+]) {
+  assert.match(
+    tableFiltersContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Table filters must define ${contract}`,
+  );
+}
+// A condition names options by id or by a rule; it carries no names that can change.
+const tableFiltersCondition = tableFiltersContractCode.match(/type Condition =[\s\S]*?;\n\n/)[0];
+assert.match(tableFiltersCondition, /ids: string\[\];/);
+assert.match(tableFiltersCondition, /rules: \{ letters: string; except: string\[\] \}\[\];/);
+assert.doesNotMatch(tableFiltersCondition, /\bname\b/, 'A condition must not carry a name');
+// A list knows where it goes on and whether it is complete.
+assert.match(tableFiltersContractCode, /next: 'start' \| Cursor \| 'end';/);
+assert.match(tableFiltersContractCode, /Cursor = `c_\$\{string\}`; \/\/ names the last row, not a count/);
+// The page knows whose rows are on the screen, and one running request cannot be taken for another.
+assert.match(tableFiltersContractCode, /shown: RowList;/);
+assert.match(tableFiltersContractCode, /request: AbortController \| 'failed' \| null;/);
+assert.match(tableFiltersContractCode, /leftAt: number \| null;/);
+// The numbers of the page follow from its assumptions.
+const tableFiltersWeakLine = (bytes) => bytes / 3 * 8 / 1_000_000;
+assert.equal(Math.round(0.5 + tableFiltersWeakLine(190_000 * 70)), 36);
+assert.equal(Math.round(tableFiltersWeakLine(640_000 * 250) / 60), 7);
+assert.equal((0.5 + tableFiltersWeakLine(100 * 250)).toFixed(1), '0.6');
+assert.equal(640_000 * 250 / 1_000_000, 160);
+assert.equal(60 * 2 / 10, 12);
+assert.equal(704 / 44 + 2 * 8, 32);
+for (const count of ['36 seconds', '13.3 MB', '7 minutes', '160 MB', '0.6 seconds', '12 requests a second', '32 rows']) {
+  assert.ok(tableFilters.includes(count), `Table filters must print ${count}`);
+}
+// The locked page shows these texts to everybody, so they name the topics and not the rules.
+const tableFiltersMeta = read('search-and-filters-large-table', 'meta');
+const tableFiltersEntry = index.find((item) => item.id === 'search-and-filters-large-table');
+assert.doesNotMatch(
+  JSON.stringify([
+    tableFiltersMeta.description,
+    tableFiltersMeta.seo,
+    tableFiltersMeta.premiumPreview,
+    tableFiltersMeta.practice.candidatePrompt,
+    tableFiltersMeta.practice.constraints,
+    tableFiltersEntry.discovery,
+  ]),
+  /\b(?:cursor|abort\w*|gray|memory|hash|left out|leaves? out|first 50|two letters|exceptions?|one query)\b/i,
+  'Public table filter texts must not give away the locked rules',
+);
+
+const taskBoard = bundleText('team-task-board');
+const taskBoardCode = ['data', 'interfaces']
+  .flatMap((section) => read('team-task-board', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(taskBoard, /Now two people change the same list\. So the order goes from the column to the card/i, 'The second person must be the reason for positions');
+assert.match(taskBoard, /The store never puts back an old copy of the board/i, 'A refused move must not undo the work of others');
+assert.match(taskBoard, /A move stops waiting when the change in its reply is on the board, or when an event brings its id/i, 'A card must not jump back between the reply and the stream');
+assert.match(taskBoard, /The move waits until its change is on the board/i, 'The steps must name the same end of the waiting');
+assert.doesNotMatch(taskBoard, /waits until the service has answered/i, 'An answer alone does not end the waiting');
+assert.match(taskBoard, /A refused move leaves in the same way\. The card's next move is still checked; a message comes only if its last one is refused/i, 'A finished card must not land back in its old column because an earlier move was refused');
+assert.doesNotMatch(taskBoard, /refused move leaves at once/i, 'A refusal can be faster than the change that caused it');
+assert.match(taskBoard, /Moves go out one at a time, in the order of the drops/i, 'Two moves of one card must not overtake each other');
+assert.match(taskBoard, /the page sends its waiting moves first: the new board has no archived cards to mark a place/i, 'A new board has no archived card that marks a place');
+assert.match(taskBoard, /If a number is missing, the page asks again from its last one/i, 'A lost change must not stay unnoticed');
+assert.match(taskBoard, /An older part never replaces a card on the page, and a new load cancels it/i, 'A late part must not bring back an old card');
+assert.match(taskBoard, /Open columns count what cardsOf returns/i, 'A heading must not count a waiting card twice');
+assert.match(taskBoard, /A card that is already in the column needs no stand/i, 'The order inside a full column can change');
+assert.match(taskBoard, /in this order: the cloak is not archived, it has not changed column since 3117, Nora may use Fitting, and a stand is free/i, 'The first reason decides the message');
+assert.match(taskBoard, /numbers the column anew, archived cards too/i, 'An archived card with an old number would mark a wrong place');
+assert.match(taskBoard, /keeps each answer for 30 days under the id of the request\. A repeated id gets its old answer, also a refusal, before any other check\. After that, the page asks before it sends/i, 'A request sent twice must count once');
+assert.match(taskBoard, /Two waiting moves of a card share seen; when the first is taken, the second gets its change/i, 'A second drop must not hide what a colleague did before it');
+assert.match(taskBoard, /the middle in a gap, archived cards included/i, 'A new card must not get the position of an archived one');
+assert.match(taskBoard, /Emil archives the card that Nora moves/i, 'An archived card must not take a move');
+assert.match(taskBoard, /the boots keep their column and their position, 2000/i, 'An archived card must still mark a place');
+assert.match(taskBoard, /While somebody holds a card or has its menu open, new events wait/i, 'Cards must not slide away under the finger');
+assert.match(taskBoard, /Only the service sets positions/i, 'Two pages must not choose the same position');
+// One rule for two moves of the same card: in the table, in the type, in the choices and in the drawing.
+assert.match(taskBoard, /Refuses Nora's move: the card has changed column since seen, even if it is back/i, 'An old move must not pull a card away from a colleague');
+assert.match(taskBoard, /Both move it to Fitting","Takes both: already there/, 'Two people with the same wish need no question');
+assert.match(taskBoard, /Inside a column, and when both choose the same one, yes\. Otherwise the second person is asked/i, 'The choices must name the same rule');
+assert.match(taskBoardCode, /seen: number; \/\/ the last change on the page at the drop/, 'The type must name the same rule');
+assert.match(taskBoardCode, /load\(board: string\)[^\n]*no archived cards/, 'A loaded board must say that it has no archived cards');
+assert.match(fs.readFileSync(path.join(root, 'team-task-board', 'task-board-move-flow.svg'), 'utf8'), /Not archived\?[\s\S]*Column unchanged\?[\s\S]*May Nora do this\?[\s\S]*Is a stand free\?/, 'The drawing must show the same checks in the same order');
+assert.match(taskBoard, /The page warns, the service decides/i, 'The limit of a column must not depend on a page');
+assert.match(taskBoard, /directly above the visible card below it, and the gap says: 2 hidden/i, 'A drop between filtered cards must have one meaning');
+assert.match(taskBoard, /The Move button opens a menu of columns and, outside Done, places/i, 'A board must work without dragging');
+assert.match(taskBoard, /If the Move button had the focus, it keeps it, also after a refusal/i, 'The focus must not get lost with a moved card');
+assert.match(taskBoard, /IndexedDB keeps the board, the waiting moves and unsaved text/i, 'A closed page must not lose a move');
+assert.doesNotMatch(taskBoard, /\b(?:jira|trello|tickets?|sprints?|backlog)\b/i, 'The board stands in a workshop, not in a software team');
+for (const contract of [
+  'Column',
+  'Card',
+  'Move',
+  'BoardState',
+  'BoardEvent',
+  'MoveReply',
+  'TextReply',
+  'StreamMessage',
+  'BoardService',
+]) {
+  assert.match(
+    taskBoardCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Task board must define ${contract}`,
+  );
+}
+// A refusal names the change it was based on, and an event the move behind it.
+assert.match(taskBoardCode, /type MoveReply = \{ change: number \} & \( \/\/ moved: the new one; refused: the last one/, 'The reply to a taken move must name the new change');
+assert.match(taskBoardCode, /interface BoardEvent \{[^}]*\bid: string;/, 'An event must name the move behind it');
+// A move carries no position and no list.
+const taskBoardMove = taskBoardCode.match(/interface Move \{[\s\S]*?\n\}/)[0];
+assert.match(taskBoardMove, /before: string \| null;/);
+assert.doesNotMatch(taskBoardMove, /position|\[\]/, 'A move must name a card, not a position or a list');
+assert.match(taskBoardMove, /null: the end, in Done the top/);
+// A rule about new cards needs a way to make them. The page leaves it out and says so.
+assert.match(taskBoard, /Left out: [^.]*creating or renaming cards and columns/i);
+assert.match(taskBoard, /with the clock; archive is off/i, 'Only moves and texts can wait');
+assert.doesNotMatch(taskBoard, /new cards/i, 'The contract has no request for a new card');
+// The function on the page runs the story of the page.
+const { default: taskBoardTs } = await import('typescript');
+const taskBoardJs = taskBoardTs.transpileModule(`${taskBoardCode}\nexport { cardsOf };`, {
+  compilerOptions: { target: taskBoardTs.ScriptTarget.ES2022, module: taskBoardTs.ModuleKind.ES2022 },
+}).outputText;
+const { cardsOf: taskBoardCardsOf } = await import(`data:text/javascript,${encodeURIComponent(taskBoardJs)}`);
+const taskBoardCard = (id, column, position, archived = false) => [id, { id, title: id, person: '', column, position, archived }];
+const taskBoardState = (bootsArchived, waiting) => ({
+  change: 3117,
+  columns: [],
+  cards: new Map([
+    taskBoardCard('veil', 'fitting', 3000),
+    taskBoardCard('masks', 'fitting', 1000),
+    taskBoardCard('boots', 'fitting', 2000, bootsArchived),
+    taskBoardCard('cloak', 'sewing', 1000),
+    taskBoardCard('wig', 'done', 2950),
+    taskBoardCard('fan', 'done', 2960),
+    taskBoardCard('crown', 'done', 3100),
+  ]),
+  doneFrom: 2960,
+  doneTotal: 400,
+  waiting,
+});
+const taskBoardShown = (state, id) => taskBoardCardsOf(state, { id, title: id, byHand: id !== 'done', limit: null, mayDrop: true }).map((card) => card.id);
+const taskBoardDrop = { id: 'm1', card: 'cloak', to: 'fitting', before: 'boots', seen: 3117, dropped: new Date(0), reply: null };
+assert.deepEqual(taskBoardShown(taskBoardState(false, [taskBoardDrop]), 'fitting'), ['masks', 'cloak', 'boots', 'veil']);
+assert.deepEqual(taskBoardShown(taskBoardState(false, [taskBoardDrop]), 'sewing'), []);
+assert.deepEqual(taskBoardShown(taskBoardState(true, [taskBoardDrop]), 'fitting'), ['masks', 'cloak', 'veil'], 'The archived boots must still mark the place');
+assert.deepEqual(taskBoardShown(taskBoardState(false, [{ ...taskBoardDrop, before: null }]), 'fitting'), ['masks', 'boots', 'veil', 'cloak']);
+assert.deepEqual(taskBoardShown(taskBoardState(false, [taskBoardDrop, { ...taskBoardDrop, id: 'm2', to: 'done', before: null }]), 'fitting'), ['masks', 'boots', 'veil']);
+assert.deepEqual(taskBoardShown(taskBoardState(false, [{ ...taskBoardDrop, to: 'done', before: null }]), 'done'), ['cloak', 'crown', 'fan'], 'Done has the newest card on top and no card from a part that is not loaded');
+// The numbers of the page follow from its assumptions.
+assert.equal((60 + 20) * 300, 24_000);
+assert.equal(((460 * 2_300) / 1_000_000).toFixed(2), '1.06');
+assert.equal((25 * 12) / 60, 5);
+assert.equal(80 / 5, 16);
+let taskBoardGap = [1000, 2000];
+const taskBoardPositions = Array.from({ length: 10 }, () => {
+  const middle = (taskBoardGap[0] + taskBoardGap[1]) / 2;
+  taskBoardGap = [middle, 2000];
+  return middle;
+});
+assert.deepEqual(taskBoardPositions.slice(0, 2), [1500, 1750]);
+assert.equal(taskBoardPositions[9].toFixed(2), '1999.02');
+assert.equal((2000 - taskBoardPositions[8]).toFixed(1), '2.0');
+assert.equal((2000 - taskBoardPositions[9]).toFixed(2), '0.98');
+for (const count of ['24 kB to start', '1.06 MB', '5 changes a minute', 'about 16 busy minutes', '1999.02', '0.98']) {
+  assert.ok(taskBoard.includes(count), `Task board must print ${count}`);
+}
+
+const parkMap = bundleText('zoomable-map-in-the-browser');
+const parkMapContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('zoomable-map-in-the-browser', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(parkMap, /on this line only two run/i, 'The limit of running requests is the rule that saves the line');
+assert.match(
+  parkMap,
+  /stops only requests above zoom 9 that have no byte yet: those whose land has left the screen, or whose level is now too fine/i,
+  'A stop must also work while zooming out, and must not throw away bytes that are here',
+);
+assert.match(parkMap, /counts only if its request is still noted for the tile/i, 'A late error of a stopped request must not touch the next one');
+assert.match(parkMap, /stays noted until the tile is unpacked/i, 'A tile that is being unpacked must not be asked for again');
+assert.match(parkMap, /Once they are here, every gap in the park has a stand-in/i, 'Say when and where the map is never blank');
+assert.match(parkMap, /seconds without a map on the first visit/i, 'The first visit has no stand-in');
+assert.match(parkMap, /The page itself names the edition, so no tile waits for another call/i, 'The first tile must not wait for the list of closed paths');
+assert.match(parkMap, /The next frame draws it once, however many events came/i, 'Events must not draw');
+assert.match(parkMap, /captures the pointer when the drag begins/i, 'An early pointer capture takes the clicks from the markers');
+assert.match(parkMap, /the other goes on as a drag: nothing jumps, and no tap or flick follows/i, 'The last finger of a pinch must not open a card');
+assert.match(parkMap, /clusters do not change during a drag/i, 'Clusters belong to the park and not to the screen');
+assert.match(parkMap, /a reply for another level is thrown away/i, 'Late markers must not stand on another zoom level');
+assert.match(parkMap, /closed paths every day, so these are not in the tiles/i, 'A saved tile must not decide whether a path is open');
+assert.match(parkMap, /Closed paths: Tue 29 Dec, 18:10/, 'The map must say how old the list of closed paths is');
+assert.match(parkMap, /Closed paths: not known/, 'The map must say when it has no list of closed paths');
+assert.match(parkMap, /A late older list is thrown away/i, 'An old reply must not open a closed path');
+assert.match(parkMap, /takes closed paths from the network, and from the cache when that fails/i, 'A cached list must not hide a newer one');
+assert.match(parkMap, /what a desk saves stays there/i, 'An area has to be saved on the phone');
+assert.match(parkMap, /no byte comes for 3 seconds/i, 'A silent request must not keep its slot');
+assert.match(parkMap, /30 seconds, also during a drag, then only after the next touch/i, 'Repeats need a count and an end');
+assert.match(parkMap, /seven days of Safari use without a tap or click on the site/i, 'Opening the page does not keep its stored data');
+assert.match(parkMap, /a screen reader may keep the arrow keys for itself\. It cannot read a canvas/i, 'The page must be honest about the canvas');
+assert.match(parkMap, /search by name over all places and paths/i, 'A list of what is in view cannot find every place');
+for (const contract of [
+  'View',
+  'TileKey',
+  'Tile',
+  'MapState',
+  'Place',
+  'Marker',
+  'ClosedPaths',
+  'PlacesWorker',
+  'MapService',
+]) {
+  assert.match(
+    parkMapContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Park map must define ${contract}`,
+  );
+}
+// What the rules for requests need to know has to be in the types.
+assert.match(parkMapContractCode, /begun: boolean/, 'A stop depends on the first byte');
+assert.match(parkMapContractCode, /tile\(key: TileKey, signal: AbortSignal\): Promise<Response>/, 'Bytes would hide the moment when a reply begins');
+assert.match(parkMapContractCode, /closed: ClosedPaths \| null/, 'The list of closed paths can be missing');
+// The land under the fingers stays under the fingers, also at the limits of the zoom, and the centre stays in the park.
+const parkMapZoomAt = Function(`${parkMapContractCode
+  .match(/function zoomAt[\s\S]*?\n\}/)[0]
+  .replace('(view: View, from: Pixel, to: Pixel, wish: number): View', '(view, from, to, wish)')}\nreturn zoomAt;`)();
+const parkMapLand = (view, pixel) => [
+  view.x + (pixel.left - view.width / 2) / (512 * 2 ** view.zoom),
+  view.y + (pixel.top - view.height / 2) / (512 * 2 ** view.zoom),
+];
+const parkMapStart = { x: 0.5334, y: 0.3533, zoom: 9.8, width: 390, height: 700 };
+const parkMapFrom = { left: 205, top: 330 };
+const parkMapTo = { left: 240, top: 310 };
+for (const [wish, zoom] of [[12.1, 12.1], [19, 17], [3, 9]]) {
+  const moved = parkMapZoomAt(parkMapStart, parkMapFrom, parkMapTo, wish);
+  assert.equal(moved.zoom, zoom);
+  parkMapLand(moved, parkMapTo).forEach((value, axis) => {
+    assert.ok(Math.abs(value - parkMapLand(parkMapStart, parkMapFrom)[axis]) < 1e-12, 'zoomAt must keep the land under the finger');
+  });
+}
+const parkMapFar = parkMapZoomAt(parkMapStart, { left: 0, top: 0 }, { left: 9_000, top: -9_000 }, 9.8);
+assert.deepEqual([parkMapFar.x, parkMapFar.y], [0.5324, 0.3542], 'zoomAt must keep the centre in the park');
+// The numbers of the page follow from its assumptions.
+const parkMapHut = [
+  ((12.05 + 180) / 360) * 2 ** 12,
+  ((1 - Math.asinh(Math.tan((46.6 * Math.PI) / 180)) / Math.PI) / 2) * 2 ** 12,
+];
+assert.deepEqual(parkMapHut.map((value) => value.toFixed(1)), ['2185.1', '1447.3']);
+assert.deepEqual(parkMapHut.map((value) => Math.floor(value) >> 2), [546, 361]);
+assert.equal((2 ** 0.8).toFixed(2), '1.74');
+assert.equal((345 / 70).toFixed(1), '4.9');
+assert.equal(Math.log2(345 / 70).toFixed(1), (12.1 - 9.8).toFixed(1));
+const parkMapTileKm = (zoom) => (40_075 * Math.cos((46.6 * Math.PI) / 180)) / 2 ** zoom;
+assert.equal(Math.round(parkMapTileKm(9)), 54);
+assert.equal(parkMapTileKm(14).toFixed(1), '1.7');
+const parkMapWorldKm = parkMapTileKm(0);
+assert.ok(Math.abs((0.5346 - 0.5324) * parkMapWorldKm - 60) < 2 && Math.abs((0.3542 - 0.3525) * parkMapWorldKm - 45) < 2);
+// The pinch: how many tiles the screen touches, with Larch Hut at 205 / 330.
+const parkMapTouched = (zoom) => parkMapHut
+  .map((value, axis) => [value / 2 ** 12 - ([205, 330][axis] - [195, 350][axis]) / (512 * 2 ** zoom), [195, 350][axis] / (512 * 2 ** zoom)])
+  .map(([centre, half]) => Math.floor((centre + half) * 2 ** Math.floor(zoom)) - Math.floor((centre - half) * 2 ** Math.floor(zoom)) + 1)
+  .reduce((columns, rows) => columns * rows);
+assert.deepEqual([9.8, 10, 11, 12, 12.1].map(parkMapTouched), [4, 4, 2, 6, 4]);
+assert.ok(parkMapTouched(10) + parkMapTouched(11) + Math.min(parkMapTouched(12), parkMapTouched(12.1)) >= 10);
+assert.equal(2 + parkMapTouched(12.1), 6);
+const parkMapScreenKm = (zoom) => [390, 700].map((pixels) => (pixels / 512) * parkMapTileKm(zoom));
+assert.deepEqual(parkMapScreenKm(11.2).map(Math.round), [9, 16]);
+assert.equal(Math.round((26_000 / (60 * 45)) * parkMapScreenKm(12.1)[0] * parkMapScreenKm(12.1)[1] / 10) * 10, 390);
+const parkMapWeakLine = (kilobytes) => (kilobytes * 8) / 1000;
+const parkMapPair = 0.3 + parkMapWeakLine(2 * 30);
+assert.equal(parkMapPair.toFixed(1), '0.8');
+assert.equal((4 * 5 - 2 * 3) * 30, 420);
+assert.ok(0.3 / (0.3 + parkMapWeakLine(30)) > 0.5, 'One at a time leaves the line empty for more than half the time');
+assert.equal(parkMapWeakLine(30).toFixed(2), '0.24');
+// Zoom 10 begins 0.2 of 2.3 levels into a pinch of 0.7 seconds; three pairs follow each other.
+assert.equal(((0.2 / 2.3) * 0.7 + 3 * parkMapPair).toFixed(1), '2.4');
+assert.equal((0.3 + parkMapWeakLine(6 * 30)).toFixed(1), '1.7');
+assert.equal((0.3 + 0.3 + parkMapWeakLine(300) + parkMapPair).toFixed(1), '3.8');
+assert.equal((0.3 + parkMapWeakLine((26_000 * 60) / 3 / 1000)).toFixed(1), '4.5');
+const parkMapSaved = 4 + 2 + 2 + 6 + 24 + 66;
+assert.equal(parkMapSaved, 104);
+assert.equal(Math.round(((parkMapSaved + 220 + 858) * 60) / 1000), 71);
+assert.equal(Math.round((parkMapSaved * 30) / 1000), 3);
+for (const printed of ['54 km', '1.7 km', '104 tiles', '71 MB', '420 kB', '4.5 seconds', '3.8 seconds', '0.8 seconds', '2.4 seconds', '0.5 MB', '60 tiles', '12/2185/1447', '10/546/361', '1.74 times', '390 places']) {
+  assert.ok(parkMap.includes(printed), `Park map must print ${printed}`);
+}
+// The locked page shows these texts to everybody, so they name the topics and not the rules.
+const parkMapMeta = read('zoomable-map-in-the-browser', 'meta');
+const parkMapEntry = index.find((item) => item.id === 'zoomable-map-in-the-browser');
+assert.doesNotMatch(
+  JSON.stringify([
+    parkMapMeta.description,
+    parkMapMeta.seo,
+    parkMapMeta.premiumPreview,
+    parkMapMeta.practice.candidatePrompt,
+    parkMapMeta.practice.constraints,
+    parkMapEntry.discovery,
+  ]),
+  /\b(?:vector|coarser|stands? in|canvas|buttons?|worker|abort\w*|stopped|two at a time|quarter|persistent|edition)\b/i,
+  'Public park map texts must not give away the locked rules',
+);
+
+const linkShortener = bundleText('link-shortener-front-to-back');
+const linkShortenerContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('link-shortener-front-to-back', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+for (const [rule, reason] of [
+  [/a short address never changes and never passes to another link/i, 'A printed address must keep its link'],
+  [/The service does every check itself, because a request can come without the form/i, 'The form alone protects nothing'],
+  [/No short address is shown before the service has saved it/i, 'Nobody may print an address that was never saved'],
+  [/A request repeated after a lost reply, or while the first one still runs, brings back the same link/i, 'A second try must not make a second link'],
+  [/Try again, with the same request id. Any change in the form makes a new id, and perhaps a second link/i, 'A second try must name the first one'],
+  [/The service inserts without asking first, because two requests could get the same yes/i, 'Looking first would give one code to two links'],
+  [/Capital letters are made small, in a new ending and in each scan/i, 'A printed capital letter must not lead to a 404'],
+  [/A scan gets a 302. Each reply of go\.example has the header no-store, so the phone asks again each time/i, 'A phone must ask again at each scan'],
+  [/302, with no-store in case a proxy or a default header would keep it/i, 'The header on a 302 needs its reason'],
+  [/a browser may keep it for months. A reader who scanned yesterday lands on the old page/i, 'The reason against a permanent redirect must stay'],
+  [/gone, probably for good. It may come back, so it needs no-store/i, 'A 410 can be kept by a browser as well'],
+  [/For an unknown code. Other caches may keep it, so it needs no-store, too/i, 'A 404 can be kept by a cache'],
+  [/Five and a check letter would catch any one wrong letter, but make guessing 28 times easier/i, 'The price of a check letter is guessing, not clashes'],
+  [/how often, after 20 years, a wrongly typed code is another link/i, 'The share of wrong codes needs its date'],
+  [/one question at a time, they ask for changes since the last reply, and for the minute before it, because a save can become visible late. They take a link only if its version is higher/i, 'A redirect server must not miss a late save or go back to an old target'],
+  [/Once an hour, and after each start, they read all links and replace the copy/i, 'A save that is later than a minute must arrive, too'],
+  [/Each reply brings the whole list of stopped links and domains, so no stop is missed/i, 'A stop must not wait for the full read'],
+  [/they ask LinkService before they reply with 404/i, 'A new link must work at once'],
+  [/The service compares and writes in one step/i, 'Two saves at once must not both pass'],
+  [/the service refuses it and sends version 5/i, 'A late save must not replace the first one unseen'],
+  [/It always says who saved last and when/i, 'A change that was taken back must not go in again without a word'],
+  [/If the newest version holds all that this person changed, the form says \\"Saved\\"/i, 'A lost reply to an edit must not look like a conflict'],
+  [/it sends the sums with an id, so a repeated send counts once/i, 'A lost reply must not double the scans'],
+  [/what one server has not sent: about 125 scans \(25 × 10 ÷ 2\) at the busiest moment, more while the database is down/i, 'The loss of a crash needs its condition'],
+  [/None of our servers stores a network address, a cookie or a browser name/i, 'A scan must not leave personal data behind, and the page speaks only for its own servers'],
+  [/Below 10 the service says only \\"under 10\\", because a link may be printed for one person/i, 'A small sum can point to one person'],
+  [/A reply for an older address is dropped/i, 'A late lookup must not offer a link to another address'],
+  [/leaves the address field or presses Enter/i, 'Enter sends the form without leaving the field'],
+  [/The message stands under the field. Only Create moves the focus to a wrong field/i, 'A check that pulls the focus back would be a keyboard trap'],
+  [/a screen reader reads each message out/i, 'Each message must be announced'],
+  [/It never copies by itself after a reply, because Safari can refuse that/i, 'The page must not copy by itself after a reply'],
+  [/Only staff create links, and only the owning department or the web team edits them/i, 'The page must say who may edit'],
+  [/Readers can report a link on the start page of go\.example, and staff in the list. A report stops nothing by itself/i, 'The page must say who notices a harmful target'],
+  [/One stop covers a domain with every host under it. It is a record of its own, so a link that is saved in the same moment is stopped, too/i, 'A stop must reach all hosts and a save that is on its way'],
+  [/On a site that many share, the web team stops only the one link/i, 'A stop must not close good links on a shared site'],
+  [/After 2 seconds each scan normally gets a 410/i, 'Two seconds are the normal case, not a promise'],
+  [/The owner cannot edit a stopped link/i, 'An owner must not open a stopped link'],
+  [/Its button asks go\.example again, so the tap counts and a stop still works/i, 'An open page in between must not outlive a stop'],
+  [/Anything else, also a stop, gets \\"Try again later\\"/i, 'An unknown code is no 404 while the database is down'],
+]) {
+  assert.match(linkShortener, rule, reason);
+}
+assert.doesNotMatch(linkShortener, /tinyurl|bit\.ly|100 million/i, 'The case and its numbers are our own');
+for (const contract of ['Person', 'Draft', 'Link', 'Stop', 'Store', 'Problem', 'Reply', 'Edited', 'LinkService']) {
+  assert.match(
+    linkShortenerContractCode,
+    new RegExp('(?:interface|type)\\s+' + contract + '\\b'),
+    'Link shortener must define ' + contract,
+  );
+}
+// The database may report either of the two clashes. The request id decides first: else a second try is told "taken" by its own link.
+assert.match(linkShortenerContractCode, /both are unique; after any clash it looks for the request id first and returns its link/);
+assert.match(linkShortenerContractCode, /insert\(requestId: string, code: string, draft: Draft, by: Person\): Promise<Link \| 'taken'>;/);
+// An edit names the version in its form. A stop names none, and it is no state of a link: so no edit can touch it.
+assert.match(linkShortenerContractCode, /edit\(code: string, seen: number, next: Pick<Link, 'target' \| 'name' \| 'state'>\)/);
+assert.match(linkShortenerContractCode, /state: \{ kind: 'live' \} \| \{ kind: 'ended'; message: string \};/);
+assert.match(linkShortenerContractCode, /interface Stop \{ what: \{ code: string \} \| \{ domain: string \}; message: string \}/);
+assert.match(linkShortenerContractCode, /web team only\n\s+stop\(stop: Stop\)[^\n]+\n\s+takeBack\(what: Stop\['what'\]\)[^\n]+\n\s+trust\(domain: string\)/);
+assert.match(linkShortenerContractCode, /find\(code: string\): Promise<Link \| 'unknown'>;/);
+assert.match(linkShortenerContractCode, /scans: number \| 'under 10'/, 'The exact small number must not reach the browser');
+// The time is the one of the service, and a parcel of scans has an id.
+assert.match(linkShortenerContractCode, /changedSince\(time: string \| 'start'\): Promise<\{ links: Link\[\]; stops: Stop\[\]; trusted: string\[\]; time: string \}>;/);
+assert.match(linkShortenerContractCode, /addScans\(id: string, sums: \{ code: string; scans: number \}\[\]\)/);
+assert.doesNotMatch(
+  /interface Link \{[\s\S]*?\n\}/.exec(linkShortenerContractCode)[0],
+  /scans/,
+  'Scans stay out of the record, or each one would make a new version',
+);
+// The function on the page really makes codes: even letters, a new draw after a clash, five draws at most, and one try in small letters for a chosen ending.
+const linkShortenerRun = async () => {
+  const source = read('link-shortener-front-to-back', 'data').blocks
+    .find((block) => block.type === 'code' && /function drawCode/.test(block.code)).code;
+  const { shorten, drawCode, LETTERS } = new Function(
+    'crypto',
+    ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText
+      + '\nreturn { shorten, drawCode, LETTERS };',
+  )(globalThis.crypto);
+  assert.equal(new Set(LETTERS).size, 28);
+  assert.doesNotMatch(LETTERS, /[aeioul01]/, 'Letters that look alike or make words stay out');
+  assert.match(source, /if \(byte < 252\) code \+= LETTERS\[byte % 28\];/, 'Larger bytes must be drawn again');
+  assert.equal(Math.floor(256 / LETTERS.length) * LETTERS.length, 252, 'Each letter must be equally likely');
+  for (let round = 0; round < 200; round += 1) assert.match(drawCode(), /^[2-9b-df-hjkmnp-tv-z]{6}$/);
+  const store = (clashes) => {
+    const codes = [];
+    return {
+      codes,
+      async insert(requestId, code, draft, by) {
+        codes.push(code);
+        return codes.length > clashes ? { code, requestId, department: by.department } : 'taken';
+      },
+    };
+  };
+  const draft = { target: 'https://pool.example/', name: 'Pool', ending: '' };
+  const by = { name: 'Mara', department: 'press' };
+  const lucky = store(4);
+  const link = await shorten('r1', draft, by, lucky);
+  assert.equal(link.code, lucky.codes[4]);
+  assert.equal(link.requestId, 'r1');
+  assert.equal(link.department, 'press');
+  const full = store(5);
+  assert.equal(await shorten('r2', draft, by, full), 'no-free-code');
+  assert.equal(full.codes.length, 5);
+  const chosen = store(9);
+  assert.equal(await shorten('r3', { ...draft, ending: 'Swimming' }, by, chosen), 'taken');
+  assert.deepEqual(chosen.codes, ['swimming']);
+};
+await linkShortenerRun();
+// The numbers of the page follow from its assumptions.
+const linkShortenerLinks = 30 * 250 * 20;
+assert.equal(linkShortenerLinks, 150_000);
+assert.equal((28 ** 6).toLocaleString('en-US'), '481,890,304');
+assert.equal(Math.round(28 ** 6 / linkShortenerLinks).toLocaleString('en-US'), '3,213');
+assert.equal(Math.round(28 ** 5 / linkShortenerLinks), 115);
+assert.equal(Math.round(linkShortenerLinks ** 2 / 2 / 28 ** 6), 23);
+assert.equal(28 ** 6 / 28 ** 5, 28);
+assert.equal(linkShortenerLinks * 200 / 1_000_000, 30);
+assert.equal(15_000 / 600, 25);
+assert.equal((25 * 10) / 2, 125);
+for (const count of ['150,000', '481,890,304', '1 in 3,213', '1 in 115', 'About 23 clashes', '28 times easier', '30 MB', '25 scans a second on average', 'about 125 scans']) {
+  assert.ok(linkShortener.includes(count), 'Link shortener must print ' + count);
+}
+// The locked page shows these texts to everybody, so they name the topics and not the rules.
+const linkShortenerMeta = read('link-shortener-front-to-back', 'meta');
+const linkShortenerEntry = index.find((item) => item.id === 'link-shortener-front-to-back');
+assert.doesNotMatch(
+  JSON.stringify([
+    linkShortenerMeta.description,
+    linkShortenerMeta.premiumPreview,
+    linkShortenerMeta.practice.candidatePrompt,
+    linkShortenerMeta.practice.constraints,
+    linkShortenerEntry.discovery,
+  ]),
+  /\b(?:30[1278]|410|no-store|random\w*|unique index|request id|versions?|six letters|in memory|web team)\b/i,
+  'Public link shortener texts must not give away the locked rules',
+);
+
+const sharedText = bundleText('shared-text-editor');
+const sharedTextCode = ['data', 'interfaces']
+  .flatMap((section) => read('shared-text-editor', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(sharedText, /HTML is never stored and never sent/i, 'The text must stay data');
+assert.match(sharedText, /cannot be cancelled and gets its own way/i, 'An input method cannot be cancelled in beforeinput');
+assert.match(sharedText, /does not draw this block before compositionend/i, 'Nothing may draw a block while an input method is inside a word');
+assert.match(sharedText, /each step moves over it, and it moves over the step/i, 'Each own step has to meet the foreign change as it is after the step before');
+assert.match(sharedText, /the opposite of your own one, moved over everything that came later/i, 'Undo must not touch the work of others');
+assert.match(sharedText, /Until a change has its number, its entry is worked out anew with each arrival/i, 'Words that two people deleted must not return twice');
+assert.match(sharedText, /Only the letters that Oscar saw go; Tom's word stays/i, 'A deletion must not take a word that its author never saw');
+assert.match(sharedText, /so no outside HTML reaches the page/i, 'Pasted code must not run');
+assert.match(sharedText, /again with the same id. The service takes an id once, and answers each time with its number/i, 'A repeated change must count once and get its answer');
+assert.match(sharedText, /the tab's id and counter, the confirmed text with its number, the change on its way/i, 'After a reload no id may be used twice, and the tie must not change');
+assert.match(sharedText, /applies only the next number, skips older ones, asks again after a gap, and knows its own change by the id/i, 'An answer that comes twice or not at all must not change the text');
+assert.match(sharedText, /each change must have met the letters that its writer saw/i, 'Equal texts alone do not show a wrong rule');
+assert.match(sharedText, /asks the later of the two to choose/i, 'Only the browser with the higher number can see the clash');
+assert.match(sharedText, /All changes stay/i, 'A change from an old number needs every change after it');
+assert.match(sharedText, /The service stores a change before it sends it/i, 'A number must not be given twice');
+assert.match(sharedText, /The order of the tab ids decides/i, 'One person can type in two tabs');
+assert.match(sharedText, /After Tom's word the entry says 30,433/, 'The undo entry moves with the text');
+assert.match(sharedText, /Then: delete the s, now at 13[^]{0,40}Now at 15/, 'The second own step meets the change as it is after the first');
+assert.match(sharedText, /Moves her steps, typing joined, over/i, 'A long list must not be played change by change');
+assert.match(sharedText, /While a person types or moves the caret, the status line keeps silent/i, 'Others must not drown a screen reader');
+for (const contract of ['Mark', 'Span', 'BlockEnd', 'Block', 'Play', 'Step', 'Thread', 'Change', 'Move', 'Accepted', 'Caret', 'Editor', 'ToService', 'FromService']) {
+  assert.match(
+    sharedTextCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `The shared text editor must define ${contract}`,
+  );
+}
+// A change names the text in which its places count, the service sets the name, and a comment is a mark, not a range.
+assert.doesNotMatch(sharedTextCode.match(/interface Change \{[\s\S]*?\n\}/)[0], /author/, 'A browser must not choose the name');
+assert.match(sharedTextCode, /anchor: number;\n\s+head: number;/, 'A selection needs its direction');
+assert.match(sharedTextCode, /base: number;/);
+assert.match(sharedTextCode, /kind: 'answer'; thread: string/, 'An answer is a step of its own: sending the whole thread would lose the answer of somebody else');
+assert.match(sharedTextCode, /set: Partial<BlockEnd>/, 'Speaker and kind can be changed by two people at once');
+assert.match(sharedTextCode, /type Move = [^;]*\) => \{ later: Step\[\]; earlier: Step\[\] \};/, 'A deletion can become two steps, and both sides have to move');
+assert.match(sharedTextCode, /`comment:\$\{string\}`/);
+const sharedTextThread = sharedTextCode.match(/interface Thread \{[\s\S]*?\n\}/)[0];
+assert.doesNotMatch(sharedTextThread, /\b(?:from|to|at): number/, 'A thread must not carry places: they would grow old');
+// The word with two edits, worked out again.
+const sharedTextLine = 'Old boats creaking.';
+const withRow = `${sharedTextLine.slice(0, 4)}row${sharedTextLine.slice(4)}`;
+const without = (text, place) => text.slice(0, place) + text.slice(place + 1);
+assert.equal(sharedTextLine[8], 's');
+assert.equal(without(sharedTextLine, 8), 'Old boat creaking.');
+assert.equal(without(withRow, 8), 'Old rowbats creaking.');
+assert.equal(without(withRow, 8 + 3), 'Old rowboat creaking.');
+// Two waiting steps and one foreign change, worked out again.
+const sharedTextFog = `Fog. ${sharedTextLine}`;
+assert.equal(sharedTextFog[13], 's');
+assert.equal(10 + 'Fog. '.length, 15);
+const sharedTextMet = without(sharedTextFog, 13);
+assert.equal(`${sharedTextMet.slice(0, 14)}softly ${sharedTextMet.slice(14)}`, 'Fog. Old boat softly creaking.');
+const sharedTextAll = `${sharedTextFog.slice(0, 15)}softly ${sharedTextFog.slice(15)}`;
+assert.equal(sharedTextAll[13 + 'softly '.length], 'y');
+// The places of the bold sentence, and the numbers of the evening.
+const sharedTextPlaces = { from: 30_412, to: 30_449 };
+assert.equal('Close the hatch, the water is rising.'.length, sharedTextPlaces.to - sharedTextPlaces.from);
+assert.equal(', the water is rising'.length, 21);
+assert.equal(sharedTextPlaces.from + 'heavy '.length, 30_418);
+assert.equal(sharedTextPlaces.to - 21 + 6, 30_434);
+assert.equal(sharedTextPlaces.from + 'Close the hatch'.length + 6, 30_433);
+assert.equal(90 * 150 * 6, 81_000);
+assert.equal(90 * 150 / 15, 900);
+assert.equal(5 * 14_400 / 4 * 2, 36_000);
+assert.equal(36_000 * 150 / 1_000_000, 5.4);
+assert.equal(200 * 150, 30_000);
+assert.equal(4 * 7_200 / 4 * 2, 14_400);
+for (const count of ['Old rowbats creaking.', 'Old rowboat creaking.', '81,000 letters, 900 blocks', '36,000 changes', '5.4 MB', '30 kB', '30,418 to 30,434', '30,433', '14,400 changes', 'Fog. Old boat softly creaking.']) {
+  assert.ok(sharedText.includes(count), `The shared text editor must print ${count}`);
+}
+// The locked page shows these texts to everybody, so they name the topics and not the rules.
+const sharedTextMeta = read('shared-text-editor', 'meta');
+const sharedTextEntry = index.find((item) => item.id === 'shared-text-editor');
+assert.doesNotMatch(
+  JSON.stringify([
+    sharedTextMeta.description,
+    sharedTextMeta.seo,
+    sharedTextMeta.premiumPreview,
+    sharedTextMeta.practice.candidatePrompt,
+    sharedTextMeta.practice.constraints,
+    sharedTextEntry.discovery,
+  ]),
+  /\b(?:moved?|opposite|numbered|marks?|blocks?|beforeinput|DOMParser|IndexedDB|ids?|text nodes?|Without a passage)\b/i,
+  'Public texts of the shared text editor must not give away the locked rules',
+);
 
 const autosave = bundleText('multi-step-form-autosave');
 assert.match(autosave, /schemaVersion/);

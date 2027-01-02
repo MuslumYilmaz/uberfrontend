@@ -187,6 +187,42 @@ const publicCopyCases = [
     expected: 'Only three days left',
   },
   {
+    path: '/companies/wix/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/yahoo/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/postman/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/palo-alto-networks/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/autodesk/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/morgan-stanley/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/atlassian/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/oracle/preview',
+    expected: 'Only three days left',
+  },
+  {
+    path: '/companies/salesforce/preview',
+    expected: 'Only three days left',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

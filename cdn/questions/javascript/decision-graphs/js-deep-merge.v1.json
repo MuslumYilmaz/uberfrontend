@@ -1,0 +1,127 @@
+{
+  "questionId": "js-deep-merge",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// A plain object comes from {}, from JSON.parse or from Object.create(null).\nfunction isPlainObject(value) {\n  if (value === null || typeof value !== 'object') {\n    return false;\n  }\n  const prototype = Object.getPrototypeOf(value);\n  return prototype === Object.prototype || prototype === null;\n}\n\n// A key with the name __proto__ is left out everywhere.\nfunction keysOf(object) {\n  return Object.keys(object).filter((key) => key !== '__proto__');\n}\n\n// Only the keys of the object itself count, and not what it inherits.\nfunction hasKey(object, key) {\n  return Object.prototype.hasOwnProperty.call(object, key);\n}\n\n// Makes new objects and new lists at every depth. Every other value stays the same one.\nfunction copy(value) {\n  if (Array.isArray(value)) {\n    return value.map((item) => copy(item));\n  }\n  if (!isPlainObject(value)) {\n    return value;\n  }\n  const result = {};\n  for (const key of keysOf(value)) {\n    result[key] = copy(value[key]);\n  }\n  return result;\n}\n\nfunction deepMerge(base, changes, decide = (oldValue, newValue) => newValue) {\n  function mergeObjects(left, right, path) {\n    const result = {};\n    for (const key of keysOf(left)) {\n      result[key] = hasKey(right, key)\n        ? mergeValues(left[key], right[key], [...path, key])\n        : copy(left[key]);\n    }\n    for (const key of keysOf(right)) {\n      if (!hasKey(left, key)) {\n        result[key] = copy(right[key]);\n      }\n    }\n    return result;\n  }\n\n  function mergeValues(oldValue, newValue, path) {\n    if (isPlainObject(oldValue) && isPlainObject(newValue)) {\n      return mergeObjects(oldValue, newValue, path);\n    }\n    if (Object.is(oldValue, newValue)) {\n      return copy(oldValue);\n    }\n    return copy(decide(oldValue, newValue, path));\n  }\n\n  return mergeObjects(base, changes, []);\n}\n\nexport default deepMerge;\n",
+      "nodes": [
+        {
+          "id": "d1-look-at-the-prototype",
+          "title": "Look at the prototype",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "return prototype === Object.prototype || prototype === null;"
+          },
+          "why": "Only objects from {}, JSON.parse and Object.create(null) are opened. Dates, maps, lists and class objects fall out without a list of names.",
+          "alternative": "Exclude known classes one by one, with instanceof.",
+          "tradeoff": "It reads easily, but every class that you forget is opened and loses its methods."
+        },
+        {
+          "id": "d2-one-place-for-the-key",
+          "title": "Filter the dangerous key in one place",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "return Object.keys(object).filter((key) => key !== '__proto__');"
+          },
+          "why": "The merge and the copy get their keys from the same function. So nobody can forget the check in one of the loops.",
+          "alternative": "Object.fromEntries or Object.defineProperty, which make a real key named __proto__.",
+          "tradeoff": "No data is lost, but the next function that copies the result has the same problem again."
+        },
+        {
+          "id": "d3-default-function",
+          "title": "Give decide a default",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "function deepMerge(base, changes, decide = (oldValue, newValue) => newValue) {"
+          },
+          "why": "The rest of the code calls decide without asking whether it is there.",
+          "alternative": "Ask for decide at each conflict and take the new value when it is missing.",
+          "tradeoff": "It saves a function call for each conflict, and the rule stands in the middle of the merge."
+        },
+        {
+          "id": "d4-new-path-for-each-key",
+          "title": "Make a new path for each key",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "? mergeValues(left[key], right[key], [...path, key])"
+          },
+          "why": "decide can keep the list, and no later step changes it.",
+          "alternative": "One list with push and pop, and a copy only for the call of decide.",
+          "tradeoff": "It copies less for very deep objects. When you forget the copy, all kept paths are wrong."
+        },
+        {
+          "id": "d5-copy-the-answer",
+          "title": "Copy what decide returns",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "return copy(decide(oldValue, newValue, path));"
+          },
+          "why": "decide often returns one of the two values, and this value still belongs to the input.",
+          "alternative": "Put the answer into the result as it is.",
+          "tradeoff": "It is faster for large lists, but then the caller has to copy, or the result shares parts with the input."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// A plain object comes from {}, from JSON.parse or from Object.create(null).\nfunction isPlainObject(value) {\n  if (value === null || typeof value !== 'object') {\n    return false;\n  }\n  const prototype = Object.getPrototypeOf(value);\n  return prototype === Object.prototype || prototype === null;\n}\n\n// A key with the name __proto__ is left out everywhere.\nfunction keysOf(object) {\n  return Object.keys(object).filter((key) => key !== '__proto__');\n}\n\n// Only the keys of the object itself count, and not what it inherits.\nfunction hasKey(object, key) {\n  return Object.prototype.hasOwnProperty.call(object, key);\n}\n\n// Copies one level: a new list or a new object, with the same values in it.\nfunction copyOneLevel(value) {\n  if (Array.isArray(value)) {\n    return [...value];\n  }\n  const result = {};\n  for (const key of keysOf(value)) {\n    result[key] = value[key];\n  }\n  return result;\n}\n\n// Copies all levels. In each round, one new object or list gets new ones in place of its old ones.\nfunction copy(value) {\n  const holder = { value };\n  const jobs = [holder];\n  while (jobs.length > 0) {\n    const target = jobs.pop();\n    for (const key of Object.keys(target)) {\n      const old = target[key];\n      if (Array.isArray(old) || isPlainObject(old)) {\n        const inner = copyOneLevel(old);\n        target[key] = inner;\n        jobs.push(inner);\n      }\n    }\n  }\n  return holder.value;\n}\n\nfunction deepMerge(base, changes, decide = (oldValue, newValue) => newValue) {\n  const result = {};\n  // Each job fills one new object, called target, with the keys of left and right.\n  const jobs = [{ target: result, left: base, right: changes, path: [] }];\n\n  while (jobs.length > 0) {\n    const { target, left, right, path } = jobs.pop();\n    for (const key of keysOf(left)) {\n      const oldValue = left[key];\n      const newValue = right[key];\n      if (!hasKey(right, key) || Object.is(oldValue, newValue)) {\n        target[key] = copy(oldValue);\n      } else if (isPlainObject(oldValue) && isPlainObject(newValue)) {\n        const inner = {};\n        target[key] = inner;\n        jobs.push({ target: inner, left: oldValue, right: newValue, path: [...path, key] });\n      } else {\n        target[key] = copy(decide(oldValue, newValue, [...path, key]));\n      }\n    }\n    for (const key of keysOf(right)) {\n      if (!hasKey(left, key)) {\n        target[key] = copy(right[key]);\n      }\n    }\n  }\n  return result;\n}\n\nexport default deepMerge;\n",
+      "nodes": [
+        {
+          "id": "d1-jobs-in-a-list",
+          "title": "Keep the open work in a list",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "const jobs = [{ target: result, left: base, right: changes, path: [] }];"
+          },
+          "why": "The list lives in normal memory. Very deep data does not fill the call stack.",
+          "alternative": "Recursion, as in approach 1.",
+          "tradeoff": "It is shorter, and the order of the work is easier to follow. It fails for data with thousands of levels."
+        },
+        {
+          "id": "d2-empty-first",
+          "title": "Put the empty object in first",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "target[key] = inner;"
+          },
+          "why": "The key gets its place in the order at once. The job keeps a reference and fills the object later.",
+          "alternative": "Fill the inner object first and put it into the result at the end.",
+          "tradeoff": "Then the parent has to wait for its children, and the list of jobs needs a second kind of job."
+        },
+        {
+          "id": "d3-copy-the-answer-at-once",
+          "title": "Copy the answer at once",
+          "anchor": {
+            "lineStart": 67,
+            "lineEnd": 67,
+            "snippet": "target[key] = copy(decide(oldValue, newValue, [...path, key]));"
+          },
+          "why": "decide can use its list again for the next conflict. The copy is complete before decide is called again.",
+          "alternative": "Add a job that copies the answer later.",
+          "tradeoff": "Then one loop does all the work, but a list that decide uses again is copied in its last state."
+        },
+        {
+          "id": "d4-newest-job-first",
+          "title": "Take the newest job",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "const { target, left, right, path } = jobs.pop();"
+          },
+          "why": "pop takes the last item and moves nothing, so it is fast for a long list too.",
+          "alternative": "shift, which takes the oldest job.",
+          "tradeoff": "decide is then asked level by level. But shift can be slow, because it moves the other items of a long list."
+        }
+      ]
+    }
+  }
+}

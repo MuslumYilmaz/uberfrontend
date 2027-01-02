@@ -1,0 +1,57 @@
+{
+  "id": "js-deep-merge",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "49e8f121c58c87fb6fc66d154ebfeddcf543a8ddfcb7553e7e59615191de9fd6",
+  "pageHash": "2fa7c5da88663fad75911d7ab8203876b473eb9bc5abf8cdfbc6011cd10cb4b9",
+  "checksHash": "62080a7386eb86fd15a0dab87efb0529a360ea72d204e087354b1b21532040ed",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 0
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The reviewer expected that the checks cannot see a key with the value undefined. They can: the same run tried a solution that drops such keys and one that drops the key after an undefined answer, and they fail 4 and 2 checks. The runner compares undefined keys strictly, and hints ignore upper and lower case. Every other wrong solution of the reviews fails, too. Two functions as a conflict follow the same rule as two dates, which is checked.",
+    "B4": "The reviewer expected that the checks cannot see a key with the value undefined. They can: the same run tried a solution that drops such keys and one that drops the key after an undefined answer, and they fail 4 and 2 checks. The runner compares undefined keys strictly, and hints ignore upper and lower case. Every other wrong solution of the reviews fails, too. Two functions as a conflict follow the same rule as two dates, which is checked.",
+    "C4": "The reviewer expected that the checks cannot see a key with the value undefined. They can: the same run tried a solution that drops such keys and one that drops the key after an undefined answer, and they fail 4 and 2 checks. The runner compares undefined keys strictly, and hints ignore upper and lower case. Every other wrong solution of the reviews fails, too. Two functions as a conflict follow the same rule as two dates, which is checked."
+  }
+}

@@ -20,6 +20,8 @@ const UNLINKED_HOSTS = [
   'glassdoor.nl',
   'glassdoor.sg',
   'glassdoor.ie',
+  'theworker.co.il',
+  'interview.tw',
   'interviewexperiences.in',
   'frontendlead.com',
   'geeksforgeeks.org',
@@ -42,9 +44,11 @@ const UNLINKED_HOSTS = [
 /**
  * Sections or single pages that stay unlinked on a site whose other pages keep their links, as host and path prefix:
  * a prep product inside a larger site, one forum thread an account was taken from without its thread being cited, or
- * a candidate's take-home repo on GitHub, whose brief a guide may cite but never links (one entry per repo).
+ * a candidate's take-home repo on GitHub, whose brief a guide may cite but never links (one entry per repo). LinkedIn's
+ * /feed/ stands for a post whose own address would name its author.
  */
 const UNLINKED_PATHS: ReadonlyArray<readonly [string, string]> = [
+  ['linkedin.com', '/feed/'],
   ['naukri.com', '/code360/'],
   ['teamblind.com', '/post/can-anyone-share-there-interview-experience-of-frontend-software-engineer-1-role-for-rippling-ne6bxbft'],
   ['github.com', '/aboekhoff/verkada-takehome'],

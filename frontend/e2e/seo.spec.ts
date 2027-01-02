@@ -436,6 +436,33 @@ test('seo: llms.txt is served with public discovery links only', async ({ page }
   expect(text).toContain(
     '[Zscaler frontend interview questions](https://frontendatlas.com/companies/zscaler/preview)',
   );
+  expect(text).toContain(
+    '[Wix frontend interview questions](https://frontendatlas.com/companies/wix/preview)',
+  );
+  expect(text).toContain(
+    '[Yahoo frontend interview questions](https://frontendatlas.com/companies/yahoo/preview)',
+  );
+  expect(text).toContain(
+    '[Postman frontend interview questions](https://frontendatlas.com/companies/postman/preview)',
+  );
+  expect(text).toContain(
+    '[Palo Alto Networks frontend interview questions](https://frontendatlas.com/companies/palo-alto-networks/preview)',
+  );
+  expect(text).toContain(
+    '[Autodesk frontend interview questions](https://frontendatlas.com/companies/autodesk/preview)',
+  );
+  expect(text).toContain(
+    '[Morgan Stanley frontend interview questions](https://frontendatlas.com/companies/morgan-stanley/preview)',
+  );
+  expect(text).toContain(
+    '[Atlassian frontend interview questions](https://frontendatlas.com/companies/atlassian/preview)',
+  );
+  expect(text).toContain(
+    '[Oracle frontend interview questions](https://frontendatlas.com/companies/oracle/preview)',
+  );
+  expect(text).toContain(
+    '[Salesforce frontend interview questions](https://frontendatlas.com/companies/salesforce/preview)',
+  );
 
   ['/dashboard', '/profile', '/admin', '/auth/', '/billing'].forEach((path) => {
     expect(text).not.toContain(path);

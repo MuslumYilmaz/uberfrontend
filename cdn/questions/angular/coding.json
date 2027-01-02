@@ -1316,7 +1316,8 @@
     "pressureModeAsset": "assets/questions/pressure-modes/image-slider.v1.json",
     "companies": [
       "amazon",
-      "google"
+      "google",
+      "morgan-stanley"
     ],
     "sources": [
       {
@@ -6869,7 +6870,8 @@
     "solutionAsset": "assets/sb/angular/solution/angular-input-output-two-way-solution.v2.json",
     "decisionGraphAsset": "assets/questions/angular/decision-graphs/angular-input-output-two-way.v1.json",
     "companies": [
-      "google"
+      "google",
+      "morgan-stanley"
     ],
     "access": "premium",
     "updatedAt": "2026-11-11",

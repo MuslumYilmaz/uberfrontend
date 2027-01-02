@@ -1053,4 +1053,59 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       checkedAt: CHECKED_DEC_30,
     },
   ],
+  wix: [
+    {
+      label: 'How Wix Ukraine structures its Frontend interview process',
+      url: 'https://careers.wix.com/post/how-wix-ukraine-structures-its-front-end-interview-process',
+      covers: 'The five steps for a frontend job in Ukraine.',
+      checkedAt: CHECKED_DEC_31,
+    },
+    {
+      label: 'How We Hire',
+      url: 'https://careers.wix.com/how-we-hire',
+      covers: 'The steps for all jobs, and answers on English and degrees.',
+      checkedAt: CHECKED_DEC_31,
+    },
+    {
+      label: 'Hiring in the age of AI: What’s changing and what still matters',
+      url: 'https://careers.wix.com/post/hiring-in-the-age-of-ai-what-s-changing-and-what-still-matters',
+      covers: 'How Wix wants candidates to work with AI.',
+      checkedAt: CHECKED_DEC_31,
+    },
+    {
+      label: 'Interviewing at Wix - myth busting time!',
+      url: 'https://careers.wix.com/post/interviewing-at-wix-myth-busting-time',
+      covers: 'How six people in Ukraine came into the company.',
+      checkedAt: CHECKED_DEC_31,
+    },
+  ],
+  yahoo: [
+    {
+      label: 'When AI Can Write the Code, How Do You Interview the Engineer?',
+      url: 'https://www.yahooinc.com/built-by-yahoo/when-ai-can-write-the-code-how-do-you-interview-the-engineer',
+      covers:
+        'How one engineering team at Yahoo runs a coding interview with an AI tool: the task, what the interviewers change during it, and what they look for.',
+      checkedAt: CHECKED_DEC_31,
+    },
+  ],
+  postman: [
+    {
+      label: 'How to be successful interviewing for big tech',
+      url: 'https://blog.postman.com/how-to-be-successful-interviewing-for-big-tech/',
+      covers: 'A blog post of April 2026 by the leader of one team: its three steps, and how you may use AI.',
+      checkedAt: CHECKED_DEC_31,
+    },
+    {
+      label: 'How (and why) Postman created a data-driven hiring process',
+      url: 'https://blog.postman.com/how-postman-created-data-hiring-process/',
+      covers: 'A blog post from 2021 on hiring in the whole company. You hear in advance what comes next.',
+      checkedAt: CHECKED_DEC_31,
+    },
+    {
+      label: 'Careers at Postman',
+      url: 'https://www.postman.com/company/careers/',
+      covers: 'The five values, and the contact for help if you have a disability.',
+      checkedAt: CHECKED_DEC_31,
+    },
+  ],
 };

@@ -1,0 +1,127 @@
+{
+  "questionId": "js-knapsack-best-value",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function bestTotal(items, limit) {\n  // best[space]: the best sum on this many centimeters, with the things so far\n  const best = new Array(limit + 1).fill(0);\n  for (const { cm, price } of items) {\n    // From the long tables to the short ones: best[space - cm] is still without this thing.\n    for (let space = limit; space >= cm; space -= 1) {\n      best[space] = Math.max(best[space], best[space - cm] + price);\n    }\n  }\n  return best[limit];\n}\n\n// The rows for the first example, only every tenth column. A column is a length of the table in cm.\n//               0   10   20   30   40   50   60   70\n// no thing      0    0    0    0    0    0    0    0\n// and radio     0    0    0    0   36   36   36   36\n// and lamp      0    0    0   26   36   36   36   62\n// and vase      0    7    7   26   36   43   43   62\n// and clock     0    7    7   26   36   43   51   62\nfunction bestPlan(items, limit) {\n  // rows[count][space]: the best sum on this many centimeters, with the first `count` things\n  const rows = [new Array(limit + 1).fill(0)];\n  for (const { cm, price } of items) {\n    const above = rows[rows.length - 1];\n    rows.push(above.map((without, space) => (\n      space < cm ? without : Math.max(without, above[space - cm] + price)\n    )));\n  }\n\n  const total = rows[items.length][limit];\n  // The first column with the best sum: with less space, this sum is not possible.\n  let space = rows[items.length].indexOf(total);\n\n  // The way back: from the last row up to the first one.\n  const names = [];\n  for (let count = items.length; count > 0; count -= 1) {\n    // The number is not the one from the row above, so this thing is on the table.\n    if (rows[count][space] !== rows[count - 1][space]) {\n      const { name, cm } = items[count - 1];\n      names.push(name);\n      space -= cm;\n    }\n  }\n  return { total, names: names.reverse() };\n}\n\n// The tests take both functions from here.\nconst fleaMarket = { bestTotal, bestPlan };\nexport default fleaMarket;\n",
+      "nodes": [
+        {
+          "id": "d1-one-row",
+          "title": "Keep one row for the sum",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "const best = new Array(limit + 1).fill(0);"
+          },
+          "why": "After each thing, only the newest numbers are needed. So one row is enough, however many things there are.",
+          "alternative": "Keep all rows, as bestPlan does.",
+          "tradeoff": "It needs more memory, but then you can print the whole table and check it on paper."
+        },
+        {
+          "id": "d2-loop-direction",
+          "title": "Go from the long tables to the short ones",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "for (let space = limit; space >= cm; space -= 1) {"
+          },
+          "why": "The code reads a number further to the left. In this direction, that number is still the one from before this thing.",
+          "alternative": "Make a new row for each thing. Then the direction does not matter.",
+          "tradeoff": "It is harder to get wrong, but it makes a new array in every round."
+        },
+        {
+          "id": "d3-keep-all-rows",
+          "title": "Keep every row for the names",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "rows.push(above.map((without, space) => ("
+          },
+          "why": "The last row knows only sums. The rows above it show at which thing a sum came up.",
+          "alternative": "Keep a list of names next to each sum, in one row.",
+          "tradeoff": "There is no way back then. But the lists have to be copied again and again, and a push into a shared list is an easy mistake."
+        },
+        {
+          "id": "d4-first-column",
+          "title": "Start the way back at the first best column",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "let space = rows[items.length].indexOf(total);"
+          },
+          "why": "The row never falls from left to right. So the first column with the best sum is the shortest table that is long enough.",
+          "alternative": "Store the used space next to each sum, and compare both numbers.",
+          "tradeoff": "It says the rule for equal sums directly. But every comparison then has two parts."
+        },
+        {
+          "id": "d5-row-above",
+          "title": "Ask the row above",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "if (rows[count][space] !== rows[count - 1][space]) {"
+          },
+          "why": "The table already holds the answer: when the number did not change, the sum is possible without this thing.",
+          "alternative": "Fill a second table with true and false for \"this thing is taken\".",
+          "tradeoff": "The way back is then easier to read, but there are two tables to fill and to keep the same."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function bestPlan(items, limit) {\n  // At the start, there is one choice: the empty table.\n  let choices = [{ cm: 0, total: 0, names: [] }];\n  for (const { name, cm, price } of items) {\n    const withThing = choices\n      .filter((choice) => choice.cm + cm <= limit)\n      .map((choice) => ({ cm: choice.cm + cm, total: choice.total + price, names: [...choice.names, name] }));\n\n    // Little space comes first. For the same space, the higher sum comes first.\n    const sorted = [...choices, ...withThing].sort((a, b) => a.cm - b.cm || b.total - a.total);\n    choices = [];\n    let best = -1;\n    for (const choice of sorted) {\n      // A choice that needs more space has to bring more, or it is dropped.\n      if (choice.total > best) {\n        choices.push(choice);\n        best = choice.total;\n      }\n    }\n  }\n  // The sum grows from each choice to the next, so the last one is the best.\n  const { total, names } = choices[choices.length - 1];\n  return { total, names };\n}\n\nfunction bestTotal(items, limit) {\n  return bestPlan(items, limit).total;\n}\n\n// The tests take both functions from here.\nconst fleaMarket = { bestTotal, bestPlan };\nexport default fleaMarket;\n",
+      "nodes": [
+        {
+          "id": "d1-list-of-choices",
+          "title": "Keep choices and not columns",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "let choices = [{ cm: 0, total: 0, names: [] }];"
+          },
+          "why": "The list holds only groups that are really possible. A long table with few things does not make it longer.",
+          "alternative": "One number for each centimeter, as in approach 1.",
+          "tradeoff": "It is faster for many things on a short table, and its size is known before the start."
+        },
+        {
+          "id": "d2-new-list-of-names",
+          "title": "Copy the names for each new choice",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "names: [...choice.names, name]"
+          },
+          "why": "The old choice stays in the list too. So it needs its own names.",
+          "alternative": "Let each choice point to the choice that it came from, and collect the names at the end.",
+          "tradeoff": "Nothing is copied then, but it needs one more loop and a turn of the names."
+        },
+        {
+          "id": "d3-sort-order",
+          "title": "Sort by space, then by sum",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "sort((a, b) => a.cm - b.cm || b.total - a.total)"
+          },
+          "why": "After this, one walk through the list is enough. For equal space, the better choice stands first, so the other one is dropped.",
+          "alternative": "Both lists are already sorted by space, so you can also merge them step by step.",
+          "tradeoff": "It saves the sort, but it takes more lines and two indexes."
+        },
+        {
+          "id": "d4-drop",
+          "title": "Drop what cannot win any more",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "if (choice.total > best) {"
+          },
+          "why": "Another choice needs the same space or less and brings the same or more. Each later thing that fits here also fits there.",
+          "alternative": "Keep all choices and look for the best one at the end.",
+          "tradeoff": "That is shorter and still right, but the list can double with every thing."
+        }
+      ]
+    }
+  }
+}

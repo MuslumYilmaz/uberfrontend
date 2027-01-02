@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="sfl-flow-title sfl-flow-desc">
+  <title id="sfl-flow-title">The way of one change</title>
+  <desc id="sfl-flow-desc">Two frames: the browser on the left and the object service on the right. In the browser the search field and the filters write a new query into the address. Back, a link and a saved search also bring a query. Each time the function show runs, which picks one of the lists in memory: list A with 200 rows and the next cursor c_8f3, or list B with 96 rows and no further part. The list asks the service for what is missing, and the service sends parts and the total back. A part joins only its own list. The table draws the rows of one list.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#172033">The way of one change</text>
+    <rect x="40" y="78" width="580" height="440" rx="16" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="60" y="108" font-size="17" font-weight="700" fill="#46536b">The browser</text>
+    <rect x="728" y="78" width="196" height="440" rx="16" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="744" y="108" font-size="17" font-weight="700" fill="#46536b">Outside</text>
+    <rect x="60" y="126" width="204" height="80" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="76" y="157" font-size="19" font-weight="700" fill="#172033">Search and filters</text>
+    <text x="76" y="183" font-size="16" fill="#46536b">a click, or a pause</text>
+    <rect x="346" y="126" width="258" height="80" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="362" y="157" font-size="19" font-weight="700" fill="#172033">Table</text>
+    <text x="362" y="183" font-size="16" fill="#46536b">draws 32 rows of one list</text>
+    <rect x="60" y="272" width="204" height="80" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="76" y="303" font-size="19" font-weight="700" fill="#172033">Address</text>
+    <text x="76" y="329" font-size="16" fill="#46536b">one query as text</text>
+    <rect x="60" y="418" width="204" height="80" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="76" y="449" font-size="17" font-weight="700" fill="#172033">Back, a link,</text>
+    <text x="76" y="473" font-size="17" font-weight="700" fill="#172033">a saved search</text>
+    <rect x="346" y="272" width="258" height="226" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="362" y="303" font-size="19" font-weight="700" fill="#172033">Lists in memory</text>
+    <rect x="360" y="318" width="230" height="66" rx="8" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="372" y="344" font-size="16" font-weight="700" fill="#172033">A: Weber, Adler, cellar</text>
+    <text x="372" y="368" font-size="16" fill="#46536b">200 rows, next: c_8f3</text>
+    <rect x="360" y="394" width="230" height="66" rx="8" fill="#f3eefb" stroke="#6b41b0" stroke-width="1.5"/>
+    <text x="372" y="420" font-size="16" font-weight="700" fill="#172033">B: Weber, cellar</text>
+    <text x="372" y="444" font-size="16" fill="#46536b">96 rows, next: end</text>
+    <text x="362" y="484" font-size="16" font-weight="700" fill="#172033">a part joins only its own list</text>
+    <rect x="742" y="272" width="168" height="226" rx="12" fill="#ffffff" stroke="#172033" stroke-width="2"/>
+    <text x="756" y="303" font-size="19" font-weight="700" fill="#172033">Object service</text>
+    <text x="756" y="336" font-size="16" fill="#46536b">rows, 100 a time</text>
+    <text x="756" y="366" font-size="16" fill="#46536b">the total</text>
+    <text x="756" y="396" font-size="16" fill="#46536b">options, first 50</text>
+    <text x="756" y="426" font-size="16" fill="#46536b">names for ids</text>
+    <text x="756" y="456" font-size="16" fill="#46536b">long queries</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 206V270" stroke="#315ee8"/>
+    <path d="M122 258L130 270L138 258" stroke="#315ee8"/>
+    <path d="M130 418V354" stroke="#46536b"/>
+    <path d="M122 366L130 354L138 366" stroke="#46536b"/>
+    <path d="M264 312H344" stroke="#315ee8"/>
+    <path d="M332 304L344 312L332 320" stroke="#315ee8"/>
+    <path d="M604 342H740" stroke="#c2410c"/>
+    <path d="M728 334L740 342L728 350" stroke="#c2410c"/>
+    <path d="M742 418H606" stroke="#6b41b0"/>
+    <path d="M618 410L606 418L618 426" stroke="#6b41b0"/>
+    <path d="M475 272V208" stroke="#1f7a4a"/>
+    <path d="M467 220L475 208L483 220" stroke="#1f7a4a"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="142" y="245" font-size="16" font-weight="700" fill="#315ee8">1. a new query</text>
+    <text x="304" y="300" font-size="16" font-weight="700" fill="#315ee8" text-anchor="middle">2. show</text>
+    <text x="674" y="331" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">3. ask</text>
+    <text x="674" y="407" font-size="16" font-weight="700" fill="#6b41b0" text-anchor="middle">4. part</text>
+    <text x="488" y="245" font-size="16" font-weight="700" fill="#1f7a4a">5. rows</text>
+  </g>
+</svg>

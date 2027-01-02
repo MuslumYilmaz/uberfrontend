@@ -21,6 +21,11 @@ describe('isUnlinkedSourceUrl', () => {
     expect(isUnlinkedSourceUrl('https://roundz.substack.com/p/x')).toBeFalse();
   });
 
+  it('drops the link for the LinkedIn address that stands for an unnamed post, and keeps the posts themselves linked', () => {
+    expect(isUnlinkedSourceUrl('https://www.linkedin.com/feed/')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.linkedin.com/posts/x-activity-1')).toBeFalse();
+  });
+
   it('drops the link for Glassdoor reviews and keeps GitHub linked outside the take-home repos listed by path', () => {
     expect(isUnlinkedSourceUrl('https://www.glassdoor.com/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://www.glassdoor.co.in/Interview/x.htm')).toBeTrue();
@@ -38,6 +43,8 @@ describe('isUnlinkedSourceUrl', () => {
     expect(isUnlinkedSourceUrl('https://www.glassdoor.sg/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://www.glassdoor.ie/Interview/x.htm')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://www.interviewexperiences.in/Interview/x.htm')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.theworker.co.il/company/interviews/x')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://interview.tw/i/x')).toBeTrue();
     expect(isUnlinkedSourceUrl('https://github.com/HarryXiong24/tesla-energy-service-demo-project')).toBeFalse();
     for (const repo of [
       'AminaHaque27/visa-ui-gen', 'Evan-Varan/Visa_DesignSystemEngineering_TakeHomeAssignment', 'Harrison-Lara/visa-interview', 'JWest2323/library-app',

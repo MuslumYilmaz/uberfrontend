@@ -1,0 +1,56 @@
+{
+  "id": "js-feature-flag-client",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "90e5737a3ca470b2c7bd161d24db6d4027bae56836134c285c3e4818538d694f",
+  "pageHash": "f2caab9971c997c7710a693842b5067995ea5e930da5b733ab77c09a2c37f047",
+  "checksHash": "f14ddfd68767ad9b9c1cb29e8ffc1d670082c046a6679caac8b1b6d6e3316694",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 12,
+      "passedAllChecks": 12
+    },
+    "A4": {
+      "count": 10,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Not checked, and left like this: the pause after a failure that one client shares with another one, while the answers, the requests and the local values of two clients are checked; and a waiting call that takes a later local value when its request fails (when the request succeeds, this is checked).",
+    "B4": "Not checked, and left like this: the pause after a failure that one client shares with another one, while the answers, the requests and the local values of two clients are checked; and a waiting call that takes a later local value when its request fails (when the request succeeds, this is checked)."
+  }
+}

@@ -1,0 +1,71 @@
+// Wrong: Close all makes a new tree with a new key. All answers are gone, and each river loads again.
+import React, { useState } from 'react';
+import { BranchNote } from './BranchNote';
+import { loadSideRivers, type River } from './server';
+
+type Branch = readonly River[] | 'loading' | 'failed';
+
+interface RiverItemProps {
+  river: River;
+  /** Goes up by one with every click on Close all. */
+  closedAll: number;
+}
+
+/** One river with everything below it. It stays in the HTML when a river above it is closed, so it keeps its state. */
+function RiverItem({ river, closedAll }: RiverItemProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [branch, setBranch] = useState<Branch | null>(null);
+
+
+  async function load() {
+    setBranch('loading');
+    try {
+      setBranch(await loadSideRivers(river.id));
+    } catch {
+      setBranch('failed');
+    }
+  }
+
+  function toggle() {
+    setIsOpen(!isOpen);
+    if (!isOpen && (branch === null || branch === 'failed')) load();
+  }
+
+  return (
+    <li>
+      <button type="button" aria-expanded={isOpen} onClick={toggle}>
+        {river.name}
+      </button>
+      {branch !== null && (
+        <div hidden={!isOpen}>
+          {typeof branch !== 'string' && branch.length > 0 ? (
+            <ul role="list">
+              {branch.map((sideRiver) => (
+                <RiverItem key={sideRiver.id} river={sideRiver} closedAll={closedAll} />
+              ))}
+            </ul>
+          ) : (
+            <BranchNote state={typeof branch === 'string' ? branch : 'empty'} name={river.name} onTryAgain={load} />
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function RiverTree({ rivers }: { rivers: readonly River[] }) {
+  const [closedAll, setClosedAll] = useState(0);
+
+  return (
+    <>
+      <button type="button" className="close-all" onClick={() => setClosedAll(closedAll + 1)}>
+        Close all
+      </button>
+      <ul key={closedAll} className="tree" role="list">
+        {rivers.map((river) => (
+          <RiverItem key={river.id} river={river} closedAll={closedAll} />
+        ))}
+      </ul>
+    </>
+  );
+}

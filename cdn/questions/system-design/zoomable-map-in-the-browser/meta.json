@@ -1,0 +1,124 @@
+{
+  "id": "zoomable-map-in-the-browser",
+  "title": "Design a Zoomable Map in the Browser: Tiles, Gestures and Markers",
+  "description": "Design the map of a national park that people drag and zoom: 1,900 km of paths, 26,000 places, tiles on a weak mountain line, a pinch over three zoom levels, markers, and an area for a walk without a connection.",
+  "tags": [
+    "accessibility",
+    "caching",
+    "cancellation",
+    "events",
+    "frontend-architecture",
+    "memory",
+    "offline-first",
+    "performance",
+    "rendering",
+    "service-worker",
+    "state-management",
+    "web-workers"
+  ],
+  "companies": [
+    "salesforce"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2027-01-01",
+  "seo": {
+    "title": "Map Tiles System Design: A Zoomable Map in the Browser",
+    "description": "Frontend system design for a map that people drag and zoom: how map tiles work, pinch gestures, markers and clusters, memory, and maps offline."
+  },
+  "premiumPreview": {
+    "summary": "A map of a national park, for a desk at home and for a phone on the mountain with a weak line. The page decides on tiles, gestures, markers and a saved area, and follows one pinch from the first touch to the last tile.",
+    "learningOutcomes": [
+      "Choose what a map tile contains, and work out which tiles a screen needs.",
+      "Decide which tiles are asked for while two fingers still move, and what people see until they arrive.",
+      "Choose how map and markers are drawn, and how a tap finds its place.",
+      "Decide what a walker takes along for a day without a connection, and how a closed path reaches the map.",
+      "Decide what somebody gets who cannot see or drag the map."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of one pinch over three zoom levels, the typed view, tile and service contracts, two diagrams, the rules for fingers, wheel and keys, and the tables of numbers and failures."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/zoomable-map-in-the-browser.md",
+    "primaryKeyword": "map tiles system design",
+    "searchIntent": "Prepare a frontend system design answer for a map that people drag and zoom, with tiles, gestures, markers and offline areas.",
+    "readerPromise": "The reader can explain how a tile number follows from position and zoom, which tiles are loaded while the fingers still move, what fills the gaps, how markers and clusters work, and what a walker needs to take along for a day without a connection.",
+    "uniqueAngle": "Follow one pinch over three zoom levels on a weak mountain line, while two tiles of a zoom level in between are still on their way, with the same numbers in the text, the types, both diagrams and the model behind them.",
+    "factCheckedAt": "2027-01-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "salesforce",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/7369785/",
+        "sourceTitle": "Salesforce frontend interview loop, November 2025 (LeetCode Discuss)",
+        "checkedAt": "2027-01-01"
+      }
+    ]
+  },
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the browser map of a national park with 1,900 km of paths and 26,000 places, such as huts and springs. People plan a walk at a desk and open the map again on the mountain, on a phone with a weak line or none. They drag the map and zoom between nine levels. Walk through tiles, view, gestures and markers. Then follow a pinch from zoom 9 to zoom 12 while tiles of zoom 10 are still on their way. Close with a walk without a connection.",
+    "constraints": [
+      "After the first load, missing tiles leave no holes.",
+      "People can see how old the news about closed paths is.",
+      "Keyboard and screen reader users can find every place."
+    ],
+    "expectedDecisions": [
+      "Draw vector tiles on one canvas, and place the markers above it as buttons.",
+      "Ask for the tiles in sight first, two at a time on a weak line, and let a coarser tile stand in until they arrive.",
+      "Keep closed paths out of the tiles, and show how old their list is."
+    ],
+    "prerequisites": [
+      "Pointer events",
+      "AbortController",
+      "Service workers"
+    ],
+    "coreSkills": [
+      "Tile numbers",
+      "Loading while the view moves",
+      "Markers and clusters",
+      "Maps without a connection"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Position and zoom give the tile number.",
+        "Every gap is filled."
+      ],
+      "strongSignals": [
+        "Limits the requests.",
+        "Closed paths stay out of the tiles."
+      ],
+      "expertStretch": "Say what a screen reader gets.",
+      "redFlag": "Redrawing on every pointer event."
+    }
+  },
+  "contentSchemaVersion": 2
+}

@@ -1,0 +1,57 @@
+{
+  "id": "react-side-menu-practice-clocks",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "89ee6f52402ecff0d07663b7567cc8e01e7a6f6fefeffa257f60097de26a92bc",
+  "pageHash": "16a3bc75f0a490868d9e32b43c9bd70612fd2abf58c67a316ccb9813621f91d0",
+  "checksHash": "c8ed82a7ca45e54828f42ea0fc91cb69d7a221e0f0eac36d9d540aa183eee4b7",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 11,
+      "passedAllChecks": 10
+    },
+    "A4": {
+      "count": 11,
+      "passedAllChecks": 7
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "Two rules of the page cannot be checked: the runner has no step that hides the browser tab, and it does not see animation frames. The page itself says so for the frames. Both rules stay, because they are part of a right clock. Every other wrong solution of the reviews fails now. The second way passes all 8 checks when the app uses it; the review put it in under a name that the app does not import.",
+    "A4": "Two rules of the page cannot be checked: the runner has no step that hides the browser tab, and it does not see animation frames. The page itself says so for the frames. Both rules stay, because they are part of a right clock. Every other wrong solution of the reviews fails now. The second way passes all 8 checks when the app uses it; the review put it in under a name that the app does not import.",
+    "B4": "Two rules of the page cannot be checked: the runner has no step that hides the browser tab, and it does not see animation frames. The page itself says so for the frames. Both rules stay, because they are part of a right clock. Every other wrong solution of the reviews fails now. The second way passes all 8 checks when the app uses it; the review put it in under a name that the app does not import."
+  }
+}

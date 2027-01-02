@@ -1736,7 +1736,8 @@
     "access": "premium",
     "updatedAt": "2026-01-31",
     "companies": [
-      "apple"
+      "apple",
+      "morgan-stanley"
     ],
     "seo": {
       "title": "Build Accessible Confirm Dialog in HTML",

@@ -131,7 +131,13 @@ const THRESHOLDS = {
   // brought /coding to 1,157,880 bytes; 1_170_000 leaves room for about 4 more cards.
   // Raised from 1_170_000 on 2026-12-30: the five coding tasks written for reported questions at D. E. Shaw and Zscaler
   // brought /coding to 1,172,704 bytes; 1_185_000 leaves room for about 4 more cards.
-  codingHtmlBytes: 1_185_000,
+  // Raised from 1_185_000 on 2026-12-31: the eleven coding tasks written for reported questions at Wix, Yahoo and
+  // Postman brought /coding to 1,205,242 bytes; 1_215_000 leaves room for about 3 more cards.
+  // Raised from 1_215_000 on 2027-01-01: the six coding tasks written for reported questions at Palo Alto Networks,
+  // Autodesk and Morgan Stanley brought /coding to 1,221,276 bytes; 1_230_000 leaves room for about 3 more cards.
+  // Raised from 1_230_000 on 2027-01-01: the ten coding tasks written for reported questions at Oracle, Salesforce and
+  // Atlassian brought /coding to 1,247,993 bytes; 1_260_000 leaves room for about 4 more cards.
+  codingHtmlBytes: 1_260_000,
   // Raised from 80_000_000 on 2026-12-05: the same waves, two trivia pages of theirs and the OAuth token storage page
   // brought the prerendered HTML to 81,322,399 bytes; a free coding page adds 100 to 120 KB, a locked one about 50 KB.
   // Raised from 82_000_000 on 2026-12-09: three long free trivia pages (Prism in Angular SSR, mocked API vs contract
@@ -165,7 +171,16 @@ const THRESHOLDS = {
   // Raised from 104_500_000 on 2026-12-30: the D. E. Shaw and Zscaler guides (302,303 and 311,691 bytes) and their ten
   // new library pages (1,644,286 bytes) brought the total to 106,568,359 bytes. 107_000_000 leaves room for one more
   // guide with a few pages.
-  totalHtmlBytes: 107_000_000,
+  // Raised from 107_000_000 on 2026-12-31: the Wix, Yahoo and Postman guides (344,045, 323,263 and 293,054 bytes) and
+  // their nineteen new library pages (3,081,365 bytes) brought the total to 111,316,761 bytes. 112_000_000 leaves room
+  // for one more guide with a few pages.
+  // Raised from 112_000_000 on 2027-01-01: the Palo Alto Networks, Autodesk and Morgan Stanley guides (295,223, 322,177
+  // and 351,586 bytes) and their thirteen new library pages (2,243,912 bytes) brought the total to 115,057,411 bytes.
+  // 115_500_000 leaves room for one more guide with a few pages.
+  // Raised from 115_500_000 on 2027-01-01: the Oracle, Salesforce and Atlassian guides (356,473, 352,277 and 347,042
+  // bytes) and their 21 new library pages (3,696,211 bytes) brought the total to 120,616,217 bytes. 121_500_000 leaves
+  // room for one more guide with a few pages.
+  totalHtmlBytes: 121_500_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

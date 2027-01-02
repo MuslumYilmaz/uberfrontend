@@ -1,0 +1,58 @@
+{
+  "id": "js-evaluate-formula-string",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "a2c148d568153720e18c9ef021475d375743b680c05d244bd8f7404996efaf17",
+  "pageHash": "0d368b5f78701a9bc1b632d234b24c79b8e37266959a8ab08b0500cad2b05fa5",
+  "checksHash": "cdad590d8504b234e9998b5f92a2c8520c150fc5a97e3eef7658bc9b7a48d6b4",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 12,
+      "passedAllChecks": 12
+    },
+    "A4": {
+      "count": 12,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The check for eval and new Function replaces them while four formulas are worked out, so code that saved them earlier gets through. No text of a visitor is run as code there, and the usual way, one call for each formula, fails. Nobody can test every kind of rounding; seven kinds are kept as wrong fixtures. The limit of a quarter of a second is a promise of the page and needs a clock; a call that is a little too slow gets a second try. The sentence about thousands of waiting calls is advice and not a rule.",
+    "B4": "The check for eval and new Function replaces them while four formulas are worked out, so code that saved them earlier gets through. No text of a visitor is run as code there, and the usual way, one call for each formula, fails. Nobody can test every kind of rounding; seven kinds are kept as wrong fixtures. The limit of a quarter of a second is a promise of the page and needs a clock; a call that is a little too slow gets a second try. The sentence about thousands of waiting calls is advice and not a rule.",
+    "C3": "The check for eval and new Function replaces them while four formulas are worked out, so code that saved them earlier gets through. No text of a visitor is run as code there, and the usual way, one call for each formula, fails. Nobody can test every kind of rounding; seven kinds are kept as wrong fixtures. The limit of a quarter of a second is a promise of the page and needs a clock; a call that is a little too slow gets a second try. The sentence about thousands of waiting calls is advice and not a rule.",
+    "C4": "The check for eval and new Function replaces them while four formulas are worked out, so code that saved them earlier gets through. No text of a visitor is run as code there, and the usual way, one call for each formula, fails. Nobody can test every kind of rounding; seven kinds are kept as wrong fixtures. The limit of a quarter of a second is a promise of the page and needs a clock; a call that is a little too slow gets a second try. The sentence about thousands of waiting calls is advice and not a rule."
+  }
+}

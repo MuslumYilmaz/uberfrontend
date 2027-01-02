@@ -98,16 +98,6 @@ export const MACHINE_CODING_ROUNDS: readonly MachineCodingRound[] = [
     tools: 'CodeSandbox in 2024, React in 2023',
     practice: [FILE_EXPLORER],
   },
-  // LC 8283595
-  {
-    company: 'Postman',
-    role: 'Software Engineer Frontend',
-    years: [2026],
-    reports: 1,
-    task: 'A form builder: add fields in a side panel, see the live form and submit its values.',
-    tools: 'React',
-    similar: [SCHEMA_FORM],
-  },
   // Medium @yashpreetbathla (May 2026)
   {
     company: 'Headout',

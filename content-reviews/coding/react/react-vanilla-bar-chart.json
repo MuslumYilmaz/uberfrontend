@@ -1,0 +1,57 @@
+{
+  "id": "react-vanilla-bar-chart",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "092001b4ec13e5f1dc676764c01c8c41beb94f9bc4a849a85e802619ee4bbe02",
+  "pageHash": "3e0e54cb2e1a137d64b01f6061bbd00672fbb564546f4b545a8fdac5a6d49e78",
+  "checksHash": "1f230807b60df549d5da19b714ed2a8ed344938b5a1ae13be42ea399640d869f",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Not checked, and left like this: a line that is painted over a value passes when it misses the middle of the text, because the checks look at the middle only. A line of 2 px passes too, because the page says that 1 px more or less makes no difference. One mistake can turn more than one check red, because the test bench looks at all texts together.",
+    "B4": "Not checked, and left like this: a line that is painted over a value passes when it misses the middle of the text, because the checks look at the middle only. A line of 2 px passes too, because the page says that 1 px more or less makes no difference. One mistake can turn more than one check red, because the test bench looks at all texts together.",
+    "C4": "The name of each check says its main point. The check of the lines also reads the report of the test bench on the texts, and the one of the picture also looks at the bars after the same list is drawn again. The hint on the lines speaks of the numbers of two lists, and for the second list only one number is measured."
+  }
+}

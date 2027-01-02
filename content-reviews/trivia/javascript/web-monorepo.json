@@ -1,0 +1,165 @@
+{
+  "contentId": "web-monorepo",
+  "tech": "javascript",
+  "query": "frontend monorepo interview questions monorepo vs polyrepo upgrade react in a monorepo",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "Two searches limited to greatfrontend.com on 2026-12-31 found no page that answers what a monorepo is, how to structure one or how to upgrade React in it. The closest one is an article on npm interview questions. Its excerpts name a question on how workspaces resolve a shared dependency and mention two copies of React as the result of a forced install, which belongs to our page on npm versions as well. The site itself could not be opened. Look again when that is possible."
+  },
+  "competitors": [
+    {
+      "label": "Nx documentation: Monorepo vs Polyrepo",
+      "url": "https://nx.dev/docs/kb/monorepo-vs-polyrepo",
+      "category": "canonical_docs",
+      "selectionReason": "The documentation of one of the two tools that the question usually names, on exactly the comparison that people search for. Only this page is compared. Other pages of the Nx documentation cover more, for example one version of a library for all projects. The site could not be opened from the work machine, so only the excerpts of a web search were read (2026-12-31). What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page treats the choice as a decision about the organization: who may read the code, who owns it, whether teams want the same versions. That is more than our page says about teams, so realWorldUseCases stays a tie. In the excerpts there is no change that is followed from the shared package into an app. Our page runs one and shows both results. The usual next question, how a new major version gets into all packages, is not answered on this page, and ours answers it with the trap that comes with it. The verdict on follow-ups needs a second look when the full page can be read, together with the other Nx pages.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "So CI has to test the changed package **and everybody who uses it**",
+          "But `npm ls react` still showed two versions"
+        ],
+        "followUpConfusion": [
+          "An app gets the folder only if the version of the folder fits its range.",
+          "It says which versions are fine, and not which copy is found."
+        ]
+      },
+      "theirStrengths": [
+        "Names access to the code as the hard limit: who clones a repository gets all of it.",
+        "Says that several monorepos in one company are a normal result, split at a real border.",
+        "Says that teams with different answers on versions, owners and branches will fight over a shared repository."
+      ],
+      "theirGaps": [
+        "The excerpts show no order of steps for a new major version of React.",
+        "The text comes from the maker of a monorepo tool, and says little about working without one."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists the questions that an organization has to settle first: versions, code owners, rules for imports, long branches or trunk-based work."
+        ],
+        "actionableExamples": [
+          "The excerpts give reasons and settings, but no run of a change through several packages."
+        ],
+        "followUpConfusion": [
+          "Answers when several repositories fit better. The excerpts of this page name no trap in the daily work."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the page once it can be reached, and compare its reasons for several repositories with our list of when not to use a monorepo."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "techinterview.org: Frontend Monorepos, Turborepo, Nx, and the State of 2026",
+      "url": "https://www.techinterview.org/post/3233475107/frontend-monorepos-turborepo-nx-2026/",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader, a frontend candidate, and found first for the interview form of the question. The site could not be opened from the work machine, so only the excerpts of a web search were read (2026-12-31). What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The article gives a candidate the usual layout, two ways to version packages, Turborepo next to Nx and an honest list of reasons against a monorepo. That is a good base for follow-ups, so followUpConfusion stays a tie. The excerpts describe what CI does in general and do not say how a team brings a new major version of React into many packages, which is one of the reported questions. Our page answers it in seven steps and shows what goes wrong in between.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The office tool goes first, because five colleagues can call you.",
+          "If an app misses the date, move the switch"
+        ],
+        "actionableExamples": [
+          "The second one stops with an error",
+          "`npm dedupe` repaired it."
+        ]
+      },
+      "theirStrengths": [
+        "Describes when Turborepo and when Nx fits, in words that a candidate can use.",
+        "Separates packages that move together from packages with versions of their own.",
+        "Names moving too early as a mistake of small teams."
+      ],
+      "theirGaps": [
+        "In what could be read, an upgrade of a framework does not appear.",
+        "It promises a much faster CI and shows no measurement in the excerpts.",
+        "No word on two copies of React."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of teams and pull requests in general. No project is followed in the excerpts."
+        ],
+        "actionableExamples": [
+          "Shows a layout with apps and packages. A run with its output could not be seen."
+        ],
+        "followUpConfusion": [
+          "Covers versions, tools, drawbacks and the relation to micro-frontends in related articles."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the article once it can be reached, and check whether its part on versioning answers more than our row on versions and releases."
+        ]
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Understanding Code Management with Monorepos and Turborepo",
+      "url": "https://www.geeksforgeeks.org/mern/understanding-code-management-with-monorepos-and-turborepo/",
+      "category": "tutorial_reference",
+      "selectionReason": "A short tutorial on the same subject that ranks for the basic question. The page was opened and read in full on 2026-12-31.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page explains the idea in a few plain sentences, names Turborepo, Lerna, Nx and Bazel, and lists ten steps from an empty folder to a pipeline. The steps stay general: no package.json of a workspace, no output and no error is shown. Its Turborepo config has the key pipeline, which Turborepo 2 renamed. It lists four benefits and no disadvantage apart from the remark that a large monorepo is hard to manage. Who may import whom, who owns a package, when not to use a monorepo and upgrades are missing. Our page has all four, with runs.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A `CODEOWNERS` file names a team for each folder. GitHub asks it for a review",
+          "Many people may see only a part of the code, for example agencies."
+        ],
+        "actionableExamples": [
+          "It puts links into `node_modules`, and `npm ls` prints them as arrows.",
+          "The option `-w` runs a script in one package only"
+        ],
+        "followUpConfusion": [
+          "A monorepo is not one big app. Each app is still built and released on its own.",
+          "The bundler of each app has to take the app's own copy."
+        ]
+      },
+      "theirStrengths": [
+        "Easy to read, with short sections.",
+        "Shows the way from an empty folder to a first Turborepo setup.",
+        "Names Bazel for repositories with several languages."
+      ],
+      "theirGaps": [
+        "No rule for imports between apps and packages.",
+        "No comparison with several repositories.",
+        "No drawbacks and no word on versions of shared libraries."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A website and a mobile app that share one design system, in one sentence."
+        ],
+        "actionableExamples": [
+          "Commands for a new folder, npm init and Turborepo, a turbo.json and three scripts, all without output."
+        ],
+        "followUpConfusion": [
+          "Explains what Turborepo adds: only changed parts are built, results are cached, tasks run in parallel."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

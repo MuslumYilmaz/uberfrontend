@@ -49,6 +49,15 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     mixed: true,
     evidence: 'Screens and loops name React, JavaScript and TypeScript, and one reported autocomplete allowed Vue or React.',
   },
+  atlassian: {
+    framework: 'react',
+    mixed: true,
+    evidence: 'Candidates built their small apps in React, and the Karat screen had a list without a framework.',
+  },
+  autodesk: {
+    framework: 'react',
+    evidence: 'Every build in the accounts that names a framework is in React, and no account has a question on Angular.',
+  },
   binance: {
     framework: 'react',
     mixed: true,
@@ -172,6 +181,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'React components in 2024 to 2025 accounts, plain JavaScript only in 2020 to 2021.',
   },
+  'morgan-stanley': {
+    framework: 'angular',
+    mixed: true,
+    evidence: 'The accounts name Angular for some teams and React for others, so ask which one your team uses.',
+  },
   netflix: {
     framework: 'javascript',
     mixed: true,
@@ -191,6 +205,19 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     mixed: true,
     evidence: 'React is the only framework named, in a 2023 exercise and a 2024 streaming UI report. Other accounts name JavaScript without a framework.',
   },
+  oracle: {
+    framework: 'react',
+    evidence: 'The newest frontend accounts ask about React hooks and rendering. Some also ask for a comparison with Angular.',
+  },
+  'palo-alto-networks': {
+    framework: 'react',
+    mixed: true,
+    evidence: 'The builds of the senior jobs are in React. A web developer in Israel had questions on Angular in 2025.',
+  },
+  postman: {
+    framework: 'react',
+    evidence: 'Every account that names a framework names React, and so do the open jobs that we saw in a search.',
+  },
   revolut: {
     framework: 'react',
     evidence: 'An hour of React and TypeScript live coding.',
@@ -198,6 +225,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
   rippling: {
     framework: 'react',
     evidence: "Rippling's engineering blog says React is behind almost all of its user interfaces (2024), and the frontend builds reported in 2024 and 2025 are React.",
+  },
+  salesforce: {
+    framework: 'react',
+    mixed: true,
+    evidence: 'Candidates were asked about React, and they built small things in plain JavaScript, HTML and CSS.',
   },
   servicenow: {
     framework: 'javascript',
@@ -252,10 +284,19 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'angular',
     evidence: 'The 2026 frontend account debugged Angular UI code, and a 2023 commenter names Angular and JavaScript.',
   },
+  wix: {
+    framework: 'react',
+    evidence: 'Every account that names a framework names React, and so do the frontend adverts that we saw in a search.',
+  },
   xai: {
     framework: 'react',
     aliases: ['x.ai'],
     evidence: 'Postings ask for a small React app in TypeScript.',
+  },
+  yahoo: {
+    framework: 'react',
+    mixed: true,
+    evidence: 'Two builds are in React, and three accounts since 2023 have a task in plain JavaScript.',
   },
   zalando: {
     framework: 'react',

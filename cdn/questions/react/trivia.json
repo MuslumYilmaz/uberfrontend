@@ -261,6 +261,9 @@
       "rendering",
       "basics"
     ],
+    "companies": [
+      "palo-alto-networks"
+    ],
     "updatedAt": "2026-12-27",
     "incidentCard": {
       "title": "Render Purity Reality Check",
@@ -444,7 +447,8 @@
       "deel",
       "goldman-sachs",
       "expedia",
-      "american-express"
+      "american-express",
+      "postman"
     ],
     "seo": {
       "title": "Functional vs class components in React: what is the difference?",
@@ -1098,7 +1102,8 @@
       "netflix",
       "notion",
       "deel",
-      "american-express"
+      "american-express",
+      "oracle"
     ]
   },
   {
@@ -1921,7 +1926,8 @@
     "companies": [
       "shopee",
       "binance",
-      "expedia"
+      "expedia",
+      "autodesk"
     ],
     "difficulty": "intermediate",
     "importance": 5,
@@ -2157,6 +2163,9 @@
       "state",
       "inputs",
       "basics"
+    ],
+    "companies": [
+      "palo-alto-networks"
     ],
     "updatedAt": "2026-10-12",
     "seo": {
@@ -2885,6 +2894,9 @@
       "rendering",
       "basics"
     ],
+    "companies": [
+      "autodesk"
+    ],
     "updatedAt": "2026-12-27",
     "seo": {
       "title": "What do React fragments do and when should you use them?",
@@ -3390,7 +3402,8 @@
       "goldman-sachs",
       "ibm",
       "epam",
-      "zscaler"
+      "zscaler",
+      "palo-alto-networks"
     ],
     "description": "`useMemo` caches a computed value and `useCallback` caches a function, and both return the cached one until a dependency changes. They make a render slower when they save nothing, because both compare dependencies on every render and use memory. They pay off for slow calculations and for stable references that let a `React.memo` child or an effect skip work.",
     "seo": {
@@ -3669,7 +3682,9 @@
       "ibm",
       "american-express",
       "de-shaw",
-      "zscaler"
+      "zscaler",
+      "morgan-stanley",
+      "oracle"
     ],
     "seo": {
       "title": "React Reconciliation: How the Diffing Algorithm Works",
@@ -4311,7 +4326,8 @@
     "technology": "react",
     "companies": [
       "jpmorgan",
-      "xai"
+      "xai",
+      "oracle"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -4629,6 +4645,9 @@
       "performance",
       "state-management"
     ],
+    "companies": [
+      "postman"
+    ],
     "updatedAt": "2026-12-27",
     "seo": {
       "title": "React State Batching: Why Updates Are Batched",
@@ -4831,7 +4850,8 @@
     "importance": 4,
     "companies": [
       "walmart",
-      "bloomberg"
+      "bloomberg",
+      "salesforce"
     ],
     "description": "Context gets slow because each new Provider value re-renders every component that reads it, even if the part it uses did not change. An inline object is new on every render, and wrapping the consumer in `memo()` does not stop this. The fixes are memoizing Provider values, splitting contexts, narrowing provider scope and, for fast-changing data, a store with selectors.",
     "answer": {
@@ -5803,7 +5823,8 @@
       "american-express",
       "cisco",
       "epam",
-      "de-shaw"
+      "de-shaw",
+      "morgan-stanley"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -7548,7 +7569,8 @@
     ],
     "importance": 3,
     "companies": [
-      "bytedance"
+      "bytedance",
+      "salesforce"
     ],
     "answer": {
       "blocks": [
@@ -8401,7 +8423,8 @@
       "cisco",
       "epam",
       "de-shaw",
-      "zscaler"
+      "zscaler",
+      "yahoo"
     ],
     "answer": {
       "blocks": [
@@ -9275,7 +9298,8 @@
     ],
     "importance": 4,
     "companies": [
-      "epam"
+      "epam",
+      "palo-alto-networks"
     ],
     "answer": {
       "blocks": [

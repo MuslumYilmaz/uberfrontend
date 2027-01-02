@@ -32,7 +32,7 @@ export const QUESTION_GROUPS: readonly { readonly audience: QuestionAudience; re
   {
     audience: 'general',
     title: 'General engineering loops',
-    intro: 'Asked in interviews for general software engineers rather than frontend roles. They are not counted in the questions above.',
+    intro: 'Asked in interviews for general or full-stack software engineers rather than frontend roles. They are not counted in the questions above.',
   },
 ];
 

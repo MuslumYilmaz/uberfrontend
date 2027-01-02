@@ -1,0 +1,56 @@
+{
+  "id": "js-knapsack-best-value",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "c7ebf4711ac287d770b59aed51b558f0209f5c160a9854b48b23f638a34ba0bb",
+  "pageHash": "e27926f494e6e45551481dd9eaf94c5e5eb8a9ef2befae4755eca02cdacdc739",
+  "checksHash": "708aafbad4a0aa37740114c886fc2810e9a229eddbdf8788da4eb2992352ea79",
+  "reviewedAt": "2027-01-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 20,
+      "passedAllChecks": 20
+    },
+    "A4": {
+      "count": 14,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The page says that no call depends on an earlier one and that a name can be any text. The checks try 225 pairs of common signs in the key of a memory between calls, with the name at the start and at the end. Solutions that join texts with rare control characters stay unseen: no list of signs is complete. Speed is a rule of the task, so the long lists need the real clock. The references, the blind solutions and the other right solutions run all 24 tests in about 0.2 seconds or less, and one call may take 0.2 seconds.",
+    "C3": "The page says that no call depends on an earlier one and that a name can be any text. The checks try 225 pairs of common signs in the key of a memory between calls, with the name at the start and at the end. Solutions that join texts with rare control characters stay unseen: no list of signs is complete. Speed is a rule of the task, so the long lists need the real clock. The references, the blind solutions and the other right solutions run all 24 tests in about 0.2 seconds or less, and one call may take 0.2 seconds."
+  }
+}

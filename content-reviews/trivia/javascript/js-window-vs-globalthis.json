@@ -1,0 +1,166 @@
+{
+  "contentId": "js-window-vs-globalthis",
+  "tech": "javascript",
+  "query": "window vs globalthis interview question",
+  "reviewedAt": "2027-01-01",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: globalThis",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis",
+      "category": "canonical_docs",
+      "selectionReason": "The reference page that comes first for this name. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The reference explains exactly what globalThis is, also the proxy in front of the object, and lists the versions. So followUpConfusion stays a tie. In the excerpts, its use is a short feature test. Our page runs the same lines in seven places and shows a failure for each trap: a page that says the wrong weather, a list from an iframe, a component that breaks hydration.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "**For one list that two copies of a package share.**",
+          "**It does not find the server.**"
+        ],
+        "actionableExamples": [
+          "We removed `weather.js`.",
+          "console.log(name, name in window);"
+        ]
+      },
+      "theirStrengths": [
+        "Exact about the value: in a browser it is a proxy of the real object.",
+        "Names the older ways and why each one fails somewhere.",
+        "Has a table with the versions of browsers and Node.js."
+      ],
+      "theirGaps": [
+        "The excerpts do not show what becomes a property of the object and what does not.",
+        "The excerpts say nothing on server rendering or hydration.",
+        "Elements with an id and iframes do not appear in the excerpts."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Says that code for several environments can test for a feature with it."
+        ],
+        "actionableExamples": [
+          "A test of the type of one function on the object, and a comparison with window."
+        ],
+        "followUpConfusion": [
+          "Says that it is writable and can be hidden, and that hosts may give another value than the global object."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add a sentence on the WindowProxy, the layer in front of the object, if a reader asks for it.",
+          "Open the page once it can be reached, and compare its list of older ways with our follow-up."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: What is the difference between the Window object and the Document object?",
+      "url": "https://www.greatfrontend.com/questions/quiz/what-is-the-difference-between-the-window-object-and-the-document-object",
+      "category": "interview_prep",
+      "selectionReason": "The question of this site that is closest. A page on globalThis was not in the results. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer separates window and document clearly and calls window the global object. In the excerpts it says that global variables and functions become its properties, without the exception of let, const and class. Node.js, workers and globalThis do not appear. Our page shows the exception in a run, and says what the names are in other places.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "With [server rendering](/javascript/trivia/web-csr-vs-ssr), your components first run in Node.js."
+        ],
+        "actionableExamples": [
+          "ladder false",
+          "TypeScript 5.9 says"
+        ],
+        "followUpConfusion": [
+          "But the language keeps them in a second list, which is not an object.",
+          "`document` is the HTML page in it, and it is one property of `window`."
+        ]
+      },
+      "theirStrengths": [
+        "A short model answer that can be learned.",
+        "Lists for both objects what belongs to them.",
+        "Uses pictures of everyday use, such as size of the window and selecting an element."
+      ],
+      "theirGaps": [
+        "The excerpts do not mention globalThis, global or self.",
+        "The excerpts do not say what happens on a server.",
+        "The excerpts do not separate var from let and const."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Says which object to use for the browser and which for the content of the page."
+        ],
+        "actionableExamples": [
+          "A few lines that read a property of each object."
+        ],
+        "followUpConfusion": [
+          "Says that document is a property of window."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Window Object in JavaScript",
+      "url": "https://www.geeksforgeeks.org/javascript/window-object-in-javascript/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site on the window object. It was opened and read in full on 2027-01-01. The date on it is July 2025. A page of the site on globalThis was not in the results.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page is a list of the properties and methods of window, one line for each, with two short examples. It does not say that window is the global object, and globalThis, self as a general name, Node.js and modules do not appear. It is the better place to look up one property. Our page answers the question itself.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "**For everything else, take a module.**"
+        ],
+        "actionableExamples": [
+          "It writes to the old property `window.status`, which turns every value into a text."
+        ],
+        "followUpConfusion": [
+          "the global object, which is also the browser tab",
+          "In Node.js, `globalThis.innerWidth` is `undefined`, and the mistake shows later."
+        ]
+      },
+      "theirStrengths": [
+        "A long list of properties and methods in one place.",
+        "Marks some old properties as not to be used.",
+        "Shows the output of each example."
+      ],
+      "theirGaps": [
+        "Does not say that window is the global object of the page.",
+        "Does not name globalThis, Node.js or workers.",
+        "Does not say what a variable or an element with an id does to window."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names what the object can do: dialogs, timers, scrolling, opening a window."
+        ],
+        "actionableExamples": [
+          "One line that prints the location and one alert."
+        ],
+        "followUpConfusion": [
+          "Lists self, parent, top and frames with one line for each."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

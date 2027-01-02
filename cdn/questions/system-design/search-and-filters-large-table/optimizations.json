@@ -1,0 +1,99 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/search-and-filters-large-table/filter-change-and-back.svg",
+      "alt": "Address, table, lists and requests over seven seconds.",
+      "caption": "The same seven seconds, side by side.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "List A waits while B is on the screen."
+    },
+    {
+      "type": "table",
+      "title": "Filter choices, and what would change them",
+      "columns": [
+        "Question",
+        "Choice and price",
+        "Change it when"
+      ],
+      "rows": [
+        [
+          "At once or with a button?",
+          "At once. Three changes cost 6 requests in place of 4, but each click shows its effect after 0.6 seconds.",
+          "First rows take over 2 seconds, or the filters cover the table: then a button, \"Show 96 objects\""
+        ],
+        [
+          "Gray rows or an empty table?",
+          "Gray rows, so the table changes once, not twice. Old rows stay in view, 10 seconds at most.",
+          "People take them for the result: then gray bars of the same height"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "When a request or a link fails",
+      "columns": [
+        "Failure",
+        "What Ines sees",
+        "What the page does"
+      ],
+      "rows": [
+        [
+          "Part 3",
+          "200 rows and Retry",
+          "Asks with the same cursor"
+        ],
+        [
+          "First part of B, or 10 seconds without it",
+          "A message and Retry, no rows",
+          "Removes the gray rows: they are not the result of B"
+        ],
+        [
+          "A maker in a link was merged or deleted",
+          "The new name, or \"1 maker no longer exists\"",
+          "Merged: puts the new id in. Deleted: keeps the condition, or the result would grow unnoticed"
+        ],
+        [
+          "A link names a removed filter",
+          "Its name, and \"Search without it\"",
+          "Asks for no rows until she decides; other unknown words are ignored"
+        ],
+        [
+          "A key the service does not know",
+          "\"This search was not kept\"",
+          "Asks for no rows"
+        ]
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "editorialRole": "references",
+      "items": [
+        {
+          "label": "W3C: Combobox pattern",
+          "href": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+          "description": "Roles and keys."
+        },
+        {
+          "label": "MDN: History API",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/History_API",
+          "description": "New and replaced entries."
+        },
+        {
+          "label": "Exercise: Camera dashboard",
+          "href": "/react/coding/react-dashboard-with-filters",
+          "description": "Four filters over a complete list."
+        },
+        {
+          "label": "Exercise: Virtualized list",
+          "href": "/react/coding/react-virtualized-list-recycling",
+          "description": "The window of rows."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T06:28:20.059Z",
+  "generatedAt": "2027-01-01T18:07:46.480Z",
   "entries": [
     {
       "tech": "angular",
@@ -215,6 +215,12 @@
     {
       "tech": "angular",
       "kind": "trivia",
+      "id": "angular-custom-directive",
+      "file": "angular/trivia.json"
+    },
+    {
+      "tech": "angular",
+      "kind": "trivia",
       "id": "angular-custom-two-way-binding",
       "file": "angular/trivia.json"
     },
@@ -270,6 +276,12 @@
       "tech": "angular",
       "kind": "trivia",
       "id": "angular-interpolation-vs-property-binding",
+      "file": "angular/trivia.json"
+    },
+    {
+      "tech": "angular",
+      "kind": "trivia",
+      "id": "angular-latest-features",
       "file": "angular/trivia.json"
     },
     {
@@ -366,6 +378,12 @@
       "tech": "angular",
       "kind": "trivia",
       "id": "angular-services",
+      "file": "angular/trivia.json"
+    },
+    {
+      "tech": "angular",
+      "kind": "trivia",
+      "id": "angular-signals",
       "file": "angular/trivia.json"
     },
     {
@@ -504,6 +522,12 @@
       "tech": "css",
       "kind": "coding",
       "id": "css-loading-spinner",
+      "file": "css/coding.json"
+    },
+    {
+      "tech": "css",
+      "kind": "coding",
+      "id": "css-overlapping-cards",
       "file": "css/coding.json"
     },
     {
@@ -654,6 +678,12 @@
       "tech": "css",
       "kind": "trivia",
       "id": "css-pseudo-classes-elements",
+      "file": "css/trivia.json"
+    },
+    {
+      "tech": "css",
+      "kind": "trivia",
+      "id": "css-tailwind-pros-and-cons",
       "file": "css/trivia.json"
     },
     {
@@ -971,6 +1001,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-batch-by-size-or-time",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-best-time-to-buy-and-sell-stock",
       "file": "javascript/coding.json"
     },
@@ -1151,6 +1187,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-deep-merge",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-delegated-events-1",
       "file": "javascript/coding.json"
     },
@@ -1241,6 +1283,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-evaluate-formula-string",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-event-emitter-mini",
       "file": "javascript/coding.json"
     },
@@ -1248,6 +1296,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-expect-matchers",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-feature-flag-client",
       "file": "javascript/coding.json"
     },
     {
@@ -1361,6 +1415,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-grid-steps-groups-and-spread",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-group-by",
       "file": "javascript/coding.json"
     },
@@ -1458,6 +1518,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-keypad-words-and-letter-case",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-knapsack-best-value",
       "file": "javascript/coding.json"
     },
     {
@@ -1578,6 +1644,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-named-task-scheduler",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-nested-list-indent-and-totals",
       "file": "javascript/coding.json"
     },
     {
@@ -1709,6 +1781,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-quiet-logger",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-randomized-set",
       "file": "javascript/coding.json"
     },
@@ -1721,7 +1799,19 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-repair-desk-class",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-repeated-character-runs",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-repeating-signal-sequence",
       "file": "javascript/coding.json"
     },
     {
@@ -1824,6 +1914,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-sleep",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-some-every-none-negate",
       "file": "javascript/coding.json"
     },
     {
@@ -1944,6 +2040,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-timer-manager-and-dom-renderer",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-tiny-test-library",
       "file": "javascript/coding.json"
     },
     {
@@ -2381,6 +2483,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-event-target-vs-currenttarget",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-for-in-vs-for-of",
       "file": "javascript/trivia.json"
     },
@@ -2394,6 +2502,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-garbage-collection-and-gc-pauses",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-generator-functions",
       "file": "javascript/trivia.json"
     },
     {
@@ -2430,6 +2544,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-http2-vs-http1-keep-alive",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-iife",
       "file": "javascript/trivia.json"
     },
     {
@@ -2538,6 +2658,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-null-undefined-undeclared",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-number-literals-and-precision",
       "file": "javascript/trivia.json"
     },
     {
@@ -2652,6 +2778,18 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-shallow-vs-deep-copy",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-single-threaded",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-singleton-pattern",
       "file": "javascript/trivia.json"
     },
     {
@@ -2825,6 +2963,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-window-vs-globalthis",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-xhr-withcredentials-fetch-credentials",
       "file": "javascript/trivia.json"
     },
@@ -2855,7 +2999,43 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "web-canvas-vs-svg-vs-dom",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-content-security-policy",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-core-web-vitals",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-csr-vs-ssr",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-low-frame-rate",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "web-mobile-friendly-website",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-monorepo",
       "file": "javascript/trivia.json"
     },
     {
@@ -2867,13 +3047,31 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "web-resource-hints",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "web-single-sign-on",
       "file": "javascript/trivia.json"
     },
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "web-spa-vs-mpa",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "web-take-over-legacy-app",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "web-xss-vs-csrf",
       "file": "javascript/trivia.json"
     },
     {
@@ -3245,6 +3443,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-match-pairs-game",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-memory-card-game",
       "file": "react/coding.json"
     },
@@ -3276,6 +3480,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-nested-comments",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-nested-menu-and-breadcrumb",
       "file": "react/coding.json"
     },
     {
@@ -3323,6 +3533,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-quiz-app",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-rest-and-graphql-list",
       "file": "react/coding.json"
     },
@@ -3336,6 +3552,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-role-aware-routes",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-save-every-change",
       "file": "react/coding.json"
     },
     {
@@ -3371,6 +3593,18 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-side-menu-practice-clocks",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-signup-form-validation",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-snake-game",
       "file": "react/coding.json"
     },
@@ -3390,6 +3624,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-star-rating",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-stopwatch-with-laps",
       "file": "react/coding.json"
     },
     {
@@ -3431,7 +3671,31 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-tree-load-on-demand",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-use-effect-once",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-accordion",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-bar-chart",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-crud-list",
       "file": "react/coding.json"
     },
     {
@@ -3449,7 +3713,25 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-vanilla-line-game",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-vanilla-moving-shapes",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-price-board",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-vanilla-repair-a-list",
       "file": "react/coding.json"
     },
     {

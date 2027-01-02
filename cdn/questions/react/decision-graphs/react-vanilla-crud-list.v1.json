@@ -1,0 +1,145 @@
+{
+  "questionId": "react-vanilla-crud-list",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "import { firstEntries, STORAGE_KEY, UNDO_TIME } from './firstEntries';\n\n/** The three texts of an entry. The fields of the form and the parts of a row have the same names. */\nconst TEXTS = ['thing', 'who', 'day'];\n\nconst isEntry = (value) => TEXTS.every((name) => typeof value?.[name] === 'string');\n\n/** The stored entries, or the first ones when the storage has no list of entries. */\nfunction readEntries() {\n  try {\n    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));\n    if (Array.isArray(stored) && stored.every(isEntry)) return stored;\n  } catch {\n    // Not JSON, so this code has not written it.\n  }\n  return firstEntries();\n}\n\n/** Makes the page work. It is called once for each new page, with the element around everything. */\nexport function setUpLendingList(page) {\n  const form = page.querySelector('.entry-form');\n  const fields = form.elements;\n  const formTitle = page.querySelector('.form-title');\n  const sendButton = page.querySelector('.send');\n  const cancelButton = page.querySelector('.cancel');\n  const message = page.querySelector('.message');\n  const undoButton = page.querySelector('.undo');\n  const list = page.querySelector('.entries');\n  const allHome = page.querySelector('.all-home');\n  const rowTemplate = page.querySelector('.row');\n\n  let lastId = 0;\n  const withId = (entry) => ({ ...entry, id: ++lastId }); // the smaller id was added first\n\n  let entries = readEntries().map(withId); // always in the order in which they were added\n  let openId = null; // the entry in the form, or null when the form is for a new one\n  let deleted = null; // the entry that Undo brings back\n  let undoTimer;\n\n  /** Every change of the list goes through here. */\n  function update(newEntries, text) {\n    entries = newEntries;\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));\n    render();\n    message.textContent = text;\n  }\n\n  /** Draws the whole list from `entries`. It leaves the form alone, because somebody may be typing there. */\n  function render() {\n    const sorted = [...entries].sort((a, b) => a.day.localeCompare(b.day) || a.id - b.id);\n    list.replaceChildren(...sorted.map(makeRow));\n    allHome.hidden = entries.length > 0;\n  }\n\n  function makeRow(entry) {\n    const row = rowTemplate.content.firstElementChild.cloneNode(true);\n    row.dataset.id = entry.id;\n    for (const name of TEXTS) row.querySelector(`.${name}`).textContent = entry[name];\n    row.querySelector('.edit').setAttribute('aria-label', `Edit ${entry.thing}`);\n    row.querySelector('.delete').setAttribute('aria-label', `Delete ${entry.thing}`);\n    return row;\n  }\n\n  /** Puts an entry into the form. Without one, the form is empty and for a new entry. */\n  function fillForm(entry) {\n    openId = entry ? entry.id : null;\n    for (const name of TEXTS) fields[name].value = entry ? entry[name] : '';\n    formTitle.textContent = entry ? `Change: ${entry.thing}` : 'New entry';\n    sendButton.textContent = entry ? 'Save' : 'Add';\n    cancelButton.hidden = !entry;\n  }\n\n  const focusEdit = (id) => list.querySelector(`[data-id=\"${id}\"] .edit`).focus();\n\n  function send(event) {\n    event.preventDefault();\n    const typed = Object.fromEntries(TEXTS.map((name) => [name, fields[name].value.trim()]));\n    const missing = TEXTS.find((name) => !typed[name]);\n    if (missing) {\n      message.textContent = 'Fill in all three fields.';\n      fields[missing].focus();\n      return;\n    }\n    const id = openId;\n    fillForm(null);\n    if (id === null) {\n      update([...entries, withId(typed)], `Added: ${typed.thing}`);\n      fields.thing.focus();\n    } else {\n      update(entries.map((entry) => (entry.id === id ? { ...typed, id } : entry)), `Saved: ${typed.thing}`);\n      focusEdit(id);\n    }\n  }\n\n  function edit(entry) {\n    fillForm(entry);\n    message.textContent = '';\n    fields.thing.focus();\n  }\n\n  function cancel() {\n    const id = openId;\n    fillForm(null);\n    message.textContent = '';\n    focusEdit(id);\n  }\n\n  function remove(entry, place) {\n    if (entry.id === openId) fillForm(null);\n    update(entries.filter((one) => one !== entry), `Deleted: ${entry.thing}`);\n    offerUndo(entry);\n    const neighbor = list.children[place] ?? list.lastElementChild;\n    (neighbor?.querySelector('.edit') ?? fields.thing).focus();\n  }\n\n  /** Shows Undo for this entry and for the next seconds. Whatever was offered before is over. */\n  function offerUndo(entry) {\n    deleted = entry;\n    undoButton.hidden = false;\n    clearTimeout(undoTimer);\n    undoTimer = setTimeout(() => {\n      if (document.activeElement === undoButton) fields.thing.focus(); // a hidden button loses the focus\n      undoButton.hidden = true;\n    }, UNDO_TIME);\n  }\n\n  function undo() {\n    clearTimeout(undoTimer);\n    undoButton.hidden = true;\n    update([...entries, deleted].sort((a, b) => a.id - b.id), `Back again: ${deleted.thing}`);\n    focusEdit(deleted.id);\n  }\n\n  form.addEventListener('submit', send);\n  cancelButton.addEventListener('click', cancel);\n  undoButton.addEventListener('click', undo);\n  list.addEventListener('click', (event) => {\n    const button = event.target.closest('button');\n    if (!button) return;\n    const row = button.closest('.entry');\n    const entry = entries.find(({ id }) => id === Number(row.dataset.id));\n    if (button.matches('.edit')) edit(entry);\n    else remove(entry, [...list.children].indexOf(row));\n  });\n  render();\n}\n",
+      "nodes": [
+        {
+          "id": "n1-look-into-the-storage",
+          "title": "Look into each stored entry before you use it",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "if (Array.isArray(stored) && stored.every(isEntry)) return stored;"
+          },
+          "why": "A text in the storage can be valid JSON and still not be our list. `null`, an object and a list of something else all end here, and the page starts with the first entries. An empty array passes, because `every` is true for it. That is right: somebody has deleted everything.",
+          "alternative": "Keep the good entries and leave out the others, with `stored.filter(isEntry)`.",
+          "tradeoff": "One broken entry does not cost the whole list then. But the list of another app becomes an empty list, and the page would have to tell people what it has left out."
+        },
+        {
+          "id": "n2-own-id",
+          "title": "An id that counts up",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "const withId = (entry) => ({ ...entry, id: ++lastId }); // the smaller id was added first"
+          },
+          "why": "Two entries can have the same three texts, so an entry needs something of its own. The number also says which entry was added first, and the order on the same day needs this. Every page load gives new numbers in the stored order, so an old id and a new one never meet.",
+          "alternative": "`crypto.randomUUID()` for each entry, stored with the texts.",
+          "tradeoff": "The id then stays the same for ever, also on a server. But it says nothing about the order, and `crypto.randomUUID` is missing on a page without HTTPS."
+        },
+        {
+          "id": "n3-open-id",
+          "title": "The form remembers an id, and not an entry",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "let openId = null; // the entry in the form, or null when the form is for a new one"
+          },
+          "why": "`null` or an id says everything about the form: new or change, and which entry. What somebody types stays in the fields. So `Cancel` has nothing to take back, and `Edit` at another entry needs no extra case.",
+          "alternative": "A draft object in the state that gets every letter.",
+          "tradeoff": "You need it when the page shows something from the draft, such as a preview, or when drafts have to survive. Here it would be a second copy of the three fields."
+        },
+        {
+          "id": "n4-one-way",
+          "title": "One way for every change",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 46,
+            "snippet": "function update(newEntries, text) {\n    entries = newEntries;\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));\n    render();\n    message.textContent = text;\n  }"
+          },
+          "why": "Add, save, delete and undo all need the same four steps: new array, storage, drawing, message. With one function, nobody can forget one of them in the fourth place.",
+          "alternative": "Each action does its own steps.",
+          "tradeoff": "Each action can then do less, for example write into one row only. The second approach does this. But each action can then forget a step, and a forgotten storage step shows only after a reload."
+        },
+        {
+          "id": "n5-sort-a-copy",
+          "title": "Sort a copy for the page",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "const sorted = [...entries].sort((a, b) => a.day.localeCompare(b.day) || a.id - b.id);"
+          },
+          "why": "`entries` stays in the order of adding, and the order on the page comes from it each time. So a changed entry finds its new place without extra code. The days are texts with the year first, so comparing the texts also compares the days.",
+          "alternative": "Keep the array sorted, and put each new entry into the right place.",
+          "tradeoff": "Drawing needs no sorting then. But the array no longer says which entry was added first, so each entry needs a stored number for it."
+        },
+        {
+          "id": "n6-all-rows",
+          "title": "Make all rows again, and leave the form alone",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "list.replaceChildren(...sorted.map(makeRow));"
+          },
+          "why": "After this line, the page shows exactly what the array says. The form is not part of `render`, so a delete in another row cannot wipe away what somebody is typing.",
+          "alternative": "Keep the rows, and change only the one that is different.",
+          "tradeoff": "The focus, a selected text and the scroll position stay by themselves. But the code has to find the right row and the right place for it. This is the second approach."
+        },
+        {
+          "id": "n7-text-not-html",
+          "title": "Put each text in as a text",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "for (const name of TEXTS) row.querySelector(`.${name}`).textContent = entry[name];"
+          },
+          "why": "`textContent` never reads HTML. A thing called `Pump <bar>` shows with all its signs, and a text from a stranger cannot run code.",
+          "alternative": "Write the row as an HTML string, and escape each text.",
+          "tradeoff": "The whole row stands in one place, which is good to read. But one forgotten escape is enough for an attack, and a text in an attribute needs its quotes escaped too."
+        },
+        {
+          "id": "n8-form-closes",
+          "title": "The form forgets a deleted entry",
+          "anchor": {
+            "lineStart": 109,
+            "lineEnd": 109,
+            "snippet": "if (entry.id === openId) fillForm(null);"
+          },
+          "why": "Without this line, the form still says `Change: Ladder`, and `Save` looks for an entry that is gone. All other entries do not touch the form, so somebody can clean up the list and keep the typed text.",
+          "alternative": "Hide the `Delete` button of the entry that is in the form.",
+          "tradeoff": "The case cannot happen then. But a button that goes away looks like a mistake, and people have to find out that they must press `Cancel` first."
+        },
+        {
+          "id": "n9-focus-after-delete",
+          "title": "The focus goes to the row in the same place",
+          "anchor": {
+            "lineStart": 112,
+            "lineEnd": 113,
+            "snippet": "const neighbor = list.children[place] ?? list.lastElementChild;\n    (neighbor?.querySelector('.edit') ?? fields.thing).focus();"
+          },
+          "why": "The pressed button is gone, and no element has the focus. Where the next Tab goes depends on the browser, and a screen reader can lose the place. The target is `Edit` and not `Delete`, so a second Enter does not delete one more entry.",
+          "alternative": "Move the focus to the button `Undo delete`.",
+          "tradeoff": "A mistake is taken back with one key. But the button goes away after six seconds, and somebody who deletes three entries has to walk back to the list each time."
+        },
+        {
+          "id": "n10-old-timer",
+          "title": "A new delete stops the old timer",
+          "anchor": {
+            "lineStart": 120,
+            "lineEnd": 120,
+            "snippet": "clearTimeout(undoTimer);"
+          },
+          "why": "Without this line, the timer of the first delete is still running. It hides the button of the second delete too early. `clearTimeout` with `undefined` or with an old number does nothing, so no `if` is needed.",
+          "alternative": "One button and one timer for each deleted entry.",
+          "tradeoff": "People can then bring back every entry from the last six seconds. But there can be five buttons at the same time, and the page needs a place for them."
+        },
+        {
+          "id": "n11-put-it-back",
+          "title": "Undo puts one entry back, and not the old list",
+          "anchor": {
+            "lineStart": 130,
+            "lineEnd": 130,
+            "snippet": "update([...entries, deleted].sort((a, b) => a.id - b.id), `Back again: ${deleted.thing}`);"
+          },
+          "why": "Somebody may have added or changed something since the delete, and all of this stays. The entry still has its old id, so the sorting puts it back to its old place in the array. The page would look right without the sorting, but only until the next reload.",
+          "alternative": "Keep the whole array from before the delete, and go back to it.",
+          "tradeoff": "This is one line without any sorting, and it is right when nothing can happen in between. Here it would throw away six seconds of work."
+        }
+      ]
+    }
+  }
+}

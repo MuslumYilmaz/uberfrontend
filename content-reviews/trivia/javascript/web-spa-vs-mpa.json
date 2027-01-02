@@ -1,0 +1,163 @@
+{
+  "contentId": "web-spa-vs-mpa",
+  "tech": "javascript",
+  "query": "spa vs mpa interview question single page application advantages and disadvantages",
+  "reviewedAt": "2027-01-01",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "GeeksforGeeks: SPA vs MPA: Which One is Better For You?",
+      "url": "https://www.geeksforgeeks.org/blogs/spa-vs-mpa-which-one-is-better-for-you/",
+      "category": "tutorial_reference",
+      "selectionReason": "The page of this site with both names in its title. It was opened and read in full on 2027-01-01. The date on it is August 2025.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page compares both in ten points and says in two lists when to choose each. It is broad and covers offline use, which ours leaves out. It has no code and no number. It says that an MPA may load its first page more slowly than an SPA, and later that an SPA often has the heavier first page. It calls each click of an MPA a full reload and does not name title, focus, the back/forward cache or an old tab after a release. Ours follows one click in both, gives measured requests, bytes and times, and decides for three named products.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Hundreds of clicks a day, between screens that share the same data.",
+          "The shop pages need no framework in the browser."
+        ],
+        "actionableExamples": [
+          "event.preventDefault(); // the browser loads nothing",
+          "heading.focus({ preventScroll: true });"
+        ],
+        "followUpConfusion": [
+          "**\"An MPA loads everything again with each click.\"**",
+          "The old page comes from memory, with its filter, scroll position and focus."
+        ]
+      },
+      "theirStrengths": [
+        "Compares both in the same ten points, so a reader finds each topic quickly.",
+        "Explains offline use and the load on the server.",
+        "Has separate lists of reasons for each choice."
+      ],
+      "theirGaps": [
+        "No code and no measured number.",
+        "Does not say that the choice is about the click and not about where the HTML is made.",
+        "Does not name the work after a click: title, focus, scroll position."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names kinds of apps for each side, such as dashboards and large shops, without a decision for a site that needs both."
+        ],
+        "actionableExamples": [
+          "Compares an SPA with a house that has one room. No code."
+        ],
+        "followUpConfusion": [
+          "Says that handling history and the Back button can be tricky in an SPA, and does not say what goes wrong."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: Explain what a single page app is and how to make one SEO-friendly",
+      "url": "https://www.greatfrontend.com/questions/quiz/explain-what-a-single-page-app-is-and-how-to-make-one-seo-friendly",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader and about the same term. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The answer says that the mark of an SPA is navigation in the browser and not an empty first answer, and it corrects wrong ideas about search engines. That is the main confusion here, so followUpConfusion stays a tie. In the excerpts it is about search engines. Ours also follows a click in both kinds of site, shows what the code must do after it, and decides for a tool, for help pages and for a shop.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "An internal tool, used by 40 people all day",
+          "People come from a search, read one page and leave."
+        ],
+        "actionableExamples": [
+          "After ten houses, the SPA sent 60 requests in 3 seconds, and the MPA 6.",
+          "history.pushState(null, '', link.href); // the new address. This fires no popstate"
+        ]
+      },
+      "theirStrengths": [
+        "Says at once what makes an app an SPA.",
+        "Names titles, canonical tags, status codes and real links as the work for search engines.",
+        "Warns that rendering on the server does not remove the script."
+      ],
+      "theirGaps": [
+        "In what could be read, no click is followed in both kinds of site.",
+        "The excerpts do not name focus, scroll position or timers that go on.",
+        "The excerpts give no number."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Says that views behind a login need no HTML from the server."
+        ],
+        "actionableExamples": [
+          "A list of steps for search engines. No router could be seen."
+        ],
+        "followUpConfusion": [
+          "Says that rendering in the browser does not make a page impossible to index."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Open the answer once it can be reached, and compare its list of wrong ideas with our four."
+        ]
+      }
+    },
+    {
+      "label": "MDN: SPA (Single-page application)",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/SPA",
+      "category": "canonical_docs",
+      "selectionReason": "The definition that many other pages quote. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The entry is a definition of one paragraph with a short list of prices. It is exact and quick to read, and it does not want to be more. It does not compare an SPA with an MPA and does not help with a choice.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "How long do people stay? What must survive a click? Do they come from a search?"
+        ],
+        "actionableExamples": [
+          "async function showPage(byClick) {"
+        ],
+        "followUpConfusion": [
+          "Who makes the content of the first page is a second question."
+        ]
+      },
+      "theirStrengths": [
+        "Defines the term in two sentences.",
+        "Names the prices: search engines, state, navigation and measuring."
+      ],
+      "theirGaps": [
+        "Does not define the other side, the MPA.",
+        "Gives no example of what is lost or kept at a click."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names no product that fits."
+        ],
+        "actionableExamples": [
+          "Links to frameworks. No code could be seen in the entry."
+        ],
+        "followUpConfusion": [
+          "Says that state and navigation take more work, in one line."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

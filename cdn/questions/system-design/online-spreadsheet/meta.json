@@ -1,0 +1,112 @@
+{
+  "id": "online-spreadsheet",
+  "title": "Design an Online Spreadsheet: Cells, Formulas and Two People Typing",
+  "description": "Design a shared spreadsheet for a chain of bakeries: cells stored by id, formulas that run again only when needed, a grid that draws only what is visible, and edits that survive an inserted row and a lost connection.",
+  "tags": [
+    "accessibility",
+    "concurrency",
+    "data-structures",
+    "error-handling",
+    "frontend-architecture",
+    "keyboard",
+    "offline-first",
+    "performance",
+    "real-time",
+    "state-management",
+    "virtualization"
+  ],
+  "companies": [
+    "wix"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-31",
+  "seo": {
+    "title": "Spreadsheet Frontend System Design: Formulas and Shared Edits",
+    "description": "Design an online spreadsheet for the browser: cells by id, a formula graph, a virtual grid, two people typing at once, and edits made offline."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/online-spreadsheet.md",
+    "primaryKeyword": "spreadsheet frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for an online spreadsheet with formulas, a large grid and several people who edit it at the same time.",
+    "readerPromise": "The reader can explain how cells and formulas are stored, which formulas run after an edit, what the page draws, and what happens when two people edit at once or a connection is lost.",
+    "uniqueAngle": "Follow one cell at 05:47: 60 loaves are typed, a colleague inserts a row above, the reply is lost for 20 seconds, and a second edit meets the edit of a third person.",
+    "factCheckedAt": "2026-12-31",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "wix",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://www.theworker.co.il/company/interviews/Wix/Wix/%D7%9E%D7%A4%D7%AA%D7%97%20WEB",
+        "sourceTitle": "Wix web developer interview, November 2024 (TheWorker)",
+        "checkedAt": "2026-12-31"
+      }
+    ]
+  },
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the web frontend of a shared ordering sheet for a chain of bakeries. It has 1,200 products in rows, 40 shops in columns, and formulas for totals and flour. Before six in the morning about 15 people type at once, some on a slow line. Walk through how cells are stored, which formulas run after an edit, and what is drawn. Then follow one edit while a colleague inserts a row above it. Close with a connection that is gone for 20 seconds.",
+    "constraints": [
+      "An edit shows at once, also offline.",
+      "No value lands in another product's row.",
+      "The grid works by keyboard and screen reader."
+    ],
+    "expectedDecisions": [
+      "Store filled cells by row id and column id, not by address.",
+      "Note which formulas read each cell, and run only those again.",
+      "Make every edit an operation with an id, and let the service give it a number."
+    ],
+    "prerequisites": [
+      "Maps and graphs",
+      "Server-sent events",
+      "ARIA grid pattern"
+    ],
+    "coreSkills": [
+      "Cells with stable ids",
+      "Recalculation along a graph",
+      "Drawing a window of a grid",
+      "Shared edits with an offline queue"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Cells are stored by row and column id.",
+        "Only formulas that an edit touches run again."
+      ],
+      "strongSignals": [
+        "Formulas travel with ids, not with addresses.",
+        "An operation sent twice has one effect."
+      ],
+      "expertStretch": "Two valid edits can close a circle.",
+      "redFlag": "Sending the whole sheet after each edit."
+    }
+  },
+  "contentSchemaVersion": 2
+}

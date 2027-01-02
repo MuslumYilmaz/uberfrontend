@@ -2037,6 +2037,9 @@
       "basics",
       "components"
     ],
+    "companies": [
+      "morgan-stanley"
+    ],
     "updatedAt": "2026-04-09",
     "seo": {
       "title": "Angular directives: structural vs attribute, * syntax, TemplateRef",
@@ -3248,6 +3251,9 @@
       "components",
       "basics"
     ],
+    "companies": [
+      "morgan-stanley"
+    ],
     "updatedAt": "2026-10-09",
     "seo": {
       "title": "Constructor vs ngOnInit in Angular: what is the difference?",
@@ -4024,6 +4030,9 @@
       "inputs",
       "outputs",
       "basics"
+    ],
+    "companies": [
+      "morgan-stanley"
     ],
     "updatedAt": "2026-04-10",
     "seo": {
@@ -8856,6 +8865,905 @@
       "readerPromise": "You can say in 45 seconds how you test an Angular app, write a component test that survives a clean-up, and name what each kind of test does not show.",
       "uniqueAngle": "One small app is tested as a function, through its page and across two routes, and one deleted line shows what each test reports. Every test ran with Karma and zone.js and with Vitest without zone.js.",
       "factCheckedAt": "2026-12-29",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "angular-signals",
+    "title": "What are signals in Angular, and how do they compare with zone.js?",
+    "description": "A signal is a value that knows who has read it. When it changes, Angular marks the templates that have read it and can skip the rest. zone.js does not know what has changed. It only reports that something has happened, such as a click or a timer, and Angular then checks the page from the top. Since Angular 21, new projects start without zone.js.",
+    "type": "trivia",
+    "technology": "angular",
+    "difficulty": "intermediate",
+    "tags": [
+      "angular",
+      "signals",
+      "change-detection",
+      "zonejs",
+      "onpush",
+      "rxjs",
+      "state-management",
+      "performance",
+      "migration"
+    ],
+    "importance": 5,
+    "companies": [
+      "palo-alto-networks"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nAngular signals are values that know who has read them. When a template or a `computed` reads a signal, Angular remembers this. When the signal gets a new value, Angular marks only these readers, so that it checks them next.\n\nzone.js knows less. It tells Angular that something has happened: a click, a timer, an answer from the server. It does not know what has changed. So Angular starts at the top of the page and checks one component after the other. Only OnPush lets it skip some.\n\nIf signals tell Angular about every change, it does not need zone.js any more. Since Angular 21, new projects start without it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Two questions: when, and which?</strong>\n\nTo **check** a component, Angular runs its template again and compares each value with the old one. It changes the page only where they differ. This work is called **change detection**. We call one round of it a **pass**.\n\nA component has one of two [strategies](/angular/trivia/angular-change-detection-strategies):\n\n- **Eager:** it is checked whenever its parent is. Before Angular 22, this was the default, and older code calls it `Default`.\n- **OnPush,** the default since Angular 22: it is checked only when it is marked. A new input value marks it. So do an event in its template, the `async` pipe and a signal that the template has read."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "With zone.js",
+            "With signals, without zone.js"
+          ],
+          "rows": [
+            [
+              "When does a pass start?",
+              "After a click, a timer or an answer that your code handles, even if nothing has changed",
+              "When a signal that a template has read gets a new value, when a template handles a click, and in a few more cases (see below)"
+            ],
+            [
+              "Which components are checked?",
+              "All of them. With OnPush, only the marked ones",
+              "After a new value: the ones that have read the signal. After a click: the component and its parents. In both cases also their Eager children"
+            ],
+            [
+              "What about a normal field?",
+              "The next pass finds the new value, but it skips OnPush components that are not marked",
+              "Nobody tells Angular. The page stays old until something else marks the component"
+            ],
+            [
+              "What does it cost?",
+              "36 kB more JavaScript (13 kB with gzip), and passes without a reason",
+              "You write `set()` or `update()`, and you read with parentheses: `free()`"
+            ]
+          ],
+          "caption": "What Angular learns from zone.js, and what it learns from a signal.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "[zone.js](/angular/trivia/angular-zonejs-change-detection) can do this because it wraps functions of the browser, such as `setTimeout` and `addEventListener`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a boat rental at a lake</strong>\n\nA small page has two components: the free boats, and the opening hours, which never change. This is the version with signals, without the import lines:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "@Injectable({ providedIn: 'root' })\nexport class Boats {\n  readonly rented = signal(5);\n  readonly free = computed(() => 12 - this.rented());\n}\n\n@Component({\n  selector: 'app-free-boats',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<p>{{ boats.free() }} of 12 boats are free</p>`,\n})\nexport class FreeBoats {\n  protected readonly boats = inject(Boats);\n}\n\n@Component({\n  selector: 'app-opening-hours',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<p>Open from 9 to 18</p>`,\n})\nexport class OpeningHours {}\n\n@Component({\n  selector: 'app-root',\n  imports: [FreeBoats, OpeningHours], // no NgModule needed\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <app-free-boats />\n    <app-opening-hours />\n    <button (click)=\"print()\">Print</button>\n  `,\n})\nexport class RentalPage {\n  protected print() {\n    window.print();\n  }\n}\n\nbootstrapApplication(RentalPage, { providers: [provideZonelessChangeDetection()] });"
+        },
+        {
+          "type": "text",
+          "text": "`rented` is a signal. You read it with `rented()`, and you change it with `rented.set(4)` or `rented.update((n) => n - 1)`.\n\nAngular 20 needs the provider in the last line. Later versions work like this without it.\n\nWe built this page three times and counted how often Angular checked each template:\n\n- **zone.js, Eager:** `rented` is a normal field, and the template shows `12 - boats.rented`.\n- **zone.js, OnPush:** `rented` is a `BehaviorSubject` from RxJS, and the template reads it with the `async` pipe.\n- **Signals, no zone.js:** the code above.\n\nEach cell has three numbers: the page / the free boats / the opening hours. The first check at the start is not counted."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What happens",
+            "zone.js, Eager",
+            "zone.js, OnPush",
+            "Signals, no zone.js"
+          ],
+          "rows": [
+            [
+              "A timer runs 10 times and changes nothing on the page",
+              "10 / 10 / 10",
+              "0 / 0 / 0",
+              "0 / 0 / 0"
+            ],
+            [
+              "A boat comes back, `rented` goes from 5 to 4",
+              "1 / 1 / 1",
+              "1 / 1 / 0",
+              "0 / 1 / 0"
+            ],
+            [
+              "A click on \"Print\"",
+              "1 / 1 / 1",
+              "1 / 0 / 0",
+              "1 / 0 / 0"
+            ]
+          ],
+          "caption": "How often Angular checked each template.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The boat came back in a timer. Production builds of Angular 21.2.25 and 22.3.4 gave the same numbers in Chromium 159. In development, Angular checks some templates twice to find mistakes.\n\n- **The timer:** with OnPush, no template was checked, but zone.js still started 10 passes. Without zone.js, there was none.\n- **The boat:** the `async` pipe marks its component and all parents. The signal marks only the template that has read it.\n- **The click:** a click handler in a template marks its component and all parents, even if it changes nothing.\n\n**Signals, OnPush and \"no zone.js\" are three steps.** We ran the mixed versions too:\n\n- **Signals, but zone.js and Eager:** the first column again. The signal alone saved no check.\n- **Signals and OnPush, but zone.js:** the numbers of the last column, but the timer still started 10 passes.\n- **Signals and no zone.js, but Eager:** the numbers of the last column, but the click checked all three templates."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>computed, effect and linkedSignal</strong>\n\n**`computed`** makes a value out of other signals:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const member = signal(true); // members pay nothing\nconst hours = signal(2);\nconst toPay = computed(() => (member() ? 0 : hours() * 15));\n\ntoPay(); // runs the function: 0\ntoPay(); // gives back the stored value\nhours.set(3); // toPay has not read hours, so nothing happens\nmember.set(false);\ntoPay(); // runs the function: 45"
+        },
+        {
+          "type": "text",
+          "text": "A new value only marks the `computed` as \"maybe old\". The function runs later, when somebody reads it. With each run, it notes again which signals it reads. The first run read only `member`.\n\n**`effect`** is for the world outside your signals: `localStorage`, a chart library, the title of the tab. It runs again after a signal that it has read has changed."
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "constructor() {\n  effect(() => {\n    document.title = `${this.boats.free()} boats free`;\n  });\n}"
+        },
+        {
+          "type": "text",
+          "text": "It never runs immediately: Angular runs it in the next pass, also the first time. We set a signal to 1, 2 and 3 in one go, and the effect ran once, with 3. Write it in a constructor or a field. In a click handler, `effect()` throws the error NG0203.\n\n**`linkedSignal`** follows another signal, but you can also set it by hand:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "readonly kind = signal('rowing boat');\n// Without <number>, TypeScript would allow only 4 and 1\nreadonly hours = linkedSignal<number>(() => (this.kind() === 'sailing boat' ? 4 : 1));"
+        },
+        {
+          "type": "text",
+          "text": "The page suggests 1 hour, and the visitor can change it with `hours.set(2)`. Each time `kind` changes, the suggestion replaces the visitor's choice, even if it is 1 again."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version",
+            "Functions"
+          ],
+          "rows": [
+            [
+              "17",
+              "`signal`, `computed`"
+            ],
+            [
+              "19",
+              "`input`, `model`, `viewChild`: inputs, two-way binding and elements of the template as signals"
+            ],
+            [
+              "20",
+              "`effect`, `linkedSignal`, `toSignal`, `toObservable`"
+            ],
+            [
+              "20.2",
+              "`provideZonelessChangeDetection`"
+            ],
+            [
+              "22",
+              "`resource`, `httpResource`"
+            ]
+          ],
+          "caption": "The first version in which each function was stable. Before that, it could still change.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shuffle'></i> <strong>Signals vs RxJS</strong>\n\n- **A signal always has a value,** and you can read it at any time. It fits what the page shows now.\n- **An [observable](/angular/trivia/angular-observables-rxjs) sends values over time,** and maybe there is none yet. It fits text that somebody is typing, messages from a server, and work with waiting, cancelling or trying again.\n\nThis search in a component uses both. It waits until the visitor stops typing, and cancels the old request when a new one starts. At the start, it asks with an empty text:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "private readonly http = inject(HttpClient);\nreadonly text = signal('');\nreadonly found = toSignal(\n  toObservable(this.text).pipe(\n    debounceTime(300),\n    switchMap((text) =>\n      this.http.get<Boat[]>('/api/boats', { params: { text } }).pipe(catchError(() => of([]))),\n    ),\n  ),\n  { initialValue: [] },\n);"
+        },
+        {
+          "type": "text",
+          "text": "- **`toObservable` sends only the newest value.** Three changes in one go gave one value. So do not use a signal for events that all count.\n- **`toSignal` subscribes at once** and stops when the component is destroyed. Without `initialValue`, it is `undefined` until the first value comes. An error ends the stream, and then each read throws. So `catchError` stands inside `switchMap`.\n- **`httpResource` is shorter for a simple request.** It loads again when a signal in its address changes, and it cancels the old request. After an error, `value()` throws, so ask `hasValue()` first. Use it to load data, not to save it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-eye-slash'></i> <strong>What signals do not see</strong>\n\n**A change inside an object or array:**"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "const names = signal(['Heron']);\nnames().push('Swan'); // the same array: nobody is told\nnames.update((list) => [...list, 'Swan']); // a new array: all readers are marked"
+        },
+        {
+          "type": "text",
+          "text": "A signal compares the old and the new value with `Object.is`, almost the same as `===`. With the option `equal`, you can give it your own rule.\n\n**A read after `await`.** An `effect` notes only what it reads before the first `await`. So read all signals first.\n\n**A normal field.** Without zone.js, mainly these start a pass:\n\n- a new value in a signal that a template has read\n- the `async` pipe, or `markForCheck()`, which marks a component by hand\n- an event that is bound in a template or in `host`: `(click)`, or the output of a child component\n\nNo pass starts when a normal field changes in a timer, in `subscribe()`, after an `await`, or in a handler that you add with `addEventListener`. `NgZone.run()` does not help: without zone.js, it only calls your function.\n\n**Forms** can surprise you. In our test, a timer called `name.setValue('Ben')`. The input field showed Ben, but `{{ name.value }}` next to it still said Ana. Show a signal instead: `toSignal(name.valueChanges, { initialValue: name.value })`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>The error NG0100 without zone.js</strong>\n\nNG0100, or `ExpressionChangedAfterItHasBeenCheckedError`, comes only in development. It says that a value has changed after Angular had checked it. One cause is code that changes a field during a pass, for example in `ngAfterViewInit`. Without zone.js, look first for another one: a normal field has changed, and nobody told Angular. We did this in a timer. Nothing happened. Then another signal started a pass:\n\n- **In an Eager component** with an Eager parent, the error came now.\n- **In an OnPush component,** no error came, and the page kept the old value.\n\nPut the value into a signal. To find such fields, add `provideCheckNoChangesConfig({ exhaustive: true, interval: 1000 })` to the providers. Angular then looks for them every second, also in OnPush components. It works only in development and is still a developer preview."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>How to move an old app</strong>\n\n1. **Keep zone.js at first.** Since Angular 21, an app uses zone.js only if you ask for it with `provideZoneChangeDetection()`, also an app with an `AppModule`. `ng update` to version 21 adds this line if it is missing.\n2. **Begin with the leaves,** the components that contain no others. Turn the fields that their templates show into signals. First look for fields that change in timers, in `subscribe()` and in callbacks of libraries. `ng generate @angular/core:signals` can rewrite inputs, outputs and `@ViewChild`. A `BehaviorSubject` with the `async` pipe can stay.\n3. **Switch to OnPush,** one component after the other, and test each page. The update to version 22 writes `Eager` into components without a strategy: delete it. See [the usual bugs](/angular/trivia/angular-onpush-change-detection-debugging-real-bug).\n4. **Look for what else needs zone.js.** `NgZone.onStable` never fires without it: use `afterNextRender()`. Old component libraries may need an update. With server rendering, Angular does not wait for your own timers any more, unless you use `PendingTasks`.\n5. **Take zone.js out.** In Angular 20, replace `provideZoneChangeDetection()` with `provideZonelessChangeDetection()`. Later versions need neither. With both, the last one counts, and in development you see the warning NG0408. Then remove zone.js from `polyfills` in `angular.json`. Keep it for the tests as long as they use `fakeAsync` or `waitForAsync`.\n\nPractice with [a shipment board that stopped after such a move](/angular/debug/ng-debug-zoneless-shipment-board)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n**Copying one signal into another with an `effect`:**"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "readonly rented = signal(5);\nreadonly free = signal(7);\n\nconstructor() {\n  effect(() => this.free.set(12 - this.rented())); // do not do this\n}"
+        },
+        {
+          "type": "text",
+          "text": "Right after `rented.set(4)`, `free` was still 7, because the effect runs later. A `computed` gives 8 at once.\n\n**An `effect` that reads a signal and gives it a new value each time,** such as `n.set(n() + 1)`, starts itself again and again. We stopped ours after 100,000 runs. `n.update()` and `untracked(n)` do not count as a read.\n\n**Changing a signal inside a `computed`.** Angular throws NG0600.\n\n**One big signal for the whole page.** Each change marks every template that reads it, also when it shows another part. Give each part its own signal, or read it through a `computed`: if the result stays the same, Angular does not check the template."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Do signals replace change detection?\"** No. Angular still runs a template and compares the values. Signals tell it when to start, and which templates to check.\n\n**\"`computed` or `effect`?\"** Do you need a value? Take `computed`. Must something outside follow a signal? Take `effect`. Is a click on \"Save\" the reason? Use the click handler."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nzone.js says: something has happened. A signal says: this value has changed, and these templates have read it. Keep what the page shows in signals, and take zone.js out last."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "Angular Signals vs zone.js: computed, effect, Zoneless",
+      "description": "What Angular signals are and how they compare with zone.js: real check counts, computed vs effect, signals vs RxJS, NG0100 and a plan to go zoneless."
+    },
+    "incidentCard": {
+      "title": "The Thermometer of the Aquarium",
+      "scenario": "A screen in an aquarium shows the newest water temperature. A timer reads the sensor and calls readings().push(value). readings is a signal with an array. The template shows readings().at(-1). Since the team took zone.js out, the number stands still. When somebody clicks \"Feed the fish\" in the same component, the newest number appears. What do you change?",
+      "options": [
+        {
+          "id": "wrap-in-ngzone-run",
+          "label": "Without zone.js, Angular does not see the timer. Put the push into NgZone.run(), so that Angular hears about each new reading."
+        },
+        {
+          "id": "set-the-component-to-eager",
+          "label": "Angular skips the component. Set it to Eager, so that it is checked after each new reading."
+        },
+        {
+          "id": "give-the-signal-a-new-array",
+          "label": "The signal still holds the same array, so it tells nobody. Use update() and give it a new array each time."
+        }
+      ],
+      "correctOptionId": "give-the-signal-a-new-array",
+      "rereadPrompt": "Not quite. Without zone.js, NgZone.run() only calls your function. Eager does not help either, because the timer starts no pass that could reach the component. The click works because its handler in the template marks the component. A signal tells its readers only about a different value, and push() leaves the same array in it. Reread What signals do not see."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can say what tells Angular to check a page, and what changes when zone.js is gone.",
+      "tests": [
+        "What a signal knows that zone.js does not know, and which templates Angular checks in each case",
+        "When to use computed, effect, linkedSignal or an observable",
+        "What still updates the page without zone.js, and how you move an old app step by step"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/angular-signals.md",
+      "competitorReview": "content-reviews/trivia/angular/angular-signals.json",
+      "primaryKeyword": "angular signals",
+      "searchIntent": "An Angular candidate wants to explain what a signal is, how it differs from change detection by zone.js, when to use computed, effect or RxJS, and what changes in an app without zone.js.",
+      "readerPromise": "You can say in half a minute what a signal knows that zone.js does not know, choose between computed, effect and RxJS, and plan the way of an old app to zoneless.",
+      "uniqueAngle": "One small page is built three times: zone.js with Eager, zone.js with OnPush, and signals without zone.js. The page prints how often Angular checked each template, with the same counts in Angular 21 and 22.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "angular-custom-directive",
+    "title": "How do you write a custom directive in Angular, attribute and structural?",
+    "description": "A directive is a class that Angular puts on an element in a template. An attribute directive works on this element: it sets classes or properties, or listens to events. A structural directive gets a TemplateRef and a ViewContainerRef, and decides whether, and how often, a template becomes part of the page.",
+    "type": "trivia",
+    "technology": "angular",
+    "difficulty": "intermediate",
+    "tags": [
+      "directives",
+      "templates",
+      "components",
+      "signals",
+      "forms",
+      "events",
+      "inputs",
+      "lifecycle",
+      "testing",
+      "best-practices"
+    ],
+    "importance": 4,
+    "companies": [
+      "morgan-stanley"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nAn Angular custom directive is a class of your own. Angular puts it on an element in a template. (A component is a directive too, with a template of its own.)\n\n- An **attribute directive** works on the element that it stands on. It sets classes, styles or properties, or it listens to events. Most of this goes into `host`.\n- A **structural directive** gets a `TemplateRef` (what to show) and a `ViewContainerRef` (where to show it). It decides whether, and how often, the template becomes part of the page.\n\nThe `*` in `*appOpenUntil` is a short form. Angular puts an `<ng-template>` around the element, and the directive stands on that `<ng-template>`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a shop for firewood</strong>\n\nA shop sells firewood in bags of 15 kg. Its page has two rules:\n\n1. Until 18:00, the form is there and says how many minutes are left. After that, another text takes its place.\n2. When you type 40 kg and leave the field, it becomes 45, because the shop sells only whole bags.\n\nEach rule becomes a directive. The page uses both:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// order-page.ts\nimport { Component, signal } from '@angular/core';\nimport { FormsModule } from '@angular/forms';\nimport { BagSize } from './bag-size';\nimport { OpenUntil } from './open-until';\n\n@Component({\n  selector: 'app-order-page',\n  imports: [FormsModule, OpenUntil, BagSize],\n  template: `\n    <form *appOpenUntil=\"18; let left; else closed\">\n      <p>Order in the next {{ left() }} minutes.</p>\n      <label>\n        Firewood in kg\n        <input type=\"number\" name=\"kg\" appBagSize=\"15\" [(ngModel)]=\"kg\" />\n      </label>\n      <p>Your order: {{ kg() }} kg</p>\n      <button>Order</button>\n    </form>\n\n    <ng-template #closed>\n      <p>You can order again tomorrow.</p>\n    </ng-template>\n  `,\n})\nexport class OrderPage {\n  protected readonly kg = signal(15);\n}"
+        },
+        {
+          "type": "text",
+          "text": "We ran it in Chromium 159, with Angular 21.2.25 and with 22.3.4. `effect` is stable since Angular 20."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Structural directive: show a block until 18:00</strong>\n\nThe directive gets the time from a small service:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// clock.ts\nimport { Injectable, signal } from '@angular/core';\n\n@Injectable({ providedIn: 'root' })\nexport class Clock {\n  readonly minutes = signal(0); // since midnight; set at once and every minute (not shown)\n}\n\n// open-until.ts\nimport {\n  computed, Directive, effect, inject, input, Signal, TemplateRef, ViewContainerRef,\n} from '@angular/core';\nimport { Clock } from './clock';\n\ninterface OpenContext {\n  $implicit: Signal<number>; // minutes left\n}\n\n@Directive({ selector: '[appOpenUntil]' })\nexport class OpenUntil {\n  readonly appOpenUntil = input.required<number>(); // hour of the day\n  readonly appOpenUntilElse = input<TemplateRef<unknown>>();\n\n  private readonly clock = inject(Clock);\n  private readonly left = computed(() => this.appOpenUntil() * 60 - this.clock.minutes());\n  private readonly open = computed(() => this.left() > 0);\n\n  constructor() {\n    const template: TemplateRef<OpenContext> = inject(TemplateRef);\n    const container = inject(ViewContainerRef);\n\n    effect(() => {\n      const wanted = this.open() ? template : this.appOpenUntilElse();\n      container.clear();\n      if (wanted) container.createEmbeddedView(wanted, { $implicit: this.left });\n    });\n  }\n\n  static ngTemplateContextGuard(directive: OpenUntil, context: unknown): context is OpenContext {\n    return true;\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **Two things come from Angular.** `template` is the form, not built yet. `container` is the place in the page.\n- **The effect builds the block.** `clear()` takes away what stands in this place. `createEmbeddedView` builds the form or the other text.\n- **The effect reads a yes or no, and not the minutes.** An effect runs again when a signal that it has read has changed. `left` changes every minute, `open` only at 18:00 and at midnight, when the minutes start at 0.\n- **The template gets the signal itself.** The second argument of `createEmbeddedView` is the context: the values that the directive gives to the template. `let left` takes the one with the name `$implicit`. The template calls `left()`, so Angular updates the number without the effect.\n- **The guard is only for the type check.** Angular never calls `ngTemplateContextGuard`. Its return type tells the compiler what `left` is. Without it, `left` is `any`, and a mistake such as `left().toUpperCase()` gets through.\n- **You clean up nothing here.** When the page around the directive goes away, Angular ends the effect and destroys the block. Only your own timers and listeners need `inject(DestroyRef).onDestroy(...)`.\n\nWe opened the page at 17:30, typed 40 and moved the clock. Then we tried two small changes in the effect, alone and together:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Effect",
+            "One minute later",
+            "At 18:00"
+          ],
+          "rows": [
+            [
+              "No change",
+              "The same form with 29 minutes, the cursor is still in the field",
+              "Only the other text"
+            ],
+            [
+              "`this.left() > 0` in place of `this.open()`",
+              "A new form. The cursor is gone, and the next digit is lost. Typed text survives only in a signal such as `kg`",
+              "Only the other text"
+            ],
+            [
+              "Without `clear()`",
+              "The same form",
+              "The old form, and the other text below it"
+            ],
+            [
+              "Both changes",
+              "Two forms",
+              "All the old forms, and the other text"
+            ]
+          ],
+          "caption": "What the user saw.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrows-rotate'></i> <strong>What the star (*) becomes</strong>\n\nThese two pieces do the same:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<form *appOpenUntil=\"18; let left; else closed\">...</form>\n\n<ng-template [appOpenUntil]=\"18\" let-left [appOpenUntilElse]=\"closed\">\n  <form>...</form>\n</ng-template>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Short form",
+            "Long form",
+            "What the directive needs"
+          ],
+          "rows": [
+            [
+              "`18`",
+              "`[appOpenUntil]=\"18\"`",
+              "An input with the name from the selector"
+            ],
+            [
+              "`else closed`",
+              "`[appOpenUntilElse]=\"closed\"`",
+              "An input with this name plus `Else`"
+            ],
+            [
+              "`let left`",
+              "`let-left`",
+              "`$implicit` in the context"
+            ],
+            [
+              "`let x = total`",
+              "`let-x=\"total\"`",
+              "`total` in the context"
+            ],
+            [
+              "`*ngIf=\"user() as u\"`",
+              "`[ngIf]=\"user()\" let-u=\"ngIf\"`",
+              "`ngIf` in the context, with the value"
+            ]
+          ],
+          "caption": "How Angular reads the text after the `*`.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The text cannot begin with `else`. If your directive has no value, use the long form: `<ng-template appIfOnline [appIfOnlineElse]=\"offline\">`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-screwdriver-wrench'></i> <strong>Attribute directive: only whole bags</strong>"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// bag-size.ts\nimport { Directive, ElementRef, inject, input, numberAttribute } from '@angular/core';\n\n@Directive({\n  selector: 'input[type=number][appBagSize]',\n  host: {\n    '[step]': 'appBagSize()', // one press of an arrow key is one bag\n    '(change)': 'fillUp()', // when you leave the field, press Enter or use the arrows\n  },\n})\nexport class BagSize {\n  readonly appBagSize = input.required({ transform: numberAttribute }); // the text '15' becomes 15\n  private readonly field: HTMLInputElement = inject(ElementRef).nativeElement;\n\n  protected fillUp() {\n    const typed = this.field.valueAsNumber;\n    if (Number.isNaN(typed)) return; // empty, or not a number\n    const size = this.appBagSize();\n    const whole = String(Math.ceil(typed / size) * size);\n    if (whole === this.field.value) return; // nothing to change\n    this.field.value = whole;\n    this.field.dispatchEvent(new Event('input', { bubbles: true })); // tell the form\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **Everything for the element stands in one place.** `host` takes classes too: `'[class.full]': 'isFull()'`.\n- **The event is change, not blur.** With `blur`, Enter sent the form with 40, because `blur` comes only when you leave the field.\n- **The arrows count from the minimum.** With `min=\"1\"`, the arrow down got stuck at 30. Leave `min` out, or set it to 15.\n\n**Tell the form about a new value.** The value stands in two places: in the field, and in the form or a signal behind it. When code sets `field.value`, the browser sends no event, so the second place stays old. Without the last line of `fillUp`, the field showed 45, and the page still said `Your order: 40 kg`.\n\nMany examples use `inject(NgControl).control?.setValue(45)`. That works with `ngModel` and reactive forms, but it failed in the newer Signal Forms: the control has no `setValue` there. The `input` event worked in all three.\n\nThree limits:\n\n- The directive sees only what people type, so the server has to check the amount, and the time too.\n- With Enter, 45 goes out before anybody has seen it. A real shop asks once more.\n- If the field shows one thing and the form should store another, write a [ControlValueAccessor](/angular/trivia/angular-controlvalueaccessor-vs-custom-two-way-binding), or a `FormValueControl` for Signal Forms."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Hide or remove?</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Way",
+            "The block in the DOM",
+            "The component inside",
+            "Good for"
+          ],
+          "rows": [
+            [
+              "`[hidden]`, or `display: none`",
+              "Stays",
+              "Lives on. The typed text stays, the timer runs on",
+              "A block that comes back often or must keep its state"
+            ],
+            [
+              "`@if`, or a directive that calls `clear()`",
+              "Gone",
+              "Is destroyed. `ngOnDestroy` runs, and there you stop the timer. Later a new one starts, with an empty field",
+              "A block that is rarely needed, or whose timer must stop"
+            ]
+          ],
+          "caption": "A component with a text field and a timer, in a block that goes away and comes back.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "`[hidden]` is weak: with the class rule `display: flex`, the element stayed visible. A directive can also do what `@if` cannot: `detach()` takes a block out and keeps it alive, `insert()` brings it back. More on [what happens when `*ngIf` removes a component](/angular/trivia/angular-ngif-dom-lifecycle)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-branch'></i> <strong>Your own directive or @if?</strong>\n\nIf the component already knows the answer, write `@if (left() > 0)` and `@else`. That is shorter, and it builds a new block only when the answer changes.\n\nYour own directive is worth it when many templates need the same rule, and the rule needs something from outside. Examples are the clock and the rights of the user. (The server must still refuse the data.) You cannot write your own `@` blocks.\n\n`*ngIf`, `*ngFor` and `*ngSwitchCase` are deprecated since Angular 20, but still work in 22. The `*` is not deprecated."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Test it with a small page</strong>\n\nA directive needs a template, so the test brings a small component of its own:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// open-until.spec.ts\nimport { Component } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { Clock } from './clock';\nimport { OpenUntil } from './open-until';\n\n@Component({\n  imports: [OpenUntil],\n  template: `\n    <p *appOpenUntil=\"18; let left; else closed\">{{ left() }} min</p>\n    <ng-template #closed>closed</ng-template>\n  `,\n})\nclass TestPage {}\n\nit('keeps the same block until the shop closes', async () => {\n  const clock = TestBed.inject(Clock);\n  clock.minutes.set(17 * 60 + 58);\n  const fixture = TestBed.createComponent(TestPage);\n  fixture.autoDetectChanges(); // needed only in apps with zone.js\n  await fixture.whenStable();\n  const page: HTMLElement = fixture.nativeElement;\n  const block = page.querySelector('p');\n  expect(page.textContent.trim()).toBe('2 min');\n\n  clock.minutes.set(17 * 60 + 59);\n  await fixture.whenStable();\n  expect(page.textContent.trim()).toBe('1 min');\n  expect(page.querySelector('p')).toBe(block); // not a new one\n\n  clock.minutes.set(18 * 60);\n  await fixture.whenStable();\n  expect(page.textContent.trim()).toBe('closed');\n});"
+        },
+        {
+          "type": "text",
+          "text": "The line with `toBe(block)` fails when the directive builds a new block every minute. A test of the text alone would pass.\n\nFor `BagSize`: set the field to 40, send a `change` event, and expect 45 in the signal."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Mistake",
+            "What you see"
+          ],
+          "rows": [
+            [
+              "`OpenUntil` is missing in `imports`",
+              "A warning in the build (NG8116). The block never appears, and the console says NG0303: `Can't bind to 'appOpenUntil'`"
+            ],
+            [
+              "`BagSize` is missing in `imports`",
+              "Nothing at all. `appBagSize=\"15\"` is then a normal HTML attribute, and 40 stays 40"
+            ],
+            [
+              "A wrong word: `otherwise closed`",
+              "NG0303 for `appOpenUntilOtherwise` in the console. At 18:00, the page is empty"
+            ],
+            [
+              "No `*`, in a block without `let`: `<form [appOpenUntil]=\"18\">`",
+              "The page stays empty. NG0201 in the console: `No provider for TemplateRef found`. The selector `ng-template[appOpenUntil]` makes it a build error"
+            ],
+            [
+              "No `type=\"number\"`, so the selector does not match",
+              "A warning in the build (NG8113): `BagSize is not used within the template`. 40 stays 40"
+            ],
+            [
+              "Two `*` on one element",
+              "NG5002: `Can't have multiple template bindings on one element`. Put one of them on an `<ng-container>` around it, or use `@if`"
+            ]
+          ],
+          "caption": "What Angular 21 and 22 say in development, with `strictTemplates`. Only the last mistake stops the build.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "**Writing text from users as HTML.** With `nativeElement.innerHTML = note`, code in a note ran. Bind `[textContent]` in `host`. More on [dangerous DOM calls](/javascript/trivia/js-xss-dom-sinks)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-comments'></i> <strong>Likely follow-ups</strong>\n\n**\"Why host, and not HostListener?\"** The decorators `@HostListener` and `@HostBinding` still work, but they exist only for backwards compatibility. The Angular documentation says to always prefer `host`.\n\n**\"And without signals?\"** Then the input is a setter with `@Input()`, and a field remembers the view. A new value goes into `view.context.$implicit`, so the block stays. The page on [directives](/angular/trivia/angular-directives) has a short version.\n\n**\"How often can a template be shown?\"** As often as you call `createEmbeddedView`. With a loop in the effect, `*appTimes=\"3; let i\"` made three items.\n\n**\"Can a component bring its own directives?\"** Yes: `hostDirectives: [{ directive: Tracked, inputs: ['appTracked'] }]` in `@Component`. The template that uses the component does not import them. It sees only the inputs and outputs that you list.\n\nMore basics: [structural and attribute directives](/angular/trivia/angular-structural-vs-attribute-directives) and [lifecycle hooks](/angular/trivia/angular-lifecycle-hooks)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nAn attribute directive works on its element, with `host` where it can. If it changes the value of a field, it tells the form. A structural directive builds a template into a container. Let its effect read only what decides about the block."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "Angular custom directive: attribute and structural example",
+      "description": "Write an attribute and a structural directive in Angular: TemplateRef, ViewContainerRef, host instead of HostListener, else, forms, a test and real errors."
+    },
+    "incidentCard": {
+      "title": "The Empty Name Field",
+      "scenario": "A sailing club sells places for a trip. The form stands under *appWhileFree=\"free()\", and free is the number of free places. The name stands only in the field, no signal holds it. Visitors complain: each time somebody else buys a place, the name that they are typing is gone. The directive has the input appWhileFree. Its effect calls container.clear(). Then it builds the form if appWhileFree() is above 0. Which change repairs it?",
+      "options": [
+        {
+          "id": "computed-yes-or-no",
+          "label": "The effect depends on the number. Put appWhileFree() > 0 into a computed, and let the effect read only that."
+        },
+        {
+          "id": "remove-clear",
+          "label": "The effect takes the old form away. Remove the line with container.clear(), so that the form and the typed name stay on the page."
+        },
+        {
+          "id": "set-on-push",
+          "label": "Angular checks the page too often. With OnPush, it leaves the form alone when only the number of free places changes."
+        }
+      ],
+      "correctOptionId": "computed-yes-or-no",
+      "rereadPrompt": "Not quite. Without clear(), the old form stays, but each sold place adds one more form below it. OnPush changes nothing here: the directive still gets a new number, so its effect still runs. The effect has to depend on yes or no, not on the number. Reread Structural directive: show a block until 18:00."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can write both kinds of directive live, and whether you know when Angular builds, keeps and destroys a block.",
+      "tests": [
+        "What TemplateRef and ViewContainerRef are for, and what the star stands for",
+        "Why the directive must not build a new block each time a value changes",
+        "What a directive may change on a field, and how the form learns of a new value"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/angular-custom-directive.md",
+      "competitorReview": "content-reviews/trivia/angular/angular-custom-directive.json",
+      "primaryKeyword": "angular custom directive",
+      "searchIntent": "An Angular candidate wants to write an attribute directive and a structural directive live, say what the star becomes, and know when @if, hiding with CSS or HostListener is the better answer.",
+      "readerPromise": "You can write both kinds of directive from memory, explain every line, and find the usual mistakes by the message that Angular prints.",
+      "uniqueAngle": "One order page uses both directives. Three broken versions show what the user sees, and every message comes from a run with Angular 21.2.25 in Chromium 159.",
+      "factCheckedAt": "2026-12-31",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "angular-latest-features",
+    "title": "What's New in the Latest Angular Versions (19 to 22)?",
+    "description": "The latest Angular versions go in one direction: your code tells Angular what has changed. State lives in signals, new apps run without zone.js since version 21, and OnPush is the default since version 22. Components need no NgModule, and templates have @if and @for. Most old code keeps working, because ng update writes the old behavior into it.",
+    "type": "trivia",
+    "technology": "angular",
+    "difficulty": "intermediate",
+    "tags": [
+      "angular",
+      "signals",
+      "zonejs",
+      "change-detection",
+      "standalone",
+      "templates",
+      "components",
+      "http",
+      "rxjs",
+      "migration"
+    ],
+    "importance": 4,
+    "companies": [
+      "morgan-stanley"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nAll recent versions go in one direction: **your code tells Angular what has changed**, so Angular can leave the rest of the page alone. Three features show it:\n\n- **[Signals](/angular/trivia/angular-signals):** a signal is a value that knows who reads it. With `input()` and `httpResource()`, you need less code in `ngOnChanges` and `subscribe`.\n- **No zone.js:** new apps come without it since Angular 21. A timer has to tell Angular about its new value, best with a signal, or the page stays old.\n- **OnPush by default:** since Angular 22, a component without a [strategy](/angular/trivia/angular-change-detection-strategies) is no longer checked each time something happens in the app.\n\nComponents need no NgModule any more, and templates have their own `@if` and `@for`. At the end of 2026, the newest version is 22.\n\nEnd your answer with a feature from your own work, and say what went wrong with it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>The latest Angular features: what you write now</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Feature",
+            "Stable since",
+            "What you write now",
+            "What you wrote before"
+          ],
+          "rows": [
+            [
+              "[Standalone components](/angular/trivia/angular-ngmodules-vs-standalone)",
+              "15. The default since 19",
+              "`imports: [LunchMenu]` in the component that uses it",
+              "A list in an NgModule. Such old components now need `standalone: false`"
+            ],
+            [
+              "Blocks in templates",
+              "18",
+              "`@if`, `@for` and `@switch`. `@defer` loads the code of a part later",
+              "`*ngIf`, `*ngFor` and `*ngSwitch`. Deprecated since 20"
+            ],
+            [
+              "Signals",
+              "17. `effect()` and `linkedSignal()`: 20",
+              "`signal()`, `computed()`",
+              "Normal fields, or a `BehaviorSubject`"
+            ],
+            [
+              "Inputs and outputs as functions",
+              "19",
+              "`input()`, `output()`, `viewChild()`, and `model()` for two-way binding",
+              "`@Input`, `@Output`, `@ViewChild`"
+            ],
+            [
+              "Angular without zone.js",
+              "20.2. The default since 21",
+              "Nothing extra in a new app. In 20: `provideZonelessChangeDetection()`",
+              "zone.js, which started a check after each click, timer and request"
+            ],
+            [
+              "Requests as signals",
+              "22",
+              "`httpResource()` for reading from a server, `resource()` for other promises",
+              "`HttpClient` with `subscribe` or the `async` pipe"
+            ],
+            [
+              "Signal forms",
+              "22",
+              "`form()` from `@angular/forms/signals`",
+              "`FormGroup` and `FormControl`"
+            ],
+            [
+              "Incremental hydration: a page from the server starts part by part",
+              "20. Switched on since 22",
+              "`@defer (hydrate on viewport)`: this part starts when the user scrolls to it",
+              "The browser started everything at once"
+            ]
+          ],
+          "caption": "The last column still works in 22. A feature that is not stable is called experimental or developer preview, and may still change.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock-rotate-left'></i> <strong>Angular 19, 20, 21 and 22</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Version",
+            "Date",
+            "What to remember"
+          ],
+          "rows": [
+            [
+              "19",
+              "November 2024",
+              "Standalone is the default. Inputs and outputs as functions are stable"
+            ],
+            [
+              "20",
+              "May 2025",
+              "`effect()` and `linkedSignal()` are stable. `*ngIf` and `*ngFor` are deprecated. Zoneless is stable in 20.2"
+            ],
+            [
+              "21",
+              "November 2025",
+              "New apps have no zone.js, and they test with [Vitest](/angular/trivia/angular-testing-strategy) instead of Karma."
+            ],
+            [
+              "22",
+              "June 2026",
+              "OnPush is the default, and the old default is called `Eager`. Signal forms, `resource()` and `httpResource()` are stable. `HttpClient` uses `fetch`. `@Service()` is a short form of `@Injectable({ providedIn: 'root' })`, but without injection in the constructor. Angular Aria is stable: menus, tabs and lists without styles"
+            ]
+          ],
+          "caption": "The newest version on 31 December 2026 is 22.3.4.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "A major version came about every six months. Now the plan is one a year, so 23 is expected in June 2027.\n\n**An update alone makes only your templates modern.** Otherwise, `ng update` writes the old behavior into your code:\n\n- **To 21:** it changes `*ngIf` and `*ngFor` to `@if` and `@for`. It adds `provideZoneChangeDetection()`, so the app still uses zone.js. Without this line, Angular ignores zone.js, even if the file is loaded.\n- **To 22:** it adds `ChangeDetectionStrategy.Eager` to each component without a strategy, and `withXhr()` to `provideHttpClient()`. Templates are checked strictly by default now, so it adds `strictTemplates: false` where the setting is missing.\n- **Not covered:** in 22, a child route also gets the parameters of its parent routes."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one component, before and after</strong>\n\nA school shows its lunch menu. The component gets a day and loads the dishes. A `Dish` has an `id` and a `name`. This is the old version, for an app with zone.js:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// Before\nimport { HttpClient } from '@angular/common/http';\nimport { Component, Input, OnChanges, OnDestroy } from '@angular/core';\nimport { Subscription } from 'rxjs';\nimport { Dish } from './dish';\n\n@Component({\n  selector: 'app-lunch-menu',\n  standalone: false, // it belongs to an NgModule\n  template: `\n    <p *ngIf=\"loading\">Loading</p>\n    <p *ngIf=\"failed\" role=\"alert\">We could not load the menu.</p>\n    <ul *ngIf=\"!loading && !failed\">\n      <li *ngFor=\"let dish of dishes\">{{ dish.name }}</li>\n      <li *ngIf=\"dishes.length === 0\">No lunch on this day</li>\n    </ul>\n  `,\n})\nexport class LunchMenu implements OnChanges, OnDestroy {\n  @Input() day = '';\n  dishes: Dish[] = [];\n  loading = true;\n  failed = false;\n  private request?: Subscription;\n\n  constructor(private http: HttpClient) {}\n\n  ngOnChanges() {\n    this.request?.unsubscribe();\n    this.loading = true;\n    this.failed = false;\n    this.request = this.http.get<Dish[]>(`/api/menu/${this.day}`).subscribe({\n      next: (dishes) => {\n        this.dishes = dishes;\n        this.loading = false;\n      },\n      error: () => {\n        this.failed = true;\n        this.loading = false;\n      },\n    });\n  }\n\n  ngOnDestroy() {\n    this.request?.unsubscribe();\n  }\n}"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// After: Angular 22\nimport { httpResource } from '@angular/common/http';\nimport { Component, input } from '@angular/core';\nimport { Dish } from './dish';\n\n@Component({\n  selector: 'app-lunch-menu',\n  template: `\n    @if (menu.isLoading()) {\n      <p>Loading</p>\n    } @else if (menu.hasValue()) {\n      <ul>\n        @for (dish of menu.value(); track dish.id) {\n          <li>{{ dish.name }}</li>\n        } @empty {\n          <li>No lunch on this day</li>\n        }\n      </ul>\n    } @else if (menu.error()) {\n      <p role=\"alert\">We could not load the menu.</p>\n    }\n  `,\n})\nexport class LunchMenu {\n  readonly day = input.required<string>();\n  protected readonly menu = httpResource<Dish[]>(() => `/api/menu/${this.day()}`);\n}"
+        },
+        {
+          "type": "text",
+          "text": "`httpResource` takes a function, so that it can read the signal `day` again after each change. Then it stops the old request and sends a new one. It also knows whether the request is running or has failed. So both `ng` methods, the subscription and the three fields are gone. Ask `hasValue()` first, because `value()` throws after an error. An empty list is a value too.\n\nWe ran both versions in Chromium 159, each in its own app. They showed the same texts for a normal day, a day without lunch, an error 500 and a quick change of the day. Then we copied the old component:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Component",
+            "App",
+            "The page shows"
+          ],
+          "rows": [
+            [
+              "Old",
+              "21 with zone.js",
+              "The dishes"
+            ],
+            [
+              "Old",
+              "22 with zone.js",
+              "Still \"Loading\". The component is OnPush now"
+            ],
+            [
+              "Old, and `Eager` in every component",
+              "22 with zone.js",
+              "The dishes. This is what `ng update` does"
+            ],
+            [
+              "Old, and `Eager` in every component",
+              "22 without zone.js",
+              "Still \"Loading\". Nothing tells Angular that the fields have new values"
+            ],
+            [
+              "New",
+              "22 without zone.js",
+              "The dishes"
+            ]
+          ],
+          "caption": "What the page shows after the server has answered. Angular 21.2 and 22.3.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "A version with the `async` pipe worked in all these apps, because the pipe tells Angular about each new value."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-screwdriver-wrench'></i> <strong>What the migration commands do</strong>\n\nWe ran four commands on the old component with Angular 21.2. Each one starts with `ng generate @angular/core:`."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Command",
+            "What it changed",
+            "What to check"
+          ],
+          "rows": [
+            [
+              "`control-flow`",
+              "`*ngIf` and `*ngFor` became `@if` and `@for`",
+              "It wrote `track dish`, the whole object, which works like the old `*ngFor`. Change it to `track dish.id`"
+            ],
+            [
+              "`signals`",
+              "`@Input() day` became `input('')`. It also changes outputs, and queries such as `@ViewChild`",
+              "It does not touch an input that the class itself changes"
+            ],
+            [
+              "`inject`",
+              "The constructor became `inject(HttpClient)`",
+              "Tests that call `new LunchMenu(...)` do not work any more"
+            ],
+            [
+              "`standalone`, three times: `--mode=convert-to-standalone`, `prune-ng-modules`, `standalone-bootstrap`",
+              "The NgModule is gone, and `main.ts` calls [`bootstrapApplication()`](/angular/trivia/angular-appmodule-standalone-changes)",
+              "Old modules stay inside `importProvidersFrom()`. Look for a function such as `provideRouter()` that replaces them"
+            ]
+          ],
+          "caption": "The three modes of the last command run in this order.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "After all four commands, the component still needed zone.js. No command turns fields such as `loading` into signals. This part is your own work:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// Before: loading = true;\nloading = signal(true);\n// Before: this.loading = false;\nthis.loading.set(false);\n// In the template: @if (loading())"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>How do you move an app with 200 components?</strong>\n\n1. **Update one major version at a time.** `ng update` refuses to do more. Move your libraries along, and run your tests after each step.\n2. **Run the migration commands,** one folder at a time, with `--path`. Run `control-flow` before the update to 21, or the update changes all templates at once.\n3. **Turn values into signals, component by component.** Take all values that the template reads, also those from services. Look for arrays that are changed in place: after a `push()` in the parent, an OnPush child still shows the old list. Then delete `Eager`. In 21 or older, set `OnPush` instead.\n4. **Remove [zone.js](/angular/trivia/angular-zonejs-change-detection) last,** because normal fields need it. First look for `subscribe`, timers and library callbacks that change such fields. Then delete `provideZoneChangeDetection()`, and take `zone.js` out of the `polyfills` in `angular.json`. Tests with `fakeAsync` still need it.\n\nIn step 3, start with components that have no children. Below a parent with OnPush, even our `Eager` child stayed at \"Loading\"."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>What stays the same</strong>\n\n- **[Dependency injection](/angular/trivia/angular-dependency-injection):** services, providers and injectors work as before.\n- **[RxJS](/angular/trivia/angular-observables-rxjs):** never say that it is gone. Angular 22 needs the package, and `HttpClient` returns an Observable. For events over time, such as typing, RxJS still fits better.\n- **The router:** you write routes, guards and lazy loading in the same way.\n- **Much old code:** NgModules, `@Input` and reactive forms are not deprecated in 22."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-comments'></i> <strong>When your project is on an old version</strong>\n\nSay so, and show that you know what is next. For example: \"We are on Angular 16, because our table library supports nothing newer. New components are standalone already. I know signals and zoneless only from a small app of my own. My clock stood still until I put the time into a signal. At work, I would first look for a new version of the library, and then update step by step.\""
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- **Copying state with `effect()`.** Right after `day.set('tuesday')`, our copy still said `monday`, because the effect runs later. Use `computed()`. If the user may also change the value, use `linkedSignal()`.\n- **`@for` with a weak `track`.** We typed a text into a row and reloaded the list. With `track dish`, the text was gone, because every object was new. With `track $index`, it moved to another dish when a new one came first. Use [an id](/angular/trivia/angular-ngfor-trackby).\n- **Removing zone.js while timers still change normal fields.** The page stays old until something else starts a check, such as a click in the component. [Practice it here](/angular/debug/ng-debug-zoneless-shipment-board).\n- **Saving data with `httpResource()`.** It is made for reading: it may stop a request and send a new one. Save with `HttpClient`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Which one did you use, and what did it break?\"** For example: \"After the update to 22, I deleted `withXhr()`, because `fetch` is the new default. Then the progress bar of our file upload stood still. `HttpClient` with `fetch` reports no upload progress, so I put `withXhr()` back.\"\n\n**\"Without zone.js, what starts a check?\"** A new value in a signal that the template reads, an event handler in a template, or a call of `markForCheck()`. The `async` pipe makes this call for you.\n\n**\"What are signal forms?\"** The values of the form live in a signal, and the rules stand in one function:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// In a component with imports: [FormField]\n// form, FormField, required and min come from '@angular/forms/signals'\nreadonly model = signal({ name: '', meals: 1 });\nreadonly order = form(this.model, (path) => {\n  required(path.name, { message: 'Please enter your name.' });\n  min(path.meals, 1);\n});\n// In its template: <label>Name <input [formField]=\"order.name\" /></label>"
+        },
+        {
+          "type": "text",
+          "text": "`order.name()` gives you the state of the field. Its value and its errors are signals: `order.name().errors()`.\n\n**\"What is not stable yet?\"** In 22.3, for example, `debounced()` is still experimental. It passes on the value of a signal only after the user stops typing.\n\n**\"What do you gain without zone.js?\"** The browser loads 36 kB less (13 kB with gzip). `Eager` components are checked less often. In our test, a page had four of them, and a clock changed one signal 60 times. That made 240 checks with zone.js, and 60 without it (production build). With OnPush, it was 60 in both cases. The signal alone saved nothing: the clock had it in the slow case too."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nPut the values that a template reads into signals, and most of the way to OnPush and to an app without zone.js is done. `ng update` does not do this step for you."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-31",
+    "publishedAt": "2026-12-31",
+    "seo": {
+      "title": "What's New in Angular 22, 21 and 20? Interview Answer",
+      "description": "The latest Angular features, version by version: signals, zoneless, OnPush by default, @if and @for, httpResource. With one component before and after."
+    },
+    "incidentCard": {
+      "title": "The Book Bus Without Stops",
+      "scenario": "A town has a bus full of books. For its page, a developer starts a new app with Angular 22 and its default settings, and copies a component from an Angular 19 app. It loads the stops of the bus with HttpClient and keeps them in the normal field stops. In the old app, this works. In the new app, the list stays empty, but the network tab shows the right answer. Which change repairs it?",
+      "options": [
+        {
+          "id": "provide-http-client",
+          "label": "The new app has no provider for HttpClient, so the answer does not reach the component. Add provideHttpClient() to the providers of the app."
+        },
+        {
+          "id": "make-stops-a-signal",
+          "label": "Nothing tells Angular that the field has a new value. Make stops a signal, and set it when the answer comes."
+        },
+        {
+          "id": "eager-everywhere",
+          "label": "Components are OnPush by default in Angular 22. Give this component and all its parents ChangeDetectionStrategy.Eager, so that they work as in the old app."
+        }
+      ],
+      "correctOptionId": "make-stops-a-signal",
+      "rereadPrompt": "Not quite. The request works, so HttpClient is there. Eager is only one half of the old behavior: a new app has no zone.js, so nothing starts a check when the answer comes. A signal that the template reads starts one. Reread Example: one component, before and after."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you follow the tool you work with, and whether you can say what a new feature changes in real code.",
+      "tests": [
+        "What connects the new features: signals, no zone.js and OnPush by default",
+        "Since which version a feature is stable, and what ng update does to an old app",
+        "How to move a large app step by step, and what no command does for you"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/angular-latest-features.md",
+      "competitorReview": "content-reviews/trivia/angular/angular-latest-features.json",
+      "primaryKeyword": "latest Angular features",
+      "searchIntent": "An Angular candidate wants to know which features the latest versions brought, since which version each one is stable, and how to say it in an interview.",
+      "readerPromise": "You can say in 40 seconds where Angular is going, name three features with what they change in your code, and explain how to move an old app step by step.",
+      "uniqueAngle": "One old component goes through Angular 21, the update to 22, the migration commands and a rewrite, and a table shows in which app its page still works. Everything was run in Chromium.",
+      "factCheckedAt": "2026-12-31",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

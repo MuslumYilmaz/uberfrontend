@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="zmb-flow-title zmb-flow-desc">
+  <title id="zmb-flow-title">From a hand to the screen</title>
+  <desc id="zmb-flow-desc">The way from a hand to the screen. Fingers, wheel, keys and buttons change the view, which is centre, zoom and size. Half a second after the last change the page replaces centre and zoom in the address. The view decides which tiles are wanted, those in sight first. Missing tiles are asked for at the map service, the only part outside the browser, two at a time, and a coarser tile stands in until they are here. The service also sends all places to a worker, once for each edition of the map, and the worker makes clusters for each zoom level. The next frame draws both layers once: the canvas with land, paths, names and closed paths, and above it the buttons for the markers, up to 40 on a phone.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="28" y="50" font-size="24" font-weight="700" fill="#172033">From a hand to the screen</text>
+    <rect x="28" y="214" width="160" height="112" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="42" y="244" font-size="19" font-weight="700" fill="#172033">A hand</text>
+    <text x="42" y="270" font-size="16" fill="#46536b">fingers, wheel,</text>
+    <text x="42" y="293" font-size="16" fill="#46536b">keys, buttons</text>
+    <rect x="252" y="214" width="160" height="112" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="266" y="244" font-size="19" font-weight="700" fill="#172033">View</text>
+    <text x="266" y="270" font-size="16" fill="#46536b">centre, zoom,</text>
+    <text x="266" y="293" font-size="16" fill="#46536b">size</text>
+    <rect x="252" y="402" width="160" height="90" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="266" y="432" font-size="19" font-weight="700" fill="#172033">Address</text>
+    <text x="266" y="458" font-size="16" fill="#46536b">after 0.5 seconds</text>
+    <rect x="476" y="82" width="212" height="112" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="490" y="112" font-size="19" font-weight="700" fill="#172033">Tiles in memory</text>
+    <text x="490" y="138" font-size="16" fill="#46536b">first those in sight;</text>
+    <text x="490" y="161" font-size="16" fill="#46536b">gaps: a coarser tile</text>
+    <rect x="476" y="238" width="212" height="86" rx="12" fill="#eef2f9" stroke="#172033" stroke-width="2"/>
+    <text x="490" y="268" font-size="19" font-weight="700" fill="#172033">Map service</text>
+    <text x="490" y="294" font-size="16" fill="#46536b">the one part outside</text>
+    <rect x="476" y="380" width="212" height="112" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="490" y="410" font-size="19" font-weight="700" fill="#172033">Places worker</text>
+    <text x="490" y="436" font-size="16" fill="#46536b">26,000 places,</text>
+    <text x="490" y="459" font-size="16" fill="#46536b">clusters for each zoom</text>
+    <rect x="752" y="82" width="180" height="112" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="766" y="112" font-size="19" font-weight="700" fill="#172033">Canvas</text>
+    <text x="766" y="138" font-size="16" fill="#46536b">land, paths, names,</text>
+    <text x="766" y="161" font-size="16" fill="#46536b">closed paths</text>
+    <rect x="752" y="380" width="180" height="112" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="766" y="410" font-size="19" font-weight="700" fill="#172033">Buttons</text>
+    <text x="766" y="436" font-size="16" fill="#46536b">markers, up to</text>
+    <text x="766" y="459" font-size="16" fill="#46536b">40 on a phone</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M188 270H250" stroke="#315ee8"/>
+    <path d="M238 262L250 270L238 278" stroke="#315ee8"/>
+    <path d="M372 214V138H474" stroke="#315ee8"/>
+    <path d="M462 130L474 138L462 146" stroke="#315ee8"/>
+    <path d="M372 326V364H440V436H474" stroke="#315ee8"/>
+    <path d="M462 428L474 436L462 444" stroke="#315ee8"/>
+    <path d="M300 326V400" stroke="#9aa7bc"/>
+    <path d="M292 388L300 400L308 388" stroke="#9aa7bc"/>
+    <path d="M540 194V236" stroke="#c2410c"/>
+    <path d="M532 224L540 236L548 224" stroke="#c2410c"/>
+    <path d="M640 238V196" stroke="#6b41b0"/>
+    <path d="M632 208L640 196L648 208" stroke="#6b41b0"/>
+    <path d="M582 324V378" stroke="#6b41b0"/>
+    <path d="M574 366L582 378L590 366" stroke="#6b41b0"/>
+    <path d="M688 138H750" stroke="#1f7a4a"/>
+    <path d="M738 130L750 138L738 146" stroke="#1f7a4a"/>
+    <path d="M688 436H750" stroke="#1f7a4a"/>
+    <path d="M738 428L750 436L738 444" stroke="#1f7a4a"/>
+    <path d="M842 242V196" stroke="#1f7a4a" stroke-dasharray="4 6"/>
+    <path d="M842 298V378" stroke="#1f7a4a" stroke-dasharray="4 6"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="219" y="258" font-size="16" font-weight="700" fill="#315ee8" text-anchor="middle">1.</text>
+    <text x="300" y="126" font-size="16" font-weight="700" fill="#315ee8">2. in sight?</text>
+    <text x="530" y="221" font-size="16" font-weight="700" fill="#c2410c" text-anchor="end">3. two</text>
+    <text x="654" y="221" font-size="16" font-weight="700" fill="#6b41b0">4. tile</text>
+    <text x="594" y="357" font-size="16" font-weight="700" fill="#6b41b0">places, once</text>
+    <text x="842" y="262" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">5. the next frame</text>
+    <text x="842" y="284" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">draws both once</text>
+  </g>
+</svg>

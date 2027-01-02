@@ -1,0 +1,57 @@
+{
+  "id": "react-vanilla-repair-a-list",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "26faaa4c7fc3bd661d778f40e834f837f47c9fcd964c474fcd847cdbb94c5398",
+  "pageHash": "f0c284c078eb91ef28b9308b0f5cfcb962e797e05d054006bb11a3f31dc7010c",
+  "checksHash": "67df2f35dc7c53359356db7ba42bd87f54f2bffa9d7508da777fd81f7afb6cd8",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The five reports are mistakes of one file, and the last check uses all parts together, as a person does, so one mistake can fail more than one check. Taking a thing by its name and box works for the given things, because no two share both; finding it by the name alone fails. The words on the buttons are read by two steps that count the buttons with these words, and a version without the words failed. The sentence on element.click() tells why a repair in the CSS does not help.",
+    "B2": "The five reports are mistakes of one file, and the last check uses all parts together, as a person does, so one mistake can fail more than one check. Taking a thing by its name and box works for the given things, because no two share both; finding it by the name alone fails. The words on the buttons are read by two steps that count the buttons with these words, and a version without the words failed. The sentence on element.click() tells why a repair in the CSS does not help.",
+    "C4": "The five reports are mistakes of one file, and the last check uses all parts together, as a person does, so one mistake can fail more than one check. Taking a thing by its name and box works for the given things, because no two share both; finding it by the name alone fails. The words on the buttons are read by two steps that count the buttons with these words, and a version without the words failed. The sentence on element.click() tells why a repair in the CSS does not help."
+  }
+}

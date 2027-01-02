@@ -1,0 +1,164 @@
+{
+  "contentId": "web-low-frame-rate",
+  "tech": "javascript",
+  "query": "low frame rate web page how to debug jank interview question",
+  "reviewedAt": "2027-01-01",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "Chrome DevTools: Analyze runtime performance",
+      "url": "https://developer.chrome.com/docs/devtools/performance",
+      "category": "canonical_docs",
+      "selectionReason": "The tutorial by the makers of the tool, and the first result for the question how to debug a stuttering page. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The tutorial leads through one recording step by step, from a private window and a slowdown of 4 times to the line of code, on a demo that a reader can open. So actionableExamples stays a tie. In the excerpts it has one cause, forced layout. Our page records three causes on one page and shows how to tell them apart. It also answers what the tutorial leaves open in the excerpts: why the frame counter can say 60 while the page lags, and why the usual first ideas do not help.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A sailing club shows the replay of a race with 400 boats.",
+          "With **Paint flashing**, the whole map was green all the time."
+        ],
+        "followUpConfusion": [
+          "And a list can scroll with 60 while the code of the page is far too slow.",
+          "**Throttling makes the long frames rarer, but they stay long.**"
+        ]
+      },
+      "theirStrengths": [
+        "Names every button from the start of the recording to the line of code.",
+        "Has a demo page with a switch between the slow and the fast version.",
+        "Says early to slow down the processor, because phones have less power."
+      ],
+      "theirGaps": [
+        "In the excerpts, the only cause is forced layout.",
+        "The excerpts do not say what a good number in the frame counter can hide.",
+        "The excerpts say nothing on frames of real visitors."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "One demo with moving squares. No page with a purpose is described in the excerpts."
+        ],
+        "actionableExamples": [
+          "A recording of the demo: the red bar, the frames, the flame chart, the warning on forced layout and the link to the line."
+        ],
+        "followUpConfusion": [
+          "Explains which events in the flame chart caused the ones below them, and what the red triangle means."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a picture of one of our recordings with the longest frame marked, as soon as theory pages can show pictures."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: What are some techniques for reducing reflows and repaints?",
+      "url": "https://www.greatfrontend.com/questions/quiz/what-are-some-techniques-for-reducing-reflows-and-repaints",
+      "category": "interview_prep",
+      "selectionReason": "The answer of this site that is closest to the question. No page of its own on a low frame rate was in the results. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The answer says to measure first and has good advice on reading before writing, on transform and on a short use of will-change. So followUpConfusion stays a tie. In the excerpts it is a list of techniques, and the reader has to know already that layout or paint is the cause. Our page starts one step earlier, with the recording that names the part, and it shows each cure with numbers before and after.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "On which device, with how much data, after which action?",
+          "With the slowdown, the sums take"
+        ],
+        "actionableExamples": [
+          "Medians (the middle values) of four recordings in Chromium 159",
+          "Sums worked out once"
+        ]
+      },
+      "theirStrengths": [
+        "Short rules that can be said in an interview.",
+        "Warns that will-change on many elements costs memory.",
+        "Says that the cost of selectors is usually small next to the size of the change."
+      ],
+      "theirGaps": [
+        "The excerpts do not show how to find out which part is slow.",
+        "No measured page is in the excerpts.",
+        "Scripts that take too long are not part of the question there."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Names large lists and animations in general, not one page with a problem."
+        ],
+        "actionableExamples": [
+          "A short loop that reads offsetHeight, with the reads and the writes put into groups."
+        ],
+        "followUpConfusion": [
+          "Says when will-change helps and that it should be removed after the change."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one sentence on when will-change does help, if a reader asks for it: shortly before a large element starts to move."
+        ]
+      }
+    },
+    {
+      "label": "web.dev: Rendering performance",
+      "url": "https://web.dev/articles/rendering-performance",
+      "category": "tutorial_reference",
+      "selectionReason": "The best known explanation of the time for one frame and of the stages from script to compositing. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The article explains the stages and the three ways through them better than our page does, which only needs them to name the slow part. So followUpConfusion stays a tie. In the excerpts it has no page with a fault and no numbers. Our page gives the order of steps, three faults with their recordings, and the result of each repair.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Below the map is a logbook.",
+          "So a fast computer hides part of the fault."
+        ],
+        "actionableExamples": [
+          "If the number did not clearly move, take the change back.",
+          "Each picture needed"
+        ]
+      },
+      "theirStrengths": [
+        "Explains which change skips layout and which one skips paint as well.",
+        "Says that the browser needs part of the 16.66 ms for itself, and gives about 10 ms to your code.",
+        "Links to one guide for each stage."
+      ],
+      "theirGaps": [
+        "In the excerpts, no page is recorded before and after a repair.",
+        "The excerpts do not name a tool that separates the stages.",
+        "Nothing on scrolling that goes on while the main thread is busy was in the excerpts."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Speaks of animations and scrolling in general."
+        ],
+        "actionableExamples": [
+          "Lists kinds of properties for each way through the stages, without a page to try."
+        ],
+        "followUpConfusion": [
+          "Explains that a picture can miss its turn and why work of the browser itself counts too."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Say how much of the 16.7 ms the browser needs for itself, once the article can be opened and compared."
+        ]
+      }
+    }
+  ]
+}

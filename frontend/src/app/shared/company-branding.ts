@@ -321,6 +321,53 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/zscaler.svg`,
     monogram: 'Z',
   },
+  wix: {
+    slug: 'wix',
+    label: 'Wix',
+    logoUrl: `${COMPANY_LOGO_BASE}/wix.svg`,
+    monogram: 'W',
+  },
+  yahoo: {
+    slug: 'yahoo',
+    label: 'Yahoo',
+    monogram: 'Y',
+  },
+  postman: {
+    slug: 'postman',
+    label: 'Postman',
+    monogram: 'P',
+  },
+  'palo-alto-networks': {
+    slug: 'palo-alto-networks',
+    label: 'Palo Alto Networks',
+    logoUrl: `${COMPANY_LOGO_BASE}/palo-alto-networks.svg`,
+    monogram: 'P',
+  },
+  autodesk: {
+    slug: 'autodesk',
+    label: 'Autodesk',
+    monogram: 'A',
+  },
+  'morgan-stanley': {
+    slug: 'morgan-stanley',
+    label: 'Morgan Stanley',
+    monogram: 'M',
+  },
+  oracle: {
+    slug: 'oracle',
+    label: 'Oracle',
+    monogram: 'O',
+  },
+  salesforce: {
+    slug: 'salesforce',
+    label: 'Salesforce',
+    monogram: 'S',
+  },
+  atlassian: {
+    slug: 'atlassian',
+    label: 'Atlassian',
+    monogram: 'A',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

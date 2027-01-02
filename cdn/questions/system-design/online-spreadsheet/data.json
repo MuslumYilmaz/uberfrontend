@@ -1,0 +1,48 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type CellRef = { row: string; column: string };\ntype Row = { id: string; deleted: boolean };\n\ntype Formula =\n  | { kind: 'number'; value: number }\n  | { kind: 'cell'; at: CellRef }\n  | { kind: 'sum'; from: CellRef; to: CellRef } // in one row or one column\n  | { kind: 'math'; sign: '+' | '-' | '*'; left: Formula; right: Formula };\n\ntype Value = number | string | { error: '#CIRCLE' | '#REF' | '#VALUE' };\n\ninterface StoredCell {\n  at: CellRef;\n  input: string; // '60', a formula with ids, or '' once emptied\n  changedBy: string;\n  revision: number; // the number of the last change\n}\n\ntype Change =\n  | { kind: 'set'; at: CellRef; input: string }\n  | { kind: 'insert-row'; row: string; after: string }\n  | { kind: 'delete-row' | 'restore-row'; row: string };\n\ninterface Operation {\n  id: string; // unique for each tab, too\n  // last number received when the edit began; for an undo, the number of the undone edit\n  seen: number;\n  ifChanged: 'overwrite' | 'refuse';\n  changes: Change[]; // a pasted block is one operation: all or nothing\n}\n\ninterface Sheet {\n  revision: number;\n  rows: Row[];\n  columns: string[];\n  cells: Map<string, StoredCell>;\n  waiting: Operation[];\n  refused: Operation[]; // open questions\n  formulas: Map<string, Formula>;\n  values: Map<string, Value>;\n  readers: Map<string, Set<string>>; // for a range by row or column id\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "online-spreadsheet-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "The three parts of a cell",
+      "columns": [
+        "Part",
+        "Example: flour of rye bread",
+        "Is it sent?"
+      ],
+      "rows": [
+        [
+          "Input",
+          "Typed as =AQ214*B214, sent as ={p_rye.total}*{p_rye.each}; in the office it reads =AQ215*B215",
+          "With each edit"
+        ],
+        [
+          "Parsed formula",
+          "Total times flour per piece",
+          "Never"
+        ],
+        [
+          "Value",
+          "180",
+          "Only with the first load"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "How the formulas run again",
+      "text": "The links go both ways: readers leads from a cell to its formulas, and a parsed formula names what it reads, so its old links can be removed. A range is one entry, filed under its row or column; its two ends decide which cells belong to it. The sums run from the headings (text adds nothing) to the empty last row, so every new product lies between the ends. Touched formulas that wait for no other come first, then those that waited for them (topological order). What is left over stands in a circle or reads one, and shows #CIRCLE. Two valid edits can close a circle, so it is a result, not a reason to refuse."
+    }
+  ]
+}

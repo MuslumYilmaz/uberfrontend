@@ -1,0 +1,151 @@
+{
+  "questionId": "js-feature-flag-client",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function createFlags({ load, maxAge, retryAfter, now }) {\n  // The values that a developer has set by hand.\n  const local = new Map();\n  // The last answer that arrived. null means that there is none yet.\n  let known = null;\n  // The last request, also when it has ended. null means that there was none yet.\n  let last = null;\n\n  const startRequest = () => {\n    const mine = {\n      startedAt: now(),\n      isOpen: true,\n      enoughFor: maxAge,\n      // This promise is never rejected. After a failure, it gives a Map without any flag.\n      values: load().then(\n        (answer) => {\n          const values = new Map(Object.entries(answer));\n          mine.isOpen = false;\n          if (last === mine) known = values; // After forget(), this request is no longer the last one.\n          return values;\n        },\n        () => {\n          mine.isOpen = false;\n          mine.enoughFor = retryAfter;\n          return new Map();\n        },\n      ),\n    };\n    return mine;\n  };\n\n  const lastRequest = () => {\n    if (last === null || (!last.isOpen && now() - last.startedAt >= last.enoughFor)) {\n      last = startRequest();\n    }\n    return last;\n  };\n\n  return {\n    async isOn(name, { otherwise = false } = {}) {\n      const byHand = local.get(name);\n      if (byHand !== undefined) return byHand;\n      const request = lastRequest();\n      const values = known ?? (await request.values);\n      return values.get(name) ?? otherwise;\n    },\n\n    setLocal(name, value) {\n      local.set(name, value);\n    },\n\n    clearLocal(name) {\n      local.delete(name);\n    },\n\n    forget() {\n      known = null;\n      last = null;\n    },\n  };\n}\n\nexport default createFlags;\n",
+      "nodes": [
+        {
+          "id": "d1-answer-and-request",
+          "title": "Keep the answer and the request apart",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "let known = null;"
+          },
+          "why": "The answer says what the page shows. The request says when the next one may start. An old answer stays in use while a new request is on its way, so one variable for both is not enough.",
+          "alternative": "Put the values and the time into one object, and replace it with every request.",
+          "tradeoff": "There is less to read. But a new request then hides the old answer, and every call has to wait."
+        },
+        {
+          "id": "d2-start-of-the-time",
+          "title": "Read the clock before the request",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "startedAt: now(),"
+          },
+          "why": "The server can read its data at any moment of the request. With the earliest moment, the answer is never older than the client thinks.",
+          "alternative": "Read the clock when the answer arrives.",
+          "tradeoff": "An answer is then used a little longer. After a slow request, its values can be older than maxAge."
+        },
+        {
+          "id": "d3-one-number",
+          "title": "One number for good and bad ends",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "mine.enoughFor = retryAfter;"
+          },
+          "why": "After a failure, the only new fact is how long to wait before the next request. The check itself stays the same.",
+          "alternative": "Keep the time of the last failure in a variable of its own, with a second check.",
+          "tradeoff": "The two times have clear names. But the check has to read both, and forget has to clear both."
+        },
+        {
+          "id": "d4-still-the-last-one",
+          "title": "Write only when you are still the last one",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "if (last === mine) known = values;"
+          },
+          "why": "forget can come while the request is on its way. Then this answer belongs to another visitor, and nobody may keep it.",
+          "alternative": "Count the calls of forget, and compare the number before and after the request.",
+          "tradeoff": "A number is easy to log. It is one more variable, and the record already says the same."
+        },
+        {
+          "id": "d5-wait-only-without-answer",
+          "title": "Wait only when there is nothing to give",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "const values = known ?? (await request.values);"
+          },
+          "why": "With an answer, the value comes at once, also when the answer is old. The await runs only when known is null.",
+          "alternative": "Always wait for the promise of the last request.",
+          "tradeoff": "The page never shows an old value while the server works. But it stops for a moment each time the answer is old."
+        },
+        {
+          "id": "d6-missing-is-not-false",
+          "title": "Tell a missing flag from a false one",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "return values.get(name) ?? otherwise;"
+          },
+          "why": "get gives undefined for a name that is not in the Map, and ?? replaces only null and undefined. So false stays false.",
+          "alternative": "Ask with has first, and then read the value.",
+          "tradeoff": "It also works when undefined is a real value. Here, all values are true or false, so one line is enough."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// Keeps the last result of any async function. This part knows nothing about flags.\n// The function that comes back gives the result, or null when there is none.\nfunction keepFresh({ load, maxAge, retryAfter, now }) {\n  let result = null;\n  let open = null; // the promise of the request that is on its way\n  let nextLoadAt = -Infinity;\n\n  const refresh = async () => {\n    const startedAt = now();\n    try {\n      result = await load();\n      nextLoadAt = startedAt + maxAge;\n    } catch {\n      nextLoadAt = startedAt + retryAfter;\n    }\n    open = null;\n    return result;\n  };\n\n  return async function read() {\n    if (open === null && now() >= nextLoadAt) open = refresh();\n    return result ?? open;\n  };\n}\n\nfunction createFlags(options) {\n  let readAnswer = keepFresh(options);\n  const local = new Map();\n\n  return {\n    async isOn(name, { otherwise = false } = {}) {\n      const byHand = local.get(name);\n      if (byHand !== undefined) return byHand;\n      const answer = await readAnswer();\n      const isKnown = answer !== null && Object.prototype.hasOwnProperty.call(answer, name);\n      return isKnown ? answer[name] : otherwise;\n    },\n\n    setLocal(name, value) {\n      local.set(name, value);\n    },\n\n    clearLocal(name) {\n      local.delete(name);\n    },\n\n    forget() {\n      // An older request still writes into its own variables, but nobody reads them any more.\n      readAnswer = keepFresh(options);\n    },\n  };\n}\n\nexport default createFlags;\n",
+      "nodes": [
+        {
+          "id": "d1-two-parts",
+          "title": "Separate the cache from the flags",
+          "anchor": {
+            "lineStart": 3,
+            "lineEnd": 3,
+            "snippet": "function keepFresh({ load, maxAge, retryAfter, now }) {"
+          },
+          "why": "Time, failures and sharing have nothing to do with flags. In a function of their own, they can be tested alone and used for other data.",
+          "alternative": "Write everything into one function, as in approach 1.",
+          "tradeoff": "There are fewer names to learn, and the code is a little shorter. The next kind of data needs a second copy of it."
+        },
+        {
+          "id": "d2-next-moment",
+          "title": "Store the next moment, and not the last one",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "let nextLoadAt = -Infinity;"
+          },
+          "why": "One comparison with the clock is enough. The end of each request says when the next one may start.",
+          "alternative": "Store the start of the last request and how it ended.",
+          "tradeoff": "From these facts you can also work out the age, for example for a log. But the check is longer."
+        },
+        {
+          "id": "d3-both-ends-in-one-place",
+          "title": "Handle the failure where the request starts",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "nextLoadAt = startedAt + retryAfter;"
+          },
+          "why": "The promise of refresh is never rejected. So a request that nobody waits for cannot leave an unhandled rejection.",
+          "alternative": "Let the rejection go on, and handle it in isOn.",
+          "tradeoff": "isOn then knows the reason, for example for a log. But with an old answer, nobody waits for the request, and its error has no handler."
+        },
+        {
+          "id": "d4-result-or-promise",
+          "title": "Give the result or the open promise",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "return result ?? open;"
+          },
+          "why": "An async function can return a value or a promise, and the caller sees no difference. So one line covers all three cases.",
+          "alternative": "Write one if for each case.",
+          "tradeoff": "It is longer, and each case has its own comment. That helps readers who do not know how async functions return a promise."
+        },
+        {
+          "id": "d5-new-cache",
+          "title": "Forget with a new cache",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "readAnswer = keepFresh(options);"
+          },
+          "why": "The older request keeps its own variables. It can end at any time, and it cannot reach the new cache.",
+          "alternative": "Empty the variables, and check in every request if it is still the last one.",
+          "tradeoff": "No new functions are made. But each request needs the check, and a test for it."
+        }
+      ]
+    }
+  }
+}

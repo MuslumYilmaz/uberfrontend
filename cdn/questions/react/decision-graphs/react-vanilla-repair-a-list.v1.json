@@ -1,0 +1,109 @@
+{
+  "questionId": "react-vanilla-repair-a-list",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "import { loadThings } from './things';\n\n/** Makes text safe between tags and inside quotes. A browser reads `<` as a tag, and a quote can end an attribute. */\nfunction escapeHtml(text) {\n  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('\"', '&quot;').replaceAll(\"'\", '&#39;');\n}\n\nfunction packedText(thing) {\n  return `Packed: ${thing.packed} of ${thing.needed}`;\n}\n\n/** The HTML of one row. */\nfunction rowHtml(thing) {\n  const name = escapeHtml(thing.name);\n  return `\n    <li class=\"thing\" data-id=\"${thing.id}\">\n      <span class=\"name\">${name}</span>\n      <span class=\"box\">${escapeHtml(thing.box)}</span>\n      <span class=\"packed\">${packedText(thing)}</span>\n      <button type=\"button\" class=\"pack\" aria-label=\"Pack one: ${name}\">\n        <span class=\"picture\" aria-hidden=\"true\">🚐</span> Pack one\n      </button>\n      <button type=\"button\" class=\"remove\" aria-label=\"Remove ${name}\">Remove</button>\n    </li>`;\n}\n\n/** Makes the list work. The page calls it once, with the element around everything. */\nexport function setUpVanList(page) {\n  const message = page.querySelector('.message');\n  const undoButton = page.querySelector('.undo');\n  const tryAgainButton = page.querySelector('.try-again');\n  const content = page.querySelector('.content');\n  const searchField = page.querySelector('#search');\n  const boxChoice = page.querySelector('#box');\n  const countLine = page.querySelector('.count');\n  const list = page.querySelector('.things');\n  const nothingLine = page.querySelector('.nothing');\n\n  // All things that are still on the list, in their order.\n  let things = [];\n\n  async function load() {\n    message.textContent = 'Loading the list';\n    tryAgainButton.hidden = true;\n    try {\n      things = await loadThings();\n    } catch (error) {\n      console.log(error);\n      message.textContent = 'The list did not load.';\n      tryAgainButton.hidden = false;\n      return;\n    }\n    message.textContent = '';\n    content.hidden = false;\n    draw();\n  }\n\n  /** The things that fit the search and the box. */\n  function visibleThings() {\n    const text = searchField.value.trim().toLowerCase();\n    const box = boxChoice.value;\n    return things.filter((thing) => thing.name.toLowerCase().includes(text) && (!box || thing.box === box));\n  }\n\n  function draw() {\n    const visible = visibleThings();\n    list.innerHTML = visible.map(rowHtml).join('');\n    nothingLine.hidden = visible.length > 0;\n    drawCount();\n  }\n\n  function drawCount() {\n    const visible = visibleThings();\n    let needed = 0;\n    let packed = 0;\n    for (const thing of visible) {\n      needed += thing.needed;\n      packed += thing.packed;\n    }\n    countLine.textContent = `Things: ${visible.length}, pieces packed: ${packed} of ${needed}`;\n  }\n\n  /** One more piece is in the van. When all of them are, the next press starts at 0 again. */\n  function pack(row) {\n    const thing = things.find((one) => one.id === row.dataset.id);\n    thing.packed = thing.packed === thing.needed ? 0 : thing.packed + 1;\n    row.querySelector('.packed').textContent = packedText(thing);\n    drawCount();\n  }\n\n  function remove(row) {\n    const place = things.findIndex((one) => one.id === row.dataset.id);\n    const [thing] = things.splice(place, 1);\n    draw();\n    offerUndo(thing, place);\n  }\n\n  function offerUndo(thing, place) {\n    message.textContent = `Removed: ${thing.name}`;\n    undoButton.hidden = false;\n    undoButton.focus();\n    // One property holds one function, so the Undo of the thing before is gone.\n    undoButton.onclick = () => {\n      things.splice(place, 0, thing);\n      message.textContent = '';\n      undoButton.hidden = true;\n      draw();\n      list.focus();\n    };\n  }\n\n  list.addEventListener('click', (event) => {\n    const button = event.target.closest('button');\n    if (!button) return;\n    const row = button.closest('.thing');\n    if (button.matches('.pack')) pack(row);\n    if (button.matches('.remove')) remove(row);\n  });\n  searchField.addEventListener('input', draw);\n  boxChoice.addEventListener('change', draw);\n  tryAgainButton.addEventListener('click', load);\n  load();\n}\n",
+      "nodes": [
+        {
+          "id": "n1-escape",
+          "title": "Escape the name in one place",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "const name = escapeHtml(thing.name);"
+          },
+          "why": "The name is used three times in the row: once as text and twice inside an attribute. It is escaped once at the top, so no use of it can be forgotten.",
+          "alternative": "Write the row without names, and put them in afterwards with `textContent` and `setAttribute`.",
+          "tradeoff": "Nothing has to be escaped then, which is safer in the long run. But the row is built in two steps, and it is a larger change. The second approach goes this way."
+        },
+        {
+          "id": "n2-try-again-hidden",
+          "title": "Every load hides Try again first",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "tryAgainButton.hidden = true;"
+          },
+          "why": "`load` runs at the start and after each press on `Try again`. When it hides the button itself, both ways are the same, and nobody can send two requests with two quick presses.",
+          "alternative": "Leave the button on the page and set `disabled` while the list loads.",
+          "tradeoff": "The button does not jump away, and the page stays calmer. But the page asks for a hidden button, and a disabled one does not say why nobody can press it."
+        },
+        {
+          "id": "n3-tell-the-person",
+          "title": "The catch speaks to the person, too",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "message.textContent = 'The list did not load.';"
+          },
+          "why": "The console is for the developer, and the message is for the person who waits. The message line has `role=\"status\"`, so a screen reader reads the new text as well.",
+          "alternative": "Show the text of the error itself.",
+          "tradeoff": "It says more, for example `No network`. But such texts are written for developers, and a person cannot do much with \"Failed to fetch\"."
+        },
+        {
+          "id": "n4-one-filter",
+          "title": "Search and box in one condition",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "return things.filter((thing) => thing.name.toLowerCase().includes(text) && (!box || thing.box === box));"
+          },
+          "why": "Each thing is asked both questions. An empty text needs no `if`, because every name includes an empty text. \"All boxes\" has the value `''`, so `!box` lets every thing through.",
+          "alternative": "Two filters, one after the other: first by the text, then by the box.",
+          "tradeoff": "Each step is easier to read, and a third field only needs one more line. It goes through the list twice, which makes no difference here."
+        },
+        {
+          "id": "n5-by-id",
+          "title": "Find the thing by its id",
+          "anchor": {
+            "lineStart": 92,
+            "lineEnd": 92,
+            "snippet": "const place = things.findIndex((one) => one.id === row.dataset.id);"
+          },
+          "why": "The `id` is the same in every filter and in every order. The row has it as `data-id`, and `pack` uses it already. `findIndex` gives the place in the whole list, and `Undo` needs this one, too.",
+          "alternative": "Take the row number, and look the thing up in `visibleThings()`.",
+          "tradeoff": "This is right as long as the page and the function agree. When somebody sorts the rows on the page one day, the bug is back."
+        },
+        {
+          "id": "n6-undo",
+          "title": "Undo has one function, and not one more each time",
+          "anchor": {
+            "lineStart": 103,
+            "lineEnd": 103,
+            "snippet": "undoButton.onclick = () => {"
+          },
+          "why": "Only the last thing can come back. A property has room for one function, so the new one takes the place of the old one. The repair is one line.",
+          "alternative": "One listener at the start, and a variable `removed` with the last thing and its place.",
+          "tradeoff": "All listeners stand together then, and you can see in one variable what `Undo` will do. But it changes more lines. The second approach does it."
+        },
+        {
+          "id": "n7-closest",
+          "title": "Ask for the button around the click",
+          "anchor": {
+            "lineStart": 113,
+            "lineEnd": 113,
+            "snippet": "const button = event.target.closest('button');"
+          },
+          "why": "A press can land on the button or on anything inside it. `closest` looks at the element itself first and then goes up, so both cases work. It still works when the button gets one more element inside.",
+          "alternative": "`pointer-events: none` for the picture in the CSS.",
+          "tradeoff": "For a real pointer it helps, and it is one line of CSS. But nobody who reads the JavaScript knows about it, and a click that comes from code or from a test still lands on the picture."
+        },
+        {
+          "id": "n8-no-button",
+          "title": "A press beside the buttons",
+          "anchor": {
+            "lineStart": 114,
+            "lineEnd": 114,
+            "snippet": "if (!button) return;"
+          },
+          "why": "The listener is on the whole list, so it also gets presses on a name. Then there is no button, and `closest` returns `null`. Without this line, the next one throws an error.",
+          "alternative": "A listener on every button.",
+          "tradeoff": "Then a press beside them never arrives. But the rows are made again with each letter in the search field, and each new button needs its listener again."
+        }
+      ]
+    }
+  }
+}

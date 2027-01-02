@@ -1,0 +1,58 @@
+{
+  "id": "react-vanilla-price-board",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "311bc2caa326c5da5163acd92793280fbe47ada70b2dd2edd3f6691d8e2f93e1",
+  "pageHash": "66705fc71e262ffed91c064045c013b6bbc3dbbe0b4ee4ad010e26072c0d9739",
+  "checksHash": "1af6db800ea787c17a0da73be5d9dfcda73c15cbc6f047f48aa816d87d295d56",
+  "reviewedAt": "2026-12-31",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 11,
+      "passedAllChecks": 11
+    },
+    "A4": {
+      "count": 12,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "No right solution failed. A solution that asks for a new frame at every message is right in a browser, because the next frame still draws. Four mistakes stay open: marks that go when the connection is lost, marks that go after more than six seconds, several drawings in one frame, and a board that would begin with another valley than Fox Valley. The checks read that a mark stays for six seconds and that the drawings are inside frames; the given page always begins with Fox Valley.",
+    "A5": "No right solution failed. A solution that asks for a new frame at every message is right in a browser, because the next frame still draws. Four mistakes stay open: marks that go when the connection is lost, marks that go after more than six seconds, several drawings in one frame, and a board that would begin with another valley than Fox Valley. The checks read that a mark stays for six seconds and that the drawings are inside frames; the given page always begins with Fox Valley.",
+    "B4": "No right solution failed. A solution that asks for a new frame at every message is right in a browser, because the next frame still draws. Four mistakes stay open: marks that go when the connection is lost, marks that go after more than six seconds, several drawings in one frame, and a board that would begin with another valley than Fox Valley. The checks read that a mark stays for six seconds and that the drawings are inside frames; the given page always begins with Fox Valley.",
+    "C2": "No right solution failed. A solution that asks for a new frame at every message is right in a browser, because the next frame still draws. Four mistakes stay open: marks that go when the connection is lost, marks that go after more than six seconds, several drawings in one frame, and a board that would begin with another valley than Fox Valley. The checks read that a mark stays for six seconds and that the drawings are inside frames; the given page always begins with Fox Valley."
+  }
+}

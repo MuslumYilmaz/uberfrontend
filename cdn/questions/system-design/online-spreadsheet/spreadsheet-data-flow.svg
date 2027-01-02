@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="osp-flow-title osp-flow-desc">
+  <title id="osp-flow-title">The way of one edit</title>
+  <desc id="osp-flow-desc">Two frames: Marta's browser on the left and the sheet service on the right. In the browser an edit goes from the grid to the sheet store, which keeps confirmed cells and waiting operations. The calculation reads the shown cells from the store, runs only the touched formulas and gives values to the grid. The store hands each operation to the queue, and the queue sends it to the service as a request. The service gives every operation a number and sends all operations as one stream, to the store of this browser and to the other browsers.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#172033">The way of one edit</text>
+    <rect x="40" y="78" width="556" height="428" rx="16" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="60" y="108" font-size="17" font-weight="700" fill="#46536b">Marta's browser</text>
+    <rect x="712" y="78" width="212" height="428" rx="16" fill="#eef2f9" stroke="#9aa7bc" stroke-width="1.5"/>
+    <text x="728" y="108" font-size="17" font-weight="700" fill="#46536b">Outside</text>
+    <rect x="60" y="126" width="200" height="92" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="76" y="156" font-size="19" font-weight="700" fill="#172033">Grid</text>
+    <text x="76" y="180" font-size="16" fill="#46536b">visible cells, editor,</text>
+    <text x="76" y="201" font-size="16" fill="#46536b">selection on top</text>
+    <rect x="376" y="126" width="204" height="92" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="392" y="156" font-size="19" font-weight="700" fill="#172033">Calculation</text>
+    <text x="392" y="180" font-size="16" fill="#46536b">runs only the</text>
+    <text x="392" y="201" font-size="16" fill="#46536b">touched formulas</text>
+    <rect x="376" y="276" width="204" height="92" rx="12" fill="#ffffff" stroke="#6b41b0" stroke-width="2"/>
+    <text x="392" y="306" font-size="19" font-weight="700" fill="#172033">Sheet store</text>
+    <text x="392" y="330" font-size="16" fill="#46536b">waiting operations</text>
+    <text x="392" y="351" font-size="16" fill="#46536b">over confirmed cells</text>
+    <rect x="376" y="420" width="204" height="68" rx="12" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+    <text x="392" y="449" font-size="19" font-weight="700" fill="#172033">Queue</text>
+    <text x="392" y="473" font-size="16" fill="#46536b">repeats with the same id</text>
+    <rect x="726" y="270" width="186" height="218" rx="12" fill="#ffffff" stroke="#172033" stroke-width="2"/>
+    <text x="738" y="300" font-size="19" font-weight="700" fill="#172033">Sheet service</text>
+    <text x="738" y="326" font-size="16" fill="#46536b">gives each operation</text>
+    <text x="738" y="347" font-size="16" fill="#46536b">the next number</text>
+    <text x="738" y="384" font-size="16" font-weight="700" fill="#172033">8803 Jonas: new row</text>
+    <text x="738" y="407" font-size="16" font-weight="700" fill="#172033">8804 Marta: 60</text>
+    <text x="738" y="430" font-size="16" font-weight="700" fill="#172033">8805 Selin: 140</text>
+    <rect x="726" y="126" width="186" height="72" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="738" y="156" font-size="19" font-weight="700" fill="#172033">Other browsers</text>
+    <text x="738" y="180" font-size="16" fill="#46536b">get the same stream</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 218V322H374" stroke="#315ee8"/>
+    <path d="M362 314L374 322L362 330" stroke="#315ee8"/>
+    <path d="M478 276V220" stroke="#1f7a4a"/>
+    <path d="M470 232L478 220L486 232" stroke="#1f7a4a"/>
+    <path d="M376 172H262" stroke="#1f7a4a"/>
+    <path d="M274 164L262 172L274 180" stroke="#1f7a4a"/>
+    <path d="M478 368V418" stroke="#c2410c"/>
+    <path d="M470 406L478 418L486 406" stroke="#c2410c"/>
+    <path d="M580 454H724" stroke="#c2410c"/>
+    <path d="M712 446L724 454L712 462" stroke="#c2410c"/>
+    <path d="M726 310H582" stroke="#6b41b0"/>
+    <path d="M594 302L582 310L594 318" stroke="#6b41b0"/>
+    <path d="M819 270V200" stroke="#6b41b0"/>
+    <path d="M811 212L819 200L827 212" stroke="#6b41b0"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="174" y="312" font-size="16" font-weight="700" fill="#315ee8">1. edit, shown at once</text>
+    <text x="490" y="252" font-size="16" font-weight="700" fill="#1f7a4a">shown cells</text>
+    <text x="320" y="161" font-size="16" font-weight="700" fill="#1f7a4a" text-anchor="middle">values</text>
+    <text x="490" y="400" font-size="16" font-weight="700" fill="#c2410c">operation</text>
+    <text x="654" y="443" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">2. request</text>
+    <text x="654" y="299" font-size="16" font-weight="700" fill="#6b41b0" text-anchor="middle">3. stream</text>
+    <text x="831" y="240" font-size="16" font-weight="700" fill="#6b41b0">stream</text>
+    <text x="60" y="440" font-size="16" font-weight="700" fill="#172033">A reply only says "safe".</text>
+    <text x="60" y="463" font-size="16" fill="#46536b">Confirmed cells change through</text>
+    <text x="60" y="484" font-size="16" fill="#46536b">the stream, in number order.</text>
+  </g>
+</svg>

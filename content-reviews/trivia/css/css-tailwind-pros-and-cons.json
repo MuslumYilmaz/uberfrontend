@@ -1,0 +1,167 @@
+{
+  "contentId": "css-tailwind-pros-and-cons",
+  "tech": "css",
+  "query": "tailwind css pros and cons interview question",
+  "reviewedAt": "2026-12-31",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "Tailwind CSS docs: Styling with utility classes",
+      "url": "https://tailwindcss.com/docs/styling-with-utility-classes",
+      "category": "canonical_docs",
+      "selectionReason": "The official page that explains the idea behind the tool. The pages on detecting classes, compatibility, dark mode and the upgrade guide were looked at as well. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The documentation is the best source for how the tool works: states, window sizes, repeated parts, and which of two conflicting classes wins. It has far more examples than our page, so actionableExamples stays a tie. In the excerpts it does not say when to choose something else, and it does not compare the result with a stylesheet written by hand. This question asks for exactly that. Our page names four situations against Tailwind, counts what three changes cost, and gives the sizes of whole files, in which plain CSS is smaller.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The HTML is not yours.",
+          "Other teams use your components."
+        ],
+        "followUpConfusion": [
+          "Tailwind did not win here.",
+          "When would you not use it again?"
+        ]
+      },
+      "theirStrengths": [
+        "Explains with three reasons why utility classes are not inline styles.",
+        "Says that the class later in the stylesheet wins, not the later one in the HTML.",
+        "Shows states, window sizes and dark mode with short examples."
+      ],
+      "theirGaps": [
+        "In what could be read, it names no case in which Tailwind is a bad choice.",
+        "No size of a result next to a hand-written stylesheet.",
+        "What a change costs without components is not counted."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Advises to move repeated class lists into components or template parts."
+        ],
+        "actionableExamples": [
+          "Shows variants such as hover and window sizes on real markup, and how to mark one class as important."
+        ],
+        "followUpConfusion": [
+          "Answers why not inline styles and which class wins. A judgment for or against the tool did not appear."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Open the page once it can be reached, and compare its advice on repeated parts with our example of three pages.",
+          "Move the example fully to version 4 as soon as the project uses it."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: CSS Interview Questions and Answers",
+      "url": "https://www.greatfrontend.com/blog/css-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. One of its questions asks why a team chooses utility classes and what it costs. The site could not be opened from the work machine, so only the excerpts of a web search were read. What is said about missing parts holds for these excerpts.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The answer is short and well weighed. It names naming, one scale and a stylesheet that does not keep growing, then the price, and it ends with two kinds of project. That is the judgment an interviewer wants, so realWorldUseCases stays a tie. In the excerpts there is no build, no number and no code that fails. Our page measures whole files with the fixed part, shows what a class name made of pieces leaves in the result, and counts what three changes cost.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The tenth part, a footer, added 272 bytes to the plain file and 47 to Tailwind's.",
+          "After the fixed part, the build wrote only these two rules:"
+        ],
+        "followUpConfusion": [
+          "Sometimes such code works by luck.",
+          "one page passes `p-2`, and nothing changes."
+        ]
+      },
+      "theirStrengths": [
+        "Gives reasons and price in a few sentences that can be said aloud.",
+        "Weighs the choice for an app with components against a site with many single pages.",
+        "Says that old advice on removing unused classes is out of date."
+      ],
+      "theirGaps": [
+        "In what could be read, no measured size supports the point on the stylesheet.",
+        "No example shows the same part in two ways.",
+        "It does not say what happens when two utility classes set the same property."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Compares an app with components and a design system with a content site."
+        ],
+        "actionableExamples": [
+          "Names a few classes as examples. No complete part and no result of a build could be seen."
+        ],
+        "followUpConfusion": [
+          "Warns of long class lists and of names that new colleagues have to learn."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Open the guide once it can be reached and compare its two kinds of project with our section on where Tailwind is weak."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GeeksforGeeks: Tailwind CSS Interview Questions and Answers",
+      "url": "https://www.geeksforgeeks.org/css/tailwind-css-interview-questions-and-answers/",
+      "category": "tutorial_reference",
+      "selectionReason": "It ranks for the words that candidates type. The page was opened and read in full on 2026-12-31.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The page is a wide collection of short questions, most of them on the name of a class. That helps for a quick look at the vocabulary. The question on benefits and limitations gets two sentences and a table of four rows. One row says that Tailwind makes a consistent design harder, although a common scale is one of its main points, and no row has an example. Our page takes one component through three versions and measures what it claims.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The notice stands on three pages, and three changes come in.",
+          "An editor writes an article in a CMS"
+        ],
+        "actionableExamples": [
+          "Whole file means the fixed part and the classes.",
+          "Tailwind prints no warning, so search for the name"
+        ],
+        "followUpConfusion": [
+          "What did you do about dark mode?",
+          "Behind a utility class stands a normal rule in a CSS file."
+        ]
+      },
+      "theirStrengths": [
+        "Covers more than sixty small questions on one page.",
+        "Shows the command of version 4 and how to add a color.",
+        "Says that the order in the generated CSS decides between two classes."
+      ],
+      "theirGaps": [
+        "Claims a smaller CSS file without a number and without a comparison.",
+        "Says that a class name made in code cannot be found, but shows no build and no result.",
+        "Mixes the setup of version 4 with settings of version 3 and does not say so."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The table of limitations names a learning curve, consistency, strict design systems and readability, one sentence each."
+        ],
+        "actionableExamples": [
+          "Short lines of HTML with one or two classes, without a result."
+        ],
+        "followUpConfusion": [
+          "Compares Tailwind with Bootstrap in two sentences and explains @apply."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

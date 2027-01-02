@@ -3789,6 +3789,1830 @@
           ]
         }
       ]
+    },
+    "online-spreadsheet": {
+      "assertions": [
+        {
+          "id": "cells-by-id",
+          "target": "visible",
+          "require": [
+            "never an address such as H214",
+            "inserted row changes only this list",
+            "is a black box behind its contract"
+          ]
+        },
+        {
+          "id": "formulas-travel-with-ids",
+          "target": "visible",
+          "require": [
+            "ids in place of addresses",
+            "in the office it reads =AQ215\\*B215",
+            "never a calculated value"
+          ]
+        },
+        {
+          "id": "touched-formulas-only",
+          "target": "visible",
+          "require": [
+            "5 of 2,442 formulas for one order",
+            "Five formulas run in Marta",
+            "Four formulas run",
+            "topological order"
+          ]
+        },
+        {
+          "id": "range-ends",
+          "target": "visible",
+          "require": [
+            "its two ends decide which cells belong to it",
+            "every new product lies between the ends"
+          ]
+        },
+        {
+          "id": "circle-is-a-result",
+          "target": "visible",
+          "require": [
+            "shows #CIRCLE",
+            "Two valid edits can close a circle"
+          ]
+        },
+        {
+          "id": "stream-changes-the-cells",
+          "target": "visible",
+          "require": [
+            "8804 can arrive before 8803",
+            "through the stream alone, in number order",
+            "leaves once the confirmed cells have reached its number"
+          ]
+        },
+        {
+          "id": "inserted-row",
+          "target": "visible",
+          "require": [
+            "names the row by its id, so the 60 lands in rye bread",
+            "Rejected alternative: a cell is known by its address"
+          ]
+        },
+        {
+          "id": "lost-reply",
+          "target": "visible",
+          "require": [
+            "Its own marta-118 is among them",
+            "A known id gets its old answer before any other check"
+          ]
+        },
+        {
+          "id": "waiting-edit-asks",
+          "target": "all",
+          "require": [
+            "also a repeated one, goes out as",
+            "Keep 140 or use 150",
+            "changed-meanwhile"
+          ]
+        },
+        {
+          "id": "loser-is-told",
+          "target": "visible",
+          "require": [
+            "the last number wins and the other person is told",
+            "This becomes 8806, and Selin is told",
+            "replaces or deletes a value"
+          ]
+        },
+        {
+          "id": "undo-own-edit",
+          "target": "visible",
+          "require": [
+            "changed the cell after that edit",
+            "Only the own edit is taken back"
+          ]
+        },
+        {
+          "id": "reload-goes-on",
+          "target": "visible",
+          "require": [
+            "a reload goes on from the last number",
+            "service worker opens the page"
+          ]
+        },
+        {
+          "id": "grid-roles",
+          "target": "visible",
+          "require": [
+            "grid roles",
+            "grid states its full size",
+            "Tab leaves the grid",
+            "focus is not lost",
+            "status region"
+          ]
+        },
+        {
+          "id": "dom-and-main-thread",
+          "target": "visible",
+          "require": [
+            "On the main thread",
+            "then a worker",
+            "hidden grid for screen readers",
+            "operational transformation",
+            "conflict-free replicated data type"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "CellRef",
+          "requiredMembers": [
+            "row",
+            "column"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Formula",
+          "requiredLiterals": [
+            "number",
+            "cell",
+            "sum",
+            "math"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Value",
+          "requiredLiterals": [
+            "#CIRCLE"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "StoredCell",
+          "requiredMembers": [
+            "at",
+            "input",
+            "changedBy",
+            "revision"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Change",
+          "requiredLiterals": [
+            "set",
+            "insert-row",
+            "delete-row",
+            "restore-row"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Operation",
+          "requiredMembers": [
+            "id",
+            "seen",
+            "ifChanged",
+            "changes"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Sheet",
+          "requiredMembers": [
+            "revision",
+            "rows",
+            "columns",
+            "cells",
+            "waiting",
+            "refused",
+            "formulas",
+            "values",
+            "readers"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "AcceptedOperation",
+          "requiredMembers": [
+            "revision",
+            "by"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "Reply",
+          "requiredLiterals": [
+            "accepted",
+            "changed-meanwhile",
+            "row-gone",
+            "closed"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "StreamMessage",
+          "requiredLiterals": [
+            "operation",
+            "caught-up",
+            "alive"
+          ]
+        },
+        {
+          "group": "online-spreadsheet-contract",
+          "name": "SheetService",
+          "requiredMembers": [
+            "load",
+            "send",
+            "follow"
+          ]
+        }
+      ]
+    },
+    "search-and-filters-large-table": {
+      "assertions": [
+        {
+          "id": "one-query",
+          "target": "visible",
+          "require": [
+            "at most one condition for each filter",
+            "The page, the address and each request use this query",
+            "is a black box behind its contract"
+          ]
+        },
+        {
+          "id": "ids-not-names",
+          "target": "visible",
+          "require": [
+            "by id, because names change"
+          ]
+        },
+        {
+          "id": "half-a-list-lies",
+          "target": "visible",
+          "require": [
+            "filter rows itself only when all of them are here",
+            "would show the user 46 rows, but the service knows 96",
+            "the change can only take rows away, and the row alone can decide"
+          ]
+        },
+        {
+          "id": "part-joins-its-list",
+          "target": "visible",
+          "require": [
+            "asked for this query and for the cursor that is next there",
+            "after A, B and A again, even if list A was dropped and built anew"
+          ]
+        },
+        {
+          "id": "writing-fires-no-event",
+          "target": "visible",
+          "require": [
+            "writing alone fires no event"
+          ]
+        },
+        {
+          "id": "lists-of-history-entries",
+          "target": "visible",
+          "require": [
+            "The lists of the last five history entries stay, for five minutes after she leaves them"
+          ]
+        },
+        {
+          "id": "gray-until-new-rows",
+          "target": "visible",
+          "require": [
+            "stay, gray and inactive, until the first new ones are here",
+            "in place of 414",
+            "they are not the result of B"
+          ]
+        },
+        {
+          "id": "back-from-memory",
+          "target": "visible",
+          "require": [
+            "List A comes from memory without a request",
+            "with the same cursor"
+          ]
+        },
+        {
+          "id": "waiting-letters",
+          "target": "visible",
+          "require": [
+            "a click takes the waiting letters along, and Back drops them"
+          ]
+        },
+        {
+          "id": "one-visit-one-entry",
+          "target": "visible",
+          "require": [
+            "One visit to a filter",
+            "later ones replace it, letters in the search field too",
+            "Back or closing ends the visit"
+          ]
+        },
+        {
+          "id": "long-address",
+          "target": "visible",
+          "require": [
+            "Over 2,000 characters",
+            "the service keeps the query under it for good",
+            "A key the service does not know"
+          ]
+        },
+        {
+          "id": "counts-leave-out-own-filter",
+          "target": "visible",
+          "require": [
+            "the maker filter itself is left out",
+            "Adler still shows 318",
+            "Counts are exact up to 10,000",
+            "the old numbers disappear until the new ones are here"
+          ]
+        },
+        {
+          "id": "large-dropdown",
+          "target": "visible",
+          "require": [
+            "From two letters on",
+            "the first 50 that fit",
+            "exact ones first",
+            "A reply for other letters is thrown away",
+            "Kept as a rule with exceptions",
+            "too few to need a window"
+          ]
+        },
+        {
+          "id": "names-for-ids",
+          "target": "visible",
+          "require": [
+            "One request for each filter gets the names"
+          ]
+        },
+        {
+          "id": "merged-maker",
+          "target": "visible",
+          "require": [
+            "Merged: puts the new id in"
+          ]
+        },
+        {
+          "id": "pasted-list",
+          "target": "visible",
+          "require": [
+            "Read in the paste event",
+            "197 found, 3 unknown"
+          ]
+        },
+        {
+          "id": "combobox",
+          "target": "visible",
+          "require": [
+            "The field is a combobox",
+            "the focus stays in the field",
+            "Escape or Done closes it",
+            "Adler chosen, 2 makers",
+            "or -1 if it is not exact"
+          ]
+        },
+        {
+          "id": "empty-result",
+          "target": "visible",
+          "require": [
+            "the total without each condition and without the words",
+            "no single filter is the reason"
+          ]
+        },
+        {
+          "id": "no-silent-growth",
+          "target": "visible",
+          "require": [
+            "the result would grow unnoticed",
+            "Asks for no rows until she decides"
+          ]
+        },
+        {
+          "id": "apply-at-once",
+          "target": "visible",
+          "require": [
+            "Three changes cost 6 requests in place of 4",
+            "waits for a pause of 300 milliseconds"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "Condition",
+          "requiredLiterals": [
+            "any-of",
+            "made",
+            "between",
+            "number"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "Query",
+          "requiredMembers": [
+            "words",
+            "conditions",
+            "sort"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "RowList",
+          "requiredMembers": [
+            "rows",
+            "next",
+            "total",
+            "request",
+            "leftAt"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "RowList",
+          "requiredLiterals": [
+            "start",
+            "end",
+            "failed"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "PageState",
+          "requiredMembers": [
+            "query",
+            "topRow",
+            "lists",
+            "shown",
+            "chosen",
+            "removed"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "Option",
+          "requiredMembers": [
+            "note",
+            "count"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "OptionsRequest",
+          "requiredMembers": [
+            "letters",
+            "below",
+            "query"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "NameReply",
+          "requiredLiterals": [
+            "known",
+            "merged",
+            "gone"
+          ]
+        },
+        {
+          "group": "search-and-filters-large-table-contract",
+          "name": "ObjectService",
+          "requiredMembers": [
+            "rows",
+            "total",
+            "without",
+            "options",
+            "names",
+            "unknownNumbers",
+            "keepQuery",
+            "readQuery"
+          ]
+        }
+      ]
+    },
+    "team-task-board": {
+      "assertions": [
+        {
+          "id": "one-person-first",
+          "target": "visible",
+          "require": [
+            "give each column a list of ids",
+            "Now two people change the same list",
+            "the order goes from the column to the card"
+          ]
+        },
+        {
+          "id": "black-box",
+          "target": "visible",
+          "require": [
+            "is a black box behind its contract"
+          ]
+        },
+        {
+          "id": "a-move-names-a-card",
+          "target": "visible",
+          "require": [
+            "Each move becomes a request that names the card below",
+            "A move then changes one card, not a list"
+          ]
+        },
+        {
+          "id": "no-list-of-a-column",
+          "target": "visible",
+          "require": [
+            "sends its list for Fitting, the boots come back",
+            "With a version check"
+          ]
+        },
+        {
+          "id": "waiting-moves-on-top",
+          "target": "visible",
+          "require": [
+            "The store keeps the cards as the service confirmed them, and the moves of this page that still wait"
+          ]
+        },
+        {
+          "id": "leaves-at-the-change",
+          "target": "visible",
+          "require": [
+            "The move waits until its change is on the board",
+            "A move stops waiting when the change in its reply is on the board, or when an event brings its id",
+            "A refused move leaves in the same way"
+          ]
+        },
+        {
+          "id": "number-in-the-reply",
+          "target": "code",
+          "require": [
+            "moved: the new one; refused: the last one"
+          ]
+        },
+        {
+          "id": "one-at-a-time",
+          "target": "visible",
+          "require": [
+            "Moves go out one at a time, in the order of the drops"
+          ]
+        },
+        {
+          "id": "moves-before-a-new-board",
+          "target": "visible",
+          "require": [
+            "the page sends its waiting moves first: the new board has no archived cards"
+          ]
+        },
+        {
+          "id": "no-archived-cards-in-load",
+          "target": "code",
+          "require": [
+            "no archived cards"
+          ]
+        },
+        {
+          "id": "missing-number",
+          "target": "visible",
+          "require": [
+            "If a number is missing, the page asks again from its last one"
+          ]
+        },
+        {
+          "id": "older-part",
+          "target": "visible",
+          "require": [
+            "An older part never replaces a card on the page, and a new load cancels it"
+          ]
+        },
+        {
+          "id": "counts",
+          "target": "visible",
+          "require": [
+            "The service counts Done: 400, and the page adds its waiting moves",
+            "Open columns count what cardsOf returns"
+          ]
+        },
+        {
+          "id": "no-old-copy",
+          "target": "visible",
+          "require": [
+            "never puts back an old copy of the board",
+            "the boots come back"
+          ]
+        },
+        {
+          "id": "each-move-is-checked",
+          "target": "visible",
+          "require": [
+            "next move is still checked; a message comes only if its last one is refused"
+          ]
+        },
+        {
+          "id": "events-wait-for-the-drop",
+          "target": "visible",
+          "require": [
+            "While somebody holds a card or has its menu open, new events wait"
+          ]
+        },
+        {
+          "id": "archived-keeps-place",
+          "target": "visible",
+          "require": [
+            "the boots keep their column and their position",
+            "takes archived cards out only at the end"
+          ]
+        },
+        {
+          "id": "same-id-same-answer",
+          "target": "visible",
+          "require": [
+            "keeps each answer for 30 days under the id of the request",
+            "gets its old answer, also a refusal, before any other check",
+            "After that, the page asks before it sends"
+          ]
+        },
+        {
+          "id": "positions",
+          "target": "visible",
+          "require": [
+            "Only the service sets positions",
+            "the service numbers the column anew, archived cards too",
+            "the middle in a gap, archived cards included"
+          ]
+        },
+        {
+          "id": "same-card-twice",
+          "target": "visible",
+          "require": [
+            "the card has changed column since seen, even if it is back",
+            "Both move it to Fitting",
+            "when both choose the same one, yes. Otherwise the second person is asked",
+            "Move it to Fitting?"
+          ]
+        },
+        {
+          "id": "archived-card",
+          "target": "visible",
+          "require": [
+            "the cloak is not archived",
+            "Emil archived Queen's cloak"
+          ]
+        },
+        {
+          "id": "later-move-of-a-card",
+          "target": "visible",
+          "require": [
+            "Two waiting moves of a card share seen; when the first is taken, the second gets its change"
+          ]
+        },
+        {
+          "id": "column-limit",
+          "target": "visible",
+          "require": [
+            "The page warns, the service decides",
+            "Takes the first, refuses the second",
+            "Fitting is full",
+            "A card that is already in the column needs no stand"
+          ]
+        },
+        {
+          "id": "same-text-twice",
+          "target": "visible",
+          "require": [
+            "because its version is old",
+            "Both texts side by side",
+            "unsaved text"
+          ]
+        },
+        {
+          "id": "rights",
+          "target": "visible",
+          "require": [
+            "Nora may not put cards into Done",
+            "Done is gray as a target, also in the menu"
+          ]
+        },
+        {
+          "id": "seen",
+          "target": "code",
+          "require": [
+            "the last change on the page at the drop"
+          ]
+        },
+        {
+          "id": "done-in-parts",
+          "target": "visible",
+          "require": [
+            "The position of a card there is the change that brought it",
+            "20 cards before 2960"
+          ]
+        },
+        {
+          "id": "filter",
+          "target": "visible",
+          "require": [
+            "directly above the visible card below it",
+            "2 hidden"
+          ]
+        },
+        {
+          "id": "without-dragging",
+          "target": "visible",
+          "require": [
+            "opens a menu of columns and, outside Done, places",
+            "not confirmed yet",
+            "If the Move button had the focus, it keeps it",
+            "touchmove must be cancelled"
+          ]
+        },
+        {
+          "id": "load-again",
+          "target": "visible",
+          "require": [
+            "about as much as a new start",
+            "On load-again"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "team-task-board-contract",
+          "name": "Column",
+          "requiredMembers": [
+            "byHand",
+            "limit",
+            "mayDrop"
+          ]
+        },
+        {
+          "group": "team-task-board-contract",
+          "name": "Card",
+          "requiredMembers": [
+            "column",
+            "position",
+            "archived"
+          ]
+        },
+        {
+          "group": "team-task-board-contract",
+          "name": "Move",
+          "requiredMembers": [
+            "id",
+            "card",
+            "to",
+            "before",
+            "seen"
+          ]
+        },
+        {
+          "group": "team-task-board-contract",
+          "name": "BoardState",
+          "requiredMembers": [
+            "change",
+            "cards",
+            "doneFrom",
+            "doneTotal",
+            "waiting"
+          ]
+        },
+        {
+          "group": "team-task-board-contract",
+          "name": "BoardEvent",
+          "requiredMembers": [
+            "change",
+            "id",
+            "cards",
+            "doneTotal"
+          ]
+        },
+        {
+          "group": "team-task-board-contract",
+          "name": "MoveReply",
+          "requiredLiterals": [
+            "moved",
+            "moved-by-other",
+            "archived",
+            "column-full",
+            "not-allowed"
+          ]
+        },
+        {
+          "group": "team-task-board-contract",
+          "name": "TextReply",
+          "requiredLiterals": [
+            "saved",
+            "changed-by-other",
+            "archived"
+          ]
+        },
+        {
+          "group": "team-task-board-contract",
+          "name": "StreamMessage",
+          "requiredLiterals": [
+            "event",
+            "alive",
+            "load-again"
+          ]
+        },
+        {
+          "group": "team-task-board-contract",
+          "name": "BoardService",
+          "requiredMembers": [
+            "load",
+            "olderDone",
+            "move",
+            "archive",
+            "readText",
+            "saveText",
+            "follow"
+          ]
+        }
+      ]
+    },
+    "zoomable-map-in-the-browser": {
+      "assertions": [
+        {
+          "id": "service-boundary",
+          "target": "visible",
+          "require": [
+            "it is a black box behind its contract"
+          ]
+        },
+        {
+          "id": "number-from-position",
+          "target": "visible",
+          "require": [
+            "position and zoom, rounded down, give the number of a tile",
+            "2185\\.1",
+            "1447\\.3",
+            "Halve and round down"
+          ]
+        },
+        {
+          "id": "size-of-a-tile",
+          "target": "visible",
+          "require": [
+            "54 km of land at zoom 9, 1\\.7 km at zoom 14"
+          ]
+        },
+        {
+          "id": "vector-tiles",
+          "target": "visible",
+          "require": [
+            "even if they end at 16",
+            "weighs 71 MB, not 3"
+          ]
+        },
+        {
+          "id": "part-of-the-library",
+          "target": "visible",
+          "require": [
+            "A library can do drawing and gestures",
+            "the rules for requests are ours"
+          ]
+        },
+        {
+          "id": "tiles-end-at-14",
+          "target": "visible",
+          "require": [
+            "Tiles end at 14"
+          ]
+        },
+        {
+          "id": "one-view-one-frame",
+          "target": "visible",
+          "require": [
+            "only change the view",
+            "The next frame draws it once"
+          ]
+        },
+        {
+          "id": "requests-from-the-list",
+          "target": "visible",
+          "require": [
+            "never from an event",
+            "on this line only two run"
+          ]
+        },
+        {
+          "id": "two-at-a-time",
+          "target": "visible",
+          "require": [
+            "leaves the line empty more than half the time",
+            "Two are here after 0\\.8 seconds; of six, none before 1\\.7"
+          ]
+        },
+        {
+          "id": "limit-before-stop",
+          "target": "visible",
+          "require": [
+            "six requests instead of at least ten",
+            "stops only requests above zoom 9 that have no byte yet",
+            "whose land has left the screen, or whose level is now too fine"
+          ]
+        },
+        {
+          "id": "zoom-11-without-a-request",
+          "target": "visible",
+          "require": [
+            "no more may start",
+            "Zoom 11: none"
+          ]
+        },
+        {
+          "id": "late-replies",
+          "target": "visible",
+          "require": [
+            "counts only if its request is still noted for the tile",
+            "stays noted until the tile is unpacked"
+          ]
+        },
+        {
+          "id": "stand-in",
+          "target": "visible",
+          "require": [
+            "nearest coarser one is cut and drawn larger",
+            "finer ones lie on top",
+            "Once they are here, every gap in the park has a stand-in"
+          ]
+        },
+        {
+          "id": "first-visit",
+          "target": "visible",
+          "require": [
+            "At least 3\\.8 seconds without a map on the first visit",
+            "The page itself names the edition, so no tile waits for another call",
+            "no marker for 10 seconds on a first visit"
+          ]
+        },
+        {
+          "id": "memory-limit",
+          "target": "visible",
+          "require": [
+            "60 tiles in memory",
+            "The one not drawn for longest goes first"
+          ]
+        },
+        {
+          "id": "address-after-a-rest",
+          "target": "visible",
+          "require": [
+            "After half a second of rest, the page replaces centre and zoom in the address"
+          ]
+        },
+        {
+          "id": "capture-at-drag",
+          "target": "visible",
+          "require": [
+            "captures the pointer when the drag begins",
+            "under 8 pixels"
+          ]
+        },
+        {
+          "id": "pinch",
+          "target": "visible",
+          "require": [
+            "log2 of new distance ÷ old distance",
+            "no distance counts as less than 10 pixels",
+            "The land follows the point between them"
+          ]
+        },
+        {
+          "id": "finger-that-stays",
+          "target": "visible",
+          "require": [
+            "the other goes on as a drag: nothing jumps, and no tap or flick follows"
+          ]
+        },
+        {
+          "id": "browser-takes-over",
+          "target": "visible",
+          "require": [
+            "touch-action: none prevents it for fingers",
+            "preventDefault in a listener with passive: false for the wheel",
+            "pointercancel"
+          ]
+        },
+        {
+          "id": "less-motion",
+          "target": "visible",
+          "require": [
+            "not for people who want less motion"
+          ]
+        },
+        {
+          "id": "clusters-in-the-worker",
+          "target": "visible",
+          "require": [
+            "for the whole park, so clusters do not change during a drag",
+            "a reply for another level is thrown away",
+            "or lists its places"
+          ]
+        },
+        {
+          "id": "buttons-above-canvas",
+          "target": "visible",
+          "require": [
+            "Few enough for real buttons",
+            "the nearest line within 20 pixels"
+          ]
+        },
+        {
+          "id": "closed-paths-outside-tiles",
+          "target": "visible",
+          "require": [
+            "closed paths every day, so these are not in the tiles",
+            "Closed paths: Tue 29 Dec, 18:10",
+            "A late older list is thrown away"
+          ]
+        },
+        {
+          "id": "closed-paths-unknown",
+          "target": "visible",
+          "require": [
+            "Closed paths: not known",
+            "Shows the map without it"
+          ]
+        },
+        {
+          "id": "saved-area",
+          "target": "visible",
+          "require": [
+            "on the phone; what a desk saves stays there",
+            "104 tiles from zoom 9 to 14, with all four of zoom 9",
+            "about 4 MB"
+          ]
+        },
+        {
+          "id": "cache-order",
+          "target": "visible",
+          "require": [
+            "closed paths from the network, and from the cache when that fails or stays silent",
+            "everything else comes from the cache first"
+          ]
+        },
+        {
+          "id": "browser-deletes",
+          "target": "visible",
+          "require": [
+            "asks for persistent storage, but may not get it",
+            "seven days of Safari use without a tap or click on the site",
+            "the evening before"
+          ]
+        },
+        {
+          "id": "silent-requests",
+          "target": "visible",
+          "require": [
+            "no byte comes for 3 seconds",
+            "2, 4, 8, 16 and 30 seconds, also during a drag",
+            "Never after a 404"
+          ]
+        },
+        {
+          "id": "edition",
+          "target": "visible",
+          "require": [
+            "The list of closed paths names it",
+            "The page changes when zoom 9, the screen and the saved area are here"
+          ]
+        },
+        {
+          "id": "without-a-finger",
+          "target": "visible",
+          "require": [
+            "While the map has the focus, arrow keys move it",
+            "It cannot read a canvas",
+            "a search by name over all places and paths",
+            "No list gives the course of a path"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "zoomable-map-in-the-browser-contract",
+          "name": "View",
+          "requiredMembers": [
+            "x",
+            "y",
+            "zoom",
+            "width",
+            "height"
+          ]
+        },
+        {
+          "group": "zoomable-map-in-the-browser-contract",
+          "name": "Tile",
+          "requiredMembers": [
+            "request",
+            "begun",
+            "quietSince",
+            "tries",
+            "askAgainAt",
+            "shapes",
+            "paths",
+            "drawnAt"
+          ]
+        },
+        {
+          "group": "zoomable-map-in-the-browser-contract",
+          "name": "MapState",
+          "requiredMembers": [
+            "view",
+            "fingers",
+            "edition",
+            "wanted",
+            "tiles",
+            "closed",
+            "saved"
+          ]
+        },
+        {
+          "group": "zoomable-map-in-the-browser-contract",
+          "name": "Marker",
+          "requiredLiterals": [
+            "place",
+            "cluster"
+          ]
+        },
+        {
+          "group": "zoomable-map-in-the-browser-contract",
+          "name": "ClosedPaths",
+          "requiredMembers": [
+            "asOf",
+            "newestEdition",
+            "paths"
+          ]
+        },
+        {
+          "group": "zoomable-map-in-the-browser-contract",
+          "name": "PlacesWorker",
+          "requiredMembers": [
+            "markers",
+            "members",
+            "nearest",
+            "find"
+          ]
+        },
+        {
+          "group": "zoomable-map-in-the-browser-contract",
+          "name": "MapService",
+          "requiredMembers": [
+            "tile",
+            "places",
+            "closedPaths",
+            "cards"
+          ]
+        }
+      ]
+    },
+    "link-shortener-front-to-back": {
+      "assertions": [
+        {
+          "id": "code-stays-target-moves",
+          "target": "visible",
+          "require": [
+            "a short address never changes and never passes to another link",
+            "its target may change any day"
+          ]
+        },
+        {
+          "id": "service-is-a-contract",
+          "target": "visible",
+          "require": [
+            "The link service is a contract: we show what it promises, not how its database works"
+          ]
+        },
+        {
+          "id": "checked-twice",
+          "target": "visible",
+          "require": [
+            "accepts only http and https",
+            "The service does every check itself",
+            "opens other\\.example",
+            "a host that only the office can reach"
+          ]
+        },
+        {
+          "id": "no-address-before-saving",
+          "target": "visible",
+          "require": [
+            "No short address is shown before the service has saved it"
+          ]
+        },
+        {
+          "id": "repeated-request",
+          "target": "visible",
+          "require": [
+            "A request repeated after a lost reply, or while the first one still runs, brings back the same link",
+            "with the same request id\\. Any change in the form makes a new id"
+          ]
+        },
+        {
+          "id": "random-with-unique-index",
+          "target": "visible",
+          "require": [
+            "inserts without asking first, because two requests could get the same yes",
+            "A unique index refuses a code that is taken, and the service draws again",
+            "Draw again, five draws at most"
+          ]
+        },
+        {
+          "id": "length-from-typing",
+          "target": "visible",
+          "require": [
+            "a wrongly typed code is another link",
+            "with five it is 1 in 115",
+            "how often, after 20 years",
+            "A code is still no password",
+            "a check letter would catch any one wrong letter, but make guessing 28 times easier"
+          ]
+        },
+        {
+          "id": "not-cached",
+          "target": "visible",
+          "require": [
+            "A scan gets a 302\\. Each reply of go\\.example has the header no-store",
+            "in case a proxy or a default header would keep it",
+            "it still promises that the target stays"
+          ]
+        },
+        {
+          "id": "ended-link",
+          "target": "visible",
+          "require": [
+            "gone, probably for good\\. It may come back, so it needs no-store"
+          ]
+        },
+        {
+          "id": "unknown-code",
+          "target": "visible",
+          "require": [
+            "For an unknown code\\. Other caches may keep it, so it needs no-store, too"
+          ]
+        },
+        {
+          "id": "copies-catch-up",
+          "target": "visible",
+          "require": [
+            "for the minute before it, because a save can become visible late",
+            "They take a link only if its version is higher",
+            "Once an hour, and after each start, they read all links and replace the copy",
+            "Each reply brings the whole list of stopped links and domains, so no stop is missed",
+            "one question at a time"
+          ]
+        },
+        {
+          "id": "small-letters",
+          "target": "visible",
+          "require": [
+            "Capital letters are made small, in a new ending and in each scan"
+          ]
+        },
+        {
+          "id": "ask-before-404",
+          "target": "visible",
+          "require": [
+            "they ask LinkService before they reply with 404"
+          ]
+        },
+        {
+          "id": "late-save-is-shown",
+          "target": "visible",
+          "require": [
+            "The service compares and writes in one step",
+            "the service refuses it and sends version 5",
+            "A field that only one of them changed keeps that change",
+            "it shows both\\. It always says who saved last and when",
+            "Nothing is saved yet"
+          ]
+        },
+        {
+          "id": "count-after-the-reply",
+          "target": "visible",
+          "require": [
+            "replies first and counts afterwards",
+            "with an id, so a repeated send counts once",
+            "about 125 scans \\(25 × 10 ÷ 2\\) at the busiest moment, more while the database is down",
+            "about 1,200"
+          ]
+        },
+        {
+          "id": "no-tracking",
+          "target": "visible",
+          "require": [
+            "None of our servers stores a network address, a cookie or a browser name",
+            "Below 10 the service says only \"under 10\""
+          ]
+        },
+        {
+          "id": "same-target-twice",
+          "target": "visible",
+          "require": [
+            "The same target twice makes two links, because each poster has its own count",
+            "2 links lead here",
+            "A reply for an older address is dropped"
+          ]
+        },
+        {
+          "id": "messages-are-read-out",
+          "target": "visible",
+          "require": [
+            "Only Create moves the focus to a wrong field",
+            "a screen reader reads each message out"
+          ]
+        },
+        {
+          "id": "enter-counts-too",
+          "target": "visible",
+          "require": [
+            "leaves the address field or presses Enter"
+          ]
+        },
+        {
+          "id": "copy-needs-a-click",
+          "target": "visible",
+          "require": [
+            "It never copies by itself after a reply, because Safari can refuse that"
+          ]
+        },
+        {
+          "id": "who-may-edit",
+          "target": "visible",
+          "require": [
+            "Only staff create links, and only the owning department or the web team edits them"
+          ]
+        },
+        {
+          "id": "harm-is-reported",
+          "target": "visible",
+          "require": [
+            "the nightly check sees nothing",
+            "Readers can report a link",
+            "A report stops nothing by itself"
+          ]
+        },
+        {
+          "id": "stop-the-domain",
+          "target": "visible",
+          "require": [
+            "One stop covers a domain with every host under it",
+            "It is a record of its own, so a link that is saved in the same moment is stopped, too",
+            "On a site that many share, the web team stops only the one link",
+            "After 2 seconds each scan normally gets a 410"
+          ]
+        },
+        {
+          "id": "only-the-web-team-opens-again",
+          "target": "visible",
+          "require": [
+            "The owner cannot edit a stopped link",
+            "the web team puts it in"
+          ]
+        },
+        {
+          "id": "unknown-hosts",
+          "target": "visible",
+          "require": [
+            "Only for hosts that the web team does not trust yet",
+            "Its button asks go\\.example again, so the tap counts and a stop still works"
+          ]
+        },
+        {
+          "id": "counter-and-hash",
+          "target": "visible",
+          "require": [
+            "everybody can guess the next code",
+            "A hash of the target gives two posters one code"
+          ]
+        },
+        {
+          "id": "works-without-database",
+          "target": "visible",
+          "require": [
+            "The redirect servers go on with their memory, after a restart with a copy on disk"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Draft",
+          "requiredMembers": [
+            "target",
+            "name",
+            "ending"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Person",
+          "requiredMembers": [
+            "name",
+            "department"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Link",
+          "requiredMembers": [
+            "code",
+            "target",
+            "name",
+            "state",
+            "version",
+            "department",
+            "savedBy",
+            "savedAt"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Link",
+          "requiredLiterals": [
+            "live",
+            "ended"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Stop",
+          "requiredMembers": [
+            "what",
+            "message"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Store",
+          "requiredMembers": [
+            "insert"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Store",
+          "requiredLiterals": [
+            "taken"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Problem",
+          "requiredLiterals": [
+            "no-address",
+            "not-http",
+            "short-link",
+            "too-long",
+            "login-inside",
+            "office-only",
+            "stopped-domain",
+            "wrong-letters",
+            "taken",
+            "no-free-code",
+            "link-stopped",
+            "other-department"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "Edited",
+          "requiredLiterals": [
+            "changed-meanwhile"
+          ]
+        },
+        {
+          "group": "link-shortener-front-to-back-contract",
+          "name": "LinkService",
+          "requiredMembers": [
+            "create",
+            "edit",
+            "find",
+            "linksTo",
+            "list",
+            "stop",
+            "takeBack",
+            "trust",
+            "changedSince",
+            "addScans"
+          ]
+        }
+      ]
+    },
+    "shared-text-editor": {
+      "assertions": [
+        {
+          "id": "text-is-data",
+          "target": "visible",
+          "require": [
+            "The play is a list of blocks",
+            "HTML is never stored and never sent",
+            "is a black box behind its contract"
+          ]
+        },
+        {
+          "id": "input-is-a-change",
+          "target": "visible",
+          "require": [
+            "The editor cancels it, changes its own data, draws the touched block again and sets the caret",
+            "A click fires no beforeinput"
+          ]
+        },
+        {
+          "id": "input-method",
+          "target": "visible",
+          "require": [
+            "cannot be cancelled and gets its own way",
+            "does not draw this block before compositionend",
+            "after each pause of a second",
+            "with what it last read there",
+            "which moves over what others did meanwhile"
+          ]
+        },
+        {
+          "id": "one-order",
+          "target": "visible",
+          "require": [
+            "All browsers apply the same list in the same order",
+            "The service stores a change before it sends it"
+          ]
+        },
+        {
+          "id": "own-changes-on-top",
+          "target": "visible",
+          "require": [
+            "On top lie the change on its way and the waiting steps",
+            "a second one would count in a text without a number"
+          ]
+        },
+        {
+          "id": "step-by-step",
+          "target": "visible",
+          "require": [
+            "each step moves over it, and it moves over the step",
+            "newest entry first",
+            "Fog. Old boat softly creaking",
+            "she would move to 20 and delete the y of softly"
+          ]
+        },
+        {
+          "id": "same-function",
+          "target": "visible",
+          "require": [
+            "One function, move, does this here and in the service"
+          ]
+        },
+        {
+          "id": "one-rule-for-numbers",
+          "target": "visible",
+          "require": [
+            "applies only the next number, skips older ones, asks again after a gap, and knows its own change by the id"
+          ]
+        },
+        {
+          "id": "one-word",
+          "target": "visible",
+          "require": [
+            "Old rowbats creaking.",
+            "Delete place 8 \\+ 3 = 11",
+            "Old rowboat creaking.",
+            "move needs a rule for each pair of steps"
+          ]
+        },
+        {
+          "id": "bold-offline",
+          "target": "visible",
+          "require": [
+            "places 30,412 to 30,449",
+            "Offline, 1 change kept",
+            "loses 21 letters and then shifts by six: 30,418 to 30,434"
+          ]
+        },
+        {
+          "id": "undo-only-mine",
+          "target": "visible",
+          "require": [
+            "the opposite of your own one, moved over everything that came later",
+            "After Tom's word the entry says 30,433",
+            "its entry is worked out anew with each arrival",
+            "Typing without a pause is one entry",
+            "The page catches Ctrl\\+Z",
+            "inside Vera's range, before the full stop"
+          ]
+        },
+        {
+          "id": "comment-on-letters",
+          "target": "visible",
+          "require": [
+            "A comment is a mark on letters",
+            "It moves to the list \"Without a passage\"",
+            "the comment hangs on them again"
+          ]
+        },
+        {
+          "id": "meetings",
+          "target": "visible",
+          "require": [
+            "The order of the tab ids decides",
+            "so both words stay whole",
+            "Only the letters that Oscar saw go",
+            "The higher number wins, also for the speaker",
+            "asks the later of the two to choose"
+          ]
+        },
+        {
+          "id": "pasted-text",
+          "target": "visible",
+          "require": [
+            "where nothing runs or loads",
+            "Its own copies keep kind and speaker",
+            "It draws all text as text nodes"
+          ]
+        },
+        {
+          "id": "carets",
+          "target": "visible",
+          "require": [
+            "only when nothing waits or is on its way",
+            "moves it to the newest number first",
+            "the others set this caret behind the arriving letters"
+          ]
+        },
+        {
+          "id": "quiet-screen-reader",
+          "target": "visible",
+          "require": [
+            "While a person types or moves the caret, the status line keeps silent",
+            "it says one sentence",
+            "Tab out of the editor"
+          ]
+        },
+        {
+          "id": "saved-text",
+          "target": "visible",
+          "require": [
+            "All changes stay",
+            "after every 200th"
+          ]
+        },
+        {
+          "id": "sent-twice",
+          "target": "visible",
+          "require": [
+            "again with the same id",
+            "The service takes an id once, and answers each time with its number",
+            "the tab's id and counter"
+          ]
+        },
+        {
+          "id": "refused",
+          "target": "visible",
+          "require": [
+            "Removes this change, the waiting steps and the undo list"
+          ]
+        },
+        {
+          "id": "two-hours-offline",
+          "target": "visible",
+          "require": [
+            "Moves her steps, typing joined, over 4 × 7,200 ÷ 4 × 2 = 14,400 changes of the others"
+          ]
+        },
+        {
+          "id": "tested",
+          "target": "visible",
+          "require": [
+            "each change must have met the letters that its writer saw",
+            "only the second check noticed that a bold range no longer moved"
+          ]
+        },
+        {
+          "id": "when-to-change",
+          "target": "visible",
+          "require": [
+            "If people often wrote for hours offline, or without a service, we would take Yjs",
+            "On a canvas we would build all that again"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Mark",
+          "requiredLiterals": [
+            "bold",
+            "italic"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Span",
+          "requiredMembers": [
+            "text",
+            "marks"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "BlockEnd",
+          "requiredMembers": [
+            "kind",
+            "speaker"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Play",
+          "requiredMembers": [
+            "version",
+            "blocks",
+            "threads"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Step",
+          "requiredLiterals": [
+            "insert",
+            "delete",
+            "mark",
+            "block",
+            "answer",
+            "done"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Thread",
+          "requiredMembers": [
+            "quote",
+            "answers",
+            "done"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Change",
+          "requiredMembers": [
+            "id",
+            "base",
+            "steps"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Accepted",
+          "requiredMembers": [
+            "author",
+            "version"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Caret",
+          "requiredMembers": [
+            "version",
+            "anchor",
+            "head"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "Editor",
+          "requiredMembers": [
+            "tab",
+            "counter",
+            "confirmed",
+            "sent",
+            "waiting",
+            "screen",
+            "selection",
+            "undo",
+            "redo",
+            "others",
+            "notes"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "ToService",
+          "requiredLiterals": [
+            "open",
+            "change",
+            "caret"
+          ]
+        },
+        {
+          "group": "shared-text-editor-contract",
+          "name": "FromService",
+          "requiredLiterals": [
+            "text",
+            "accepted",
+            "refused",
+            "caret"
+          ]
+        }
+      ]
     }
   }
 }
