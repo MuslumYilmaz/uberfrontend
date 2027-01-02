@@ -226,6 +226,22 @@ Notes:
 - Apply targeted rewrites only for private CSR paths (for this repo: `/dashboard`, `/profile`, `/admin/*`, `/billing/*`, `/onboarding/*`, premium `/tracks/:slug`, premium `/companies/:slug/*`).
 - Keep unknown URLs as real `404` responses.
 
+### Memory of the build
+
+Vercel's basic build machine has 2 cores and 8 GB of memory and stops a build
+that needs more. A local build of 980 pages on 2 cores took 7.4 GB
+(2027-01-01), so `npm run build` sets three limits:
+
+- `GOMEMLIMIT=1024MiB`: esbuild kept 1.7 to 2.7 GB until the end, most of it
+  garbage.
+- `MALLOC_ARENA_MAX=2`: fewer memory pools for the threads of Node on Linux.
+- `--max-old-space-size=1536`: Node and each of its workers clean up earlier.
+
+The same build then needs 4.8 GB and about the same time. CI runs `npm run build` too,
+so a site that outgrows the Node limit fails there with "heap out of memory"
+before it is deployed. Raise the limit in `frontend/package.json` then, and
+measure the whole build on 2 cores again.
+
 ### Previous build assets (crawler render safety)
 
 `postbuild` runs `node scripts/carry-forward-assets.mjs` after the Sentry
